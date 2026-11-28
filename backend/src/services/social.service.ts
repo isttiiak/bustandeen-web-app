@@ -697,15 +697,12 @@ export async function getSummary(
       a.displayName.localeCompare(b.displayName)
   );
 
-  // A quiet friend can be nudged (once a day). Judged from the same numbers the
-  // row shows, so the button never says more than the circle already does.
+  // Any friend in the circle can be nudged, once a day, however active they are.
   const nudgedUids = await recentlyNudged(userId);
   for (const row of stats) {
     if (row.isMe) continue;
-    if (row.activeDays === 0) {
-      row.canNudge = true;
-      if (nudgedUids.has(row.uid)) row.nudged = true;
-    }
+    row.canNudge = true;
+    if (nudgedUids.has(row.uid)) row.nudged = true;
   }
 
   const privacy = privacyOf(profile);

@@ -18,7 +18,8 @@ import {
 } from '../hooks/useReferenceChecks.js';
 import { publicSiteUrl } from '../utils/siteLinks.js';
 
-// Manual checks on the reference map (/references), Servant only. A change
+// Manual checks on the reference map (/references), the Servant and the
+// general Ansar. A change
 // saves to the server at once (ReferenceCheck, audit-logged with the values
 // before and after) and shows on the public page within a minute. The
 // reference list itself ships with the code (data/references/registry.ts).

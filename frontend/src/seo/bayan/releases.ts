@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.194.2',
+    date: '2026-11-29',
+    text: {
+      en: {
+        title: 'Nudge any friend',
+        fixed: [
+          'You can now nudge any friend in your circle, once a day, whether they have been active this week or not. A friend who is doing less than usual is often the one who most needs a kind word.',
+        ],
+      },
+      bn: {
+        title: 'যেকোনো বন্ধুকে মনে করিয়ে দিন',
+        fixed: [
+          'এখন আপনার বৃত্তের যেকোনো বন্ধুকে দিনে একবার মনে করিয়ে দিতে পারবেন, এই সপ্তাহে তিনি সক্রিয় থাকুন বা না থাকুন। যিনি আগের চেয়ে কম করছেন, প্রায়ই তাঁরই একটি মিষ্টি কথা সবচেয়ে বেশি দরকার।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.194.1',
     date: '2026-11-28',
     text: {

@@ -251,6 +251,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   {t('adminLayout.moonSighting', 'Moon sighting')}
                 </NavLink>
               )}
+              {/* The Servant reaches it from Tools; the general Ansar here. */}
+              {canSeeZikrRequests && !isServant && (
+                <NavLink to="/admin/references" className={navItemClass}>
+                  <BookOpenIcon className="w-4 h-4" />
+                  {t('adminLayout.references', 'Reference checks')}
+                </NavLink>
+              )}
               {/* The Servant and the general Ansar (U8 S4). */}
               {canSeeZikrRequests && (
                 <NavLink to="/admin/broadcast" className={navItemClass}>

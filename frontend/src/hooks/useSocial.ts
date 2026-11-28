@@ -63,7 +63,7 @@ export interface FriendStats {
   /** Present ONLY for the one friend who has opted in to share her cycle
    * status with you specifically — see Rayhanah's partner-sync setting. */
   onCycle?: boolean;
-  /** Not on your own row: this friend has no active day this week, so you may nudge them. */
+  /** Not on your own row: any friend in your circle may be nudged, once a day. */
   canNudge?: boolean;
   /** You already nudged this friend within the last day. */
   nudged?: boolean;
@@ -217,15 +217,13 @@ export function useDeleteNudges() {
 
 export type NudgeFailure = 'cooldown' | 'unavailable' | 'error';
 
-/** Sends a nudge to a quiet friend, with an optional short message. */
+/** Sends a nudge to a friend, with an optional short message. */
 export function useSendNudge() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (vars: { friendUid: string; message: string }) => {
       await api.post(`/api/social/nudge/${encodeURIComponent(vars.friendUid)}`, {
         ...(vars.message.trim() ? { message: vars.message.trim() } : {}),
-        today: localTodayStr(),
-        timezoneOffset: getUserTimezoneOffset(),
       });
     },
     onSuccess: () => {

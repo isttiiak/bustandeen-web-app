@@ -15,7 +15,7 @@ export function useFriendsPage() {
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [requestsOpen, setRequestsOpen] = useState(false);
   const [nudgeHistoryOpen, setNudgeHistoryOpen] = useState(false);
-  // The quiet friend being nudged (the compose sheet is open while set)
+  // The friend being nudged (the compose sheet is open while set)
   const [nudgeTarget, setNudgeTarget] = useState<FriendStats | null>(null);
   const [copied, setCopied] = useState(false);
 

@@ -8,8 +8,8 @@ import { clearCheck, saveCheck } from '../src/services/referenceCheck.service.js
 import { MongoMemoryServer } from 'mongodb-memory-server';
 
 // v5.193.0: manual checks on the reference map (/references) are set by the
-// Servant from the admin panel and shown on the public page at once. Only the
-// Servant may set or clear one; every change is audit-logged with the values
+// Servant or the general Ansar from the admin panel and shown on the public
+// page at once. The sadaqah Ansar may not; every change is audit-logged with the values
 // before and after; the public list needs no sign-in.
 
 const fakeJwt = (payload) => {
@@ -24,6 +24,8 @@ const ansarToken = fakeJwt({ uid: 'ansar-uid', email: 'ansar@refcheck-test.dev' 
 const userToken = fakeJwt({ uid: 'user-uid', email: 'user@refcheck-test.dev', name: 'u' });
 const asServant = (r) => r.set('x-admin-token', servantToken);
 const asAnsar = (r) => r.set('x-admin-token', ansarToken);
+const sadaqahToken = fakeJwt({ uid: 'sadaqah-uid', email: 'sadaqah@refcheck-test.dev' });
+const asSadaqahAnsar = (r) => r.set('x-admin-token', sadaqahToken);
 
 const MARK = {
   refId: 'bukhari:1166',
@@ -54,6 +56,13 @@ describe('Reference checks (manual marks on /references)', () => {
       ansarDomain: 'general',
       createdBy: 'test-seed',
     });
+    await AdminAccount.create({
+      firebaseUid: 'sadaqah-uid',
+      email: 'sadaqah@refcheck-test.dev',
+      role: 'ansar',
+      ansarDomain: 'sadaqah',
+      createdBy: 'test-seed',
+    });
   });
 
   afterAll(async () => {
@@ -71,16 +80,16 @@ describe('Reference checks (manual marks on /references)', () => {
     expect(res.headers['cache-control']).toMatch(/max-age=60/);
   });
 
-  test('only the Servant may set a check', async () => {
+  test('only the Servant and the general Ansar may set a check', async () => {
     expect((await request(app).put('/api/admin/references/checks').send(MARK)).status).toBe(401);
     const user = await request(app)
       .put('/api/admin/references/checks')
       .set('Authorization', `Bearer ${userToken}`)
       .send(MARK);
     expect(user.status).toBe(401);
-    const ansar = await asAnsar(request(app).put('/api/admin/references/checks')).send(MARK);
+    const ansar = await asSadaqahAnsar(request(app).put('/api/admin/references/checks')).send(MARK);
     expect(ansar.status).toBe(403);
-    const list = await asAnsar(request(app).get('/api/admin/references/checks'));
+    const list = await asSadaqahAnsar(request(app).get('/api/admin/references/checks'));
     expect(list.status).toBe(403);
     expect(await ReferenceCheck.countDocuments()).toBe(0);
     expect(await AdminAuditLog.countDocuments({ action: /^reference\./ })).toBe(0);
@@ -153,9 +162,30 @@ describe('Reference checks (manual marks on /references)', () => {
     expect(await ReferenceCheck.findOne({ refId: 'quran:2:184' })).toBeNull();
   });
 
+  test('the general Ansar can list, set and clear a check, and the log names them', async () => {
+    const list = await asAnsar(request(app).get('/api/admin/references/checks'));
+    expect(list.status).toBe(200);
+    const res = await asAnsar(request(app).put('/api/admin/references/checks')).send({
+      ...MARK,
+      refId: 'bukhari:6018',
+      by: 'Ansar Example',
+    });
+    expect(res.status).toBe(200);
+    const log = await AdminAuditLog.findOne({
+      action: 'reference.check',
+      targetId: 'bukhari:6018',
+    });
+    expect(log.actorEmail).toBe('ansar@refcheck-test.dev');
+    const cleared = await asAnsar(request(app).delete('/api/admin/references/checks/bukhari:6018'));
+    expect(cleared.status).toBe(200);
+    expect(await ReferenceCheck.findOne({ refId: 'bukhari:6018' })).toBeNull();
+  });
+
   test('clearing removes the check, logs what it was, and a second clear is a 404', async () => {
-    const ansar = await asAnsar(request(app).delete('/api/admin/references/checks/bukhari:1166'));
-    expect(ansar.status).toBe(403);
+    const sadaqah = await asSadaqahAnsar(
+      request(app).delete('/api/admin/references/checks/bukhari:1166')
+    );
+    expect(sadaqah.status).toBe(403);
 
     const res = await asServant(request(app).delete('/api/admin/references/checks/bukhari:1166'));
     expect(res.status).toBe(200);

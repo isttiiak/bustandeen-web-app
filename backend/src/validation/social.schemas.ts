@@ -26,6 +26,7 @@ export const sendNudgeSchema = z.object({
     .object({
       /** Optional short text shown with the nudge (plain text) */
       message: z.string().max(NUDGE_MESSAGE_MAX).optional(),
+      // Older app versions still send these; a nudge no longer depends on the day.
       today: clientToday.optional(),
       timezoneOffset: z.coerce.number().min(-720).max(840).optional(),
     })
