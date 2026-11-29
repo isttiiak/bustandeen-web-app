@@ -1,0 +1,64 @@
+// The day model: one moment belongs to several different days, and no single "today"
+// may answer for all of them (time audit 2026-11-29). Everything here is a moment at
+// the saved place turned into a YYYY-MM-DD. None of it reads the day setting, except
+// `counterDay`, which is told the mode.
+//
+//  - prayer date: the five prayers, kaza, Jumu'ah. The date of the latest Fajr: Isha
+//    keeps the date of its evening even when prayed after midnight.
+//  - counter day: zikr, Quran, adhkar, hifz. The only day that follows the setting.
+//
+// Without a saved place there is no Fajr to ask, so days are the phone's civil dates.
+import { calcPrayerTimesForDay } from './prayerTimes.js';
+import { addDaysYmd, deviceYmd, placeYmd, readSavedPlace } from './placeClock.js';
+
+export type DayStartMode = 'fajr' | 'midnight' | 'maghrib';
+
+/**
+ * The place's date of the latest `key` time that has begun. Checked by instants, not by
+ * clock dates, so it holds wherever the phone's clock is set. Tomorrow first: far north
+ * in summer the next day's Fajr can come before midnight on the place's clock. When the
+ * place has no such time (polar day or night): its calendar date.
+ */
+function dateOfLatest(key: 'fajr' | 'maghrib', now: Date): string {
+  const loc = readSavedPlace();
+  if (!loc) return deviceYmd(now);
+  try {
+    const today = placeYmd(loc.latitude, loc.longitude, now);
+    for (const n of [1, 0]) {
+      const day = addDaysYmd(today, n);
+      const begins = calcPrayerTimesForDay(loc.latitude, loc.longitude, day)[key];
+      if (Number.isNaN(begins.getTime())) return today;
+      if (begins <= now) return day;
+    }
+    return addDaysYmd(today, -1);
+  } catch {
+    return deviceYmd(now);
+  }
+}
+
+/** The date the prayers of this moment belong to (see the top of the file). */
+export function prayerDate(now: Date = new Date()): string {
+  return dateOfLatest('fajr', now);
+}
+
+/**
+ * The earliest prayer date whose prayers are not over: every date before it may be
+ * counted as missed. With a place it is the prayer date. Without one, yesterday stays
+ * open until noon on the phone (owner, 2026-11-29: later than any Fajr).
+ */
+export function openPrayerDate(now: Date = new Date()): string {
+  const day = prayerDate(now);
+  return readSavedPlace() || now.getHours() >= 12 ? day : addDaysYmd(day, -1);
+}
+
+/** The day zikr, Quran, adhkar and hifz are counted under, in the person's mode. */
+export function counterDay(mode: DayStartMode, now: Date = new Date()): string {
+  if (mode !== 'midnight') return dateOfLatest(mode, now);
+  const loc = readSavedPlace();
+  if (!loc) return deviceYmd(now);
+  try {
+    return placeYmd(loc.latitude, loc.longitude, now);
+  } catch {
+    return deviceYmd(now);
+  }
+}

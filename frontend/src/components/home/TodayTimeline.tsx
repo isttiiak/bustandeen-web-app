@@ -12,6 +12,7 @@ import {
   type PrayerTimesResult,
 } from '../../utils/prayerTimes.js';
 import { getDayStartMode, getTrackingDay } from '../../utils/trackingDay.js';
+import { salatToday } from '../../utils/salatDay.js';
 import { celebrateAllPrayers, celebrateSmall } from '../../utils/celebrate.js';
 import { translateReference } from '../../utils/localeReference.js';
 import { readAdhkarSummary } from '../../utils/adhkarProgress.js';
@@ -66,7 +67,7 @@ export default function TodayTimeline({
     updatePrayer.mutate({
       prayer: row.id,
       status: 'completed',
-      date: getTrackingDay(now),
+      date: salatToday(now),
       location: current?.location ?? 'home',
       tasbeeh: current?.tasbeeh ?? false,
       ayatulKursi: current?.ayatulKursi ?? false,
@@ -89,7 +90,7 @@ export default function TodayTimeline({
     updatePrayer.mutate({
       prayer: row.id,
       status: 'kaza',
-      date: getTrackingDay(now),
+      date: salatToday(now),
       location: current?.location ?? 'home',
       tasbeeh: current?.tasbeeh ?? false,
       ayatulKursi: current?.ayatulKursi ?? false,

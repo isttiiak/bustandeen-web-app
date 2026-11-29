@@ -9,7 +9,7 @@ import {
   useSalatDebtInsights,
   useSalatJourney,
 } from '../../hooks/useSalatLog.js';
-import { getTrackingDay } from '../../utils/trackingDay.js';
+import { salatToday } from '../../utils/salatDay.js';
 
 export type ChartInfo = Record<string, { title: string; body: string }>;
 export type SetInfoTopic = (topic: string | null) => void;
@@ -42,7 +42,7 @@ export function useSalatAnalyticsPage() {
   // explicitly clicking 30d/90d/1y.
   const [selectedMonth, setSelectedMonth] = useState<MonthSel | null>(() => {
     // Month of the tracking day (before Fajr on the 1st it is still last month).
-    const day = getTrackingDay();
+    const day = salatToday();
     return { year: Number(day.slice(0, 4)), month: Number(day.slice(5, 7)) };
   });
   const [showMonthPicker, setShowMonthPicker] = useState(false);
@@ -52,7 +52,7 @@ export function useSalatAnalyticsPage() {
   // the analytics endpoint sweeps up to (ensureCaughtUp). A civil date sent
   // between midnight and Fajr swept the still-open day's unmarked prayers
   // (Isha) into "missed" + kaza, and drew an empty "today" cell for it.
-  const trackingToday = getTrackingDay();
+  const trackingToday = salatToday();
 
   // When a calendar month is selected, derive days + the window's last day so the
   // analytics endpoint returns exactly that month's data.

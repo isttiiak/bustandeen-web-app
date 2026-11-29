@@ -9,18 +9,18 @@ import trackerHandlers from '../components/salat/useSalatPrayerHandlers.tsx?raw'
 import timeline from '../components/home/TodayTimeline.tsx?raw';
 import ramadanCard from '../components/RamadanSalatCard.tsx?raw';
 
-// Audit 2026-11-16 P1-16 (a): salat is dated by the tracking day (Fajr, midnight
-// or Maghrib, the person's choice), never the civil date, so Isha at 1 AM
-// belongs to the day before. The rules themselves are tested in
-// utils/trackingDay.test.ts; this keeps a civil-date fallback from creeping back
-// into the salat hook or the screens that write prayers.
+// Time audit 2026-11-29: salat is dated by the PRAYER date (utils/salatDay.ts), never
+// the civil date and no longer the day setting, so Isha at 1 AM belongs to the day
+// before in every setting. The rules themselves are tested in utils/dayModel.test.ts;
+// this keeps a civil date or the setting from creeping back into the salat hook or the
+// screens that write prayers.
 
 const tracker = [trackerPage, trackerState, trackerNaflDebt, trackerCredit, trackerHandlers].join(
   '\n'
 );
 const surfaces = { hook, tracker, timeline, ramadanCard };
 
-describe('salat is dated by the tracking day', () => {
+describe('salat is dated by the prayer date', () => {
   it.each(Object.entries(surfaces))('%s uses no civil "today"', (_name, src) => {
     expect(src).not.toMatch(/placeToday|localTodayStr/);
   });
@@ -34,8 +34,13 @@ describe('salat is dated by the tracking day', () => {
     expect(hook).toMatch(/export function useSalatLog\(date: string\)/);
   });
 
-  it('the tracker and the Home timeline take "today" from getTrackingDay', () => {
-    expect(timeline).toContain('getTrackingDay(');
+  it('the tracker and the Home timeline take "today" from salatToday', () => {
+    expect(timeline).toContain('date: salatToday(now)');
+    expect(hook).not.toContain('getTrackingDay');
+    // The dhikr credit alone also needs the counter day, which the counts go to.
+    expect([trackerPage, trackerState, trackerNaflDebt, trackerHandlers].join('')).not.toContain(
+      'getTrackingDay'
+    );
     expect(tracker).toMatch(/return todayStr\(\)|useState\(\(\) =>[\s\S]{0,200}todayStr\(\)/);
   });
 });

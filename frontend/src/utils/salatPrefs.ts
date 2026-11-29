@@ -164,11 +164,13 @@ export function setAutoCountDhikr(value: boolean): void {
  */
 const CREDITED_KEY = 'bustandeen_salat_dhikr_credited';
 interface CreditedRecord {
+  /** The prayer date. */
   date: string;
-  credited: Record<string, boolean>;
+  /** The counter day the counts were added to (`true`: saved before v5.194.4). */
+  credited: Record<string, boolean | string>;
 }
 
-function readCreditedRecord(today: string): Record<string, boolean> {
+function readCreditedRecord(today: string): Record<string, boolean | string> {
   try {
     const raw = localStorage.getItem(CREDITED_KEY);
     if (!raw) return {};
@@ -179,7 +181,7 @@ function readCreditedRecord(today: string): Record<string, boolean> {
   }
 }
 
-function writeCreditedRecord(today: string, credited: Record<string, boolean>): void {
+function writeCreditedRecord(today: string, credited: CreditedRecord['credited']): void {
   try {
     localStorage.setItem(CREDITED_KEY, JSON.stringify({ date: today, credited }));
   } catch {
@@ -187,23 +189,32 @@ function writeCreditedRecord(today: string, credited: Record<string, boolean>): 
   }
 }
 
+/**
+ * Whether a credit was given that can still be taken back: a prayer keeps its prayer date
+ * until Fajr, but the counter day can change in between (midnight or Maghrib mode), and
+ * counts added to the day that closed must not be taken from the new one.
+ */
 export function wasDhikrCredited(
   today: string,
   prayer: string,
-  type: 'tasbeeh' | 'ayatulKursi'
+  type: 'tasbeeh' | 'ayatulKursi',
+  counterDay?: string
 ): boolean {
-  return readCreditedRecord(today)[`${prayer}:${type}`] ?? false;
+  const on = readCreditedRecord(today)[`${prayer}:${type}`];
+  if (typeof on === 'string') return counterDay === undefined || on === counterDay;
+  return on ?? false;
 }
 
 export function setDhikrCredited(
   today: string,
   prayer: string,
   type: 'tasbeeh' | 'ayatulKursi',
-  value: boolean
+  value: boolean,
+  counterDay?: string
 ): void {
   const record = readCreditedRecord(today);
   const key = `${prayer}:${type}`;
-  if (value) record[key] = true;
+  if (value) record[key] = counterDay ?? true;
   else delete record[key];
   writeCreditedRecord(today, record);
 }

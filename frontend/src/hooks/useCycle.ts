@@ -5,7 +5,7 @@ import i18n from '../i18n.js';
 import api from '../lib/api.js';
 import { OfflineQueuedError, sendOrQueue } from '../utils/syncOutbox.js';
 import { useAuthStore } from '../store/useAuthStore.js';
-import { getTrackingDay } from '../utils/trackingDay.js';
+import { salatToday } from '../utils/salatDay.js';
 
 /** Where in the day it happened: in a prayer's time, or after sunrise and before Dhuhr. */
 export type MomentSlot = 'fajr' | 'morning' | 'dhuhr' | 'asr' | 'maghrib' | 'isha';
@@ -80,7 +80,7 @@ export function useIsFemale(): boolean {
 export function useCycleSummary(enabled = true) {
   const user = useAuthStore((s) => s.user);
   const isFemale = useIsFemale();
-  const today = getTrackingDay();
+  const today = salatToday();
   return useQuery({
     queryKey: ['cycle', 'summary', today],
     queryFn: async () => {
@@ -233,7 +233,7 @@ export function useAddPastCycle() {
         tracker: 'cycle',
         method: 'post',
         url: '/api/cycle/logs',
-        body: { ...vars, today: getTrackingDay() },
+        body: { ...vars, today: salatToday() },
       }),
     onSuccess: () => {
       toast.success(

@@ -6,7 +6,7 @@ import ConfirmDialog from './ConfirmDialog.js';
 import { BTN_SECONDARY } from './bustanStyles.js';
 import { useResetSalatDebt, useSalatDebt } from '../hooks/useSalatLog.js';
 import { useAuthStore } from '../store/useAuthStore.js';
-import { getTrackingDay } from '../utils/trackingDay.js';
+import { salatToday } from '../utils/salatDay.js';
 import { formatLocaleNumber } from '../utils/localeDate.js';
 
 /**
@@ -27,7 +27,7 @@ export default function KazaDebtReset({ row = false }: { row?: boolean }) {
 
   const run = () => {
     resetDebt.mutate(
-      { today: getTrackingDay() },
+      { today: salatToday() },
       {
         onSuccess: () =>
           toast.success(

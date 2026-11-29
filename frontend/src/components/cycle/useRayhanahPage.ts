@@ -18,7 +18,7 @@ import {
 } from '../../hooks/useCycle.js';
 import { useFriendsList } from '../../hooks/useSocial.js';
 import { useFastingSummary, useUpdateFastingProfile } from '../../hooks/useFasting.js';
-import { getTrackingDay } from '../../utils/trackingDay.js';
+import { salatToday } from '../../utils/salatDay.js';
 import { addDaysYmd } from '../../utils/placeClock.js';
 import { getRamadanWindow } from '../../utils/ramadan.js';
 import { celebrateSmall } from '../../utils/celebrate.js';
@@ -30,7 +30,7 @@ export function useRayhanahPage() {
   const { t } = useTranslation();
   const user = useAuthStore((s) => s.user);
   const isFemale = useIsFemale();
-  const today = getTrackingDay();
+  const today = salatToday();
 
   const { data: summary, isLoading, isError, refetch } = useCycleSummary();
   const { data: fastingSummary } = useFastingSummary();

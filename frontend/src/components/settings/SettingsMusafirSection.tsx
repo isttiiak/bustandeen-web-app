@@ -14,7 +14,7 @@ import {
 } from '../../utils/musafir.js';
 import { formatLocaleDate } from '../../utils/localeDate.js';
 import { translateSalatName } from '../../utils/prayerTimes.js';
-import { getTrackingDay } from '../../utils/trackingDay.js';
+import { salatToday } from '../../utils/salatDay.js';
 import { SectionCard, Toggle } from './settingsParts.js';
 
 export function SettingsMusafirSection() {
@@ -31,7 +31,7 @@ export function SettingsMusafirSection() {
       <Toggle
         checked={!!musafir}
         onChange={(on) => {
-          const today = getTrackingDay();
+          const today = salatToday();
           if (on) {
             startMusafir({
               today,
@@ -48,7 +48,7 @@ export function SettingsMusafirSection() {
         detail={
           musafir
             ? t('settings.musafirOnDetail', {
-                day: journeyDay(musafir, getTrackingDay()),
+                day: journeyDay(musafir, salatToday()),
                 school:
                   i18n.resolvedLanguage === 'bn'
                     ? schoolMeta(musafir.school).labelBn

@@ -4,7 +4,7 @@
 import type { TFunction } from 'i18next';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { getTrackingDay } from '../../utils/trackingDay.js';
+import { salatOpenDay, salatToday } from '../../utils/salatDay.js';
 import type { PrayerId, PrayerLocation, PrayerStatus } from '../../hooks/useSalatLog.js';
 import type { SunnahSlot } from '../../utils/sunnahGuide.js';
 import { formatLocaleDate } from '../../utils/localeDate.js';
@@ -42,10 +42,9 @@ export function isRamadanNow(): boolean {
 }
 
 export function todayStr() {
-  // Fajr boundary: before today's Fajr the "tracking day" is still yesterday.
-  // Isha at 2 AM and Tahajjud before Fajr belong to the closing Islamic day.
-  // Fallback to civil midnight when no location is saved.
-  return getTrackingDay();
+  // The prayer date (utils/salatDay.ts): before today's Fajr it is still yesterday's,
+  // so Isha at 2 AM keeps the date of its evening in every day setting.
+  return salatToday();
 }
 export function offsetDate(base: string, delta: number): string {
   const d = new Date(base + 'T12:00:00');
@@ -233,9 +232,9 @@ export function MissedDayChips({
   setCalendarOpen: (v: boolean) => void;
 }) {
   const [expanded, setExpanded] = useState(false);
-  const today = todayStr();
+  const openDay = salatOpenDay();
   const missedDays = Array.from(calendarDataMap.entries())
-    .filter(([d, c]) => d < today && c < 5)
+    .filter(([d, c]) => d < openDay && c < 5)
     .sort(([a], [b]) => b.localeCompare(a)); // newest first
 
   if (missedDays.length === 0) return null;

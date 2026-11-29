@@ -14,6 +14,7 @@ import {
   type NaflType,
 } from '../hooks/useSalatLog.js';
 import { translateSalatName } from '../utils/prayerTimes.js';
+import { getTrackingDay } from '../utils/trackingDay.js';
 import { useZikrStore } from '../store/useZikrStore.js';
 import {
   getTasbihMode,
@@ -145,10 +146,9 @@ export default function RamadanSalatCard({
     }
   };
 
-  /** Same contract as SalatTracker.creditDhikr — tap adds, un-tap subtracts,
-   * gated by the same auto-count-dhikr setting (see its doc comment there);
-   * `date` here is always today (see the component doc comment above), so
-   * unlike the full tracker this never needs a back-dating guard. */
+  /** Same contract as SalatTracker.creditDhikr: tap adds, un-tap subtracts, gated by the
+   * same auto-count-dhikr setting. `date` here is always the current prayer date, so
+   * this never needs a back-dating guard. */
   const toggleTag = (prayer: PrayerId, kind: 'tasbeeh' | 'ayatulKursi') => {
     if (!canSave()) return;
     const current = log?.prayers?.[prayer];
@@ -174,7 +174,7 @@ export default function RamadanSalatCard({
       );
       return;
     }
-    if (!on && !wasDhikrCredited(date, prayer, kind)) return;
+    if (!on && !wasDhikrCredited(date, prayer, kind, getTrackingDay())) return;
 
     const sign: 1 | -1 = on ? 1 : -1;
     if (kind === 'tasbeeh') {
@@ -193,7 +193,7 @@ export default function RamadanSalatCard({
         { icon: <BookOpenIcon className="w-5 h-5 text-brand-gold" />, duration: 1800 }
       );
     }
-    setDhikrCredited(date, prayer, kind, on);
+    setDhikrCredited(date, prayer, kind, on, getTrackingDay());
     void (async () => {
       await flushZikr();
       await queryClient.invalidateQueries({ queryKey: ['analytics'] });

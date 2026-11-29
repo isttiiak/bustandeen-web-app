@@ -11,7 +11,7 @@ import {
   suggestStartAfter,
 } from '../../utils/musafir.js';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
-import { getTrackingDay } from '../../utils/trackingDay.js';
+import { salatToday } from '../../utils/salatDay.js';
 import type { HomeState } from './useHomeData.js';
 
 /** Musafir mode: the journey at a glance, or a hint to turn it on when you are far from home. */
@@ -25,7 +25,7 @@ export function HomeMusafirGlance({
     <>
       {musafir ? (
         <div className="mb-4">
-          <MusafirBanner state={musafir} today={getTrackingDay()} variant="home" />
+          <MusafirBanner state={musafir} today={salatToday()} variant="home" />
         </div>
       ) : (
         travelHint && (
@@ -57,7 +57,7 @@ export function HomeMusafirGlance({
               <motion.button
                 whileTap={{ scale: 0.94 }}
                 onClick={() => {
-                  const today = getTrackingDay();
+                  const today = salatToday();
                   startMusafir({
                     today,
                     startAfter: suggestStartAfter(today),
@@ -73,7 +73,7 @@ export function HomeMusafirGlance({
               </motion.button>
               <button
                 onClick={() => {
-                  dismissTravelHint(getTrackingDay());
+                  dismissTravelHint(salatToday());
                   setHintDismissed(true);
                 }}
                 className="text-white/50 text-[11px] underline hover:text-white/70"

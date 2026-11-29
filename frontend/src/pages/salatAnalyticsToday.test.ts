@@ -27,8 +27,8 @@ const src = Object.values(
 ).join('\n');
 
 describe('SalatAnalytics "today"', () => {
-  it('comes from the Fajr tracking day, never a civil date', () => {
-    expect(src).toContain('getTrackingDay()');
+  it('comes from the prayer date, never a civil date', () => {
+    expect(src).toContain('salatToday()');
     expect(src).not.toMatch(/getDate\(\)\)\.padStart/);
     expect(src).not.toMatch(/new Date\(\)\.getMonth\(\) \+ 1 \}/);
   });
