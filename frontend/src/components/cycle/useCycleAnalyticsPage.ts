@@ -10,7 +10,7 @@ import { useEscapeKey } from '../../hooks/useEscapeKey.js';
 import { useFastingSummary } from '../../hooks/useFasting.js';
 import { useAuthStore } from '../../store/useAuthStore.js';
 import { useUiStore } from '../../store/useUiStore.js';
-import { getTrackingDay } from '../../utils/trackingDay.js';
+import { salatToday } from '../../utils/salatDay.js';
 import { computeCycleStats } from '../../utils/cycleStats.js';
 import type { CycleEditTarget } from '../CycleEditModal.js';
 
@@ -18,7 +18,7 @@ import type { CycleEditTarget } from '../CycleEditModal.js';
 export function useCycleAnalyticsPage() {
   const user = useAuthStore((s) => s.user);
   const isFemale = useIsFemale();
-  const today = getTrackingDay();
+  const today = salatToday();
 
   const { data: summary, isLoading } = useCycleSummary();
   const { data: fastingSummary } = useFastingSummary();

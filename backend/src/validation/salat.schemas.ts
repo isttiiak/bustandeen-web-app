@@ -41,6 +41,7 @@ export const getSalatLogSchema = z.object({
     // The user's Fajr-tracking day — the server clock runs UTC civil time
     // and is the wrong "today" for the missed-prayer rollover sweep.
     today: clientToday.optional(),
+    openDay: clientToday.optional(),
   }),
   body: z.object({}).optional(),
 });
@@ -48,6 +49,7 @@ export const getSalatLogSchema = z.object({
 export const getSalatDebtSchema = z.object({
   query: z.object({
     today: clientToday.optional(),
+    openDay: clientToday.optional(),
   }),
   body: z.object({}).optional(),
 });
@@ -75,6 +77,7 @@ export const salatHistorySchema = z.object({
     // The user's local calendar date — the server clock runs UTC and is the
     // wrong "today" for part of every day in non-UTC timezones.
     today: clientToday.optional(),
+    openDay: clientToday.optional(),
     until: windowEnd.optional(),
   }),
   body: z.object({}).optional(),

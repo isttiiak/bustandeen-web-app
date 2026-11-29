@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import toast from 'react-hot-toast';
-import { getTrackingDay } from '../../utils/trackingDay.js';
+import { salatToday } from '../../utils/salatDay.js';
 import { formatLocaleDate } from '../../utils/localeDate.js';
 import { celebrateSmall, celebrateGoal } from '../../utils/celebrate.js';
 import { type PrayerId } from '../../hooks/useSalatLog.js';
@@ -32,7 +32,7 @@ export function useMusafirPage() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
   const bn = lang === 'bn';
-  const today = getTrackingDay();
+  const today = salatToday();
   const musafir = useMusafir();
 
   // setup / edit form

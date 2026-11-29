@@ -12,6 +12,7 @@ import {
   setDhikrCredited,
 } from '../../utils/salatPrefs.js';
 import { todayStr } from './salatParts.js';
+import { getTrackingDay } from '../../utils/trackingDay.js';
 import type { SalatTrackerState } from './useSalatTrackerState.js';
 
 // Audit P4-1: the Salat → Zikr credit, moved verbatim from pages/SalatTracker.tsx.
@@ -31,8 +32,8 @@ export function useSalatDhikrCredit(s: SalatTrackerState) {
    * between marking a tag and un-marking it, so the tag's own boolean can't
    * be trusted to mean "a credit was given".
    *
-   * Only fires for TODAY: dhikr counts live in today's bucket, so crediting
-   * them from a back-dated prayer would file the counts on the wrong day.
+   * Only fires for the current prayer date: the counts go to the counter day of this
+   * moment, so crediting them from a back-dated prayer would file them on the wrong day.
    */
   const creditDhikr = (
     type: 'tasbeeh' | 'ayatulKursi',
@@ -64,7 +65,7 @@ export function useSalatDhikrCredit(s: SalatTrackerState) {
       return;
     }
 
-    if (!turnedOn && !wasDhikrCredited(today, prayer, type)) {
+    if (!turnedOn && !wasDhikrCredited(today, prayer, type, getTrackingDay())) {
       return; // never credited (auto-count was off when marked) — nothing to undo
     }
 
@@ -87,7 +88,7 @@ export function useSalatDhikrCredit(s: SalatTrackerState) {
         { icon: <BookOpenIcon className="w-4 h-4 shrink-0 text-brand-gold" />, duration: 2000 }
       );
     }
-    setDhikrCredited(today, prayer, type, turnedOn);
+    setDhikrCredited(today, prayer, type, turnedOn, getTrackingDay());
 
     // Push to the server NOW rather than waiting out the debounce, then
     // re-hydrate so zustand counts agree with the DB (prevents stale local

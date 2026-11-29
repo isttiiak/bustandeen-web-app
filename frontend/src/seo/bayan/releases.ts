@@ -21,6 +21,26 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.194.4',
+    date: '2026-11-29',
+    text: {
+      en: {
+        title: 'Isha after midnight',
+        fixed: [
+          'If your day starts at midnight, or you have not saved a place, Isha is no longer counted as missed at midnight. It stays open until the next Fajr (or until noon if no place is saved).',
+          'The day setting now only changes your dhikr, adhkar and Quran day. In the Fajr and Midnight options your prayers keep their own date.',
+        ],
+      },
+      bn: {
+        title: 'মধ্যরাতের পরের ইশা',
+        fixed: [
+          'আপনার দিন মধ্যরাতে শুরু হলে, বা অবস্থান সংরক্ষণ না করলে, ইশা আর মধ্যরাতেই ছুটে যাওয়া হিসেবে গোনা হবে না। পরের ফজর পর্যন্ত (অবস্থান না থাকলে দুপুর ১২টা পর্যন্ত) তা খোলা থাকবে।',
+          'দিনের সেটিং এখন শুধু যিকির, আযকার ও কুরআনের দিন বদলায়। ফজর ও মধ্যরাত অপশনে নামায তার নিজের তারিখেই থাকে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.194.3',
     date: '2026-11-29',
     text: {

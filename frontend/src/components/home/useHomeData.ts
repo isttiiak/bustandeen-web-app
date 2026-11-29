@@ -13,7 +13,7 @@ import { getTodaySpecialDays, isFriday } from '../../utils/islamicCalendar.js';
 import { getTodaySadaqahVirtueDay } from '../../utils/sadaqahVirtueDays.js';
 import { useCycleActive, useCycleSummary } from '../../hooks/useCycle.js';
 import { useUiStore } from '../../store/useUiStore.js';
-import { getTrackingDay } from '../../utils/trackingDay.js';
+import { salatToday } from '../../utils/salatDay.js';
 import { getRamadanWindow } from '../../utils/ramadan.js';
 import { getFridayHour } from '../../utils/fridayHour.js';
 import { HIGHLIGHT_CAP, orderHighlights } from '../../utils/homeSpecial.js';
@@ -25,14 +25,14 @@ import {
 } from '../../utils/onboarding.js';
 
 function localTodayForCycle(): string {
-  return getTrackingDay();
+  return salatToday();
 }
 
 /** Home's queries, its minute clock and everything derived from them. */
 export function useHomeData() {
   const isDemoMode = useAuthStore((s) => s.isDemoMode);
   const musafir = useMusafir();
-  const rawTravelHint = useTravelHint(getTrackingDay(), !!musafir);
+  const rawTravelHint = useTravelHint(salatToday(), !!musafir);
   const [hintDismissed, setHintDismissed] = useState(false);
   const travelHint = hintDismissed ? null : rawTravelHint;
   const { counts = {}, hydrate } = useZikrStore();
@@ -89,7 +89,7 @@ export function useHomeData() {
   // card must agree with what SalatTracker shows for "today". A civil date
   // here would roll the card onto the next day right at midnight, showing 0/5
   // for prayers already logged under the still-open tracking day.
-  const { data: salatLog } = useSalatLog(getTrackingDay());
+  const { data: salatLog } = useSalatLog(salatToday());
   const { data: fastingSummary } = useFastingSummary();
   const { data: quranSummary } = useQuranSummary();
   const { data: salatAnalytics } = useSalatAnalytics(90);

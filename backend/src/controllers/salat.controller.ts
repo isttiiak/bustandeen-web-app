@@ -11,11 +11,22 @@ import {
   JamKind,
 } from '../models/SalatLog.js';
 
+/**
+ * The day the missed-prayer sweep stops at. Clients send `openDay`, the earliest day whose
+ * prayers are not over, when it is before `today` (no saved place: yesterday stays open
+ * until noon). One that sends only `today` is swept up to it, as before.
+ */
+const sweepDay = (req: Request): string | undefined => {
+  const today = req.query['today'] as string | undefined;
+  const openDay = req.query['openDay'] as string | undefined;
+  if (!openDay) return today;
+  return today && today < openDay ? today : openDay;
+};
+
 export const getLog = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const date = req.query['date'] as string | undefined;
-    const today = req.query['today'] as string | undefined;
-    await salatDebtService.ensureCaughtUpOrLog(req.user.uid, today);
+    await salatDebtService.ensureCaughtUpOrLog(req.user.uid, sweepDay(req));
     const log = await salatService.getLogReadOnly(req.user.uid, date);
     res.json({ ok: true, log });
   } catch (err) {
@@ -99,8 +110,7 @@ export const getHistory = async (
 ): Promise<void> => {
   try {
     const days = Number(req.query['days'] ?? 30);
-    const today = req.query['today'] as string | undefined;
-    await salatDebtService.ensureCaughtUpOrLog(req.user.uid, today);
+    await salatDebtService.ensureCaughtUpOrLog(req.user.uid, sweepDay(req));
     const logs = await salatService.getSalatHistory(req.user.uid, days);
     res.json({ ok: true, logs });
   } catch (err) {
@@ -116,7 +126,7 @@ export const getAnalytics = async (
   try {
     const days = Number(req.query['days'] ?? 30);
     const today = req.query['today'] as string | undefined;
-    await salatDebtService.ensureCaughtUpOrLog(req.user.uid, today);
+    await salatDebtService.ensureCaughtUpOrLog(req.user.uid, sweepDay(req));
     const User = (await import('../models/User.js')).default;
     const user = await User.findOne({ uid: req.user.uid })
       .select('salatResetDate createdAt')
@@ -143,7 +153,8 @@ export const getAnalytics = async (
       today,
       user?.salatResetDate,
       trackingStart,
-      req.query['until'] as string | undefined
+      req.query['until'] as string | undefined,
+      sweepDay(req)
     );
     res.json({ ok: true, ...analytics });
   } catch (err) {
@@ -217,8 +228,7 @@ export const getJourney = async (
 
 export const getDebt = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
-    const today = req.query['today'] as string | undefined;
-    await salatDebtService.ensureCaughtUpOrLog(req.user.uid, today);
+    await salatDebtService.ensureCaughtUpOrLog(req.user.uid, sweepDay(req));
     const debt = await salatDebtService.getDebtReadOnly(req.user.uid);
     res.json({ ok: true, ...debt });
   } catch (err) {

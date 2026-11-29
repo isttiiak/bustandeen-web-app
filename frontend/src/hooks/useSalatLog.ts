@@ -17,7 +17,7 @@ import {
   notifySalatUpdateDropped,
 } from '../utils/outboxStatus.js';
 import { outboxOpOwnership } from '../utils/outboxOwner.js';
-import { getTrackingDay } from '../utils/trackingDay.js';
+import { salatDayQuery, salatOpenDay, salatToday, salatWindow } from '../utils/salatDay.js';
 
 // Thrown from a mutationFn to tell onError/onSettled "this wasn't a real
 // failure — it's queued for replay, keep the optimistic UI as-is."
@@ -282,7 +282,7 @@ export interface SalatLog {
 export interface UpdatePrayerVars {
   prayer: PrayerId;
   status: PrayerStatus;
-  /** The tracking day the prayer belongs to (never a civil date). */
+  /** The prayer date (utils/salatDay.ts) the prayer belongs to. */
   date: string;
   location?: PrayerLocation;
   tasbeeh?: boolean;
@@ -300,7 +300,7 @@ export interface UpdateNaflVars {
   completed: boolean;
   types: NaflType[];
   rakat: number;
-  /** The tracking day the nafl belongs to (never a civil date). */
+  /** The prayer date the nafl is listed under. */
   date: string;
 }
 
@@ -360,9 +360,9 @@ const EMPTY_PRAYERS: Record<PrayerId, PrayerEntry> = {
 
 const EMPTY_NAFL: NaflEntry = { completed: false, types: [], rakat: 2 };
 
-// Salat is dated by the TRACKING day (utils/trackingDay.ts: Fajr by default,
-// midnight or Maghrib by choice), so Isha prayed at 1 AM belongs to the day
-// before. Every call passes its own date; there is no civil-date fallback.
+// Salat is dated by the PRAYER date (utils/salatDay.ts), whatever the day setting says,
+// so Isha prayed at 1 AM belongs to the day before. Every call passes its own date;
+// there is no civil-date fallback.
 
 export function useSalatLog(date: string) {
   const user = useAuthStore((s) => s.user);
@@ -371,7 +371,7 @@ export function useSalatLog(date: string) {
     queryKey: ['salat', 'log', resolvedDate],
     queryFn: async () => {
       const { data } = await api.get<{ ok: boolean; log: SalatLog }>(
-        `/api/salat?date=${resolvedDate}&today=${getTrackingDay()}`
+        `/api/salat?date=${resolvedDate}&${salatDayQuery()}`
       );
       return data.log;
     },
@@ -551,7 +551,7 @@ export function useSalatDebt() {
     queryKey: ['salat', 'debt'],
     queryFn: async () => {
       const { data } = await api.get<SalatDebt & { ok: boolean }>(
-        `/api/salat/debt?today=${getTrackingDay()}`
+        `/api/salat/debt?${salatDayQuery()}`
       );
       return data;
     },
@@ -646,7 +646,7 @@ export function useResetSalatDebt() {
  * refuses a `today` that is not today, so a past month is never sent as `today`. */
 export function useSalatDebtHistory(days = 30, until?: string) {
   const user = useAuthStore((s) => s.user);
-  const today = getTrackingDay();
+  const today = salatToday();
   return useQuery({
     queryKey: ['salat', 'debtHistory', days, until ?? today],
     queryFn: async () => {
@@ -709,8 +709,8 @@ export interface JourneyPhase {
 
 export function useSalatJourney(today?: string) {
   const user = useAuthStore((s) => s.user);
-  // Phases are cut at the reset dates, which are tracking days.
-  const todayParam = today ?? getTrackingDay();
+  // Phases are cut at the reset dates, which are the app's own days.
+  const todayParam = today ?? salatToday();
   return useQuery({
     queryKey: ['salat', 'journey', todayParam],
     queryFn: async () => {
@@ -726,15 +726,12 @@ export function useSalatJourney(today?: string) {
 
 export function useSalatAnalytics(days = 30, todayOverride?: string, until?: string) {
   const user = useAuthStore((s) => s.user);
-  // The missed-prayer rollover sweep (ensureCaughtUp) this endpoint triggers
-  // must use the Fajr-tracking day, not a civil-midnight date, so Isha prayed
-  // after midnight isn't swept into "missed" before its window truly closes.
-  const todayParam = todayOverride ?? getTrackingDay();
+  const span = salatWindow(todayOverride, until);
   return useQuery({
-    queryKey: ['salat', 'analytics', days, todayParam, ...(until ? [until] : [])],
+    queryKey: ['salat', 'analytics', days, ...span.key],
     queryFn: async () => {
       const { data } = await api.get<SalatAnalytics & { ok: boolean }>(
-        `/api/salat/analytics?days=${days}&today=${todayParam}${until ? `&until=${until}` : ''}`
+        `/api/salat/analytics?days=${days}&${span.query}`
       );
       return data;
     },
@@ -755,7 +752,7 @@ export interface BounceBack {
  * marks alone (never the time a button was tapped). */
 export function useSalatBounceBack() {
   const user = useAuthStore((s) => s.user);
-  const today = getTrackingDay();
+  const today = salatOpenDay(); // only finished days are read
   return useQuery({
     queryKey: ['salat', 'bounce-back', today],
     queryFn: async () => {

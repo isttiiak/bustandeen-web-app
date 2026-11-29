@@ -32,6 +32,7 @@ import {
   jamPartner,
 } from '../../utils/musafir.js';
 import { isRamadanNow, todayStr } from './salatParts.js';
+import { salatOpenDay } from '../../utils/salatDay.js';
 
 // Audit P4-1: the Salat tracker's state, queries and derived values, moved verbatim
 // from pages/SalatTracker.tsx. The page calls this first, then useSalatNaflDebt,
@@ -47,7 +48,7 @@ export function useSalatTrackerState() {
   const dateFromUrl = searchParams.get('date');
   const [selectedDate, setSelectedDate] = useState(() => {
     if (dateFromUrl && /^\d{4}-\d{2}-\d{2}$/.test(dateFromUrl)) return dateFromUrl;
-    return todayStr(); // Fajr-boundary tracking day
+    return todayStr(); // the prayer date
   });
   const [expandedPrayer, setExpandedPrayer] = useState<PrayerId | null>(null);
   const [showGuestDialog, setShowGuestDialog] = useState(false);
@@ -73,7 +74,7 @@ export function useSalatTrackerState() {
   };
   // A past civil day whose prayers were never logged reads as "missed" (derived
   // on read — no DB writes, consistent with the app's lazy-expiry approach).
-  const isPastDay = selectedDate < todayStr();
+  const isPastDay = selectedDate < salatOpenDay();
 
   // Start date: the day tracking began (or was reset after deletion).
   // Prevents users from adding entries before this date after a data wipe.
@@ -153,7 +154,7 @@ export function useSalatTrackerState() {
   const updateNafl = useUpdateNafl();
 
   // Weekly summary strip + calendar data (90-day window always fetched).
-  // Pass the Fajr-boundary tracking day so the 7-day strip matches the tracker.
+  // Pass the tracker's own day so the 7-day strip matches it.
   const { data: weekAnalytics } = useSalatAnalytics(7, todayStr());
   const weekDays = weekAnalytics?.last7Days ?? [];
   // Build a lookup from calendarData for the month calendar (90 days).

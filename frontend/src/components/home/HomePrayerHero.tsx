@@ -16,7 +16,7 @@ import { formatTime, PRAYER_META, translateSalatName } from '../../utils/prayerT
 import { formatLocaleDate, formatLocaleNumber } from '../../utils/localeDate.js';
 import { formatHijriDate, getHijriToday } from '../../utils/islamicCalendar.js';
 import { useExcusedPrayers } from '../../hooks/useCycle.js';
-import { getTrackingDay } from '../../utils/trackingDay.js';
+import { salatToday } from '../../utils/salatDay.js';
 import type { HomeState } from './useHomeData.js';
 
 /** The prayer arch links to /prayer-times as a stretched link: an overlay
@@ -62,7 +62,7 @@ function ArchNow() {
 export function HomePrayerHero({ home }: { home: HomeState }) {
   const { t } = useTranslation();
   // Prayers a Rayhanah episode excuses today (it started or ended today)
-  const endDayExcused = useExcusedPrayers(getTrackingDay());
+  const endDayExcused = useExcusedPrayers(salatToday());
   const {
     prayerWidgetData,
     prayerNow,

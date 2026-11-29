@@ -12,6 +12,7 @@ import { useAnalytics } from '../../hooks/useAnalytics.js';
 import { useQuranSummary } from '../../hooks/useQuran.js';
 import { getRamadanWindow, nightFastDate } from '../../utils/ramadan.js';
 import { getTrackingDay } from '../../utils/trackingDay.js';
+import { salatToday } from '../../utils/salatDay.js';
 import { calcPrayerTimes, calcPrayerTimesForDay } from '../../utils/prayerTimes.js';
 import { addDaysYmd, placeYmd } from '../../utils/placeClock.js';
 import { celebrateFast } from '../../utils/celebrate.js';
@@ -26,6 +27,8 @@ export function useRamadanPage() {
   // Open to guests (U10): the first save asks to sign in.
   const gate = useSignInGate('ramadan');
   const today = getTrackingDay();
+  // The prayers' row: not the day setting (utils/salatDay.ts).
+  const prayerDay = salatToday();
   const window_ = useMemo(() => getRamadanWindow(), []);
 
   const { data: history } = useFastingHistory(90, true);
@@ -170,7 +173,7 @@ export function useRamadanPage() {
 
   // Live numbers for the worship strip, pulled from the trackers the user
   // already fills in — nothing new to log, just nothing to go hunting for.
-  const { data: salatLog } = useSalatLog(today);
+  const { data: salatLog } = useSalatLog(prayerDay);
   const { data: zikrAnalytics } = useAnalytics(1);
   const { data: quranSummary } = useQuranSummary();
 
@@ -265,6 +268,7 @@ export function useRamadanPage() {
   return {
     gate,
     today,
+    prayerDay,
     window_,
     logsByDate,
     isExcused,

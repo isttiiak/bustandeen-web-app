@@ -2,6 +2,26 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.194.4 - Isha after midnight is never missed early - 2026-11-29
+
+Prayers are stored by prayer date, whatever the day setting says (time audit, claim c). Maghrib mode keeps its rows until its own fix.
+
+### Fixed
+
+- **Midnight mode and no saved place:** an open Isha was counted as missed, with kaza, from midnight; marking it done then showed a repaid kaza. The missed-prayer sweep and the analytics now wait for the next Fajr at the saved place. Without a place, yesterday stays open until noon on the phone.
+- **Midnight mode, Home and the tracker at 00:30:** the evening's row is shown and Isha can be marked. Rayhanah and Musafir days follow the same row.
+- **Dhikr after Isha:** a credit given before midnight is no longer taken from the next counter day when it is un-tapped after midnight.
+
+### Added
+
+- `utils/dayModel.ts` (prayer date, open prayer date, counter day) and `utils/salatDay.ts`, tested in all three modes.
+- Optional `openDay` on the salat reads: the earliest day still open. A client that sends only `today` is swept as before.
+
+### Changed
+
+- The day setting no longer lists prayers (en + bn text).
+- Tests that encoded the old rule: `todayTimeline.test.ts` (midnight mode could not mark from Home before Fajr, because prayers followed the setting), `salatDay.test.ts`, `salatAnalyticsToday.test.ts`, `salatSettingsScreen.test.ts` (salat dates had to come from `getTrackingDay`).
+
 ## v5.194.3 - Past months open again in Salat analytics - 2026-11-29
 
 ### Fixed

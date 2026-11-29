@@ -320,12 +320,15 @@ export async function getSalatAnalytics(
   trackingStart?: string,
   /** Last day of a past window (a past month); never later than today. Its last day
    * is a finished day, unlike today. */
-  until?: string
+  until?: string,
+  /** The earliest day still open (see sweepDay in the controller): only days before it
+   * can be missed. */
+  openDay?: string
 ): Promise<SalatAnalyticsResult> {
   const realToday = clientToday ?? todayDateString();
-  const pastWindow = !!until && until < realToday;
+  const openFrom = openDay && openDay < realToday ? openDay : realToday;
   // The window's end: every "today" below is this day.
-  const today = pastWindow ? until : realToday;
+  const today = until && until < realToday ? until : realToday;
   // The heatmap is a fixed at-most-a-year view even when the stats window is
   // "all time" (thousands of days), so its cells and log fetch stay bounded.
   const calendarDays = Math.min(365, Math.max(days, 90));
@@ -407,7 +410,7 @@ export async function getSalatAnalytics(
   for (let i = 0; i < effectiveDays; i++) {
     const dateStr = shiftDateStr(statsCutoff, i);
     if (excused.has(dateStr)) continue;
-    const isPast = dateStr < realToday;
+    const isPast = dateStr < openFrom;
     const log = logMap.get(dateStr);
 
     const weekday = new Date(dateStr + 'T12:00:00').getDay();
@@ -517,8 +520,12 @@ export async function getSalatAnalytics(
 
   let currentStreak = 0;
   // Only a day still in progress may be unfinished without ending the streak.
-  let cursor =
-    pastWindow || excused.has(today) || isAllDone(today) ? today : shiftDateStr(today, -1);
+  const streakStart = (done: (date: string) => boolean): string => {
+    let from = today;
+    while (from >= openFrom && !excused.has(from) && !done(from)) from = shiftDateStr(from, -1);
+    return from;
+  };
+  let cursor = streakStart(isAllDone);
   while (cursor >= statsCutoff) {
     if (excused.has(cursor)) {
       cursor = shiftDateStr(cursor, -1);
@@ -548,10 +555,7 @@ export async function getSalatAnalytics(
       if (pRun > pBest) pBest = pRun;
     }
     let pCurrent = 0;
-    let pCursor =
-      pastWindow || excused.has(today) || isPrayerDone(pid, today)
-        ? today
-        : shiftDateStr(today, -1);
+    let pCursor = streakStart((date) => isPrayerDone(pid, date));
     while (pCursor >= statsCutoff) {
       if (excused.has(pCursor)) {
         pCursor = shiftDateStr(pCursor, -1);

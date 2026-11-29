@@ -156,6 +156,13 @@ describe('dhikr-credit bookkeeping', () => {
     expect(wasDhikrCredited('2026-03-13', 'fajr', 'tasbeeh')).toBe(true);
   });
 
+  it('a credit is taken back only from the counter day it was added to', () => {
+    // Isha's tasbih at 23:50, un-tapped at 00:10 in midnight mode: same prayer date.
+    setDhikrCredited('2026-03-12', 'isha', 'tasbeeh', true, '2026-03-12');
+    expect(wasDhikrCredited('2026-03-12', 'isha', 'tasbeeh', '2026-03-12')).toBe(true);
+    expect(wasDhikrCredited('2026-03-12', 'isha', 'tasbeeh', '2026-03-13')).toBe(false);
+  });
+
   it('a corrupt record reads as nothing credited', () => {
     store.setItem('bustandeen_salat_dhikr_credited', '{bad');
     expect(wasDhikrCredited('2026-03-12', 'fajr', 'tasbeeh')).toBe(false);

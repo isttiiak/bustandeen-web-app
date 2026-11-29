@@ -13,7 +13,7 @@ import { translateReference } from '../utils/localeReference.js';
 import { formatLocaleDate, formatLocaleNumber } from '../utils/localeDate.js';
 import { celebrateSmall } from '../utils/celebrate.js';
 import { DisclosureLabel } from './salat/salatParts.js';
-import { getTrackingDay } from '../utils/trackingDay.js';
+import { salatToday } from '../utils/salatDay.js';
 import { PrayerGlyph, DuaHandsIcon } from './icons/IslamicIcons.js';
 import {
   ArrowTopRightOnSquareIcon,
@@ -88,7 +88,7 @@ export default function TravelKazaCard() {
     const key = `${prayer}:${missedDate}`;
     setPaying(key);
     adjust.mutate(
-      { prayer, delta: -1, date: getTrackingDay(), missedDate },
+      { prayer, delta: -1, date: salatToday(), missedDate },
       {
         onSuccess: () => {
           celebrateSmall();

@@ -81,8 +81,8 @@ describe('Salat settings', () => {
 });
 
 // "Start fresh" stores its date as User.salatResetDate, which analytics and the
-// journey compare against the tracking day (CLAUDE.md "Salat today"). A civil
-// date is a day ahead between midnight and Fajr and hid the still-open day.
+// journey compare against the prayer date. A civil date is a day ahead between
+// midnight and Fajr and hid the still-open day.
 const hooks =
   Object.values(
     import.meta.glob<string>('../hooks/useSalatLog.ts', {
@@ -95,11 +95,11 @@ const hooks =
 describe('Salat reset date', () => {
   const body = stripComments(code);
 
-  it('both resets send the tracking day through their hooks', () => {
+  it('both resets send the app’s own day through their hooks', () => {
     // Stats reset (U7): the shared Fresh start row, whose hook sends the tracking day.
     expect(body).toMatch(/<FreshStart areas=\{\['salat'\]\} \/>/);
     expect(stripComments(statsHook)).toMatch(/today: getTrackingDay\(\)/);
-    expect(body).toMatch(/resetDebt\.mutate\(\s*\{\s*today: getTrackingDay\(\)\s*\}/);
+    expect(body).toMatch(/resetDebt\.mutate\(\s*\{\s*today: salatToday\(\)\s*\}/);
   });
 
   it('builds no civil date and posts nothing directly', () => {
@@ -107,8 +107,8 @@ describe('Salat reset date', () => {
     expect(body).not.toMatch(/api\.post|\/api\/salat\/reset/);
   });
 
-  it('the journey defaults to the tracking day too', () => {
+  it('the journey defaults to the prayer date too', () => {
     const journey = hooks.slice(hooks.indexOf('export function useSalatJourney'));
-    expect(journey.slice(0, journey.indexOf('useQuery'))).toContain('getTrackingDay()');
+    expect(journey.slice(0, journey.indexOf('useQuery'))).toContain('salatToday()');
   });
 });

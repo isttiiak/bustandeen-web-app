@@ -11,11 +11,10 @@
 //   - 'maghrib'  — the Hijri/Islamic calendar day, which starts at sunset,
 //                  not midnight: before today's Maghrib is still "yesterday".
 //
-// Every "today" the app sends to the server (zikr buckets, salat/quran/
-// social date strings) must come from getTrackingDay() — never from raw
-// new Date() / getTodayLocal(). Fasting and the salat kaza-debt HISTORY view
-// deliberately do NOT use this (see their own localTodayStr()) — a fast is
-// dawn-to-sunset of a fixed calendar date regardless of this preference.
+// This is the COUNTER day (dayModel.ts): zikr, Quran, adhkar, hifz and Noor send it
+// as "today". Prayers do not use it since the time audit (2026-11-29): they are stored
+// by prayer date, whatever this setting says (utils/salatDay.ts). Nor does fasting: a
+// fast is dawn-to-sunset of a fixed calendar date (its own localTodayStr()).
 //
 // Fallback: 'fajr'/'maghrib' need coordinates. Users who haven't set a
 // location (localStorage `bustandeen_location`) keep the civil-midnight boundary
@@ -24,18 +23,15 @@
 // The day is the saved PLACE's day (far-zone fix, 2026-10-12): with Dhaka saved
 // and the phone on London time, the day still starts at Fajr in Dhaka and is
 // named by Dhaka's calendar (see utils/placeClock.ts).
-import { calcPrayerTimes, calcPrayerTimesForDay } from './prayerTimes.js';
-import { addDaysYmd, placeNoonTs, placeYmd, readSavedPlace } from './placeClock.js';
+import { calcPrayerTimes } from './prayerTimes.js';
+import { addDaysYmd, placeNoonTs, readSavedPlace } from './placeClock.js';
+import { counterDay, type DayStartMode } from './dayModel.js';
 
-export type DayStartMode = 'fajr' | 'midnight' | 'maghrib';
+export type { DayStartMode };
 
 const DAY_START_MODE_KEY = 'bustandeen_day_start_mode';
 
 const readLocation = readSavedPlace;
-
-function toYMD(d: Date): string {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
 
 export function getDayStartMode(): DayStartMode {
   try {
@@ -89,28 +85,7 @@ export function getMaghribTime(date: Date = new Date()): Date | null {
  * Without a saved location there is no place: the phone's civil date.
  */
 export function getTrackingDay(now: Date = new Date()): string {
-  const loc = readLocation();
-  if (!loc) return toYMD(now);
-  const mode = getDayStartMode();
-  try {
-    const today = placeYmd(loc.latitude, loc.longitude, now);
-    if (mode === 'midnight') return today;
-    const key = mode === 'maghrib' ? 'maghrib' : 'fajr';
-    // Checked by instants, not by clock dates, so it holds wherever the
-    // phone's clock is set. Tomorrow first: far north in summer the next
-    // day's Fajr can come before midnight on the place's clock.
-    for (const n of [1, 0]) {
-      const day = addDaysYmd(today, n);
-      const boundary = calcPrayerTimesForDay(loc.latitude, loc.longitude, day)[key];
-      // No such time (polar day/night): keep the calendar date.
-      if (Number.isNaN(boundary.getTime())) return today;
-      if (boundary <= now) return day;
-    }
-    // Before today's boundary: still yesterday's tracking day.
-    return addDaysYmd(today, -1);
-  } catch {
-    return toYMD(now);
-  }
+  return counterDay(getDayStartMode(), now);
 }
 
 /**

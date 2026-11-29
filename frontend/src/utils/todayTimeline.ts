@@ -85,10 +85,9 @@ export function buildTimeline(
  * purpose (Istiak: current prayer only); anything unusual goes to the Salat
  * page, which owns qaṣr, jamʿ, kaza and Miss:
  *  - not already Done/Kaza, and not in Rayhanah days or Musafir mode;
- *  - the prayer must belong to the tracking day being written: in `fajr` mode
- *    always; in `midnight` mode only from Fajr on (before Fajr the current
- *    ʿIshāʾ belongs to yesterday's log); in `maghrib` mode never (Maghrib and
- *    ʿIshāʾ there belong to the next tracking day).
+ *  - the prayer must belong to the row being written: prayers are stored by prayer
+ *    date (utils/salatDay.ts), so always, except in `maghrib` mode (Maghrib and
+ *    ʿIshāʾ there still belong to the next row).
  */
 export function canMarkFromHome(opts: {
   status: TimelineStatus;
@@ -98,12 +97,10 @@ export function canMarkFromHome(opts: {
   excused: boolean;
   travelling: boolean;
 }): boolean {
-  const { status, times, now, dayStartMode, excused, travelling } = opts;
+  const { status, dayStartMode, excused, travelling } = opts;
   if (status === 'completed' || status === 'kaza') return false;
   if (excused || travelling) return false;
-  if (dayStartMode === 'fajr') return true;
-  if (dayStartMode === 'midnight') return now >= times.fajr;
-  return false;
+  return dayStartMode !== 'maghrib';
 }
 
 /**
@@ -125,12 +122,11 @@ const KAZA_AFTER: Record<Exclude<TimelinePrayer, 'isha'>, keyof PrayerTimesResul
  * Whether Home offers the one-tap "Kaza" for a prayer: its time is over on
  * the tracking day being shown and it is still pending or Miss. Never for
  * ʿIshāʾ (an unmarked ʿIshāʾ becomes Miss at the day boundary and goes into
- * kaza debt, as before). Same tracking-day rules as canMarkFromHome: not in
- * Rayhanah days or Musafir mode (qaṣr and jamʿ stay on the Salat page), not
- * in `maghrib` mode, and in `midnight` mode only from Fajr on.
+ * kaza debt, as before). Same rules as canMarkFromHome: not in Rayhanah days or
+ * Musafir mode (qaṣr and jamʿ stay on the Salat page), not in `maghrib` mode.
  *
- * `times` are today's civil times. In `fajr` mode before today's Fajr, the
- * tracking day is yesterday, whose Fajr to Maghrib are all over.
+ * `times` are today's civil times. Before today's Fajr the row is yesterday's, whose
+ * Fajr to Maghrib are all over.
  */
 export function canKazaFromHome(opts: {
   prayer: TimelinePrayer;
@@ -145,6 +141,6 @@ export function canKazaFromHome(opts: {
   if (prayer === 'isha') return false;
   if (status !== 'pending' && status !== 'missed') return false;
   if (!canMarkFromHome(opts)) return false;
-  if (opts.dayStartMode === 'fajr' && now < times.fajr) return true;
+  if (now < times.fajr) return true;
   return now >= times[KAZA_AFTER[prayer]];
 }
