@@ -7,7 +7,7 @@ import { NUDGE_MESSAGE_MAX, nudgeFailure, useSendNudge } from '../../hooks/useSo
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { Sheet, SheetHeader } from './friendsParts.js';
 
-/** Compose a nudge to a quiet friend: an optional short message, then send. */
+/** Compose a nudge to a friend: an optional short message, then send. */
 export function NudgeSheet({
   friend,
   onClose,

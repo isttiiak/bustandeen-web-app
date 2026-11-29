@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { requireAdminAuth, requireServant } from '../middleware/auth.js';
+import { requireAdminAuth, requireDomain } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 import {
   referenceCheckIdSchema,
@@ -10,8 +10,9 @@ import * as referenceCheckController from '../controllers/referenceCheck.control
 const router = Router();
 
 // A mark tells the public that a reference was checked by a person or a
-// scholar, so only the Servant sets it. Every save and clear is audit-logged.
-router.use(requireAdminAuth, requireServant);
+// scholar. The Servant and the 'general' Ansar set it (the sadaqah Ansar stays
+// out). Every save and clear is audit-logged with who did it.
+router.use(requireAdminAuth, requireDomain('general'));
 
 router.get('/checks', referenceCheckController.listAdminHandler);
 router.put('/checks', validate(saveReferenceCheckSchema), referenceCheckController.saveHandler);

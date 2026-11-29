@@ -70,7 +70,7 @@ export function CircleRow({
   /** All time tab: this person's all-time Noor (absent: not shared) */
   allTime?: number;
   allTimeLoading: boolean;
-  /** Opens the nudge sheet for a quiet friend. Absent in demo mode. */
+  /** Opens the nudge sheet for a friend. Absent in demo mode. */
   onNudge?: (f: FriendStats) => void;
 }) {
   const { t } = useTranslation();
@@ -166,7 +166,7 @@ export function CircleRow({
             <p className="text-[11px] mt-0.5 text-white/70">{t('friends.consistencyOnly')}</p>
           )}
         </div>
-        {/* A friend with no active day this week can be nudged, once a day */}
+        {/* Any friend can be nudged, once a day */}
         {f.canNudge && onNudge && !f.isMe && (
           <button
             type="button"

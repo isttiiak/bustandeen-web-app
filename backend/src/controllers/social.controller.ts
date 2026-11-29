@@ -163,14 +163,8 @@ export const setPrivacy = async (
 export const sendNudge = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const friendUid = req.params['friendUid'] as string;
-    const body = req.body as { message?: string; today?: string; timezoneOffset?: number };
-    const result = await nudgeService.sendNudge(
-      req.user.uid,
-      friendUid,
-      body.message,
-      body.today,
-      body.timezoneOffset
-    );
+    const body = req.body as { message?: string };
+    const result = await nudgeService.sendNudge(req.user.uid, friendUid, body.message);
     if (result.ok) {
       res.json(result);
       return;

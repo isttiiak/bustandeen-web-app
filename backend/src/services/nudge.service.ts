@@ -1,9 +1,7 @@
 import mongoose from 'mongoose';
 import Nudge, { NUDGE_MESSAGE_MAX } from '../models/Nudge.js';
 import User from '../models/User.js';
-import { getNoorSummary } from './noor.service.js';
 import { getOrCreateProfile, visibleFriendPrivacy, publicPicture } from './social.service.js';
-import { DEFAULT_TIMEZONE_OFFSET, getTodayString } from '../utils/timezone-flexible.js';
 import { NUDGE_COOLDOWN_MS } from './nudgeStore.service.js';
 
 /** A cap on how many people one person nudges a day (one nudge per friend per day). */
@@ -46,33 +44,25 @@ function cleanNudgeMessage(raw: unknown): string {
 }
 
 /**
- * Is this friend quiet from where the sender stands? The same picture the
- * circle shows: a friend the sender can see (not hidden) with no active day
- * this week. Secret areas do not count, exactly as in the circle.
+ * Can the sender nudge this person? Any friend the sender can see in their
+ * circle (not hidden, not blocked), however active they are: a friend who is
+ * doing less than usual is the very one worth a gentle word, and the sender
+ * judges that, not a rule. The once-a-day and ten-a-day limits still apply.
  */
-async function isFriendQuiet(
-  viewerUid: string,
-  friendUid: string,
-  today: string
-): Promise<boolean> {
+async function isNudgeableFriend(viewerUid: string, friendUid: string): Promise<boolean> {
   const profile = await getOrCreateProfile(viewerUid);
   if (!profile.friends.includes(friendUid) || profile.blocked.includes(friendUid)) return false;
-  const privacy = (await visibleFriendPrivacy([friendUid])).get(friendUid);
-  if (!privacy) return false; // hidden: not in anyone's circle, so not nudgeable
-  const noor = await getNoorSummary(friendUid, today, privacy.secret);
-  return noor.weekPast.activeDays + (noor.today.base > 0 ? 1 : 0) === 0;
+  // Hidden friends are in nobody's circle, so they cannot be nudged either.
+  return (await visibleFriendPrivacy([friendUid])).has(friendUid);
 }
 
 export async function sendNudge(
   fromUid: string,
   toUid: string,
-  rawMessage: unknown,
-  today?: string,
-  timezoneOffset: number = DEFAULT_TIMEZONE_OFFSET
+  rawMessage: unknown
 ): Promise<SendNudgeResult> {
   if (fromUid === toUid) return { ok: false, reason: 'unavailable' };
-  const end = today ?? getTodayString(timezoneOffset);
-  if (!(await isFriendQuiet(fromUid, toUid, end))) return { ok: false, reason: 'unavailable' };
+  if (!(await isNudgeableFriend(fromUid, toUid))) return { ok: false, reason: 'unavailable' };
 
   const now = new Date();
   const cutoff = new Date(now.getTime() - NUDGE_COOLDOWN_MS);

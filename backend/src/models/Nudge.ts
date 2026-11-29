@@ -1,9 +1,8 @@
 import mongoose, { Schema } from 'mongoose';
 
 /**
- * One nudge: a friend's gentle "come back to the journey" to someone who has
- * been quiet. Every nudge is its own record so the recipient can keep a history
- * and delete entries from it.
+ * One nudge: a friend's gentle "come back to the journey". Every nudge is its
+ * own record so the recipient can keep a history and delete entries from it.
  *
  * - The recipient deleting an entry only HIDES it (`hiddenAt`): the sender's
  *   one-a-day limit still counts it, so deleting history cannot be used to be

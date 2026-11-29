@@ -138,9 +138,9 @@ export default function AdminRoutes() {
         path="/admin/references"
         element={
           <AdminProtected>
-            <ServantProtected>
+            <GeneralDomainProtected>
               <AdminReferences />
-            </ServantProtected>
+            </GeneralDomainProtected>
           </AdminProtected>
         }
       />

@@ -2,6 +2,13 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.194.2 - Nudge any friend, Ansar can mark references - 2026-11-29
+
+### Changed
+
+- **Friend nudge:** the "no active day this week" rule is gone. Any friend visible in your circle can be nudged, once a day (ten a day in all), however active they are; you judge when a friend needs a kind word. Hidden and blocked friends still cannot be nudged. `canNudge` is now set on every friend's row. The send request no longer needs `today` / `timezoneOffset` (older app versions may still send them; they are ignored). Privacy section on nudges (en + bn) updated to match.
+- **Reference checks:** the general Ansar can now list, set and clear manual reference checks, like the Servant (`requireDomain('general')`, as for moon sighting). The sadaqah Ansar stays out. Every change is still audit-logged with who made it. A "Reference checks" link shows in the general Ansar's admin menu.
+
 ## v5.194.1 - A fuller privacy page (WEB-01) - 2026-11-28
 
 Text-only: no behaviour change. Answers the privacy review (`C2`, items A1 to A12) with the parts that are true today.

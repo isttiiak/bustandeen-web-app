@@ -59,16 +59,17 @@ describe('Friend nudges', () => {
     expect((await request(app).get('/api/social/nudges')).status).toBe(401);
   });
 
-  test('only a quiet friend is marked nudgeable in the circle', async () => {
+  test('every friend is marked nudgeable in the circle, active or not, but not yourself', async () => {
     const res = await summary('sender');
     const row = (uid) => res.body.circle.find((f) => f.uid === uid);
     expect(row('quiet').canNudge).toBe(true);
-    expect(row('busy').canNudge).toBeUndefined();
+    expect(row('busy').canNudge).toBe(true);
     expect(row('sender').canNudge).toBeUndefined();
+    expect(row('stranger')).toBeUndefined();
   });
 
-  test('cannot nudge a stranger, yourself or a friend who has been active', async () => {
-    for (const to of ['stranger', 'sender', 'busy']) {
+  test('cannot nudge a stranger or yourself', async () => {
+    for (const to of ['stranger', 'sender']) {
       const res = await nudge('sender', to);
       expect(res.status).toBe(400);
       expect(res.body).toEqual({ ok: false, reason: 'unavailable' });
@@ -164,6 +165,16 @@ describe('Friend nudges', () => {
   test('history needs auth', async () => {
     expect((await request(app).get('/api/social/nudges/history')).status).toBe(401);
     expect((await request(app).delete('/api/social/nudges/history')).status).toBe(401);
+  });
+
+  test('a friend who has been active can be nudged too', async () => {
+    const res = await nudge('sender', 'busy', { message: 'Keep going' });
+    expect(res.status).toBe(200);
+    const mine = await as('busy', request(app).get('/api/social/nudges'));
+    expect(mine.body.nudges).toHaveLength(1);
+    expect(mine.body.nudges[0]).toMatchObject({ fromUid: 'sender', message: 'Keep going' });
+    const again = await nudge('sender', 'busy');
+    expect(again.status).toBe(429);
   });
 
   test('a friend who leaves the circle takes the nudges with them', async () => {
