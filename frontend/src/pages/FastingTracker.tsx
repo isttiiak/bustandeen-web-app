@@ -54,7 +54,6 @@ import {
   DayCaution,
 } from '../utils/fastingRules.js';
 import { calcPrayerTimesForDay, formatTime } from '../utils/prayerTimes.js';
-import { getHijriToday } from '../utils/islamicCalendar.js';
 import { formatLocaleDate } from '../utils/localeDate.js';
 import { translateReference } from '../utils/localeReference.js';
 import MusafirBanner from '../components/MusafirBanner.js';
@@ -88,9 +87,9 @@ export default function FastingTracker() {
 
   const today = localTodayStr();
   const tomorrow = offsetDate(today, 1);
-  // The viewed day stays on the civil "today" regardless of Maghrib — only
-  // the Hijri label/ruling banner are Maghrib-aware (see getHijriToday()
-  // below). Auto-jumping the whole page to tomorrow the moment Maghrib
+  // The viewed day stays on the civil "today" regardless of Maghrib, and so does
+  // its Hijri label and ruling: after Maghrib the Hijri date has moved on, but the
+  // fast is still that date's (Arafah's fast is not Eid's). Auto-jumping the whole page to tomorrow the moment Maghrib
   // passed made today's already-completed fast disappear from view; the
   // "I intend to fast tomorrow" action still lets a user opt into tomorrow
   // manually.
@@ -98,11 +97,7 @@ export default function FastingTracker() {
   const isFuture = selectedDate > today;
 
   const dateObj = useMemo(() => new Date(selectedDate + 'T12:00:00'), [selectedDate]);
-  const isToday = selectedDate === today;
-  const ruling = useMemo(
-    () => getDayRuling(dateObj, isToday ? getHijriToday() : undefined),
-    [dateObj, isToday]
-  );
+  const ruling = useMemo(() => getDayRuling(dateObj), [dateObj]);
 
   const { data: log } = useFastingLog(selectedDate);
   const { data: summary } = useFastingSummary();

@@ -11,7 +11,7 @@ import { useSalatLog } from '../../hooks/useSalatLog.js';
 import { useAnalytics } from '../../hooks/useAnalytics.js';
 import { useQuranSummary } from '../../hooks/useQuran.js';
 import { getRamadanWindow, nightFastDate } from '../../utils/ramadan.js';
-import { getTrackingDay } from '../../utils/trackingDay.js';
+import { fastDate } from '../../utils/dayModel.js';
 import { salatToday } from '../../utils/salatDay.js';
 import { calcPrayerTimes, calcPrayerTimesForDay } from '../../utils/prayerTimes.js';
 import { addDaysYmd, placeYmd } from '../../utils/placeClock.js';
@@ -26,10 +26,12 @@ export function useRamadanPage() {
   const { t } = useTranslation();
   // Open to guests (U10): the first save asks to sign in.
   const gate = useSignInGate('ramadan');
-  const today = getTrackingDay();
+  // A fast is a civil date at the place: suhoor at 04:00 is today's fast.
+  const today = fastDate();
   // The prayers' row: not the day setting (utils/salatDay.ts).
   const prayerDay = salatToday();
-  const window_ = useMemo(() => getRamadanWindow(), []);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- recalculated when the date changes: getRamadanWindow reads it itself
+  const window_ = useMemo(() => getRamadanWindow(), [today]);
 
   const { data: history } = useFastingHistory(90, true);
   const { data: cycleSummary } = useCycleSummary();
@@ -55,6 +57,8 @@ export function useRamadanPage() {
     return false;
   };
   const excusedToday = isExcused(today);
+  // The prayers' row can still be yesterday's (before Fajr).
+  const salatExcused = isExcused(prayerDay);
 
   const ASHRA = ASHRA_META.map((a) => ({
     ...a,
@@ -107,7 +111,7 @@ export function useRamadanPage() {
   /** Whose night it is now (R10): a Ramadan night belongs to the fast that
    * follows it, so after Maghrib it is tomorrow's fast (the 21st night begins
    * at iftar of the 20th fast). `isNight`: between Maghrib and Fajr. Without
-   * a location, the tracking day. Recomputed once a minute. */
+   * a location, the calendar date. Recomputed once a minute. */
   const nowMinute = Math.floor(nowTs / 60_000);
   const night = useMemo(() => {
     try {
@@ -273,6 +277,7 @@ export function useRamadanPage() {
     logsByDate,
     isExcused,
     excusedToday,
+    salatExcused,
     ASHRA,
     todayLog,
     fastedCount,

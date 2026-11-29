@@ -2,7 +2,7 @@
 // the user's ±1 day moon-sighting adjustment), consistent with every other
 // hijri-dependent feature (CLAUDE.md convention).
 import { getHijriDate, type HijriDaySource } from './islamicCalendar.js';
-import { getTrackingDay } from './trackingDay.js';
+import { fastDate } from './dayModel.js';
 
 interface RamadanDayInfo {
   /** Gregorian local date string YYYY-MM-DD */
@@ -35,7 +35,7 @@ function ymd(d: Date): string {
  * Scans day-by-day — bounded to ~400 iterations, instant in practice.
  */
 export function getRamadanWindow(): RamadanWindow {
-  const todayStr = getTrackingDay();
+  const todayStr = fastDate();
   const cursor = new Date(todayStr + 'T12:00:00');
 
   const h = getHijriDate(cursor);

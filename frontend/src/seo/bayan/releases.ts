@@ -21,6 +21,28 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.194.5',
+    date: '2026-11-29',
+    text: {
+      en: {
+        title: 'Ramadan and fasting dates',
+        fixed: [
+          'The Ramadan page saves your fast on the right date, including at suhoor, in every day setting.',
+          'After Maghrib, the Fasting page still shows the ruling of the fast you kept today, not of tomorrow.',
+          'Tarawih appears from the first night of Ramadan and not on Eid night.',
+        ],
+      },
+      bn: {
+        title: 'রমজান ও রোযার তারিখ',
+        fixed: [
+          'রমজান পাতা এখন সেহরির সময়সহ দিনের সব সেটিংয়ে আপনার রোযা সঠিক তারিখে সংরক্ষণ করে।',
+          'মাগরিবের পর রোযার পাতায় এখন আজকের রোযার বিধানই দেখা যায়, আগামীকালের নয়।',
+          'তারাবীহ রমজানের প্রথম রাত থেকে দেখা যায়, ঈদের রাতে নয়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.194.4',
     date: '2026-11-29',
     text: {

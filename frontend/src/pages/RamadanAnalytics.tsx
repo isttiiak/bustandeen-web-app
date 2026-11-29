@@ -25,7 +25,7 @@ import { useAuthStore } from '../store/useAuthStore.js';
 import { useFastingHistory } from '../hooks/useFasting.js';
 import { useCycleSummary } from '../hooks/useCycle.js';
 import { getRamadanWindow } from '../utils/ramadan.js';
-import { getTrackingDay } from '../utils/trackingDay.js';
+import { fastDate } from '../utils/dayModel.js';
 
 /**
  * Ramadan analytics — how the month actually went, not a scoreboard.
@@ -90,8 +90,9 @@ function Stat({
 export default function RamadanAnalytics() {
   const { t, i18n } = useTranslation();
   const user = useAuthStore((s) => s.user);
-  const today = getTrackingDay();
-  const window_ = useMemo(() => getRamadanWindow(), []);
+  const today = fastDate();
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- recalculated when the date changes: getRamadanWindow reads it itself
+  const window_ = useMemo(() => getRamadanWindow(), [today]);
   const { data: history } = useFastingHistory(400, true);
   const { data: cycleSummary } = useCycleSummary();
 
