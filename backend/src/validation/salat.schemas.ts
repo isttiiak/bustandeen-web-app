@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { clientToday } from './clientDay.js';
+import { clientToday, replayedClientToday } from './clientDay.js';
 
 /**
  * The last day of the window shown, when it is a past month. Any date: it only picks
@@ -137,6 +137,25 @@ export const resetSalatSchema = z.object({
         (s) => !s.includes('.') && !s.startsWith('$'),
         'Note may not contain "." or start with "$"'
       )
+      .optional(),
+  }),
+});
+
+export const getTahajjudSchema = z.object({
+  query: z.object({ night: replayedClientToday }),
+  body: z.object({}).optional(),
+});
+
+export const setTahajjudSchema = z.object({
+  body: z.object({
+    /** The night, named after the daylight that follows it. May be queued offline. */
+    night: replayedClientToday,
+    done: z.boolean(),
+    rakat: z.number().int().min(2).max(200).default(2),
+    at: z.string().datetime().optional(),
+    date: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/)
       .optional(),
   }),
 });

@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import AnimatedBackground from '../components/AnimatedBackground.js';
 import RamadanSheetCard from '../components/RamadanSheetCard.js';
+import SalatTahajjudCard from '../components/salat/SalatTahajjudCard.js';
 import RamadanSalatCard from '../components/RamadanSalatCard.js';
 import DaifExplainer from '../components/DaifExplainer.js';
 import TabNav from '../components/TabNav.js';
@@ -81,6 +82,8 @@ export default function RamadanTracker() {
           onToggleTarawih={nightDay ? toggleTarawih : undefined}
           canSave={gate.canSave}
         />
+
+        <SalatTahajjudCard selectedDate={prayerDay} isToday canSave={gate.canSave} />
 
         {/* Laylat al-Qadr focus */}
         {inLastTen && <RamadanLastTen nightNo={nightNo} tonightOdd={tonightOdd} />}

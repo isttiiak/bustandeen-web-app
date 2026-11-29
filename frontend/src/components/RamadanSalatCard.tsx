@@ -8,7 +8,6 @@ import {
   useUpdatePrayer,
   useUpdateNafl,
   NAFL_TYPE_META,
-  SELECTABLE_NAFL_TYPES,
   type PrayerId,
   type PrayerStatus,
   type NaflType,
@@ -37,6 +36,7 @@ import {
 } from '@heroicons/react/24/outline';
 import { CrescentIcon, MosqueIcon, PrayerGlyph, TasbihIcon } from './icons/IslamicIcons.js';
 import { CARD, SECTION_TITLE } from './bustanStyles.js';
+import { naflChoices } from './salat/salatParts.js';
 
 /**
  * The salat tracker, inlined into /ramadan.
@@ -457,7 +457,7 @@ export default function RamadanSalatCard({
                   className="mt-2.5 space-y-2.5"
                 >
                   <div className="flex flex-wrap gap-1.5">
-                    {SELECTABLE_NAFL_TYPES.map((nt) => {
+                    {naflChoices(nafl.types).map((nt) => {
                       const on = (nafl.types ?? []).includes(nt.id);
                       return (
                         <button

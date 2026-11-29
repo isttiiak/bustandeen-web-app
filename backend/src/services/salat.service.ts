@@ -474,7 +474,7 @@ export async function getSalatAnalytics(
         }
       }
     }
-    if (log.nafl?.completed) naflDays++;
+    if (log.nafl?.completed || log.tahajjud) naflDays++;
 
     // Jumu'ah — Friday's Dhuhr, prayed specifically at the mosque.
     if (new Date(dateStr + 'T12:00:00').getDay() === 5) {

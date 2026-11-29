@@ -61,11 +61,21 @@ export interface INaflEntry {
   completedAt?: Date;
 }
 
+/** Tahajjud of the night BEFORE this row's date (the night is named after the daylight
+ * that follows it), whatever hour it was prayed. Older marks are in `nafl.types`. */
+export interface ITahajjudEntry {
+  rakat: number;
+  /** The moment, and its real date at the place: only when marked that night. */
+  at?: Date;
+  date?: string;
+}
+
 export interface ISalatLog extends Document {
   userId: string;
   date: string;
   prayers: Record<PrayerId, IPrayerEntry>;
   nafl: INaflEntry;
+  tahajjud?: ITahajjudEntry;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -96,6 +106,15 @@ const naflEntrySchema = new Schema<INaflEntry>(
   { _id: false }
 );
 
+const tahajjudSchema = new Schema<ITahajjudEntry>(
+  {
+    rakat: { type: Number, required: true, min: 2, max: 200 },
+    at: { type: Date },
+    date: { type: String },
+  },
+  { _id: false }
+);
+
 const defaultEntry = (): IPrayerEntry => ({ status: 'pending' });
 const defaultNafl = (): INaflEntry => ({ completed: false, types: [], rakat: 2 });
 
@@ -111,6 +130,7 @@ const salatLogSchema = new Schema<ISalatLog>(
       isha: { type: prayerEntrySchema, default: defaultEntry },
     },
     nafl: { type: naflEntrySchema, default: defaultNafl },
+    tahajjud: { type: tahajjudSchema, default: undefined },
   },
   { timestamps: true }
 );

@@ -24,7 +24,7 @@ import { clearOutboxStuck, notifyOutboxStuck } from './outboxStatus.js';
 
 const STORAGE_KEY = 'bustandeen_sync_outbox';
 
-type SyncTracker = 'fasting' | 'quran' | 'cycle' | 'adhkar' | 'zikr';
+type SyncTracker = 'salat' | 'fasting' | 'quran' | 'cycle' | 'adhkar' | 'zikr';
 type Method = 'post' | 'put' | 'patch' | 'delete';
 
 export interface SyncOp {
@@ -177,6 +177,7 @@ export async function sendOrQueue<T = unknown>(op: NewSyncOp): Promise<T> {
 }
 
 const QUERY_ROOTS: Record<SyncTracker, string[][]> = {
+  salat: [['salat']],
   fasting: [['fasting']],
   quran: [['quran']],
   cycle: [['cycle']],

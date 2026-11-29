@@ -1187,7 +1187,8 @@ test('salat: nafl off and on, a type chosen, its rakah changed, then removed', a
   await press(page, 'Fewer rakʿah');
   await expectBaseline(page, 'salat.nafl-duha-rakat');
   expectText(await outbox(page), 'salat.nafl-duha-more.outbox'); // +2 -2: back to 4
-  await press(page, /^Tahajjud/);
+  // Tahajjud is not in this list: it has its own card, by night.
+  await press(page, /^Ishraq/);
   expectText(await outbox(page), 'salat.nafl-two-types.outbox');
   await press(page, /^Duha \(Chasht\)/);
   await expectBaseline(page, 'salat.nafl-duha-removed');

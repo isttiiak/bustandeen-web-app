@@ -20,6 +20,7 @@ import {
 } from '../components/salat/salatParts.js';
 import SalatLegend from '../components/salat/SalatLegend.js';
 import SalatKazaDebtCard from '../components/salat/SalatKazaDebtCard.js';
+import SalatTahajjudCard from '../components/salat/SalatTahajjudCard.js';
 import SalatNaflCard from '../components/salat/SalatNaflCard.js';
 import SignInSheet from '../components/SignInSheet.js';
 import SalatMonthCalendar from '../components/salat/SalatMonthCalendar.js';
@@ -449,6 +450,16 @@ export default function SalatTracker() {
                   })}
                 </div>
               )}
+
+              {/* Tahajjud, by night: Tonight's card from Isha to Fajr */}
+              <SalatTahajjudCard
+                selectedDate={selectedDate}
+                isToday={isToday}
+                canSave={() => {
+                  if (!user) setShowGuestDialog(true);
+                  return !!user;
+                }}
+              />
 
               {/* Nafl Prayer card — tile-grid redesign */}
               <SalatNaflCard

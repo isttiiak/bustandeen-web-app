@@ -435,6 +435,21 @@
             <svg aria-hidden="true" class="inline w-3.5 h-3.5 mr-1 -mt-0.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
              <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">
             "Ṣaḥīḥ al-Bukhārī 998"
+       <section aria-labelledby="id5" class="rounded-card border overflow-hidden shadow-elev-1 bg-brand-deep border-brand-border" data-testid="tahajjud-card">
+        <p class="px-3.5 pt-3 text-[11px] font-bold uppercase tracking-wide text-brand-info">
+         "Tonight · Friday, Oct 16"
+        <div class="p-3.5 pt-2 flex items-center gap-3">
+         <span class="w-10 h-10 shrink-0 rounded-full border flex items-center justify-center border-brand-border text-white/70">
+          <svg aria-hidden="true" class="w-5 h-5" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
+           <path d="<48:d4b5bdae>">
+           <path d="<57:113b21ba>">
+         <div class="flex-1 min-w-0">
+          <h2 class="text-white font-bold text-sm leading-tight" id="id5">
+           "Tahajjud"
+          <p class="text-white/70 text-xs mt-0.5 leading-snug">
+           "One night counts once"
+         <button aria-pressed="false" class="min-h-[44px] inline-flex items-center gap-1 px-3 rounded-control text-xs font-bold border transition-colors bg-brand-deep border-brand-border text-white/75 hover:border-brand-info/50 hover:text-white" type="button">
+          "Mark done"
        <div class="rounded-card border overflow-hidden shadow-elev-1 hover:shadow-hover transition-[border-color,box-shadow] bg-brand-info/[0.07] border-brand-info/40" style="opacity: 1; transform: none">
         <div class="p-3.5 flex items-center gap-3">
          <div class="flex items-center gap-3 flex-1 min-w-0">

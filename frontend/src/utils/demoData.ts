@@ -839,6 +839,7 @@ function buildHifzQueue() {
 // page), kept in memory for this page view so a "Yes" survives the refetch.
 const demoFastingLogs = new Map<string, Record<string, unknown>>();
 const demoTarawih = new Set<string>();
+const demoTahajjud = new Map<string, Record<string, unknown>>();
 const demoAdhkarDays = new Map<string, { date: string; morning: boolean; evening: boolean }>();
 const queryDate = (url: string) => new URL(url, 'http://demo.local').searchParams.get('date');
 
@@ -900,6 +901,21 @@ export function getDemoResponse(
   gender = 'male',
   body?: unknown
 ): unknown {
+  if (url.includes('/api/salat/tahajjud')) {
+    const b = (typeof body === 'string' ? JSON.parse(body) : body) as {
+      night?: string;
+      done?: boolean;
+      rakat?: number;
+    } | null;
+    if (method === 'put') {
+      if (b?.night && b.done) demoTahajjud.set(b.night, { ...b });
+      else if (b?.night) demoTahajjud.delete(b.night);
+      return { ok: true };
+    }
+    const entry = demoTahajjud.get(queryParam(url, 'night') ?? '') ?? null;
+    const nights = demoTahajjud.size;
+    return { ok: true, entry, nights, currentStreak: entry ? 1 : 0, bestStreak: nights ? 1 : 0 };
+  }
   if (url.includes('/api/fasting/tarawih')) {
     if (method === 'put') {
       const b = (typeof body === 'string' ? JSON.parse(body) : body) as {
