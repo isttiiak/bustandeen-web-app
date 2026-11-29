@@ -134,7 +134,11 @@ export async function adjustDebt(
   // guessing (audit M19: it took the unit of a real miss on the same day) — see
   // KazaUnit's own doc comment. Missed again after it was paid: owed again.
   if (actualDelta === 1 && ownDate && date) {
-    await KazaUnit.updateOne({ userId, prayer, missedDate: date }, OWED_AGAIN, { upsert: true });
+    await KazaUnit.updateOne(
+      { userId, prayer: { $eq: prayer }, missedDate: { $eq: String(date) } },
+      OWED_AGAIN,
+      { upsert: true }
+    );
   } else if (actualDelta === -1) {
     await resolveKazaUnit(userId, prayer, ownDate ? date : missedDate);
   }
@@ -191,12 +195,17 @@ async function resolveKazaUnit(userId: string, prayer: PrayerId, date?: string):
   const exact =
     date &&
     (await KazaUnit.findOneAndUpdate(
-      { userId, prayer, missedDate: { $eq: date }, status: 'owed' },
+      {
+        userId,
+        prayer: { $eq: prayer },
+        missedDate: { $eq: String(date) },
+        status: 'owed',
+      },
       { $set: { status: 'paid', paidAt: new Date() } }
     ));
   if (exact) return;
   await KazaUnit.findOneAndUpdate(
-    { userId, prayer, status: 'owed' },
+    { userId, prayer: { $eq: prayer }, status: 'owed' },
     { $set: { status: 'paid', paidAt: new Date() } },
     { sort: { missedDate: 1 } }
   );
