@@ -134,13 +134,13 @@ describe('getTrackingDay', () => {
       expect(getTrackingDay(at(2028, 3, 1, 2, 0))).toBe('2028-02-29');
     });
 
-    it('maghrib mode: before Maghrib is yesterday, from Maghrib it is today', () => {
+    it('maghrib mode (Hijri day): before Maghrib is today, from Maghrib it is the next date', () => {
       setDayStartModeLocal('maghrib');
       const maghrib = getMaghribTime(at(2026, 3, 15, 12))!;
-      expect(getTrackingDay(at(2026, 3, 15, 12))).toBe('2026-03-14');
-      expect(getTrackingDay(plusMin(maghrib, -1))).toBe('2026-03-14');
-      expect(getTrackingDay(maghrib)).toBe('2026-03-15');
-      expect(getTrackingDay(at(2026, 3, 15, 23, 0))).toBe('2026-03-15');
+      expect(getTrackingDay(at(2026, 3, 15, 12))).toBe('2026-03-15');
+      expect(getTrackingDay(plusMin(maghrib, -1))).toBe('2026-03-15');
+      expect(getTrackingDay(maghrib)).toBe('2026-03-16');
+      expect(getTrackingDay(at(2026, 3, 15, 23, 0))).toBe('2026-03-16');
     });
 
     it('midnight mode ignores prayer times', () => {
@@ -173,11 +173,11 @@ describe('getTrackingDayMiddayTsDaysBack (Log missed counts)', () => {
   it('counts back from the TRACKING day, not the civil date', () => {
     store.setItem('bustandeen_location', DHAKA);
     setDayStartModeLocal('maghrib');
-    // 15:00 on the 15th, before Maghrib: tracking day is the 14th.
-    const now = at(2026, 3, 15, 15, 0);
-    expect(getTrackingDayMiddayTsDaysBack(0, now)).toBe(at(2026, 3, 14, 12).getTime());
-    expect(getTrackingDayMiddayTsDaysBack(1, now)).toBe(at(2026, 3, 13, 12).getTime());
-    expect(getTrackingDayMiddayTsDaysBack(2, now)).toBe(at(2026, 3, 12, 12).getTime());
+    // 20:00 on the 15th, after Maghrib: the tracking day is the 16th.
+    const now = at(2026, 3, 15, 20, 0);
+    expect(getTrackingDayMiddayTsDaysBack(0, now)).toBe(at(2026, 3, 16, 12).getTime());
+    expect(getTrackingDayMiddayTsDaysBack(1, now)).toBe(at(2026, 3, 15, 12).getTime());
+    expect(getTrackingDayMiddayTsDaysBack(2, now)).toBe(at(2026, 3, 14, 12).getTime());
   });
 
   it('fajr mode before dawn: 2 back is three civil days ago', () => {
@@ -189,11 +189,11 @@ describe('getTrackingDayMiddayTsDaysBack (Log missed counts)', () => {
   it('stays inside the 4-day server window in the worst case', () => {
     // Server (zikr.schemas.ts TS_MAX_AGE_MS) refuses ts older than 4 x 24h.
     store.setItem('bustandeen_location', DHAKA);
-    setDayStartModeLocal('maghrib');
-    const maghrib = getMaghribTime(at(2026, 6, 21, 12))!;
-    const now = plusMin(maghrib, -1);
+    // The last minute before Fajr in Fajr mode lags the most (the Hijri day did, until it
+    // took the coming date).
+    setDayStartModeLocal('fajr');
+    const now = plusMin(getFajrTime(at(2026, 12, 21, 12))!, -1);
     expect(now.getTime() - getTrackingDayMiddayTsDaysBack(2, now)).toBeLessThan(4 * 86_400_000);
-    expect(now.getTime() - getTrackingDayMiddayTsDaysBack(2, now)).toBeGreaterThan(3 * 86_400_000);
   });
 });
 

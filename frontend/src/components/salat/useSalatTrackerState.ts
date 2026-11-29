@@ -73,10 +73,6 @@ export function useSalatTrackerState() {
       travelPrayer(partner)
     );
   };
-  // A past civil day whose prayers were never logged reads as "missed" (derived
-  // on read — no DB writes, consistent with the app's lazy-expiry approach).
-  const isPastDay = selectedDate < salatOpenDay();
-
   // Start date: the day tracking began (or was reset after deletion).
   // Prevents users from adding entries before this date after a data wipe.
   const salatStartDate = localStorage.getItem('bustandeen_salat_start_date') ?? null;
@@ -208,6 +204,9 @@ export function useSalatTrackerState() {
   // separate +/- steppers, so there's exactly one way to change a count.
   // "Reset" gives a demotivated user a clean slate without losing history.
   const { data: debt } = useSalatDebt();
+  // A past day whose prayers were never logged reads as "missed" (derived on read, no DB
+  // writes). Not a date the app asks to confirm: its prayers are still open.
+  const isPastDay = selectedDate < salatOpenDay() && !debt?.confirmDates?.includes(selectedDate);
   const setDebtExact = useSetSalatDebt();
   const [debtExpanded, setDebtExpanded] = useState(false);
   const [legendExpanded, setLegendExpanded] = useState(false);

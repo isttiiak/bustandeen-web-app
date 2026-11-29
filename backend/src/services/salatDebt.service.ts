@@ -10,6 +10,7 @@ import {
   getExcusedPrayersByDay,
   getPartialExcusedMap,
 } from './cycle.service.js';
+import { heldDates } from './prayerDateSwitch.service.js';
 import { latestPossibleToday } from '../validation/clientDay.js';
 import { runInTransactionRetryingDuplicates } from '../utils/transaction.js';
 
@@ -381,9 +382,10 @@ export async function restoreUncoveredDays(userId: string, today: string): Promi
 
   const sorted = [...remembered].sort();
   const stillExcused = await getExcusedDaySet(userId, sorted[0]!, sorted[sorted.length - 1]!);
+  const held = await heldDates(userId);
   let restored = 0;
   for (const day of sorted) {
-    if (stillExcused.has(day)) continue;
+    if (stillExcused.has(day) || held.has(day)) continue;
     // One transaction per day: the claim, the log and the debt land together,
     // so a failure leaves the day remembered for the next call instead of lost.
     const counted = await runInTransactionRetryingDuplicates(async () => {
@@ -457,9 +459,10 @@ export async function ensureCaughtUp(userId: string, today?: string): Promise<vo
   // day; a timeout between chunks keeps every finished chunk.
   const target = shiftDateStr(t, -1); // the last day to count
   let from = doc.lastAccrualDate;
+  const held = from < target ? await heldDates(userId) : new Set<string>();
   while (from < target) {
     const chunkEnd = minDate(shiftDateStr(from, SWEEP_CHUNK_DAYS), target);
-    const advanced = await sweepChunk(userId, from, chunkEnd);
+    const advanced = await sweepChunk(userId, from, chunkEnd, held);
     if (!advanced) return; // another request moved the cursor and does the rest
     from = chunkEnd;
   }
@@ -495,7 +498,13 @@ function minDate(a: string, b: string): string {
  * counting a day twice: they conflict on the debt document, the later one
  * reruns, finds the cursor moved and counts nothing.
  */
-async function sweepChunk(userId: string, from: string, to: string): Promise<boolean> {
+async function sweepChunk(
+  userId: string,
+  from: string,
+  to: string,
+  /** Dates that are not counted: the switch to prayer dates (prayerDateSwitch.service). */
+  held: Set<string>
+): Promise<boolean> {
   return runInTransactionRetryingDuplicates(async () => {
     const claimed = await SalatDebt.findOneAndUpdate(
       { userId, lastAccrualDate: from },
@@ -515,6 +524,7 @@ async function sweepChunk(userId: string, from: string, to: string): Promise<boo
     const dirtyLogs: typeof logs = [];
 
     for (let day = cursor; day < end; day = shiftDateStr(day, 1)) {
+      if (held.has(day)) continue;
       if (excusedDays.has(day)) continue; // rest day: nothing is owed, nothing is "missed"
       let log = logMap.get(day);
       let logChanged = false;

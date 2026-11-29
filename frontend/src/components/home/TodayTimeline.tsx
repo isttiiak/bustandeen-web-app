@@ -11,7 +11,7 @@ import {
   PRAYER_META,
   type PrayerTimesResult,
 } from '../../utils/prayerTimes.js';
-import { getDayStartMode, getTrackingDay } from '../../utils/trackingDay.js';
+import { getTrackingDay } from '../../utils/trackingDay.js';
 import { salatToday } from '../../utils/salatDay.js';
 import { celebrateAllPrayers, celebrateSmall } from '../../utils/celebrate.js';
 import { translateReference } from '../../utils/localeReference.js';
@@ -119,7 +119,6 @@ export default function TodayTimeline({
             status: row.status,
             times,
             now,
-            dayStartMode: getDayStartMode(),
             excused,
             travelling,
           };

@@ -4,7 +4,8 @@ import i18n from '../i18n.js';
 import api from '../lib/api.js';
 import { useAuthStore } from '../store/useAuthStore.js';
 import { getUserTimezoneOffset } from '../utils/timezone.js';
-import { getTrackingDay } from '../utils/trackingDay.js';
+import { salatToday } from '../utils/salatDay.js';
+import { getDayStartMode, getTrackingDay } from '../utils/trackingDay.js';
 
 export type Visibility = 'hidden' | 'streaks' | 'detail';
 export type SecretArea = 'salat' | 'zikr' | 'quran' | 'fasting';
@@ -79,8 +80,10 @@ export interface SocialSummary {
   pendingCount: number;
 }
 
+/** From Maghrib the Hijri day is already tomorrow's date, whose prayers have not begun: there
+ * Noor is read on the prayer date. Each area gets its own day in a later fix (audit M12). */
 function localTodayStr(): string {
-  return getTrackingDay();
+  return getDayStartMode() === 'maghrib' ? salatToday() : getTrackingDay();
 }
 
 export function useSocialSummary() {

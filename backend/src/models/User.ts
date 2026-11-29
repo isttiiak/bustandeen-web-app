@@ -68,11 +68,14 @@ export interface IUser extends Document {
    * country's moon-sighting record); false = Automatic. Absent on accounts
    * from before T4.1: read via hijriIsManual() (a non-zero offset was chosen). */
   hijriOffsetSet?: boolean;
-  /** How the user's daily tracking day begins for zikr/salat/quran (see
-   * frontend/src/utils/trackingDay.ts) — mirrored to localStorage for the
-   * offline-first client calc. Fasting and salat kaza-debt history always
-   * use civil midnight regardless of this setting. */
+  /** How the user's counter day begins for zikr/quran/adhkar/hifz (see
+   * frontend/src/utils/dayModel.ts) — mirrored to localStorage for the
+   * offline-first client calc. Prayers and fasts do not follow it. */
   dayStartMode: 'fajr' | 'midnight' | 'maghrib';
+  /** The prayer date from which someone of the old Maghrib mode stores prayers by prayer
+   * date; null = chose that mode later, so no old rows; absent = not known yet
+   * (services/prayerDateSwitch.service.ts). Never sent to clients. */
+  prayerDatesFrom?: string | null;
   /** Retired with Naseeh (2026-11-28): always false after migration 003. Kept only so old
    * clients and old backup files that still send it keep validating. */
   aiEnabled: boolean;
@@ -179,6 +182,7 @@ const userSchema = new Schema(
       enum: ['fajr', 'midnight', 'maghrib'],
       default: 'fajr',
     },
+    prayerDatesFrom: { type: String, default: undefined },
     aiEnabled: { type: Boolean, default: false },
     prefs: { type: Schema.Types.Mixed, default: {}, select: false },
     welcomeEmailSentAt: { type: Date, default: null },

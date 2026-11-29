@@ -105,7 +105,6 @@ describe('canMarkFromHome', () => {
     status: 'pending' as const,
     times: TIMES,
     now: at('16:00'),
-    dayStartMode: 'fajr' as const,
     excused: false,
     travelling: false,
   };
@@ -122,12 +121,9 @@ describe('canMarkFromHome', () => {
     expect(canMarkFromHome({ ...base, excused: true })).toBe(false);
     expect(canMarkFromHome({ ...base, travelling: true })).toBe(false);
   });
-  it('midnight mode: like fajr mode, the row is the prayer date, so ʿIshāʾ at 02:00 too', () => {
-    expect(canMarkFromHome({ ...base, dayStartMode: 'midnight', now: at('02:00') })).toBe(true);
-    expect(canMarkFromHome({ ...base, dayStartMode: 'midnight' })).toBe(true);
-  });
-  it('maghrib mode: never from Home', () => {
-    expect(canMarkFromHome({ ...base, dayStartMode: 'maghrib' })).toBe(false);
+  it('every day setting: the row is the prayer date, so ʿIshāʾ at 22:00 and at 02:00 too', () => {
+    expect(canMarkFromHome({ ...base, now: at('02:00') })).toBe(true);
+    expect(canMarkFromHome({ ...base, now: at('22:00') })).toBe(true);
   });
 });
 
@@ -137,7 +133,6 @@ describe('canKazaFromHome', () => {
     status: 'pending' as const,
     times: TIMES,
     now: at('16:00'),
-    dayStartMode: 'fajr' as const,
     excused: false,
     travelling: false,
   };
@@ -172,11 +167,5 @@ describe('canKazaFromHome', () => {
     for (const prayer of ['fajr', 'dhuhr', 'asr', 'maghrib'] as const) {
       expect(canKazaFromHome({ ...base, prayer, now: at('01:00') })).toBe(true);
     }
-  });
-  it('midnight mode: like fajr mode; maghrib mode: never', () => {
-    expect(canKazaFromHome({ ...base, dayStartMode: 'midnight', now: at('01:00') })).toBe(true);
-    expect(canKazaFromHome({ ...base, dayStartMode: 'midnight' })).toBe(true);
-    expect(canKazaFromHome({ ...base, dayStartMode: 'maghrib' })).toBe(false);
-    expect(canKazaFromHome({ ...base, dayStartMode: 'maghrib', now: at('17:00') })).toBe(false);
   });
 });

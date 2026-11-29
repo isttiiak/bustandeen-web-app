@@ -8,6 +8,10 @@ import { clientToday, replayedClientToday } from './clientDay.js';
  */
 const windowEnd = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
+/** Sent in the Hijri day mode by apps that store prayers by prayer date: the first one marks
+ * the switch (services/prayerDateSwitch.service.ts). Old apps of that mode do not send it. */
+const prayerDates = z.literal('1').optional();
+
 export const updatePrayerSchema = z.object({
   body: z.object({
     prayer: z.enum(['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']),
@@ -42,6 +46,7 @@ export const getSalatLogSchema = z.object({
     // and is the wrong "today" for the missed-prayer rollover sweep.
     today: clientToday.optional(),
     openDay: clientToday.optional(),
+    prayerDates,
   }),
   body: z.object({}).optional(),
 });
@@ -50,6 +55,7 @@ export const getSalatDebtSchema = z.object({
   query: z.object({
     today: clientToday.optional(),
     openDay: clientToday.optional(),
+    prayerDates,
   }),
   body: z.object({}).optional(),
 });
@@ -78,6 +84,7 @@ export const salatHistorySchema = z.object({
     // wrong "today" for part of every day in non-UTC timezones.
     today: clientToday.optional(),
     openDay: clientToday.optional(),
+    prayerDates,
     until: windowEnd.optional(),
   }),
   body: z.object({}).optional(),

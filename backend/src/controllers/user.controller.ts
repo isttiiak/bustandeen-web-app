@@ -55,6 +55,7 @@ export const updateUserHandler = async (
       country,
       hijriOffset,
       dayStartMode,
+      prayerDatesFrom,
       aiEnabled,
       onboarded,
     } = req.body as {
@@ -71,6 +72,7 @@ export const updateUserHandler = async (
       country?: string;
       hijriOffset?: number | null;
       dayStartMode?: 'fajr' | 'midnight' | 'maghrib';
+      prayerDatesFrom?: string;
       aiEnabled?: boolean;
       onboarded?: true;
     };
@@ -89,6 +91,7 @@ export const updateUserHandler = async (
       country,
       hijriOffset,
       dayStartMode,
+      prayerDatesFrom,
       aiEnabled,
       onboarded,
     });

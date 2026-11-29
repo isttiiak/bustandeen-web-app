@@ -21,6 +21,28 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.196.0',
+    date: '2026-11-29',
+    text: {
+      en: {
+        title: 'The Hijri day, put right',
+        fixed: [
+          "If you use the Hijri day, each prayer now stays on its own date, and Friday's Dhuhr is Jumu'ah again.",
+          'From Maghrib the Hijri day carries the coming date, the same as the Hijri date.',
+          'If you already used it, the app may ask you once to check the prayers of two dates. Nothing on them was counted as missed.',
+        ],
+      },
+      bn: {
+        title: 'হিজরি দিন ঠিক করা হলো',
+        fixed: [
+          'হিজরি দিন ব্যবহার করলে এখন প্রতিটি নামায তার নিজের তারিখে থাকে, আর শুক্রবারের যোহর আবার জুমুআ।',
+          'মাগরিব থেকে হিজরি দিন আসন্ন তারিখ বহন করে, হিজরি তারিখের মতোই।',
+          'আগে থেকে ব্যবহার করে থাকলে অ্যাপ একবার দুটি তারিখের নামায দেখে নিতে বলতে পারে। সেগুলোর কিছুই ছুটে যাওয়া হিসেবে গোনা হয়নি।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.195.0',
     date: '2026-11-29',
     text: {

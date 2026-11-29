@@ -181,7 +181,7 @@
             <p class="font-semibold text-sm">
              "Hijri day"
             <p class="text-xs text-white/70 mt-0.5 leading-snug">
-             "Islamic calendar day. Starts at sunset (Maghrib), not midnight"
+             "Starts at Maghrib and carries the Hijri date, so Thursday evening is already Friday's day"
            <button aria-label="More about Hijri day" class="absolute top-2 right-2 w-7 h-7 grid place-items-center rounded-full text-white/60 hover:text-brand-emerald hover:bg-brand-surface transition-colors">
             <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
              <path d="<152:ad11e729>" stroke-linecap="round" stroke-linejoin="round">
@@ -947,6 +947,6 @@
    <p class="text-white/85 text-sm leading-relaxed whitespace-pre-line">
     "Your tracking day flips at exactly 12:00 AM local time, the plain calendar-day boundary your phone's clock already uses. This is also what Fasting already tracks by, regardless of which option you pick here. No location needed: this works immediately on any device. Example: dhikr at 1:00 AM already counts toward the new day, even though you haven't slept yet."
    <p class="text-white/70 text-xs leading-relaxed mt-4 pt-4 border-t border-brand-border">
-    "Applies to your Zikr counter, adhkar and Quran reading: their daily reset, streaks and "today" follow whichever option you pick. Fasting always uses the plain calendar date, since a fast is dawn-to-sunset of one fixed date. Prayers keep their own date in the Fajr and Midnight options: Isha after midnight belongs to the evening it started, and nothing is counted as missed before the next Fajr. If you have not saved a place, yesterday's prayers stay open until noon."
+    "Applies to your Zikr counter, adhkar and Quran reading: their daily reset, streaks and "today" follow whichever option you pick. Fasting always uses the plain calendar date, since a fast is dawn-to-sunset of one fixed date. Prayers keep their own date whichever option you pick: Isha after midnight belongs to the evening it started, and nothing is counted as missed before the next Fajr. If you have not saved a place, yesterday's prayers stay open until noon."
    <button class="inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-white/80 hover:text-white bg-brand-deep border border-brand-border hover:border-brand-emerald/40 shadow-elev-1 transition-colors w-full mt-4">
     "Close"

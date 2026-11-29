@@ -58,7 +58,7 @@ import { formatLocaleDate } from '../utils/localeDate.js';
 import { translateReference } from '../utils/localeReference.js';
 import MusafirBanner from '../components/MusafirBanner.js';
 import { useMusafir } from '../utils/musafir.js';
-import { getTrackingDay } from '../utils/trackingDay.js';
+import { salatToday } from '../utils/salatDay.js';
 import {
   offsetDate,
   friendlyDate,
@@ -368,7 +368,7 @@ export default function FastingTracker() {
       <h1 className="sr-only">{t('fasting.title', 'Fasting Tracker')}</h1>
       <div className="p-4 sm:p-6 lg:p-8">
         <div className="max-w-xl mx-auto space-y-5">
-          {musafir && <MusafirBanner state={musafir} today={getTrackingDay()} variant="fasting" />}
+          {musafir && <MusafirBanner state={musafir} today={salatToday()} variant="fasting" />}
           {/* ── Tabs + calendar toggle ── */}
           <div className="flex items-center justify-between gap-2">
             <TabNav

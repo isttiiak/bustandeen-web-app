@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { clientToday } from './clientDay.js';
 import { AVATAR_IDS } from '../utils/avatars.js';
 
 export const linkGoogleSchema = z.object({
@@ -74,6 +75,8 @@ export const updateUserSchema = z.object({
     // null = Automatic: follow the country's moon-sighting record (T4.1)
     hijriOffset: z.number().int().min(-1).max(1).nullable().optional(),
     dayStartMode: z.enum(['fajr', 'midnight', 'maghrib']).optional(),
+    // The prayer date now, sent with a mode change by apps that store prayers by it.
+    prayerDatesFrom: clientToday.optional(),
     aiEnabled: z.boolean().optional(),
     onboarded: z.literal(true).optional(),
   }),

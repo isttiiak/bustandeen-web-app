@@ -11,7 +11,6 @@
 //    Maghrib. Scholars give later ends too; Istiak chose ʿIshāʾ.
 
 import type { PrayerTimesResult } from './prayerTimes.js';
-import type { DayStartMode } from './trackingDay.js';
 
 export const TIMELINE_PRAYERS = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'] as const;
 export type TimelinePrayer = (typeof TIMELINE_PRAYERS)[number];
@@ -85,22 +84,18 @@ export function buildTimeline(
  * purpose (Istiak: current prayer only); anything unusual goes to the Salat
  * page, which owns qaṣr, jamʿ, kaza and Miss:
  *  - not already Done/Kaza, and not in Rayhanah days or Musafir mode;
- *  - the prayer must belong to the row being written: prayers are stored by prayer
- *    date (utils/salatDay.ts), so always, except in `maghrib` mode (Maghrib and
- *    ʿIshāʾ there still belong to the next row).
+ *  - the row being written is the prayer date (utils/salatDay.ts) in every day setting.
  */
 export function canMarkFromHome(opts: {
   status: TimelineStatus;
   times: PrayerTimesResult;
   now: Date;
-  dayStartMode: DayStartMode;
   excused: boolean;
   travelling: boolean;
 }): boolean {
-  const { status, dayStartMode, excused, travelling } = opts;
+  const { status, excused, travelling } = opts;
   if (status === 'completed' || status === 'kaza') return false;
-  if (excused || travelling) return false;
-  return dayStartMode !== 'maghrib';
+  return !excused && !travelling;
 }
 
 /**
@@ -123,7 +118,7 @@ const KAZA_AFTER: Record<Exclude<TimelinePrayer, 'isha'>, keyof PrayerTimesResul
  * the tracking day being shown and it is still pending or Miss. Never for
  * ʿIshāʾ (an unmarked ʿIshāʾ becomes Miss at the day boundary and goes into
  * kaza debt, as before). Same rules as canMarkFromHome: not in Rayhanah days or
- * Musafir mode (qaṣr and jamʿ stay on the Salat page), not in `maghrib` mode.
+ * Musafir mode (qaṣr and jamʿ stay on the Salat page).
  *
  * `times` are today's civil times. Before today's Fajr the row is yesterday's, whose
  * Fajr to Maghrib are all over.
@@ -133,7 +128,6 @@ export function canKazaFromHome(opts: {
   status: TimelineStatus;
   times: PrayerTimesResult;
   now: Date;
-  dayStartMode: DayStartMode;
   excused: boolean;
   travelling: boolean;
 }): boolean {

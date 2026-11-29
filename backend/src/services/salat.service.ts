@@ -1,3 +1,4 @@
+import { heldDates } from './prayerDateSwitch.service.js';
 import SalatLog, {
   PRAYER_IDS,
   NAFL_TYPE_IDS,
@@ -363,6 +364,7 @@ export async function getSalatAnalytics(
   // Rest days (Rayhanah): salat is excused, so these days are neither missed nor
   // pending, do not count towards totals, and neither break nor extend a streak.
   const excused = await getExcusedDaySet(userId, statsCutoff, today);
+  const held = await heldDates(userId); // waiting to be confirmed, so not missed
   // The start and end day of a Rayhanah episode: only some prayers are excused. Those
   // prayers are not owed (neither done nor missed, left out of the totals) and count as
   // done for a full day and for the streaks (utils/cycleExcusal.ts).
@@ -410,7 +412,7 @@ export async function getSalatAnalytics(
   for (let i = 0; i < effectiveDays; i++) {
     const dateStr = shiftDateStr(statsCutoff, i);
     if (excused.has(dateStr)) continue;
-    const isPast = dateStr < openFrom;
+    const isPast = dateStr < openFrom && !held.has(dateStr);
     const log = logMap.get(dateStr);
 
     const weekday = new Date(dateStr + 'T12:00:00').getDay();

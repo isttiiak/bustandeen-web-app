@@ -8,7 +8,9 @@
 //  - fast date: fasting and Ramadan days. The civil date at the place.
 //  - night: tarawih and the odd nights. Named after the daylight that follows it, so it is
 //    the Islamic day: from Maghrib it carries the next date.
-//  - counter day: zikr, Quran, adhkar, hifz. The only day that follows the setting.
+//  - Islamic day: events, the Hijri date. From Maghrib (getIslamicDay).
+//  - counter day: zikr, Quran, adhkar, hifz. The only day that follows the setting:
+//    prayer date, midnight at the place, or the Islamic day ("Hijri day").
 //
 // Without a saved place there is no Fajr to ask, so days are the phone's civil dates.
 import { getIslamicDay } from './islamicCalendar.js';
@@ -18,19 +20,19 @@ import { addDaysYmd, deviceYmd, placeToday, placeYmd, readSavedPlace } from './p
 export type DayStartMode = 'fajr' | 'midnight' | 'maghrib';
 
 /**
- * The place's date of the latest `key` time that has begun. Checked by instants, not by
+ * The place's date of the latest Fajr that has begun. Checked by instants, not by
  * clock dates, so it holds wherever the phone's clock is set. Tomorrow first: far north
  * in summer the next day's Fajr can come before midnight on the place's clock. When the
  * place has no such time (polar day or night): its calendar date.
  */
-function dateOfLatest(key: 'fajr' | 'maghrib', now: Date): string {
+function dateOfLatestFajr(now: Date): string {
   const loc = readSavedPlace();
   if (!loc) return deviceYmd(now);
   try {
     const today = placeYmd(loc.latitude, loc.longitude, now);
     for (const n of [1, 0]) {
       const day = addDaysYmd(today, n);
-      const begins = calcPrayerTimesForDay(loc.latitude, loc.longitude, day)[key];
+      const begins = calcPrayerTimesForDay(loc.latitude, loc.longitude, day).fajr;
       if (Number.isNaN(begins.getTime())) return today;
       if (begins <= now) return day;
     }
@@ -42,7 +44,7 @@ function dateOfLatest(key: 'fajr' | 'maghrib', now: Date): string {
 
 /** The date the prayers of this moment belong to (see the top of the file). */
 export function prayerDate(now: Date = new Date()): string {
-  return dateOfLatest('fajr', now);
+  return dateOfLatestFajr(now);
 }
 
 /**
@@ -68,7 +70,8 @@ export function nightDate(now: Date = new Date()): string {
 
 /** The day zikr, Quran, adhkar and hifz are counted under, in the person's mode. */
 export function counterDay(mode: DayStartMode, now: Date = new Date()): string {
-  if (mode !== 'midnight') return dateOfLatest(mode, now);
+  if (mode === 'fajr') return dateOfLatestFajr(now);
+  if (mode === 'maghrib') return getIslamicDay(now);
   const loc = readSavedPlace();
   if (!loc) return deviceYmd(now);
   try {

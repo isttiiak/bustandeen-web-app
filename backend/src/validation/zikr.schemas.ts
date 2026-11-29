@@ -39,13 +39,15 @@ const amountField = z
 // "today" is still yesterday). Two days back from a Maghrib-mode afternoon
 // is noon three civil days ago, i.e. more than 72h, and was refused.
 const TS_MAX_AGE_MS = 4 * 24 * 60 * 60 * 1000;
+// The noon of the coming date: from Maghrib the Hijri day already carries it. Near the polar
+// night Maghrib can come before noon by the clock, so that noon is a little over 24h away.
+const TS_MAX_AHEAD_MS = 26 * 60 * 60 * 1000;
 const tsField = z
   .number()
   .optional()
   .refine(
     (ts) =>
-      ts === undefined ||
-      (ts > Date.now() - TS_MAX_AGE_MS && ts < Date.now() + 24 * 60 * 60 * 1000),
+      ts === undefined || (ts > Date.now() - TS_MAX_AGE_MS && ts < Date.now() + TS_MAX_AHEAD_MS),
     { message: 'ts out of allowed range (max 2 days back)' }
   );
 

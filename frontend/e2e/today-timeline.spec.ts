@@ -112,15 +112,13 @@ test('Kaza: not while ʿAṣr is still on, and not before Fajr for ʿIshāʾ', a
   await expect(page.getByRole('button', { name: /as Kaza/ })).toHaveCount(0);
 });
 
-test('Kaza: not in maghrib day-start mode (that day is the next one)', async ({ page }) => {
+test('Hijri day (maghrib): Home marks the prayer date, as in every day setting', async ({
+  page,
+}) => {
   await demoHomeAt(page, '2026-10-15T20:00:00+06:00', 'maghrib');
-  await expect(page.getByRole('button', { name: /as Kaza/ })).toHaveCount(0);
-});
-
-test('maghrib day-start mode: no Mark Done on Home, the Salat link stays', async ({ page }) => {
-  await demoHomeAt(page, '2026-10-15T20:00:00+06:00', 'maghrib');
+  await expect(page.getByRole('button', { name: /as Kaza/ })).toHaveCount(1);
   await expect(row(page, 'isha').getByRole('link', { name: 'Open Salat' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Mark Done' })).toHaveCount(0);
+  await expect(row(page, 'isha').getByRole('button', { name: 'Mark Done' })).toBeVisible();
 });
 
 test('arch prayer row: statuses as steps, opens Salat; stays when the timeline is off', async ({

@@ -2,6 +2,7 @@ import ZikrDaily from '../models/ZikrDaily.js';
 import ZikrGoal from '../models/ZikrGoal.js';
 import ZikrStreak, { IZikrStreak } from '../models/ZikrStreak.js';
 import { truncateToTimezone, DEFAULT_TIMEZONE_OFFSET } from '../utils/timezone-flexible.js';
+import { renamedDays } from './prayerDateSwitch.service.js';
 import { resetDateFor } from './statsReset.service.js';
 
 /**
@@ -73,10 +74,11 @@ export async function getStreakStatus(
   timezoneOffset: number = DEFAULT_TIMEZONE_OFFSET,
   todayStr?: string
 ): Promise<StreakStatus> {
-  const [goalDoc, doc, resetKey] = await Promise.all([
+  const [goalDoc, doc, resetKey, renamed] = await Promise.all([
     ZikrGoal.findOne({ userId }),
     ZikrStreak.findOne({ userId }),
     resetDateFor(userId, 'zikr'),
+    renamedDays(userId),
   ]);
   const goal = goalDoc?.dailyTarget ?? 100;
   const graceDays = goalDoc?.graceDays ?? 1;
@@ -124,6 +126,9 @@ export async function getStreakStatus(
     streak = Math.max(credit, streak);
   } else {
     let misses = 0;
+    // The Hijri day's new name skipped one date for people already in that mode: one extra
+    // grace day there, once (owner, 2026-11-29).
+    let renameGrace = renamed.size > 0;
     let cursor = yesterdayKey;
     for (let i = 0; i < 366; i++) {
       if (creditKey && cursor === creditKey) {
@@ -135,6 +140,8 @@ export async function getStreakStatus(
       if (met(cursor)) {
         streak++;
         misses = 0;
+      } else if (renameGrace && renamed.has(cursor)) {
+        renameGrace = false;
       } else {
         misses++;
         if (misses > graceDays) break; // exceeded the grace window → chain dead
