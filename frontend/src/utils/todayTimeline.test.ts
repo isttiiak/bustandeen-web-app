@@ -163,9 +163,10 @@ describe('canKazaFromHome', () => {
     expect(canKazaFromHome({ ...base, excused: true })).toBe(false);
     expect(canKazaFromHome({ ...base, travelling: true })).toBe(false);
   });
-  it('fajr mode before Fajr: yesterday’s Fajr to Maghrib are over', () => {
+  it('after midnight, before Fajr: the Fajr to Maghrib of the prayer date are over', () => {
+    const oneAm = new Date(at('01:00').getTime() + 86_400_000);
     for (const prayer of ['fajr', 'dhuhr', 'asr', 'maghrib'] as const) {
-      expect(canKazaFromHome({ ...base, prayer, now: at('01:00') })).toBe(true);
+      expect(canKazaFromHome({ ...base, prayer, now: oneAm })).toBe(true);
     }
   });
 });

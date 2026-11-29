@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router';
 import { useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
@@ -84,6 +84,22 @@ export function useSalatTrackerState() {
   useEffect(() => {
     const timer = setInterval(() => setMinuteNow(new Date()), 60_000);
     return () => clearInterval(timer);
+  }, []);
+
+  // Back on a screen that was left on "today" after the prayer date changed: follow it
+  // (audit M16). Not while it is on view: a prayer being marked must not jump away.
+  const openedOn = useRef(todayStr());
+  useEffect(() => {
+    const onReturn = () => {
+      const now = todayStr();
+      if (document.visibilityState !== 'visible' || now === openedOn.current) return;
+      const was = openedOn.current;
+      openedOn.current = now;
+      setSelectedDate((d) => (d === was ? now : d));
+      setMinuteNow(new Date());
+    };
+    document.addEventListener('visibilitychange', onReturn);
+    return () => document.removeEventListener('visibilitychange', onReturn);
   }, []);
 
   // Prayer times for current-prayer detection.

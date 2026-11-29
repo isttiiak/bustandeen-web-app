@@ -15,7 +15,7 @@
 // This is the COUNTER day (dayModel.ts): zikr, Quran, adhkar, hifz and Noor send it
 // as "today". Prayers do not use it since the time audit (2026-11-29): they are stored
 // by prayer date, whatever this setting says (utils/salatDay.ts). Nor does fasting: a
-// fast is dawn-to-sunset of a fixed calendar date (its own localTodayStr()).
+// fast is dawn-to-sunset of a fixed calendar date (dayModel.ts fastDate).
 //
 // Fallback: 'fajr'/'maghrib' need coordinates. Users who haven't set a
 // location (localStorage `bustandeen_location`) keep the civil-midnight boundary

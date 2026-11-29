@@ -15,7 +15,14 @@
 // Without a saved place there is no Fajr to ask, so days are the phone's civil dates.
 import { getIslamicDay } from './islamicCalendar.js';
 import { calcPrayerTimesForDay } from './prayerTimes.js';
-import { addDaysYmd, deviceYmd, placeToday, placeYmd, readSavedPlace } from './placeClock.js';
+import {
+  addDaysYmd,
+  deviceYmd,
+  placeMidnight,
+  placeToday,
+  placeYmd,
+  readSavedPlace,
+} from './placeClock.js';
 
 export type DayStartMode = 'fajr' | 'midnight' | 'maghrib';
 
@@ -79,4 +86,23 @@ export function counterDay(mode: DayStartMode, now: Date = new Date()): string {
   } catch {
     return deviceYmd(now);
   }
+}
+
+/** The first moment of the counter day `day`, and the first moment after it. */
+export function counterDayRange(mode: DayStartMode, day: string): { start: Date; end: Date } {
+  const begins = (ymd: string): Date => {
+    const loc = readSavedPlace();
+    if (!loc || mode === 'midnight') return placeMidnight(ymd);
+    const t =
+      mode === 'fajr'
+        ? calcPrayerTimesForDay(loc.latitude, loc.longitude, ymd).fajr
+        : calcPrayerTimesForDay(loc.latitude, loc.longitude, addDaysYmd(ymd, -1)).maghrib;
+    return Number.isNaN(t.getTime()) ? placeMidnight(ymd) : t;
+  };
+  const [start, end] = [begins(day), begins(addDaysYmd(day, 1))];
+  // Where the sun begins or stops setting, two such moments need not be a day apart
+  const hours = (end.getTime() - start.getTime()) / 3_600_000;
+  return hours > 0 && hours <= 36
+    ? { start, end }
+    : { start: placeMidnight(day), end: placeMidnight(addDaysYmd(day, 1)) };
 }

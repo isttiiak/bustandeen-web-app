@@ -121,33 +121,32 @@ export async function adjustDebt(
   /** Pay back this exact missed day's unit (a "made it up" tap on a listed
    * unit). The event still goes on `date` (today), since that is when the
    * prayer was actually made up. */
-  missedDate?: string
+  missedDate?: string,
+  /** `date` is the prayer's own date (its mark changed), not the day of a tap. */
+  ownDate = false
 ): Promise<SalatDebtSummary> {
   if (delta === 0) return getDebtReadOnly(userId);
   const { doc, actualDelta } = await applyOwedDelta(userId, prayer, delta);
   await logEvent(userId, prayer, actualDelta, date);
 
-  // Itemize only the single-unit, date-specific case (a specific day's log
-  // moving into/out of 'missed' — see updatePrayerStatus in salat.service.ts,
-  // the only caller that passes both). A bulk/multi-unit adjustment here has
-  // no single real date to attach, so it's left out of the itemized ledger
-  // entirely rather than guessing — see KazaUnit's own doc comment.
-  if (date) {
-    if (actualDelta === 1) {
-      await KazaUnit.updateOne(
-        { userId, prayer, missedDate: date },
-        { $setOnInsert: { status: 'owed' } },
-        { upsert: true }
-      );
-    } else if (actualDelta === -1) {
-      await resolveKazaUnit(userId, prayer, missedDate ?? date);
-    }
-  } else if (actualDelta === -1 && missedDate) {
-    await resolveKazaUnit(userId, prayer, missedDate);
+  // Itemize only a specific day's log moving into/out of 'missed'. A manual adjustment
+  // has no prayer date of its own, so it is left out of the itemized ledger rather than
+  // guessing (audit M19: it took the unit of a real miss on the same day) — see
+  // KazaUnit's own doc comment. Missed again after it was paid: owed again.
+  if (actualDelta === 1 && ownDate && date) {
+    await KazaUnit.updateOne(
+      { userId, prayer: { $eq: prayer }, missedDate: { $eq: String(date) } },
+      OWED_AGAIN,
+      { upsert: true }
+    );
+  } else if (actualDelta === -1) {
+    await resolveKazaUnit(userId, prayer, ownDate ? date : missedDate);
   }
 
   return toSummary(doc);
 }
+
+const OWED_AGAIN = { $set: { status: 'owed' as const }, $unset: { paidAt: '' as const } };
 
 export interface OwedKazaUnit {
   prayer: PrayerId;
@@ -192,14 +191,21 @@ export async function listOwedKazaUnits(userId: string, limit = 300): Promise<Ow
  * falling back to the oldest owed unit for this prayer (FIFO) for the
  * generic "pay back one" tap, which has no specific date to target.
  */
-async function resolveKazaUnit(userId: string, prayer: PrayerId, date: string): Promise<void> {
-  const exact = await KazaUnit.findOneAndUpdate(
-    { userId, prayer, missedDate: date, status: 'owed' },
-    { $set: { status: 'paid', paidAt: new Date() } }
-  );
+async function resolveKazaUnit(userId: string, prayer: PrayerId, date?: string): Promise<void> {
+  const exact =
+    date &&
+    (await KazaUnit.findOneAndUpdate(
+      {
+        userId,
+        prayer: { $eq: prayer },
+        missedDate: { $eq: String(date) },
+        status: 'owed',
+      },
+      { $set: { status: 'paid', paidAt: new Date() } }
+    ));
   if (exact) return;
   await KazaUnit.findOneAndUpdate(
-    { userId, prayer, status: 'owed' },
+    { userId, prayer: { $eq: prayer }, status: 'owed' },
     { $set: { status: 'paid', paidAt: new Date() } },
     { sort: { missedDate: 1 } }
   );
@@ -419,7 +425,7 @@ async function countMissedDay(userId: string, day: string): Promise<void> {
   if (!log) log = new SalatLog({ userId, date: day });
   for (const pid of pending) log.prayers[pid].status = 'missed';
   await log.save();
-  for (const pid of pending) await adjustDebt(userId, pid, 1, day);
+  for (const pid of pending) await adjustDebt(userId, pid, 1, day, undefined, true);
 }
 
 export async function ensureCaughtUp(userId: string, today?: string): Promise<void> {
@@ -565,13 +571,13 @@ async function sweepChunk(
       await SalatDebtEvent.insertMany(events);
       // Every event here has a genuine specific date (the day it swept into
       // 'missed') — the one caller where bulk itemization is exactly right.
-      // An upsert leaves a unit that already exists as it is, so nothing needs
-      // swallowing: a real failure now fails the chunk and shows.
+      // A unit paid before and missed again is owed again (audit M19). Nothing needs
+      // swallowing: a real failure fails the chunk and shows.
       await KazaUnit.bulkWrite(
         events.map((e) => ({
           updateOne: {
             filter: { userId: e.userId, prayer: e.prayer, missedDate: e.date },
-            update: { $setOnInsert: { status: 'owed' } },
+            update: OWED_AGAIN,
             upsert: true,
           },
         })),

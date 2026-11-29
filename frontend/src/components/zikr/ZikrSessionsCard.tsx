@@ -25,9 +25,7 @@ export function ZikrSessionsCard({
     if (!iso) return t('zikrAnalytics.sessions.manualLog', 'Logged');
     const at = new Date(iso);
     const time = formatLocaleTime(at, { hour: 'numeric', minute: '2-digit' });
-    const pad = (n: number) => String(n).padStart(2, '0');
-    const sameDay =
-      `${at.getFullYear()}-${pad(at.getMonth() + 1)}-${pad(at.getDate())}` === sessionsDate;
+    const sameDay = getTrackingDay(at) === sessionsDate;
     return sameDay
       ? t('zikrAnalytics.sessions.loggedAt', 'Logged at {{time}}', { time })
       : t('zikrAnalytics.sessions.loggedOn', 'Logged {{day}}, {{time}}', {

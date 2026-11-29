@@ -15,7 +15,7 @@ import { useQuranSummary } from '../../hooks/useQuran.js';
 import { getRamadanWindow, nightFastDate } from '../../utils/ramadan.js';
 import { fastDate } from '../../utils/dayModel.js';
 import { salatToday } from '../../utils/salatDay.js';
-import { calcPrayerTimes, calcPrayerTimesForDay } from '../../utils/prayerTimes.js';
+import { calcPrayerTimesForDay } from '../../utils/prayerTimes.js';
 import { addDaysYmd, placeYmd } from '../../utils/placeClock.js';
 import { celebrateFast } from '../../utils/celebrate.js';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
@@ -87,11 +87,11 @@ export function useRamadanPage() {
       const raw = localStorage.getItem('bustandeen_location');
       if (!raw) return null;
       const loc = JSON.parse(raw) as { latitude: number; longitude: number };
-      return calcPrayerTimes(loc.latitude, loc.longitude, new Date());
+      return calcPrayerTimesForDay(loc.latitude, loc.longitude, today);
     } catch {
       return null;
     }
-  }, []);
+  }, [today]);
 
   // Tomorrow's end of sehri, for the post-Maghrib rollover below. Recomputed
   // rather than reusing today's, because Fajr drifts a minute or two each day.
@@ -100,12 +100,11 @@ export function useRamadanPage() {
       const raw = localStorage.getItem('bustandeen_location');
       if (!raw) return null;
       const loc = JSON.parse(raw) as { latitude: number; longitude: number };
-      const tomorrow = addDaysYmd(placeYmd(loc.latitude, loc.longitude, new Date()), 1);
-      return calcPrayerTimesForDay(loc.latitude, loc.longitude, tomorrow).sehri;
+      return calcPrayerTimesForDay(loc.latitude, loc.longitude, addDaysYmd(today, 1)).sehri;
     } catch {
       return null;
     }
-  }, []);
+  }, [today]);
 
   // Ticks once a second only while the page is open — the countdown is the
   // number a fasting person keeps glancing at, so it has to move.

@@ -1,7 +1,8 @@
 import { useQuery, useMutation, useQueryClient, keepPreviousData } from '@tanstack/react-query';
 import api from '../lib/api.js';
 import { getUserTimezoneOffset } from '../utils/timezone.js';
-import { getTrackingDay } from '../utils/trackingDay.js';
+import { counterDayRange } from '../utils/dayModel.js';
+import { getDayStartMode, getTrackingDay } from '../utils/trackingDay.js';
 import { placeClockOffsetMin } from '../utils/placeClock.js';
 import { useAuthStore } from '../store/useAuthStore.js';
 import type {
@@ -50,11 +51,14 @@ export function useZikrTimeOfDay(days = 30) {
 export function useZikrSessions(dateStr: string) {
   const user = useAuthStore((s) => s.user);
   const timezoneOffset = getUserTimezoneOffset();
+  // The person's own day, like the counts (audit M20).
+  const range = counterDayRange(getDayStartMode(), dateStr || getTrackingDay());
+  const [start, end] = [range.start.getTime(), range.end.getTime()];
   return useQuery({
-    queryKey: ['zikr', 'sessions', dateStr, timezoneOffset],
+    queryKey: ['zikr', 'sessions', dateStr, start, end],
     queryFn: async () => {
       const res = await api.get<ZikrSessionsResponse>('/api/zikr/sessions', {
-        params: { date: dateStr, timezoneOffset },
+        params: { date: dateStr, timezoneOffset, start, end },
       });
       return res.data.sessions;
     },

@@ -49,13 +49,9 @@ export interface HifzQueue {
   nextNew: { surah: number; ayah: number } | null;
 }
 
-function localTodayStr(): string {
-  return getTrackingDay();
-}
-
 export function useHifzSummary() {
   const user = useAuthStore((s) => s.user);
-  const today = localTodayStr();
+  const today = getTrackingDay();
   return useQuery({
     queryKey: ['hifz', 'summary', today],
     queryFn: async () => {
@@ -71,7 +67,7 @@ export function useHifzSummary() {
 
 export function useHifzQueue() {
   const user = useAuthStore((s) => s.user);
-  const today = localTodayStr();
+  const today = getTrackingDay();
   return useQuery({
     queryKey: ['hifz', 'queue', today],
     queryFn: async () => {

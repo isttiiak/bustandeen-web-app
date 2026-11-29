@@ -42,7 +42,6 @@ import {
   useUpdateFastingProfile,
   useAddVow,
   useDeleteVow,
-  localTodayStr,
   UpsertFastingVars,
 } from '../hooks/useFasting.js';
 import {
@@ -75,6 +74,7 @@ import FastingProgressChips from '../components/fasting/FastingProgressChips.js'
 import FastingWeekStrip from '../components/fasting/FastingWeekStrip.js';
 import FastingMonthCalendar from '../components/fasting/FastingMonthCalendar.js';
 import RamadanQadaWarning from '../components/fasting/RamadanQadaWarning.js';
+import { fastDate } from '../utils/dayModel.js';
 
 // ─── component ────────────────────────────────────────────────────────────────
 
@@ -85,7 +85,7 @@ export default function FastingTracker() {
   const navigate = useNavigate();
   const { user } = useAuthStore();
 
-  const today = localTodayStr();
+  const today = fastDate();
   const tomorrow = offsetDate(today, 1);
   // The viewed day stays on the civil "today" regardless of Maghrib, and so does
   // its Hijri label and ruling: after Maghrib the Hijri date has moved on, but the

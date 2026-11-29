@@ -125,10 +125,21 @@ export const timeOfDaySchema = z.object({
 });
 
 export const sessionsSchema = z.object({
-  query: z.object({
-    date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-    timezoneOffset: z.coerce.number().min(-720).max(840).optional(),
-  }),
+  query: z
+    .object({
+      date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      timezoneOffset: z.coerce.number().min(-720).max(840).optional(),
+      // The moments the person's own day begins and ends (older apps: the civil day).
+      start: z.coerce.number().int().optional(),
+      end: z.coerce.number().int().optional(),
+    })
+    .refine(
+      ({ start, end }) =>
+        start === undefined
+          ? end === undefined
+          : end !== undefined && end > start && end - start <= 2 * DAY_MS,
+      { message: 'start and end must span one day' }
+    ),
 });
 
 export const addZikrTypeSchema = z.object({

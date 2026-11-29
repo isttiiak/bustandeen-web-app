@@ -212,8 +212,8 @@ export async function updatePrayerStatus(
     // a past day that was simply never logged does not silently add debt,
     // matching how missedCount in analytics already works.
     const isMissed = status === 'missed';
-    if (wasMissed && !isMissed) await salatDebtService.adjustDebt(userId, prayer, -1, d);
-    else if (!wasMissed && isMissed) await salatDebtService.adjustDebt(userId, prayer, 1, d);
+    if (wasMissed !== isMissed)
+      await salatDebtService.adjustDebt(userId, prayer, isMissed ? 1 : -1, d, undefined, true);
 
     return log;
   });

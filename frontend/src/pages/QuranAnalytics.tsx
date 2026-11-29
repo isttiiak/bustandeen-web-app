@@ -57,27 +57,27 @@ export default function QuranAnalytics() {
   const [showMonthPicker, setShowMonthPicker] = useState(false);
   const [pickerYear, setPickerYear] = useState(() => new Date().getFullYear());
 
-  const civilToday = getTrackingDay();
+  const counterToday = getTrackingDay();
 
   // The selected window as an explicit from/to (inclusive). A past month is
   // that whole month, the current month runs up to today, and "all time" starts
   // long before any account existed, since the server only returns days with
   // activity anyway.
   const { rangeFrom, rangeTo } = useMemo(() => {
-    if (rangePeriod === 'alltime') return { rangeFrom: '2000-01-01', rangeTo: civilToday };
+    if (rangePeriod === 'alltime') return { rangeFrom: '2000-01-01', rangeTo: counterToday };
     if (rangePeriod === 'last30')
-      return { rangeFrom: shiftDate(civilToday, -29), rangeTo: civilToday };
+      return { rangeFrom: shiftDate(counterToday, -29), rangeTo: counterToday };
     const { year, month } = selectedMonth;
     const mm = String(month).padStart(2, '0');
     const daysInMonth = new Date(year, month, 0).getDate();
-    const isCurrentMonth = civilToday.startsWith(`${year}-${mm}`);
+    const isCurrentMonth = counterToday.startsWith(`${year}-${mm}`);
     return {
       rangeFrom: `${year}-${mm}-01`,
       rangeTo: isCurrentMonth
-        ? civilToday
+        ? counterToday
         : `${year}-${mm}-${String(daysInMonth).padStart(2, '0')}`,
     };
-  }, [rangePeriod, selectedMonth, civilToday]);
+  }, [rangePeriod, selectedMonth, counterToday]);
 
   const { data: range } = useQuranRange(rangeFrom, rangeTo);
   const [surahs, setSurahs] = useState<SurahMeta[]>([]);
@@ -427,7 +427,7 @@ export default function QuranAnalytics() {
               <div className="flex justify-between text-[10px] text-white/60 mt-1">
                 <span>{chart.bars[0]?.label.slice(chart.monthly ? 0 : 5)}</span>
                 <span>
-                  {rangeTo === civilToday
+                  {rangeTo === counterToday
                     ? t('common.today')
                     : chart.bars[chart.bars.length - 1]?.label.slice(chart.monthly ? 0 : 5)}
                 </span>

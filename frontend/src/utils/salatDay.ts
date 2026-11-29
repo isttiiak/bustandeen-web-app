@@ -2,7 +2,7 @@
 // stored by prayer date (dayModel.ts) whatever the day setting says.
 import { openPrayerDate, prayerDate } from './dayModel.js';
 import { readSavedPlace } from './placeClock.js';
-import { calcPrayerTimesForDay } from './prayerTimes.js';
+import { calcPrayerTimesForDay, type PrayerTimesResult } from './prayerTimes.js';
 import { getDayStartMode } from './trackingDay.js';
 
 /** The salat row of this moment: what "today" means for prayers. */
@@ -29,19 +29,26 @@ export function salatDayQuery(now: Date = new Date()): string {
   return `today=${today}${openDay === today ? '' : `&openDay=${openDay}`}${prayerDates()}`;
 }
 
-/** How many of the prayer date's five have begun at the place; null when that is not known
- * (no place, or a sun that does not set). */
-export function prayersDue(now: Date = new Date()): number | null {
+/** The times of the prayer date at the place: before Fajr they are last evening's. Null
+ * without a place. */
+export function prayerDateTimes(now: Date = new Date()): PrayerTimesResult | null {
   const loc = readSavedPlace();
   if (!loc) return null;
   try {
-    const t = calcPrayerTimesForDay(loc.latitude, loc.longitude, salatToday(now));
-    const begins = [t.fajr, t.dhuhr, t.asr, t.maghrib, t.isha];
-    if (begins.some((d) => Number.isNaN(d.getTime()))) return null;
-    return begins.filter((d) => d <= now).length;
+    return calcPrayerTimesForDay(loc.latitude, loc.longitude, salatToday(now));
   } catch {
     return null;
   }
+}
+
+/** How many of the prayer date's five have begun at the place; null when that is not known
+ * (no place, or a sun that does not set). */
+export function prayersDue(now: Date = new Date()): number | null {
+  const t = prayerDateTimes(now);
+  if (!t) return null;
+  const begins = [t.fajr, t.dhuhr, t.asr, t.maghrib, t.isha];
+  if (begins.some((d) => Number.isNaN(d.getTime()))) return null;
+  return begins.filter((d) => d <= now).length;
 }
 
 /**
