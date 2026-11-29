@@ -390,6 +390,13 @@ export async function getSalatAnalytics(
   );
   const excusedHere = (date: string, pid: PrayerId): boolean =>
     partialExcused.get(date)?.has(pid) ?? false;
+  // A new person's first day: prayers that had begun before they started, unless marked by
+  // hand, are neither missed nor part of the total.
+  const first = await salatDebtService.getFirstDay(userId);
+  const notCounted = (date: string, pid: PrayerId): boolean =>
+    first?.date === date &&
+    first.notCounted.includes(pid) &&
+    (logMap.get(date)?.prayers[pid]?.status ?? 'pending') === 'pending';
 
   let completedCount = 0;
   let kazaCount = 0;
@@ -435,7 +442,9 @@ export async function getSalatAnalytics(
     if (!log) {
       // No log row for this date. Past days = fully missed; today = all pending.
       if (isPast) {
-        const owed = PRAYER_IDS.filter((pid) => !excusedHere(dateStr, pid));
+        const owed = PRAYER_IDS.filter(
+          (pid) => !excusedHere(dateStr, pid) && !notCounted(dateStr, pid)
+        );
         missedCount += owed.length;
         for (const pid of owed) perPrayer[pid].missed++;
         byWeekday[weekday]!.missed += owed.length;
@@ -446,7 +455,7 @@ export async function getSalatAnalytics(
     }
 
     for (const pid of PRAYER_IDS) {
-      if (excusedHere(dateStr, pid)) continue; // not owed today
+      if (excusedHere(dateStr, pid) || notCounted(dateStr, pid)) continue; // not owed today
       const entry = log.prayers[pid];
       const s = entry?.status ?? 'pending';
       const loc = entry?.location;
@@ -509,11 +518,13 @@ export async function getSalatAnalytics(
   const debtRepaidCount = await salatDebtService.getDebtRepaidTotal(userId, statsCutoff, today);
 
   const totalDays = Math.max(0, effectiveDays - excused.size);
-  let partialExcusedCount = 0;
+  let leftOut = 0;
   for (let i = 0; i < effectiveDays; i++) {
-    partialExcusedCount += partialExcused.get(shiftDateStr(statsCutoff, i))?.size ?? 0;
+    const date = shiftDateStr(statsCutoff, i);
+    if (excused.has(date)) continue; // the whole day is out already
+    leftOut += PRAYER_IDS.filter((pid) => excusedHere(date, pid) || notCounted(date, pid)).length;
   }
-  const totalPossiblePrayers = totalDays * 5 - partialExcusedCount;
+  const totalPossiblePrayers = totalDays * 5 - leftOut;
   const prayedTotal = completedCount + kazaCount;
 
   const isAllDone = (date: string): boolean => {
@@ -799,6 +810,7 @@ export async function getBounceBack(userId: string, today?: string): Promise<Bou
   ]);
   // A prayer excused on the start or end day of a Rayhanah episode counts as done.
   const partialExcused = await getPartialExcusedMap(userId, since, end);
+  const firstDay = await salatDebtService.getFirstDay(userId);
   const first = logs[0]?.date;
   const none: BounceBack = {
     available: false,
@@ -828,6 +840,9 @@ export async function getBounceBack(userId: string, today?: string): Promise<Bou
   for (let d = first; shiftDateStr(d, 1) < end; d = shiftDateStr(d, 1)) {
     const next = shiftDateStr(d, 1);
     if (excused.has(d) || excused.has(next)) continue;
+    // A new person's first day, when only a part of it was theirs, is no slip.
+    const part = firstDay?.notCounted.length ? firstDay.date : null;
+    if ([d, next].some((x) => x === part && !isFull(x))) continue;
     if (isFull(d)) {
       fullDays++;
       if (isFull(next)) fullThenFull++;

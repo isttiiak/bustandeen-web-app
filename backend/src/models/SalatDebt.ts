@@ -27,12 +27,24 @@ export interface ISalatDebt extends Document {
   /** True once skippedRestDays has been filled from the cycle log (one-time
    * catch-up for debt documents created before that list existed). */
   restDaysSeeded?: boolean;
+  /** The day this record was started by an app that says how many of the five had begun
+   * (`begun`; null while that is not known: no place). Those prayers are never counted as
+   * missed by the sweep; marks by hand count. Absent on older records. */
+  firstDay?: { date: string; begun: number | null };
   createdAt: Date;
   updatedAt: Date;
 }
 
 const counterSchema = new Schema(
   Object.fromEntries(PRAYER_IDS.map((id) => [id, { type: Number, default: 0, min: 0 }])),
+  { _id: false }
+);
+
+const firstDaySchema = new Schema(
+  {
+    date: { type: String, required: true },
+    begun: { type: Number, default: null, min: 0, max: PRAYER_IDS.length },
+  },
   { _id: false }
 );
 
@@ -54,6 +66,7 @@ const salatDebtSchema = new Schema<ISalatDebt>(
     lastAccrualDate: { type: String, default: yesterdayDateStr },
     skippedRestDays: { type: [String], default: [] },
     restDaysSeeded: { type: Boolean, default: false },
+    firstDay: { type: firstDaySchema },
   },
   { timestamps: true }
 );

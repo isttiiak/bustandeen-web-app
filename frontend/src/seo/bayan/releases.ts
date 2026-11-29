@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.197.0',
+    date: '2026-11-30',
+    text: {
+      en: {
+        title: 'Your first day',
+        fixed: [
+          'For someone new, the first day is counted from the next prayer. Earlier prayers of that day stay open and can still be marked.',
+        ],
+      },
+      bn: {
+        title: 'আপনার প্রথম দিন',
+        fixed: [
+          'নতুন কেউ এলে প্রথম দিনটি পরের নামায থেকে গণনা হয়। সেদিনের আগের নামাযগুলো খোলা থাকে, চাইলে চিহ্নিত করা যায়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.196.4',
     date: '2026-11-30',
     text: {

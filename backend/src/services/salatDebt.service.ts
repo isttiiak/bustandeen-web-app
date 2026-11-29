@@ -46,6 +46,24 @@ function toSummary(doc: ISalatDebt | null): SalatDebtSummary {
   return { owed, totalOwed, since: doc?.since ?? null };
 }
 
+export interface FirstDay {
+  date: string;
+  /** Prayers that had begun before the person started: open, but never counted as missed. */
+  notCounted: PrayerId[];
+}
+
+/** While what had begun is not known (no place that day), nothing of the day is counted. */
+function toFirstDay(doc: Pick<ISalatDebt, 'firstDay'> | null): FirstDay | null {
+  const f = doc?.firstDay;
+  if (!f) return null;
+  return { date: f.date, notCounted: PRAYER_IDS.slice(0, f.begun ?? PRAYER_IDS.length) };
+}
+
+/** A new person's first day; null for everyone whose record started without one. */
+export async function getFirstDay(userId: string): Promise<FirstDay | null> {
+  return toFirstDay(await SalatDebt.findOne({ userId }).select('firstDay').lean<ISalatDebt>());
+}
+
 /** Read-only fetch — never creates a row for a user who has no debt yet. */
 export async function getDebtReadOnly(userId: string): Promise<SalatDebtSummary> {
   const doc = await SalatDebt.findOne({ userId });
@@ -418,8 +436,13 @@ async function countMissedDay(userId: string, day: string): Promise<void> {
   let log = await SalatLog.findOne({ userId, date: day });
   // The prayers a Rayhanah episode excuses on its start or end day are not owed.
   const excused = (await getPartialExcusedMap(userId, day, day)).get(day);
+  const first = await getFirstDay(userId);
+  const notCounted = first?.date === day ? first.notCounted : [];
   const pending = PRAYER_IDS.filter(
-    (pid) => !excused?.has(pid) && (log?.prayers[pid]?.status ?? 'pending') === 'pending'
+    (pid) =>
+      !excused?.has(pid) &&
+      !notCounted.includes(pid) &&
+      (log?.prayers[pid]?.status ?? 'pending') === 'pending'
   );
   if (pending.length === 0) return;
   if (!log) log = new SalatLog({ userId, date: day });
@@ -433,7 +456,10 @@ export async function ensureCaughtUp(
   today?: string,
   /** The day a new record starts on, when `today` is an earlier day still open (see sweepDay
    * in the controller): a person owes nothing from before they started. */
-  startDay?: string
+  startDay?: string,
+  /** How many of `startDay`'s five have begun; null: not known. Undefined: an app that does
+   * not say, whose first day is counted whole. */
+  begun?: number | null
 ): Promise<void> {
   // Never sweep past the latest day that can be "today" anywhere on earth: a
   // cursor claimed in the future would skip every real day until then (audit
@@ -450,9 +476,23 @@ export async function ensureCaughtUp(
   // counted. `since` is their first day; the cursor is the day before it.
   const doc = await SalatDebt.findOneAndUpdate(
     { userId },
-    { $setOnInsert: { userId, since: start, lastAccrualDate: shiftDateStr(start, -1) } },
+    {
+      $setOnInsert: {
+        userId,
+        since: start,
+        lastAccrualDate: shiftDateStr(start, -1),
+        ...(begun === undefined ? {} : { firstDay: { date: start, begun } }),
+      },
+    },
     { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true }
   );
+  // A place saved later on the first day: counted from that moment on.
+  if (typeof begun === 'number' && doc.firstDay?.date === start && doc.firstDay.begun === null) {
+    await SalatDebt.updateOne(
+      { userId, 'firstDay.date': { $eq: String(start) }, 'firstDay.begun': null },
+      { $set: { 'firstDay.begun': Number(begun) } }
+    );
+  }
 
   if (!doc.lastAccrualDate) {
     // Same compare-and-swap idea for the one-time "adopt today" legacy path —
@@ -490,10 +530,11 @@ export async function ensureCaughtUp(
 export async function ensureCaughtUpOrLog(
   userId: string,
   today?: string,
-  startDay?: string
+  startDay?: string,
+  begun?: number | null
 ): Promise<void> {
   try {
-    await ensureCaughtUp(userId, today, startDay);
+    await ensureCaughtUp(userId, today, startDay, begun);
   } catch (err) {
     console.error('salat sweep failed (will retry on the next request):', (err as Error).message);
   }
@@ -536,6 +577,7 @@ async function sweepChunk(
     const logMap = new Map(logs.map((l) => [l.date, l]));
     const excusedDays = await getExcusedDaySet(userId, cursor, to);
     const partialExcused = await getPartialExcusedMap(userId, cursor, to);
+    const first = toFirstDay(claimed);
     const totals = EMPTY_OWED();
     const events: Array<{ userId: string; prayer: PrayerId; delta: number; date: string }> = [];
     const dirtyLogs: typeof logs = [];
@@ -548,6 +590,7 @@ async function sweepChunk(
       const excusedHere = partialExcused.get(day);
       for (const pid of PRAYER_IDS) {
         if (excusedHere?.has(pid)) continue; // excused by an episode that starts or ends this day
+        if (first?.date === day && first.notCounted.includes(pid)) continue; // had begun before
         const status = log?.prayers[pid]?.status ?? 'pending';
         if (status === 'pending') {
           totals[pid]++;

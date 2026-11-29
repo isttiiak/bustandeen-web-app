@@ -125,11 +125,11 @@ describe('what the server is told', () => {
   const now = at('2026-12-04T13:00:00+06:00');
 
   it('only the Hijri day mode says its rows are by prayer date', () => {
-    expect(salatDayQuery(now)).toBe('today=2026-12-04&prayerDates=1');
+    expect(salatDayQuery(now)).toBe('today=2026-12-04&begun=2&prayerDates=1');
     expect(salatWindow().query).toMatch(/&prayerDates=1$/);
     for (const mode of ['fajr', 'midnight'] as const) {
       setDayStartModeLocal(mode);
-      expect(salatDayQuery(now)).toBe('today=2026-12-04');
+      expect(salatDayQuery(now)).toBe('today=2026-12-04&begun=2');
       expect(salatWindow().query).not.toContain('prayerDates');
     }
   });

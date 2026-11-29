@@ -34,6 +34,7 @@ import {
 } from '../../utils/musafir.js';
 import { isRamadanNow, todayStr } from './salatParts.js';
 import { salatOpenDay } from '../../utils/salatDay.js';
+import { firstDayOpen } from '../../utils/firstDay.js';
 
 // Audit P4-1: the Salat tracker's state, queries and derived values, moved verbatim
 // from pages/SalatTracker.tsx. The page calls this first, then useSalatNaflDebt,
@@ -222,7 +223,9 @@ export function useSalatTrackerState() {
   const { data: debt } = useSalatDebt();
   // A past day whose prayers were never logged reads as "missed" (derived on read, no DB
   // writes). Not a date the app asks to confirm: its prayers are still open.
+  // Nor one that had begun before a new person started.
   const isPastDay = selectedDate < salatOpenDay() && !debt?.confirmDates?.includes(selectedDate);
+  const readsMissed = (prayer: PrayerId) => isPastDay && !firstDayOpen(debt, selectedDate, prayer);
   const setDebtExact = useSetSalatDebt();
   const [debtExpanded, setDebtExpanded] = useState(false);
   const [legendExpanded, setLegendExpanded] = useState(false);
@@ -243,7 +246,7 @@ export function useSalatTrackerState() {
     travelDay,
     travelPrayer,
     canJoin,
-    isPastDay,
+    readsMissed,
     isAtStartDate,
     todayPrayerTimes,
     adhkarNow,

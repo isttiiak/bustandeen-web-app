@@ -60,7 +60,7 @@ export default function SalatTracker() {
     travelDay,
     travelPrayer,
     canJoin,
-    isPastDay,
+    readsMissed,
     isAtStartDate,
     todayPrayerTimes,
     adhkarNow,
@@ -181,7 +181,7 @@ export default function SalatTracker() {
                 // A prayer excused on the day the episode ended is a flower, and counts as done
                 status: (endDayExcused.includes(p.id as PrayerId)
                   ? 'excused'
-                  : isPastDay && raw === 'pending'
+                  : raw === 'pending' && readsMissed(p.id as PrayerId)
                     ? 'missed'
                     : raw) as PrayerStatus | 'excused',
               };
@@ -300,7 +300,7 @@ export default function SalatTracker() {
                           : 'pending';
                     // Past unlogged fard shows as missed (still editable — just tap a status).
                     const displayStatus: PrayerStatus =
-                      isPastDay && status === 'pending' ? 'missed' : status;
+                      status === 'pending' && readsMissed(prayerId) ? 'missed' : status;
                     const style = STATUS_STYLE[displayStatus] ?? STATUS_STYLE['pending'];
                     const isCurrent =
                       isToday && isCurrentPrayer(prayerId, todayPrayerTimes?.current);
