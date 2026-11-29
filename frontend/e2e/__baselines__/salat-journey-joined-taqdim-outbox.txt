@@ -11,7 +11,8 @@
     "tasbeeh": false,
     "ayatulKursi": false,
     "qasr": true,
-    "jam": "taqdim"
+    "jam": "taqdim",
+    "prayedAt": "2026-10-15T06:00:00.000Z"
    },
    "owner": "demo-001"
   },
@@ -25,7 +26,8 @@
     "tasbeeh": false,
     "ayatulKursi": false,
     "qasr": true,
-    "jam": "taqdim"
+    "jam": "taqdim",
+    "prayedAt": "2026-10-15T06:00:00.000Z"
    },
    "owner": "demo-001"
   }

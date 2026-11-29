@@ -7,7 +7,8 @@
     "prayer": "asr",
     "status": "missed",
     "date": "2026-10-15",
-    "missedReason": "sleep"
+    "missedReason": "sleep",
+    "prayedAt": "2026-10-15T09:40:00.000Z"
    },
    "owner": "demo-001"
   }

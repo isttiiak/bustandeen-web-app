@@ -25,6 +25,12 @@ const sweepDay = (req: Request): string | undefined => {
   return today && today < openDay ? today : openDay;
 };
 
+/** The place's offset in minutes east of UTC; an app that does not send it gets UTC. */
+const placeOffset = (req: Request): number => {
+  const raw = Number(req.query['timezoneOffset']);
+  return Number.isFinite(raw) ? raw : 0;
+};
+
 /** The sweep every salat read starts with. The switch to prayer dates is marked first: if
  * that fails nothing is swept, and the next request tries again. */
 async function catchUp(req: Request): Promise<void> {
@@ -69,6 +75,7 @@ export const updatePrayer = async (
       missedReason,
       qasr,
       jam,
+      prayedAt,
     } = req.body as {
       prayer: PrayerId;
       status: PrayerStatus;
@@ -81,6 +88,7 @@ export const updatePrayer = async (
       missedReason?: MissedReason;
       qasr?: boolean;
       jam?: JamKind | null;
+      prayedAt?: string;
     };
     const log = await salatService.updatePrayerStatus(
       req.user.uid,
@@ -93,7 +101,8 @@ export const updatePrayer = async (
       windowStart,
       windowEnd,
       missedReason,
-      { qasr, jam }
+      { qasr, jam },
+      prayedAt
     );
     res.json({ ok: true, log });
   } catch (err) {
@@ -107,13 +116,21 @@ export const updateNafl = async (
   next: NextFunction
 ): Promise<void> => {
   try {
-    const { completed, types, rakat, date } = req.body as {
+    const { completed, types, rakat, date, completedAt } = req.body as {
       completed: boolean;
       types: NaflType[];
       rakat: number;
       date?: string;
+      completedAt?: string;
     };
-    const log = await salatService.updateNafl(req.user.uid, completed, types, rakat, date);
+    const log = await salatService.updateNafl(
+      req.user.uid,
+      completed,
+      types,
+      rakat,
+      date,
+      completedAt
+    );
     res.json({ ok: true, log });
   } catch (err) {
     next(err);
@@ -161,7 +178,8 @@ export const getHistory = async (
   try {
     const days = Number(req.query['days'] ?? 30);
     await catchUp(req);
-    const logs = await salatService.getSalatHistory(req.user.uid, days);
+    const today = req.query['today'] as string | undefined;
+    const logs = await salatService.getSalatHistory(req.user.uid, days, today);
     res.json({ ok: true, logs });
   } catch (err) {
     next(err);
@@ -189,7 +207,7 @@ export const getAnalytics = async (
       .select('date')
       .lean();
     const createdDate = user?.createdAt
-      ? new Date(user.createdAt).toISOString().slice(0, 10)
+      ? salatService.signUpDate(new Date(user.createdAt), placeOffset(req))
       : undefined;
     const trackingStart =
       createdDate && firstLog?.date
@@ -268,7 +286,9 @@ export const getJourney = async (
       req.user.uid,
       user.createdAt,
       (user.salatResetHistory ?? []).map((e) => ({ date: e.date, note: e.note ?? '' })),
-      today
+      today,
+      placeOffset(req),
+      sweepDay(req)
     );
     res.json({ ok: true, phases });
   } catch (err) {

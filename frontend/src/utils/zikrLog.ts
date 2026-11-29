@@ -74,15 +74,15 @@ export function buildZikrLogBody(
 }
 
 /** What a rejected queued log held, for the notice that asks to log it
- * again: the total count and the day (its midday anchor). Null for anything
- * that is not a manual log body. */
+ * again: the total count and the day (its midday anchor). Also counter taps that
+ * waited in the offline queue. Null for anything that holds no counts. */
 export function rejectedLogSummary(body: unknown): { count: number; ts: number } | null {
   const incs = (body as { increments?: unknown } | null | undefined)?.increments;
   if (!Array.isArray(incs)) return null;
   let count = 0;
   let ts: number | null = null;
-  for (const inc of incs as { amount?: unknown; ts?: unknown; manual?: unknown }[]) {
-    if (!inc?.manual || typeof inc.amount !== 'number' || typeof inc.ts !== 'number') continue;
+  for (const inc of incs as { amount?: unknown; ts?: unknown }[]) {
+    if (typeof inc?.amount !== 'number' || typeof inc.ts !== 'number') continue;
     count += inc.amount;
     ts ??= inc.ts;
   }

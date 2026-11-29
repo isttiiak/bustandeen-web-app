@@ -9,6 +9,7 @@ import {
   enqueueSalatOp,
   peekSalatOutbox,
   removeSalatOp,
+  salatOpBody,
 } from '../utils/salatOutbox.js';
 import { backoffMs, isRetryableStatus, isTooOld } from '../utils/outboxRetry.js';
 import {
@@ -17,6 +18,7 @@ import {
   notifySalatUpdateDropped,
 } from '../utils/outboxStatus.js';
 import { outboxOpOwnership } from '../utils/outboxOwner.js';
+import { getUserTimezoneOffset } from '../utils/timezone.js';
 import { salatDayQuery, salatOpenDay, salatToday, salatWindow } from '../utils/salatDay.js';
 
 // Thrown from a mutationFn to tell onError/onSettled "this wasn't a real
@@ -294,6 +296,8 @@ export interface UpdatePrayerVars {
   qasr?: boolean;
   /** Omitted = unchanged; null clears. */
   jam?: JamKind | null;
+  /** The moment of the tap; set by useUpdatePrayer. */
+  prayedAt?: string;
 }
 
 export interface UpdateNaflVars {
@@ -302,6 +306,7 @@ export interface UpdateNaflVars {
   rakat: number;
   /** The prayer date the nafl is listed under. */
   date: string;
+  completedAt?: string;
 }
 
 export interface SalatAnalytics {
@@ -396,7 +401,8 @@ export function useUpdatePrayer() {
   const qc = useQueryClient();
   return useMutation({
     networkMode: 'always',
-    mutationFn: async (vars: UpdatePrayerVars) => {
+    mutationFn: async (tap: UpdatePrayerVars) => {
+      const vars = { ...tap, prayedAt: new Date().toISOString() };
       try {
         const { data } = await api.patch<{ ok: boolean; log: SalatLog }>('/api/salat/prayer', vars);
         return data.log;
@@ -486,7 +492,8 @@ export function useUpdateNafl() {
   const qc = useQueryClient();
   return useMutation({
     networkMode: 'always', // see useUpdatePrayer
-    mutationFn: async (vars: UpdateNaflVars) => {
+    mutationFn: async (tap: UpdateNaflVars) => {
+      const vars = { ...tap, completedAt: new Date().toISOString() };
       try {
         const { data } = await api.patch<{ ok: boolean; log: SalatLog }>('/api/salat/nafl', vars);
         return data.log;
@@ -717,7 +724,7 @@ export function useSalatJourney(today?: string) {
     queryKey: ['salat', 'journey', todayParam],
     queryFn: async () => {
       const { data } = await api.get<{ ok: boolean; phases: JourneyPhase[] }>(
-        `/api/salat/journey?today=${todayParam}`
+        `/api/salat/journey?${salatWindow(todayParam).query}&timezoneOffset=${getUserTimezoneOffset()}`
       );
       return data.phases;
     },
@@ -733,7 +740,7 @@ export function useSalatAnalytics(days = 30, todayOverride?: string, until?: str
     queryKey: ['salat', 'analytics', days, ...span.key],
     queryFn: async () => {
       const { data } = await api.get<SalatAnalytics & { ok: boolean }>(
-        `/api/salat/analytics?days=${days}&${span.query}`
+        `/api/salat/analytics?days=${days}&${span.query}&timezoneOffset=${getUserTimezoneOffset()}`
       );
       return data;
     },
@@ -799,11 +806,7 @@ export async function replaySalatOutbox(qc: QueryClient): Promise<void> {
       continue;
     }
     try {
-      if (op.kind === 'prayer') {
-        await api.patch('/api/salat/prayer', op.vars);
-      } else {
-        await api.patch('/api/salat/nafl', op.vars);
-      }
+      await api.patch(`/api/salat/${op.kind}`, salatOpBody(op));
       removeSalatOp(op.id);
       replayedAny = true;
     } catch (err) {

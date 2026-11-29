@@ -21,7 +21,7 @@ const endMarkField = z
 
 export const startCycleSchema = z.object({
   body: z.object({
-    date: dateField,
+    date: replayedClientToday,
     type: z.enum(['hayd', 'nifas']).default('hayd'),
     startMark: startMarkField.optional(),
   }),
@@ -29,7 +29,7 @@ export const startCycleSchema = z.object({
 
 export const endCycleSchema = z.object({
   body: z.object({
-    date: dateField,
+    date: replayedClientToday,
     endMark: endMarkField.optional(),
   }),
 });
@@ -49,8 +49,8 @@ export const pregnancySchema = z.object({
 
 export const pastCycleSchema = z.object({
   body: z.object({
-    startDate: dateField,
-    endDate: dateField,
+    startDate: replayedClientToday,
+    endDate: replayedClientToday,
     type: z.enum(['hayd', 'nifas']).default('hayd'),
     today: replayedClientToday,
   }),
@@ -59,9 +59,9 @@ export const pastCycleSchema = z.object({
 export const editCycleLogSchema = z.object({
   body: z
     .object({
-      startDate: dateField.optional(),
+      startDate: replayedClientToday.optional(),
       // null = REOPEN the episode ("I'm not done yet")
-      endDate: dateField.nullable().optional(),
+      endDate: replayedClientToday.nullable().optional(),
     })
     .refine((b) => b.startDate !== undefined || b.endDate !== undefined, {
       message: 'Nothing to change',
@@ -85,7 +85,7 @@ export const bodyStatsSchema = z.object({
 
 export const cycleDaySchema = z.object({
   body: z.object({
-    date: dateField,
+    date: replayedClientToday,
     flow: z.enum(['light', 'medium', 'heavy']).nullable().optional(),
     symptoms: z
       .array(

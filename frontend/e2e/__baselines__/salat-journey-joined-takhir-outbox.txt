@@ -11,7 +11,8 @@
     "tasbeeh": false,
     "ayatulKursi": false,
     "qasr": true,
-    "jam": "takhir"
+    "jam": "takhir",
+    "prayedAt": "2026-10-15T09:40:00.000Z"
    },
    "owner": "demo-001"
   },
@@ -27,7 +28,8 @@
     "windowStart": "2026-10-15T09:04:00.000Z",
     "windowEnd": "2026-10-15T11:15:00.000Z",
     "qasr": true,
-    "jam": "takhir"
+    "jam": "takhir",
+    "prayedAt": "2026-10-15T09:40:00.000Z"
    },
    "owner": "demo-001"
   }

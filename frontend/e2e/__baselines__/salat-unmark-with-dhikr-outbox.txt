@@ -6,7 +6,8 @@
    "vars": {
     "prayer": "asr",
     "status": "pending",
-    "date": "2026-10-15"
+    "date": "2026-10-15",
+    "prayedAt": "2026-10-15T09:40:00.000Z"
    },
    "owner": "demo-001"
   }

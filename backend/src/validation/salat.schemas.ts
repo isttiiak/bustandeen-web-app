@@ -16,10 +16,7 @@ export const updatePrayerSchema = z.object({
   body: z.object({
     prayer: z.enum(['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']),
     status: z.enum(['completed', 'kaza', 'missed', 'pending']),
-    date: z
-      .string()
-      .regex(/^\d{4}-\d{2}-\d{2}$/)
-      .optional(),
+    date: replayedClientToday.optional(),
     location: z.enum(['home', 'mosque', 'jamat']).optional(),
     tasbeeh: z.boolean().optional(),
     ayatulKursi: z.boolean().optional(),
@@ -33,6 +30,8 @@ export const updatePrayerSchema = z.object({
     qasr: z.boolean().optional(),
     // null clears a previous jamʿ; omitted = unchanged.
     jam: z.enum(['taqdim', 'takhir']).nullable().optional(),
+    // The moment of the tap: an offline write is replayed days later.
+    prayedAt: z.string().datetime().optional(),
   }),
 });
 
@@ -65,6 +64,8 @@ export const getSalatDebtSchema = z.object({
 export const getSalatJourneySchema = z.object({
   query: z.object({
     today: clientToday.optional(),
+    openDay: clientToday.optional(),
+    timezoneOffset: z.coerce.number().int().min(-720).max(840).optional(),
   }),
   body: z.object({}).optional(),
 });
@@ -85,6 +86,8 @@ export const salatHistorySchema = z.object({
     today: clientToday.optional(),
     openDay: clientToday.optional(),
     prayerDates,
+    // Where the sign-up date is read (analytics).
+    timezoneOffset: z.coerce.number().int().min(-720).max(840).optional(),
     until: windowEnd.optional(),
   }),
   body: z.object({}).optional(),
@@ -187,9 +190,7 @@ export const updateNaflSchema = z.object({
       )
       .default([]),
     rakat: z.number().int().min(2).max(200).default(2),
-    date: z
-      .string()
-      .regex(/^\d{4}-\d{2}-\d{2}$/)
-      .optional(),
+    date: replayedClientToday.optional(),
+    completedAt: z.string().datetime().optional(),
   }),
 });

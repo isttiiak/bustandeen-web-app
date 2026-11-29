@@ -1,5 +1,6 @@
 import SalatLog, { type ITahajjudEntry } from '../models/SalatLog.js';
 import { getExcusedDaySet } from './cycle.service.js';
+import { believableMoment } from '../utils/clientMoment.js';
 import { runInTransactionRetryingDuplicates } from '../utils/transaction.js';
 
 /**
@@ -17,18 +18,6 @@ export interface SetTahajjudInput {
 }
 
 const DAY_MS = 86_400_000;
-/** Offline writes older than this are dropped by the app, so no real moment is older. */
-const MAX_MOMENT_AGE_MS = 15 * DAY_MS;
-const CLOCK_SLACK_MS = 5 * 60_000;
-
-/** A moment that can be true: not ahead of the clock, not older than the offline queue. */
-function believable(at: string | undefined): Date | undefined {
-  if (!at) return undefined;
-  const ms = Date.parse(at);
-  const now = Date.now();
-  return ms <= now + CLOCK_SLACK_MS && ms >= now - MAX_MOMENT_AGE_MS ? new Date(ms) : undefined;
-}
-
 export async function setTahajjud(userId: string, input: SetTahajjudInput): Promise<void> {
   const { night, done, rakat } = input;
   await runInTransactionRetryingDuplicates(async () => {
@@ -41,7 +30,7 @@ export async function setTahajjud(userId: string, input: SetTahajjudInput): Prom
       return;
     }
     const row = log ?? new SalatLog({ userId, date: night });
-    const at = believable(input.at);
+    const at = believableMoment(input.at);
     // The first moment of the night is kept: changing the rakat is not praying again.
     const moment = row.tahajjud?.at
       ? { at: row.tahajjud.at, date: row.tahajjud.date }
