@@ -625,9 +625,12 @@ export interface SalatDebtHistoryWeek {
 export async function getDebtHistory(
   userId: string,
   days: number,
-  today?: string
+  today?: string,
+  /** Last day of a past window (a past month); never later than `today`. */
+  until?: string
 ): Promise<SalatDebtHistoryWeek[]> {
-  const end = today ?? todayDateString();
+  const now = today ?? todayDateString();
+  const end = until && until < now ? until : now;
   const start = shiftDateStr(end, -(days - 1));
   // Summed by the database, one row per day, instead of loading every event in
   // the window (up to 3,650 days of them) just to add them up (audit P1-14).

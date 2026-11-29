@@ -54,10 +54,10 @@ export function useSalatAnalyticsPage() {
   // (Isha) into "missed" + kaza, and drew an empty "today" cell for it.
   const trackingToday = getTrackingDay();
 
-  // When a calendar month is selected, derive days + todayOverride so the
+  // When a calendar month is selected, derive days + the window's last day so the
   // analytics endpoint returns exactly that month's data.
-  const { analyticsDays, analyticsToday } = useMemo(() => {
-    if (!selectedMonth) return { analyticsDays: days, analyticsToday: undefined };
+  const { analyticsDays, analyticsUntil } = useMemo(() => {
+    if (!selectedMonth) return { analyticsDays: days, analyticsUntil: undefined };
     const { year, month } = selectedMonth;
     const daysInMonth = new Date(year, month, 0).getDate();
     const lastDay = `${year}-${String(month).padStart(2, '0')}-${String(daysInMonth).padStart(2, '0')}`;
@@ -67,9 +67,9 @@ export function useSalatAnalyticsPage() {
       analyticsDays: isCurrentMonth
         ? parseInt(today.slice(8), 10) // days elapsed so far this month
         : daysInMonth,
-      // Never later than the tracking day: `today` is where the server's
-      // missed-prayer sweep stops, so a future date would sweep open days.
-      analyticsToday: isCurrentMonth || lastDay > today ? today : lastDay,
+      // Only the window's end: the server's missed-prayer sweep keeps the real
+      // `today`. Never later than the tracking day.
+      analyticsUntil: isCurrentMonth || lastDay > today ? today : lastDay,
     };
   }, [selectedMonth, days, trackingToday]);
 
@@ -138,10 +138,10 @@ export function useSalatAnalyticsPage() {
     },
   };
 
-  const { data, isLoading, isError } = useSalatAnalytics(analyticsDays, analyticsToday);
+  const { data, isLoading, isError } = useSalatAnalytics(analyticsDays, undefined, analyticsUntil);
   const { data: resets } = useStatsResets();
   const { data: debt } = useSalatDebt();
-  const { data: debtHistory } = useSalatDebtHistory(analyticsDays, analyticsToday);
+  const { data: debtHistory } = useSalatDebtHistory(analyticsDays, analyticsUntil);
   const { data: kazaInsights } = useSalatDebtInsights();
   const { data: journeyPhases, isLoading: journeyLoading } = useSalatJourney(trackingToday);
   const { data: bounceBack } = useSalatBounceBack();

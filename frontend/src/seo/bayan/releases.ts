@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.194.3',
+    date: '2026-11-29',
+    text: {
+      en: {
+        title: 'Past months open again',
+        fixed: [
+          'Salat analytics can show earlier months again. It was wrongly saying that the date on your device did not match.',
+        ],
+      },
+      bn: {
+        title: 'আগের মাসগুলো আবার দেখা যাচ্ছে',
+        fixed: [
+          'নামাযের বিশ্লেষণে আগের মাসগুলো আবার দেখা যাবে। ভুল করে বলা হচ্ছিল যে আপনার ডিভাইসের তারিখ মিলছে না।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.194.2',
     date: '2026-11-29',
     text: {

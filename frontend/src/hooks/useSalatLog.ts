@@ -642,16 +642,16 @@ export function useResetSalatDebt() {
   });
 }
 
-export function useSalatDebtHistory(days = 30, todayOverride?: string) {
+/** `until`: the last day of a past window (a past month); omitted = today. The server
+ * refuses a `today` that is not today, so a past month is never sent as `today`. */
+export function useSalatDebtHistory(days = 30, until?: string) {
   const user = useAuthStore((s) => s.user);
-  // The window's END date — must follow the selected period (e.g. the last day
-  // of a past month), not always today, or a past-month view charts the wrong days.
-  const endDate = todayOverride ?? getTrackingDay();
+  const today = getTrackingDay();
   return useQuery({
-    queryKey: ['salat', 'debtHistory', days, endDate],
+    queryKey: ['salat', 'debtHistory', days, until ?? today],
     queryFn: async () => {
       const { data } = await api.get<{ ok: boolean; weeks: SalatDebtHistoryWeek[] }>(
-        `/api/salat/debt/history?days=${days}&today=${endDate}`
+        `/api/salat/debt/history?days=${days}&today=${today}${until ? `&until=${until}` : ''}`
       );
       return data.weeks;
     },
@@ -724,17 +724,17 @@ export function useSalatJourney(today?: string) {
   });
 }
 
-export function useSalatAnalytics(days = 30, todayOverride?: string) {
+export function useSalatAnalytics(days = 30, todayOverride?: string, until?: string) {
   const user = useAuthStore((s) => s.user);
   // The missed-prayer rollover sweep (ensureCaughtUp) this endpoint triggers
   // must use the Fajr-tracking day, not a civil-midnight date, so Isha prayed
   // after midnight isn't swept into "missed" before its window truly closes.
   const todayParam = todayOverride ?? getTrackingDay();
   return useQuery({
-    queryKey: ['salat', 'analytics', days, todayParam],
+    queryKey: ['salat', 'analytics', days, todayParam, ...(until ? [until] : [])],
     queryFn: async () => {
       const { data } = await api.get<SalatAnalytics & { ok: boolean }>(
-        `/api/salat/analytics?days=${days}&today=${todayParam}`
+        `/api/salat/analytics?days=${days}&today=${todayParam}${until ? `&until=${until}` : ''}`
       );
       return data;
     },
