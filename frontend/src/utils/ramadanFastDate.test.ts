@@ -6,7 +6,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // ruling is its own date's. None of it follows the day setting, and after Maghrib the
 // ruling of today's fast is still today's.
 
-const h = vi.hoisted(() => ({ upserts: [] as { date: string }[] }));
+const h = vi.hoisted(() => ({
+  upserts: [] as { date: string }[],
+  tarawih: [] as { night: string; tarawih: boolean }[],
+}));
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (k: string) => k, i18n: { language: 'en' } }),
   initReactI18next: { type: '3rdParty', init: () => undefined },
@@ -15,6 +18,10 @@ vi.mock('../hooks/useFasting.js', () => ({
   useFastingHistory: () => ({ data: [] }),
   useUpsertFastingLog: () => ({ mutate: (v: { date: string }) => h.upserts.push(v) }),
   useClearFastingLog: () => ({ mutate: () => undefined }),
+  useTarawihNights: () => ({ data: [] }),
+  useSetTarawih: () => ({
+    mutate: (v: { night: string; tarawih: boolean }) => h.tarawih.push(v),
+  }),
 }));
 vi.mock('../hooks/useCycle.js', () => ({ useCycleSummary: () => ({ data: undefined }) }));
 vi.mock('../hooks/useSalatLog.js', () => ({ useSalatLog: () => ({ data: undefined }) }));
@@ -29,8 +36,12 @@ import { getDayRuling } from './fastingRules.js';
 import { quickFastPlan } from './fastingQuick.js';
 import { getHijriToday, setHijriAdjustment } from './islamicCalendar.js';
 import { loadZoneLookup } from './placeClock.js';
-import { getRamadanWindow } from './ramadan.js';
+import { getRamadanWindow, nightFastDate } from './ramadan.js';
+import { nightDate } from './dayModel.js';
+import { calcPrayerTimesForDay } from './prayerTimes.js';
+import { placeYmd } from './placeClock.js';
 import { setDayStartModeLocal, type DayStartMode } from './trackingDay.js';
+import trackerState from '../components/salat/useSalatTrackerState.ts?raw';
 import fastingPage from '../pages/FastingTracker.tsx?raw';
 import quickSections from '../components/home/QuickSections.tsx?raw';
 import ramadanAnalytics from '../pages/RamadanAnalytics.tsx?raw';
@@ -45,6 +56,7 @@ beforeEach(async () => {
   localStorage.setItem('bustandeen_location', DHAKA);
   await loadZoneLookup();
   h.upserts.length = 0;
+  h.tarawih.length = 0;
 });
 afterEach(() => vi.useRealTimers());
 
@@ -88,6 +100,19 @@ describe.each(MODES)('Ramadan in %s mode', (mode) => {
       expect(h.upserts[0]!.date).toBe('2027-02-10');
     }
   );
+
+  it.each([
+    ['2027-02-10T20:30:00+06:00', '2027-02-11'],
+    ['2027-02-11T00:30:00+06:00', '2027-02-11'],
+    ['2027-02-11T03:30:00+06:00', '2027-02-11'],
+    ['2027-02-11T14:00:00+06:00', '2027-02-11'],
+  ])('at %s the night is %s, and marking it makes no fast', (iso, night) => {
+    at(iso);
+    expect(nightDate()).toBe(night);
+    renderHook(() => useRamadanPage()).result.current.toggleTarawih();
+    expect(h.tarawih).toEqual([{ night, tarawih: true }]);
+    expect(h.upserts).toEqual([]);
+  });
 
   it('tarawih shows on the first night, through the last, and not on Eid night', () => {
     at('2027-02-07T16:00:00+06:00');
@@ -171,6 +196,20 @@ describe("a fast's ruling is its own date's, before and after Maghrib", () => {
     const last = lastDay();
     at(`${last}T${time}:00+06:00`);
     expect(ruling(last).level).toBe('ramadan');
+  });
+
+  it('the night is the same one the Ramadan page names, hour by hour', () => {
+    for (let i = 0; i < 72; i++) {
+      const now = new Date(Date.parse('2027-03-07T00:00:00Z') + i * 3_600_000);
+      const d = placeYmd(23.81, 90.41, now);
+      const { maghrib } = calcPrayerTimesForDay(23.81, 90.41, d);
+      expect(nightDate(now)).toBe(nightFastDate(now, d, maghrib));
+    }
+  });
+
+  it('the Salat tracker marks the night and never writes a fast', () => {
+    expect(trackerState).toContain('setTarawih.mutate({ night, tarawih: !tarawihTonight })');
+    expect(trackerState).not.toContain('useUpsertFastingLog');
   });
 
   it('the Fasting page and the Home card ask for that date and no other', () => {

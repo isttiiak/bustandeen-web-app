@@ -649,6 +649,7 @@
     "toast": {
       "offline": "You're offline. Your fast is saved here and will sync when you're back online.",
       "saveFail": "Could not save your fast. Check your connection and try again.",
+      "tarawihFail": "Could not save tarawih. Please try again.",
       "clearFail": "Could not remove the log. Please try again.",
       "profileFail": "Could not update settings. Please try again.",
       "vowAddFail": "Could not add the vow. Please try again.",

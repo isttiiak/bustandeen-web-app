@@ -145,13 +145,9 @@ const seedCycle = (active: Record<string, unknown>) => (qc: QueryClient) =>
     partnerSync: { enabled: false, partnerUid: null },
     pregnancy: { active: false, dueDate: null, weeksAlong: null },
   });
-const seedRamadanFast = (tarawih: boolean) => (qc: QueryClient) => {
-  const d = new Date();
-  const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  qc.setQueryData(
-    ['fasting', 'history', 3, day],
-    [{ _id: 'f1', userId: 'u1', date: DAY, category: 'ramadan', status: 'completed', tarawih }]
-  );
+// Tarawih is kept by night, named after the fast that follows it.
+const seedTarawih = (nights: string[]) => (qc: QueryClient) => {
+  qc.setQueryData(['fasting', 'tarawih'], nights);
 };
 const journey = (extra: Record<string, unknown> = {}) =>
   localStorage.setItem(
@@ -263,14 +259,14 @@ const CASES: Array<[string, () => string]> = [
     'ramadan-isha-tarawih-not-yet',
     () => {
       at('2027-02-20T20:00:00+06:00');
-      return render([seedLog(logOf('2027-02-20')), seedRamadanFast(false)]);
+      return render([seedLog(logOf('2027-02-20')), seedTarawih([])]);
     },
   ],
   [
     'ramadan-isha-tarawih-done',
     () => {
       at('2027-02-20T20:00:00+06:00');
-      return render([seedLog(logOf('2027-02-20')), seedRamadanFast(true)]);
+      return render([seedLog(logOf('2027-02-20')), seedTarawih(['2027-02-21'])]);
     },
   ],
   [

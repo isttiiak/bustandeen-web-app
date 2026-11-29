@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next';
 import { CheckIcon } from '@heroicons/react/24/outline';
 import { MosqueIcon } from '../icons/IslamicIcons.js';
 import { type PrayerId } from '../../hooks/useSalatLog.js';
-import { type FastingLog } from '../../hooks/useFasting.js';
 import { AdhkarCard } from '../home/TodayTimeline.js';
 import { openAdhkar } from '../../utils/todayTimeline.js';
 import { getShowSalatAdhkar } from '../../utils/salatPrefs.js';
@@ -13,13 +12,13 @@ export default function SalatCardTop({
   prayerId,
   isToday,
   adhkarNow,
-  ramadanTodayLog,
+  tarawihTonight,
   toggleTarawih,
 }: {
   prayerId: PrayerId;
   isToday: boolean;
   adhkarNow: ReturnType<typeof openAdhkar>;
-  ramadanTodayLog: FastingLog | undefined;
+  tarawihTonight: boolean;
   toggleTarawih: () => void;
 }) {
   const { t } = useTranslation();
@@ -34,9 +33,8 @@ export default function SalatCardTop({
       )}
 
       {/* Tarawih — only during Ramadan, attached to Isha because
-                        that is when it is prayed. Writes to the SAME
-                        FastingLog.tarawih field as /ramadan, so marking it in
-                        either place shows in both. */}
+                        that is when it is prayed. The same night mark as
+                        /ramadan, so either place shows in both. */}
       {prayerId === 'isha' && isRamadanNow() && isToday && (
         <button
           onClick={(e) => {
@@ -44,7 +42,7 @@ export default function SalatCardTop({
             toggleTarawih();
           }}
           className={`w-full px-3 py-2.5 border-t flex items-center gap-2 text-left transition-colors ${
-            ramadanTodayLog?.tarawih
+            tarawihTonight
               ? 'border-brand-info/30 bg-brand-info/15'
               : 'border-brand-info/15 bg-brand-info/[0.06] hover:bg-brand-info/10'
           }`}
@@ -60,13 +58,13 @@ export default function SalatCardTop({
           </span>
           <span
             className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-control text-[11px] font-bold border shrink-0 ${
-              ramadanTodayLog?.tarawih
+              tarawihTonight
                 ? 'bg-brand-info/10 border-brand-info/50 text-brand-info'
                 : 'bg-brand-deep border-brand-border text-white/60'
             }`}
           >
-            {ramadanTodayLog?.tarawih && <CheckIcon className="w-3.5 h-3.5" aria-hidden="true" />}
-            {ramadanTodayLog?.tarawih
+            {tarawihTonight && <CheckIcon className="w-3.5 h-3.5" aria-hidden="true" />}
+            {tarawihTonight
               ? t('salatTracker.prayed', 'Prayed')
               : t('salatTracker.markDone', 'Mark done')}
           </span>

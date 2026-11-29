@@ -21,6 +21,26 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.194.6',
+    date: '2026-11-29',
+    text: {
+      en: {
+        title: 'Tarawih belongs to its night',
+        fixed: [
+          'Marking Tarawih no longer adds a fast or changes one. It only marks the night.',
+          'The Salat tracker and the Ramadan page now mark the same night.',
+        ],
+      },
+      bn: {
+        title: 'তারাবীহ তার নিজের রাতের',
+        fixed: [
+          'তারাবীহ চিহ্নিত করলে আর কোনো রোযা যোগ হয় না বা বদলায় না। শুধু রাতটি চিহ্নিত হয়।',
+          'সালাত ট্র্যাকার ও রমজান পাতা এখন একই রাত চিহ্নিত করে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.194.5',
     date: '2026-11-29',
     text: {

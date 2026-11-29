@@ -6,6 +6,7 @@ import {
   getFastingLogSchema,
   upsertFastingLogSchema,
   clearFastingLogSchema,
+  tarawihSchema,
   fastingSummarySchema,
   fastingHistorySchema,
   updateFastingProfileSchema,
@@ -19,6 +20,12 @@ router.get('/', requireAuth, validate(getFastingLogSchema), fastingController.ge
 
 // PUT /api/fasting/log — upsert the day's fast
 router.put('/log', requireAuth, validate(upsertFastingLogSchema), fastingController.upsertLog);
+
+// GET /api/fasting/tarawih — the nights tarawih was prayed
+router.get('/tarawih', requireAuth, fastingController.getTarawih);
+
+// PUT /api/fasting/tarawih — mark or un-mark one night; never touches a fast
+router.put('/tarawih', requireAuth, validate(tarawihSchema), fastingController.setTarawih);
 
 // DELETE /api/fasting/log?date= — clear the day's fast
 router.delete('/log', requireAuth, validate(clearFastingLogSchema), fastingController.clearLog);

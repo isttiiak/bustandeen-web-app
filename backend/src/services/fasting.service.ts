@@ -86,6 +86,17 @@ export async function getLog(userId: string, date?: string): Promise<IFastingLog
 export async function upsertLog(userId: string, input: UpsertLogInput): Promise<IFastingLog> {
   const { date, category, voluntaryKind, vowId, status, hijri, note, tarawih } = input;
 
+  // A tarawih tap from an app older than v5.194.6: it saved the night as an intended
+  // Ramadan fast, replacing whatever fast the date held. Keep that fast; mark the night.
+  if (category === 'ramadan' && status === 'intended' && tarawih) {
+    const day = { $eq: String(date) };
+    const held = await FastingLog.findOne({ userId, date: day, category: { $ne: 'ramadan' } });
+    if (held) {
+      await setTarawih(userId, date, true);
+      return (await FastingLog.findOne({ userId, date: day })) ?? held;
+    }
+  }
+
   // Nadhr logs must reference one of the user's vows
   if (category === 'nadhr') {
     const profile = await getOrCreateProfile(userId);
@@ -119,7 +130,38 @@ export async function upsertLog(userId: string, input: UpsertLogInput): Promise<
   return log;
 }
 
+/** The nights tarawih was prayed (each named after the fast that follows it), newest
+ * first: the marks kept on their own, and the older ones on a fast's row. */
+export async function getTarawihNights(userId: string): Promise<string[]> {
+  const [profile, rows] = await Promise.all([
+    FastingProfile.findOne({ userId }).select('tarawihNights').lean(),
+    FastingLog.find({ userId, tarawih: true }).select('date').lean(),
+  ]);
+  const nights = new Set([...(profile?.tarawihNights ?? []), ...rows.map((r) => r.date)]);
+  return [...nights].sort().reverse();
+}
+
+/** Mark or un-mark one night. Never makes, changes or removes a fast. */
+export async function setTarawih(userId: string, date: string, prayed: boolean): Promise<void> {
+  const night = String(date); // a plain string in every query below, whatever was sent
+  await FastingProfile.updateOne(
+    { userId },
+    prayed ? { $addToSet: { tarawihNights: night } } : { $pull: { tarawihNights: night } },
+    { upsert: prayed, setDefaultsOnInsert: true }
+  );
+  // A fast's row carries the mark too: older apps read it there.
+  await FastingLog.updateOne(
+    { userId, date: { $eq: night } },
+    { $set: { tarawih: prayed === true } }
+  );
+}
+
 export async function clearLog(userId: string, date: string): Promise<{ deleted: boolean }> {
+  // The night's tarawih was prayed whatever becomes of the fast.
+  const row = await FastingLog.findOne({ userId, date: { $eq: String(date) } })
+    .select('tarawih')
+    .lean();
+  if (row?.tarawih) await setTarawih(userId, date, true);
   const result = await FastingLog.deleteOne({ userId, date });
   return { deleted: (result.deletedCount ?? 0) > 0 };
 }
@@ -362,6 +404,8 @@ export async function deleteFastingCategory(
     );
   } else if (category === 'nadhr') {
     await FastingProfile.updateOne({ userId }, { $set: { vows: [] } });
+  } else if (category === 'ramadan') {
+    await FastingProfile.updateOne({ userId }, { $set: { tarawihNights: [] } });
   }
   return { deletedCount: result.deletedCount ?? 0 };
 }

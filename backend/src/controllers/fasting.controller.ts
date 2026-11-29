@@ -21,6 +21,32 @@ export const upsertLog = async (req: Request, res: Response, next: NextFunction)
   }
 };
 
+export const getTarawih = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    res.json({ ok: true, nights: await fastingService.getTarawihNights(req.user.uid) });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const setTarawih = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const { night, tarawih } = req.body as { night: string; tarawih: boolean };
+    await fastingService.setTarawih(req.user.uid, night, tarawih);
+    res.json({ ok: true, night, tarawih });
+  } catch (err) {
+    next(err);
+  }
+};
+
 export const clearLog = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const date = req.query['date'] as string;

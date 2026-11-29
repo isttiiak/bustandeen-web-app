@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { FajrIcon, MaghribIcon } from '../icons/IslamicIcons.js';
 import {
   useFastingHistory,
+  useSetTarawih,
+  useTarawihNights,
   useUpsertFastingLog,
   useClearFastingLog,
 } from '../../hooks/useFasting.js';
@@ -36,17 +38,21 @@ export function useRamadanPage() {
   const { data: history } = useFastingHistory(90, true);
   const { data: cycleSummary } = useCycleSummary();
   const upsert = useUpsertFastingLog();
+  const { data: tarawihNights } = useTarawihNights();
+  const setTarawih = useSetTarawih();
   const clearLog = useClearFastingLog();
   const [confirmUnlog, setConfirmUnlog] = useState(false);
 
   const logsByDate = useMemo(() => {
-    const m = new Map<string, { status: string; tarawih?: boolean }>();
+    const m = new Map<string, { status?: string; tarawih?: boolean }>();
     for (const l of history ?? []) {
       if (l.category === 'ramadan')
         m.set(l.date, { status: l.status, tarawih: (l as { tarawih?: boolean }).tarawih });
     }
+    // A night can be marked with or without a fast on its date.
+    for (const n of tarawihNights ?? []) m.set(n, { ...m.get(n), tarawih: true });
     return m;
-  }, [history]);
+  }, [history, tarawihNights]);
 
   // Rayhanah excused intervals (female users): flower days on the grid
   const isExcused = (day: string): boolean => {
@@ -67,7 +73,8 @@ export function useRamadanPage() {
     note: a.noteKey ? t(a.noteKey) : '',
   }));
 
-  const todayLog = logsByDate.get(today);
+  const todayFast = logsByDate.get(today);
+  const todayLog = todayFast?.status ? todayFast : undefined;
   const fastedCount = window_.days.filter(
     (d) => logsByDate.get(d.date)?.status === 'completed'
   ).length;
@@ -130,7 +137,6 @@ export function useRamadanPage() {
     }
   }, [nowMinute, today]);
   const nightDay = window_.days.find((d) => d.date === night.date) ?? null;
-  const nightLog = history?.find((l) => l.category === 'ramadan' && l.date === night.date);
 
   /** Where we are in the fasting day: counting down to suhoor closing (before
    * the end of sehri) or to iftar (between it and Maghrib). Null after Maghrib — the
@@ -230,7 +236,7 @@ export function useRamadanPage() {
   const logToday = (status: 'completed' | 'intended') => {
     if (!gate.canSave()) return;
     upsert.mutate(
-      { date: today, category: 'ramadan', status, tarawih: todayLog?.tarawih ?? false },
+      { date: today, category: 'ramadan', status },
       {
         onSuccess: () => {
           if (status === 'completed') celebrateFast();
@@ -238,22 +244,13 @@ export function useRamadanPage() {
       }
     );
   };
-  // Tarawih is saved on the fast its night belongs to (R10), so night 21 is
-  // fast 21's row in every tracking-day mode. A fast with no row yet gets
-  // its intention with it (the niyyah is made the night before); a row that
-  // exists keeps its status, Hijri label and note.
-  const nightTarawih = !!(nightLog as { tarawih?: boolean } | undefined)?.tarawih;
+  // Tarawih belongs to its night (R10), so night 21 is fast 21's night in every day
+  // setting. It is not a fast: marking it sets no intention and changes no fast.
+  const nightTarawih = !!logsByDate.get(night.date)?.tarawih;
   const toggleTarawih = () => {
     if (!nightDay) return;
     if (!gate.canSave()) return;
-    upsert.mutate({
-      date: night.date,
-      category: 'ramadan',
-      status: (nightLog?.status as 'completed' | 'intended' | 'broken' | undefined) ?? 'intended',
-      hijri: nightLog?.hijri,
-      note: nightLog?.note,
-      tarawih: !nightTarawih,
-    });
+    setTarawih.mutate({ night: night.date, tarawih: !nightTarawih });
   };
 
   const yearLabel =

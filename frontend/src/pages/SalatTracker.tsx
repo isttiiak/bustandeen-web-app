@@ -71,7 +71,7 @@ export default function SalatTracker() {
     isLoading,
     weekDays,
     calendarDataMap,
-    ramadanTodayLog,
+    tarawihTonight,
     toggleTarawih,
     isCivilFriday,
     isFridayToday,
@@ -414,7 +414,7 @@ export default function SalatTracker() {
                           prayerId={prayerId}
                           isToday={isToday}
                           adhkarNow={adhkarNow}
-                          ramadanTodayLog={ramadanTodayLog}
+                          tarawihTonight={tarawihTonight}
                           toggleTarawih={toggleTarawih}
                         />
 

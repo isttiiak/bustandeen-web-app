@@ -481,6 +481,16 @@ async function replaceOneDoc(M: AnyModel, raw: unknown, uid: string): Promise<bo
   return true;
 }
 
+/** The fasting profile is the file's, plus the tarawih nights already here: a backup from
+ * before they were kept apart (v5.194.6) must not remove them. */
+async function restoreFastingProfile(raw: unknown, uid: string): Promise<void> {
+  if (!isObj(raw)) return;
+  const inFile = Array.isArray(raw.tarawihNights) ? raw.tarawihNights.filter(usableDay) : [];
+  const here = await FastingProfile.findOne({ userId: uid }).select('tarawihNights').lean();
+  const tarawihNights = [...new Set([...(here?.tarawihNights ?? []), ...inFile])].slice(0, 5_000);
+  await replaceOneDoc(FastingProfile, { ...raw, tarawihNights }, uid);
+}
+
 /** Replace every doc of a collection for this user with the file's. */
 async function replaceAll(
   M: AnyModel,
@@ -748,7 +758,7 @@ async function importV3(uid: string, data: BackupFileV3): Promise<ImportCounts> 
 
   const f = data.fasting;
   if (isObj(f)) {
-    await replaceOneDoc(FastingProfile, f.profile, uid);
+    await restoreFastingProfile(f.profile, uid);
     counts.fastingDays = await upsertBy(
       FastingLog,
       keepDays(list(f.logs, MAX.days), 'date', tally),

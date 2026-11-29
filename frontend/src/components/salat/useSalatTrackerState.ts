@@ -20,7 +20,8 @@ import {
   getPrayerEndTime,
 } from '../../utils/prayerTimes.js';
 import { useCycleActive } from '../../hooks/useCycle.js';
-import { useFastingHistory, useUpsertFastingLog } from '../../hooks/useFasting.js';
+import { useSetTarawih, useTarawihNights } from '../../hooks/useFasting.js';
+import { nightDate } from '../../utils/dayModel.js';
 import { openAdhkar } from '../../utils/todayTimeline.js';
 import { useZikrStore } from '../../store/useZikrStore.js';
 import { getFridayHour } from '../../utils/fridayHour.js';
@@ -164,26 +165,18 @@ export function useSalatTrackerState() {
     return m;
   }, [weekAnalytics]);
 
-  // Tarawih during Ramadan lives on the FastingLog row (category 'ramadan'),
-  // the same record /ramadan writes — one source of truth, two places to tap.
-  const ramadanActive = isRamadanNow();
-  const { data: ramadanHistory } = useFastingHistory(3, ramadanActive);
-  const upsertFasting = useUpsertFastingLog();
-  const ramadanTodayLog = useMemo(
-    () => (ramadanHistory ?? []).find((l) => l.date === todayStr() && l.category === 'ramadan'),
-    [ramadanHistory]
-  );
+  // Tarawih belongs to a night (dayModel.ts), so the tracker and /ramadan mark the same
+  // one, and marking it never makes or changes a fast.
+  const night = nightDate(minuteNow);
+  const { data: tarawihNights } = useTarawihNights(isRamadanNow());
+  const setTarawih = useSetTarawih();
+  const tarawihTonight = (tarawihNights ?? []).includes(night);
   const toggleTarawih = () => {
     if (!user) {
       setShowGuestDialog(true);
       return;
     }
-    upsertFasting.mutate({
-      date: todayStr(),
-      category: 'ramadan',
-      status: (ramadanTodayLog?.status as 'completed' | 'intended' | 'broken') ?? 'intended',
-      tarawih: !ramadanTodayLog?.tarawih,
-    });
+    setTarawih.mutate({ night, tarawih: !tarawihTonight });
   };
 
   // Friday specials — both derive from the same minute tick that drives the
@@ -250,7 +243,7 @@ export function useSalatTrackerState() {
     updateNafl,
     weekDays,
     calendarDataMap,
-    ramadanTodayLog,
+    tarawihTonight,
     toggleTarawih,
     isCivilFriday,
     isFridayToday,

@@ -7,8 +7,7 @@
    "body": {
     "date": "2027-02-20",
     "category": "ramadan",
-    "status": "completed",
-    "tarawih": false
+    "status": "completed"
    },
    "key": "fasting:log:2027-02-20",
    "coalesce": "replace",
