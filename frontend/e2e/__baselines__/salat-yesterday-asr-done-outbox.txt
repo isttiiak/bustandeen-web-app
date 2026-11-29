@@ -11,7 +11,8 @@
     "tasbeeh": false,
     "ayatulKursi": false,
     "windowStart": "2026-10-14T09:04:00.000Z",
-    "windowEnd": "2026-10-14T11:16:00.000Z"
+    "windowEnd": "2026-10-14T11:16:00.000Z",
+    "prayedAt": "2026-10-15T09:40:00.000Z"
    },
    "owner": "demo-001"
   }

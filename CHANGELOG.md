@@ -2,6 +2,22 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.196.1 - Offline days keep their date, marks keep their moment - 2026-11-29
+
+Time audit h, i, M8, M9, M22.
+
+### Fixed
+
+- **Zikr counted offline for days:** a batch that waited over 4 days was refused and lost; it is now taken for 14 days, under its own day. Counts of several offline days no longer fall together on one day: a closed day that cannot be sent yet waits in the offline queue. A refusal is always shown.
+- **The moment of a prayer:** `prayedAt` and the nafl `completedAt` are the time of the tap, also when it is synced days later, and an edit (place, tasbih, rakat) no longer moves them. Stored moments are not changed.
+- **Salat Journey:** the last day of a closed phase is a finished day, so its unmarked prayers count as missed there. Kaza is not affected.
+- Salat history ends on the day it is asked for. The journey and the analytics start on the sign-up date at the person's place, not in UTC.
+- A date that has not happened anywhere is refused for salat, nafl, adhkar, Quran and Rayhanah (fasts may still be planned). Nothing stored is changed.
+
+### API
+
+- New optional fields: `prayedAt`, `completedAt`, `timezoneOffset` (salat analytics and journey), `openDay` (journey). Requests without them behave as before.
+
 ## v5.196.0 - The Hijri day is the Islamic day, and moves no prayer - 2026-11-29
 
 Time audit a, b, M4, M5. The Hijri day is one of the three day settings (stored as `maghrib`).

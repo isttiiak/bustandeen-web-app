@@ -1,3 +1,4 @@
+import { believableMoment } from '../utils/clientMoment.js';
 import { heldDates } from './prayerDateSwitch.service.js';
 import SalatLog, {
   PRAYER_IDS,
@@ -134,7 +135,9 @@ export async function updatePrayerStatus(
   windowStart?: string,
   windowEnd?: string,
   missedReason?: MissedReason,
-  travel: { qasr?: boolean; jam?: JamKind | null } = {}
+  travel: { qasr?: boolean; jam?: JamKind | null } = {},
+  /** The moment of the tap, from the app (older apps: the server's clock). */
+  prayedAt?: string
 ) {
   const d = date ?? todayDateString();
   return withLogRace(async () => {
@@ -142,8 +145,10 @@ export async function updatePrayerStatus(
 
     const entry = log.prayers[prayer];
     const wasMissed = entry.status === 'missed';
+    // Only a new status is a new moment: an edit (place, tasbih) or a replay is not.
+    if (status === 'pending') entry.prayedAt = undefined;
+    else if (entry.status !== status) entry.prayedAt = believableMoment(prayedAt) ?? new Date();
     entry.status = status;
-    entry.prayedAt = status !== 'pending' ? new Date() : undefined;
 
     // Jumu'ah, for brothers (a sister's Friday Ẓuhr is an ordinary Ẓuhr, see isSister):
     // Friday's Dhuhr is only valid as a congregational mosque prayer,
@@ -219,17 +224,27 @@ export async function updateNafl(
   completed: boolean,
   types: NaflType[],
   rakat: number,
-  date?: string
+  date?: string,
+  /** The moment of the tap, from the app (older apps: the server's clock). */
+  completedAt?: string
 ) {
   const d = date ?? todayDateString();
   return withLogRace(async () => {
     const log = await getOrCreateLog(userId, d);
+    // Only a change of the prayers done is a new moment: changing the rakat is not.
+    const same =
+      log.nafl?.completed === completed &&
+      [...(log.nafl?.types ?? [])].sort().join() === [...types].sort().join();
 
     log.nafl = {
       completed,
       types,
       rakat: Math.max(2, rakat),
-      completedAt: completed ? new Date() : undefined,
+      completedAt: !completed
+        ? undefined
+        : same
+          ? log.nafl?.completedAt
+          : (believableMoment(completedAt) ?? new Date()),
     };
 
     await log.save();
@@ -681,13 +696,21 @@ export interface JourneyPhase {
   resetNote: string | null;
 }
 
+/** The date someone signed up, at their place (`offset` in minutes east of UTC). */
+export function signUpDate(createdAt: Date, offset = 0): string {
+  return new Date(createdAt.getTime() + offset * 60_000).toISOString().substring(0, 10);
+}
+
 export async function getSalatJourney(
   userId: string,
   userCreatedAt: Date,
   resetHistory: Array<{ date: string; note: string }>,
-  today: string
+  today: string,
+  /** The place's offset, for the date of sign-up (older apps: the UTC date). */
+  timezoneOffset = 0,
+  openDay?: string
 ): Promise<JourneyPhase[]> {
-  const accountStart = userCreatedAt.toISOString().substring(0, 10);
+  const accountStart = signUpDate(userCreatedAt, timezoneOffset);
 
   // Build phase windows: [accountStart, r0), [r0, r1), …, [rN, today]
   const resets = [...resetHistory].sort((a, b) => a.date.localeCompare(b.date));
@@ -709,8 +732,17 @@ export async function getSalatJourney(
       ) + 1
     );
 
-    // Reuse existing analytics — pass `from` as the resetDate so it acts as cutoff
-    const stats = await getSalatAnalytics(userId, Math.max(1, dayCount), phaseEnd, from);
+    // Reuse existing analytics — pass `from` as the resetDate so it acts as cutoff. A closed
+    // phase ends on `until`, whose prayers are over; only the running one ends on today.
+    const stats = await getSalatAnalytics(
+      userId,
+      Math.max(1, dayCount),
+      today,
+      from,
+      undefined,
+      phaseEnd,
+      openDay
+    );
     const resetNote = i < resets.length ? resets.at(i)?.note || null : null;
 
     phases.push({

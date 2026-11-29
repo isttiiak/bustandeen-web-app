@@ -21,6 +21,28 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.196.1',
+    date: '2026-11-29',
+    text: {
+      en: {
+        title: 'Offline days keep their date',
+        fixed: [
+          'Zikr counted while you are offline for several days is saved under the day you counted it, for up to 14 days.',
+          'A prayer marked offline keeps the time you marked it, and editing it later does not change that time.',
+          'In the Salat Journey, the last day before a fresh start is counted correctly.',
+        ],
+      },
+      bn: {
+        title: 'অফলাইনের দিনগুলো নিজের তারিখেই থাকে',
+        fixed: [
+          'কয়েক দিন অফলাইনে থেকে গোনা যিকির এখন যে দিন গোনা হয়েছে সেই দিনেই সংরক্ষিত হয়, ১৪ দিন পর্যন্ত।',
+          'অফলাইনে চিহ্নিত নামায চিহ্নিত করার সময়টিই রাখে, পরে সম্পাদনা করলেও তা বদলায় না।',
+          'নামাযের যাত্রায় নতুন শুরুর আগের শেষ দিনটি এখন ঠিকভাবে গোনা হয়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.196.0',
     date: '2026-11-29',
     text: {

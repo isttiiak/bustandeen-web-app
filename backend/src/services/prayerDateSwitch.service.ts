@@ -72,11 +72,10 @@ export async function datesToConfirm(userId: string, openDay?: string): Promise<
     SalatLog.find({ userId, date: { $in: dates } }).lean(),
     getExcusedPrayersByDay(userId, dates[0]!, dates[dates.length - 1]!),
   ]);
-  const byDate = new Map(logs.map((l) => [l.date, l]));
+  const byDate = new Map(logs.map((l) => [l.date, new Map(Object.entries(l.prayers))]));
   return dates.filter((d) =>
     PRAYER_IDS.some(
-      (p) =>
-        !excused.get(d)?.has(p) && (byDate.get(d)?.prayers[p]?.status ?? 'pending') === 'pending'
+      (p) => !excused.get(d)?.has(p) && (byDate.get(d)?.get(p)?.status ?? 'pending') === 'pending'
     )
   );
 }

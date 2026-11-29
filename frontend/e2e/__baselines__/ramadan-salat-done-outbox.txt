@@ -23,7 +23,8 @@
     "date": "2027-02-20",
     "location": "home",
     "tasbeeh": true,
-    "ayatulKursi": false
+    "ayatulKursi": false,
+    "prayedAt": "2027-02-20T10:00:00.000Z"
    },
    "owner": "demo-001"
   }

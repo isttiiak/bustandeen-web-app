@@ -6,7 +6,8 @@
    "vars": {
     "prayer": "fajr",
     "status": "pending",
-    "date": "2026-10-15"
+    "date": "2026-10-15",
+    "prayedAt": "2026-10-15T15:00:00.000Z"
    },
    "owner": "demo-001"
   },
@@ -20,7 +21,8 @@
     "tasbeeh": false,
     "ayatulKursi": false,
     "windowStart": "2026-10-15T05:49:00.000Z",
-    "windowEnd": "2026-10-15T09:04:00.000Z"
+    "windowEnd": "2026-10-15T09:04:00.000Z",
+    "prayedAt": "2026-10-15T15:00:00.000Z"
    },
    "owner": "demo-001"
   },
@@ -29,7 +31,8 @@
    "vars": {
     "prayer": "asr",
     "status": "missed",
-    "date": "2026-10-15"
+    "date": "2026-10-15",
+    "prayedAt": "2026-10-15T15:00:00.000Z"
    },
    "owner": "demo-001"
   }

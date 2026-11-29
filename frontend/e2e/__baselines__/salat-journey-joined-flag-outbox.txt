@@ -10,7 +10,8 @@
     "location": "home",
     "tasbeeh": false,
     "ayatulKursi": false,
-    "jam": "takhir"
+    "jam": "takhir",
+    "prayedAt": "2026-10-15T13:00:00.000Z"
    },
    "owner": "demo-001"
   },
@@ -25,7 +26,8 @@
     "ayatulKursi": false,
     "windowStart": "2026-10-15T12:48:00.000Z",
     "windowEnd": "2026-10-15T17:44:00.000Z",
-    "jam": "takhir"
+    "jam": "takhir",
+    "prayedAt": "2026-10-15T13:00:00.000Z"
    },
    "owner": "demo-001"
   }

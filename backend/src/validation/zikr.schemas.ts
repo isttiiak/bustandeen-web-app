@@ -45,58 +45,76 @@ const TS_MAX_AHEAD_MS = 26 * 60 * 60 * 1000;
 const tsField = z
   .number()
   .optional()
-  .refine(
-    (ts) =>
-      ts === undefined || (ts > Date.now() - TS_MAX_AGE_MS && ts < Date.now() + TS_MAX_AHEAD_MS),
-    { message: 'ts out of allowed range (max 2 days back)' }
-  );
+  .refine((ts) => ts === undefined || ts < Date.now() + TS_MAX_AHEAD_MS, {
+    message: 'ts out of allowed range',
+  });
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+/** A batch counted offline may be sent up to 14 days later (outboxRetry.ts), plus slack. */
+const OFFLINE_MAX_AGE_MS = 16 * DAY_MS;
+
+/**
+ * Counts may be at most 2 days before the day they are sent as. For a batch that waited
+ * offline that is its own `today`, not the day it arrives (time audit M8: anything that
+ * waited over 4 days was refused and lost). The noon of `today` minus 2 days, at UTC+14, is
+ * still inside the third date before `today`.
+ */
+function tsRecentEnough(ts: number | undefined, today: string | undefined): boolean {
+  if (ts === undefined || ts > Date.now() - TS_MAX_AGE_MS) return true;
+  if (!today || ts <= Date.now() - OFFLINE_MAX_AGE_MS) return false;
+  return ts > Date.parse(`${today}T00:00:00Z`) - 3 * DAY_MS;
+}
+const TS_TOO_OLD = { message: 'ts out of allowed range (max 2 days back)' };
 
 // Increments are flushed from an offline queue, so their `today` may be old.
 const todayField = replayedClientToday.optional();
 
-// Real wall-clock moment of the tap (for time-of-day/session analytics) —
-// same bounds as `ts` but not used for day-bucketing, so no Fajr-boundary
-// backfill reasoning applies, just "recent enough to be real".
+// Real wall-clock moment of the tap (for time-of-day/session analytics): not used for
+// day-bucketing, just "recent enough to be real" for a batch that waited offline.
 const realTsField = z
   .number()
   .optional()
   .refine(
     (ts) =>
       ts === undefined ||
-      (ts > Date.now() - 3 * 24 * 60 * 60 * 1000 && ts < Date.now() + 24 * 60 * 60 * 1000),
+      (ts > Date.now() - OFFLINE_MAX_AGE_MS && ts < Date.now() + 24 * 60 * 60 * 1000),
     { message: 'realTs out of allowed range' }
   );
 
 export const incrementSchema = z.object({
-  body: z.object({
-    zikrType: zikrTypeName,
-    amount: amountField,
-    ts: tsField,
-    realTs: realTsField,
-    timezoneOffset: z.number().min(-720).max(840).optional(),
-    today: todayField,
-  }),
+  body: z
+    .object({
+      zikrType: zikrTypeName,
+      amount: amountField,
+      ts: tsField,
+      realTs: realTsField,
+      timezoneOffset: z.number().min(-720).max(840).optional(),
+      today: todayField,
+    })
+    .refine((b) => tsRecentEnough(b.ts, b.today), TS_TOO_OLD),
 });
 
 export const batchIncrementSchema = z.object({
-  body: z.object({
-    increments: z
-      .array(
-        z.object({
-          zikrType: zikrTypeName,
-          amount: amountField,
-          ts: tsField,
-          realTs: realTsField,
-          startTs: realTsField,
-          untimedAmount: z.number().int().min(-10_000).max(10_000).optional(),
-          manual: z.boolean().optional(),
-        })
-      )
-      .min(1)
-      .max(100),
-    timezoneOffset: z.number().min(-720).max(840).optional(),
-    today: todayField,
-  }),
+  body: z
+    .object({
+      increments: z
+        .array(
+          z.object({
+            zikrType: zikrTypeName,
+            amount: amountField,
+            ts: tsField,
+            realTs: realTsField,
+            startTs: realTsField,
+            untimedAmount: z.number().int().min(-10_000).max(10_000).optional(),
+            manual: z.boolean().optional(),
+          })
+        )
+        .min(1)
+        .max(100),
+      timezoneOffset: z.number().min(-720).max(840).optional(),
+      today: todayField,
+    })
+    .refine((b) => b.increments.every((i) => tsRecentEnough(i.ts, b.today)), TS_TOO_OLD),
 });
 
 export const timeOfDaySchema = z.object({

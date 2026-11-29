@@ -25,6 +25,7 @@ vi.mock('react-hot-toast', () => ({ default: { error: toastError, success: vi.fn
 
 const { useZikrStore } = await import('./useZikrStore.js');
 const { getTrackingDay } = await import('../utils/trackingDay.js');
+const { peekSyncOutbox, clearSyncOutbox } = await import('../utils/syncOutbox.js');
 const { addDaysYmd, placeNoonTs } = await import('../utils/placeClock.js');
 
 type Body = {
@@ -52,6 +53,7 @@ beforeEach(() => {
   vi.stubGlobal('fetch', fetchMock);
   fetchMock.mockReset();
   toastError.mockClear();
+  clearSyncOutbox();
   vi.spyOn(console, 'warn').mockImplementation(() => {});
   vi.spyOn(console, 'error').mockImplementation(() => {});
   useZikrStore.setState({
@@ -109,16 +111,26 @@ describe('day rollover keeps the taps that were not sent yet', () => {
     expect(JSON.parse(state().inflight!.body).today).toBe(yesterday());
   });
 
-  it('files counts from before yesterday under yesterday, the oldest day the server takes', async () => {
+  it('files counts from six days ago under their own day', async () => {
     fetchMock.mockImplementation(ok);
-    useZikrStore.setState({ pending: { SubhanAllah: 9 }, lastResetDate: addDaysYmd(today(), -6) });
+    const then = addDaysYmd(today(), -6);
+    useZikrStore.setState({ pending: { SubhanAllah: 9 }, lastResetDate: then });
     state().checkAndResetIfNewDay();
     await vi.advanceTimersByTimeAsync(0);
-    expect(sentBodies()[0]!.today).toBe(yesterday());
+    expect(sentBodies()[0]!.today).toBe(then);
+    expect(sentBodies()[0]!.increments[0]).toMatchObject({ amount: 9, ts: placeNoonTs(then) });
+  });
+
+  it('older than the offline limit: under the oldest day the server takes', async () => {
+    fetchMock.mockImplementation(ok);
+    useZikrStore.setState({ pending: { SubhanAllah: 9 }, lastResetDate: addDaysYmd(today(), -40) });
+    state().checkAndResetIfNewDay();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(sentBodies()[0]!.today).toBe(addDaysYmd(today(), -13));
     expect(sentBodies()[0]!.increments[0]!.amount).toBe(9);
   });
 
-  it('does not lose them when an earlier batch is still stuck: they carry into the new day', async () => {
+  it('an earlier batch is still stuck: they wait in the offline queue under their own day', async () => {
     fetchMock.mockImplementation(offline);
     useZikrStore.setState({ pending: { SubhanAllah: 7 }, lastResetDate: today() });
     await state().flush(); // batch of 7 stays in flight
@@ -127,8 +139,32 @@ describe('day rollover keeps the taps that were not sent yet', () => {
 
     state().checkAndResetIfNewDay();
     expect(state().inflight!.body).toBe(stuck); // untouched, same op id
-    expect(state().pending).toEqual({ SubhanAllah: 4 }); // not thrown away
+    expect(state().pending).toEqual({}); // not left to become the new day's
     expect(state().counts).toEqual({});
+    const queued = peekSyncOutbox();
+    expect(queued).toHaveLength(1);
+    expect(queued[0]).toMatchObject({
+      tracker: 'zikr',
+      method: 'post',
+      url: '/api/zikr/increment/batch',
+      body: { today: yesterday(), increments: [{ amount: 4, ts: placeNoonTs(yesterday()) }] },
+    });
+  });
+
+  it('the offline queue cannot be written: they carry into the new day, never lost', async () => {
+    fetchMock.mockImplementation(offline);
+    useZikrStore.setState({ pending: { SubhanAllah: 7 }, lastResetDate: today() });
+    await state().flush();
+    useZikrStore.setState({ pending: { SubhanAllah: 4 }, lastResetDate: yesterday() });
+    const real = localStorage.setItem;
+    localStorage.setItem = (k: string, v: string) => {
+      if (k === 'bustandeen_sync_outbox') throw new Error('full');
+      real.call(localStorage, k, v);
+    };
+    state().checkAndResetIfNewDay();
+    localStorage.setItem = real;
+    expect(state().pending).toEqual({ SubhanAllah: 4 });
+    expect(peekSyncOutbox()).toEqual([]);
   });
 
   it('with nothing pending it only resets the day', async () => {

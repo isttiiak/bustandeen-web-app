@@ -63,14 +63,38 @@ function opKey(op: NewSalatOp): string {
     : `nafl:${op.vars.date ?? ''}`;
 }
 
+/** An edit of the same mark made while still offline is not a new moment (time audit h). */
+function keepFirstMoment(op: NewSalatOp, earlier: QueuedSalatOp | undefined): NewSalatOp {
+  if (op.kind === 'prayer' && earlier?.kind === 'prayer') {
+    if (earlier.vars.status !== op.vars.status) return op;
+    return { ...op, vars: { ...op.vars, prayedAt: earlier.vars.prayedAt ?? op.vars.prayedAt } };
+  }
+  if (op.kind === 'nafl' && earlier?.kind === 'nafl') {
+    const done = (v: UpdateNaflVars) => `${v.completed} ${[...v.types].sort().join()}`;
+    if (done(earlier.vars) !== done(op.vars)) return op;
+    const completedAt = earlier.vars.completedAt ?? op.vars.completedAt;
+    return { ...op, vars: { ...op.vars, completedAt } };
+  }
+  return op;
+}
+
+/** The body to send for a queued op: one queued by an older version has no moment of its
+ * own, so it gets the time it was queued. */
+export function salatOpBody(op: QueuedSalatOp): UpdatePrayerVars | UpdateNaflVars {
+  const at = new Date(op.queuedAt).toISOString();
+  return op.kind === 'prayer'
+    ? { ...op.vars, prayedAt: op.vars.prayedAt ?? at }
+    : { ...op.vars, completedAt: op.vars.completedAt ?? at };
+}
+
 export function enqueueSalatOp(op: NewSalatOp): void {
   const key = opKey(op);
   const owner = currentOutboxOwner();
-  const queue = readQueue().filter(
-    (existing) => opKey(existing) !== key || existing.owner !== owner
-  );
+  const all = readQueue();
+  const isSame = (q: QueuedSalatOp) => opKey(q) === key && q.owner === owner;
+  const queue = all.filter((q) => !isSame(q));
   queue.push({
-    ...op,
+    ...keepFirstMoment(op, all.find(isSame)),
     id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
     queuedAt: Date.now(),
     owner,

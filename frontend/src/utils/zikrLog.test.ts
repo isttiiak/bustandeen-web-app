@@ -211,10 +211,12 @@ describe('rejectedLogSummary (U4: a queued log the server refused)', () => {
     const sum = rejectedLogSummary(body);
     expect(sum).toEqual({ count: 250, ts: body.increments[0]!.ts });
   });
-  it('ignores anything that is not a manual log', () => {
+  it('counter taps that waited offline are never dropped silently', () => {
+    expect(rejectedLogSummary({ increments: [{ amount: 5, ts: 1 }] })).toEqual({ count: 5, ts: 1 });
+  });
+  it('ignores anything that holds no counts', () => {
     expect(rejectedLogSummary(null)).toBeNull();
     expect(rejectedLogSummary({ date: '2026-10-01' })).toBeNull();
-    expect(rejectedLogSummary({ increments: [{ amount: 5, ts: 1 }] })).toBeNull();
     expect(rejectedLogSummary({ increments: [{ amount: 0, ts: 1, manual: true }] })).toBeNull();
   });
 });

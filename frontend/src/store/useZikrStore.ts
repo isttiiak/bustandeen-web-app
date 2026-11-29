@@ -4,7 +4,7 @@ import { getUserTimezoneOffset } from '../utils/timezone.js';
 import { getTrackingDay } from '../utils/trackingDay.js';
 import { addDaysYmd, placeNoonTs } from '../utils/placeClock.js';
 import { API_BASE, getIdToken } from '../lib/api.js';
-import { newOpId, peekSyncOutbox } from '../utils/syncOutbox.js';
+import { enqueueSyncOp, newOpId, peekSyncOutbox } from '../utils/syncOutbox.js';
 import { currentOutboxOwner } from '../utils/outboxOwner.js';
 import { todaysLoggedCounts } from '../utils/zikrLog.js';
 import { isDeviceDateError, notifyDeviceDateWrong } from '../utils/deviceDate.js';
@@ -276,6 +276,34 @@ function stageBatch(day: string): ZikrInflight | null {
   return batch;
 }
 
+/** The day closed taps are sent as: their own, or the oldest day the server takes. */
+function oldestSent(day: string, today: string): string {
+  const oldest = addDaysYmd(today, -MAX_DAYS_BACK);
+  return day < oldest ? oldest : day;
+}
+/** One day inside the 14 the offline queue keeps (outboxRetry.ts). */
+const MAX_DAYS_BACK = 13;
+
+/** Closed-day taps that cannot become the in-flight batch: into the offline queue, which
+ * replays them in order under the same op id. `pending` is emptied only once they are
+ * really stored there. */
+function queueClosedDay(day: string): void {
+  const { pending, untimed, tapSpan, timezoneOffset } = useZikrStore.getState();
+  const entries = Object.entries(pending).filter(([, a]) => a !== 0);
+  if (!entries.length) return;
+  const batch = buildBatch(day, entries, untimed, tapSpan, timezoneOffset);
+  enqueueSyncOp({
+    id: batch.opId,
+    tracker: 'zikr',
+    method: 'post',
+    url: '/api/zikr/increment/batch',
+    body: JSON.parse(batch.body) as Record<string, unknown>,
+  });
+  if (!peekSyncOutbox().some((op) => op.id === batch.opId)) return;
+  useZikrStore.setState({ pending: {}, untimed: {}, tapSpan: {} });
+  flushZikrLocalPersistence();
+}
+
 /** Put a refused batch back into `pending`, added to whatever was tapped since. */
 function restoreBatchToPending(batch: ZikrInflight): void {
   const incs = readBatch(batch) ?? [];
@@ -343,16 +371,17 @@ export const useZikrStore = create<ZikrState>()(
         const lastReset = get().lastResetDate;
         if (lastReset === today) return;
         // Taps not yet sent belong to the day that just closed: send them as
-        // that day instead of throwing them away (audit P1-4). The oldest day
-        // the server takes is yesterday, so a longer gap files under yesterday.
+        // that day instead of throwing them away (audit P1-4). Only one batch can
+        // wait here: while an earlier one is still stuck (offline for days), they
+        // go to the offline queue, still under their own day (time audit M8).
         let staged = false;
-        if (lastReset && !get().inflight) {
-          const yesterday = addDaysYmd(today, -1);
-          staged = stageBatch(lastReset < yesterday ? yesterday : lastReset) !== null;
+        if (lastReset) {
+          const day = oldestSent(lastReset, today);
+          if (get().inflight) queueClosedDay(day);
+          else staged = stageBatch(day) !== null;
         }
-        // Staged: pending already moved into the batch, so only the day's
-        // display counts reset. Not staged because an earlier batch is still
-        // stuck (only one batch can wait): the taps carry into the new day,
+        // The taps have moved out of `pending`, so only the day's display counts
+        // reset. If the queue could not be written they carry into the new day,
         // one day off rather than lost.
         set({ counts: {}, lastResetDate: today });
         if (staged) void get().flush();
@@ -823,12 +852,11 @@ function adoptRecord(key: string): void {
         }
       }
     } else if (!inflight) {
-      // Taps from a day that has closed go out as that day (never today's), the
-      // oldest the server takes being yesterday: the same rule as a day rollover.
-      const yesterday = addDaysYmd(today, -1);
+      // Taps from a day that has closed go out as that day (never today's): the
+      // same rule as a day rollover.
       const entries = Object.entries(rec.pending).filter(([, a]) => a !== 0);
       inflight = buildBatch(
-        rec.day < yesterday ? yesterday : rec.day,
+        oldestSent(rec.day, today),
         entries,
         rec.untimed,
         rec.tapSpan,

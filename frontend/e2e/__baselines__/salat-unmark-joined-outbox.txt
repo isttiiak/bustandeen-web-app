@@ -10,7 +10,8 @@
     "location": "home",
     "tasbeeh": false,
     "ayatulKursi": false,
-    "jam": null
+    "jam": null,
+    "prayedAt": "2026-10-15T13:00:00.000Z"
    },
    "owner": "demo-001"
   },
@@ -19,7 +20,8 @@
    "vars": {
     "prayer": "isha",
     "status": "pending",
-    "date": "2026-10-15"
+    "date": "2026-10-15",
+    "prayedAt": "2026-10-15T13:00:00.000Z"
    },
    "owner": "demo-001"
   }

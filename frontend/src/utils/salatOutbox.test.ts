@@ -186,3 +186,50 @@ describe('salat outbox: retry rules', () => {
     expect(toastError.mock.calls[0]![1]).toMatchObject({ id: 'salat-outbox-dropped' });
   });
 });
+
+// Time audit h: an offline tap keeps the moment it was made.
+describe('the moment of an offline tap', () => {
+  const at = '2026-03-01T01:00:00.000Z';
+  const later = '2026-03-01T09:00:00.000Z';
+  const op = (status: 'completed' | 'missed', prayedAt?: string) =>
+    ({ kind: 'prayer', vars: { prayer: 'fajr', status, date: '2026-03-01', prayedAt } }) as const;
+  const queuedAt = () => (peekSalatOutbox()[0]!.vars as { prayedAt?: string }).prayedAt;
+
+  it('an edit while still offline keeps the first moment', () => {
+    enqueueSalatOp(op('completed', at));
+    enqueueSalatOp(op('completed', later));
+    expect(queuedAt()).toBe(at);
+  });
+
+  it('a new status is a new moment', () => {
+    enqueueSalatOp(op('missed', at));
+    enqueueSalatOp(op('completed', later));
+    expect(queuedAt()).toBe(later);
+  });
+
+  it('nafl: a new rakat count keeps the first moment, another prayer is a new one', () => {
+    const nafl = (types: 'duha'[] | ('duha' | 'ishraq')[], rakat: number, completedAt: string) =>
+      enqueueSalatOp({
+        kind: 'nafl',
+        vars: { completed: true, types, rakat, date: '2026-03-01', completedAt },
+      });
+    const moment = () => (peekSalatOutbox()[0]!.vars as { completedAt?: string }).completedAt;
+    nafl(['duha'], 2, at);
+    nafl(['duha'], 4, later);
+    expect(moment()).toBe(at);
+    nafl(['duha', 'ishraq'], 4, later);
+    expect(moment()).toBe(later);
+  });
+
+  it('a change queued by an older version is sent with the time it was queued', async () => {
+    enqueueSalatOp(fajr('completed'));
+    const { queuedAt: ms } = peekSalatOutbox()[0]!;
+    await replaySalatOutbox(qc as never);
+    expect(patch).toHaveBeenCalledWith('/api/salat/prayer', {
+      prayer: 'fajr',
+      status: 'completed',
+      date: '2026-03-01',
+      prayedAt: new Date(ms).toISOString(),
+    });
+  });
+});

@@ -1,11 +1,11 @@
 import { z } from 'zod';
-import { clientToday } from './clientDay.js';
+import { clientToday, replayedClientToday } from './clientDay.js';
 
 const dateStr = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
 export const quranReadSchema = z.object({
   body: z.object({
-    date: dateStr,
+    date: replayedClientToday,
     // Half pages allowed; bounded so a typo can't corrupt stats
     pages: z.number().min(0.5).max(604),
     advancePosition: z.boolean().default(true),
@@ -60,7 +60,7 @@ export const quranDuaBookmarkSchema = z.object({
 
 export const quranReadAyatSchema = z.object({
   body: z.object({
-    date: dateStr,
+    date: replayedClientToday,
     // count 0 is allowed only to carry a pure surah-completion signal
     count: z.number().int().min(0).max(700),
     surah: z.number().int().min(1).max(114).optional(),
@@ -111,7 +111,7 @@ export const quranSessionSaveSchema = z.object({
       .min(8)
       .max(64)
       .regex(/^[a-zA-Z0-9-]+$/),
-    date: dateStr,
+    date: replayedClientToday,
     startedAt: z.coerce.date(),
     endedAt: z.coerce.date(),
     // Bounded generously above the client's own idle/tafsir caps — this is a
