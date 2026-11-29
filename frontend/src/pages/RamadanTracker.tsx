@@ -32,7 +32,7 @@ export default function RamadanTracker() {
     gate,
     prayerDay,
     window_,
-    excusedToday,
+    salatExcused,
     nightDay,
     nightTarawih,
     toggleTarawih,
@@ -75,7 +75,7 @@ export default function RamadanTracker() {
         {/* Salat + nafl, inline: no trip to /salat and back */}
         <RamadanSalatCard
           date={prayerDay}
-          excused={excusedToday}
+          excused={salatExcused}
           tarawih={nightTarawih}
           tarawihNight={nightDay?.dayNumber}
           onToggleTarawih={nightDay ? toggleTarawih : undefined}

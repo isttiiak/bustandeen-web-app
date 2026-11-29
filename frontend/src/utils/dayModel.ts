@@ -5,11 +5,12 @@
 //
 //  - prayer date: the five prayers, kaza, Jumu'ah. The date of the latest Fajr: Isha
 //    keeps the date of its evening even when prayed after midnight.
+//  - fast date: fasting and Ramadan days. The civil date at the place.
 //  - counter day: zikr, Quran, adhkar, hifz. The only day that follows the setting.
 //
 // Without a saved place there is no Fajr to ask, so days are the phone's civil dates.
 import { calcPrayerTimesForDay } from './prayerTimes.js';
-import { addDaysYmd, deviceYmd, placeYmd, readSavedPlace } from './placeClock.js';
+import { addDaysYmd, deviceYmd, placeToday, placeYmd, readSavedPlace } from './placeClock.js';
 
 export type DayStartMode = 'fajr' | 'midnight' | 'maghrib';
 
@@ -49,6 +50,11 @@ export function prayerDate(now: Date = new Date()): string {
 export function openPrayerDate(now: Date = new Date()): string {
   const day = prayerDate(now);
   return readSavedPlace() || now.getHours() >= 12 ? day : addDaysYmd(day, -1);
+}
+
+/** The fast of this moment, and its Ramadan day: the civil date at the place. */
+export function fastDate(now: Date = new Date()): string {
+  return placeToday(now);
 }
 
 /** The day zikr, Quran, adhkar and hifz are counted under, in the person's mode. */

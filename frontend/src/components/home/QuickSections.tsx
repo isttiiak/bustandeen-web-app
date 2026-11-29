@@ -25,7 +25,6 @@ import { counterHref, getQuickZikr, type QuickZikr } from '../../utils/zikrQuick
 import { zikrDisplayName } from '../../utils/zikrLibrary.js';
 import { getDayRuling, VOLUNTARY_BY_ID } from '../../utils/fastingRules.js';
 import { nextSunnahFast, quickFastPlan } from '../../utils/fastingQuick.js';
-import { getHijriToday } from '../../utils/islamicCalendar.js';
 import { calcPrayerTimesForDay, formatTime } from '../../utils/prayerTimes.js';
 import { deviceYmd, ymdNoon } from '../../utils/placeClock.js';
 import { celebrateSmall } from '../../utils/celebrate.js';
@@ -281,7 +280,7 @@ export function FastingQuickCard({ excused }: { excused: boolean }) {
   const { data: summary } = useFastingSummary();
   const upsert = useUpsertFastingLog();
   const clear = useClearFastingLog();
-  const ruling = useMemo(() => getDayRuling(new Date(date + 'T12:00:00'), getHijriToday()), [date]);
+  const ruling = useMemo(() => getDayRuling(ymdNoon(date)), [date]);
   const plan = quickFastPlan(ruling);
   const fasting = log?.status === 'intended' || log?.status === 'completed';
   const broke = log?.status === 'broken';

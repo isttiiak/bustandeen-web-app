@@ -2,6 +2,18 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.194.5 - Ramadan and fasting keep the fast's own date - 2026-11-29
+
+Time audit d, f, M1 and M3.
+
+### Fixed
+
+- **Ramadan page, Ramadan analytics, Home countdown:** they followed the day setting, so before Fajr (and, in Maghrib mode, all day) 1 Ramadan was "not Ramadan" and a fast was saved on the day before; Maghrib mode also called Eid Ramadan. They now use the civil date at the place.
+- **Fasting page and Home fasting card, after Maghrib:** today's fast took the next Hijri day's ruling (the Arafah fast showed as haram, 13 Dhul Hijjah as allowed, the 12th as Ayyam al-Bid). A fast now takes its own date's ruling and Hijri label.
+- **Tarawih in the Salat tracker** was shown by Umm al-Qura on the phone's date: hidden on the first night, shown on Eid night. It follows the app's Hijri date (moon sighting, manual adjustment, Maghrib).
+
+No stored fast is moved or changed.
+
 ## v5.194.4 - Isha after midnight is never missed early - 2026-11-29
 
 Prayers are stored by prayer date, whatever the day setting says (time audit, claim c). Maghrib mode keeps its rows until its own fix.

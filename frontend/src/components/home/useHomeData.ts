@@ -15,6 +15,7 @@ import { useCycleActive, useCycleSummary } from '../../hooks/useCycle.js';
 import { useUiStore } from '../../store/useUiStore.js';
 import { salatToday } from '../../utils/salatDay.js';
 import { getRamadanWindow } from '../../utils/ramadan.js';
+import { fastDate } from '../../utils/dayModel.js';
 import { getFridayHour } from '../../utils/fridayHour.js';
 import { HIGHLIGHT_CAP, orderHighlights } from '../../utils/homeSpecial.js';
 import { useUpdateProfile, useUserProfile } from '../../hooks/useUserProfile.js';
@@ -163,7 +164,9 @@ export function useHomeData() {
   const { data: cycleSummary } = useCycleSummary();
   const discreetMode = useUiStore((s) => s.discreetMode);
   // The whole ummah counts down to Ramadan — a small pill on the fasting card
-  const ramadan = useMemo(() => getRamadanWindow(), []);
+  const fastToday = fastDate();
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- recalculated when the date changes: getRamadanWindow reads it itself
+  const ramadan = useMemo(() => getRamadanWindow(), [fastToday]);
   // Friday specials — reuse the same minute tick that drives the prayer widget
   const isFridayToday = useMemo(() => isFriday(), []);
   const fridayHour = useMemo(

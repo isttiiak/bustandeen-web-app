@@ -359,7 +359,7 @@
           <button class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-control text-[11px] font-bold text-brand-gold border border-brand-gold/40 bg-brand-gold/10 hover:bg-brand-gold/20 transition-colors" title="Countdown to Ramadan">
            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
             <path d="<48:f4c03581>">
-           "Ramadan in 116d"
+           "Ramadan in 115d"
       <div aria-hidden="true" class="flex items-center gap-2 text-brand-gold/70 my-5" role="separator">
        <span class="h-px flex-1 bg-brand-border">
        <svg aria-hidden="true" class="w-4 h-4" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">

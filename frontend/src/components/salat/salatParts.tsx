@@ -4,6 +4,7 @@
 import type { TFunction } from 'i18next';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { getHijriToday } from '../../utils/islamicCalendar.js';
 import { salatOpenDay, salatToday } from '../../utils/salatDay.js';
 import type { PrayerId, PrayerLocation, PrayerStatus } from '../../hooks/useSalatLog.js';
 import type { SunnahSlot } from '../../utils/sunnahGuide.js';
@@ -27,18 +28,13 @@ import { MosqueIcon, type IconProps } from '../icons/IslamicIcons.js';
 // not to voluntary rak'ah counting — Istiak's spec.)
 export const MIN_RAKAT = 2;
 
+/**
+ * Whether tarawih belongs to now: the Islamic day (from Maghrib, with the country's moon
+ * sighting or the person's own adjustment) is in Ramadan. So it shows from the first
+ * night, the evening before 1 Ramadan, and not on Eid night.
+ */
 export function isRamadanNow(): boolean {
-  try {
-    const month = parseInt(
-      new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura', { month: 'numeric' }).format(
-        new Date()
-      ),
-      10
-    );
-    return month === 9;
-  } catch {
-    return false;
-  }
+  return getHijriToday()?.month === 9;
 }
 
 export function todayStr() {
