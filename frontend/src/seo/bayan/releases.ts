@@ -21,6 +21,22 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.196.4',
+    date: '2026-11-30',
+    text: {
+      en: {
+        title: 'A fair start',
+        fixed: [
+          'Someone new to the app no longer gets missed prayers from the day before they joined.',
+        ],
+      },
+      bn: {
+        title: 'ন্যায্য শুরু',
+        fixed: ['অ্যাপে নতুন কেউ এলে যোগ দেওয়ার আগের দিনের নামায আর ছুটে যাওয়া হিসেবে যোগ হয় না।'],
+      },
+    },
+  },
+  {
     version: '5.196.3',
     date: '2026-11-29',
     text: {

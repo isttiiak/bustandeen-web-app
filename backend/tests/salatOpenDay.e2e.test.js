@@ -140,3 +140,37 @@ describe('openDay keeps a day whose prayers are not over', () => {
     expect(await owed(uid)).toBe(0);
   });
 });
+
+// A new person with no saved place, before noon: yesterday is still open, but it is a day
+// before they started, so it is never counted (v5.194.4 counted it).
+describe('someone who starts while yesterday is open', () => {
+  async function newPerson(uid) {
+    const token = fakeJwt({ uid, email: `${uid}@test.dev`, name: uid });
+    await request(app).post('/api/auth/verify').send({ idToken: token });
+    return (r) => r.set('Authorization', `Bearer ${token}`);
+  }
+  const total = async (uid) => {
+    const d = await SalatDebt.findOne({ userId: uid });
+    return Object.values(d.owed.toObject()).reduce((a, b) => a + b, 0);
+  };
+
+  test.each(READS)('%s first: starts today and owes nothing of yesterday', async (name, url) => {
+    const uid = `start-${name}`;
+    const as = await newPerson(uid);
+    await as(request(app).get(url(`today=${today}&openDay=${yesterday}`)));
+    const d = await SalatDebt.findOne({ userId: uid });
+    expect([d.since, d.lastAccrualDate]).toEqual([today, yesterday]);
+    await as(request(app).get(url(`today=${today}`))); // after noon
+    expect(await total(uid)).toBe(0);
+    expect(await SalatLog.countDocuments({ userId: uid })).toBe(0);
+  });
+
+  test('several first reads at once agree', async () => {
+    const uid = 'start-parallel';
+    const as = await newPerson(uid);
+    const q = `today=${today}&openDay=${yesterday}`;
+    await Promise.all(READS.map(([, url]) => as(request(app).get(url(q)))));
+    await as(request(app).get(`/api/salat/debt?today=${today}`));
+    expect(await total(uid)).toBe(0);
+  });
+});

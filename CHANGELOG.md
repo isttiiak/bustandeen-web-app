@@ -2,6 +2,12 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.196.4 - A new person owes nothing from before they started - 2026-11-30
+
+### Fixed
+
+- Since v5.194.4, someone new with no saved place who first opened the app before noon started counting from yesterday, and five prayers of that day were added to their kaza after noon. A new record now starts today. Nothing already stored is changed.
+
 ## v5.196.3 - The edges of the day, and clear names for it - 2026-11-29
 
 Time audit k, M6, M13 to M16, M19, M20. The last fix of the audit.

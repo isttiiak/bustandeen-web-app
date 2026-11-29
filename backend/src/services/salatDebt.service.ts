@@ -428,13 +428,20 @@ async function countMissedDay(userId: string, day: string): Promise<void> {
   for (const pid of pending) await adjustDebt(userId, pid, 1, day, undefined, true);
 }
 
-export async function ensureCaughtUp(userId: string, today?: string): Promise<void> {
+export async function ensureCaughtUp(
+  userId: string,
+  today?: string,
+  /** The day a new record starts on, when `today` is an earlier day still open (see sweepDay
+   * in the controller): a person owes nothing from before they started. */
+  startDay?: string
+): Promise<void> {
   // Never sweep past the latest day that can be "today" anywhere on earth: a
   // cursor claimed in the future would skip every real day until then (audit
   // 2026-11-16 P0-3). Routes already refuse such a day; this guards any caller.
   const latest = latestPossibleToday();
   const asked = today ?? todayDateString();
   const t = asked > latest ? latest : asked;
+  const start = startDay && startDay > t && startDay <= latest ? startDay : t;
   await releaseExcusedDebt(userId, t);
   await restoreUncoveredDays(userId, t);
   // A new record starts on the PERSON's own day, not the server's UTC date (audit
@@ -443,7 +450,7 @@ export async function ensureCaughtUp(userId: string, today?: string): Promise<vo
   // counted. `since` is their first day; the cursor is the day before it.
   const doc = await SalatDebt.findOneAndUpdate(
     { userId },
-    { $setOnInsert: { userId, since: t, lastAccrualDate: shiftDateStr(t, -1) } },
+    { $setOnInsert: { userId, since: start, lastAccrualDate: shiftDateStr(start, -1) } },
     { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true }
   );
 
@@ -452,7 +459,7 @@ export async function ensureCaughtUp(userId: string, today?: string): Promise<vo
     // only the winner sets it; a racing loser's condition just won't match.
     await SalatDebt.updateOne(
       { userId, lastAccrualDate: { $exists: false } },
-      { $set: { since: doc.since ?? t, lastAccrualDate: shiftDateStr(t, -1) } }
+      { $set: { since: doc.since ?? start, lastAccrualDate: shiftDateStr(start, -1) } }
     );
     return;
   }
@@ -480,9 +487,13 @@ export async function ensureCaughtUp(userId: string, today?: string): Promise<vo
  * move, so the next request retries; nothing is lost, and a salat page that
  * could be shown is not turned into an error (audit P1-2).
  */
-export async function ensureCaughtUpOrLog(userId: string, today?: string): Promise<void> {
+export async function ensureCaughtUpOrLog(
+  userId: string,
+  today?: string,
+  startDay?: string
+): Promise<void> {
   try {
-    await ensureCaughtUp(userId, today);
+    await ensureCaughtUp(userId, today, startDay);
   } catch (err) {
     console.error('salat sweep failed (will retry on the next request):', (err as Error).message);
   }
