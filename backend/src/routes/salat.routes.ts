@@ -5,6 +5,8 @@ import { idempotent } from '../middleware/idempotency.js';
 import {
   updatePrayerSchema,
   updateNaflSchema,
+  getTahajjudSchema,
+  setTahajjudSchema,
   getSalatLogSchema,
   getSalatDebtSchema,
   getSalatJourneySchema,
@@ -30,6 +32,9 @@ router.patch('/prayer', requireAuth, validate(updatePrayerSchema), salatControll
 router.patch('/nafl', requireAuth, validate(updateNaflSchema), salatController.updateNafl);
 
 // GET /api/salat/history
+router.get('/tahajjud', requireAuth, validate(getTahajjudSchema), salatController.getTahajjud);
+router.put('/tahajjud', requireAuth, validate(setTahajjudSchema), salatController.setTahajjud);
+
 router.get('/history', requireAuth, validate(salatHistorySchema), salatController.getHistory);
 
 // GET /api/salat/analytics

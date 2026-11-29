@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import * as salatService from '../services/salat.service.js';
 import { runIdempotent } from '../middleware/idempotency.js';
+import * as tahajjudService from '../services/tahajjud.service.js';
 import * as salatDebtService from '../services/salatDebt.service.js';
 import {
   PrayerId,
@@ -98,6 +99,39 @@ export const updateNafl = async (
     };
     const log = await salatService.updateNafl(req.user.uid, completed, types, rakat, date);
     res.json({ ok: true, log });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const getTahajjud = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const night = String(req.query['night']);
+    res.json({ ok: true, ...(await tahajjudService.getTahajjud(req.user.uid, night)) });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const setTahajjud = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const b = req.body as tahajjudService.SetTahajjudInput;
+    await tahajjudService.setTahajjud(req.user.uid, {
+      night: String(b.night),
+      done: b.done === true,
+      rakat: Number(b.rakat),
+      ...(b.at ? { at: String(b.at) } : {}),
+      ...(b.date ? { date: String(b.date) } : {}),
+    });
+    res.json({ ok: true });
   } catch (err) {
     next(err);
   }

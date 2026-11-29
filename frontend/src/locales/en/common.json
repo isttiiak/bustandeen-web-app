@@ -2644,6 +2644,20 @@
     "adhkarToggle": "Morning and evening adhkār",
     "adhkarToggleDesc": "On Fajr until sunrise and on Maghrib until ʿIshāʾ, while their time is open"
   },
+  "tahajjud": {
+    "tonight": "Tonight · {{day}}",
+    "nightOf": "Night of {{day}}",
+    "prayedAt": "Prayed {{date}}, {{time}}",
+    "once": "One night counts once",
+    "streak": "{{n}} nights in a row",
+    "fewer": "Two rak'ahs fewer",
+    "more": "Two rak'ahs more",
+    "fail": "Could not save tahajjud. Please try again."
+  },
+  "placeNote": {
+    "night": "Without your place the app cannot tell when the night begins, so it uses your phone's date.",
+    "add": "Add your place"
+  },
   "salatTracker": {
     "excusedPrayer": "Excused",
     "excusedPrayerNote": "Excused: not owed because of your Rayhanah days. Nothing to log.",

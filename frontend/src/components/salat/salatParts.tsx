@@ -6,7 +6,13 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getHijriToday } from '../../utils/islamicCalendar.js';
 import { salatOpenDay, salatToday } from '../../utils/salatDay.js';
-import type { PrayerId, PrayerLocation, PrayerStatus } from '../../hooks/useSalatLog.js';
+import {
+  SELECTABLE_NAFL_TYPES,
+  type NaflType,
+  type PrayerId,
+  type PrayerLocation,
+  type PrayerStatus,
+} from '../../hooks/useSalatLog.js';
 import type { SunnahSlot } from '../../utils/sunnahGuide.js';
 import { formatLocaleDate } from '../../utils/localeDate.js';
 import { translateReference } from '../../utils/localeReference.js';
@@ -36,6 +42,10 @@ export const MIN_RAKAT = 2;
 export function isRamadanNow(): boolean {
   return getHijriToday()?.month === 9;
 }
+
+/** The nafl kinds to offer. Tahajjud has its own card, by night; an older mark still shows. */
+export const naflChoices = (chosen: NaflType[] = []) =>
+  SELECTABLE_NAFL_TYPES.filter((m) => m.id !== 'tahajjud' || chosen.includes('tahajjud'));
 
 export function todayStr() {
   // The prayer date (utils/salatDay.ts): before today's Fajr it is still yesterday's,

@@ -7,7 +7,7 @@
     "completed": true,
     "types": [
      "duha",
-     "tahajjud"
+     "ishraq"
     ],
     "rakat": 6,
     "date": "2026-10-15"

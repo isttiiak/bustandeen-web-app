@@ -21,6 +21,26 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.195.0',
+    date: '2026-11-29',
+    text: {
+      en: {
+        title: 'Tahajjud, night by night',
+        added: [
+          'From Isha until Fajr a Tonight card lets you mark tahajjud for the coming date, beside your open Isha. One night counts once, whether you prayed before or after midnight.',
+          'Where a date depends on your place, the app now asks for it. You can skip it and keep tracking.',
+        ],
+      },
+      bn: {
+        title: 'রাত ধরে তাহাজ্জুদ',
+        added: [
+          'ইশা থেকে ফজর পর্যন্ত আজ রাতের কার্ডে আসন্ন তারিখের তাহাজ্জুদ চিহ্নিত করা যায়, খোলা ইশার পাশেই। মধ্যরাতের আগে বা পরে, এক রাত একবারই গোনা হয়।',
+          'যেখানে তারিখ আপনার অবস্থানের উপর নির্ভর করে, অ্যাপ এখন তা জানতে চায়। এড়িয়ে গিয়েও হিসাব রাখা যায়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.194.6',
     date: '2026-11-29',
     text: {

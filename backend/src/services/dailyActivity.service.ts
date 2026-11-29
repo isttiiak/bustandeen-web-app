@@ -70,6 +70,7 @@ export async function computeFeatureCounts(days: string[]): Promise<Map<string, 
       $or: [
         ...PRAYERS.map((p) => ({ [`prayers.${p}.status`]: { $in: ['completed', 'kaza'] } })),
         { 'nafl.completed': true },
+        { 'tahajjud.rakat': { $exists: true } },
       ],
     }),
     distinctPerDay(QuranLog, days, {

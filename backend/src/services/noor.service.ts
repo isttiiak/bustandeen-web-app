@@ -125,7 +125,9 @@ async function loadNoorSeries(
   const loadFrom = shift(from, -NOOR_WEIGHTS.steadyMax);
   const [salatLogs, zikrRows, quranLogs, fastLogs, zikrGoalDoc, quranProfile, intervals] =
     await Promise.all([
-      SalatLog.find({ userId, date: { $gte: loadFrom, $lte: to } }).select('date prayers nafl'),
+      SalatLog.find({ userId, date: { $gte: loadFrom, $lte: to } }).select(
+        'date prayers nafl tahajjud'
+      ),
       ZikrDaily.aggregate([
         {
           $match: {
@@ -175,7 +177,7 @@ async function loadNoorSeries(
       if (st === 'completed' || st === 'kaza') done++;
     }
     salatByDay.set(log.date, done);
-    if (log.nafl?.completed) naflDays.add(log.date);
+    if (log.nafl?.completed || log.tahajjud) naflDays.add(log.date);
   }
   const zikrByDay = new Map<string, number>();
   const salawatDays = new Set<string>();

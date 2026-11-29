@@ -2,6 +2,20 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.195.0 - Tahajjud by night, with a Tonight card - 2026-11-29
+
+Time audit g. Owner's sketch, shown from Isha.
+
+### Added
+
+- **Tonight card** on the Salat page and the Ramadan page, from Isha to Fajr, beside the still-open Isha: tahajjud for the night of the coming date. At any other time, and on a past date, it is the night of the date on screen, so a night can be marked late. It keeps the moment and the real date, and counts one night once. It says nothing about when the last third begins.
+- `GET` and `PUT /api/salat/tahajjud`; kept on the `SalatLog` row of the date that follows the night. No new collection or index. Streak by night; a Rayhanah rest day neither breaks nor extends it.
+- **Asking for a place:** the tahajjud card and the tarawih row ask for one where the date depends on it. Nothing is blocked; without one the phone's date is kept.
+
+### Changed
+
+- Tahajjud is no longer in the nafl list (an older mark still shows and stays where it is). It still counts as a voluntary prayer in Noor and in the nafl days.
+
 ## v5.194.6 - Tarawih belongs to its night - 2026-11-29
 
 Time audit e and M2.

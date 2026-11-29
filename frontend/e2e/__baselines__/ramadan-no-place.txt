@@ -315,6 +315,29 @@
           <button aria-expanded="false" aria-label="Nafl details" class="inline-flex items-center gap-1 px-2 py-1 rounded-control text-[11px] font-bold border transition-colors bg-brand-deep border-brand-border text-white/75 hover:text-white">
            <svg aria-hidden="true" class="w-3.5 h-3.5 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
+       <section aria-labelledby="id5" class="rounded-card border overflow-hidden shadow-elev-1 bg-brand-deep border-brand-border" data-testid="tahajjud-card">
+        <p class="px-3.5 pt-3 text-[11px] font-bold uppercase tracking-wide text-brand-info">
+         "Night of Saturday, Feb 20"
+        <div class="p-3.5 pt-2 flex items-center gap-3">
+         <span class="w-10 h-10 shrink-0 rounded-full border flex items-center justify-center border-brand-border text-white/70">
+          <svg aria-hidden="true" class="w-5 h-5" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
+           <path d="<48:d4b5bdae>">
+           <path d="<57:113b21ba>">
+         <div class="flex-1 min-w-0">
+          <h2 class="text-white font-bold text-sm leading-tight" id="id5">
+           "Tahajjud"
+          <p class="text-white/70 text-xs mt-0.5 leading-snug">
+           "One night counts once"
+         <button aria-pressed="false" class="min-h-[44px] inline-flex items-center gap-1 px-3 rounded-control text-xs font-bold border transition-colors bg-brand-deep border-brand-border text-white/75 hover:border-brand-info/50 hover:text-white" type="button">
+          "Mark done"
+        <p class="flex items-start gap-2 px-3 py-2.5 border-t border-brand-border/50 text-white/70 text-xs leading-snug">
+         <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="<37:85aca009>" stroke-linecap="round" stroke-linejoin="round">
+          <path d="<78:3543606e>" stroke-linecap="round" stroke-linejoin="round">
+         <span class="min-w-0">
+          "Without your place the app cannot tell when the night begins, so it uses your phone's date."
+          <a class="text-brand-emerald font-semibold underline" data-discover="true" href="/prayer-times">
+           "Add your place"
        <section class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-5">
         <h2 class="font-display text-white font-bold text-base flex items-center gap-2 mb-3">
          <svg aria-hidden="true" class="w-5 h-5 text-brand-gold" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
