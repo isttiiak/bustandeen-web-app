@@ -181,7 +181,7 @@
             <p class="font-semibold text-sm">
              "হিজরি দিন"
             <p class="text-xs text-white/70 mt-0.5 leading-snug">
-             "ইসলামি ক্যালেন্ডার দিন। শুরু হয় সূর্যাস্তে (মাগরিব), মধ্যরাতে নয়"
+             "মাগরিবে শুরু হয় এবং হিজরি তারিখ অনুসরণ করে, তাই বৃহস্পতিবার সন্ধ্যা থেকেই শুক্রবারের দিন"
            <button aria-label="হিজরি দিন সম্পর্কে আরও" class="absolute top-2 right-2 w-7 h-7 grid place-items-center rounded-full text-white/60 hover:text-brand-emerald hover:bg-brand-surface transition-colors">
             <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
              <path d="<152:ad11e729>" stroke-linecap="round" stroke-linejoin="round">

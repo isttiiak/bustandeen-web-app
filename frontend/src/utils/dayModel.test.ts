@@ -128,24 +128,15 @@ describe('what salat calls send', () => {
     expect(salatDayQuery(now)).toBe('today=2026-12-04&openDay=2026-12-03');
   });
 
-  it('a switch between Fajr and midnight mode moves nothing', () => {
+  it('a mode switch moves nothing', () => {
     place('Dhaka');
     for (const iso of ['2026-12-04T00:30:00+06:00', '2026-12-04T13:00:00+06:00']) {
       setDayStartModeLocal('fajr');
       const before = [salatToday(at(iso)), salatOpenDay(at(iso))];
-      setDayStartModeLocal('midnight');
-      expect([salatToday(at(iso)), salatOpenDay(at(iso))]).toEqual(before);
-    }
-  });
-
-  // Maghrib mode keeps its stored rows until its own fix: changing them here would
-  // split one person's day over two rows.
-  it('Maghrib mode with a place is unchanged for now', () => {
-    place('Dhaka');
-    setDayStartModeLocal('maghrib');
-    for (const iso of ['2026-12-04T00:30:00+06:00', '2026-12-04T13:00:00+06:00']) {
-      expect(salatToday(at(iso))).toBe(getTrackingDay(at(iso)));
-      expect(salatOpenDay(at(iso))).toBe(getTrackingDay(at(iso)));
+      for (const mode of ['midnight', 'maghrib'] as const) {
+        setDayStartModeLocal(mode);
+        expect([salatToday(at(iso)), salatOpenDay(at(iso))]).toEqual(before);
+      }
     }
   });
 });

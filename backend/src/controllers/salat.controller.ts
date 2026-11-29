@@ -3,6 +3,7 @@ import * as salatService from '../services/salat.service.js';
 import { runIdempotent } from '../middleware/idempotency.js';
 import * as tahajjudService from '../services/tahajjud.service.js';
 import * as salatDebtService from '../services/salatDebt.service.js';
+import * as prayerDateSwitch from '../services/prayerDateSwitch.service.js';
 import {
   PrayerId,
   PrayerStatus,
@@ -24,10 +25,25 @@ const sweepDay = (req: Request): string | undefined => {
   return today && today < openDay ? today : openDay;
 };
 
+/** The sweep every salat read starts with. The switch to prayer dates is marked first: if
+ * that fails nothing is swept, and the next request tries again. */
+async function catchUp(req: Request): Promise<void> {
+  const today = req.query['today'] as string | undefined;
+  if (req.query['prayerDates'] && today) {
+    try {
+      await prayerDateSwitch.noteSwitch(req.user.uid, today);
+    } catch (err) {
+      console.error('prayer date switch failed (will retry):', (err as Error).message);
+      return;
+    }
+  }
+  await salatDebtService.ensureCaughtUpOrLog(req.user.uid, sweepDay(req));
+}
+
 export const getLog = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const date = req.query['date'] as string | undefined;
-    await salatDebtService.ensureCaughtUpOrLog(req.user.uid, sweepDay(req));
+    await catchUp(req);
     const log = await salatService.getLogReadOnly(req.user.uid, date);
     res.json({ ok: true, log });
   } catch (err) {
@@ -144,7 +160,7 @@ export const getHistory = async (
 ): Promise<void> => {
   try {
     const days = Number(req.query['days'] ?? 30);
-    await salatDebtService.ensureCaughtUpOrLog(req.user.uid, sweepDay(req));
+    await catchUp(req);
     const logs = await salatService.getSalatHistory(req.user.uid, days);
     res.json({ ok: true, logs });
   } catch (err) {
@@ -160,7 +176,7 @@ export const getAnalytics = async (
   try {
     const days = Number(req.query['days'] ?? 30);
     const today = req.query['today'] as string | undefined;
-    await salatDebtService.ensureCaughtUpOrLog(req.user.uid, sweepDay(req));
+    await catchUp(req);
     const User = (await import('../models/User.js')).default;
     const user = await User.findOne({ uid: req.user.uid })
       .select('salatResetDate createdAt')
@@ -262,9 +278,12 @@ export const getJourney = async (
 
 export const getDebt = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
-    await salatDebtService.ensureCaughtUpOrLog(req.user.uid, sweepDay(req));
-    const debt = await salatDebtService.getDebtReadOnly(req.user.uid);
-    res.json({ ok: true, ...debt });
+    await catchUp(req);
+    const [debt, confirmDates] = await Promise.all([
+      salatDebtService.getDebtReadOnly(req.user.uid),
+      prayerDateSwitch.datesToConfirm(req.user.uid, sweepDay(req)),
+    ]);
+    res.json({ ok: true, ...debt, confirmDates });
   } catch (err) {
     next(err);
   }

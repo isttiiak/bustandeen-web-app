@@ -1,3 +1,4 @@
+import { noteModeChange } from './prayerDateSwitch.service.js';
 import PendingSignup from '../models/PendingSignup.js';
 import admin from 'firebase-admin';
 import { isFirebaseInitialized } from '../config/firebaseAdmin.js';
@@ -139,6 +140,7 @@ export interface UserUpdateFields {
   /** A number = the user's own offset; null = Automatic (T4.1) */
   hijriOffset?: number | null;
   dayStartMode?: 'fajr' | 'midnight' | 'maghrib';
+  prayerDatesFrom?: string;
   aiEnabled?: boolean;
   /** true = onboarding finished, skipped or dismissed. Only the first one is
    * recorded; it can't be un-set (the flow stays reachable from Settings). */
@@ -359,8 +361,12 @@ export async function updateUser(uid: string, fields: UserUpdateFields): Promise
     (updates as Record<string, unknown>).hijriOffset = fields.hijriOffset ?? 0;
     (updates as Record<string, unknown>).hijriOffsetSet = fields.hijriOffset !== null;
   }
-  if (fields.dayStartMode !== undefined)
+  if (fields.dayStartMode !== undefined) {
     (updates as Record<string, unknown>).dayStartMode = fields.dayStartMode;
+    // Before the mode is replaced: the switch needs the mode being left.
+    if (fields.prayerDatesFrom)
+      await noteModeChange(uid, fields.dayStartMode, fields.prayerDatesFrom);
+  }
   if (fields.aiEnabled !== undefined) updates.aiEnabled = fields.aiEnabled;
   if (fields.onboarded) {
     // Separate conditional write so a repeat call keeps the first timestamp.

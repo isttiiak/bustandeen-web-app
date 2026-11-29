@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import axios from 'axios';
 import api from '../lib/api.js';
 import { useAuthStore } from '../store/useAuthStore.js';
+import { salatToday } from '../utils/salatDay.js';
 
 export interface DBUserProfile {
   uid?: string;
@@ -106,7 +107,13 @@ function useUserMutation<V>(
 /** Saves profile fields and/or the picture. */
 export function useUpdateProfile() {
   return useUserMutation((patch: ProfilePatch) =>
-    api.patch<UserReply>('/api/user/me', patch).then((r) => r.data)
+    api
+      .patch<UserReply>(
+        '/api/user/me',
+        // Says that this app stores prayers by prayer date (utils/salatDay.ts).
+        patch.dayStartMode ? { ...patch, prayerDatesFrom: salatToday() } : patch
+      )
+      .then((r) => r.data)
   );
 }
 

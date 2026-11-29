@@ -91,17 +91,17 @@ describe('nightFastDate (whose night it is)', () => {
       vi.stubGlobal('localStorage', store);
       store.setItem('bustandeen_location', JSON.stringify(DHAKA));
       setDayStartModeLocal(mode);
-      // Evening of fast 20: every mode still calls it fast 20's day, but the
-      // night is the 21st.
+      // Evening of fast 20: Fajr and midnight mode still call it fast 20's day, the Hijri
+      // day has moved on; the night is the 21st in all of them.
       const evening = new Date(maghrib().getTime() + 90 * 60_000);
-      expect(getTrackingDay(evening)).toBe(day);
+      expect(getTrackingDay(evening)).toBe(mode === 'maghrib' ? '2027-03-01' : day);
       expect(nightFastDate(evening, day, maghrib())).toBe('2027-03-01');
       // 1 am, still the 21st night: the modes disagree on the day, the night
       // does not.
       const next = '2027-03-01';
       const oneAm = new Date(`${next}T01:00:00+06:00`);
       const nextMaghrib = calcPrayerTimesForDay(DHAKA.latitude, DHAKA.longitude, next).maghrib;
-      expect(getTrackingDay(oneAm)).toBe(mode === 'midnight' ? next : day);
+      expect(getTrackingDay(oneAm)).toBe(mode === 'fajr' ? day : next);
       expect(nightFastDate(oneAm, next, nextMaghrib)).toBe(next);
     }
   );

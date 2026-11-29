@@ -2,6 +2,23 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.196.0 - The Hijri day is the Islamic day, and moves no prayer - 2026-11-29
+
+Time audit a, b, M4, M5. The Hijri day is one of the three day settings (stored as `maghrib`).
+
+### Fixed
+
+- **Prayers:** in the Hijri day, Friday's Fajr, Dhuhr and Asr were stored under Thursday, and Friday's Dhuhr was not seen as Jumu'ah. The five prayers, kaza, Jumu'ah, Rayhanah and Musafir now use the prayer date in every setting.
+- **The label:** from Maghrib the Hijri day carries the date of the daylight that follows, the same as the Hijri date. It carried the date of the sunset.
+- Home offers Done and Kaza in the Hijri day too.
+- Near the polar night, zikr counted after Maghrib was refused when the next noon was over 24 hours away (limit now 26 hours).
+
+### The switch, for anyone already in this mode
+
+- No stored row is changed. The first request of an updated app marks the prayer date of the switch (`User.prayerDatesFrom`, never sent to clients); the sweep does not count that date and the one before, and the Salat page asks the person to confirm them (30 days). Old clients are handled as before.
+- The zikr streak forgives one skipped date there, once.
+- New optional fields: `prayerDates=1` on salat reads (this mode only), `prayerDatesFrom` on a mode change, `confirmDates` in the kaza debt reply. No new collection or index.
+
 ## v5.195.0 - Tahajjud by night, with a Tonight card - 2026-11-29
 
 Time audit g. Owner's sketch, shown from Isha.

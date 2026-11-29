@@ -543,6 +543,8 @@ export interface SalatDebt {
   /** Civil date (YYYY-MM-DD) the current counting period started, or null
    * for a user with no debt doc yet. */
   since: string | null;
+  /** Dates to confirm after the switch to prayer dates (absent in some replies). */
+  confirmDates?: string[];
 }
 
 export function useSalatDebt() {

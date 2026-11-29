@@ -193,7 +193,7 @@
             <p class="font-semibold text-sm">
              "Hijri day"
             <p class="text-xs text-white/70 mt-0.5 leading-snug">
-             "Islamic calendar day. Starts at sunset (Maghrib), not midnight"
+             "Starts at Maghrib and carries the Hijri date, so Thursday evening is already Friday's day"
            <button aria-label="More about Hijri day" class="absolute top-2 right-2 w-7 h-7 grid place-items-center rounded-full text-white/60 hover:text-brand-emerald hover:bg-brand-surface transition-colors">
             <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
              <path d="<152:ad11e729>" stroke-linecap="round" stroke-linejoin="round">

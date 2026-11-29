@@ -28,6 +28,7 @@ import SalatWeekStrip from '../components/salat/SalatWeekStrip.js';
 import FridayHourCard from '../components/salat/FridayHourCard.js';
 import SalatHero from '../components/salat/SalatHero.js';
 import SalatPrayerRow from '../components/salat/SalatPrayerRow.js';
+import SalatConfirmDays from '../components/salat/SalatConfirmDays.js';
 import SalatFridayTravel from '../components/salat/SalatFridayTravel.js';
 import SalatPrayerDetails from '../components/salat/SalatPrayerDetails.js';
 import SalatPrayerToggle from '../components/salat/SalatPrayerToggle.js';
@@ -209,6 +210,15 @@ export default function SalatTracker() {
               />
             );
           })()}
+
+          <SalatConfirmDays
+            dates={debt?.confirmDates ?? []}
+            selectedDate={selectedDate}
+            onSelect={(d) => {
+              setSelectedDate(d);
+              setExpandedPrayer(null);
+            }}
+          />
 
           {travelDay && musafir && (
             <MusafirBanner state={musafir} today={selectedDate} variant="salat" />

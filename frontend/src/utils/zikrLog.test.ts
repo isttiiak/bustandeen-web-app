@@ -106,11 +106,11 @@ describe('target day in each day-start mode', () => {
     expect(logTargetDay(2, at(2026, 10, 11, 0, 5))).toBe('2026-10-09');
   });
 
-  it('maghrib mode: before sunset is still yesterday, from sunset today', () => {
+  it('maghrib mode (Hijri day): before sunset today, from sunset the next date', () => {
     setDayStartModeLocal('maghrib');
     const maghrib = getMaghribTime(at(2026, 10, 11, 12))!;
-    expect(logTargetDay(0, plusMin(maghrib, -1))).toBe('2026-10-10');
-    expect(logTargetDay(0, maghrib)).toBe('2026-10-11');
+    expect(logTargetDay(0, plusMin(maghrib, -1))).toBe('2026-10-11');
+    expect(logTargetDay(0, maghrib)).toBe('2026-10-12');
   });
 
   it('crosses month and year boundaries', () => {
@@ -147,12 +147,11 @@ describe('buildZikrLogBody', () => {
     }
   );
 
-  it('two days back stays inside the server window even when the day lags (maghrib)', () => {
-    setDayStartModeLocal('maghrib');
-    const justBeforeMaghrib = plusMin(getMaghribTime(at(2026, 10, 11, 12))!, -1);
-    const body = buildZikrLogBody('SubhanAllah', 1, 2, justBeforeMaghrib, justBeforeMaghrib);
-    const age = justBeforeMaghrib.getTime() - body.increments[0]!.ts;
-    expect(age).toBeGreaterThan(3 * DAY_MS);
+  it('two days back stays inside the server window when the day lags most (Fajr mode, before Fajr)', () => {
+    setDayStartModeLocal('fajr');
+    const justBeforeFajr = plusMin(getFajrTime(at(2026, 10, 11, 12))!, -1);
+    const body = buildZikrLogBody('SubhanAllah', 1, 2, justBeforeFajr, justBeforeFajr);
+    const age = justBeforeFajr.getTime() - body.increments[0]!.ts;
     expect(age).toBeLessThan(SERVER_MAX_AGE_MS);
   });
 
