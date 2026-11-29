@@ -21,6 +21,28 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.196.2',
+    date: '2026-11-29',
+    text: {
+      en: {
+        title: 'Noor and your averages on the right day',
+        fixed: [
+          'The Fasting & Worship card compares finished days only, so the day still open no longer lowers your averages.',
+          'Noor no longer falls at midnight or Maghrib: it follows the prayer day, until Fajr.',
+          'A fresh start begins on the right day for prayers and for fasts.',
+        ],
+      },
+      bn: {
+        title: 'নূর ও আপনার গড় সঠিক দিনে',
+        fixed: [
+          'রোজা ও ইবাদত কার্ড এখন শুধু শেষ হওয়া দিনগুলো তুলনা করে, তাই চলমান দিন আর গড় কমিয়ে দেয় না।',
+          'মধ্যরাতে বা মাগরিবে নূর আর কমে যায় না: এটি ফজর পর্যন্ত নামাযের দিন অনুসরণ করে।',
+          'নতুন শুরু এখন নামায ও রোযা দুটোর জন্যই সঠিক দিন থেকে হয়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.196.1',
     date: '2026-11-29',
     text: {

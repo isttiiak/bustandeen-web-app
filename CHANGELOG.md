@@ -2,6 +2,22 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.196.2 - Insights, Noor and fresh starts on each area's own day - 2026-11-29
+
+Time audit j, M10, M11, M12, M21.
+
+### Fixed
+
+- **Insights** compare finished days only: before the next Fajr the open day counted as a full one, and today's empty zikr and Quran lowered the averages. Prayers excused by Rayhanah are not counted as missed.
+- **Noor and the friends circle:** prayers, fasts and the Noor score follow the prayer date, zikr and Quran the counter day, so the score no longer falls at midnight or Maghrib. The number of prayers due uses the real times at the viewer's place (fixed hours without one).
+- **Noor on the day an episode starts or ends:** the prayers she prayed count; it is never below a rest day.
+- Seeing a friend's row no longer writes to that friend's longest streak.
+- **Fresh start:** salat begins on its prayer date and fasting on its fast date.
+
+### API
+
+- New optional fields: `salatDay` and `prayersDue` (friends summary), `salatDay` and `fastDay` (fresh start). Requests without them behave as before. Nothing stored is changed.
+
 ## v5.196.1 - Offline days keep their date, marks keep their moment - 2026-11-29
 
 Time audit h, i, M8, M9, M22.

@@ -72,7 +72,9 @@ async function loadDayTotals(userId: string, sinceKey: string): Promise<Map<stri
 export async function getStreakStatus(
   userId: string,
   timezoneOffset: number = DEFAULT_TIMEZONE_OFFSET,
-  todayStr?: string
+  todayStr?: string,
+  /** False when someone else is looking: their day must not set a person's record. */
+  record = true
 ): Promise<StreakStatus> {
   const [goalDoc, doc, resetKey, renamed] = await Promise.all([
     ZikrGoal.findOne({ userId }),
@@ -160,7 +162,9 @@ export async function getStreakStatus(
 
   // Persist ONLY the longest-streak high-water mark (never the anchor pair)
   const longest = Math.max(doc?.longestStreak ?? 0, streak);
-  if (doc && longest !== (doc.longestStreak ?? 0)) {
+  if (!record) {
+    // only read
+  } else if (doc && longest !== (doc.longestStreak ?? 0)) {
     doc.longestStreak = longest;
     await doc.save();
   } else if (!doc && streak > 0) {

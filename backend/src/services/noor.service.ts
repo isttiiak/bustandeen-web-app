@@ -4,7 +4,7 @@ import QuranLog from '../models/QuranLog.js';
 import QuranProfile from '../models/QuranProfile.js';
 import ZikrGoal from '../models/ZikrGoal.js';
 import ZikrDaily from '../models/ZikrDaily.js';
-import { getExcusedIntervals } from './cycle.service.js';
+import { getExcusedPrayersByDay } from './cycle.service.js';
 import type { SecretArea } from '../models/SocialProfile.js';
 
 /** Areas to leave out of a series: the "secret deeds" of someone seen by a
@@ -31,6 +31,9 @@ export type NoorMask = Partial<Record<SecretArea, boolean>>;
  *   Excused day (Rayhanah, max 100) - prayer and fasting are paused, so:
  *     40  zikr vs goal   40  Quran (listening counts) vs goal
  *     10  steadiness     10  salawat/istighfar
+ *
+ * The day an episode starts or ends, when only some prayers are excused, gets the better of
+ * the two: the prayers she prayed count, and it is never below a rest day (audit M10).
  *
  * An "active day" (for steadiness) is any day with a non-zero base score.
  */
@@ -123,7 +126,7 @@ async function loadNoorSeries(
   mask: NoorMask = {}
 ): Promise<Map<string, DayNoor>> {
   const loadFrom = shift(from, -NOOR_WEIGHTS.steadyMax);
-  const [salatLogs, zikrRows, quranLogs, fastLogs, zikrGoalDoc, quranProfile, intervals] =
+  const [salatLogs, zikrRows, quranLogs, fastLogs, zikrGoalDoc, quranProfile, excusedBy] =
     await Promise.all([
       SalatLog.find({ userId, date: { $gte: loadFrom, $lte: to } }).select(
         'date prayers nafl tahajjud'
@@ -162,7 +165,7 @@ async function loadNoorSeries(
       ),
       ZikrGoal.findOne({ userId }),
       QuranProfile.findOne({ userId }).select('dailyGoalAyat'),
-      getExcusedIntervals(userId),
+      getExcusedPrayersByDay(userId, loadFrom, to),
     ]);
 
   const zikrGoal = zikrGoalDoc?.dailyTarget ?? 100;
@@ -192,9 +195,6 @@ async function loadNoorSeries(
   );
   const fastDays = new Set(fastLogs.map((l) => l.date));
 
-  const isExcused = (day: string): boolean =>
-    intervals.some((iv) => iv.start <= day && (iv.end === null ? day <= to : day <= iv.end));
-
   const out = new Map<string, DayNoor>();
   let run = 0;
   for (let day = loadFrom; day <= to; day = shift(day, 1)) {
@@ -207,13 +207,19 @@ async function loadNoorSeries(
       fasted: mask.fasting ? false : fastDays.has(day),
       nafl: mask.salat ? false : naflDays.has(day),
       salawat: mask.zikr ? false : salawatDays.has(day),
-      excused: isExcused(day),
+      excused: excusedBy.has(day),
     };
     // First learn whether the day is active (extends or resets the run), then
     // score it with the run length that ends on it.
-    const probe = computeDayNoor(inputs, 1);
-    run = probe.base > 0 ? run + 1 : 0;
-    const result = computeDayNoor(inputs, run);
+    const partly = excusedBy.has(day) && excusedBy.get(day)!.size < PRAYER_IDS.length;
+    const scored = (activeRun: number): DayNoor => {
+      const rest = computeDayNoor(inputs, activeRun);
+      if (!partly) return rest;
+      const ordinary = computeDayNoor({ ...inputs, excused: false }, activeRun);
+      return ordinary.base > rest.base ? ordinary : rest;
+    };
+    run = scored(1).base > 0 ? run + 1 : 0;
+    const result = scored(run);
     if (day >= from) {
       out.set(day, {
         ...result,
@@ -278,7 +284,9 @@ export async function getNoorSummary(
     const x = day.detail;
     // A day excused by the cycle is shown like any other active day (privacy):
     // prayer and fasting are filled in from the real effort, as for today.
-    weekPast.salat += x.excused ? Math.round(5 * Math.min(1, day.score / 100)) : x.salat;
+    weekPast.salat += x.excused
+      ? Math.max(x.salat, Math.round(5 * Math.min(1, day.score / 100)))
+      : x.salat;
     weekPast.fasts += (x.excused ? x.goalMet : x.fasted) ? 1 : 0;
     weekPast.zikr += x.zikr;
     weekPast.quran += x.quran;

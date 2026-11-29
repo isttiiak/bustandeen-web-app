@@ -15,6 +15,8 @@ export const connectSchema = z.object({
 export const socialSummarySchema = z.object({
   query: z.object({
     today: clientToday.optional(),
+    salatDay: clientToday.optional(),
+    prayersDue: z.coerce.number().int().min(0).max(5).optional(),
     timezoneOffset: z.coerce.number().min(-720).max(840).optional(),
   }),
   body: z.object({}).optional(),

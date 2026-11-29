@@ -96,9 +96,9 @@ describe('Salat reset date', () => {
   const body = stripComments(code);
 
   it('both resets send the app’s own day through their hooks', () => {
-    // Stats reset (U7): the shared Fresh start row, whose hook sends the tracking day.
+    // Stats reset (U7): the shared Fresh start row, whose hook sends each area's own day.
     expect(body).toMatch(/<FreshStart areas=\{\['salat'\]\} \/>/);
-    expect(stripComments(statsHook)).toMatch(/today: getTrackingDay\(\)/);
+    expect(stripComments(statsHook)).toMatch(/\.\.\.resetDays\(\)/);
     expect(body).toMatch(/resetDebt\.mutate\(\s*\{\s*today: salatToday\(\)\s*\}/);
   });
 
