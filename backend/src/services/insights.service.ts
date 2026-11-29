@@ -3,6 +3,7 @@ import SalatLog from '../models/SalatLog.js';
 import { PRAYER_IDS } from '../models/SalatLog.js';
 import QuranLog from '../models/QuranLog.js';
 import ZikrDaily from '../models/ZikrDaily.js';
+import { getExcusedPrayersByDay } from './cycle.service.js';
 import { unitsOf } from './quran.service.js';
 import { dayRange, DEFAULT_TIMEZONE_OFFSET, getTodayString } from '../utils/timezone-flexible.js';
 
@@ -38,6 +39,9 @@ export interface WorshipCorrelationResult {
 const MIN_SAMPLE_DAYS = 3;
 
 /**
+ * Only finished days are compared: `today` is the earliest day that is not over (of the
+ * prayer, fast and counter day), and the window is the `days` days before it.
+ *
  * Compares worship consistency on days the user actually completed a fast
  * against days they didn't, over the same window — "does fasting come with
  * more/less zikr, salat, and Quran, for you specifically." A self-relative
@@ -49,16 +53,17 @@ export async function getWorshipCorrelation(
   today?: string,
   timezoneOffset: number = DEFAULT_TIMEZONE_OFFSET
 ): Promise<WorshipCorrelationResult> {
-  // Callers send the tracking day; without one, the user's civil day (was UTC)
-  const end = today ?? getTodayString(timezoneOffset);
+  // Without one, the user's civil day (was UTC)
+  const end = shiftDateStr(today ?? getTodayString(timezoneOffset), -1);
   const start = shiftDateStr(end, -(days - 1));
 
-  const [fastingLogs, salatLogs, quranLogs, zikrRecords] = await Promise.all([
+  const [fastingLogs, salatLogs, quranLogs, zikrRecords, excused] = await Promise.all([
     FastingLog.find({ userId, date: { $gte: start, $lte: end }, status: 'completed' }),
     SalatLog.find({ userId, date: { $gte: start, $lte: end } }),
     QuranLog.find({ userId, date: { $gte: start, $lte: end } }),
     // By date: every bucket of these days, whatever offset it was saved under
     ZikrDaily.find({ userId, date: dayRange(start, end) }),
+    getExcusedPrayersByDay(userId, start, end),
   ]);
 
   const fastingSet = new Set(fastingLogs.map((f) => f.date));
@@ -76,20 +81,15 @@ export async function getWorshipCorrelation(
   for (let d = start; d <= end; d = shiftDateStr(d, 1)) {
     const bucket = fastingSet.has(d) ? fasting : nonFasting;
 
-    // Salat completion for the day — a past day with no log is 0 (fully
-    // missed), matching getSalatAnalytics; today with no log is skipped
-    // entirely since it isn't resolved yet and would bias today's partial day.
-    const log = salatByDate.get(d);
-    if (log) {
-      let done = 0;
-      for (const pid of PRAYER_IDS) {
-        const s = log.prayers[pid]?.status;
-        if (s === 'completed' || s === 'kaza') done++;
-      }
-      bucket.salat.push((done / PRAYER_IDS.length) * 100);
-    } else if (d < end) {
-      bucket.salat.push(0);
-    }
+    // Salat completion for the day — a day with no log is 0 (fully missed), and a prayer
+    // excused by Rayhanah is not owed, matching getSalatAnalytics.
+    const prayers = new Map(Object.entries(salatByDate.get(d)?.toObject().prayers ?? {}));
+    const owed = PRAYER_IDS.filter((pid) => !excused.get(d)?.has(pid));
+    const done = owed.filter((pid) => {
+      const s = prayers.get(pid)?.status;
+      return s === 'completed' || s === 'kaza';
+    });
+    if (owed.length) bucket.salat.push((done.length / owed.length) * 100);
 
     bucket.zikr.push(zikrByDate.get(d) ?? 0);
     bucket.quran.push(unitsOf(quranByDate.get(d)));

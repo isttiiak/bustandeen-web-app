@@ -4,8 +4,8 @@ import i18n from '../i18n.js';
 import api from '../lib/api.js';
 import { useAuthStore } from '../store/useAuthStore.js';
 import { getUserTimezoneOffset } from '../utils/timezone.js';
-import { salatToday } from '../utils/salatDay.js';
-import { getDayStartMode, getTrackingDay } from '../utils/trackingDay.js';
+import { prayersDue, salatToday } from '../utils/salatDay.js';
+import { getTrackingDay } from '../utils/trackingDay.js';
 
 export type Visibility = 'hidden' | 'streaks' | 'detail';
 export type SecretArea = 'salat' | 'zikr' | 'quran' | 'fasting';
@@ -80,20 +80,24 @@ export interface SocialSummary {
   pendingCount: number;
 }
 
-/** From Maghrib the Hijri day is already tomorrow's date, whose prayers have not begun: there
- * Noor is read on the prayer date. Each area gets its own day in a later fix (audit M12). */
-function localTodayStr(): string {
-  return getDayStartMode() === 'maghrib' ? salatToday() : getTrackingDay();
+/** The viewer's days for the circle: the counter day for zikr and Quran, the prayer date for
+ * prayers, fasts and Noor, and how many prayers have begun (audit M12). */
+export function circleQuery(now: Date = new Date()) {
+  const today = getTrackingDay(now);
+  const salatDay = salatToday(now);
+  const due = prayersDue(now);
+  const params = `today=${today}&salatDay=${salatDay}${due === null ? '' : `&prayersDue=${due}`}`;
+  return { today, salatDay, params };
 }
 
 export function useSocialSummary() {
   const user = useAuthStore((s) => s.user);
-  const today = localTodayStr();
+  const { today, salatDay, params } = circleQuery();
   return useQuery({
-    queryKey: ['social', 'summary', today],
+    queryKey: ['social', 'summary', today, salatDay],
     queryFn: async () => {
       const { data } = await api.get<SocialSummary & { ok: boolean }>(
-        `/api/social/summary?today=${today}&timezoneOffset=${getUserTimezoneOffset()}`
+        `/api/social/summary?${params}&timezoneOffset=${getUserTimezoneOffset()}`
       );
       return data;
     },
@@ -113,7 +117,7 @@ export function useSocialSummary() {
  */
 export function useCircleAllTime(enabled: boolean) {
   const user = useAuthStore((s) => s.user);
-  const today = localTodayStr();
+  const today = salatToday(); // Noor's day
   return useQuery({
     queryKey: ['social', 'alltime', today],
     queryFn: async () => {

@@ -19,12 +19,17 @@ export const resetHandler = async (
   next: NextFunction
 ): Promise<void> => {
   try {
-    const { areas, today, note } = req.body as {
+    const { areas, today, salatDay, fastDay, note } = req.body as {
       areas: statsReset.StatsArea[];
       today: string;
+      salatDay?: string;
+      fastDay?: string;
       note?: string;
     };
-    res.json({ ok: true, resets: await statsReset.resetAreas(req.user.uid, areas, today, note) });
+    res.json({
+      ok: true,
+      resets: await statsReset.resetAreas(req.user.uid, areas, today, note, { salatDay, fastDay }),
+    });
   } catch (err) {
     next(err);
   }

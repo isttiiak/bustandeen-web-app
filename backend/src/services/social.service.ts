@@ -506,41 +506,54 @@ function prayersDueNow(timezoneOffset: number, today?: string): number {
   return 0;
 }
 
+/** The days of the viewer the circle is read on. */
+interface CircleDays {
+  /** The counter day: zikr and Quran. */
+  today: string;
+  /** The prayer date: prayers, fasts and the Noor score (audit M12). The score belongs to it
+   * in every day setting, so it does not fall when the counter day changes at midnight or
+   * Maghrib. Older apps do not send it: their one day. */
+  salatDay: string;
+  /** How many of that date's prayers have begun at the viewer's place, when known. */
+  prayersDue?: number;
+}
+
 async function statsForUser(
   uid: string,
   viewerUid: string,
-  today: string,
+  days: CircleDays,
   timezoneOffset: number,
   privacy: PrivacySettings,
   excusedToday = false,
   sharesCycleWithViewer = false
 ): Promise<FriendStats> {
   const isMe = uid === viewerUid;
+  const { today, salatDay } = days;
   // The viewer always sees all of their own row
   const level: 'detail' | 'streaks' =
     isMe || privacy.visibility === 'detail' ? 'detail' : 'streaks';
   const secret = isMe ? NO_SECRET : privacy.secret;
 
-  const monthStart = today.substring(0, 8) + '01';
+  const monthStart = salatDay.substring(0, 8) + '01';
   const quranSince = shiftDateStr(today, -30);
 
   const [user, zikr, salatLog, fastsThisMonth, todayFastLog, quranLogs, quranProfile, noor] =
     await Promise.all([
       User.findOne({ uid }).select('displayName photoUrl avatarId country'),
-      getStreakStatus(uid, timezoneOffset, today),
-      SalatLog.findOne({ userId: uid, date: today }),
+      getStreakStatus(uid, timezoneOffset, today, isMe),
+      SalatLog.findOne({ userId: uid, date: { $eq: salatDay } }),
       FastingLog.countDocuments({
         userId: uid,
         status: 'completed',
-        date: { $gte: monthStart, $lte: today },
+        date: { $gte: monthStart, $lte: String(salatDay) },
       }),
-      FastingLog.findOne({ userId: uid, date: today }).select('status'),
+      FastingLog.findOne({ userId: uid, date: { $eq: salatDay } }).select('status'),
       QuranLog.find({ userId: uid, date: { $gte: quranSince, $lte: today } }).select(
         'date pages ayat'
       ),
       QuranProfile.findOne({ userId: uid }).select('dailyGoalAyat'),
       // Secret areas are left out of the Noor friends see (not of your own)
-      getNoorSummary(uid, today, secret),
+      getNoorSummary(uid, salatDay, secret),
     ]);
 
   let salatToday = 0;
@@ -563,7 +576,7 @@ async function statsForUser(
     cursor = shiftDateStr(cursor, -1);
   }
 
-  const prayersDue = prayersDueNow(timezoneOffset, today);
+  const prayersDue = days.prayersDue ?? prayersDueNow(timezoneOffset, salatDay);
   const score = noor.today.score;
   const zikrGoalMet = secret.zikr ? false : zikr.goalMet;
   let fastedToday = todayFastLog?.status === 'completed' || todayFastLog?.status === 'intended';
@@ -576,7 +589,9 @@ async function statsForUser(
     // has plausibly arrived at the viewer's local clock — a 4/5 at Dhuhr time
     // was a dead giveaway that the number was synthetic. Coarse fixed windows;
     // friends overwhelmingly share a locale.
-    salatToday = Math.min(prayersDue, Math.round(5 * Math.min(1, score / 100)));
+    // Never fewer than were really prayed before an episode began or after it ended.
+    const shown = Math.min(prayersDue, Math.round(5 * Math.min(1, score / 100)));
+    salatToday = Math.max(salatToday, shown);
     fastedToday = zikrGoalMet;
   }
 
@@ -655,7 +670,9 @@ const longestStreak = (f: FriendStats): number => Math.max(f.zikrStreak ?? 0, f.
 export async function getSummary(
   userId: string,
   today?: string,
-  timezoneOffset: number = DEFAULT_TIMEZONE_OFFSET
+  timezoneOffset: number = DEFAULT_TIMEZONE_OFFSET,
+  salatDay?: string,
+  prayersDue?: number
 ): Promise<SocialSummary> {
   // The real frontend always sends `today` explicitly; this fallback only
   // matters for callers that omit it. It must still honor timezoneOffset —
@@ -668,10 +685,12 @@ export async function getSummary(
   const privacyByUid = await visibleFriendPrivacy(profile.friends);
   const visibleFriendUids = [...privacyByUid.keys()];
 
-  // Everyone is judged on the VIEWER's calendar date — one consistent basis.
+  const days: CircleDays = { today: end, salatDay: salatDay ?? end, prayersDue };
+
+  // Everyone is judged on the VIEWER's days — one consistent basis.
   const uids = [userId, ...visibleFriendUids];
   const [excused, cycleShares] = await Promise.all([
-    getExcusedSet(uids, end),
+    getExcusedSet(uids, days.salatDay),
     getPartnerShareSet(uids, userId),
   ]);
   const stats = await Promise.all(
@@ -679,7 +698,7 @@ export async function getSummary(
       statsForUser(
         uid,
         userId,
-        end,
+        days,
         timezoneOffset,
         privacyByUid.get(uid) ?? { visibility: 'detail', secret: NO_SECRET },
         excused.has(uid),

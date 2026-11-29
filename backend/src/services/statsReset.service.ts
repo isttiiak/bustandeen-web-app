@@ -106,15 +106,20 @@ function markLegacyAll(r: StatsResets): void {
   }
 }
 
-/** Start the given areas again from `day`. Resetting an area twice on the
+/** Start the given areas again: salat from its prayer date, fasting from its fast date (audit
+ * M21), the rest from the counter day `today` (older apps: that day for all). Resetting an area twice on the
  * same day is a no-op (so a double tap never stacks entries). */
 export async function resetAreas(
   uid: string,
   areas: readonly StatsArea[],
-  day: string,
-  note = ''
+  today: string,
+  note = '',
+  own: { salatDay?: string; fastDay?: string } = {}
 ): Promise<StatsResets> {
-  if (!DAY_RE.test(day)) throw Object.assign(new Error('Invalid day'), { statusCode: 400 });
+  const dayOf = (area: StatsArea): string =>
+    (area === 'salat' ? own.salatDay : area === 'fasting' ? own.fastDay : undefined) ?? today;
+  if (![...areas].every((a) => DAY_RE.test(dayOf(a))))
+    throw Object.assign(new Error('Invalid day'), { statusCode: 400 });
   const current = new Map(Object.entries(await getResets(uid)));
   const resetAt = new Date();
   const cleanNote = note.trim().slice(0, 200);
@@ -122,6 +127,7 @@ export async function resetAreas(
   const all = STATS_AREAS.every((a) => areas.includes(a));
 
   for (const area of new Set(areas)) {
+    const day = dayOf(area);
     if (current.get(area)?.date === day) continue;
 
     if (area === 'salat') {

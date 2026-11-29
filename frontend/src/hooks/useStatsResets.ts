@@ -1,6 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import api from '../lib/api.js';
 import { useAuthStore } from '../store/useAuthStore.js';
+import { fastDate } from '../utils/dayModel.js';
+import { salatToday } from '../utils/salatDay.js';
 import { getTrackingDay } from '../utils/trackingDay.js';
 
 /** Stats fresh start (U7): backend/src/services/statsReset.service.ts. */
@@ -53,15 +55,20 @@ function useAfterReset() {
   };
 }
 
+/** Each area starts again on its own day (audit M21): zikr and Quran on the counter day,
+ * salat on the prayer date, fasting on the fast date. */
+export function resetDays(now: Date = new Date()) {
+  return { today: getTrackingDay(now), salatDay: salatToday(now), fastDay: fastDate(now) };
+}
+
 export function useResetStats() {
   const after = useAfterReset();
   return useMutation({
-    // The start day is the TRACKING day (CLAUDE.md), like the salat reset.
     mutationFn: async (vars: { areas: StatsArea[]; note?: string }) => {
       const { data } = await api.post<{ ok: boolean; resets: StatsResets }>('/api/stats/reset', {
         areas: vars.areas,
         note: vars.note || undefined,
-        today: getTrackingDay(),
+        ...resetDays(),
       });
       return data.resets;
     },

@@ -12,7 +12,14 @@ export const getSummary = async (
     const today = req.query['today'] as string | undefined;
     const rawOffset = req.query['timezoneOffset'];
     const offset = rawOffset !== undefined ? Number(rawOffset) : DEFAULT_TIMEZONE_OFFSET;
-    const summary = await socialService.getSummary(req.user.uid, today, offset);
+    const due = req.query['prayersDue'];
+    const summary = await socialService.getSummary(
+      req.user.uid,
+      today,
+      offset,
+      req.query['salatDay'] as string | undefined,
+      due !== undefined ? Number(due) : undefined
+    );
     res.json({ ok: true, ...summary });
   } catch (err) {
     next(err);

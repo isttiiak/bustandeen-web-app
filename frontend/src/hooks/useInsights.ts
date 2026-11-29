@@ -1,7 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 import api from '../lib/api.js';
 import { useAuthStore } from '../store/useAuthStore.js';
-import { placeToday } from '../utils/placeClock.js';
+import { fastDate } from '../utils/dayModel.js';
+import { salatOpenDay } from '../utils/salatDay.js';
+import { getTrackingDay } from '../utils/trackingDay.js';
 import { getUserTimezoneOffset } from '../utils/timezone.js';
 
 interface WorshipGroup {
@@ -18,16 +20,18 @@ export interface WorshipCorrelation {
   insufficientData: boolean;
 }
 
-function localTodayStr(): string {
-  // The calendar date at the saved prayer place (the phone's without one).
-  return placeToday();
+/** The earliest day that is not over, of prayers, fasts and counts: the server compares
+ * the finished days before it. */
+export function insightsDay(now: Date = new Date()): string {
+  const days = [salatOpenDay(now), fastDate(now), getTrackingDay(now)];
+  return days.reduce((a, b) => (a < b ? a : b));
 }
 
 /** Compares worship consistency on fasting vs. non-fasting days over the
  * same window — salat completion, zikr count, Quran reading. */
 export function useWorshipCorrelation(days = 90) {
   const user = useAuthStore((s) => s.user);
-  const today = localTodayStr();
+  const today = insightsDay();
   const timezoneOffset = getUserTimezoneOffset();
   return useQuery({
     queryKey: ['insights', 'worshipCorrelation', days, today],
