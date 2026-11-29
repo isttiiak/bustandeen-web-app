@@ -43,7 +43,7 @@ async function catchUp(req: Request): Promise<void> {
       return;
     }
   }
-  await salatDebtService.ensureCaughtUpOrLog(req.user.uid, sweepDay(req));
+  await salatDebtService.ensureCaughtUpOrLog(req.user.uid, sweepDay(req), today);
 }
 
 export const getLog = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
