@@ -2,6 +2,22 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.194.6 - Tarawih belongs to its night - 2026-11-29
+
+Time audit e and M2.
+
+### Fixed
+
+- **Tarawih no longer makes a fast.** A tap saved an intended Ramadan fast, which became a completed one the next day even for someone who did not fast. From the Salat tracker it could also replace a qada fast. A tarawih tap now marks only the night; no intention is set.
+- **One night, one date:** the Salat tracker and the Ramadan page marked the same night on different dates. Both use the night's own date (`nightDate` in `utils/dayModel.ts`: the fast that follows it).
+- Clearing a fast keeps the night's mark.
+
+### Added
+
+- `GET` and `PUT /api/fasting/tarawih`; nights are kept in `FastingProfile.tarawihNights`. Marks already on a fast's row are read as before, nothing is moved. A backup keeps the nights, and an older backup does not remove them. An older app still marks on the row, but can no longer replace another kind of fast.
+
+Without a saved place, an evening tap still marks that date (there is no Maghrib to ask).
+
 ## v5.194.5 - Ramadan and fasting keep the fast's own date - 2026-11-29
 
 Time audit d, f, M1 and M3.

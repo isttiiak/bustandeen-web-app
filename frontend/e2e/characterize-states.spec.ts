@@ -791,7 +791,7 @@ test('ramadan: the preview flag pretends the month has begun', async ({ page }) 
   await expectBaseline(page, 'ramadan.preview-live');
 });
 
-test('ramadan: tarawih on the eve of the last ten is saved on the 21st fast', async ({
+test('ramadan: tarawih on the eve of the last ten is saved on the 21st night', async ({
   page,
   context,
 }) => {
@@ -867,7 +867,7 @@ test('salat: the sunnah and nafl guidance and the adhkar can be switched off', a
   await expectBaseline(page, 'salat.guidance-off');
 });
 
-test('salat: Tarawih shows after Isha in Ramadan and is saved on the fast', async ({
+test('salat: Tarawih shows after Isha in Ramadan and is saved on its night', async ({
   page,
   context,
 }) => {

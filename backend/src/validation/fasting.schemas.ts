@@ -29,6 +29,14 @@ export const upsertFastingLogSchema = z.object({
     }),
 });
 
+export const tarawihSchema = z.object({
+  body: z.object({
+    /** The fast that follows the night (YYYY-MM-DD). */
+    night: dateStr,
+    tarawih: z.boolean(),
+  }),
+});
+
 export const clearFastingLogSchema = z.object({
   query: z.object({
     date: dateStr,

@@ -838,6 +838,7 @@ function buildHifzQueue() {
 // Fasting logs written in the demo (Home's Fasting section, the Fasting
 // page), kept in memory for this page view so a "Yes" survives the refetch.
 const demoFastingLogs = new Map<string, Record<string, unknown>>();
+const demoTarawih = new Set<string>();
 const demoAdhkarDays = new Map<string, { date: string; morning: boolean; evening: boolean }>();
 const queryDate = (url: string) => new URL(url, 'http://demo.local').searchParams.get('date');
 
@@ -899,6 +900,17 @@ export function getDemoResponse(
   gender = 'male',
   body?: unknown
 ): unknown {
+  if (url.includes('/api/fasting/tarawih')) {
+    if (method === 'put') {
+      const b = (typeof body === 'string' ? JSON.parse(body) : body) as {
+        night?: string;
+        tarawih?: boolean;
+      } | null;
+      if (b?.night) demoTarawih[b.tarawih ? 'add' : 'delete'](b.night);
+      return { ok: true };
+    }
+    return { ok: true, nights: [...demoTarawih] };
+  }
   if (url.includes('/api/fasting/log')) {
     if (method === 'put') {
       const b = (typeof body === 'string' ? JSON.parse(body) : body) as { date?: string } | null;

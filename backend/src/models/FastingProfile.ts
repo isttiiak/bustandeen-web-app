@@ -18,6 +18,10 @@ export interface IFastingProfile extends Document {
     startDate?: string;
   };
   vows: mongoose.Types.DocumentArray<IFastingVow & Document>;
+  /** Nights tarawih was prayed, named after the fast that follows the night. Kept apart
+   * from the fasts: marking one never makes or changes a fast. Nights marked before
+   * v5.194.6 are on the fast's own row (FastingLog.tarawih). */
+  tarawihNights: string[];
   createdAt: Date;
   updatedAt: Date;
 }
@@ -41,6 +45,7 @@ const fastingProfileSchema = new Schema<IFastingProfile>(
       ],
       default: [],
     },
+    tarawihNights: { type: [String], default: [] },
   },
   { timestamps: true }
 );

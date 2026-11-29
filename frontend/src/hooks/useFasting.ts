@@ -167,6 +167,57 @@ export function useUpsertFastingLog() {
   });
 }
 
+/** The nights tarawih was prayed (each named after the fast that follows it). */
+export function useTarawihNights(enabled = true) {
+  const user = useAuthStore((s) => s.user);
+  return useQuery({
+    queryKey: ['fasting', 'tarawih'],
+    queryFn: async () => {
+      const { data } = await api.get<{ ok: boolean; nights: string[] }>('/api/fasting/tarawih');
+      return data.nights;
+    },
+    enabled: !!user && enabled,
+    staleTime: 60_000,
+  });
+}
+
+/** Mark or un-mark one night. It never makes or changes a fast. */
+export function useSetTarawih() {
+  const qc = useQueryClient();
+  const key = ['fasting', 'tarawih'];
+  return useMutation({
+    networkMode: 'always',
+    mutationFn: (vars: { night: string; tarawih: boolean }) =>
+      sendOrQueue({
+        tracker: 'fasting',
+        method: 'put',
+        url: '/api/fasting/tarawih',
+        body: { ...vars },
+        key: `fasting:tarawih:${vars.night}`,
+        coalesce: 'replace',
+      }),
+    onMutate: async ({ night, tarawih }) => {
+      await qc.cancelQueries({ queryKey: key });
+      const previous = qc.getQueryData<string[]>(key);
+      const rest = (previous ?? []).filter((n) => n !== night);
+      qc.setQueryData<string[]>(key, tarawih ? [night, ...rest] : rest);
+      return { previous };
+    },
+    onError: (e, _v, ctx) => {
+      if (e instanceof OfflineQueuedError) return offlineToast();
+      if (ctx) qc.setQueryData(key, ctx.previous);
+      toast.error(
+        i18n.t('fasting.toast.tarawihFail', 'Could not save tarawih. Please try again.'),
+        { id: 'fasting-tarawih' }
+      );
+    },
+    onSettled: (_d, e) => {
+      if (e instanceof OfflineQueuedError) return;
+      void qc.invalidateQueries({ queryKey: ['fasting'] });
+    },
+  });
+}
+
 export function useClearFastingLog() {
   const qc = useQueryClient();
   return useMutation({

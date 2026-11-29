@@ -22,7 +22,7 @@ import {
 import TabNav from '../components/TabNav.js';
 import DaifExplainer from '../components/DaifExplainer.js';
 import { useAuthStore } from '../store/useAuthStore.js';
-import { useFastingHistory } from '../hooks/useFasting.js';
+import { useFastingHistory, useTarawihNights } from '../hooks/useFasting.js';
 import { useCycleSummary } from '../hooks/useCycle.js';
 import { getRamadanWindow } from '../utils/ramadan.js';
 import { fastDate } from '../utils/dayModel.js';
@@ -94,6 +94,7 @@ export default function RamadanAnalytics() {
   // eslint-disable-next-line react-hooks/exhaustive-deps -- recalculated when the date changes: getRamadanWindow reads it itself
   const window_ = useMemo(() => getRamadanWindow(), [today]);
   const { data: history } = useFastingHistory(400, true);
+  const { data: tarawihNights } = useTarawihNights();
   const { data: cycleSummary } = useCycleSummary();
 
   const model = useMemo(() => {
@@ -104,6 +105,7 @@ export default function RamadanAnalytics() {
       }
     }
 
+    const nights = new Set(tarawihNights ?? []);
     const isExcused = (day: string): boolean => {
       for (const l of cycleSummary?.logs ?? []) {
         const end = l.endDate ?? (cycleSummary?.active ? today : l.startDate);
@@ -120,7 +122,7 @@ export default function RamadanAnalytics() {
         elapsed: d.date <= today,
         fasted: log?.status === 'completed',
         broken: log?.status === 'broken',
-        tarawih: !!log?.tarawih,
+        tarawih: !!log?.tarawih || nights.has(d.date),
         excused,
         // A day that has passed with nothing logged and no excuse.
         unlogged: d.date < today && !log && !excused,
@@ -182,7 +184,7 @@ export default function RamadanAnalytics() {
       oddNightsTarawih: oddNights.filter((d) => d.tarawih).length,
       oddNightsTotal: oddNights.length,
     };
-  }, [history, cycleSummary, window_, today, t]);
+  }, [history, tarawihNights, cycleSummary, window_, today, t]);
 
   if (!user) return null;
 
