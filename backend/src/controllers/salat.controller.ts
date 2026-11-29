@@ -142,7 +142,8 @@ export const getAnalytics = async (
       days,
       today,
       user?.salatResetDate,
-      trackingStart
+      trackingStart,
+      req.query['until'] as string | undefined
     );
     res.json({ ok: true, ...analytics });
   } catch (err) {
@@ -275,7 +276,8 @@ export const getDebtHistory = async (
   try {
     const days = Number(req.query['days'] ?? 30);
     const today = req.query['today'] as string | undefined;
-    const weeks = await salatDebtService.getDebtHistory(req.user.uid, days, today);
+    const until = req.query['until'] as string | undefined;
+    const weeks = await salatDebtService.getDebtHistory(req.user.uid, days, today, until);
     res.json({ ok: true, weeks });
   } catch (err) {
     next(err);

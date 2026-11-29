@@ -1,6 +1,13 @@
 import { z } from 'zod';
 import { clientToday } from './clientDay.js';
 
+/**
+ * The last day of the window shown, when it is a past month. Any date: it only picks
+ * which rows are read. `today` stays the real day, because the missed-prayer sweep
+ * stops there (a past `today` is refused, so past months could not be opened at all).
+ */
+const windowEnd = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+
 export const updatePrayerSchema = z.object({
   body: z.object({
     prayer: z.enum(['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']),
@@ -68,6 +75,7 @@ export const salatHistorySchema = z.object({
     // The user's local calendar date — the server clock runs UTC and is the
     // wrong "today" for part of every day in non-UTC timezones.
     today: clientToday.optional(),
+    until: windowEnd.optional(),
   }),
   body: z.object({}).optional(),
 });
@@ -111,6 +119,7 @@ export const salatDebtHistorySchema = z.object({
   query: z.object({
     days: z.coerce.number().int().positive().max(3650).default(30),
     today: clientToday.optional(),
+    until: windowEnd.optional(),
   }),
   body: z.object({}).optional(),
 });

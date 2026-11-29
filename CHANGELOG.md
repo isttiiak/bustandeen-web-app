@@ -2,6 +2,12 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.194.3 - Past months open again in Salat analytics - 2026-11-29
+
+### Fixed
+
+- **Salat analytics, past months:** choosing an earlier month was refused since v5.190.1 and said the device date was wrong, because the month's last day was sent as `today` (time audit M7). `GET /api/salat/analytics` and `/api/salat/debt/history` now take an optional `until` (the window's last day); `today` stays the real tracking day, where the missed-prayer sweep stops. The last day of a past window counts as a finished day. Additive: a client that sends no `until` gets the same answer as before.
+
 ## v5.194.2 - Nudge any friend, Ansar can mark references - 2026-11-29
 
 ### Changed

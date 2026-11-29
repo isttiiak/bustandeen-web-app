@@ -36,4 +36,11 @@ describe('SalatAnalytics "today"', () => {
   it('never sends a date after the tracking day', () => {
     expect(src).toContain('lastDay > today ? today : lastDay');
   });
+
+  // Time audit M7: the server refuses a `today` that is not today, so a past month is
+  // named by `until` and every request still carries the real tracking day.
+  it('names a past month by `until`, never by `today`', () => {
+    expect(src).toContain('useSalatAnalytics(analyticsDays, undefined, analyticsUntil)');
+    expect(src).toContain('useSalatDebtHistory(analyticsDays, analyticsUntil)');
+  });
 });
