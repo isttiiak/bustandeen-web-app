@@ -207,6 +207,16 @@ export function placeNoonTs(ymd: string): number {
   return utcNoon - at(utcNoon - at(utcNoon));
 }
 
+/** The midnight that begins a YYYY-MM-DD at the saved place (the phone's without one). */
+export function placeMidnight(ymd: string): Date {
+  const [y, m, d] = ymd.split('-').map(Number);
+  const loc = readSavedPlace();
+  if (!loc) return new Date(y!, m! - 1, d!);
+  const utc = Date.UTC(y!, m! - 1, d!);
+  const at = (t: number) => placeOffsetMin(loc.latitude, loc.longitude, new Date(t)) * 60_000;
+  return new Date(utc - at(utc - at(utc)));
+}
+
 /** Today's calendar date at the saved place (the phone's date without one). */
 export function placeToday(at: Date = new Date()): string {
   const loc = readSavedPlace();

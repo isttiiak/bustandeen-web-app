@@ -415,14 +415,15 @@ export interface ZikrSession {
 }
 
 /** Groups the day's raw taps into sessions (a run of taps with no gap longer
- * than SESSION_GAP_MS) — "what did I count, and when, today?". `date` is the
- * LOCAL CIVIL day (midnight-to-midnight in `timezoneOffset`), not the
- * Fajr-anchored tracking day ZikrDaily uses — a calendar-date picker is the
- * expected UI for this, so civil days are the intuitive boundary here. */
+ * than SESSION_GAP_MS) — "what did I count, and when, today?". The day is the person's
+ * own counter day, whose first and last moment the app sends as `range` (audit M20: the
+ * counts of ZikrDaily and their sessions were on different days). Without it, for older
+ * apps, the civil day of `dateStr` in `timezoneOffset`. */
 export async function getSessionsForDay(
   userId: string,
   dateStr: string,
-  timezoneOffset: number = DEFAULT_TIMEZONE_OFFSET
+  timezoneOffset: number = DEFAULT_TIMEZONE_OFFSET,
+  range?: { start: Date; end: Date }
 ): Promise<ZikrSession[]> {
   // NOTE: bucketDateForDayString's anchor is a symbolic bucket KEY (chosen so
   // its ISO date part equals dateStr), not a real "local midnight" instant —
@@ -431,8 +432,9 @@ export async function getSessionsForDay(
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr);
   if (!m) return [];
   const [, y, mo, d] = m;
-  const start = new Date(Date.UTC(Number(y), Number(mo) - 1, Number(d)) - timezoneOffset * 60_000);
-  const end = new Date(start.getTime() + 24 * 60 * 60 * 1000);
+  const midnight = Date.UTC(Number(y), Number(mo) - 1, Number(d)) - timezoneOffset * 60_000;
+  const start = range?.start ?? new Date(midnight);
+  const end = range?.end ?? new Date(midnight + 24 * 60 * 60 * 1000);
 
   const events = await ZikrEvent.find({ userId, ts: { $gte: start, $lt: end } })
     .sort({ ts: 1 })

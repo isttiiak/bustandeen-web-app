@@ -9,11 +9,11 @@ import { useAuthStore } from '../../store/useAuthStore.js';
 import { getHomeGoals, goalRows, goalsCardShown, homeSections } from '../../utils/homeSections.js';
 import { useMusafir, useTravelHint } from '../../utils/musafir.js';
 import { calcPrayerTimes, getMandatoryWidget, PRAYER_META } from '../../utils/prayerTimes.js';
-import { getTodaySpecialDays, isFriday } from '../../utils/islamicCalendar.js';
+import { getIslamicDay, getTodaySpecialDays, isFriday } from '../../utils/islamicCalendar.js';
 import { getTodaySadaqahVirtueDay } from '../../utils/sadaqahVirtueDays.js';
 import { useCycleActive, useCycleSummary } from '../../hooks/useCycle.js';
 import { useUiStore } from '../../store/useUiStore.js';
-import { salatToday } from '../../utils/salatDay.js';
+import { prayerDateTimes, salatToday } from '../../utils/salatDay.js';
 import { getRamadanWindow } from '../../utils/ramadan.js';
 import { fastDate } from '../../utils/dayModel.js';
 import { getFridayHour } from '../../utils/fridayHour.js';
@@ -24,10 +24,6 @@ import {
   markOnboardedLocally,
   onboardingMode,
 } from '../../utils/onboarding.js';
-
-function localTodayForCycle(): string {
-  return salatToday();
-}
 
 /** Home's queries, its minute clock and everything derived from them. */
 export function useHomeData() {
@@ -132,8 +128,16 @@ export function useHomeData() {
     return () => clearInterval(t);
   }, []);
 
-  const todaySpecialDays = useMemo(() => getTodaySpecialDays(), []);
-  const sadaqahVirtueDay = useMemo(() => getTodaySadaqahVirtueDay(), []);
+  // Days follow the screen's minute clock: a tab left open over Maghrib, midnight or Fajr
+  // must not keep the old day (audit M16).
+  const islamicDay = getIslamicDay(prayerNow);
+  const fastToday = fastDate(prayerNow);
+  // (each reads its day itself; the day here is what makes it read again)
+  const todaySpecialDays = useMemo(() => (islamicDay ? getTodaySpecialDays() : []), [islamicDay]);
+  const sadaqahVirtueDay = useMemo(
+    () => (islamicDay && fastToday ? getTodaySadaqahVirtueDay() : null),
+    [islamicDay, fastToday]
+  );
 
   const prayerWidgetData = useMemo(() => {
     const stored = localStorage.getItem('bustandeen_location');
@@ -153,7 +157,8 @@ export function useHomeData() {
         endHh = Math.floor(sec / 3600);
         endMm = Math.floor((sec % 3600) / 60);
       }
-      return { ...widget, times, endHh, endMm };
+      const timelineTimes = prayerDateTimes(prayerNow) ?? times;
+      return { ...widget, times, timelineTimes, endHh, endMm };
     } catch {
       return null;
     }
@@ -164,11 +169,10 @@ export function useHomeData() {
   const { data: cycleSummary } = useCycleSummary();
   const discreetMode = useUiStore((s) => s.discreetMode);
   // The whole ummah counts down to Ramadan — a small pill on the fasting card
-  const fastToday = fastDate();
   // eslint-disable-next-line react-hooks/exhaustive-deps -- recalculated when the date changes: getRamadanWindow reads it itself
   const ramadan = useMemo(() => getRamadanWindow(), [fastToday]);
   // Friday specials — reuse the same minute tick that drives the prayer widget
-  const isFridayToday = useMemo(() => isFriday(), []);
+  const isFridayToday = isFriday();
   const fridayHour = useMemo(
     () => getFridayHour(prayerWidgetData?.times.asr, prayerWidgetData?.times.maghrib, prayerNow),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- recalculate once a minute with the widget: the minute of prayerNow stands in for prayerNow, and the asr and maghrib times only change with the widget data
@@ -206,8 +210,7 @@ export function useHomeData() {
     const ns = cycleSummary?.prediction?.nextStart;
     if (!ns || cycleActive) return null;
     const diff = Math.round(
-      (new Date(ns + 'T12:00:00').getTime() -
-        new Date(localTodayForCycle() + 'T12:00:00').getTime()) /
+      (new Date(ns + 'T12:00:00').getTime() - new Date(salatToday() + 'T12:00:00').getTime()) /
         86_400_000
     );
     return diff >= 0 && diff <= 3 ? diff : null;

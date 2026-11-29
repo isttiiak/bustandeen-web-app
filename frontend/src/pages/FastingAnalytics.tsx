@@ -17,12 +17,12 @@ import {
   useFastingHistory,
   useUpsertFastingLog,
   useClearFastingLog,
-  localTodayStr,
   FastingLog,
 } from '../hooks/useFasting.js';
 import { FastingCategory, FastingStatus, VOLUNTARY_BY_ID } from '../utils/fastingRules.js';
 import { useWorshipCorrelation } from '../hooks/useInsights.js';
 import { formatLocaleNumber } from '../utils/localeDate.js';
+import { fastDate } from '../utils/dayModel.js';
 
 // Chart palette: identity per category, fixed order, never cycled. The
 // `--c-data-*` tokens equal the brand colours on dark (unchanged) and are
@@ -62,7 +62,7 @@ export default function FastingAnalytics() {
   const clearLog = useClearFastingLog();
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
 
-  const today = localTodayStr();
+  const today = fastDate();
 
   // ── Derived analytics (12-month window) ─────────────────────────────────────
   const derived = useMemo(() => {

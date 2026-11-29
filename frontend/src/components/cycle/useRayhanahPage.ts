@@ -155,17 +155,17 @@ export function useRayhanahPage() {
 
   const handleEndConfirmed = () => {
     const startedOn = active?.startDate;
+    const date = endOn === 'yesterday' ? addDaysYmd(today, -1) : today;
     // The ghusl guidance and the qaḍāʾ prompt follow the END of the period, so
     // they show for an end saved offline too (it syncs later, audit T2.3).
     const afterEnd = () => {
       setGhuslOpen(true);
       setGhuslChecked(GHUSL_STEPS.map(() => false));
       if (startedOn) {
-        const n = ramadanDaysIn(startedOn, today);
+        const n = ramadanDaysIn(startedOn, date);
         if (n > 0) setQadaPrompt({ days: n });
       }
     };
-    const date = endOn === 'yesterday' ? addDaysYmd(today, -1) : today;
     const done = () => {
       setEndOpen(false);
       afterEnd();

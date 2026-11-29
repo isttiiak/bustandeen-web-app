@@ -127,7 +127,12 @@ export const getSessionsHandler = async (
     const date = req.query.date as string;
     const timezoneOffset =
       req.query.timezoneOffset !== undefined ? Number(req.query.timezoneOffset) : undefined;
-    const sessions = await zikrService.getSessionsForDay(req.user.uid, date, timezoneOffset);
+    const { start, end } = req.query;
+    const range =
+      start !== undefined && end !== undefined
+        ? { start: new Date(Number(start)), end: new Date(Number(end)) }
+        : undefined;
+    const sessions = await zikrService.getSessionsForDay(req.user.uid, date, timezoneOffset, range);
     res.json({ ok: true, sessions });
   } catch (err) {
     next(err);

@@ -2,6 +2,27 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.196.3 - The edges of the day, and clear names for it - 2026-11-29
+
+Time audit k, M6, M13 to M16, M19, M20. The last fix of the audit.
+
+### Fixed
+
+- **Home's prayers** have the times of their own date: Isha marked after midnight no longer saves tonight's window, and far north it stays Maghrib, with the evening adhkar, until that Isha begins.
+- **The Friday hour** follows Friday at the saved place, not on the phone.
+- **Screens left open** over Fajr, midnight or Maghrib follow the day: special days, Friday and Ramadan times, and the adhkar routine. The Salat page moves on when you come back to it, not while it is on view.
+- **Rayhanah ended yesterday** asks for the missed fasts up to that day only.
+- **Kaza list:** a manual +1 no longer takes the place of a prayer really missed that day; a prayer missed again after it was made up is listed again; "made it up" pays the oldest. The totals were right and do not change.
+- **Zikr session history** shows the person's own day, like the counts.
+
+### Changed (code only)
+
+- One name per day: `fastDate`, `getTrackingDay` (counter day), `salatToday` (prayer date). The unclear `localTodayStr`, `civilToday` and `trackingToday` are gone.
+
+### API
+
+- New optional fields `start` and `end` on zikr sessions; without them the civil day, as before. Nothing stored is changed.
+
 ## v5.196.2 - Insights, Noor and fresh starts on each area's own day - 2026-11-29
 
 Time audit j, M10, M11, M12, M21.

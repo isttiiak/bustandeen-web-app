@@ -21,6 +21,32 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.196.3',
+    date: '2026-11-29',
+    text: {
+      en: {
+        title: 'The edges of the day',
+        fixed: [
+          'An app left open over Fajr, midnight or Maghrib now moves on to the right day by itself.',
+          'In the far north, Home shows Maghrib until Isha really begins, also after midnight.',
+          'The Friday hour follows the time at your saved place.',
+          'Your kaza list shows every missed prayer, also one missed again after you made it up. Your totals are the same.',
+          'Zikr session history shows the same day as your counts.',
+        ],
+      },
+      bn: {
+        title: 'দিনের শুরু ও শেষ',
+        fixed: [
+          'ফজর, মধ্যরাত বা মাগরিব পার হয়ে অ্যাপ খোলা থাকলে এখন নিজে থেকেই সঠিক দিনে চলে যায়।',
+          'সুদূর উত্তরে ইশা সত্যিই শুরু না হওয়া পর্যন্ত হোমে মাগরিব দেখায়, মধ্যরাতের পরেও।',
+          'জুমুআর দিনের বিশেষ সময়টি আপনার সংরক্ষিত অবস্থানের সময় অনুসরণ করে।',
+          'কাযার তালিকায় প্রতিটি ছুটে যাওয়া নামায দেখা যায়, আদায় করার পর আবার ছুটলেও। মোট সংখ্যা একই আছে।',
+          'যিকিরের সেশন তালিকা এখন আপনার গণনার একই দিন দেখায়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.196.2',
     date: '2026-11-29',
     text: {

@@ -2,10 +2,10 @@
 import { useTranslation } from 'react-i18next';
 import { m as motion } from 'framer-motion';
 import { ArrowTopRightOnSquareIcon } from '@heroicons/react/24/outline';
-import { localTodayStr } from '../../hooks/useFasting.js';
 import { FastingCategory, FastingStatus, FastingRef } from '../../utils/fastingRules.js';
 import { formatLocaleDate } from '../../utils/localeDate.js';
 import { translateReference } from '../../utils/localeReference.js';
+import { fastDate } from '../../utils/dayModel.js';
 
 // ─── date helpers ─────────────────────────────────────────────────────────────
 
@@ -20,7 +20,7 @@ export function friendlyDate(
   translate?: (key: string, fallback: string) => string
 ): string {
   const tr = translate ?? ((_k: string, fb: string) => fb);
-  const today = localTodayStr();
+  const today = fastDate();
   if (dateStr === today) return tr('common.today', 'Today');
   if (dateStr === offsetDate(today, -1)) return tr('common.yesterday', 'Yesterday');
   if (dateStr === offsetDate(today, 1)) return tr('common.tomorrow', 'Tomorrow');

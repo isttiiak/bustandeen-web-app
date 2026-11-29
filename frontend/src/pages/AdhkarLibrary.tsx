@@ -13,6 +13,7 @@ import { useAdhkarDay, useMarkAdhkarDone } from '../hooks/useAdhkar.js';
 import { useAuthStore } from '../store/useAuthStore.js';
 import { getTrackingDay } from '../utils/trackingDay.js';
 import type { AdhkarPeriod } from '../utils/todayTimeline.js';
+import { useDayKeyed } from '../hooks/useDayKeyed.js';
 import {
   completeItem,
   doneCount,
@@ -47,8 +48,11 @@ export default function AdhkarLibrary() {
   const [period, setPeriod] = useState<AdhkarPeriod>(
     params.get('period') === 'evening' ? 'evening' : 'morning'
   );
-  const [day] = useState(() => getTrackingDay());
-  const [counts, setCounts] = useState<AdhkarCounts>(() => readAdhkarCounts(day, period));
+  const {
+    day,
+    value: counts,
+    setValue: setCounts,
+  } = useDayKeyed<AdhkarCounts>(getTrackingDay, (d) => readAdhkarCounts(d, period));
   const [showAll, setShowAll] = useState(false);
   // The item just finished, held briefly so the full ring is seen.
   const [holding, setHolding] = useState<string | null>(null);
@@ -74,6 +78,12 @@ export default function AdhkarLibrary() {
       markDone.mutate({ date: day, period });
     }
   }, [finished, user, syncedDone, day, period, markDone]);
+
+  // A new day while the page is open starts its own counts; the old day's are saved.
+  useEffect(() => {
+    clearTimeout(holdTimer.current);
+    setHolding(null);
+  }, [day]);
 
   const update = (next: AdhkarCounts) => {
     setCounts(next);

@@ -6,7 +6,6 @@ import { CrescentIcon, TasbihIcon } from '../icons/IslamicIcons.js';
 import { BTN_PRIMARY, BTN_SECONDARY } from '../bustanStyles.js';
 import { useQuranSummary } from '../../hooks/useQuran.js';
 import {
-  localTodayStr,
   useClearFastingLog,
   useFastingLog,
   useFastingSummary,
@@ -30,6 +29,7 @@ import { deviceYmd, ymdNoon } from '../../utils/placeClock.js';
 import { celebrateSmall } from '../../utils/celebrate.js';
 import ZikrLogCountsModal from '../zikr/ZikrLogCountsModal.js';
 import ZikrQuickConfirm from '../zikr/ZikrQuickConfirm.js';
+import { fastDate } from '../../utils/dayModel.js';
 
 /** Home's per-habit quick sections (T3.4 E): one compact card each, at most
  *  two rows of actions, in the user's habit order (utils/homeSections.ts). */
@@ -275,7 +275,7 @@ export function FastingQuickCard({ excused }: { excused: boolean }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   // A fast is a fixed calendar date, not the prayer tracking day (CLAUDE.md).
-  const date = localTodayStr();
+  const date = fastDate();
   const { data: log } = useFastingLog(date);
   const { data: summary } = useFastingSummary();
   const upsert = useUpsertFastingLog();

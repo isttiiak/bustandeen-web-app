@@ -52,7 +52,7 @@ export function useSalatAnalyticsPage() {
   // the analytics endpoint sweeps up to (ensureCaughtUp). A civil date sent
   // between midnight and Fajr swept the still-open day's unmarked prayers
   // (Isha) into "missed" + kaza, and drew an empty "today" cell for it.
-  const trackingToday = salatToday();
+  const prayerToday = salatToday();
 
   // When a calendar month is selected, derive days + the window's last day so the
   // analytics endpoint returns exactly that month's data.
@@ -61,7 +61,7 @@ export function useSalatAnalyticsPage() {
     const { year, month } = selectedMonth;
     const daysInMonth = new Date(year, month, 0).getDate();
     const lastDay = `${year}-${String(month).padStart(2, '0')}-${String(daysInMonth).padStart(2, '0')}`;
-    const today = trackingToday;
+    const today = prayerToday;
     const isCurrentMonth = today.startsWith(`${year}-${String(month).padStart(2, '0')}`);
     return {
       analyticsDays: isCurrentMonth
@@ -71,7 +71,7 @@ export function useSalatAnalyticsPage() {
       // `today`. Never later than the tracking day.
       analyticsUntil: isCurrentMonth || lastDay > today ? today : lastDay,
     };
-  }, [selectedMonth, days, trackingToday]);
+  }, [selectedMonth, days, prayerToday]);
 
   const [activeView, setActiveView] = useState<'stats' | 'journey'>('stats');
   const [infoTopic, setInfoTopic] = useState<string | null>(null);
@@ -143,7 +143,7 @@ export function useSalatAnalyticsPage() {
   const { data: debt } = useSalatDebt();
   const { data: debtHistory } = useSalatDebtHistory(analyticsDays, analyticsUntil);
   const { data: kazaInsights } = useSalatDebtInsights();
-  const { data: journeyPhases, isLoading: journeyLoading } = useSalatJourney(trackingToday);
+  const { data: journeyPhases, isLoading: journeyLoading } = useSalatJourney(prayerToday);
   const { data: bounceBack } = useSalatBounceBack();
 
   return {
@@ -155,7 +155,7 @@ export function useSalatAnalyticsPage() {
     setShowMonthPicker,
     pickerYear,
     setPickerYear,
-    trackingToday,
+    prayerToday,
     activeView,
     setActiveView,
     infoTopic,

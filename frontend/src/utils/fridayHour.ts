@@ -10,6 +10,8 @@
 // pretending to pinpoint a moment. The final stretch before Maghrib is
 // highlighted because that is where the narration directs the search.
 
+import { placeToday, weekdayOfYmd } from './placeClock.js';
+
 export const FRIDAY_HOUR_REF = {
   text: 'Seek it in the last hour after the afternoon prayer.',
   textBn: 'আসরের নামাযের পর শেষ সময়ে তা তালাশ করো।',
@@ -57,7 +59,8 @@ export function getFridayHour(
   now: Date = new Date()
 ): FridayHourState {
   if (!asr || !maghrib) return IDLE;
-  if (now.getDay() !== 5) return IDLE; // 5 = Friday
+  // The place's Friday: the phone may be on another zone (audit M13)
+  if (weekdayOfYmd(placeToday(now)) !== 5) return IDLE;
   if (now < asr || now >= maghrib) return IDLE;
 
   const msToMaghrib = maghrib.getTime() - now.getTime();

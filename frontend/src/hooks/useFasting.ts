@@ -5,7 +5,7 @@ import api from '../lib/api.js';
 import { OfflineQueuedError, sendOrQueue } from '../utils/syncOutbox.js';
 import { useAuthStore } from '../store/useAuthStore.js';
 import type { FastingCategory, FastingStatus, VoluntaryKind } from '../utils/fastingRules.js';
-import { placeToday } from '../utils/placeClock.js';
+import { fastDate } from '../utils/dayModel.js';
 
 export interface FastingLog {
   _id: string;
@@ -48,13 +48,6 @@ export interface FastingSummary {
   recentLogs: FastingLog[];
 }
 
-// Fasting uses civil midnight, NOT the Fajr tracking day — a fast covers
-// dawn-to-sunset of a calendar date, so "today" must be the wall-clock date.
-export function localTodayStr(): string {
-  // The calendar date at the saved prayer place (the phone's without one).
-  return placeToday();
-}
-
 export function useFastingLog(date: string) {
   const user = useAuthStore((s) => s.user);
   return useQuery({
@@ -72,7 +65,7 @@ export function useFastingLog(date: string) {
 
 export function useFastingSummary() {
   const user = useAuthStore((s) => s.user);
-  const today = localTodayStr();
+  const today = fastDate();
   return useQuery({
     queryKey: ['fasting', 'summary', today],
     queryFn: async () => {
@@ -259,7 +252,7 @@ export function useClearFastingLog() {
 /** Full log history (calendar picker + analytics page). */
 export function useFastingHistory(days = 365, enabled = true) {
   const user = useAuthStore((s) => s.user);
-  const today = localTodayStr();
+  const today = fastDate();
   return useQuery({
     queryKey: ['fasting', 'history', days, today],
     queryFn: async () => {

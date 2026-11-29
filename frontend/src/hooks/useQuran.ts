@@ -56,14 +56,9 @@ export interface QuranSummary {
   bookmarks: QuranBookmark[];
 }
 
-// Fajr-boundary tracking day (falls back to civil midnight without a location)
-function localTodayStr(): string {
-  return getTrackingDay();
-}
-
 export function useQuranSummary() {
   const user = useAuthStore((s) => s.user);
-  const today = localTodayStr();
+  const today = getTrackingDay();
   return useQuery({
     queryKey: ['quran', 'summary', today],
     queryFn: async () => {
@@ -109,7 +104,7 @@ export function useUpdateQuranProfile() {
 /** Log ayat read (reader auto-logging). Khatam mode also advances the bookmark. */
 export function useReadAyat() {
   const qc = useQueryClient();
-  const today = localTodayStr();
+  const today = getTrackingDay();
   return useMutation({
     // Offline, the āyāt read are queued (utils/syncOutbox.ts) with an op id the
     // server dedupes, so a replay after a lost response never counts twice.

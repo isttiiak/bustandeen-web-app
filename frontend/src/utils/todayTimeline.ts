@@ -31,8 +31,11 @@ export interface TimelineRow {
   adhkar?: { period: AdhkarPeriod; until: Date };
 }
 
-/** The prayer whose time is running now: the last one started, or last
- * night's ʿIshāʾ before Fajr. */
+// Every `times` here is the PRAYER DATE's (utils/salatDay.ts prayerDateTimes): before Fajr
+// they are last evening's, so ʿIshāʾ after midnight is the row that is still open, and far
+// north it is still Maghrib until that ʿIshāʾ begins (audit M14, M15).
+
+/** The prayer whose time is running now: the last one started. */
 export function currentPrayer(times: PrayerTimesResult, now: Date): TimelinePrayer {
   let cur: TimelinePrayer = 'isha';
   for (const id of TIMELINE_PRAYERS) if (now >= times[id]) cur = id;
@@ -120,8 +123,7 @@ const KAZA_AFTER: Record<Exclude<TimelinePrayer, 'isha'>, keyof PrayerTimesResul
  * kaza debt, as before). Same rules as canMarkFromHome: not in Rayhanah days or
  * Musafir mode (qaṣr and jamʿ stay on the Salat page).
  *
- * `times` are today's civil times. Before today's Fajr the row is yesterday's, whose
- * Fajr to Maghrib are all over.
+ * `times` are the prayer date's.
  */
 export function canKazaFromHome(opts: {
   prayer: TimelinePrayer;
@@ -135,6 +137,5 @@ export function canKazaFromHome(opts: {
   if (prayer === 'isha') return false;
   if (status !== 'pending' && status !== 'missed') return false;
   if (!canMarkFromHome(opts)) return false;
-  if (now < times.fajr) return true;
   return now >= times[KAZA_AFTER[prayer]];
 }

@@ -36,7 +36,7 @@ export default function SalatAnalytics() {
     setShowMonthPicker,
     pickerYear,
     setPickerYear,
-    trackingToday,
+    prayerToday,
     activeView,
     setActiveView,
     infoTopic,
@@ -54,7 +54,7 @@ export default function SalatAnalytics() {
     bounceBack,
   } = useSalatAnalyticsPage();
 
-  const todayStr = trackingToday;
+  const todayStr = prayerToday;
 
   const DAY_LABELS = [
     t('salatAnalytics.dayFri'),
