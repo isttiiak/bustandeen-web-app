@@ -9,13 +9,14 @@ import { setDayStartModeLocal, type DayStartMode } from '../../utils/trackingDay
 // still-open Isha; at any other time it is the night of the date on screen.
 
 const MODES: DayStartMode[] = ['fajr', 'midnight', 'maghrib'];
-const place = (latitude: number, longitude: number) =>
-  localStorage.setItem('bustandeen_location', JSON.stringify({ latitude, longitude }));
+// Saved as text: the place is a fixed city, not anyone's.
+const place = (saved: string) => localStorage.setItem('bustandeen_location', saved);
+const DHAKA = '{"latitude":23.81,"longitude":90.41}';
 
 beforeEach(async () => {
   localStorage.clear();
   await loadZoneLookup();
-  place(23.81, 90.41);
+  place(DHAKA);
 });
 afterEach(() => vi.useRealTimers());
 
@@ -61,7 +62,7 @@ describe.each(MODES)('%s mode, Dhaka', (mode) => {
 
 describe('elsewhere', () => {
   it('Isha after civil midnight (Glasgow in May): still Maghrib at 00:05', () => {
-    place(55.86, -4.25);
+    place('{"latitude":55.86,"longitude":-4.25}');
     localStorage.setItem('bustandeen_calc_method', 'MuslimWorldLeague');
     expect(tahajjudNight('2026-05-03', true, new Date('2026-05-04T00:05:00+01:00')).tonight).toBe(
       false
@@ -76,12 +77,12 @@ describe('elsewhere', () => {
     ['2026-03-08', '2026-03-08T03:30:00-04:00'],
     ['2026-11-01', '2026-11-01T03:30:00-05:00'],
   ])('New York on a DST change, from a phone on Dhaka time: %s', (night, iso) => {
-    place(40.71, -74);
+    place('{"latitude":40.71,"longitude":-74}');
     expect(tahajjudNight('2026-01-01', true, new Date(iso))).toEqual({ night, tonight: true });
   });
 
   it('no Isha or Fajr (polar summer): the date on screen', () => {
-    place(69.65, 18.96);
+    place('{"latitude":69.65,"longitude":18.96}');
     expect(tahajjudNight('2026-06-21', true, new Date('2026-06-21T23:00:00Z')).tonight).toBe(false);
   });
 
