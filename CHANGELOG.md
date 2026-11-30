@@ -2,6 +2,18 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.198.0 - More nudges, a sent history, delete-all moved to Settings - 2026-11-30
+
+### Changed
+
+- **Nudge limits:** a friend can be nudged up to **7 times a day** (5 for the five prayers, 2 extra; rolling 24 hours), at least **5 minutes apart**, 40 a day across all friends (was 1 a day per friend, 10 friends a day). `POST /api/social/nudge/:uid` answers `{ ok, nudgedAt, left, nextAt }`; a refusal is `cooldown` (with `left`, `nextAt`) or `limit`. The circle row carries `nudgeLeft` and `nudgeNextAt` (replacing `nudged`). The unique slot index is unchanged: the slot is now the 5-minute window, so no index change or migration is needed (old rows used day numbers and cannot collide). Limiter 60 an hour.
+- **Nudge sheet** stays open after a send, disables Send while waiting and shows a dim countdown plus "N of 7 nudges left today".
+- **Nudge history:** Received and Sent tabs. Deleting one nudge asks first. "Delete all" left the sheet for **Settings, Friends delete group** (`#nudge-history`, linked from the sheet); it clears received and sent in one go, from the person's own lists only.
+
+### Added
+
+- **Sent nudges:** `GET /api/social/nudges/sent`, `DELETE /api/social/nudges/sent/:id`. A sender's delete only sets `senderHiddenAt` (their limits still count it; the friend keeps their copy). Privacy text (en + bn) updated.
+
 ## v5.197.1 - Laylat al-Bara'ah on 15 Sha'ban only - 2026-11-30
 
 ### Fixed

@@ -880,6 +880,21 @@
              <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="<413:79e5785c>" stroke-linecap="round" stroke-linejoin="round">
              "Remove"
+          <div class="rounded-control border border-brand-border bg-brand-deep shadow-elev-1 p-3 space-y-1.5" id="id12">
+           <p class="flex items-center gap-2 text-white text-xs font-bold">
+            <svg aria-hidden="true" class="w-4 h-4 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+             <path d="<444:a69ee5f3>" stroke-linecap="round" stroke-linejoin="round">
+            "Friends"
+           <div class="flex items-center gap-3 py-1.5 ">
+            <div class="flex-1 min-w-0">
+             <p class="text-sm text-white font-semibold">
+              "Nudge history"
+             <p class="text-white/70 text-[11px]">
+              "Every nudge you received and sent, from your own lists only"
+            <button aria-label="Delete: Nudge history" class="inline-flex items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-bold text-red-400 hover:bg-red-500/10 transition-colors shrink-0">
+             <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="<413:79e5785c>" stroke-linecap="round" stroke-linejoin="round">
+             "Delete"
          <p class="text-white/70 text-[11px] mt-3">
           "Account details (name, photo, email) are managed from your Profile page."
          <div class="mt-4 rounded-card border border-red-400/40 bg-red-500/[0.06] p-4">

@@ -177,7 +177,8 @@ export const sendNudge = async (req: Request, res: Response, next: NextFunction)
       return;
     }
     // One generic "unavailable" for every reason the friend cannot be nudged,
-    // so the answer never tells more than the circle already shows.
+    // so the answer never tells more than the circle already shows. A wait
+    // ("cooldown") or the daily limit says when to try again.
     const status = result.reason === 'unavailable' ? 400 : 429;
     res.status(status).json(result);
   } catch (err) {
@@ -216,6 +217,32 @@ export const getNudgeHistory = async (
   try {
     const history = await nudgeService.getNudgeHistory(req.user.uid);
     res.json({ ok: true, history });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const getSentNudges = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const sent = await nudgeService.getSentNudges(req.user.uid);
+    res.json({ ok: true, sent });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const deleteSentNudge = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const deleted = await nudgeService.deleteSentNudge(req.user.uid, req.params['id'] as string);
+    res.status(deleted ? 200 : 404).json({ ok: deleted });
   } catch (err) {
     next(err);
   }

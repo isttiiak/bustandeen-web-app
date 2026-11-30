@@ -18,7 +18,7 @@ import { getStreakStatus } from './streak.service.js';
 import { getNoorSummary, getAllTimeNoor, type NoorMask } from './noor.service.js';
 import { getExcusedSet, getPartnerShareSet } from './cycle.service.js';
 import { DEFAULT_TIMEZONE_OFFSET, getTodayString } from '../utils/timezone-flexible.js';
-import { recentlyNudged, removeNudgesBetween } from './nudgeStore.service.js';
+import { getNudgeStatuses, removeNudgesBetween } from './nudgeStore.service.js';
 
 function shiftDateStr(dateStr: string, delta: number): string {
   const [y, m, d] = dateStr.split('-').map(Number);
@@ -479,8 +479,10 @@ interface FriendStats {
   /** Viewer-specific (never on the viewer's own row): this friend has no active
    * day this week, so the viewer may nudge them. Mirrors what the row shows. */
   canNudge?: boolean;
-  /** The viewer already nudged this friend within the last day. */
-  nudged?: boolean;
+  /** How many more nudges the viewer may send this friend today (0 = done for today). */
+  nudgeLeft?: number;
+  /** When the viewer may nudge this friend again (ISO), while a wait is running. */
+  nudgeNextAt?: string;
 }
 
 /**
@@ -716,12 +718,15 @@ export async function getSummary(
       a.displayName.localeCompare(b.displayName)
   );
 
-  // Any friend in the circle can be nudged, once a day, however active they are.
-  const nudgedUids = await recentlyNudged(userId);
+  // Any friend in the circle can be nudged, however active they are: up to
+  // seven times a day, a few minutes apart. The row carries what is left.
+  const nudgeStatus = await getNudgeStatuses(userId);
   for (const row of stats) {
     if (row.isMe) continue;
+    const s = nudgeStatus.of(row.uid);
     row.canNudge = true;
-    if (nudgedUids.has(row.uid)) row.nudged = true;
+    row.nudgeLeft = s.left;
+    if (s.nextAt) row.nudgeNextAt = s.nextAt;
   }
 
   const privacy = privacyOf(profile);

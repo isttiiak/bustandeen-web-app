@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ExclamationTriangleIcon, TrashIcon } from '@heroicons/react/24/outline';
 import { BTN_DANGER, BTN_DANGER_QUIET, BTN_QUIET } from './settingsParts.js';
@@ -8,6 +9,16 @@ export function SettingsDangerZone() {
   const { t } = useTranslation();
   const { dangerGroups, dangerActionText, confirmTarget, setConfirmTarget, deleting, runDanger } =
     useDangerRows();
+  // /settings#nudge-history (the link in the nudge history) scrolls to its group
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id !== 'nudge-history') return;
+    const timer = setTimeout(
+      () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'center' }),
+      400
+    );
+    return () => clearTimeout(timer);
+  }, []);
   return (
     <>
       {/* separator: everything below is destructive (Istiak's spec) */}
@@ -24,6 +35,7 @@ export function SettingsDangerZone() {
         {dangerGroups.map((g) => (
           <div
             key={g.id}
+            id={g.id === 'nudge-history' ? 'nudge-history' : undefined}
             className="rounded-control border border-brand-border bg-brand-deep shadow-elev-1 p-3 space-y-1.5"
           >
             <p className="flex items-center gap-2 text-white text-xs font-bold">

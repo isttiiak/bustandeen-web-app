@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { AnimatePresence, m as motion } from 'framer-motion';
 import { createPortal } from 'react-dom';
 import { HandRaisedIcon, XMarkIcon } from '@heroicons/react/24/outline';
-import { useDismissNudges, useIncomingNudges } from '../../hooks/useSocial.js';
+import { useDismissNudges, useIncomingNudges } from '../../hooks/useNudges.js';
 import { useEscapeKey } from '../../hooks/useEscapeKey.js';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { Avatar, ROW } from './friendsParts.js';

@@ -119,11 +119,11 @@ export const socialConnectLimiter = makeUidLimit(
   'socialConnect'
 );
 
-/** Nudges: 30 attempts per hour per UID. The service also allows one nudge per
- *  friend per day and ten friends a day; this only stops hammering. */
+/** Nudges: 60 attempts per hour per UID. The service enforces the real limits
+ *  (7 a day per friend, 5 minutes apart); this only stops hammering. */
 export const socialNudgeLimiter = makeUidLimit(
   60 * 60 * 1000,
-  30,
+  60,
   { ok: false, error: 'Too many nudges. Try again later.' },
   'socialNudge'
 );

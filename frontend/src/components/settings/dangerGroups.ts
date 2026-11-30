@@ -1,4 +1,4 @@
-import { AcademicCapIcon, BookOpenIcon } from '@heroicons/react/24/outline';
+import { AcademicCapIcon, BookOpenIcon, HandRaisedIcon } from '@heroicons/react/24/outline';
 import { CrescentIcon, FlowerIcon, MosqueIcon, TasbihIcon } from '../icons/IslamicIcons.js';
 import type { SvgIcon } from './settingsParts.js';
 
@@ -161,6 +161,21 @@ export const DANGER_GROUPS: DangerGroup[] = [
         method: 'post',
         endpoint: '/api/hifz/cursor/reset',
         sub: true,
+      },
+    ],
+  },
+  {
+    id: 'nudge-history',
+    Icon: HandRaisedIcon,
+    title: 'Friends',
+    tone: 'text-brand-gold',
+    rows: [
+      {
+        id: 'nudge-history-all',
+        label: 'Nudge history',
+        detail: 'Every nudge you received and sent, from your own lists only',
+        method: 'delete',
+        endpoint: '/api/social/nudges/history',
       },
     ],
   },

@@ -21,6 +21,30 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.198.0',
+    date: '2026-11-30',
+    text: {
+      en: {
+        title: 'More nudges, and a history of the ones you sent',
+        added: [
+          'You can now nudge a friend up to seven times a day, for example once for each prayer, with a short wait of a few minutes between nudges. The Nudge sheet shows how long until the next one and how many are left today.',
+          'The nudge history now has two tabs, Received and Sent, so you can also see the nudges you sent.',
+          'Settings now has a Nudge history row in the delete area, which clears everything you received and sent in one go. The nudge history links straight to it.',
+        ],
+        fixed: ['Deleting a single nudge from your history now asks you to confirm first.'],
+      },
+      bn: {
+        title: 'আরও মনে করানো, আর পাঠানোগুলোর ইতিহাস',
+        added: [
+          'এখন একজন বন্ধুকে দিনে সর্বোচ্চ সাতবার মনে করিয়ে দিতে পারবেন, যেমন প্রতি নামাজে একবার, তবে দুটির মাঝে কয়েক মিনিটের বিরতি থাকবে। মনে করানোর পাতায় দেখা যায় পরেরটি পাঠাতে কত সময় বাকি আর আজ আর কয়টি বাকি।',
+          'মনে করানোর ইতিহাসে এখন দুটি ট্যাব, পাওয়া ও পাঠানো, তাই আপনার পাঠানোগুলোও দেখতে পারবেন।',
+          'সেটিংসের মোছার অংশে এখন মনে করানোর ইতিহাস নামে একটি সারি আছে, যা আপনার পাওয়া ও পাঠানো সবকিছু একসঙ্গে মুছে দেয়। মনে করানোর ইতিহাস থেকে সরাসরি সেখানে যাওয়া যায়।',
+        ],
+        fixed: ['ইতিহাস থেকে একটি মনে করানো মোছার আগে এখন নিশ্চিত করতে বলা হয়।'],
+      },
+    },
+  },
+  {
     version: '5.197.1',
     date: '2026-11-30',
     text: {

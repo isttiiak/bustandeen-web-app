@@ -53,8 +53,8 @@ router.get('/blocked', requireAuth, socialController.getBlockedList);
 // PATCH /api/social/privacy { visibility?, secret? } — what friends see + secret deeds
 router.patch('/privacy', requireAuth, validate(setPrivacySchema), socialController.setPrivacy);
 
-// POST /api/social/nudge/:friendUid { message?, today? } — a gentle "come back to the journey"
-// to a friend who has been quiet (once a day per friend)
+// POST /api/social/nudge/:friendUid { message? } — a gentle "come back to the journey" to a
+// friend: up to 7 a day per friend, at least 5 minutes apart
 router.post(
   '/nudge/:friendUid',
   requireAuth,
@@ -77,7 +77,13 @@ router.post(
 // GET /api/social/nudges/history — every nudge I have received and not deleted
 router.get('/nudges/history', requireAuth, socialController.getNudgeHistory);
 
-// DELETE /api/social/nudges/history — delete my whole nudge history
+// GET /api/social/nudges/sent — every nudge I have sent and not deleted from my list
+router.get('/nudges/sent', requireAuth, socialController.getSentNudges);
+
+// DELETE /api/social/nudges/sent/:id — delete one nudge from my sent list
+router.delete('/nudges/sent/:id', requireAuth, socialController.deleteSentNudge);
+
+// DELETE /api/social/nudges/history — delete my whole nudge history (received and sent)
 router.delete('/nudges/history', requireAuth, socialController.clearNudgeHistory);
 
 // DELETE /api/social/nudges/history/:id — delete one nudge from my history
