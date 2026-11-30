@@ -66,8 +66,8 @@ export function specialDayIds(
       if (day === 9 || day === 10) ids.push('ashura');
     }
 
-    // Sha'ban 14th/15th: Laylat al-Bara'ah
-    if (month === 8 && (day === 14 || day === 15)) ids.push('shab_e_barat');
+    // Sha'ban 15th: Laylat al-Bara'ah, the night between 14 and 15 (it begins at 14's Maghrib)
+    if (month === 8 && day === 15) ids.push('shab_e_barat');
 
     // Ramadan (month 9): odd nights of last 10 = Laylat al-Qadr
     if (month === 9 && day >= 21 && day % 2 === 1) ids.push('laylat_qadr');

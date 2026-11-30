@@ -2,6 +2,16 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.197.1 - Laylat al-Bara'ah on 15 Sha'ban only - 2026-11-30
+
+### Fixed
+
+- **Laylat al-Bara'ah** is marked on 15 Sha'ban only (time audit M26). The night is the one between 14 and 15, as the event's own text says; 14 was marked too, and there the calendar said the night begins at Maghrib on the 13th. Home still shows it from Maghrib of 14.
+
+### Removed
+
+- The Ibn Rajab reference of that night, from the event and the reference map: its link (IslamQA 8907) does not mention Ibn Rajab. No other text of the event is changed.
+
 ## v5.197.0 - The first day is counted from the next prayer - 2026-11-30
 
 ### Changed

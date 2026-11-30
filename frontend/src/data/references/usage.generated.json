@@ -4052,21 +4052,6 @@
       "frontend/src/utils/sadaqahVirtueDays.ts"
     ]
   },
-  "scholar:ibn-rajab-lataif": {
-    "places": [
-      {
-        "page": "calendar",
-        "path": "/special-day/shab_e_barat",
-        "section": "References",
-        "sectionBn": "রেফারেন্স",
-        "item": "Laylat al-Barā'ah",
-        "text": "Laṭā'if al-Ma'ārif"
-      }
-    ],
-    "files": [
-      "frontend/src/utils/islamicCalendar.ts"
-    ]
-  },
   "scholar:ibn-taymiyyah-menses-quran": {
     "places": [
       {

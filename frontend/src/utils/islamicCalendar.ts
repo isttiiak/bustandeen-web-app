@@ -592,11 +592,6 @@ export const SPECIAL_DAYS: SpecialDayInfo[] = [
         url: 'https://sunnah.com/ibnmajah:1390',
         grade: 'Ḥasan per al-Albānī; Ḍaʿīf (Darussalam)',
       },
-      {
-        text: "Scholarly discussion on Sha'bān 15 · see Ibn Rajab's Laṭā'if al-Ma'ārif",
-        url: 'https://islamqa.info/en/answers/8907',
-        grade: 'Reference',
-      },
     ],
   },
 
