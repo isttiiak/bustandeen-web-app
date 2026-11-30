@@ -2,6 +2,13 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.197.0 - The first day is counted from the next prayer - 2026-11-30
+
+### Changed
+
+- A new person's first day counts as missed only the prayers that begin after they start. Those that had begun before (the running one too) stay open: they are not added to kaza, not missed and not part of the total in the statistics, and can be marked by hand. With no place known that day, nothing of it is counted; with a place saved later that day, it is counted from then.
+- Salat reads send `begun` (0 to 5, or `none`); the kaza record keeps it as `firstDay`, also in a backup. Additive: older apps and existing people are counted as before.
+
 ## v5.196.4 - A new person owes nothing from before they started - 2026-11-30
 
 ### Fixed

@@ -31,6 +31,14 @@ const placeOffset = (req: Request): number => {
   return Number.isFinite(raw) ? raw : 0;
 };
 
+/** How many of today's five had begun: null when the app does not know (no place), undefined
+ * for an app that does not say. */
+const begunCount = (req: Request): number | null | undefined => {
+  const raw = req.query['begun'];
+  if (raw === undefined) return undefined;
+  return raw === 'none' ? null : Number(raw);
+};
+
 /** The sweep every salat read starts with. The switch to prayer dates is marked first: if
  * that fails nothing is swept, and the next request tries again. */
 async function catchUp(req: Request): Promise<void> {
@@ -43,7 +51,7 @@ async function catchUp(req: Request): Promise<void> {
       return;
     }
   }
-  await salatDebtService.ensureCaughtUpOrLog(req.user.uid, sweepDay(req), today);
+  await salatDebtService.ensureCaughtUpOrLog(req.user.uid, sweepDay(req), today, begunCount(req));
 }
 
 export const getLog = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
@@ -299,11 +307,12 @@ export const getJourney = async (
 export const getDebt = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     await catchUp(req);
-    const [debt, confirmDates] = await Promise.all([
+    const [debt, confirmDates, firstDay] = await Promise.all([
       salatDebtService.getDebtReadOnly(req.user.uid),
       prayerDateSwitch.datesToConfirm(req.user.uid, sweepDay(req)),
+      salatDebtService.getFirstDay(req.user.uid),
     ]);
-    res.json({ ok: true, ...debt, confirmDates });
+    res.json({ ok: true, ...debt, confirmDates, firstDay });
   } catch (err) {
     next(err);
   }

@@ -547,11 +547,11 @@ export function useUpdateNafl() {
 export interface SalatDebt {
   owed: Record<PrayerId, number>;
   totalOwed: number;
-  /** Civil date (YYYY-MM-DD) the current counting period started, or null
-   * for a user with no debt doc yet. */
+  /** Date the current counting period started; null with no debt doc yet. */
   since: string | null;
   /** Dates to confirm after the switch to prayer dates (absent in some replies). */
   confirmDates?: string[];
+  firstDay?: { date: string; notCounted: PrayerId[] } | null;
 }
 
 export function useSalatDebt() {

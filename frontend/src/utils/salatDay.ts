@@ -22,11 +22,18 @@ export function salatOpenDay(now: Date = new Date()): string {
  */
 const prayerDates = () => (getDayStartMode() === 'maghrib' ? '&prayerDates=1' : '');
 
+/**
+ * How many of today's five have begun. A person who starts now owes none of those: their
+ * first day is counted from the next prayer (owner, 2026-11-30). Only the first read of a
+ * new person is kept; `none`: no place, so the app does not count that day.
+ */
+const begun = (now: Date) => `&begun=${prayersDue(now) ?? 'none'}`;
+
 /** The day parameters of every salat read: these reads run the missed-prayer sweep. */
 export function salatDayQuery(now: Date = new Date()): string {
   const today = salatToday(now);
   const openDay = salatOpenDay(now);
-  return `today=${today}${openDay === today ? '' : `&openDay=${openDay}`}${prayerDates()}`;
+  return `today=${today}${openDay === today ? '' : `&openDay=${openDay}`}${begun(now)}${prayerDates()}`;
 }
 
 /** The times of the prayer date at the place: before Fajr they are last evening's. Null
@@ -57,10 +64,11 @@ export function prayersDue(now: Date = new Date()): number | null {
  * prayed after midnight is not "missed" before the next Fajr.
  */
 export function salatWindow(today = salatToday(), until?: string) {
-  const openDay = salatOpenDay();
+  const now = new Date();
+  const openDay = salatOpenDay(now);
   const open = openDay < today ? openDay : null;
   return {
     key: [today, ...(until ? [until] : []), ...(open ? [{ open }] : [])],
-    query: `today=${today}${until ? `&until=${until}` : ''}${open ? `&openDay=${open}` : ''}${prayerDates()}`,
+    query: `today=${today}${until ? `&until=${until}` : ''}${open ? `&openDay=${open}` : ''}${begun(now)}${prayerDates()}`,
   };
 }

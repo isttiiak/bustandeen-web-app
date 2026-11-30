@@ -120,12 +120,12 @@ describe('what salat calls send', () => {
     const now = at('2026-12-04T00:30:00+06:00');
     expect(getTrackingDay(now)).toBe('2026-12-04'); // the counter day is unchanged
     expect(salatToday(now)).toBe('2026-12-03');
-    expect(salatDayQuery(now)).toBe('today=2026-12-03');
+    expect(salatDayQuery(now)).toBe('today=2026-12-03&begun=5');
   });
 
   it('no place, before noon: the civil day, and the earlier day that is still open', () => {
     const now = at('2026-12-04T08:00:00+06:00');
-    expect(salatDayQuery(now)).toBe('today=2026-12-04&openDay=2026-12-03');
+    expect(salatDayQuery(now)).toBe('today=2026-12-04&openDay=2026-12-03&begun=none');
   });
 
   it('a mode switch moves nothing', () => {

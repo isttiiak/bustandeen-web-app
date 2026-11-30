@@ -106,6 +106,24 @@ describe('import: the Kaza ledger is checked before it replaces anything', () =>
     expect(debt.skippedRestDays).toEqual(['2026-02-02']);
   });
 
+  test("a new person's first day comes back; a broken one is dropped or not known", async () => {
+    const restore = async (firstDay) => {
+      const u = await newUser();
+      await send(u, file({ salat: { kaza: { debt: { owed: {}, firstDay } } } }));
+      return (await SalatDebt.findOne({ userId: u.uid }).lean()).firstDay;
+    };
+    expect(await restore({ date: '2026-02-02', begun: 3 })).toEqual({
+      date: '2026-02-02',
+      begun: 3,
+    });
+    expect(await restore({ date: '2026-02-02', begun: 99 })).toEqual({
+      date: '2026-02-02',
+      begun: null,
+    });
+    expect(await restore({ date: 'junk', begun: 3 })).toBeUndefined();
+    expect(await restore(['2026-02-02'])).toBeUndefined();
+  });
+
   test('a cursor in the future is pulled back so the sweep keeps running (as in P0-3)', async () => {
     const u = await newUser();
     await send(

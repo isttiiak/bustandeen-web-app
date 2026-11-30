@@ -12,6 +12,10 @@ const windowEnd = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
  * the switch (services/prayerDateSwitch.service.ts). Old apps of that mode do not send it. */
 const prayerDates = z.literal('1').optional();
 
+/** How many of `today`'s five prayers had begun at the place; `none` when no place is known.
+ * Read when a record starts (salatDebt.service FirstDay). Old apps do not send it. */
+const begun = z.enum(['none', '0', '1', '2', '3', '4', '5']).optional();
+
 export const updatePrayerSchema = z.object({
   body: z.object({
     prayer: z.enum(['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']),
@@ -46,6 +50,7 @@ export const getSalatLogSchema = z.object({
     today: clientToday.optional(),
     openDay: clientToday.optional(),
     prayerDates,
+    begun,
   }),
   body: z.object({}).optional(),
 });
@@ -55,6 +60,7 @@ export const getSalatDebtSchema = z.object({
     today: clientToday.optional(),
     openDay: clientToday.optional(),
     prayerDates,
+    begun,
   }),
   body: z.object({}).optional(),
 });
@@ -86,6 +92,7 @@ export const salatHistorySchema = z.object({
     today: clientToday.optional(),
     openDay: clientToday.optional(),
     prayerDates,
+    begun,
     // Where the sign-up date is read (analytics).
     timezoneOffset: z.coerce.number().int().min(-720).max(840).optional(),
     until: windowEnd.optional(),
