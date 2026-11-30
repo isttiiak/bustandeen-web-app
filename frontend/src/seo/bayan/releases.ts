@@ -21,6 +21,26 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.197.1',
+    date: '2026-11-30',
+    text: {
+      en: {
+        title: "Laylat al-Bara'ah on its own day",
+        fixed: [
+          "The calendar marks Laylat al-Bara'ah once, on 15 Sha'ban. Its night begins at Maghrib the evening before.",
+        ],
+        removed: ['A reference on its page whose link did not support it.'],
+      },
+      bn: {
+        title: 'শবে বরাত ঠিক দিনে',
+        fixed: [
+          'ক্যালেন্ডারে শবে বরাত এখন একবারই দেখায়, ১৫ শাবানে। রাতটি শুরু হয় আগের সন্ধ্যার মাগরিবে।',
+        ],
+        removed: ['এর পাতার একটি রেফারেন্স, যার লিংকে কথাটির সমর্থন ছিল না।'],
+      },
+    },
+  },
+  {
     version: '5.197.0',
     date: '2026-11-30',
     text: {

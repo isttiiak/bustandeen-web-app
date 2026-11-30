@@ -301,12 +301,12 @@ describe('getTodaySpecialDays', () => {
     expect(ids(noon('2026-03-08'))).not.toContain('laylat_qadr');
   });
 
-  it("marks 14 and 15 Sha'bān (Laylat al-Barāʾah)", () => {
+  it("marks 15 Sha'bān only (Laylat al-Barāʾah)", () => {
     // 14 Sha'bān 1448 = Fri 22 Jan 2027 (29 Sha'bān = 6 Feb 2027).
     const h = getHijriDate(noon('2027-01-22'))!;
     expect({ d: h.day, m: h.month }).toEqual({ d: 14, m: 8 });
     expect(ids(noon('2027-01-21'))).not.toContain('shab_e_barat');
-    expect(ids(noon('2027-01-22'))).toContain('shab_e_barat');
+    expect(ids(noon('2027-01-22'))).not.toContain('shab_e_barat');
     expect(ids(noon('2027-01-23'))).toContain('shab_e_barat');
     expect(ids(noon('2027-01-24'))).not.toContain('shab_e_barat');
   });

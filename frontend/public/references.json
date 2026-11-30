@@ -6302,32 +6302,6 @@
       ]
     },
     {
-      "id": "scholar:ibn-rajab-lataif",
-      "kind": "scholarly",
-      "citation": "Ibn Rajab, Laṭāʾif al-Maʿārif (via IslamQA 8907)",
-      "url": "https://islamqa.info/en/answers/8907",
-      "purpose": "Shaʿbān 15: the scholarly discussion of the night's virtue.",
-      "desk": "unverified",
-      "deskNote": "Link goes to IslamQA’s summary, not the book itself.",
-      "match": [
-        "Laṭā'if al-Ma'ārif"
-      ],
-      "places": [
-        {
-          "page": "calendar",
-          "path": "/special-day/shab_e_barat",
-          "section": "References",
-          "sectionBn": "রেফারেন্স",
-          "item": "Laylat al-Barā'ah",
-          "text": "Laṭā'if al-Ma'ārif"
-        }
-      ],
-      "codeNotes": 0,
-      "files": [
-        "frontend/src/utils/islamicCalendar.ts"
-      ]
-    },
-    {
       "id": "scholar:ibn-al-mundhir-ijma",
       "kind": "scholarly",
       "citation": "Ibn al-Mundhir, al-Ijmāʿ 52–53 (quoted by IslamQA 73339)",

@@ -2214,16 +2214,6 @@ export const REFERENCES: ReferenceEntry[] = [
     desk: 'verified',
   },
   {
-    id: 'scholar:ibn-rajab-lataif',
-    kind: 'scholarly',
-    citation: 'Ibn Rajab, Laṭāʾif al-Maʿārif (via IslamQA 8907)',
-    url: 'https://islamqa.info/en/answers/8907',
-    purpose: "Shaʿbān 15: the scholarly discussion of the night's virtue.",
-    desk: 'unverified',
-    deskNote: 'Link goes to IslamQA’s summary, not the book itself.',
-    match: ["Laṭā'if al-Ma'ārif"],
-  },
-  {
     id: 'scholar:ibn-al-mundhir-ijma',
     kind: 'scholarly',
     citation: 'Ibn al-Mundhir, al-Ijmāʿ 52–53 (quoted by IslamQA 73339)',

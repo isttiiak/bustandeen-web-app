@@ -17,6 +17,7 @@ import { SPECIAL_DAYS } from './islamicCalendar.js';
 // Updated again 2026-11-28 (reference audit): quotes now in the cited hadith's own words
 // (Muslim 852, Abū Dāwūd 2449, Bukhārī 1979, 953), the Dhul Ḥijjah quote cites Tirmidhī 757,
 // and Qurbānī cites Muslim 1966 (the sacrifice) instead of 1977 (hair and nails).
+// Laylat al-Barā'ah 2026-11-30: one reference removed (its link does not mention Ibn Rajab), no other word.
 type Dict = Record<string, unknown>;
 
 const strings = (v: unknown): string[] =>
@@ -56,7 +57,7 @@ const FINGERPRINTS = {
     friday: '4a0760eb',
     islamic_new_year: 'b32b49f8',
     laylat_qadr: 'c1c14633',
-    shab_e_barat: 'c4364e98',
+    shab_e_barat: '10cfe0d6',
     typeBadge: '5bfd8f7e',
   },
   bn: {
@@ -70,7 +71,7 @@ const FINGERPRINTS = {
     friday: '15b7e4d5',
     islamic_new_year: '32540f2b',
     laylat_qadr: 'ceb80c5b',
-    shab_e_barat: 'b8e7b46a',
+    shab_e_barat: '306bcf2a',
     typeBadge: '6ccd5a4d',
   },
 } as const;
