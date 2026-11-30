@@ -3,44 +3,78 @@ import { useTranslation } from 'react-i18next';
 import toast from 'react-hot-toast';
 import { HandRaisedIcon } from '@heroicons/react/24/outline';
 import { BTN_PRIMARY, BTN_SECONDARY } from '../bustanStyles.js';
-import { NUDGE_MESSAGE_MAX, nudgeFailure, useSendNudge } from '../../hooks/useSocial.js';
+import {
+  NUDGE_MAX_PER_FRIEND,
+  NUDGE_MESSAGE_MAX,
+  nudgeFailure,
+  useSendNudge,
+  type NudgeStatus,
+} from '../../hooks/useNudges.js';
+import { useSecondsUntil } from '../../hooks/useSecondsUntil.js';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { Sheet, SheetHeader } from './friendsParts.js';
 
-/** Compose a nudge to a friend: an optional short message, then send. */
+/** Seconds as m:ss, in the reader's digits. */
+function clock(total: number): string {
+  const m = Math.floor(total / 60);
+  const s = total % 60;
+  return `${formatLocaleNumber(m)}:${formatLocaleNumber(s).padStart(2, formatLocaleNumber(0))}`;
+}
+
+/**
+ * Compose a nudge to a friend: an optional short message, then send. A friend
+ * can be nudged up to seven times a day, a few minutes apart: the sheet stays
+ * open after a send, and says when the next one can go and how many are left.
+ */
 export function NudgeSheet({
   friend,
   onClose,
 }: {
-  friend: { uid: string; displayName: string };
+  friend: { uid: string; displayName: string; nudgeLeft?: number; nudgeNextAt?: string };
   onClose: () => void;
 }) {
   const { t } = useTranslation();
   const send = useSendNudge();
   const [message, setMessage] = useState('');
+  const [status, setStatus] = useState<NudgeStatus>({
+    left: friend.nudgeLeft ?? NUDGE_MAX_PER_FRIEND,
+    nextAt: friend.nudgeNextAt ?? null,
+  });
+  const waiting = useSecondsUntil(status.nextAt);
   const name = friend.displayName;
+  const usedUp = status.left <= 0;
 
   const submit = () => {
     send.mutate(
       { friendUid: friend.uid, message },
       {
-        onSuccess: () => {
+        onSuccess: (next) => {
+          setStatus(next);
+          setMessage('');
           toast.success(t('friends.nudge.toastSent', 'Nudge sent to {{name}}', { name }), {
             id: 'friend-nudge',
           });
-          onClose();
         },
         onError: (err) => {
-          const failure = nudgeFailure(err);
+          const { failure, status: next } = nudgeFailure(err);
+          if (next) setStatus(next);
           toast.error(
-            failure === 'cooldown'
-              ? t('friends.nudge.errCooldown', 'You already nudged {{name}} today.', { name })
-              : failure === 'unavailable'
-                ? t('friends.nudge.errUnavailable', "You can't nudge this friend right now.")
-                : t('friends.nudge.errGeneric', 'Could not send the nudge. Please try again.'),
+            failure === 'wait'
+              ? t(
+                  'friends.nudge.errCooldown',
+                  'Please wait a few minutes before the next nudge to {{name}}.',
+                  { name }
+                )
+              : failure === 'limit'
+                ? t('friends.nudge.errLimit', 'You have used all your nudges for {{name}} today.', {
+                    name,
+                  })
+                : failure === 'unavailable'
+                  ? t('friends.nudge.errUnavailable', "You can't nudge this friend right now.")
+                  : t('friends.nudge.errGeneric', 'Could not send the nudge. Please try again.'),
             { id: 'friend-nudge' }
           );
-          if (failure !== 'error') onClose();
+          if (failure === 'unavailable') onClose();
         },
       }
     );
@@ -82,9 +116,42 @@ export function NudgeSheet({
         <button type="button" onClick={onClose} className={BTN_SECONDARY}>
           {t('common.cancel')}
         </button>
-        <button type="button" onClick={submit} disabled={send.isPending} className={BTN_PRIMARY}>
+        <button
+          type="button"
+          onClick={submit}
+          disabled={send.isPending || usedUp || waiting > 0}
+          className={BTN_PRIMARY}
+        >
           {t('friends.nudge.send', 'Send nudge')}
         </button>
+      </div>
+      {/* Dim, polite text: why the button waits, and what is left */}
+      <div aria-live="polite" className="text-center text-[11px] text-white/60 space-y-0.5">
+        {usedUp ? (
+          <p>
+            {t(
+              'friends.nudge.allUsed',
+              'You have used all your nudges for {{name}} today. You can nudge again tomorrow.',
+              { name }
+            )}
+          </p>
+        ) : (
+          <>
+            {waiting > 0 && (
+              <p className="tabular-nums">
+                {t('friends.nudge.waitIn', 'You can send the next nudge in {{time}}', {
+                  time: clock(waiting),
+                })}
+              </p>
+            )}
+            <p>
+              {t('friends.nudge.leftToday', '{{n}} of {{max}} nudges left today', {
+                n: formatLocaleNumber(status.left),
+                max: formatLocaleNumber(NUDGE_MAX_PER_FRIEND),
+              })}
+            </p>
+          </>
+        )}
       </div>
     </Sheet>
   );

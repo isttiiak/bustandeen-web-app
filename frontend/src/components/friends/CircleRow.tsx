@@ -78,6 +78,8 @@ export function CircleRow({
   const shown = board === 'week' ? (f.weekScore ?? f.score ?? 0) : (f.score ?? 0);
   const week = board === 'week' && f.week ? f.week : null;
   const sv = f.zikrStreak !== undefined ? streakVisual(f.zikrState, f.zikrStreak, t) : null;
+  // All of today's nudges to this friend are used (the sheet says when more can go)
+  const usedUp = f.nudgeLeft === 0;
 
   return (
     <motion.div
@@ -166,29 +168,31 @@ export function CircleRow({
             <p className="text-[11px] mt-0.5 text-white/70">{t('friends.consistencyOnly')}</p>
           )}
         </div>
-        {/* Any friend can be nudged, once a day */}
+        {/* Any friend can be nudged, up to seven times a day */}
         {f.canNudge && onNudge && !f.isMe && (
           <button
             type="button"
             onClick={() => onNudge(f)}
-            disabled={f.nudged}
+            disabled={usedUp}
             aria-label={
-              f.nudged
-                ? t('friends.nudge.sentAria', 'You nudged {{name}} today', { name: f.displayName })
+              usedUp
+                ? t('friends.nudge.sentAria', 'You have used all your nudges for {{name}} today', {
+                    name: f.displayName,
+                  })
                 : t('friends.nudge.buttonAria', 'Nudge {{name}}', { name: f.displayName })
             }
             className={`shrink-0 inline-flex items-center gap-1 min-h-[44px] rounded-control border px-3 text-xs font-bold transition-colors ${
-              f.nudged
+              usedUp
                 ? 'border-brand-border text-white/60 cursor-default'
                 : 'border-brand-gold/50 bg-brand-gold/10 text-brand-gold hover:bg-brand-gold/20'
             }`}
           >
-            {f.nudged ? (
+            {usedUp ? (
               <CheckIcon className="w-4 h-4" aria-hidden="true" />
             ) : (
               <HandRaisedIcon className="w-4 h-4" aria-hidden="true" />
             )}
-            {f.nudged ? t('friends.nudge.sent', 'Nudged') : t('friends.nudge.button', 'Nudge')}
+            {usedUp ? t('friends.nudge.sent', 'Nudged') : t('friends.nudge.button', 'Nudge')}
           </button>
         )}
       </div>

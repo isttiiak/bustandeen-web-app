@@ -2,13 +2,15 @@ import mongoose from 'mongoose';
 import Nudge, { NUDGE_MESSAGE_MAX } from '../models/Nudge.js';
 import User from '../models/User.js';
 import { getOrCreateProfile, visibleFriendPrivacy, publicPicture } from './social.service.js';
-import { NUDGE_COOLDOWN_MS } from './nudgeStore.service.js';
-
-/** A cap on how many people one person nudges a day (one nudge per friend per day). */
-const NUDGE_MAX_PER_DAY = 10;
+import { NUDGE_GAP_MS, getNudgeStatuses } from './nudgeStore.service.js';
 
 export type SendNudgeResult =
-  { ok: true; nudgedAt: string } | { ok: false; reason: 'unavailable' | 'cooldown' | 'limit' };
+  | { ok: true; nudgedAt: string; left: number; nextAt: string }
+  | { ok: false; reason: 'unavailable' }
+  /** Too soon after the last one: try again at `nextAt` */
+  | { ok: false; reason: 'cooldown'; left: number; nextAt: string | null }
+  /** No nudges left for this friend (or in all) today */
+  | { ok: false; reason: 'limit'; left: 0; nextAt: null };
 
 interface NudgeSender {
   fromUid: string;
@@ -47,7 +49,7 @@ function cleanNudgeMessage(raw: unknown): string {
  * Can the sender nudge this person? Any friend the sender can see in their
  * circle (not hidden, not blocked), however active they are: a friend who is
  * doing less than usual is the very one worth a gentle word, and the sender
- * judges that, not a rule. The once-a-day and ten-a-day limits still apply.
+ * judges that, not a rule. The daily limit and the wait between nudges apply.
  */
 async function isNudgeableFriend(viewerUid: string, friendUid: string): Promise<boolean> {
   const profile = await getOrCreateProfile(viewerUid);
@@ -65,26 +67,27 @@ export async function sendNudge(
   if (!(await isNudgeableFriend(fromUid, toUid))) return { ok: false, reason: 'unavailable' };
 
   const now = new Date();
-  const cutoff = new Date(now.getTime() - NUDGE_COOLDOWN_MS);
-  // Hidden (deleted-from-history) nudges still count: the limit is the sender's.
-  if (await Nudge.exists({ fromUid, toUid, createdAt: { $gt: cutoff } })) {
-    return { ok: false, reason: 'cooldown' };
+  const before = (await getNudgeStatuses(fromUid, now)).of(toUid);
+  if (before.left === 0) return { ok: false, reason: 'limit', left: 0, nextAt: null };
+  if (before.nextAt) {
+    return { ok: false, reason: 'cooldown', left: before.left, nextAt: before.nextAt };
   }
-  const sentToday = await Nudge.countDocuments({ fromUid, createdAt: { $gt: cutoff } });
-  if (sentToday >= NUDGE_MAX_PER_DAY) return { ok: false, reason: 'limit' };
 
+  const nextAt = new Date(now.getTime() + NUDGE_GAP_MS).toISOString();
   try {
     await Nudge.create({
       fromUid,
       toUid,
       message: cleanNudgeMessage(rawMessage),
       createdAt: now,
-      slot: Math.floor(now.getTime() / NUDGE_COOLDOWN_MS),
+      slot: Math.floor(now.getTime() / NUDGE_GAP_MS),
     });
-    return { ok: true, nudgedAt: now.toISOString() };
+    return { ok: true, nudgedAt: now.toISOString(), left: before.left - 1, nextAt };
   } catch (err) {
     // Two taps at once: the unique (pair, window) index lets only one land.
-    if ((err as { code?: number }).code === 11000) return { ok: false, reason: 'cooldown' };
+    if ((err as { code?: number }).code === 11000) {
+      return { ok: false, reason: 'cooldown', left: before.left, nextAt };
+    }
     throw err;
   }
 }
@@ -169,12 +172,54 @@ export async function deleteNudge(userId: string, id: string): Promise<boolean> 
   return res.modifiedCount === 1;
 }
 
-/** Delete my whole nudge history. Returns how many were removed. */
+export interface SentNudgeItem {
+  id: string;
+  /** The friend I nudged */
+  toUid: string;
+  displayName: string;
+  photoUrl?: string;
+  avatarId?: string;
+  message: string;
+  nudgedAt: string;
+}
+
+/** The nudges I have sent and not deleted from my sent list, newest first. */
+export async function getSentNudges(userId: string): Promise<SentNudgeItem[]> {
+  const rows = await Nudge.find({ fromUid: userId, senderHiddenAt: null })
+    .sort({ createdAt: -1 })
+    .limit(100);
+  if (!rows.length) return [];
+  const friends = await sendersOf([...new Set(rows.map((r) => r.toUid))]);
+  return rows.map((r) => {
+    const { displayName, photoUrl, avatarId } = friends.get(r.toUid) ?? unknownSender(r.toUid);
+    return {
+      id: String(r._id),
+      toUid: r.toUid,
+      displayName,
+      ...(photoUrl ? { photoUrl } : {}),
+      ...(avatarId ? { avatarId } : {}),
+      message: r.message ?? '',
+      nudgedAt: r.createdAt.toISOString(),
+    };
+  });
+}
+
+/** Delete one nudge from my sent list (the friend's copy is theirs). False when it is not mine. */
+export async function deleteSentNudge(userId: string, id: string): Promise<boolean> {
+  if (!mongoose.isValidObjectId(id)) return false;
+  const res = await Nudge.updateOne(
+    { _id: id, fromUid: userId, senderHiddenAt: null },
+    { $set: { senderHiddenAt: new Date() } }
+  );
+  return res.modifiedCount === 1;
+}
+
+/** Delete my whole nudge history, received and sent. Returns how many entries were removed. */
 export async function clearNudgeHistory(userId: string): Promise<number> {
   const now = new Date();
-  const res = await Nudge.updateMany(
-    { toUid: userId, hiddenAt: null },
-    { $set: { hiddenAt: now, seenAt: now } }
-  );
-  return res.modifiedCount;
+  const [received, sent] = await Promise.all([
+    Nudge.updateMany({ toUid: userId, hiddenAt: null }, { $set: { hiddenAt: now, seenAt: now } }),
+    Nudge.updateMany({ fromUid: userId, senderHiddenAt: null }, { $set: { senderHiddenAt: now } }),
+  ]);
+  return received.modifiedCount + sent.modifiedCount;
 }

@@ -4,9 +4,10 @@ import mongoose, { Schema } from 'mongoose';
  * One nudge: a friend's gentle "come back to the journey". Every nudge is its
  * own record so the recipient can keep a history and delete entries from it.
  *
- * - The recipient deleting an entry only HIDES it (`hiddenAt`): the sender's
- *   one-a-day limit still counts it, so deleting history cannot be used to be
- *   nudged again at once.
+ * - The recipient deleting an entry only HIDES it (`hiddenAt`), and the sender
+ *   deleting it from their sent list only hides it for them (`senderHiddenAt`):
+ *   the sender's limits still count it, so deleting history cannot be used to
+ *   nudge again at once. Each person's delete touches only their own list.
  * - Unfriend, block and account deletion remove the records for real, and so
  *   does the 90-day expiry.
  */
@@ -24,6 +25,8 @@ interface INudge {
   seenAt: Date | null;
   /** When the recipient deleted it from their history */
   hiddenAt: Date | null;
+  /** When the sender deleted it from their own sent history */
+  senderHiddenAt: Date | null;
 }
 
 const nudgeSchema = new Schema<INudge>({
@@ -34,6 +37,7 @@ const nudgeSchema = new Schema<INudge>({
   slot: { type: Number, required: true },
   seenAt: { type: Date, default: null },
   hiddenAt: { type: Date, default: null },
+  senderHiddenAt: { type: Date, default: null },
 });
 
 nudgeSchema.index({ fromUid: 1, toUid: 1, slot: 1 }, { unique: true });
