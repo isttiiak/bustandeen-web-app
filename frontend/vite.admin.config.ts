@@ -8,9 +8,11 @@
 // left alone.
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { coreResolve } from './coreAlias.js';
 import { fontsourceUnicodeRanges, rootPkg } from './vite.config.js';
 
 export default defineConfig({
+  resolve: coreResolve,
   define: {
     __APP_VERSION__: JSON.stringify(rootPkg.version),
   },

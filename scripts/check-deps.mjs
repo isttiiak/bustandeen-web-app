@@ -8,7 +8,7 @@
 // production. This check compares every top-level package in each lockfile
 // with what is installed and names the command that fixes it.
 //
-//   node scripts/check-deps.mjs                 root, backend and frontend
+//   node scripts/check-deps.mjs                 root, backend, frontend and packages/core
 //   node scripts/check-deps.mjs frontend        one workspace
 //   node scripts/check-deps.mjs --warn          report only, never fail (git hooks)
 //
@@ -23,7 +23,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const warnOnly = args.includes('--warn');
 const named = args.filter((a) => !a.startsWith('--'));
-const workspaces = named.length ? named : ['.', 'backend', 'frontend'];
+const workspaces = named.length ? named : ['.', 'backend', 'frontend', 'packages/core'];
 
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
 
@@ -65,6 +65,8 @@ for (const ws of workspaces) {
 }
 
 if (bad) {
-  console.error('\nFix: npm run sync-deps   (npm ci in the root, backend and frontend)\n');
+  console.error(
+    '\nFix: npm run sync-deps   (npm ci in the root, backend, frontend and packages/core)\n'
+  );
   if (!warnOnly) process.exit(1);
 }

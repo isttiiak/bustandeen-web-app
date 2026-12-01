@@ -59,6 +59,12 @@ jobs:
           path: frontend/node_modules
           key: ${{ runner.os }}-frontend-node_modules-${{ hashFiles('frontend/package-lock.json') }}
 
+      - name: Cache core node_modules
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: packages/core/node_modules
+          key: ${{ runner.os }}-core-node_modules-${{ hashFiles('packages/core/package-lock.json') }}
+
       - name: Install root dependencies
         run: npm ci
 
@@ -68,6 +74,10 @@ jobs:
 
       - name: Install frontend dependencies
         working-directory: frontend
+        run: npm ci
+
+      - name: Install core dependencies
+        working-directory: packages/core
         run: npm ci
 
       - name: Lint
@@ -89,6 +99,10 @@ jobs:
       - name: Test backend
         working-directory: backend
         run: npm test
+
+      - name: Test and build core
+        working-directory: packages/core
+        run: npm test && npm run build
 
       - name: Test frontend (coverage; fiqh utils must stay >= 90% lines)
         working-directory: frontend

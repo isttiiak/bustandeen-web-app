@@ -5,8 +5,10 @@
 // build has no reason to touch it.
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { coreResolve } from './coreAlias.js';
 
 export default defineConfig({
+  resolve: coreResolve,
   plugins: [react()],
   build: {
     ssr: 'src/seo/entry-server.tsx',

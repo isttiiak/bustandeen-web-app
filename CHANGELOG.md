@@ -2,6 +2,17 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.198.2 - A place for the rules the website and the app share - 2026-12-01
+
+### Added
+
+- **`packages/core` (`@bustandeen/core` 0.1.0):** the empty package the prayer-time, day and fiqh rules will move to, one file per pull request, so the website and the native app use the same code. It has its environment (`configureCore`), tests and build. No rule has moved and nothing in the site uses it yet.
+
+### Changed (code only)
+
+- Every build and the tests read core's source through `frontend/coreAlias.ts`. Vercel installs and builds nothing new. `adhan` stays one copy in each build.
+- Core has its own lockfile: `npm run sync-deps` and `check-deps` cover it. CI lints, type-checks, tests and builds it. Core may not use the browser or React (lint, and no DOM types).
+
 ## v5.198.0 - More nudges, a sent history, delete-all moved to Settings - 2026-11-30
 
 ### Changed

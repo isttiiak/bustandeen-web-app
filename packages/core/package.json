@@ -1,0 +1,36 @@
+{
+  "name": "@bustandeen/core",
+  "version": "0.1.0",
+  "description": "Bustandeen's prayer-time, day and fiqh rules, shared by the website and the native app",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.tests.json",
+    "pretest": "node ../../scripts/check-deps.mjs packages/core",
+    "test": "vitest run",
+    "build": "node scripts/build.mjs"
+  },
+  "peerDependencies": {
+    "adhan": "^4.4.6"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "adhan": "4.4.6",
+    "typescript": "7.0.2",
+    "vite": "8.3.4",
+    "vitest": "5.1.1"
+  }
+}
