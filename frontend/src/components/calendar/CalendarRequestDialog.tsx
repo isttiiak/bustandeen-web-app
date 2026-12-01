@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { CalendarDaysIcon } from '@heroicons/react/24/outline';
 import { BTN_PRIMARY, BTN_SECONDARY, DIALOG } from '../bustanStyles.js';
 import { COUNTRY_CODES } from '../profile/profileParts.js';
-import { countryName } from '../../utils/countryDefaults.js';
+import { countryName } from '@bustandeen/core';
 import { useCalendarRequest } from '../../hooks/useCalendarRequest.js';
 
 /**

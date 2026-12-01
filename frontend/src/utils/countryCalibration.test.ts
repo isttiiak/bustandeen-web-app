@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COUNTRY_TIME_ADJUSTMENTS } from './countryDefaults.js';
+import { COUNTRY_TIME_ADJUSTMENTS } from '@bustandeen/core';
 import { computePrayerTimes } from '../seo/utils/calc.js';
 import { cityBySlug } from '../seo/data/cities.js';
 

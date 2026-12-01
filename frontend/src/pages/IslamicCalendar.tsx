@@ -65,7 +65,7 @@ import {
   writeCalendarPrefs,
   type CalendarPrefs,
 } from '../utils/calendarPrefs.js';
-import { countryName } from '../utils/countryDefaults.js';
+import { countryName } from '@bustandeen/core';
 import type { StoredLocation } from '../utils/geocode.js';
 import { autoHijriCountry } from '../utils/hijriCountry.js';
 import { addDays } from '../utils/hijriOffset.js';

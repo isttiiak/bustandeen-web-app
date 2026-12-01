@@ -12,7 +12,7 @@ import {
   type CalcMethodId,
   type PrayerDefaults,
   type TimeAdjustments,
-} from './countryDefaults.js';
+} from '../src/countryDefaults.js';
 
 // Every answer of v5.199.2, recorded before the file moved to packages/core. A rule that changes on purpose changes
 // the recorded file too, with its source in the changelog.
