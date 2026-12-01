@@ -2,6 +2,7 @@ import { readFileSync } from 'fs';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+import { coreFs, coreResolve } from './coreAlias.js';
 
 // Root package.json is the single source of truth for the app version
 // (frontend/backend/root package.json versions are kept in sync manually on
@@ -109,6 +110,7 @@ function appShellCopy(): Plugin {
 }
 
 export default defineConfig({
+  resolve: coreResolve,
   define: {
     __APP_VERSION__: JSON.stringify(rootPkg.version),
   },
@@ -265,7 +267,7 @@ export default defineConfig({
     }),
     adminPage(),
   ],
-  server: { port: 5173 },
+  server: { port: 5173, fs: coreFs },
   build: {
     // scripts/prerender.mjs reads the manifest to find the static entry's file.
     manifest: true,

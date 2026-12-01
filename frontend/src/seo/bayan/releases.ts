@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.199.1',
+    date: '2026-12-01',
+    text: {
+      en: {
+        title: 'Groundwork for the app',
+        added: [
+          'We are preparing one shared home for the prayer-time and day rules, so the website and the coming phone app always agree. Nothing changes for you in this update.',
+        ],
+      },
+      bn: {
+        title: 'অ্যাপের জন্য প্রস্তুতি',
+        added: [
+          'নামাজের সময় ও দিনের নিয়মগুলো এক জায়গায় রাখার কাজ শুরু হয়েছে, যাতে ওয়েবসাইট আর আসন্ন মোবাইল অ্যাপ সবসময় একই হিসাব দেয়। এই আপডেটে আপনার জন্য কিছু বদলায়নি।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.199.0',
     date: '2026-12-01',
     text: {

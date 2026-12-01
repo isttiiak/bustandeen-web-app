@@ -75,6 +75,8 @@ docs/design/ramadan-print-sheet/
 !README.md
 # Repo-facing policy files (P3-3): the security policy is public.
 !SECURITY.md
+# Core has its own changelog: the native app reads it when it syncs.
+!packages/core/CHANGELOG.md
 # GitHub issue templates are repo-facing too (SEC-06).
 !.github/ISSUE_TEMPLATE/*.md
 archive/* 

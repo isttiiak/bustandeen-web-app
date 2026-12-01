@@ -111,6 +111,8 @@ export default [
       'frontend/vite.config.ts',
       'frontend/vite.ssr.config.ts',
       'frontend/vitest.config.ts',
+      'frontend/coreAlias.ts',
+      'packages/core/vitest.config.ts',
       'frontend/playwright.config.ts',
       'frontend/e2e/**/*.ts',
       'frontend/tailwind.config.js',
@@ -127,11 +129,32 @@ export default [
   // Build-time and CI Node scripts (city dataset, OG image, SSG prerender,
   // audit gate) — not shipped to the browser.
   {
-    files: ['frontend/scripts/**/*.mjs', 'scripts/**/*.mjs'],
+    files: ['frontend/scripts/**/*.mjs', 'scripts/**/*.mjs', 'packages/*/scripts/**/*.mjs'],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',
       globals: globals.node,
+    },
+  },
+
+  // Core: shared with the native app, so it never touches the browser (its tsconfig has no DOM
+  // either). What it needs from a host comes through coreEnv().
+  {
+    files: ['packages/core/src/**/*.ts'],
+    rules: {
+      'no-restricted-globals': [
+        'error',
+        ...['window', 'document', 'navigator', 'localStorage', 'sessionStorage', 'fetch'].map(
+          (name) => ({
+            name,
+            message: 'Core has no browser: use coreEnv() (packages/core/src/env.ts).',
+          })
+        ),
+      ],
+      'no-restricted-imports': [
+        'error',
+        { patterns: ['react', 'react-*', 'i18next', '**/frontend/**', '**/backend/**'] },
+      ],
     },
   },
 
