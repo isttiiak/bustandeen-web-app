@@ -1,4 +1,12 @@
 import { useEffect, useState } from 'react';
+import { formatLocaleNumber } from '../utils/localeDate.js';
+
+/** Seconds as m:ss, in the reader's digits. */
+export function formatCountdown(total: number): string {
+  const m = Math.floor(total / 60);
+  const s = total % 60;
+  return `${formatLocaleNumber(m)}:${formatLocaleNumber(s).padStart(2, formatLocaleNumber(0))}`;
+}
 
 /** Whole seconds until `iso` (0 once it has passed or when there is none); ticks once a second. */
 export function useSecondsUntil(iso: string | null | undefined): number {
