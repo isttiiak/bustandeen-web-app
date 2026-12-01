@@ -39,6 +39,26 @@ export const RELEASES: Release[] = [
     },
   },
   {
+    version: '5.198.1',
+    date: '2026-12-01',
+    text: {
+      en: {
+        title: 'Nudging, tidied up',
+        fixed: [
+          'The nudge window now closes once your nudge is sent.',
+          'After you nudge a friend, their Nudge button rests with a small countdown, and comes back when you can nudge them again.',
+        ],
+      },
+      bn: {
+        title: 'মনে করানো, আরও গোছানো',
+        fixed: [
+          'মনে করানো পাঠানো হয়ে গেলে এখন পাতাটি বন্ধ হয়ে যায়।',
+          'কোনো বন্ধুকে মনে করানোর পর তাঁর বোতামটি ছোট একটি কাউন্টডাউনসহ বিশ্রামে থাকে, আর আবার পাঠানোর সময় হলে ফিরে আসে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.198.0',
     date: '2026-11-30',
     text: {

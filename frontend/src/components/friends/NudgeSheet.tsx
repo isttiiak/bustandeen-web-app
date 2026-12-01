@@ -10,21 +10,15 @@ import {
   useSendNudge,
   type NudgeStatus,
 } from '../../hooks/useNudges.js';
-import { useSecondsUntil } from '../../hooks/useSecondsUntil.js';
+import { formatCountdown, useSecondsUntil } from '../../hooks/useSecondsUntil.js';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { Sheet, SheetHeader } from './friendsParts.js';
 
-/** Seconds as m:ss, in the reader's digits. */
-function clock(total: number): string {
-  const m = Math.floor(total / 60);
-  const s = total % 60;
-  return `${formatLocaleNumber(m)}:${formatLocaleNumber(s).padStart(2, formatLocaleNumber(0))}`;
-}
-
 /**
  * Compose a nudge to a friend: an optional short message, then send. A friend
- * can be nudged up to seven times a day, a few minutes apart: the sheet stays
- * open after a send, and says when the next one can go and how many are left.
+ * can be nudged up to seven times a day, a few minutes apart: the sheet closes
+ * after a send; if it is opened during the wait it says when the next one can
+ * go and how many are left.
  */
 export function NudgeSheet({
   friend,
@@ -48,12 +42,12 @@ export function NudgeSheet({
     send.mutate(
       { friendUid: friend.uid, message },
       {
-        onSuccess: (next) => {
-          setStatus(next);
-          setMessage('');
+        // Sent: the sheet closes (the friend's card now waits, with its countdown)
+        onSuccess: () => {
           toast.success(t('friends.nudge.toastSent', 'Nudge sent to {{name}}', { name }), {
             id: 'friend-nudge',
           });
+          onClose();
         },
         onError: (err) => {
           const { failure, status: next } = nudgeFailure(err);
@@ -140,7 +134,7 @@ export function NudgeSheet({
             {waiting > 0 && (
               <p className="tabular-nums">
                 {t('friends.nudge.waitIn', 'You can send the next nudge in {{time}}', {
-                  time: clock(waiting),
+                  time: formatCountdown(waiting),
                 })}
               </p>
             )}

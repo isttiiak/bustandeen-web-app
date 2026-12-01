@@ -3,6 +3,7 @@ import toast from 'react-hot-toast';
 import i18n from '../i18n.js';
 import api from '../lib/api.js';
 import { useAuthStore } from '../store/useAuthStore.js';
+import type { SocialSummary } from './useSocial.js';
 
 /** A friend's nudge waiting for me: who, how many times, their note. */
 export interface IncomingNudge {
@@ -142,7 +143,20 @@ export function useSendNudge() {
       );
       return { left: data.left, nextAt: data.nextAt };
     },
-    onSuccess: () => {
+    onSuccess: (status, vars) => {
+      // The friend's card waits at once (no round trip), then the server's word replaces it.
+      qc.setQueriesData<SocialSummary>({ queryKey: ['social', 'summary'] }, (old) =>
+        old
+          ? {
+              ...old,
+              circle: old.circle.map((f) =>
+                f.uid === vars.friendUid
+                  ? { ...f, nudgeLeft: status.left, nudgeNextAt: status.nextAt ?? undefined }
+                  : f
+              ),
+            }
+          : old
+      );
       void qc.invalidateQueries({ queryKey: ['social', 'summary'] });
     },
   });

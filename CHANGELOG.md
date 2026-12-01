@@ -13,6 +13,13 @@ All notable changes to Ihsan are documented here. Format is loosely [Keep a Chan
 - Every build and the tests read core's source through `frontend/coreAlias.ts`. Vercel installs and builds nothing new. `adhan` stays one copy in each build.
 - Core has its own lockfile: `npm run sync-deps` and `check-deps` cover it. CI lints, type-checks, tests and builds it. Core may not use the browser or React (lint, and no DOM types).
 
+## v5.198.1 - Nudge sheet closes after a send, the friend's button waits - 2026-12-01
+
+### Fixed
+
+- **Nudge sheet** closes after a successful send (it stayed open showing the countdown). Opened during a wait it still shows the countdown and what is left.
+- **Friend's card:** after a nudge the Nudge button rests (disabled, with an m:ss countdown) until the 5-minute wait ends, then comes back; with all of today's nudges used it shows "Nudged". The circle row is updated at once from the send answer, then refreshed from the server.
+
 ## v5.198.0 - More nudges, a sent history, delete-all moved to Settings - 2026-11-30
 
 ### Changed
