@@ -1,25 +1,79 @@
+import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import toast from 'react-hot-toast';
 import { AnimatePresence, m as motion } from 'framer-motion';
 import { createPortal } from 'react-dom';
 import { HandRaisedIcon, XMarkIcon } from '@heroicons/react/24/outline';
-import { useDismissNudges, useIncomingNudges } from '../../hooks/useNudges.js';
+import { useIncomingNudges, useNotifyNudges } from '../../hooks/useNudges.js';
 import { useEscapeKey } from '../../hooks/useEscapeKey.js';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { Avatar, ROW } from './friendsParts.js';
 
 /**
- * A friend nudged me: a dialog I can dismiss with the cross. It says who, how
- * many times they have nudged me, a kind predefined line and the short note they
- * added. The web app only shows this; the app will deliver it its own way.
+ * How a nudge reaches someone with the app open (the web cannot be pushed to):
+ * - the first time the app loads with a nudge not announced yet, this dialog
+ *   (who, how many times, a kind line and their note), closed with the cross;
+ * - a nudge that arrives while the app is already in use: a small toast with
+ *   View, never a blocking window;
+ * - either way the nudge keeps waiting on the friend's card in Friends (and as
+ *   a mark on the Home Friends card) until it is opened there, so closing a
+ *   window never loses one. The app will deliver nudges its own way.
  */
 export default function NudgeDialog() {
   const { t } = useTranslation();
-  const { data } = useIncomingNudges();
-  const dismiss = useDismissNudges();
-  const nudges = data ?? [];
+  const navigate = useNavigate();
+  const { data, isFetchedAfterMount } = useIncomingNudges();
+  const { mutate: notify, isPending: notifying } = useNotifyNudges();
+  // Who the opening dialog is about; null once it is closed or when there is none
+  const [dialogUids, setDialogUids] = useState<string[] | null>(null);
+  const firstLoadDone = useRef(false);
+  // Which nudges a toast already announced (a re-run must not announce twice)
+  const announced = useRef(new Set<string>());
+
+  useEffect(() => {
+    // The first answer from the server for this load (not a saved copy)
+    if (!isFetchedAfterMount || !data) return;
+    const fresh = data.filter((n) => n.fresh);
+    if (!firstLoadDone.current) {
+      firstLoadDone.current = true;
+      if (fresh.length) setDialogUids(fresh.map((n) => n.fromUid));
+      return;
+    }
+    const toAnnounce = fresh.filter((n) => !announced.current.has(`${n.fromUid}|${n.nudgedAt}`));
+    if (!toAnnounce.length) return;
+    for (const n of toAnnounce) announced.current.add(`${n.fromUid}|${n.nudgedAt}`);
+    for (const n of toAnnounce.slice(0, 3)) {
+      toast(
+        (tt) => (
+          <span className="flex items-center gap-3 text-sm">
+            <span>
+              {t('friends.nudge.toastIn', '{{name}} remembered you', { name: n.displayName })}
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                toast.dismiss(tt.id);
+                navigate('/friends');
+              }}
+              className="font-bold underline underline-offset-2"
+            >
+              {t('friends.nudge.toastView', 'View')}
+            </button>
+          </span>
+        ),
+        { id: `nudge-in-${n.fromUid}`, duration: 8000 }
+      );
+    }
+    notify(toAnnounce.map((n) => n.fromUid));
+  }, [data, isFetchedAfterMount, t, navigate, notify]);
+
+  const nudges = (data ?? []).filter((n) => dialogUids?.includes(n.fromUid));
   const open = nudges.length > 0;
   const close = () => {
-    if (!dismiss.isPending) dismiss.mutate(nudges.map((n) => n.fromUid));
+    if (notifying) return;
+    notify(nudges.map((n) => n.fromUid));
+    setDialogUids(null);
   };
   useEscapeKey(close, open);
 

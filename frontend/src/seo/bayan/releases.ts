@@ -21,6 +21,34 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.199.0',
+    date: '2026-12-01',
+    text: {
+      en: {
+        title: 'Nudges now reach you while the app is open',
+        added: [
+          'When a friend nudges you while you are using the app, you now see a small note with View, and the Home Friends card shows how many friends remembered you.',
+          'In Friends, a friend who nudged you shows a Remembered you button. Tap it to see who, how many times and their note, then choose Done or Nudge back.',
+          "If you open the app and a nudge was waiting, you still get the opening window, once. Closing it never loses the nudge: it stays on the friend's card until you open it.",
+        ],
+        fixed: [
+          'A nudge sent while a friend already had the app open used to show only after they reopened it. The app now checks about once a minute and when you return to the tab.',
+        ],
+      },
+      bn: {
+        title: 'অ্যাপ খোলা থাকলেও এখন মনে করানো পৌঁছায়',
+        added: [
+          'অ্যাপ ব্যবহারের সময় কোনো বন্ধু মনে করালে এখন ছোট একটি নোট ও দেখুন বোতাম দেখা যায়, আর হোমের বন্ধু কার্ডে দেখায় কতজন আপনাকে মনে করেছেন।',
+          'বন্ধু পাতায় যিনি আপনাকে মনে করিয়েছেন, তাঁর পাশে আপনাকে মনে করেছেন বোতাম থাকে। চাপলে দেখবেন কে, কতবার ও তাঁর বার্তা, তারপর ঠিক আছে বা আবার মনে করান বেছে নিতে পারবেন।',
+          'অ্যাপ খুলে যদি কোনো মনে করানো অপেক্ষায় থাকে, তবুও একবার শুরুর জানালা পাবেন। জানালা বন্ধ করলে মনে করানো হারায় না: বন্ধুর কার্ডে থাকে, আপনি খোলা পর্যন্ত।',
+        ],
+        fixed: [
+          'বন্ধুর অ্যাপ আগে থেকেই খোলা থাকলে পাঠানো মনে করানো আগে দেখা যেত শুধু অ্যাপ আবার খুললে। এখন অ্যাপ প্রায় প্রতি মিনিটে এবং ট্যাবে ফিরলে দেখে নেয়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.198.1',
     date: '2026-12-01',
     text: {

@@ -209,6 +209,20 @@ export const dismissNudges = async (
   }
 };
 
+export const markNudgesNotified = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const { fromUids } = req.body as { fromUids?: string[] };
+    await nudgeService.markNudgesNotified(req.user.uid, fromUids);
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
+};
+
 export const getNudgeHistory = async (
   req: Request,
   res: Response,

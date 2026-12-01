@@ -2,6 +2,20 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.199.0 - Nudges reach you while the app is open - 2026-12-01
+
+The web cannot be pushed to (push notifications stay an anti-feature), so the app asks, and a nudge now waits where it can always be found.
+
+### Added
+
+- **Polling:** `GET /api/social/nudges` is refetched every 60 s while the tab is visible (30 s stale time) and once when the tab becomes visible again (`App.tsx`, that one query only, never a blanket refetch; window-focus refetch stays off).
+- **Delivery in layers:** the opening **dialog** shows once, on the first server answer of a page load, for nudges not yet announced; a nudge arriving **mid-use** is a toast with View (no blocking window); the **Home Friends card** shows "N remembered you"; in **Friends** the friend's button becomes **Remembered you** and opens a card (who, count, time, note) with **Done** and **Nudge back**.
+- **notified vs seen:** new `Nudge.notifiedAt` (a dialog or toast told the person) next to `seenAt` (they opened the card and chose Done or Nudge back). `POST /api/social/nudges/notified { fromUids? }`; `GET /api/social/nudges` entries carry `fresh`. Closing the dialog only notifies, so the nudge stays on the card; `dismiss` sets both. Reading the Received tab of the history counts as seeing them (also clears a nudge from a friend with no card). No index change.
+
+### Tests
+
+- Backend: notified keeps a nudge waiting and fresh turns false. Frontend (jsdom): the opening dialog and its close, no repeat, a later toast once, the card button states, Done and Nudge back, Nudge back resting.
+
 ## v5.198.1 - Nudge sheet closes after a send, the friend's button waits - 2026-12-01
 
 ### Fixed
