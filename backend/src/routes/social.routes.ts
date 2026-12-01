@@ -66,12 +66,21 @@ router.post(
 // GET /api/social/nudges — nudges I have not dismissed yet
 router.get('/nudges', requireAuth, socialController.getNudges);
 
-// POST /api/social/nudges/dismiss { fromUids? } — dismiss what I have seen
+// POST /api/social/nudges/dismiss { fromUids? } — I opened the card and chose Done or Nudge back
 router.post(
   '/nudges/dismiss',
   requireAuth,
   validate(dismissNudgesSchema),
   socialController.dismissNudges
+);
+
+// POST /api/social/nudges/notified { fromUids? } — a dialog or toast told me; they keep waiting
+// on the friend's card until I choose Done or Nudge back
+router.post(
+  '/nudges/notified',
+  requireAuth,
+  validate(dismissNudgesSchema),
+  socialController.markNudgesNotified
 );
 
 // GET /api/social/nudges/history — every nudge I have received and not deleted

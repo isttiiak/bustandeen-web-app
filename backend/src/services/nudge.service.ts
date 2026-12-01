@@ -25,6 +25,8 @@ export interface IncomingNudge extends NudgeSender {
   /** Their latest short message ('' when they added none) */
   message: string;
   nudgedAt: string;
+  /** Some of these nudges have not been announced yet (no dialog or toast has told the recipient) */
+  fresh: boolean;
 }
 
 export interface NudgeHistoryItem extends NudgeSender {
@@ -111,7 +113,12 @@ const unknownSender = (fromUid: string): NudgeSender => ({
   displayName: 'Bustandeen user',
 });
 
-/** Nudges I have not dismissed yet, one entry per friend, with how many times they nudged me. */
+/**
+ * Nudges still waiting for me, one entry per friend, with how many times they
+ * nudged me. They wait until I open the friend's card and choose Done or Nudge
+ * back (seenAt), however many times a pop-up or toast already announced them
+ * (notifiedAt), so closing a window never loses one.
+ */
 export async function getIncomingNudges(userId: string): Promise<IncomingNudge[]> {
   const rows = await Nudge.find({ toUid: userId, seenAt: null, hiddenAt: null })
     .sort({ createdAt: -1 })
@@ -129,19 +136,34 @@ export async function getIncomingNudges(userId: string): Promise<IncomingNudge[]
       count: await Nudge.countDocuments({ fromUid, toUid: userId, hiddenAt: null }),
       message: r.message ?? '',
       nudgedAt: r.createdAt.toISOString(),
+      fresh: rows.some((x) => x.fromUid === fromUid && x.notifiedAt === null),
     }))
   );
 }
 
-/** Dismiss the pop-up for what I have seen (every waiting one, or only these senders'). */
+/** I opened the friend's card and chose Done or Nudge back (every waiting one, or only these senders'). */
 export async function dismissNudges(userId: string, fromUids?: string[]): Promise<void> {
+  const now = new Date();
+  const waiting = {
+    toUid: userId,
+    seenAt: null,
+    ...(fromUids?.length ? { fromUid: { $in: fromUids } } : {}),
+  };
+  // Opening a card also counts as being told, whatever announced it (or nothing did).
+  await Nudge.updateMany({ ...waiting, notifiedAt: null }, { $set: { notifiedAt: now } });
+  await Nudge.updateMany(waiting, { $set: { seenAt: now } });
+}
+
+/** A dialog or toast told me about these (all, or these senders'); they keep waiting on the friend's card. */
+export async function markNudgesNotified(userId: string, fromUids?: string[]): Promise<void> {
   await Nudge.updateMany(
     {
       toUid: userId,
       seenAt: null,
+      notifiedAt: null,
       ...(fromUids?.length ? { fromUid: { $in: fromUids } } : {}),
     },
-    { $set: { seenAt: new Date() } }
+    { $set: { notifiedAt: new Date() } }
   );
 }
 

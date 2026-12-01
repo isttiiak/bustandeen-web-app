@@ -111,6 +111,29 @@ describe('Friend nudges', () => {
     expect(new Date(row.nudgeNextAt).getTime()).toBeGreaterThan(Date.now());
   });
 
+  test("being told (a dialog or toast) does not clear a nudge: it waits on the friend's card", async () => {
+    const first = await as('quiet', request(app).get('/api/social/nudges'));
+    expect(first.body.nudges[0]).toMatchObject({ fromUid: 'sender', fresh: true });
+
+    expect((await request(app).post('/api/social/nudges/notified').send({})).status).toBe(401);
+    // another person's notified call changes nothing for this one
+    await as('busy', request(app).post('/api/social/nudges/notified')).send({});
+    expect((await as('quiet', request(app).get('/api/social/nudges'))).body.nudges[0].fresh).toBe(
+      true
+    );
+
+    const res = await as('quiet', request(app).post('/api/social/nudges/notified')).send({
+      fromUids: ['sender'],
+    });
+    expect(res.body.ok).toBe(true);
+    const after = await as('quiet', request(app).get('/api/social/nudges'));
+    expect(after.body.nudges).toHaveLength(1);
+    expect(after.body.nudges[0]).toMatchObject({ fromUid: 'sender', fresh: false, count: 1 });
+    // still unseen in the history, so the card can still be opened
+    const history = await as('quiet', request(app).get('/api/social/nudges/history'));
+    expect(history.body.history[0].unseen).toBe(true);
+  });
+
   test('dismissing hides the pop-up but keeps the history; a nudge after the cooldown counts up', async () => {
     await as('quiet', request(app).post('/api/social/nudges/dismiss')).send({});
     expect((await as('quiet', request(app).get('/api/social/nudges'))).body.nudges).toEqual([]);

@@ -10,6 +10,7 @@ import { ManageFriendsModal } from '../components/friends/ManageFriendsModal.js'
 import { NoorHowItWorks } from '../components/friends/NoorHowItWorks.js';
 import { PendingRequestsModal } from '../components/friends/PendingRequestsModal.js';
 import { NudgeHistorySheet } from '../components/friends/NudgeHistorySheet.js';
+import { NudgeReceivedSheet } from '../components/friends/NudgeReceivedSheet.js';
 import { NudgeSheet } from '../components/friends/NudgeSheet.js';
 import { PrivacySheet } from '../components/friends/PrivacySheet.js';
 import { useFriendsPage } from '../components/friends/useFriendsPage.js';
@@ -33,6 +34,9 @@ export default function Friends() {
     setRequestsOpen,
     nudgeTarget,
     setNudgeTarget,
+    nudgedMe,
+    nudgeCardUid,
+    setNudgeCardUid,
     nudgeHistoryOpen,
     setNudgeHistoryOpen,
     copied,
@@ -44,6 +48,8 @@ export default function Friends() {
     circle,
     friendsCount,
   } = useFriendsPage();
+  const cardNudge = nudgeCardUid ? nudgedMe.get(nudgeCardUid) : undefined;
+  const cardFriend = nudgeCardUid ? circle.find((f) => f.uid === nudgeCardUid) : undefined;
 
   return (
     <AnimatedBackground variant="dark">
@@ -113,6 +119,8 @@ export default function Friends() {
             onInvite={() => setInviteOpen(true)}
             onManage={() => setManageOpen(true)}
             onNudge={setNudgeTarget}
+            nudgedMe={nudgedMe}
+            onOpenNudge={(f) => setNudgeCardUid(f.uid)}
           />
 
           {/* How Noor works */}
@@ -152,6 +160,18 @@ export default function Friends() {
 
       <AnimatePresence>
         {nudgeTarget && <NudgeSheet friend={nudgeTarget} onClose={() => setNudgeTarget(null)} />}
+      </AnimatePresence>
+
+      {/* A friend's nudge: open from their "Remembered you" button */}
+      <AnimatePresence>
+        {cardNudge && cardFriend && (
+          <NudgeReceivedSheet
+            nudge={cardNudge}
+            friend={cardFriend}
+            onClose={() => setNudgeCardUid(null)}
+            onNudgeBack={setNudgeTarget}
+          />
+        )}
       </AnimatePresence>
     </AnimatedBackground>
   );

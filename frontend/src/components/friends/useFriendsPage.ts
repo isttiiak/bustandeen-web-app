@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import toast from 'react-hot-toast';
 import { useCircleAllTime, useSocialSummary, type FriendStats } from '../../hooks/useSocial.js';
+import { useIncomingNudges } from '../../hooks/useNudges.js';
 import type { Board } from './CircleRow.js';
 
 /** The Friends screen's state: which dialogs are open, the invite link, the board tab. */
@@ -17,6 +18,13 @@ export function useFriendsPage() {
   const [nudgeHistoryOpen, setNudgeHistoryOpen] = useState(false);
   // The friend being nudged (the compose sheet is open while set)
   const [nudgeTarget, setNudgeTarget] = useState<FriendStats | null>(null);
+  // Friends who nudged me and still wait, and whose card is open
+  const incoming = useIncomingNudges();
+  const nudgedMe = useMemo(
+    () => new Map((incoming.data ?? []).map((n) => [n.fromUid, n])),
+    [incoming.data]
+  );
+  const [nudgeCardUid, setNudgeCardUid] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
   // The navbar "Connect a friend" button links to /friends?invite=1
@@ -65,6 +73,9 @@ export function useFriendsPage() {
     setRequestsOpen,
     nudgeTarget,
     setNudgeTarget,
+    nudgedMe,
+    nudgeCardUid,
+    setNudgeCardUid,
     nudgeHistoryOpen,
     setNudgeHistoryOpen,
     copied,

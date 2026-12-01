@@ -6,6 +6,7 @@ import {
   BookOpenIcon,
   CheckIcon,
   HandRaisedIcon,
+  HeartIcon,
   SparklesIcon,
 } from '@heroicons/react/24/outline';
 import { streakVisual } from '../StatusBadges.js';
@@ -20,6 +21,7 @@ import {
   TasbihIcon,
 } from '../icons/IslamicIcons.js';
 import type { FriendStats } from '../../hooks/useSocial.js';
+import type { IncomingNudge } from '../../hooks/useNudges.js';
 import { formatCountdown, useSecondsUntil } from '../../hooks/useSecondsUntil.js';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { Avatar, type SvgIcon } from './friendsParts.js';
@@ -64,6 +66,8 @@ export function CircleRow({
   allTime,
   allTimeLoading,
   onNudge,
+  nudgedMe,
+  onOpenNudge,
 }: {
   f: FriendStats;
   i: number;
@@ -73,6 +77,10 @@ export function CircleRow({
   allTimeLoading: boolean;
   /** Opens the nudge sheet for a friend. Absent in demo mode. */
   onNudge?: (f: FriendStats) => void;
+  /** This friend nudged me and it still waits: the button becomes "Remembered you" */
+  nudgedMe?: IncomingNudge;
+  /** Opens the friend's nudge card (Done, Nudge back) */
+  onOpenNudge?: (f: FriendStats) => void;
 }) {
   const { t } = useTranslation();
   const detail = f.visibility === 'detail' && f.score !== undefined;
@@ -171,8 +179,22 @@ export function CircleRow({
             <p className="text-[11px] mt-0.5 text-white/70">{t('friends.consistencyOnly')}</p>
           )}
         </div>
-        {/* Any friend can be nudged, up to seven times a day */}
-        {f.canNudge && onNudge && !f.isMe && (
+        {/* A friend who nudged me and waits: a different, warmer button that opens the card */}
+        {nudgedMe && onOpenNudge && !f.isMe && (
+          <button
+            type="button"
+            onClick={() => onOpenNudge(f)}
+            aria-label={t('friends.nudge.rememberedAria', '{{name}} remembered you. Open', {
+              name: f.displayName,
+            })}
+            className="shrink-0 inline-flex items-center gap-1 min-h-[44px] rounded-control border border-brand-emerald/60 bg-brand-emerald/15 px-3 text-xs font-bold text-brand-emerald hover:bg-brand-emerald/25 transition-colors"
+          >
+            <HeartIcon className="w-4 h-4" aria-hidden="true" />
+            {t('friends.nudge.remembered', 'Remembered you')}
+          </button>
+        )}
+        {/* Any other friend can be nudged, up to seven times a day */}
+        {!nudgedMe && f.canNudge && onNudge && !f.isMe && (
           <button
             type="button"
             onClick={() => onNudge(f)}

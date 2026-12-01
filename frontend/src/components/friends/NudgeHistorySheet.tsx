@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { HandRaisedIcon, TrashIcon } from '@heroicons/react/24/outline';
 import ConfirmDialog from '../ConfirmDialog.js';
 import {
   useDeleteNudge,
+  useDismissNudges,
   useNudgeHistory,
   useSentNudges,
   type NudgeHistoryItem,
@@ -35,6 +36,13 @@ export function NudgeHistorySheet({ onClose }: { onClose: () => void }) {
   const received = useNudgeHistory(tab === 'received');
   const sent = useSentNudges(tab === 'sent');
   const remove = useDeleteNudge();
+  // Reading the received list is seeing them: the "remembered you" marks clear
+  // (this also frees a nudge from a friend who has no card in the circle).
+  const { mutate: dismissAll } = useDismissNudges();
+  const hasUnseen = received.data?.some((n) => n.unseen) ?? false;
+  useEffect(() => {
+    if (tab === 'received' && hasUnseen) dismissAll(undefined);
+  }, [tab, hasUnseen, dismissAll]);
   const [pending, setPending] = useState<{ id: string; kind: Tab } | null>(null);
 
   const active = tab === 'received' ? received : sent;

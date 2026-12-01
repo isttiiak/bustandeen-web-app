@@ -5,6 +5,7 @@ import { LeafIcon } from '../icons/IslamicIcons.js';
 import { UserPlusIcon } from '@heroicons/react/24/outline';
 import { BTN_PRIMARY, CARD, REF_LINK, SECTION_TITLE } from '../bustanStyles.js';
 import type { FriendStats, useCircleAllTime } from '../../hooks/useSocial.js';
+import type { IncomingNudge } from '../../hooks/useNudges.js';
 import { CircleRow, type Board } from './CircleRow.js';
 import { OPTION_OFF, OPTION_ON, Spinner } from './friendsParts.js';
 
@@ -20,6 +21,8 @@ export function FriendsCircleSection({
   onInvite,
   onManage,
   onNudge,
+  nudgedMe,
+  onOpenNudge,
 }: {
   isLoading: boolean;
   friendsCount: number;
@@ -31,6 +34,9 @@ export function FriendsCircleSection({
   onInvite: () => void;
   onManage: () => void;
   onNudge: (f: FriendStats) => void;
+  /** Friends who nudged me and still wait, by uid */
+  nudgedMe: Map<string, IncomingNudge>;
+  onOpenNudge: (f: FriendStats) => void;
 }) {
   const { t } = useTranslation();
   return (
@@ -114,6 +120,8 @@ export function FriendsCircleSection({
               allTime={allTime.data?.[f.uid]}
               allTimeLoading={allTime.isLoading}
               onNudge={isDemoMode ? undefined : onNudge}
+              nudgedMe={isDemoMode ? undefined : nudgedMe.get(f.uid)}
+              onOpenNudge={isDemoMode ? undefined : onOpenNudge}
             />
           ))}
 
