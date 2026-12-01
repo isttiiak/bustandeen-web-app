@@ -6,7 +6,7 @@ import AnimatedBackground from '../components/AnimatedBackground.js';
 import Seo from '../components/Seo.js';
 import { BTN_PRIMARY, CARD } from '../components/bustanStyles.js';
 import { CompassIcon, KaabaIcon } from '../components/icons/IslamicIcons.js';
-import { calcQiblaBearing } from '../utils/qibla.js';
+import { calcQiblaBearing } from '@bustandeen/core';
 import { loadZoneLookup } from '../utils/placeClock.js';
 
 interface StoredLocation {

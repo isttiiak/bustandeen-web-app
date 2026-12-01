@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.199.2',
+    date: '2026-12-02',
+    text: {
+      en: {
+        title: 'Qibla joins the shared rules',
+        added: [
+          'The Qibla calculation now sits in the shared home for the website and the coming phone app. The direction shown is the same as before.',
+        ],
+      },
+      bn: {
+        title: 'কিবলার হিসাব এক জায়গায়',
+        added: [
+          'কিবলার দিকের হিসাব এখন ওয়েবসাইট ও আসন্ন মোবাইল অ্যাপের জন্য একই জায়গায় রাখা হয়েছে। দেখানো দিক আগের মতোই আছে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.199.1',
     date: '2026-12-01',
     text: {

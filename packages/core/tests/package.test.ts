@@ -25,6 +25,10 @@ describe('core package', () => {
   });
 
   it('exports only what is meant to be public', () => {
-    expect(Object.keys(publicApi).sort()).toEqual(['CORE_VERSION', 'configureCore']);
+    expect(Object.keys(publicApi).sort()).toEqual([
+      'CORE_VERSION',
+      'calcQiblaBearing',
+      'configureCore',
+    ]);
   });
 });
