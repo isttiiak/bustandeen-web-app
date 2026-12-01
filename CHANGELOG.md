@@ -2,6 +2,13 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.198.1 - Nudge sheet closes after a send, the friend's button waits - 2026-12-01
+
+### Fixed
+
+- **Nudge sheet** closes after a successful send (it stayed open showing the countdown). Opened during a wait it still shows the countdown and what is left.
+- **Friend's card:** after a nudge the Nudge button rests (disabled, with an m:ss countdown) until the 5-minute wait ends, then comes back; with all of today's nudges used it shows "Nudged". The circle row is updated at once from the send answer, then refreshed from the server.
+
 ## v5.198.0 - More nudges, a sent history, delete-all moved to Settings - 2026-11-30
 
 ### Changed

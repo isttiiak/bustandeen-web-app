@@ -20,6 +20,7 @@ import {
   TasbihIcon,
 } from '../icons/IslamicIcons.js';
 import type { FriendStats } from '../../hooks/useSocial.js';
+import { formatCountdown, useSecondsUntil } from '../../hooks/useSecondsUntil.js';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { Avatar, type SvgIcon } from './friendsParts.js';
 
@@ -78,8 +79,10 @@ export function CircleRow({
   const shown = board === 'week' ? (f.weekScore ?? f.score ?? 0) : (f.score ?? 0);
   const week = board === 'week' && f.week ? f.week : null;
   const sv = f.zikrStreak !== undefined ? streakVisual(f.zikrState, f.zikrStreak, t) : null;
-  // All of today's nudges to this friend are used (the sheet says when more can go)
+  // After a nudge the friend's button waits (a countdown); with all of today's used it stays off
+  const waiting = useSecondsUntil(f.nudgeNextAt);
   const usedUp = f.nudgeLeft === 0;
+  const resting = usedUp || waiting > 0;
 
   return (
     <motion.div
@@ -173,26 +176,43 @@ export function CircleRow({
           <button
             type="button"
             onClick={() => onNudge(f)}
-            disabled={usedUp}
+            disabled={resting}
             aria-label={
               usedUp
                 ? t('friends.nudge.sentAria', 'You have used all your nudges for {{name}} today', {
                     name: f.displayName,
                   })
-                : t('friends.nudge.buttonAria', 'Nudge {{name}}', { name: f.displayName })
+                : waiting > 0
+                  ? t(
+                      'friends.nudge.waitAria',
+                      'You nudged {{name}}. You can nudge again in {{time}}',
+                      {
+                        name: f.displayName,
+                        time: formatCountdown(waiting),
+                      }
+                    )
+                  : t('friends.nudge.buttonAria', 'Nudge {{name}}', { name: f.displayName })
             }
             className={`shrink-0 inline-flex items-center gap-1 min-h-[44px] rounded-control border px-3 text-xs font-bold transition-colors ${
-              usedUp
+              resting
                 ? 'border-brand-border text-white/60 cursor-default'
                 : 'border-brand-gold/50 bg-brand-gold/10 text-brand-gold hover:bg-brand-gold/20'
             }`}
           >
-            {usedUp ? (
+            {resting ? (
               <CheckIcon className="w-4 h-4" aria-hidden="true" />
             ) : (
               <HandRaisedIcon className="w-4 h-4" aria-hidden="true" />
             )}
-            {usedUp ? t('friends.nudge.sent', 'Nudged') : t('friends.nudge.button', 'Nudge')}
+            {resting ? (
+              <span className="tabular-nums">
+                {!usedUp && waiting > 0
+                  ? formatCountdown(waiting)
+                  : t('friends.nudge.sent', 'Nudged')}
+              </span>
+            ) : (
+              t('friends.nudge.button', 'Nudge')
+            )}
           </button>
         )}
       </div>
