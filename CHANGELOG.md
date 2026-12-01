@@ -2,6 +2,16 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.199.2 - The Qibla bearing moves to the shared rules - 2026-12-02
+
+### Changed (code only)
+
+- `calcQiblaBearing` moved from `frontend/src/utils/qibla.ts` to `packages/core` (0.2.0), code unchanged: the first rule there. The Qibla page imports it from `@bustandeen/core`.
+
+### Tests
+
+- The Qibla bearing had no test. 17 places, the date line, the Kaaba's own meridian and the Kaaba itself are recorded from the code before the move, and compared with `adhan`'s own Qibla.
+
 ## v5.199.1 - A place for the rules the website and the app share - 2026-12-01
 
 ### Added

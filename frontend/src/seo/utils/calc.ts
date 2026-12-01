@@ -8,8 +8,6 @@
 // getHijriAdjustment, always throw and return null). Re-implementing the
 // same math here with fixed, explicit defaults keeps SSG output
 // deterministic and avoids depending on that fallback behavior.
-//
-// utils/qibla.ts has no such dependency and is reused as-is.
 import * as adhan from 'adhan';
 import {
   applyTimeAdjustments,

@@ -1,6 +1,6 @@
 import { Coordinates, Qibla } from 'adhan';
 import { describe, expect, it } from 'vitest';
-import { calcQiblaBearing } from './qibla.js';
+import { calcQiblaBearing } from '../src/qibla.js';
 
 // The outputs of v5.199.1, recorded before the file moved to packages/core. A bearing is degrees clockwise from
 // true north.
