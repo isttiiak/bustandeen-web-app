@@ -1,6 +1,8 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { CalculatorIcon, CalendarDaysIcon, UserGroupIcon } from '@heroicons/react/24/outline';
+import { useIncomingNudges } from '../../hooks/useNudges.js';
+import { formatLocaleNumber } from '../../utils/localeDate.js';
 import {
   DuaHandsIcon,
   NamesMedallionIcon,
@@ -11,6 +13,8 @@ import {
 /** Friends, the Islamic library and the footer line. */
 export function HomeLinks() {
   const { t } = useTranslation();
+  // Friends who nudged me and still wait: the card says so, so it is found from Home
+  const waiting = useIncomingNudges().data?.length ?? 0;
   const library = [
     {
       Icon: DuaHandsIcon,
@@ -50,7 +54,15 @@ export function HomeLinks() {
             <h2 className="text-sm font-bold text-white">{t('home.friendsTitle')}</h2>
             <p className="text-white/60 text-xs truncate">{t('home.friendsSubtitle')}</p>
           </div>
-          <span className="shrink-0 text-brand-gold text-xs font-bold">{t('home.compete')}</span>
+          {waiting > 0 ? (
+            <span className="shrink-0 rounded-full bg-brand-emerald/15 border border-brand-emerald/50 px-2.5 py-1 text-brand-emerald text-xs font-bold">
+              {t('friends.nudge.homeMark', '{{n}} remembered you', {
+                n: formatLocaleNumber(waiting),
+              })}
+            </span>
+          ) : (
+            <span className="shrink-0 text-brand-gold text-xs font-bold">{t('home.compete')}</span>
+          )}
         </div>
       </Link>
 

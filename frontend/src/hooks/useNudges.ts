@@ -14,11 +14,17 @@ export interface IncomingNudge {
   count: number;
   message: string;
   nudgedAt: string;
+  /** No dialog or toast has told me about some of these yet */
+  fresh: boolean;
 }
 
 export const NUDGE_MESSAGE_MAX = 140;
 
-/** Nudges I have not dismissed yet. Checked on open and when the app regains focus. */
+/**
+ * Nudges waiting for me (not yet opened from the friend's card). The web app
+ * cannot be pushed to, so it asks: when the screen opens, every minute while
+ * it is visible, and when the tab comes back (App.tsx).
+ */
 export function useIncomingNudges() {
   const user = useAuthStore((s) => s.user);
   const isDemoMode = useAuthStore((s) => s.isDemoMode);
@@ -31,19 +37,38 @@ export function useIncomingNudges() {
       return data.nudges;
     },
     enabled: !!user && !isDemoMode,
-    staleTime: 5 * 60_000,
+    staleTime: 30_000,
+    refetchInterval: 60_000, // paused by the library while the tab is hidden
   });
 }
 
+/** I opened the friend's card and chose Done or Nudge back: it stops waiting. */
 export function useDismissNudges() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (fromUids?: string[]) => {
       await api.post('/api/social/nudges/dismiss', fromUids?.length ? { fromUids } : {});
     },
-    onSuccess: () => {
-      qc.setQueryData(['social', 'nudges'], []);
+    onSuccess: (_data, fromUids) => {
+      qc.setQueryData<IncomingNudge[]>(['social', 'nudges'], (old) =>
+        fromUids?.length ? (old ?? []).filter((n) => !fromUids.includes(n.fromUid)) : []
+      );
       void qc.invalidateQueries({ queryKey: ['social', 'nudges', 'history'] });
+    },
+  });
+}
+
+/** A dialog or toast told me: the nudges keep waiting on the friend's card, but are no longer fresh. */
+export function useNotifyNudges() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (fromUids: string[]) => {
+      await api.post('/api/social/nudges/notified', { fromUids });
+    },
+    onSuccess: (_data, fromUids) => {
+      qc.setQueryData<IncomingNudge[]>(['social', 'nudges'], (old) =>
+        (old ?? []).map((n) => (fromUids.includes(n.fromUid) ? { ...n, fresh: false } : n))
+      );
     },
   });
 }

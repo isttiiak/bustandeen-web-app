@@ -21,7 +21,9 @@ interface INudge {
   createdAt: Date;
   /** Which cooldown window it was sent in: the unique index makes two quick taps land once */
   slot: number;
-  /** When the recipient dismissed the pop-up; null while it is still unseen */
+  /** When the recipient was told (the app-open dialog or the in-app toast was shown and closed) */
+  notifiedAt: Date | null;
+  /** When the recipient opened it and chose Done or Nudge back; null while it still waits on the friend's card */
   seenAt: Date | null;
   /** When the recipient deleted it from their history */
   hiddenAt: Date | null;
@@ -35,6 +37,7 @@ const nudgeSchema = new Schema<INudge>({
   message: { type: String, default: '', maxlength: NUDGE_MESSAGE_MAX },
   createdAt: { type: Date, required: true, default: () => new Date() },
   slot: { type: Number, required: true },
+  notifiedAt: { type: Date, default: null },
   seenAt: { type: Date, default: null },
   hiddenAt: { type: Date, default: null },
   senderHiddenAt: { type: Date, default: null },

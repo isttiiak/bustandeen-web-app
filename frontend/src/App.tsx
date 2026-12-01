@@ -147,6 +147,9 @@ export default function App() {
         // invalidate) fixes that without reintroducing the refetch storm
         // refetchOnWindowFocus was disabled for.
         void queryClient.refetchQueries({ predicate: (q) => q.state.status === 'error' });
+        // A friend's nudge may have arrived while the tab was hidden: ask once for
+        // that one small list (never a blanket refetch).
+        void queryClient.invalidateQueries({ queryKey: ['social', 'nudges'], exact: true });
       }
     };
     const onFocus = () => checkAndResetIfNewDay();
