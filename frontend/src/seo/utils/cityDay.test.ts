@@ -7,7 +7,7 @@ import {
   applyTimeAdjustments,
   countryTimeAdjustments,
   prayerDefaultsForCountry,
-} from '../../utils/countryDefaults.js';
+} from '@bustandeen/core';
 import PrayerTimesCityPage from '../templates/PrayerTimesCityPage.js';
 import RamadanCalendarPage from '../templates/RamadanCalendarPage.js';
 import { formatTimeInZone } from './calc.js';

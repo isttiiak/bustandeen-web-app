@@ -16,13 +16,13 @@ import {
   sehriEnd,
   type AsrSchool,
   type CalcMethodId,
-} from '../../utils/countryDefaults.js';
+} from '@bustandeen/core';
 import { dateFormat } from './intl.js';
 
 export interface PrayerTimesResult {
   fajr: Date;
   /** When sehri ends: Fajr, or a few minutes before it where the country's
-   * timetable says so (utils/countryDefaults.ts; Bangladesh: 3 min). */
+   * timetable says so (packages/core/src/countryDefaults.ts; Bangladesh: 3 min). */
   sehri: Date;
   sunrise: Date;
   dhuhr: Date;
@@ -34,7 +34,7 @@ export interface PrayerTimesResult {
   maghrib: Date;
   isha: Date;
   /** The method and ʿAṣr school used: the country's usual convention
-   * (utils/countryDefaults.ts), the same default a new app user there gets. */
+   * (packages/core/src/countryDefaults.ts), the same default a new app user there gets. */
   method: CalcMethodId;
   asrSchool: AsrSchool;
 }

@@ -11,7 +11,7 @@ import {
   useDeactivateMoonSighting,
   type MoonRebuild,
 } from '../hooks/useAdminMoonSighting.js';
-import { countryName } from '../utils/countryDefaults.js';
+import { countryName } from '@bustandeen/core';
 import {
   addDays,
   nextHijriMonth,

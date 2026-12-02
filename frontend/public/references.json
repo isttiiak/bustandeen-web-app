@@ -7264,7 +7264,7 @@
         "frontend/src/seo/locales/ramadanBd.ts",
         "frontend/src/seo/locales/ramadanWorld.ts",
         "frontend/src/seo/utils/calc.ts",
-        "frontend/src/utils/countryDefaults.ts"
+        "packages/core/src/countryDefaults.ts"
       ]
     },
     {

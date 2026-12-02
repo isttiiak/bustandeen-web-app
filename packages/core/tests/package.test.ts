@@ -27,8 +27,18 @@ describe('core package', () => {
   it('exports only what is meant to be public', () => {
     expect(Object.keys(publicApi).sort()).toEqual([
       'CORE_VERSION',
+      'COUNTRY_PRAYER_DEFAULTS',
+      'COUNTRY_TIME_ADJUSTMENTS',
+      'FALLBACK_PRAYER_DEFAULTS',
+      'applyTimeAdjustments',
       'calcQiblaBearing',
       'configureCore',
+      'countryFromTimeZone',
+      'countryName',
+      'countryTimeAdjustments',
+      'deviceCountry',
+      'prayerDefaultsForCountry',
+      'sehriEnd',
     ]);
   });
 });

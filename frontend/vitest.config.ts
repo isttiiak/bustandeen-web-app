@@ -22,7 +22,6 @@ export default defineConfig({
         'src/utils/trackingDay.ts',
         'src/utils/islamicCalendar.ts',
         'src/utils/salatPrefs.ts',
-        'src/utils/countryDefaults.ts',
         'src/utils/geocode.ts',
         'src/utils/safeRedirect.ts',
         'src/seo/utils/calc.ts',

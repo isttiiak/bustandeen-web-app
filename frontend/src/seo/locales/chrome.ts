@@ -3,7 +3,7 @@
 // note in Phase E of the SEO plan) — these three languages back only the
 // /prayer-times, /qibla, /ramadan-calendar, /duas, /adhkar and
 // /hijri-date-converter static pages, not the authenticated app.
-import type { CalcMethodId } from '../../utils/countryDefaults.js';
+import type { CalcMethodId } from '@bustandeen/core';
 
 export type SeoLang = 'en' | 'bn' | 'ar';
 // The languages pages are published in. Arabic was dropped on 2026-10-15

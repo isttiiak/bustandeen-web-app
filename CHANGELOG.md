@@ -32,6 +32,17 @@ Every hadith reference from the six books, Ḥiṣn al-Muslim and at-Targhīb (1
 
 - The API check lists only registry hadith, never the ones it did not cover, and every entry it changed is dated. The GitHub link fills the form's fields (ids checked against the template) and the feedback link carries the id. Bangla graders. The adhkar grade test allows a named grader and still refuses any weak grade. Timeline, salat tracker and Rayhanah baselines updated for the changed lines only.
 
+## v5.199.4 - The country defaults move to the shared rules - 2026-12-02
+
+### Changed (code only)
+
+- `frontend/src/utils/countryDefaults.ts` moved to `packages/core` (0.3.0), code unchanged: each country's method and Asr school, its national calibration, and time zone to country. The app and the static pages import it from `@bustandeen/core`.
+- The reference scan reads `packages/core/src` too, so a source cited by a moved rule keeps its place in the reference map.
+
+### Tests
+
+- Every answer of v5.199.2 is recorded from before the move: 53 countries, 11 calibrations, 114 time zones, every two-letter code with every method. The official-timetable tests stay on the website, since they also test its prayer times.
+
 ## v5.199.3 - websocket-driver security update - 2026-12-02
 
 ### Security
@@ -303,7 +314,6 @@ A batch from daily use.
 - **Top surahs** no longer count surahs finished in the khatam journey (server and client), and a surah listened to the end on the Listen page now counts. Counts already recorded from khatam cannot be separated and stay.
 - **Friends:** the three-dot menu sat outside the arch's curve; it is now level with the icon, inside the arch.
 - The "Allāhu Akbar" card hadith was already fixed in v5.191.0.
-
 ## v5.193.1 - Reference map links highlight the citation - 2026-11-28
 
 ### Changed
@@ -491,22 +501,22 @@ Audit P4-1 is done. The 13 pages that were over (or near) 1,000 lines were split
 
 ### The series in numbers
 
-| Page           | Before     | After     |
-| -------------- | ---------- | --------- |
-| SalatTracker   | 1,828      | 466       |
-| RayhanahCycle  | 1,628      | 145       |
-| Settings       | 1,499      | 127       |
-| SalatAnalytics | 1,416      | 206       |
-| QuranReader    | 1,360      | 100       |
-| Friends        | 1,309      | 142       |
-| ZikrAnalytics  | 1,167      | 367       |
-| CycleAnalytics | 1,151      | 196       |
-| Home           | 1,145      | 127       |
-| MusafirMode    | 1,086      | 111       |
-| RamadanTracker | 1,057      | 100       |
-| PrayerTimes    | 1,018      | 208       |
-| AdminSadaqah   | 989        | 58        |
-| **Total**      | **16,653** | **2,353** |
+| Page | Before | After |
+|---|---|---|
+| SalatTracker | 1,828 | 466 |
+| RayhanahCycle | 1,628 | 145 |
+| Settings | 1,499 | 127 |
+| SalatAnalytics | 1,416 | 206 |
+| QuranReader | 1,360 | 100 |
+| Friends | 1,309 | 142 |
+| ZikrAnalytics | 1,167 | 367 |
+| CycleAnalytics | 1,151 | 196 |
+| Home | 1,145 | 127 |
+| MusafirMode | 1,086 | 111 |
+| RamadanTracker | 1,057 | 100 |
+| PrayerTimes | 1,018 | 208 |
+| AdminSadaqah | 989 | 58 |
+| **Total** | **16,653** | **2,353** |
 
 The proof: 217 browser characterization tests (normalised DOM dumps and the exact requests each write queues), 323 browser baselines and 114 server-render or golden files, each recorded on the old page before its move and passing unchanged after it. Line checks show every moved line accounted for. Two real bugs found along the way were fixed separately (v5.190.79).
 
@@ -1570,7 +1580,6 @@ Hifz is a simple feature and is meant to stay one. This only fixes what was wron
 ### Not changed
 
 - Stored data and every number shown.
-
 ## v5.190.19 - A deleted donation is kept as a record, not erased (audit P1-13) - 2026-11-17
 
 ### Fixed
@@ -1793,7 +1802,6 @@ The code answers cleanly either way, but the guarantee comes from the index, whi
 ### Not changed
 
 - No stored data is touched and nothing is migrated.
-
 ## v5.190.5 - Read-only count of accounts pushed into the future (audit P0-3 repair, step 1) - 2026-11-16
 
 ### Added
@@ -1927,7 +1935,7 @@ The code answers cleanly either way, but the guarantee comes from the index, whi
   1. **Timetable**: fast, date, weekday, suhoor ends, iftar (Maghrib), a star on the fasts after the odd nights of the last ten (21, 23, 25, 27, 29), the dashed "if Ramadan has 30 days" row, and two side blocks: the **Laylat al-Qadr duʿā** (Arabic copied verbatim from the Ibn Majah 3850 / Tirmidhi 3513 matn, transliteration, meaning; Tirmidhi 3513 Sahih (Darussalam), Ibn Majah 3850) and **Zakat al-Fitr** ("before the Eid prayer", Bukhari 1503, the expected Eid dates; Bangladesh: Islamic Foundation's 1447 amounts, Tk 110 to Tk 2,805 per person, announced 25 Feb 2026, with the source, until the 1448 amounts are announced; elsewhere "ask your masjid").
   2. **Timetable + checklist**: the same times with boxes for the five prayers, tarawih, nafl and a column for Quran pages.
   3. **Ramadan checklist**: name, a 30-juz khatm tracker, intentions, and a row per fast for fasted, five prayers, tarawih, Quran pages, tahajjud, duha, morning and evening adhkar, sadaqah, plus "Zakat al-Fitr given before the Eid prayer".
-     Each in **colour** (light Bustan sage and gold tints, the default) or **black and white**. Header: city (Bangladesh: district and division), Ramadan Hijri year and Gregorian range, the page's QR code. Footer: the page address only. The paper carries no basis or first-fast box and no explanations: they moved to the live page.
+  Each in **colour** (light Bustan sage and gold tints, the default) or **black and white**. Header: city (Bangladesh: district and division), Ramadan Hijri year and Gregorian range, the page's QR code. Footer: the page address only. The paper carries no basis or first-fast box and no explanations: they moved to the live page.
 - **Live page**: a "Print this Ramadan" panel (three sheets + ink, the ink remembered on the device), **fasting-length tiles** (shortest fast, longest fast, how much the days grow, and a line with the first and last day), and **"About these dates and times"** (where the dates come from, how the times are found, the 30th fast, the odd nights, your local masjid, and in Bangladesh the fitra amounts). Stars on the screen table too.
 - **Worldwide Ramadan pages moved to the Bustan look** (arch hero, theme tokens, light and dark), like the Bangladesh district pages.
 

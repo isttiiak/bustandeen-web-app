@@ -62,7 +62,7 @@ describe('monthRows', () => {
   });
 
   // R0a (v5.179.0): Maghrib +3 on top of Karachi (Fajr unchanged), matched to
-  // Islamic Foundation Bangladesh (utils/countryDefaults.ts).
+  // Islamic Foundation Bangladesh (packages/core/src/countryDefaults.ts).
   it('matches the approved prototype for Dhaka, 1 October 2026', () => {
     const t = rows[0].times;
     expect(t.method).toBe('Karachi');

@@ -12,7 +12,7 @@ import {
   prayerDefaultsForCountry,
   type CalcMethodId,
   type PrayerDefaults,
-} from './countryDefaults.js';
+} from '@bustandeen/core';
 import { placeZone, readSavedPlace } from './placeClock.js';
 
 // ─── after-ṣalāh tasbīḥ ─────────────────────────────────────────────────────
@@ -408,7 +408,7 @@ export function setCalcMethod(m: CalculationMethodId): void {
 
 /** The defaults for someone who has not chosen a method or ʿAṣr school: what
  * most mosques in the saved place's country use, judged from its time zone
- * (utils/placeClock.ts), else from the device's (utils/countryDefaults.ts).
+ * (utils/placeClock.ts), else from the device's (packages/core/src/countryDefaults.ts).
  * A saved choice always wins over this. */
 export function regionPrayerDefaults(): PrayerDefaults {
   return prayerDefaultsForCountry(regionCountry());

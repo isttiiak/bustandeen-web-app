@@ -9,7 +9,7 @@ import Layout, { langPath } from '../components/Layout.js';
 import JsonLd, { breadcrumbJsonLd, faqJsonLd } from '../components/JsonLd.js';
 import { computePrayerTimes, formatTimeInZone, ymdInZone } from '../utils/calc.js';
 import { dateFormat } from '../utils/intl.js';
-import { countryName, countryTimeAdjustments } from '../../utils/countryDefaults.js';
+import { countryName, countryTimeAdjustments } from '@bustandeen/core';
 
 const LOCALE_BY_LANG: Record<SeoLang, string> = { en: 'en-US', bn: 'bn-BD', ar: 'ar-SA' };
 

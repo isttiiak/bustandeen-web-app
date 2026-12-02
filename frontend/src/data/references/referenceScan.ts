@@ -235,11 +235,12 @@ function placeHints(file: string, lines: string[], i: number): Partial<Hit> {
   return item ? { item } : {};
 }
 
-/** Scan the repo (frontend/src, en locale, backend/src). */
+/** Scan the repo (frontend/src, en locale, backend/src, packages/core/src). */
 export function scanRepo(repo: string): Hit[] {
   const files: string[] = [];
   walk(join(repo, 'frontend/src'), files);
   walk(join(repo, 'backend/src'), files);
+  walk(join(repo, 'packages/core/src'), files);
   const hits: Hit[] = [];
   const literals = REFERENCES.flatMap((r) => (r.match ?? []).map((m) => [m, r.id] as const));
   for (const path of files) {

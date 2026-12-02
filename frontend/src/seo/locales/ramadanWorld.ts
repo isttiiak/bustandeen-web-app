@@ -23,7 +23,7 @@ export const RAMADAN_WORLD = {
    * when the method is that country's usual convention; `checkedAgainst` /
    * `iftarOnly`: the official timetable the country default was matched to;
    * `fajrMinutes`, `pageNote`: the country's Fajr caution and extra line
-   * (utils/countryDefaults.ts, audits R0c/R0d).
+   * (packages/core/src/countryDefaults.ts, audits R0c/R0d).
    */
   timesNote: (o: {
     method: string;

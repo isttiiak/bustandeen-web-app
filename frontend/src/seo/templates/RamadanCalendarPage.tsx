@@ -22,7 +22,7 @@ import { dateFormat, numberFormat } from '../utils/intl.js';
 import { ISLAMIC_FOUNDATION_URL, MONTHLY, formatClock, formatNumber } from '../locales/monthly.js';
 import { RAMADAN_BD } from '../locales/ramadanBd.js';
 import { RAMADAN_WORLD } from '../locales/ramadanWorld.js';
-import { COUNTRY_PRAYER_DEFAULTS, countryTimeAdjustments } from '../../utils/countryDefaults.js';
+import { COUNTRY_PRAYER_DEFAULTS, countryTimeAdjustments } from '@bustandeen/core';
 import type { RamadanDay, RamadanPlan } from '../utils/ramadanBd.js';
 import {
   RamadanShiftControl,

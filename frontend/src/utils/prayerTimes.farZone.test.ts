@@ -13,7 +13,7 @@ import {
   applyTimeAdjustments,
   countryFromTimeZone,
   countryTimeAdjustments,
-} from './countryDefaults.js';
+} from '@bustandeen/core';
 import { getTrackingDay } from './trackingDay.js';
 import { getHijriDate, getHijriToday, isFriday } from './islamicCalendar.js';
 import { suggestStartAfter } from './musafir.js';
