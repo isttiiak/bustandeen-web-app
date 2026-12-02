@@ -1,7 +1,7 @@
 // Which days the salat screens read, write and send (time audit 2026-11-29). Prayers are
 // stored by prayer date (dayModel.ts) whatever the day setting says.
 import { openPrayerDate, prayerDate } from './dayModel.js';
-import { readSavedPlace } from './placeClock.js';
+import { readSavedPlace } from '@bustandeen/core';
 import { calcPrayerTimesForDay, type PrayerTimesResult } from './prayerTimes.js';
 import { getDayStartMode } from './trackingDay.js';
 

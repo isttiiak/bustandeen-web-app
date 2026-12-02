@@ -5,7 +5,7 @@ import {
   type PrayerTimesResult,
   type PrayerKey,
 } from '../../utils/prayerTimes.js';
-import { addDaysYmd, placeYmd } from '../../utils/placeClock.js';
+import { addDaysYmd, placeYmd } from '@bustandeen/core';
 import { type StoredLocation } from '../../utils/geocode.js';
 
 // ─── Timeline types ───────────────────────────────────────────────────────────

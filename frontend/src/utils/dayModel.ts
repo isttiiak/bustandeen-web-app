@@ -22,7 +22,7 @@ import {
   placeToday,
   placeYmd,
   readSavedPlace,
-} from './placeClock.js';
+} from '@bustandeen/core';
 
 export type DayStartMode = 'fajr' | 'midnight' | 'maghrib';
 

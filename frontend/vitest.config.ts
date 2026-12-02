@@ -8,6 +8,7 @@ export default defineConfig({
   test: {
     include: ['src/**/*.test.ts'],
     environment: 'node',
+    setupFiles: ['src/test/coreSetup.ts'],
     // The fiqh suites reason in local wall-clock time (Fajr in Dhaka, "today"
     // as a civil date), so pin the zone instead of inheriting the machine's
     // (CI runs in UTC, the maintainer in Dhaka or London).
@@ -29,7 +30,7 @@ export default defineConfig({
       // Enforced only on the fiqh rule files; the rest are reported so the
       // numbers stay visible.
       thresholds: {
-        'src/utils/{musafir,fastingRules,trackingDay,islamicCalendar,salatPrefs,hijriOffset,prayerTimes,placeClock}.ts':
+        'src/utils/{musafir,fastingRules,trackingDay,islamicCalendar,salatPrefs,hijriOffset,prayerTimes}.ts':
           {
             lines: 90,
             perFile: true,

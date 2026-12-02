@@ -2,7 +2,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 import { buildRamadanSheet, formatCoordinates } from './ramadanSheet.js';
 import { getRamadanWindow } from './ramadan.js';
 import { calcPrayerTimesForDay, formatTime } from './prayerTimes.js';
-import { loadZoneLookup, resetZoneLookupForTests, type SavedPlace } from './placeClock.js';
+import { loadZoneLookup, resetZoneLookupForTests, type SavedPlace } from '@bustandeen/core';
 import { HIJRI_COUNTRY_KEY, MOON_SIGHTING_KEY } from './islamicCalendar.js';
 import type { MoonSightingRecord } from './hijriOffset.js';
 import { computePrayerTimes } from '../seo/utils/calc.js';

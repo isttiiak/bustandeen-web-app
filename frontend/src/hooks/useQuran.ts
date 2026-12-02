@@ -3,7 +3,7 @@ import api from '../lib/api.js';
 import { OfflineQueuedError, sendOrQueue } from '../utils/syncOutbox.js';
 import { useAuthStore } from '../store/useAuthStore.js';
 import { getTrackingDay } from '../utils/trackingDay.js';
-import { placeClockOffsetMin } from '../utils/placeClock.js';
+import { placeClockOffsetMin } from '@bustandeen/core';
 
 export const QURAN_TOTAL_AYAT = 6236;
 

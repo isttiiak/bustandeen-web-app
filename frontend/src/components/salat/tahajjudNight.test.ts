@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { tahajjudNight } from './tahajjudNight.js';
 import { calcPrayerTimesForDay } from '../../utils/prayerTimes.js';
-import { loadZoneLookup } from '../../utils/placeClock.js';
+import { loadZoneLookup } from '@bustandeen/core';
 import { setDayStartModeLocal, type DayStartMode } from '../../utils/trackingDay.js';
 
 // Time audit g: from Isha to Fajr the card is Tonight's (the coming date), beside the

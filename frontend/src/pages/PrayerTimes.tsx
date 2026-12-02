@@ -15,7 +15,7 @@ import {
   type PrayerTimesResult,
 } from '../utils/prayerTimes.js';
 import { getHijriToday, formatHijriDate } from '../utils/islamicCalendar.js';
-import { loadZoneLookup, placeToday, placeYmd, ymdNoon } from '../utils/placeClock.js';
+import { loadZoneLookup, placeToday, placeYmd, ymdNoon } from '@bustandeen/core';
 import { formatLocaleDate } from '../utils/localeDate.js';
 import {
   reverseGeocodeCity,

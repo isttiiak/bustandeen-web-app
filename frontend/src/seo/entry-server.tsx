@@ -1,3 +1,4 @@
+import '../coreHost.js';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { CHROME, type SeoLang } from './locales/chrome.js';
 import { CITIES, cityBySlug, cityCountry, cityLangs, cityName } from './data/cities.js';

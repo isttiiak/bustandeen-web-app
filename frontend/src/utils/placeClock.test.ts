@@ -17,7 +17,7 @@ import {
   ymdNoon,
   zoneMismatch,
   zoneOffsetMin,
-} from './placeClock.js';
+} from '@bustandeen/core';
 import { formatTime } from './prayerTimes.js';
 import { MemoryStorage } from '../test/memoryStorage.js';
 

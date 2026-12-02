@@ -20,6 +20,30 @@ export type {
   TimeAdjustments,
 } from './countryDefaults.js';
 export { calcQiblaBearing } from './qibla.js';
+export {
+  addDaysYmd,
+  deviceYmd,
+  deviceZone,
+  dismissZoneMismatch,
+  foreignPlaceZone,
+  loadZoneLookup,
+  placeClockOffsetMin,
+  placeMidnight,
+  placeNoonTs,
+  placeOffsetMin,
+  placeShortName,
+  placeToday,
+  placeYmd,
+  placeZone,
+  readSavedPlace,
+  resetZoneLookupForTests,
+  weekdayOfYmd,
+  ymdNoon,
+  zoneMismatch,
+  zoneOffsetMin,
+} from './placeClock.js';
+export type { SavedPlace } from './placeClock.js';
+export { getUserTimezoneOffset } from './timezone.js';
 
 /** Core's own version (package.json), not the website's. */
-export const CORE_VERSION = '0.3.0';
+export const CORE_VERSION = '0.4.0';

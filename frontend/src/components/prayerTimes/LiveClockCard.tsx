@@ -16,7 +16,7 @@ import {
   placeShortName,
   placeYmd,
   readSavedPlace,
-} from '../../utils/placeClock.js';
+} from '@bustandeen/core';
 import { type TLEntry, type ForbiddenTLEntry, type NaflTLEntry } from './timeline.js';
 
 // ─── Live clock card ─────────────────────────────────────────────────────────

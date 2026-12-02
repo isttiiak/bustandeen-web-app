@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { MapPinIcon } from '@heroicons/react/24/outline';
-import { readSavedPlace } from '../utils/placeClock.js';
+import { readSavedPlace } from '@bustandeen/core';
 
 /** Asks for the place where a date depends on it. Nothing is blocked: without one the
  *  phone's date is used. Renders nothing once a place is saved. */

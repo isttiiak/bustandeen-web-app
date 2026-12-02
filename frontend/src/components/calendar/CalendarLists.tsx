@@ -4,7 +4,7 @@ import { ChevronRightIcon } from '@heroicons/react/24/outline';
 import { CARD } from '../bustanStyles.js';
 import type { CalendarEvent } from '../../utils/calendarEvents.js';
 import type { CalendarDay, CalendarKind } from '../../utils/calendarMonth.js';
-import { addDaysYmd } from '../../utils/placeClock.js';
+import { addDaysYmd } from '@bustandeen/core';
 import { EVENT_DOT } from './MonthGrid.js';
 import {
   bengaliLabel,

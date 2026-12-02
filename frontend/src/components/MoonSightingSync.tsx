@@ -7,7 +7,7 @@ import {
   HIJRI_INPUTS_EVENT,
   writeHijriInput,
 } from '../utils/islamicCalendar.js';
-import { loadZoneLookup } from '../utils/placeClock.js';
+import { loadZoneLookup } from '@bustandeen/core';
 import { autoHijriCountry } from '../utils/hijriCountry.js';
 
 /** Re-renders the caller whenever the Hijri inputs change (new committee

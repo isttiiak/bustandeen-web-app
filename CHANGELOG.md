@@ -2,6 +2,17 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.199.5 - The place clock moves to the shared rules - 2026-12-02
+
+### Changed (code only)
+
+- `frontend/src/utils/placeClock.ts` and `frontend/src/utils/timezone.ts` moved to `packages/core` (0.4.0): the zone and day of the saved place, the device's own day, and the offset sent with every day. The rules are unchanged. Core no longer reaches for `localStorage` or the zone map itself: the new `frontend/src/coreHost.ts` binds them, and every entry (app, admin, static pages, prerender) imports it first.
+- The location privacy test scans `packages/core/src` too, so the place-reading code is still checked for network calls.
+
+### Tests
+
+- Every answer of v5.199.4 is recorded from before the move: 12 places (half-hour, quarter-hour and date-line zones, both hemispheres' clock changes) at 16 instants, before and after the zone map loads, and what is stored. The website replays it with the real zone map, core with the recorded zones only.
+
 ## v5.199.4 - The country defaults move to the shared rules - 2026-12-02
 
 ### Changed (code only)

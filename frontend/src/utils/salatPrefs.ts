@@ -12,8 +12,9 @@ import {
   prayerDefaultsForCountry,
   type CalcMethodId,
   type PrayerDefaults,
+  placeZone,
+  readSavedPlace,
 } from '@bustandeen/core';
-import { placeZone, readSavedPlace } from './placeClock.js';
 
 // ─── after-ṣalāh tasbīḥ ─────────────────────────────────────────────────────
 

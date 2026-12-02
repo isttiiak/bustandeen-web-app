@@ -4,7 +4,7 @@ import { m as motion, AnimatePresence } from 'framer-motion';
 import { CheckIcon } from '@heroicons/react/24/outline';
 import { celebrateSmall } from '../../utils/celebrate.js';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
-import { addDaysYmd } from '../../utils/placeClock.js';
+import { addDaysYmd } from '@bustandeen/core';
 import { OfflineQueuedError } from '../../utils/syncOutbox.js';
 import { CrescentIcon, DropIcon, FlowerIcon } from '../icons/IslamicIcons.js';
 import { BTN_PRIMARY, BTN_SECONDARY } from '../bustanStyles.js';

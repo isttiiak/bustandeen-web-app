@@ -3,7 +3,7 @@ import toast from 'react-hot-toast';
 import i18n from '../i18n.js';
 import api from '../lib/api.js';
 import { useAuthStore } from '../store/useAuthStore.js';
-import { getUserTimezoneOffset } from '../utils/timezone.js';
+import { getUserTimezoneOffset } from '@bustandeen/core';
 import { prayersDue, salatToday } from '../utils/salatDay.js';
 import { getTrackingDay } from '../utils/trackingDay.js';
 

@@ -7,13 +7,15 @@ import {
   getMandatoryWidget,
   type PrayerKey,
 } from './prayerTimes.js';
-import { loadZoneLookup, placeToday, resetZoneLookupForTests } from './placeClock.js';
-import { getAsrMadhab, getCalcMethod } from './salatPrefs.js';
 import {
+  loadZoneLookup,
+  placeToday,
+  resetZoneLookupForTests,
   applyTimeAdjustments,
   countryFromTimeZone,
   countryTimeAdjustments,
 } from '@bustandeen/core';
+import { getAsrMadhab, getCalcMethod } from './salatPrefs.js';
 import { getTrackingDay } from './trackingDay.js';
 import { getHijriDate, getHijriToday, isFriday } from './islamicCalendar.js';
 import { suggestStartAfter } from './musafir.js';
