@@ -10,6 +10,7 @@ const COLLECTION_BN: [string, string][] = [
   ['Ṣaḥīḥ al-Bukhārī', 'সহীহ বুখারী'],
   ['Ṣaḥīḥ Muslim', 'সহীহ মুসলিম'],
   ['Jāmiʿ al-Tirmidhī', 'জামিʼ আত-তিরমিযী'],
+  ['Jāmiʿ at-Tirmidhī', 'জামিʼ আত-তিরমিযী'],
   ['Sunan Abī Dāwūd', 'সুনান আবু দাউদ'],
   ['Sunan Abū Dāwūd', 'সুনান আবু দাউদ'],
   ['Sunan Ibn Mājah', 'সুনান ইবনে মাজাহ'],

@@ -285,7 +285,7 @@
             <span class="text-brand-emerald/70 font-normal">
              "Muʾakkadah (confirmed)"
            <p class="text-white/30 text-xs leading-relaxed mt-0.5">
-            "The most emphasized of all the rawātib — never left even on a journey."
+            "The most emphasized of all the rawātib."
            <a class="text-brand-emerald/50 text-xs underline hover:text-brand-emerald/80 transition-colors mt-0.5 inline-block" href="https://sunnah.com/muslim:725" rel="noopener noreferrer" target="_blank">
             <svg aria-hidden="true" class="inline w-3.5 h-3.5 mr-1 -mt-0.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
              <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">
