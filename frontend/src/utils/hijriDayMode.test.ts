@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { getIslamicDay } from './islamicCalendar.js';
 import { fastDate, prayerDate } from './dayModel.js';
-import { loadZoneLookup } from './placeClock.js';
+import { loadZoneLookup } from '@bustandeen/core';
 import { calcPrayerTimesForDay } from './prayerTimes.js';
 import { suggestStartAfter } from './musafir.js';
 import { salatDayQuery, salatOpenDay, salatToday, salatWindow } from './salatDay.js';

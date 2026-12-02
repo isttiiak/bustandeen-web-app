@@ -1,11 +1,10 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { loadZoneLookup, resetZoneLookupForTests } from './placeClock.js';
+import { loadZoneLookup, resetZoneLookupForTests, getUserTimezoneOffset } from '@bustandeen/core';
 import {
   getTrackingDay,
   getTrackingDayMiddayTs,
   getTrackingDayMiddayTsDaysBack,
 } from './trackingDay.js';
-import { getUserTimezoneOffset } from './timezone.js';
 import { correctDayOptions, logTargetDay } from './zikrLog.js';
 import { MemoryStorage } from '../test/memoryStorage.js';
 

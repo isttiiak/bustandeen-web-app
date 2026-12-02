@@ -3,6 +3,15 @@
 Core has its own version. A change in a rule's result is at least a minor version and is listed under
 "Rule changes" with its source.
 
+## 0.4.0
+
+- The place clock (`placeClock.ts`) and `getUserTimezoneOffset` (`timezone.ts`) moved from the website's
+  `frontend/src/utils`: the zone and day of the saved place, the device's own day, and plain date arithmetic. The rules
+  are unchanged. Two things now come from the host instead of the browser: storage (`kv`, for the saved place, its
+  cached zone and a dismissed zone notice) and the zone map (`loadZoneLookup`; the website loads
+  `@photostructure/tz-lookup` as before). Every answer is recorded in `tests/placeClock.recorded.json`.
+- `resetZoneLookupForTests` is public so a host's own tests can start without the zone map.
+
 ## 0.3.0
 
 - The country defaults moved from the website's `frontend/src/utils/countryDefaults.ts`, code unchanged: method and Asr

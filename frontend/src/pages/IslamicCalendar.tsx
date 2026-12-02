@@ -65,7 +65,7 @@ import {
   writeCalendarPrefs,
   type CalendarPrefs,
 } from '../utils/calendarPrefs.js';
-import { countryName } from '@bustandeen/core';
+import { countryName, loadZoneLookup, placeToday, readSavedPlace } from '@bustandeen/core';
 import type { StoredLocation } from '../utils/geocode.js';
 import { autoHijriCountry } from '../utils/hijriCountry.js';
 import { addDays } from '../utils/hijriOffset.js';
@@ -75,7 +75,6 @@ import {
   readHijriInputs,
   writeHijriInput,
 } from '../utils/islamicCalendar.js';
-import { loadZoneLookup, placeToday, readSavedPlace } from '../utils/placeClock.js';
 import { calcPrayerTimesForDay, formatTime } from '../utils/prayerTimes.js';
 
 // The Islamic calendar (Library): today's Hijri date with what is coming,

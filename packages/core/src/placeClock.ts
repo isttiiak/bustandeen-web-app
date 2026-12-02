@@ -5,23 +5,23 @@
 // the place whose times are on screen, not to the phone's clock. A phone on
 // London time with Dhaka saved must still start the day at Fajr in Dhaka.
 //
-// The place's clock zone comes from an on-device zone map
-// (@photostructure/tz-lookup, CC0, loaded lazily, no network: the location
-// never leaves the device). Until it has loaded, or if it fails, we estimate:
+// The place's clock zone comes from an on-device zone map that the host loads
+// (the website: @photostructure/tz-lookup, CC0, lazily, no network: the
+// location never leaves the device). Until it has loaded, or if it fails, we estimate:
 // a place within 3 h of the phone's own offset is taken to share the phone's
 // zone (civil time runs up to ~3 h from solar time: Spain, western China, DST),
 // anything further gets the offset of its longitude (15° ≈ 1 h).
 
-type ZoneLookup = (lat: number, lng: number) => string;
+import { coreEnv, type ZoneLookup } from './env.js';
 
 let lookup: ZoneLookup | null = null;
 let loading: Promise<void> | null = null;
 
 /** Loads the zone map once. Safe to call often; resolves even if it fails. */
 export function loadZoneLookup(): Promise<void> {
-  loading ??= import('@photostructure/tz-lookup')
-    .then((m) => {
-      const fn = ((m as { default?: unknown }).default ?? m) as unknown;
+  loading ??= coreEnv()
+    .loadZoneLookup()
+    .then((fn: unknown) => {
       if (typeof fn === 'function') lookup = fn as ZoneLookup;
     })
     .catch(() => {
@@ -81,8 +81,9 @@ interface CachedZone {
 }
 
 function cachedZone(lat: number, lng: number): string | null {
+  const kv = coreEnv().kv;
   try {
-    const raw = localStorage.getItem(ZONE_CACHE_KEY);
+    const raw = kv.getItem(ZONE_CACHE_KEY);
     if (!raw) return null;
     const c = JSON.parse(raw) as CachedZone;
     return c?.lat === lat && c?.lng === lng && typeof c.zone === 'string' ? c.zone : null;
@@ -93,13 +94,14 @@ function cachedZone(lat: number, lng: number): string | null {
 
 /** The IANA zone of a place, or null while only the estimate is available. */
 export function placeZone(lat: number, lng: number): string | null {
+  const kv = coreEnv().kv;
   if (lookup) {
     try {
       const zone = lookup(lat, lng);
       if (offsetFormat(zone)) {
         if (cachedZone(lat, lng) !== zone) {
           try {
-            localStorage.setItem(ZONE_CACHE_KEY, JSON.stringify({ lat, lng, zone }));
+            kv.setItem(ZONE_CACHE_KEY, JSON.stringify({ lat, lng, zone }));
           } catch {
             /* private mode */
           }
@@ -169,8 +171,9 @@ export interface SavedPlace {
 
 /** The saved prayer-times location, or null. */
 export function readSavedPlace(): SavedPlace | null {
+  const kv = coreEnv().kv;
   try {
-    const raw = localStorage.getItem('bustandeen_location');
+    const raw = kv.getItem('bustandeen_location');
     if (!raw) return null;
     const loc = JSON.parse(raw) as SavedPlace;
     if (
@@ -263,8 +266,9 @@ export function zoneMismatch(at: Date = new Date()): { zone: string; key: string
   const zone = foreignPlaceZone(at);
   if (!zone) return null;
   const key = `${deviceZone()}|${zone}`;
+  const kv = coreEnv().kv;
   try {
-    if (localStorage.getItem(MISMATCH_DISMISSED_KEY) === key) return null;
+    if (kv.getItem(MISMATCH_DISMISSED_KEY) === key) return null;
   } catch {
     /* private mode: show it */
   }
@@ -272,8 +276,9 @@ export function zoneMismatch(at: Date = new Date()): { zone: string; key: string
 }
 
 export function dismissZoneMismatch(key: string): void {
+  const kv = coreEnv().kv;
   try {
-    localStorage.setItem(MISMATCH_DISMISSED_KEY, key);
+    kv.setItem(MISMATCH_DISMISSED_KEY, key);
   } catch {
     /* private mode */
   }

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryStorage } from '../test/memoryStorage.js';
 import { firstDayOpen } from './firstDay.js';
 import { calcPrayerTimesForDay } from './prayerTimes.js';
-import { loadZoneLookup } from './placeClock.js';
+import { loadZoneLookup } from '@bustandeen/core';
 import { salatDayQuery, salatWindow } from './salatDay.js';
 import { setDayStartModeLocal, type DayStartMode } from './trackingDay.js';
 

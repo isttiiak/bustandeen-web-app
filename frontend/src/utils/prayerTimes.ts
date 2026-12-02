@@ -5,9 +5,11 @@ import {
   countryTimeAdjustments,
   sehriEnd,
   type TimeAdjustments,
+  addDaysYmd,
+  foreignPlaceZone,
+  placeYmd,
 } from '@bustandeen/core';
 import i18n from '../i18n.js';
-import { addDaysYmd, foreignPlaceZone, placeYmd } from './placeClock.js';
 
 export type PrayerKey = 'fajr' | 'sunrise' | 'dhuhr' | 'asr' | 'maghrib' | 'isha';
 

@@ -16,7 +16,7 @@ import { getRamadanWindow, nightFastDate } from '../../utils/ramadan.js';
 import { fastDate } from '../../utils/dayModel.js';
 import { salatToday } from '../../utils/salatDay.js';
 import { calcPrayerTimesForDay } from '../../utils/prayerTimes.js';
-import { addDaysYmd, placeYmd } from '../../utils/placeClock.js';
+import { addDaysYmd, placeYmd } from '@bustandeen/core';
 import { celebrateFast } from '../../utils/celebrate.js';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { useSignInGate } from '../SignInSheet.js';

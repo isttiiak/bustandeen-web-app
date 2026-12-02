@@ -1,6 +1,10 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { loadZoneLookup, placeClockOffsetMin, resetZoneLookupForTests } from './placeClock.js';
-import { getUserTimezoneOffset } from './timezone.js';
+import {
+  loadZoneLookup,
+  placeClockOffsetMin,
+  resetZoneLookupForTests,
+  getUserTimezoneOffset,
+} from '@bustandeen/core';
 import { MemoryStorage } from '../test/memoryStorage.js';
 
 // The zikr and Quran "time of day" charts group real tap/session moments by

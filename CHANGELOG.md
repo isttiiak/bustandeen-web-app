@@ -31,6 +31,17 @@ Every hadith reference from the six books, Ḥiṣn al-Muslim and at-Targhīb (1
 
 - The API check lists only registry hadith, never the ones it did not cover, and every entry it changed is dated. The GitHub link fills the form's fields (ids checked against the template) and the feedback link carries the id. Bangla graders. The adhkar grade test allows a named grader and still refuses any weak grade. Timeline, salat tracker and Rayhanah baselines updated for the changed lines only.
 
+## v5.199.5 - The place clock moves to the shared rules - 2026-12-02
+
+### Changed (code only)
+
+- `frontend/src/utils/placeClock.ts` and `frontend/src/utils/timezone.ts` moved to `packages/core` (0.4.0): the zone and day of the saved place, the device's own day, and the offset sent with every day. The rules are unchanged. Core no longer reaches for `localStorage` or the zone map itself: the new `frontend/src/coreHost.ts` binds them, and every entry (app, admin, static pages, prerender) imports it first.
+- The location privacy test scans `packages/core/src` too, so the place-reading code is still checked for network calls.
+
+### Tests
+
+- Every answer of v5.199.4 is recorded from before the move: 12 places (half-hour, quarter-hour and date-line zones, both hemispheres' clock changes) at 16 instants, before and after the zone map loads, and what is stored. The website replays it with the real zone map, core with the recorded zones only.
+
 ## v5.199.4 - The country defaults move to the shared rules - 2026-12-02
 
 ### Changed (code only)

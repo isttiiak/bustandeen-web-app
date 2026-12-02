@@ -12,8 +12,12 @@ import {
   setAsrMadhab,
   setCalcMethod,
 } from './salatPrefs.js';
-import { countryFromTimeZone, prayerDefaultsForCountry } from '@bustandeen/core';
-import { loadZoneLookup, resetZoneLookupForTests } from './placeClock.js';
+import {
+  countryFromTimeZone,
+  prayerDefaultsForCountry,
+  loadZoneLookup,
+  resetZoneLookupForTests,
+} from '@bustandeen/core';
 
 // Audit T1.9 / FIQH-01. The rule this protects: country defaults apply to
 // people who never chose, and nobody's existing timetable moves on its own.

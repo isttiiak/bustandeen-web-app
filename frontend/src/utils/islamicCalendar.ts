@@ -10,7 +10,7 @@ import {
   readSavedPlace,
   weekdayOfYmd,
   ymdNoon,
-} from './placeClock.js';
+} from '@bustandeen/core';
 import {
   clampOffset,
   resolveHijriDay,

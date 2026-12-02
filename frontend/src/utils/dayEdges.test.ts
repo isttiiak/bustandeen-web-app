@@ -11,7 +11,7 @@ import { useDayKeyed } from '../hooks/useDayKeyed.js';
 import { useLiveDay } from '../hooks/useLiveDay.js';
 import { counterDay, counterDayRange } from './dayModel.js';
 import { getFridayHour } from './fridayHour.js';
-import { loadZoneLookup } from './placeClock.js';
+import { loadZoneLookup } from '@bustandeen/core';
 import { calcPrayerTimesForDay } from './prayerTimes.js';
 import { prayerDateTimes, salatToday } from './salatDay.js';
 import { adhkarWindow, canKazaFromHome, currentPrayer, openAdhkar } from './todayTimeline.js';

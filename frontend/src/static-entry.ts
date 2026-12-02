@@ -11,6 +11,8 @@
 // - Otherwise: stay static. Register the service worker, count the page view,
 //   and bring back only the SEO templates that need the client.
 
+// No './coreHost.js' here: nothing on a static page uses @bustandeen/core, and binding it would put core's rules into
+// every page's first download. main.js and seo/entry-client.js, loaded below when needed, bind it themselves.
 import { initAnalytics, trackPageView } from './utils/analytics.js';
 import { mountConsentBanner } from './utils/consentBanner.js';
 import { isLandingPath, isSeoPagePath } from './seo/staticPaths.js';

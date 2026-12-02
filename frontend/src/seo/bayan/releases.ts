@@ -49,6 +49,24 @@ export const RELEASES: Release[] = [
     },
   },
   {
+    version: '5.199.5',
+    date: '2026-12-02',
+    text: {
+      en: {
+        title: 'Your place’s clock joins the shared rules',
+        added: [
+          'How the site works out the day and time zone of your saved place now sits in the shared home for the website and the coming phone app. Your days and prayer times are the same as before.',
+        ],
+      },
+      bn: {
+        title: 'আপনার স্থানের সময় এক জায়গায়',
+        added: [
+          'আপনার সংরক্ষিত স্থানের দিন ও সময় অঞ্চল যেভাবে হিসাব হয়, তা এখন ওয়েবসাইট ও আসন্ন মোবাইল অ্যাপের জন্য একই জায়গায় রাখা হয়েছে। আপনার দিন ও নামাজের সময় আগের মতোই আছে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.199.4',
     date: '2026-12-02',
     text: {

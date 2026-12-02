@@ -10,7 +10,7 @@
 // pretending to pinpoint a moment. The final stretch before Maghrib is
 // highlighted because that is where the narration directs the search.
 
-import { placeToday, weekdayOfYmd } from './placeClock.js';
+import { placeToday, weekdayOfYmd } from '@bustandeen/core';
 
 export const FRIDAY_HOUR_REF = {
   text: 'Seek it in the last hour after the afternoon prayer.',
