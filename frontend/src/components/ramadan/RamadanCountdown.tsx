@@ -48,8 +48,8 @@ export default function RamadanCountdown({
   const virtues: { text: string; ref: string; href: string }[] = [
     {
       text: t('ramadan.fastingHadith'),
-      ref: 'Bukhārī 1899',
-      href: 'https://sunnah.com/bukhari:1899',
+      ref: 'Muslim 1079a',
+      href: 'https://sunnah.com/muslim:1079a',
     },
     { text: t('ramadan.nightOfDecree'), ref: 'Quran 97:3', href: 'https://quran.com/97/3' },
     {
@@ -94,11 +94,11 @@ export default function RamadanCountdown({
             <br />
             <a
               className={REF_LINK}
-              href="https://sunnah.com/bukhari:1899"
+              href="https://sunnah.com/muslim:1079a"
               target="_blank"
               rel="noreferrer"
             >
-              {translateReference('Ṣaḥīḥ al-Bukhārī 1899', i18n.language)}
+              {translateReference('Ṣaḥīḥ Muslim 1079a', i18n.language)}
             </a>
           </p>
         </motion.section>

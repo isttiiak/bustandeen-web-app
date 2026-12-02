@@ -623,14 +623,29 @@
       "frontend/src/utils/musafir.ts"
     ]
   },
-  "bukhari:1899": {
+  "bukhari:1898": {
     "places": [
       {
         "page": "ramadan",
-        "section": "Countdown to Ramadan",
-        "sectionBn": "রমজানের কাউন্টডাউন",
-        "text": "Bukhārī 1899"
+        "section": "Weak-narration explainer (“Why is this marked ḍaʿīf?”)",
+        "sectionBn": "দুর্বল বর্ণনার ব্যাখ্যা (“কেন যঈফ?”)",
+        "item": "Nafl rewarded like farḍ",
+        "text": "Ṣaḥīḥ al-Bukhārī 1898"
       },
+      {
+        "page": "ramadanAnalytics",
+        "section": "Weak-narration explainer (“Why is this marked ḍaʿīf?”)",
+        "sectionBn": "দুর্বল বর্ণনার ব্যাখ্যা (“কেন যঈফ?”)",
+        "item": "Nafl rewarded like farḍ",
+        "text": "Ṣaḥīḥ al-Bukhārī 1898"
+      }
+    ],
+    "files": [
+      "frontend/src/components/DaifExplainer.tsx"
+    ]
+  },
+  "bukhari:1899": {
+    "places": [
       {
         "page": "ramadan",
         "section": "Month grid: the three ʿashras and Rayhanah days",
@@ -639,27 +654,11 @@
       },
       {
         "page": "ramadan",
-        "section": "Weak-narration explainer (“Why is this marked ḍaʿīf?”)",
-        "sectionBn": "দুর্বল বর্ণনার ব্যাখ্যা (“কেন যঈফ?”)",
-        "item": "Nafl rewarded like farḍ",
-        "text": "Ṣaḥīḥ al-Bukhārī 1899"
-      },
-      {
-        "page": "ramadan",
         "section": "Worship strip: the month’s virtue",
         "sectionBn": "ইবাদতের সারি: মাসের ফযীলত"
-      },
-      {
-        "page": "ramadanAnalytics",
-        "section": "Weak-narration explainer (“Why is this marked ḍaʿīf?”)",
-        "sectionBn": "দুর্বল বর্ণনার ব্যাখ্যা (“কেন যঈফ?”)",
-        "item": "Nafl rewarded like farḍ",
-        "text": "Ṣaḥīḥ al-Bukhārī 1899"
       }
     ],
     "files": [
-      "frontend/src/components/DaifExplainer.tsx",
-      "frontend/src/components/ramadan/RamadanCountdown.tsx",
       "frontend/src/components/ramadan/RamadanWorshipStrip.tsx",
       "frontend/src/locales/en/common.json"
     ]
@@ -675,19 +674,6 @@
     ],
     "files": [
       "frontend/src/components/ramadan/RamadanCountdown.tsx"
-    ]
-  },
-  "bukhari:1909": {
-    "places": [
-      {
-        "page": "ramadanCalendar",
-        "section": "Printable Ramadan sheet notes",
-        "sectionBn": "প্রিন্টযোগ্য রমজান শিটের নোট",
-        "text": "Bukhari 1909"
-      }
-    ],
-    "files": [
-      "frontend/src/seo/locales/ramadanSheet.ts"
     ]
   },
   "bukhari:1923": {
@@ -2339,6 +2325,32 @@
     ],
     "files": [
       "frontend/src/seo/content/ramadanDuas.ts"
+    ]
+  },
+  "muslim:1079": {
+    "places": [
+      {
+        "page": "ramadan",
+        "section": "Countdown to Ramadan",
+        "sectionBn": "রমজানের কাউন্টডাউন",
+        "text": "Muslim 1079a"
+      }
+    ],
+    "files": [
+      "frontend/src/components/ramadan/RamadanCountdown.tsx"
+    ]
+  },
+  "muslim:1081": {
+    "places": [
+      {
+        "page": "ramadanCalendar",
+        "section": "Printable Ramadan sheet notes",
+        "sectionBn": "প্রিন্টযোগ্য রমজান শিটের নোট",
+        "text": "Muslim 1081a"
+      }
+    ],
+    "files": [
+      "frontend/src/seo/locales/ramadanSheet.ts"
     ]
   },
   "muslim:1134": {

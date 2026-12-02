@@ -4,12 +4,12 @@ All notable changes to Ihsan are documented here. Format is loosely [Keep a Chan
 
 ## v5.200.0 - Hadith references checked against the sunnah.com API, and open to everyone to check - 2026-12-02
 
-Every hadith reference from the six books, Ḥiṣn al-Muslim and at-Targhīb (195 entries, in two requests) was looked up again through the official sunnah.com API, and its English, Arabic and graders were read beside what the app shows and what it uses the hadith for. Only our ids are kept in the repo; nothing the API returned is stored here.
+Every hadith reference from the six books, Ḥiṣn al-Muslim and at-Targhīb (197 entries, in three requests) was looked up again through the official sunnah.com API, and its English, Arabic and graders were read beside what the app shows and what it uses the hadith for. Only our ids are kept in the repo; nothing the API returned is stored here.
 
 ### Fixed
 
 - **Wording:** the fasting page's white-days line now uses the hadith's wording (Abū Dāwūd 2449, as the calendar); the Fajr sunnah note no longer says "never left even on a journey" (not in Muslim 725); the Mulk note after ʿIshāʾ uses the Quran page's line (Tirmidhī 2891 does not say "before sleeping"); Bukhārī 1981 (Ḍuḥā and Witr) moved from the Awwābīn row to the Ishrāq/Ḍuḥā row; the zikr counter says "100 times a day" (Bukhārī 6405).
-- **Citations:** the Ramadan analytics last-ten quote cites Bukhārī 2024 (not 2017) and the sadaqah Ramadan line Bukhārī 6 (not 1902), the hadith that have those words; the nafl list's "2 rakʿahs after wuḍūʾ" also cites Bukhārī 159, and Ṣalāt al-Ḥājah cites Tirmidhī 479 (ḍaʿīf, Darussalam) first, where the ṣalawāt wording is; travelling on Friday also cites Bukhārī 45 (the day at ʿArafah was a Friday); the forbidden-times note's "nafl is allowed between ʿAṣr and this window" cites Abū Dāwūd 1274. The twelve rawātib also cite Tirmidhī 415, which lists them (Muslim 728 does not); the Rayhanah adhkar cite Bukhārī 6682, which has the phrases in our order (6406 has them reversed; its registry entry is removed); Musafir links Muslim 684c and 706b, and the Tashrīq line Muslim 1141b, where the quoted words are.
+- **Citations:** the Ramadan "gates of Paradise" line cites Muslim 1079a (its Arabic has the whole line; Bukhārī 1899's Arabic says the gates of the sky), the weak-narration explainer's alternative Bukhārī 1898, and the Ramadan sheet's 30th fast Muslim 1081a (Bukhārī 1909 completes Shaʿbān); the Ramadan analytics last-ten quote cites Bukhārī 2024 (not 2017) and the sadaqah Ramadan line Bukhārī 6 (not 1902), the hadith that have those words; the nafl list's "2 rakʿahs after wuḍūʾ" also cites Bukhārī 159, and Ṣalāt al-Ḥājah cites Tirmidhī 479 (ḍaʿīf, Darussalam) first, where the ṣalawāt wording is; travelling on Friday also cites Bukhārī 45 (the day at ʿArafah was a Friday); the forbidden-times note's "nafl is allowed between ʿAṣr and this window" cites Abū Dāwūd 1274. The twelve rawātib also cite Tirmidhī 415, which lists them (Muslim 728 does not); the Rayhanah adhkar cite Bukhārī 6682, which has the phrases in our order (6406 has them reversed; its registry entry is removed); Musafir links Muslim 684c and 706b, and the Tashrīq line Muslim 1141b, where the quoted words are.
 - **Grades:** Tirmidhī 586 (Ishrāq) shows al-Albānī's ḥasan and Darussalam's ḍaʿīf, inline as the Awwābīn grade on the same timeline; Tirmidhī 3391 and 2083 show Darussalam's ṣaḥīḥ instead of an unnamed "Ḥasan"; the Ibn Mājah 1167 note names Darussalam's grade correctly.
 - **Arabic on the duʿā pages** now follows the cited narration: Bukhārī 6369 (al-jubni wal-bukhli), 3282 (no ar-rajīm), 1032 (no Allāhumma), 6306 (laka bidhanbī), Abū Dāwūd 5095 (lā ḥawla) and 4023 (hādhā aṭ-ṭaʿām), with their transliteration and translations. Two Arabic notes lose words that are not in the hadith.
 
@@ -21,7 +21,6 @@ Every hadith reference from the six books, Ḥiṣn al-Muslim and at-Targhīb (1
 
 ### Still open (marked "Desk check incomplete" with a note on /references)
 
-- Needs another source: Bukhārī 1899 ("gates of Paradise": 1898 has Paradise only, 1899's Arabic says the gates of the sky), 1909 (the 30th fast).
 - Owner's or scholar's decision: Bukhārī 6682 (the zikr library item's phrase is in Tirmidhī 3464, graded differently), 306 (in Bukhārī 228 the wuḍūʾ for every prayer is ʿUrwah's report).
 - Waiting for wording from the owner: Bukhārī 1149 (Bilāl's words).
 - With a scholar: Tirmidhī 686 (day of doubt grade), and the forbidden-times note (now sourced, but madhhabs differ).

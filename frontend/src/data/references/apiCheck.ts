@@ -6,7 +6,7 @@
 // the hadith for. What was wrong is fixed or marked open in registry.ts
 // (deskNote, deskDate 2026-12-02).
 //
-// A second request the same day added the narrations some fixes now cite
+// A second and a third request the same day added the narrations some fixes now cite
 // and read Bukhārī 1991 and 5641 and Muslim 276, which the API keeps under
 // merged or lettered numbers.
 //
@@ -88,9 +88,9 @@ export const API_CHECKED: ReadonlySet<string> = new Set([
   'bukhari:1183',
   'bukhari:1503',
   'bukhari:1804',
+  'bukhari:1898',
   'bukhari:1899',
   'bukhari:1901',
-  'bukhari:1909',
   'bukhari:1923',
   'bukhari:1936',
   'bukhari:1943',
@@ -170,6 +170,8 @@ export const API_CHECKED: ReadonlySet<string> = new Set([
   'muslim:873',
   'muslim:881',
   'muslim:882',
+  'muslim:1079',
+  'muslim:1081',
   'muslim:1134',
   'muslim:1141',
   'muslim:1159',

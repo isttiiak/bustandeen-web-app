@@ -1006,16 +1006,28 @@ export const REFERENCES: ReferenceEntry[] = [
     desk: 'verified',
   },
   {
+    id: 'bukhari:1898',
+    kind: 'hadith',
+    citation: 'Ṣaḥīḥ al-Bukhārī 1898',
+    url: 'https://sunnah.com/bukhari:1898',
+    grade: 'Ṣaḥīḥ',
+    purpose:
+      'Ramadan: when Ramadan begins, the gates of Paradise are opened (the weak-narration explainer’s authentic alternative).',
+    desk: 'corrected',
+    deskNote:
+      'sunnah.com API check: the explainer quoted these words as Bukhārī 1899; they are 1898’s, which it now cites.',
+    deskDate: '2026-12-02',
+  },
+  {
     id: 'bukhari:1899',
     kind: 'hadith',
     citation: 'Ṣaḥīḥ al-Bukhārī 1899',
     url: 'https://sunnah.com/bukhari:1899',
     grade: 'Ṣaḥīḥ',
-    purpose:
-      'Ramadan: the gates of Paradise open, the gates of Hell close (the month’s authentic virtue).',
-    desk: 'unverified',
+    purpose: 'Ramadan: the month’s established virtue (cited for the general virtue, not quoted).',
+    desk: 'verified',
     deskNote:
-      'sunnah.com API check: open: this hadith says "the gates of the heaven"; the Ramadan screens say "the gates of Paradise". The narration with that wording is being checked.',
+      'sunnah.com API check: its Arabic says the gates of the sky (as-samāʾ), so the "gates of Paradise" quote now cites Muslim 1079a and the explainer Bukhārī 1898. It stays as the source of the month’s general virtue in the nafl note.',
     deskDate: '2026-12-02',
   },
   {
@@ -1026,18 +1038,6 @@ export const REFERENCES: ReferenceEntry[] = [
     grade: 'Ṣaḥīḥ',
     purpose: 'Ramadan: Laylat al-Qadr and the fast of Ramadan with faith forgive past sins.',
     desk: 'verified',
-  },
-  {
-    id: 'bukhari:1909',
-    kind: 'hadith',
-    citation: 'Ṣaḥīḥ al-Bukhārī 1909',
-    url: 'https://sunnah.com/bukhari:1909',
-    grade: 'Ṣaḥīḥ',
-    purpose: 'Ramadan sheets: Ramadan is 29 or 30 days; complete 30 if the moon is not seen.',
-    desk: 'unverified',
-    deskNote:
-      'sunnah.com API check: open: this hadith is about completing Shaʿbān; the Ramadan sheet uses it for the 30th fast. A better number is being checked.',
-    deskDate: '2026-12-02',
   },
   {
     id: 'bukhari:1923',
@@ -1829,6 +1829,32 @@ export const REFERENCES: ReferenceEntry[] = [
     grade: 'Ṣaḥīḥ',
     purpose: 'Sunnah guide: two rakʿahs after Jumuʿah at home.',
     desk: 'verified',
+  },
+  {
+    id: 'muslim:1079',
+    kind: 'hadith',
+    citation: 'Ṣaḥīḥ Muslim 1079',
+    url: 'https://sunnah.com/muslim:1079a',
+    grade: 'Ṣaḥīḥ',
+    purpose:
+      'Ramadan: the gates of Paradise are opened, the gates of Hell closed and the devils chained.',
+    desk: 'corrected',
+    deskNote:
+      'sunnah.com API check: the Ramadan countdown cited Bukhārī 1899, whose Arabic says the gates of the sky; this narration’s Arabic has our whole line (أبواب الجنة). sunnah.com’s English renders it "gates of mercy".',
+    deskDate: '2026-12-02',
+  },
+  {
+    id: 'muslim:1081',
+    kind: 'hadith',
+    citation: 'Ṣaḥīḥ Muslim 1081',
+    url: 'https://sunnah.com/muslim:1081a',
+    grade: 'Ṣaḥīḥ',
+    purpose:
+      'Ramadan sheets: break the fast on seeing the new moon; if it is cloudy, fast thirty days.',
+    desk: 'corrected',
+    deskNote:
+      'sunnah.com API check: the Ramadan sheet cited Bukhārī 1909 for the 30th fast, but 1909 completes Shaʿbān; this narration ends the month on the moon of Shawwāl and fasts thirty if it is hidden.',
+    deskDate: '2026-12-02',
   },
   {
     id: 'muslim:1134',

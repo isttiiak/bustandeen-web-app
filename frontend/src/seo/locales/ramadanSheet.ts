@@ -143,7 +143,7 @@ export const RAMADAN_SHEET: Record<SheetLang, RamadanSheetStrings> = {
     aboutTimes: 'How the times are found',
     about30: 'The 30th fast',
     about30Body:
-      'Ramadan has 29 or 30 days. If the Shawwal moon is not seen on the evening of the 29th fast, a 30th fast is kept (Bukhari 1909). Once the moon is announced, the row stays or goes.',
+      'Ramadan has 29 or 30 days. If the Shawwal moon is not seen on the evening of the 29th fast, a 30th fast is kept (Muslim 1081a). Once the moon is announced, the row stays or goes.',
     aboutOdd: '★ The odd nights',
     aboutOddBody:
       'Laylat al-Qadr is sought in the odd nights of the last ten (Bukhari 2017). The Islamic night comes before its day: the night of the 21st begins at the iftar of the 20th fast. The star marks the fast that follows each odd night.',
@@ -217,7 +217,7 @@ export const RAMADAN_SHEET: Record<SheetLang, RamadanSheetStrings> = {
     aboutTimes: 'সময় কীভাবে হিসাব করা',
     about30: '৩০তম রোজা',
     about30Body:
-      'রমজান ২৯ বা ৩০ দিনের হয়। ২৯তম রোজার সন্ধ্যায় শাওয়ালের চাঁদ দেখা না গেলে ৩০তম রোজা রাখা হয় (বুখারি ১৯০৯)। চাঁদ দেখার ঘোষণার পর সারিটি থাকবে বা মুছে যাবে।',
+      'রমজান ২৯ বা ৩০ দিনের হয়। ২৯তম রোজার সন্ধ্যায় শাওয়ালের চাঁদ দেখা না গেলে ৩০তম রোজা রাখা হয় (মুসলিম ১০৮১ক)। চাঁদ দেখার ঘোষণার পর সারিটি থাকবে বা মুছে যাবে।',
     aboutOdd: '★ বেজোড় রাত',
     aboutOddBody:
       'শেষ দশকের বেজোড় রাতে লাইলাতুল কদর তালাশ করা হয় (বুখারি ২০১৭)। ইসলামি রাত দিনের আগে আসে: ২১তম রাত শুরু হয় ২০তম রোজার ইফতারের পর। তারকা চিহ্ন প্রতিটি বেজোড় রাতের পরের রোজায় দেওয়া।',
