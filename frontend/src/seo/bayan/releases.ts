@@ -21,7 +21,7 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
-    version: '5.199.3',
+    version: '5.199.4',
     date: '2026-12-02',
     text: {
       en: {
@@ -34,6 +34,24 @@ export const RELEASES: Release[] = [
         title: 'দেশভিত্তিক হিসাব এক জায়গায়',
         added: [
           'প্রতিটি দেশের নামাজের সময় হিসাবের পদ্ধতি এখন ওয়েবসাইট ও আসন্ন মোবাইল অ্যাপের জন্য একই জায়গায় রাখা হয়েছে। আপনার নামাজের সময় আগের মতোই আছে।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.199.3',
+    date: '2026-12-02',
+    text: {
+      en: {
+        title: 'Security update',
+        fixed: [
+          'A library the website is built with has been updated to a safer version. Nothing changes for you in this update.',
+        ],
+      },
+      bn: {
+        title: 'নিরাপত্তা আপডেট',
+        fixed: [
+          'ওয়েবসাইটে ব্যবহৃত একটি লাইব্রেরি আরও নিরাপদ সংস্করণে হালনাগাদ করা হয়েছে। এই আপডেটে আপনার জন্য কিছু বদলায়নি।',
         ],
       },
     },
