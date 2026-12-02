@@ -8,7 +8,7 @@ import { REF_PAGES, type RefPlace } from './pages.js';
 import usageJson from './usage.generated.json';
 
 /** The public web repository: reference checks are opened as issues here. */
-export const REPO_URL = 'https://github.com/isttiiak/bustandeen-web-app';
+const REPO_URL = 'https://github.com/isttiiak/bustandeen-web-app';
 
 /** A new GitHub issue for one reference, with the form's fields filled in
  * (GitHub issue forms take a field's id as a query parameter). */
