@@ -49,6 +49,24 @@ export const RELEASES: Release[] = [
     },
   },
   {
+    version: '5.199.3',
+    date: '2026-12-02',
+    text: {
+      en: {
+        title: 'Security update',
+        fixed: [
+          'A library the website is built with has been updated to a safer version. Nothing changes for you in this update.',
+        ],
+      },
+      bn: {
+        title: 'নিরাপত্তা আপডেট',
+        fixed: [
+          'ওয়েবসাইটে ব্যবহৃত একটি লাইব্রেরি আরও নিরাপদ সংস্করণে হালনাগাদ করা হয়েছে। এই আপডেটে আপনার জন্য কিছু বদলায়নি।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.199.2',
     date: '2026-12-02',
     text: {
