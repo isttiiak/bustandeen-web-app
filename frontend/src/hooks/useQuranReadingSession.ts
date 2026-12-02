@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { API_BASE, getIdToken } from '../lib/api.js';
-import { getTrackingDay } from '../utils/trackingDay.js';
+import { getTrackingDay } from '@bustandeen/core';
 
 const TICK_MS = 1000;
 const SAVE_INTERVAL_MS = 20_000;

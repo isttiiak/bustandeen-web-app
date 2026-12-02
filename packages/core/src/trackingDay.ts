@@ -1,11 +1,11 @@
-﻿// The Bustandeen TRACKING DAY — the app's day boundary, by default, is FAJR, not
+// The Bustandeen TRACKING DAY — the app's day boundary, by default, is FAJR, not
 // midnight (Istiak's spec, 2026-07-18). A new worship day begins at the local
 // Fajr time: Isha prayed at 1 AM and tahajjud/suhoor before dawn belong to the
 // CLOSING day, matching the rhythm of ibadah.
 //
 // As of the P7 international-readiness pass (2026-09-10), this boundary is a
 // user preference (`dayStartMode`, synced server-side on User like
-// hijriOffset — see Settings.tsx) with three options:
+// hijriOffset — see the website's Settings.tsx) with three options:
 //   - 'fajr'     (default) — day starts at local Fajr, as above.
 //   - 'midnight' — plain civil-midnight boundary.
 //   - 'maghrib'  — the Hijri day: the Islamic day, which starts at Maghrib and is
@@ -14,7 +14,7 @@
 //
 // This is the COUNTER day (dayModel.ts): zikr, Quran, adhkar, hifz and Noor send it
 // as "today". Prayers do not use it since the time audit (2026-11-29): they are stored
-// by prayer date, whatever this setting says (utils/salatDay.ts). Nor does fasting: a
+// by prayer date, whatever this setting says (the website's utils/salatDay.ts). Nor does fasting: a
 // fast is dawn-to-sunset of a fixed calendar date (dayModel.ts fastDate).
 //
 // Fallback: 'fajr'/'maghrib' need coordinates. Users who haven't set a
@@ -23,9 +23,14 @@
 //
 // The day is the saved PLACE's day (far-zone fix, 2026-10-12): with Dhaka saved
 // and the phone on London time, the day still starts at Fajr in Dhaka and is
-// named by Dhaka's calendar (see utils/placeClock.ts).
-import { addDaysYmd, placeNoonTs, readSavedPlace, calcPrayerTimes } from '@bustandeen/core';
+// named by Dhaka's calendar (see placeClock.ts).
+//
+// Moved from the website's frontend/src/utils/trackingDay.ts; the mode is read through the host's storage
+// (CoreEnv.kv) under its web key, which prefs sync carries between devices.
 import { counterDay, type DayStartMode } from './dayModel.js';
+import { coreEnv } from './env.js';
+import { addDaysYmd, placeNoonTs, readSavedPlace } from './placeClock.js';
+import { calcPrayerTimes } from './prayerTimes.js';
 
 export type { DayStartMode };
 
@@ -34,8 +39,9 @@ const DAY_START_MODE_KEY = 'bustandeen_day_start_mode';
 const readLocation = readSavedPlace;
 
 export function getDayStartMode(): DayStartMode {
+  const kv = coreEnv().kv;
   try {
-    const v = localStorage.getItem(DAY_START_MODE_KEY);
+    const v = kv.getItem(DAY_START_MODE_KEY);
     if (v === 'fajr' || v === 'midnight' || v === 'maghrib') return v;
   } catch {
     // ignore
@@ -43,11 +49,12 @@ export function getDayStartMode(): DayStartMode {
   return 'fajr';
 }
 
-/** Persists the mode locally (mirrors the server value — see App.tsx's sync
- * on sign-in and Settings.tsx's PATCH on change). */
+/** Persists the mode locally (mirrors the server value — on the website, App.tsx's
+ * sync on sign-in and Settings.tsx's PATCH on change). */
 export function setDayStartModeLocal(mode: DayStartMode): void {
+  const kv = coreEnv().kv;
   try {
-    localStorage.setItem(DAY_START_MODE_KEY, mode);
+    kv.setItem(DAY_START_MODE_KEY, mode);
   } catch {
     // ignore
   }

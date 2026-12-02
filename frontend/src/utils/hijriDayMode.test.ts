@@ -1,11 +1,17 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from 'vitest';
-import { getIslamicDay } from './islamicCalendar.js';
-import { fastDate, prayerDate } from './dayModel.js';
-import { loadZoneLookup, calcPrayerTimesForDay } from '@bustandeen/core';
+import {
+  getIslamicDay,
+  fastDate,
+  prayerDate,
+  loadZoneLookup,
+  calcPrayerTimesForDay,
+  getTrackingDay,
+  setDayStartModeLocal,
+  type DayStartMode,
+} from '@bustandeen/core';
 import { suggestStartAfter } from './musafir.js';
 import { salatDayQuery, salatOpenDay, salatToday, salatWindow } from './salatDay.js';
-import { getTrackingDay, setDayStartModeLocal, type DayStartMode } from './trackingDay.js';
 
 // Time audit a, b, M4, M5: the Hijri day (stored as `maghrib`) is the Islamic day, named
 // after the daylight that follows its sunset, and it moves no prayer. Before, it was named

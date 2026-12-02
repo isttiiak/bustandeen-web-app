@@ -59,7 +59,7 @@ vi.mock('../components/SignInSheet.js', () => ({
 }));
 
 import RamadanTracker from './RamadanTracker.js';
-import { getTrackingDay } from '../utils/trackingDay.js';
+import { getTrackingDay } from '@bustandeen/core';
 
 // Audit P4-1: the browser baselines show the demo's Ramadan page, where no fast is
 // ever shown as logged and no period is ever running. This server-renders the

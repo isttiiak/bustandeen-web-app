@@ -1,10 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 import api from '../lib/api.js';
 import { useAuthStore } from '../store/useAuthStore.js';
-import { fastDate } from '../utils/dayModel.js';
+import { fastDate, getTrackingDay, getUserTimezoneOffset } from '@bustandeen/core';
 import { salatOpenDay } from '../utils/salatDay.js';
-import { getTrackingDay } from '../utils/trackingDay.js';
-import { getUserTimezoneOffset } from '@bustandeen/core';
 
 interface WorshipGroup {
   days: number;

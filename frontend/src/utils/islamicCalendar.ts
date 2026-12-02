@@ -3,14 +3,11 @@
 // The Islamic day starts at Maghrib: getHijriToday() accounts for this.
 
 import {
-  addDaysYmd,
-  deviceYmd,
-  placeYmd,
   readSavedPlace,
   weekdayOfYmd,
   ymdNoon,
   calcPrayerTimes,
-  calcPrayerTimesForDay,
+  getIslamicDay,
 } from '@bustandeen/core';
 import {
   clampOffset,
@@ -811,31 +808,6 @@ export function isPostMaghrib(now: Date = new Date()): boolean {
     return now >= times.maghrib;
   } catch {
     return false;
-  }
-}
-
-/**
- * The calendar date (YYYY-MM-DD) whose Hijri date is the current ISLAMIC day:
- * the day after the latest Maghrib at the saved place. Found by instants and
- * named on the place's calendar, so it holds whatever zone the phone is on,
- * and it moves by a calendar day, not 24 h (adding 24 h at a DST change
- * skipped a day: London, the night of 28-29 March). Without a saved location:
- * the phone's date.
- */
-export function getIslamicDay(now: Date = new Date()): string {
-  const loc = readSavedPlace();
-  if (!loc) return deviceYmd(now);
-  try {
-    const today = placeYmd(loc.latitude, loc.longitude, now);
-    for (const n of [1, 0, -1]) {
-      const day = addDaysYmd(today, n);
-      const maghrib = calcPrayerTimesForDay(loc.latitude, loc.longitude, day).maghrib;
-      if (Number.isNaN(maghrib.getTime())) return today;
-      if (maghrib <= now) return addDaysYmd(day, 1);
-    }
-    return today;
-  } catch {
-    return deviceYmd(now);
   }
 }
 

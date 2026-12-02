@@ -2,7 +2,7 @@ import { createPortal } from 'react-dom';
 import { m as motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { ClockIcon, XMarkIcon } from '@heroicons/react/24/outline';
-import type { DayStartMode } from '../utils/trackingDay.js';
+import { type DayStartMode } from '@bustandeen/core';
 import { FajrIcon, MaghribIcon } from './icons/IslamicIcons.js';
 import { BTN_SECONDARY } from './bustanStyles.js';
 

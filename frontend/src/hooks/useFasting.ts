@@ -5,7 +5,7 @@ import api from '../lib/api.js';
 import { OfflineQueuedError, sendOrQueue } from '../utils/syncOutbox.js';
 import { useAuthStore } from '../store/useAuthStore.js';
 import type { FastingCategory, FastingStatus, VoluntaryKind } from '../utils/fastingRules.js';
-import { fastDate } from '../utils/dayModel.js';
+import { fastDate } from '@bustandeen/core';
 
 export interface FastingLog {
   _id: string;

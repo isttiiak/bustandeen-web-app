@@ -16,7 +16,7 @@ vi.hoisted(() => {
   });
 });
 
-const { setDayStartModeLocal, getFajrTime, getMaghribTime } = await import('./trackingDay.js');
+const { setDayStartModeLocal, getFajrTime, getMaghribTime } = await import('@bustandeen/core');
 const {
   MAX_LOG_AMOUNT,
   buildZikrLogBody,

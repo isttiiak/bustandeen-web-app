@@ -8,11 +8,7 @@ import {
 import TrackingDayInfoModal from '../TrackingDayInfoModal.js';
 import { useUpdateProfile } from '../../hooks/useUserProfile.js';
 import { useAuthStore } from '../../store/useAuthStore.js';
-import {
-  getDayStartMode,
-  setDayStartModeLocal,
-  type DayStartMode,
-} from '../../utils/trackingDay.js';
+import { getDayStartMode, setDayStartModeLocal, type DayStartMode } from '@bustandeen/core';
 import { OPTION_OFF, OPTION_ON, SectionCard } from './settingsParts.js';
 
 /** Where the tracking day starts (Fajr, midnight or Maghrib). */

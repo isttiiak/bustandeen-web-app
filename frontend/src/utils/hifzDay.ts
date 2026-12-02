@@ -1,4 +1,4 @@
-import { getTrackingDay } from './trackingDay.js';
+import { getTrackingDay } from '@bustandeen/core';
 
 /**
  * Hifz writes carry the app's own day, like the summary and queue reads do. Without it the

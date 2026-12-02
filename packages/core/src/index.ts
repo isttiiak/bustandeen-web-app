@@ -61,6 +61,27 @@ export type {
   PrayerKey,
   PrayerTimesResult,
 } from './prayerTimes.js';
+export {
+  counterDay,
+  counterDayRange,
+  fastDate,
+  getIslamicDay,
+  nightDate,
+  openPrayerDate,
+  prayerDate,
+} from './dayModel.js';
+export type { DayStartMode } from './dayModel.js';
+export {
+  getDayStartMode,
+  getFajrTime,
+  getMaghribTime,
+  getTrackingDay,
+  getTrackingDayDaysBack,
+  getTrackingDayMiddayTs,
+  getTrackingDayMiddayTsDaysBack,
+  isNewTrackingDay,
+  setDayStartModeLocal,
+} from './trackingDay.js';
 export { calcQiblaBearing } from './qibla.js';
 export {
   addDaysYmd,
@@ -88,4 +109,4 @@ export type { SavedPlace } from './placeClock.js';
 export { getUserTimezoneOffset } from './timezone.js';
 
 /** Core's own version (package.json), not the website's. */
-export const CORE_VERSION = '0.6.0';
+export const CORE_VERSION = '0.7.0';

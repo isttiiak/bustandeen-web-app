@@ -17,7 +17,7 @@ import {
   MOON_SIGHTING_KEY,
   type MoonSightingRecord,
 } from './islamicCalendar.js';
-import { getMaghribTime } from './trackingDay.js';
+import { getMaghribTime } from '@bustandeen/core';
 import { MemoryStorage } from '../test/memoryStorage.js';
 
 // Audit T2.1. The rules: Hijri dates follow Umm al-Qura plus the user's ±1 day

@@ -25,7 +25,7 @@ import { useAuthStore } from '../store/useAuthStore.js';
 import { useFastingHistory, useTarawihNights } from '../hooks/useFasting.js';
 import { useCycleSummary } from '../hooks/useCycle.js';
 import { getRamadanWindow } from '../utils/ramadan.js';
-import { fastDate } from '../utils/dayModel.js';
+import { fastDate } from '@bustandeen/core';
 
 /**
  * Ramadan analytics — how the month actually went, not a scoreboard.

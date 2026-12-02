@@ -1,9 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryStorage } from '../test/memoryStorage.js';
-import { openPrayerDate, prayerDate } from './dayModel.js';
+import {
+  openPrayerDate,
+  prayerDate,
+  loadZoneLookup,
+  calcPrayerTimesForDay,
+  getTrackingDay,
+  setDayStartModeLocal,
+  type DayStartMode,
+} from '@bustandeen/core';
 import { salatDayQuery, salatOpenDay, salatToday } from './salatDay.js';
-import { loadZoneLookup, calcPrayerTimesForDay } from '@bustandeen/core';
-import { getTrackingDay, setDayStartModeLocal, type DayStartMode } from './trackingDay.js';
 
 // The day model (time audit). The prayer date is the date, at the saved place, of the
 // latest Fajr: Isha keeps the date of its evening even after midnight, whatever the

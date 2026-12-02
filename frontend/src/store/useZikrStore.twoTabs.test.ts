@@ -126,7 +126,7 @@ function closeTab(tab: Tab): void {
   world.held.delete(TAB_LOCK + tab.id);
 }
 
-const today = async () => (await import('../utils/trackingDay.js')).getTrackingDay();
+const today = async () => (await import('@bustandeen/core')).getTrackingDay();
 
 async function tapIn(tab: Tab, type: string, n: number): Promise<void> {
   tab.store.useZikrStore.setState((s) => ({

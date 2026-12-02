@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import api from '../lib/api.js';
 import { OfflineQueuedError, sendOrQueue } from '../utils/syncOutbox.js';
 import { useZikrStore } from '../store/useZikrStore.js';
-import { getTrackingDay } from '../utils/trackingDay.js';
+import { getTrackingDay } from '@bustandeen/core';
 import { buildZikrLogBody, logTargetDay, type LogDaysBack } from '../utils/zikrLog.js';
 
 export interface LogZikrVars {

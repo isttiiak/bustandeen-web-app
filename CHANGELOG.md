@@ -2,6 +2,17 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.200.1 - The five days move to the shared rules - 2026-12-03
+
+### Changed (code only)
+
+- `frontend/src/utils/dayModel.ts` and `frontend/src/utils/trackingDay.ts` moved to `packages/core` (0.7.0), with `getIslamicDay` from `utils/islamicCalendar.ts`, rules unchanged: the prayer date, the fast date, the night, the Islamic day and the counter day, and the tracking day that zikr, Quran, adhkar and hifz send. The native app will now name every day exactly as the website does.
+- `islamicCalendar.ts` imports `getIslamicDay` from `@bustandeen/core`; the rest of it moves later.
+
+### Tests
+
+- Every answer of v5.200.0 is recorded from before the move: 7 saved places and none, every hour over 3 days around a clock change in each hemisphere and both solstices; each of the five days, the counter day in every mode, the tracking day and its midday, each counter day's range, the stored mode, and blocked storage. The website replays it with the real zone map, core with the recorded zones only.
+
 ## v5.200.0 - Hadith references checked against the sunnah.com API, and open to everyone to check - 2026-12-02
 
 Every hadith reference from the six books, Ḥiṣn al-Muslim and at-Targhīb (197 entries, in three requests) was looked up again through the official sunnah.com API, and its English, Arabic and graders were read beside what the app shows and what it uses the hadith for. Only our ids are kept in the repo; nothing the API returned is stored here.

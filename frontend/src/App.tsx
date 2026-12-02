@@ -19,7 +19,7 @@ import { clearSalatOutbox } from './utils/salatOutbox.js';
 import { clearSyncOutbox, onSyncRejected, replaySyncOutbox } from './utils/syncOutbox.js';
 import { rejectedLogSummary } from './utils/zikrLog.js';
 import { formatLocaleDate, formatLocaleNumber } from './utils/localeDate.js';
-import { setDayStartModeLocal, type DayStartMode } from './utils/trackingDay.js';
+import { setDayStartModeLocal, type DayStartMode } from '@bustandeen/core';
 import { idbRemove } from './utils/idbCache.js';
 import { startPrefsSync, stopPrefsSync } from './utils/prefsSync.js';
 import { useUiStore } from './store/useUiStore.js';

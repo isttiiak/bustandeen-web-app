@@ -5,7 +5,7 @@ import { ArrowTopRightOnSquareIcon } from '@heroicons/react/24/outline';
 import { FastingCategory, FastingStatus, FastingRef } from '../../utils/fastingRules.js';
 import { formatLocaleDate } from '../../utils/localeDate.js';
 import { translateReference } from '../../utils/localeReference.js';
-import { fastDate } from '../../utils/dayModel.js';
+import { fastDate } from '@bustandeen/core';
 
 // ─── date helpers ─────────────────────────────────────────────────────────────
 

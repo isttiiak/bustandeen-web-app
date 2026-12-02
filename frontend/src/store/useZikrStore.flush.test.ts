@@ -24,7 +24,7 @@ vi.mock('../lib/api.js', () => ({
 }));
 
 const { useZikrStore, unsyncedCounts } = await import('./useZikrStore.js');
-const { getTrackingDay } = await import('../utils/trackingDay.js');
+const { getTrackingDay } = await import('@bustandeen/core');
 
 type FetchCall = [string, { headers: Record<string, string>; body: string }];
 const fetchMock = vi.fn();

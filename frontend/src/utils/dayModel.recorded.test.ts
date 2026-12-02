@@ -4,31 +4,30 @@ import {
   counterDay,
   counterDayRange,
   fastDate,
-  nightDate,
-  openPrayerDate,
-  prayerDate,
-  type DayStartMode,
-} from './dayModel.js';
-import { getIslamicDay } from './islamicCalendar.js';
-import {
   getDayStartMode,
   getFajrTime,
+  getIslamicDay,
   getMaghribTime,
   getTrackingDay,
   getTrackingDayDaysBack,
   getTrackingDayMiddayTs,
   getTrackingDayMiddayTsDaysBack,
   isNewTrackingDay,
+  loadZoneLookup,
+  nightDate,
+  openPrayerDate,
+  prayerDate,
+  resetZoneLookupForTests,
   setDayStartModeLocal,
-} from './trackingDay.js';
-import { loadZoneLookup, resetZoneLookupForTests } from '@bustandeen/core';
+  type DayStartMode,
+} from '@bustandeen/core';
 import { MemoryStorage } from '../test/memoryStorage.js';
 
-// Every answer of v5.199.7 for the five days and the tracking day, recorded before they move to packages/core, on a
+// Every answer of v5.200.0 for the five days and the tracking day, recorded before they move to packages/core, on a
 // phone in Asia/Dhaka (the tests' zone): 7 saved places (and none) every hour over 3 days around 4 dates
 // (a clock change in each hemisphere, both solstices), each of the five days and the counter day in every mode, the
 // tracking day and its middays, and each counter day's range. RECORD=1 writes the file.
-const FILE = new URL('./dayModel.recorded.json', import.meta.url);
+const FILE = new URL('../../../packages/core/tests/dayModel.recorded.json', import.meta.url);
 
 const PLACES: Record<string, [number, number] | null> = {
   none: null,

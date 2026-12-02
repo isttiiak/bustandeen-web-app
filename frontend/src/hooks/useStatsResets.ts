@@ -1,9 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import api from '../lib/api.js';
 import { useAuthStore } from '../store/useAuthStore.js';
-import { fastDate } from '../utils/dayModel.js';
+import { fastDate, getTrackingDay } from '@bustandeen/core';
 import { salatToday } from '../utils/salatDay.js';
-import { getTrackingDay } from '../utils/trackingDay.js';
 
 /** Stats fresh start (U7): backend/src/services/statsReset.service.ts. */
 export const STATS_AREAS = ['zikr', 'salat', 'fasting', 'quran'] as const;

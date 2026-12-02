@@ -8,12 +8,14 @@
 //  - fast date: fasting and Ramadan days. The civil date at the place.
 //  - night: tarawih and the odd nights. Named after the daylight that follows it, so it is
 //    the Islamic day: from Maghrib it carries the next date.
-//  - Islamic day: events, the Hijri date. From Maghrib (getIslamicDay).
+//  - Islamic day: events, the Hijri date. From Maghrib (getIslamicDay below).
 //  - counter day: zikr, Quran, adhkar, hifz. The only day that follows the setting:
 //    prayer date, midnight at the place, or the Islamic day ("Hijri day").
 //
 // Without a saved place there is no Fajr to ask, so days are the phone's civil dates.
-import { getIslamicDay } from './islamicCalendar.js';
+//
+// Moved from the website's frontend/src/utils/dayModel.ts, with getIslamicDay from its utils/islamicCalendar.ts.
+import { calcPrayerTimesForDay } from './prayerTimes.js';
 import {
   addDaysYmd,
   deviceYmd,
@@ -21,8 +23,7 @@ import {
   placeToday,
   placeYmd,
   readSavedPlace,
-  calcPrayerTimesForDay,
-} from '@bustandeen/core';
+} from './placeClock.js';
 
 export type DayStartMode = 'fajr' | 'midnight' | 'maghrib';
 
@@ -105,4 +106,29 @@ export function counterDayRange(mode: DayStartMode, day: string): { start: Date;
   return hours > 0 && hours <= 36
     ? { start, end }
     : { start: placeMidnight(day), end: placeMidnight(addDaysYmd(day, 1)) };
+}
+
+/**
+ * The calendar date (YYYY-MM-DD) whose Hijri date is the current ISLAMIC day:
+ * the day after the latest Maghrib at the saved place. Found by instants and
+ * named on the place's calendar, so it holds whatever zone the phone is on,
+ * and it moves by a calendar day, not 24 h (adding 24 h at a DST change
+ * skipped a day: London, the night of 28-29 March). Without a saved location:
+ * the phone's date.
+ */
+export function getIslamicDay(now: Date = new Date()): string {
+  const loc = readSavedPlace();
+  if (!loc) return deviceYmd(now);
+  try {
+    const today = placeYmd(loc.latitude, loc.longitude, now);
+    for (const n of [1, 0, -1]) {
+      const day = addDaysYmd(today, n);
+      const maghrib = calcPrayerTimesForDay(loc.latitude, loc.longitude, day).maghrib;
+      if (Number.isNaN(maghrib.getTime())) return today;
+      if (maghrib <= now) return addDaysYmd(day, 1);
+    }
+    return today;
+  } catch {
+    return deviceYmd(now);
+  }
 }

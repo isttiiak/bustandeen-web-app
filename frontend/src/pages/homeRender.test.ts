@@ -59,7 +59,7 @@ vi.mock('../components/zikr/ZikrLogCountsModal.js', () => ({ default: () => null
 vi.mock('../components/zikr/ZikrQuickConfirm.js', () => ({ default: () => null }));
 
 import Home from './Home.js';
-import { getTrackingDay } from '../utils/trackingDay.js';
+import { getTrackingDay } from '@bustandeen/core';
 
 // Audit P4-1: the browser baselines show the demo's Home, where the Rayhanah
 // banner and the "period may begin" notice never appear (the demo does not keep

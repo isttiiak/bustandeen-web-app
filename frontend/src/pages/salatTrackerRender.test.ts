@@ -59,7 +59,7 @@ vi.mock('../components/SalatSettings.js', () => ({ default: () => null }));
 vi.mock('../components/SignInSheet.js', () => ({ default: () => null }));
 
 import SalatTracker from './SalatTracker.js';
-import { getTrackingDay } from '../utils/trackingDay.js';
+import { getTrackingDay } from '@bustandeen/core';
 
 // Audit P4-1: the browser baselines show the demo's Salat tracker. This server-renders
 // the unmodified page for what the demo cannot reach (a guest, the istiḥāḍa reminder,

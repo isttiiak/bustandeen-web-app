@@ -1,5 +1,5 @@
 import { type CycleFlow, type CycleMood } from '../../hooks/useCycle.js';
-import { getTrackingDay } from '../../utils/trackingDay.js';
+import { getTrackingDay } from '@bustandeen/core';
 import { getHijriDate } from '../../utils/islamicCalendar.js';
 import { formatLocaleDate } from '../../utils/localeDate.js';
 

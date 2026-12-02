@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatLocaleDate, formatLocaleNumber } from '../../utils/localeDate.js';
-import { getTrackingDay } from '../../utils/trackingDay.js';
+import { getTrackingDay } from '@bustandeen/core';
 
 interface HeatmapDay {
   date: string;

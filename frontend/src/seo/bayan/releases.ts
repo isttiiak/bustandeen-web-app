@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.200.1',
+    date: '2026-12-03',
+    text: {
+      en: {
+        title: 'How each day is counted joins the shared rules',
+        added: [
+          'When a prayer day, a fast, a night and your counting day begin is now worked out in the shared home for the website and the coming phone app, so both will agree on the day. Your days are the same as before.',
+        ],
+      },
+      bn: {
+        title: 'দিন গণনার নিয়ম এক জায়গায়',
+        added: [
+          'নামাজের দিন, রোজা, রাত এবং আপনার গণনার দিন কখন শুরু হয়, তা এখন ওয়েবসাইট ও আসন্ন মোবাইল অ্যাপের জন্য একই জায়গায় হিসাব হয়, তাই দুটোতেই দিন একই থাকবে। আপনার দিন আগের মতোই আছে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.200.0',
     date: '2026-12-02',
     text: {

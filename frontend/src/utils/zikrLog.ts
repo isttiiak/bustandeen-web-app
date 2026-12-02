@@ -10,8 +10,8 @@ import {
   getTrackingDayMiddayTs,
   getTrackingDayDaysBack,
   getTrackingDayMiddayTsDaysBack,
-} from './trackingDay.js';
-import { getUserTimezoneOffset } from '@bustandeen/core';
+  getUserTimezoneOffset,
+} from '@bustandeen/core';
 
 /** Same cap as the server's amountField: a larger number is refused there. */
 export const MAX_LOG_AMOUNT = 10_000;

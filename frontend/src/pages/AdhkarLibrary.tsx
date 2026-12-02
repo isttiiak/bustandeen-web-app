@@ -11,7 +11,7 @@ import { AdhkarText, CountRing } from '../components/library/adhkarParts.js';
 import { MORNING_ADHKAR, EVENING_ADHKAR, type AdhkarItem } from '../seo/content/adhkar.js';
 import { useAdhkarDay, useMarkAdhkarDone } from '../hooks/useAdhkar.js';
 import { useAuthStore } from '../store/useAuthStore.js';
-import { getTrackingDay } from '../utils/trackingDay.js';
+import { getTrackingDay } from '@bustandeen/core';
 import type { AdhkarPeriod } from '../utils/todayTimeline.js';
 import { useDayKeyed } from '../hooks/useDayKeyed.js';
 import {

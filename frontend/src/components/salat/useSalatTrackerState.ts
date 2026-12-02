@@ -18,10 +18,10 @@ import {
   calcPrayerTimesForDay,
   getCurrentAndNextPrayer,
   getPrayerEndTime,
+  nightDate,
 } from '@bustandeen/core';
 import { useCycleActive } from '../../hooks/useCycle.js';
 import { useSetTarawih, useTarawihNights } from '../../hooks/useFasting.js';
-import { nightDate } from '../../utils/dayModel.js';
 import { openAdhkar } from '../../utils/todayTimeline.js';
 import { useZikrStore } from '../../store/useZikrStore.js';
 import { getFridayHour } from '../../utils/fridayHour.js';
