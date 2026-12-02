@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import en from '../locales/en/common.json';
 import bn from '../locales/bn/common.json';
-import { ASR_MADHABS, CALC_METHODS } from '../utils/salatPrefs.js';
+import { ASR_MADHABS, CALC_METHODS } from '@bustandeen/core';
 
 // T3.2 Prayer time settings: the drawer, the location picker (also the
 // first-run prompt on Prayer Times) and the one-time "usual times" card draw

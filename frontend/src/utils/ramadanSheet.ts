@@ -17,8 +17,10 @@ import {
   type SavedPlace,
   countryTimeAdjustments,
   type TimeAdjustments,
+  countryAt,
+  getCalcMethod,
+  type CalculationMethodId,
 } from '@bustandeen/core';
-import { countryAt, getCalcMethod, type CalculationMethodId } from './salatPrefs.js';
 import type { RamadanWindow } from './ramadan.js';
 
 export interface RamadanSheetRow {

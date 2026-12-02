@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { asrBySchool, calcPrayerTimes } from './prayerTimes.js';
-import { setAsrMadhab, setCalcMethod } from './salatPrefs.js';
+import { setAsrMadhab, setCalcMethod } from '@bustandeen/core';
 
 // FIQH-01: the onboarding madhab step shows today's ʿAṣr under both schools.
 class MemoryStorage {

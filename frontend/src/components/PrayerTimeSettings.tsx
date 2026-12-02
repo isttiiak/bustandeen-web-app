@@ -19,6 +19,8 @@ import { BTN_SECONDARY, ITEM, SECTION_TITLE } from './bustanStyles.js';
 import { useMusafir } from '../utils/musafir.js';
 import type { StoredLocation } from '../utils/geocode.js';
 import {
+  countryName,
+  countryTimeAdjustments,
   ASR_MADHABS,
   getAsrMadhab,
   setAsrMadhab,
@@ -31,8 +33,7 @@ import {
   dismissPrayerDefaultsSuggestion,
   countryAt,
   regionCountry,
-} from '../utils/salatPrefs.js';
-import { countryName, countryTimeAdjustments } from '@bustandeen/core';
+} from '@bustandeen/core';
 
 /**
  * Prayer Times settings: a right-side DRAWER, same shape as SalatSettings.

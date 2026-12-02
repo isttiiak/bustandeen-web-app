@@ -38,7 +38,7 @@ import {
   type MusafirState,
   type PastJourney,
 } from './musafir.js';
-import { setAsrMadhab } from './salatPrefs.js';
+import { setAsrMadhab } from '@bustandeen/core';
 import { calcPrayerTimes } from './prayerTimes.js';
 import { MemoryStorage } from '../test/memoryStorage.js';
 

@@ -16,14 +16,15 @@ import {
   regionPrayerDefaults,
   setAsrMadhab,
   setCalcMethod,
-} from './salatPrefs.js';
-import { loadZoneLookup, resetZoneLookupForTests } from '@bustandeen/core';
+  loadZoneLookup,
+  resetZoneLookupForTests,
+} from '@bustandeen/core';
 import { MemoryStorage } from '../test/memoryStorage.js';
 
 // Every answer of v5.199.5 for the prayer method and ʿAṣr school settings, recorded before they move to
 // packages/core: 6 phone zones x 6 saved places x zone map loaded or not x 3 stored methods x 3 stored schools,
 // then the one-time migration, the suggestion, and accepting or dismissing it. RECORD=1 writes the file.
-const FILE = new URL('./salatPrefs.recorded.json', import.meta.url);
+const FILE = new URL('../../../packages/core/tests/salatPrefs.recorded.json', import.meta.url);
 
 const DEVICES = [
   'Asia/Dhaka',

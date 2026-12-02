@@ -4,13 +4,13 @@ import { useTranslation } from 'react-i18next';
 import { MapPinIcon } from '@heroicons/react/24/outline';
 import { BTN_PRIMARY, BTN_SECONDARY } from './bustanStyles.js';
 import {
+  countryName,
   CALC_METHODS,
   acceptPrayerDefaultsSuggestion,
   dismissPrayerDefaultsSuggestion,
   getPrayerDefaultsSuggestion,
   type AsrMadhab,
-} from '../utils/salatPrefs.js';
-import { countryName } from '@bustandeen/core';
+} from '@bustandeen/core';
 
 /**
  * One-time card for people who were already using prayer times before the
