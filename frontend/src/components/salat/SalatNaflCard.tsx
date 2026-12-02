@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { m as motion, AnimatePresence } from 'framer-motion';
 import { NaflType, NAFL_TYPE_META } from '../../hooks/useSalatLog.js';
-import { translateSalatName } from '../../utils/prayerTimes.js';
+import { translateSalatName } from '@bustandeen/core';
 import { CheckIcon, InformationCircleIcon } from '@heroicons/react/24/outline';
 import { PrayerGlyph, TasbihIcon } from '../icons/IslamicIcons.js';
 import { MIN_RAKAT, isRamadanNow, naflChoices, DisclosureLabel, RefIcon } from './salatParts.js';

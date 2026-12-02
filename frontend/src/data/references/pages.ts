@@ -308,7 +308,7 @@ const FILE_RULES: [RegExp, Rule][] = [
     /utils\/postSalatQuran\.ts$/,
     r('salat', 'After each prayer: “Read now”', 'প্রতি নামাযের পর: “এখন পড়ুন”'),
   ],
-  [/utils\/prayerTimes\.ts$/, r('prayerTimes', 'Islamic midnight', 'ইসলামিক মধ্যরাত')],
+  [/packages\/core\/src\/prayerTimes\.ts$/, r('prayerTimes', 'Islamic midnight', 'ইসলামিক মধ্যরাত')],
   [
     /utils\/quranMeta\.ts$/,
     r('quran', 'Suggested sūrahs, āyahs and Quranic duʿās', 'প্রস্তাবিত সূরা, আয়াত ও কুরআনের দুআ'),

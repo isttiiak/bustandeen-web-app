@@ -8,7 +8,7 @@ import {
   NoSymbolIcon,
 } from '@heroicons/react/24/outline';
 import { PrayerGlyph } from '../icons/IslamicIcons.js';
-import { formatTime, getCurrentAndNextPrayer } from '../../utils/prayerTimes.js';
+import { formatTime, getCurrentAndNextPrayer } from '@bustandeen/core';
 import { type TLEntry } from './timeline.js';
 
 export default function PrayerTimeline({

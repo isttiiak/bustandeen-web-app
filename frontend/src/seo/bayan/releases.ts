@@ -49,6 +49,24 @@ export const RELEASES: Release[] = [
     },
   },
   {
+    version: '5.199.7',
+    date: '2026-12-02',
+    text: {
+      en: {
+        title: 'Prayer times join the shared rules',
+        added: [
+          'The prayer time calculation now sits in the shared home for the website and the coming phone app, so both will show the same minute. Your prayer times are the same as before.',
+        ],
+      },
+      bn: {
+        title: 'নামাজের সময়ের হিসাব এক জায়গায়',
+        added: [
+          'নামাজের সময়ের হিসাব এখন ওয়েবসাইট ও আসন্ন মোবাইল অ্যাপের জন্য একই জায়গায় রাখা হয়েছে, তাই দুটোতেই একই সময় দেখাবে। আপনার নামাজের সময় আগের মতোই আছে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.199.6',
     date: '2026-12-02',
     text: {

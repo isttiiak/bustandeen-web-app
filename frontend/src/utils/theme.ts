@@ -10,7 +10,7 @@
 // when a location is saved (computed on-device, location never leaves),
 // otherwise 06:00 to 18:00 local time.
 
-import { calcPrayerTimes } from './prayerTimes.js';
+import { calcPrayerTimes } from '@bustandeen/core';
 import { isSeoPagePath } from '../seo/staticPaths.js';
 
 export type ThemeMode = 'system' | 'dark' | 'light' | 'daylight';

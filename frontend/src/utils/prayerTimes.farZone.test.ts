@@ -1,13 +1,6 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as adhan from 'adhan';
 import {
-  calcPrayerTimes,
-  calcPrayerTimesForDay,
-  getCurrentAndNextPrayer,
-  getMandatoryWidget,
-  type PrayerKey,
-} from './prayerTimes.js';
-import {
   loadZoneLookup,
   placeToday,
   resetZoneLookupForTests,
@@ -16,6 +9,11 @@ import {
   countryTimeAdjustments,
   getAsrMadhab,
   getCalcMethod,
+  calcPrayerTimes,
+  calcPrayerTimesForDay,
+  getCurrentAndNextPrayer,
+  getMandatoryWidget,
+  type PrayerKey,
 } from '@bustandeen/core';
 import { getTrackingDay } from './trackingDay.js';
 import { getHijriDate, getHijriToday, isFriday } from './islamicCalendar.js';

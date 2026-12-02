@@ -22,8 +22,13 @@ import {
 } from '../utils/ramadanSheet.js';
 import { ramadanStartBasis, type RamadanWindow } from '../utils/ramadan.js';
 import { getHijriOffsetSource } from '../utils/islamicCalendar.js';
-import { countryName, placeShortName, placeZone, readSavedPlace } from '@bustandeen/core';
-import { formatTime } from '../utils/prayerTimes.js';
+import {
+  countryName,
+  placeShortName,
+  placeZone,
+  readSavedPlace,
+  formatTime,
+} from '@bustandeen/core';
 import { formatLocaleDate, formatLocaleNumber } from '../utils/localeDate.js';
 
 /** What Ramadan's first day rests on, in the words of the Ramadan calendars. */

@@ -10,7 +10,7 @@ import type {
   useSalatDebtHistory,
   useSalatDebtInsights,
 } from '../../hooks/useSalatLog.js';
-import { PRAYER_META, translateSalatName } from '../../utils/prayerTimes.js';
+import { PRAYER_META, translateSalatName } from '@bustandeen/core';
 import { formatLocaleDate, formatLocaleNumber } from '../../utils/localeDate.js';
 import type { ChartInfo, SetInfoTopic } from './useSalatAnalyticsPage.js';
 

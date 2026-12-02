@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { m as motion } from 'framer-motion';
 import { CheckIcon, LinkIcon } from '@heroicons/react/24/outline';
 import { type PrayerId, type PrayerStatus, type SalatLog } from '../../hooks/useSalatLog.js';
-import { translateSalatName } from '../../utils/prayerTimes.js';
+import { translateSalatName } from '@bustandeen/core';
 import { translateReference } from '../../utils/localeReference.js';
 import { useMusafir, updateMusafir, jamPartner } from '../../utils/musafir.js';
 import { isFuturePrayer, RefIcon } from './salatParts.js';

@@ -10,7 +10,7 @@
 //    (Ṣaḥīḥ Muslim 2723a, sunnah.com 48/100, Ibn Masʿūd); the night begins at
 //    Maghrib. Scholars give later ends too; Istiak chose ʿIshāʾ.
 
-import type { PrayerTimesResult } from './prayerTimes.js';
+import { type PrayerTimesResult } from '@bustandeen/core';
 
 export const TIMELINE_PRAYERS = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'] as const;
 export type TimelinePrayer = (typeof TIMELINE_PRAYERS)[number];

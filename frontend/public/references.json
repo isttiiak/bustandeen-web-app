@@ -1379,7 +1379,7 @@
       "files": [
         "frontend/src/components/prayerTimes/timeline.ts",
         "frontend/src/locales/en/common.json",
-        "frontend/src/utils/prayerTimes.ts"
+        "packages/core/src/prayerTimes.ts"
       ],
       "apiCheck": "2026-12-02"
     },
@@ -4556,7 +4556,7 @@
       "codeNotes": 3,
       "files": [
         "frontend/src/components/home/HomePrayerHero.tsx",
-        "frontend/src/utils/prayerTimes.ts"
+        "packages/core/src/prayerTimes.ts"
       ],
       "apiCheck": "2026-12-02"
     },
@@ -5026,7 +5026,7 @@
         "frontend/src/components/prayerTimes/PrayerSources.tsx",
         "frontend/src/components/prayerTimes/timeline.ts",
         "frontend/src/locales/en/common.json",
-        "frontend/src/utils/prayerTimes.ts"
+        "packages/core/src/prayerTimes.ts"
       ],
       "apiCheck": "2026-12-02"
     },

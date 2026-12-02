@@ -10,7 +10,6 @@
 // calibration), on the place's clock, so the sheet shows the same minute as
 // the Ramadan page.
 import { getHijriOffsetSource } from './islamicCalendar.js';
-import { calcPrayerTimesForDay } from './prayerTimes.js';
 import {
   addDaysYmd,
   placeZone,
@@ -20,6 +19,7 @@ import {
   countryAt,
   getCalcMethod,
   type CalculationMethodId,
+  calcPrayerTimesForDay,
 } from '@bustandeen/core';
 import type { RamadanWindow } from './ramadan.js';
 

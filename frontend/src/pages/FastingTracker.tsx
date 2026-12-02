@@ -52,7 +52,7 @@ import {
   VOLUNTARY_BY_ID,
   DayCaution,
 } from '../utils/fastingRules.js';
-import { calcPrayerTimesForDay, formatTime } from '../utils/prayerTimes.js';
+import { calcPrayerTimesForDay, formatTime } from '@bustandeen/core';
 import { formatLocaleDate } from '../utils/localeDate.js';
 import { translateReference } from '../utils/localeReference.js';
 import MusafirBanner from '../components/MusafirBanner.js';

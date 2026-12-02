@@ -1,6 +1,5 @@
 import { nightDate, prayerDate } from '../../utils/dayModel.js';
-import { readSavedPlace } from '@bustandeen/core';
-import { calcPrayerTimesForDay } from '../../utils/prayerTimes.js';
+import { readSavedPlace, calcPrayerTimesForDay } from '@bustandeen/core';
 
 /**
  * Which night the tahajjud card is for. From Isha until Fajr, on today's view, it is

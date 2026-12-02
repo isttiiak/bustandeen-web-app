@@ -1,25 +1,28 @@
+// Prayer times of the saved place, and what the screens derive from them: the forbidden windows, the nafl windows,
+// the current and next prayer, ʿIshāʾ's preferred time. Moved from the website's frontend/src/utils/prayerTimes.ts.
+// adhan is a peer dependency: the host's copy, so the website's static pages and this file can never disagree.
 import * as adhan from 'adhan';
 import {
   applyTimeAdjustments,
   countryTimeAdjustments,
   sehriEnd,
   type TimeAdjustments,
-  addDaysYmd,
-  foreignPlaceZone,
-  placeYmd,
+} from './countryDefaults.js';
+import { coreEnv } from './env.js';
+import { addDaysYmd, foreignPlaceZone, placeYmd } from './placeClock.js';
+import {
   countryAt,
   getAsrMadhab,
   getCalcMethod,
   type CalculationMethodId,
-} from '@bustandeen/core';
-import i18n from '../i18n.js';
+} from './prayerSettings.js';
 
 export type PrayerKey = 'fajr' | 'sunrise' | 'dhuhr' | 'asr' | 'maghrib' | 'isha';
 
 export interface PrayerTimesResult {
   fajr: Date;
   /** When sehri ends: Fajr, or a few minutes before it where the country's
-   * timetable says so (Bangladesh: 3 min, packages/core/src/countryDefaults.ts). */
+   * timetable says so (Bangladesh: 3 min, countryDefaults.ts). */
   sehri: Date;
   sunrise: Date;
   dhuhr: Date;
@@ -123,7 +126,7 @@ export function calcPrayerTimesForDay(lat: number, lng: number, ymd: string): Pr
     placeDay(lat, lng, ymd, (day) => {
       const params = methodParams(method, adjustments);
       // ʿAṣr (and therefore the end of Ẓuhr) differs by school — see
-      // prayerSettings.ts in @bustandeen/core. Read per call for the same reason as the method.
+      // prayerSettings.ts. Read per call for the same reason as the method.
       if (getAsrMadhab() === 'hanafi') params.madhab = adhan.Madhab.Hanafi;
       return new adhan.PrayerTimes(coords, day, params);
     }),
@@ -212,7 +215,7 @@ export function getForbiddenWindows(times: PrayerTimesResult): ForbiddenWindow[]
  * screens label it "Dhaka time"), else on the phone's clock.
  */
 export function formatTime(date: Date): string {
-  const lang = (i18n.language || 'en').split('-')[0]!;
+  const lang = (coreEnv().language() || 'en').split('-')[0]!;
   const zone = foreignPlaceZone(date);
   return date.toLocaleTimeString(lang === 'bn' ? 'bn' : 'en-US', {
     hour: '2-digit',

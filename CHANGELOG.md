@@ -31,6 +31,17 @@ Every hadith reference from the six books, Ḥiṣn al-Muslim and at-Targhīb (1
 
 - The API check lists only registry hadith, never the ones it did not cover, and every entry it changed is dated. The GitHub link fills the form's fields (ids checked against the template) and the feedback link carries the id. Bangla graders. The adhkar grade test allows a named grader and still refuses any weak grade. Timeline, salat tracker and Rayhanah baselines updated for the changed lines only.
 
+## v5.199.7 - Prayer times move to the shared rules - 2026-12-02
+
+### Changed (code only)
+
+- `frontend/src/utils/prayerTimes.ts` moved to `packages/core` (0.6.0), rules unchanged: the place's prayer times with its country calibration, ʿAṣr by school, the forbidden and nafl windows, ʿIshāʾ's preferred time, the current and next prayer, and the time format. `adhan` is still the website's own copy.
+- `formatTime` takes the language from the host: `frontend/src/coreHost.ts` binds it to i18next's instance (the library, not `src/i18n.ts`, so no entry takes the English strings with it).
+
+### Tests
+
+- Every answer of v5.199.6 is recorded from before the move: 12 places (Apia across the date line, Reykjavik and Tromsø in the midnight sun) x 6 days with the country default, every method and both ʿAṣr schools; the current and next prayer, nafl window, ʿIshāʾ phase and home widget every 20 minutes over two days for 4 places; the time format in English and Bangla, at home and abroad. The website replays it with the real zone map, core with the recorded zones only.
+
 ## v5.199.6 - The prayer method settings move to the shared rules - 2026-12-02
 
 ### Changed (code only)
