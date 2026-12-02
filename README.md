@@ -65,6 +65,19 @@ Issues and pull requests are welcome. Any Quran or hadith addition must link to 
 sunnah.com with the exact number and grade; if it cannot be verified, it does not ship.
 Spotted a mis-cited reference in the app? Use the "Report it" link beside it.
 
+### Help verify references
+
+Every Quran verse, hadith and source the app cites is listed at
+[bustandeen.com/references](https://bustandeen.com/references) (also as
+[references.json](https://bustandeen.com/references.json)), with what it is used for and how it was
+checked. You do not need to be a scholar to help: pick a reference, open its source, and compare
+the number, the wording and the grade with what the app shows. Then open a
+[Reference check](https://github.com/isttiiak/bustandeen-web-app/issues/new?template=reference-check.yml)
+issue (the "On GitHub" link on each card fills it in), or use the site's feedback form if you have
+no GitHub account. Report matches too. An accepted check is marked "Checked at the source" on the
+page, with your GitHub username if you agree to be named. Religious wording is only ever changed
+from the source itself, by a person.
+
 ## 📄 License
 
 The code is [MIT](LICENSE) licensed. The name and logos are not, and the Quran text, audio and some other items carry their own terms: see [NOTICE](NOTICE).

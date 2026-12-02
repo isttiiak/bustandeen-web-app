@@ -1477,20 +1477,6 @@
       "frontend/src/utils/zikrLibrary.ts"
     ]
   },
-  "bukhari:6406": {
-    "places": [
-      {
-        "page": "rayhanah",
-        "section": "Adhkar garden (duʿā you can recite now)",
-        "sectionBn": "যিকিরের বাগান (এখন পড়ার দুআ)",
-        "item": "SubḥānAllāh wa biḥamdih",
-        "text": "Bukhārī 6406"
-      }
-    ],
-    "files": [
-      "frontend/src/components/cycle/rayhanahShared.ts"
-    ]
-  },
   "bukhari:645": {
     "places": [
       {
@@ -1542,6 +1528,13 @@
   "bukhari:6682": {
     "places": [
       {
+        "page": "rayhanah",
+        "section": "Adhkar garden (duʿā you can recite now)",
+        "sectionBn": "যিকিরের বাগান (এখন পড়ার দুআ)",
+        "item": "SubḥānAllāh wa biḥamdih",
+        "text": "Bukhārī 6682"
+      },
+      {
         "page": "zikr",
         "section": "Counter: “Full text & reference” card",
         "sectionBn": "কাউন্টার: “পূর্ণ পাঠ ও রেফারেন্স” কার্ড",
@@ -1556,6 +1549,7 @@
       }
     ],
     "files": [
+      "frontend/src/components/cycle/rayhanahShared.ts",
       "frontend/src/components/zikr/zikrCounterData.ts",
       "frontend/src/utils/zikrLibrary.ts"
     ]
@@ -2975,7 +2969,7 @@
         "page": "musafir",
         "section": "Musafir guide",
         "sectionBn": "মুসাফির নির্দেশিকা",
-        "text": "Ṣaḥīḥ Muslim 684a"
+        "text": "Ṣaḥīḥ Muslim 684c"
       }
     ],
     "files": [
@@ -3042,7 +3036,7 @@
         "page": "musafir",
         "section": "Musafir guide",
         "sectionBn": "মুসাফির নির্দেশিকা",
-        "text": "Ṣaḥīḥ Muslim 706a"
+        "text": "Ṣaḥīḥ Muslim 706b"
       }
     ],
     "files": [
@@ -4399,11 +4393,17 @@
     ]
   },
   "tirmidhi:415": {
-    "places": [],
+    "places": [
+      {
+        "page": "salat",
+        "section": "Sunnah prayers guide",
+        "sectionBn": "সুন্নত নামাযের নির্দেশিকা",
+        "text": "Jāmiʿ at-Tirmidhī 415"
+      }
+    ],
     "files": [
       "frontend/src/utils/sunnahGuide.ts"
-    ],
-    "codeNotes": 1
+    ]
   },
   "tirmidhi:430": {
     "places": [

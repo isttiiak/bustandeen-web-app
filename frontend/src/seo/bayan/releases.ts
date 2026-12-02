@@ -21,6 +21,34 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.200.0',
+    date: '2026-12-02',
+    text: {
+      en: {
+        title: 'Every hadith checked again, and you can help',
+        added: [
+          'The reference page has a new section, Help us check the references. Pick any Quran verse or hadith, open its source, and tell us what you found, on GitHub or through the feedback form. If you agree, your name is shown on the reference once your check is accepted.',
+        ],
+        fixed: [
+          'We looked up every hadith from the six books again through sunnah.com’s own data. A few lines now use the hadith’s exact wording, a few links point to the right narration, and some grades now name both scholars who graded them.',
+          'The Arabic of several duʿās on the duʿā pages now matches the narration they cite, word for word.',
+          'What still needs a source or a scholar is marked on the reference page with a note, so nothing is hidden.',
+        ],
+      },
+      bn: {
+        title: 'প্রতিটি হাদিস আবার যাচাই, আর আপনিও সাহায্য করতে পারেন',
+        added: [
+          'রেফারেন্স পৃষ্ঠায় নতুন অংশ: রেফারেন্স যাচাইয়ে আমাদের সাহায্য করুন। যেকোনো আয়াত বা হাদিস বেছে নিন, মূল সূত্র খুলুন, আর যা পেলেন GitHub-এ বা মতামত ফর্মে জানান। আপনি রাজি থাকলে যাচাই গৃহীত হওয়ার পর রেফারেন্সে আপনার নাম দেখানো হবে।',
+        ],
+        fixed: [
+          'ছয়টি হাদিস গ্রন্থের প্রতিটি হাদিস sunnah.com-এর নিজস্ব তথ্য দিয়ে আবার খোঁজা হয়েছে। কয়েকটি লাইনে এখন হাদিসের হুবহু শব্দ, কয়েকটি লিংক সঠিক বর্ণনায় যায়, আর কিছু হাদিসে দুইজন মান নির্ধারণকারীর নামই দেখানো হয়।',
+          'দোয়ার পৃষ্ঠাগুলোতে কয়েকটি দোয়ার আরবি এখন উল্লিখিত বর্ণনার সাথে হুবহু মেলে।',
+          'যেগুলোর জন্য এখনো সূত্র বা আলেমের মত দরকার, সেগুলো রেফারেন্স পৃষ্ঠায় নোটসহ চিহ্নিত আছে, কিছুই লুকানো নয়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.199.2',
     date: '2026-12-02',
     text: {

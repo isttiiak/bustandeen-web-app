@@ -146,7 +146,7 @@ export const EXCUSED_ADHKAR = [
     arabic: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ سُبْحَانَ اللَّهِ الْعَظِيمِ',
     transliteration: 'SubḥānAllāhi wa biḥamdih, SubḥānAllāhil-ʿAẓīm',
     note: 'Two phrases heavy on the scales, light on the tongue',
-    ref: { text: 'Bukhārī 6406', url: 'https://sunnah.com/bukhari:6406' },
+    ref: { text: 'Bukhārī 6682', url: 'https://sunnah.com/bukhari:6682' },
   },
 ];
 

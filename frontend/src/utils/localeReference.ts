@@ -47,6 +47,13 @@ const GRADE_BN: [string, string][] = [
   ['sahih', 'সহীহ'],
 ];
 
+// Who graded it: kept apart from GRADE_BN so a grader's name is never read as
+// a grade word.
+const GRADER_BN: [string, string][] = [
+  ['al-Albānī', 'আলবানী'],
+  ['Darussalam', 'দারুসসালাম'],
+];
+
 const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
 function digitsToBn(s: string): string {
   return s.replace(/\d/g, (d) => BN_DIGITS[Number(d)]!);
@@ -73,5 +80,6 @@ export function translateReference(text: string, lang: string): string {
   if (lang !== 'bn' || !text) return text;
   let out = applyMap(text, COLLECTION_BN);
   out = applyMap(out, GRADE_BN);
+  out = applyMap(out, GRADER_BN);
   return digitsToBn(out);
 }

@@ -13,7 +13,13 @@ import { describe, expect, it } from 'vitest';
 import { REFERENCES } from './registry.js';
 import { REF_PAGES, encodeTextFragment, placeHref, type RefPage } from './pages.js';
 import { buildUsage, citationIds, scanRepo } from './referenceScan.js';
-import { referencesDocument } from './referenceExport.js';
+import {
+  feedbackCheckPath,
+  githubCheckUrl,
+  mappedReferences,
+  referencesDocument,
+} from './referenceExport.js';
+import { API_CHECK, API_CHECKED } from './apiCheck.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = join(here, '../../../..');
@@ -87,6 +93,79 @@ describe('reference registry', () => {
       expect(r.id.length, r.id).toBeLessThanOrEqual(80);
       expect(r.id).toMatch(/^[a-z][a-z0-9-]*:[a-z0-9:.-]+$/);
     }
+  });
+});
+
+describe('sunnah.com API check', () => {
+  const byId = new Map(REFERENCES.map((r) => [r.id, r]));
+
+  it('lists only hadith entries that are in the registry', () => {
+    const bad = [...API_CHECKED].filter((id) => byId.get(id)?.kind !== 'hadith');
+    expect(bad).toEqual([]);
+  });
+
+  it('does not claim the references it did not cover', () => {
+    for (const id of [
+      'bukhari:1991',
+      'bukhari:5641',
+      'muslim:276',
+      'nasai-kubra:9848',
+      'bayhaqi-shuab:2269',
+      'ibnkhuzaymah:1887',
+    ]) {
+      expect(API_CHECKED.has(id), id).toBe(false);
+    }
+    expect([...API_CHECKED].some((id) => byId.get(id)?.kind === 'quran')).toBe(false);
+  });
+
+  it('gives every entry it changed a dated note', () => {
+    const undated = REFERENCES.filter(
+      (r) => r.deskNote?.includes('sunnah.com API check') && r.deskDate !== API_CHECK.date
+    ).map((r) => r.id);
+    expect(undated).toEqual([]);
+  });
+
+  it('shows on the mapped reference and in references.json', () => {
+    const mapped = mappedReferences({}, usage);
+    expect(mapped.find((r) => r.id === 'bukhari:998')?.apiCheck).toBe(API_CHECK.date);
+    expect(mapped.find((r) => r.id === 'quran:2:255')?.apiCheck).toBeUndefined();
+    expect(referencesDocument(usage).apiCheck.date).toBe(API_CHECK.date);
+  });
+});
+
+describe('help verify links', () => {
+  it('opens the GitHub issue form with the reference filled in', () => {
+    const url = new URL(
+      githubCheckUrl({
+        id: 'muslim:684',
+        citation: 'Ṣaḥīḥ Muslim 684',
+        url: 'https://sunnah.com/muslim:684c',
+      })
+    );
+    expect(url.origin + url.pathname).toBe(
+      'https://github.com/isttiiak/bustandeen-web-app/issues/new'
+    );
+    expect(url.searchParams.get('template')).toBe('reference-check.yml');
+    expect(url.searchParams.get('ref-id')).toBe('muslim:684');
+    expect(url.searchParams.get('citation')).toBe('Ṣaḥīḥ Muslim 684');
+    expect(url.searchParams.get('link')).toBe('https://sunnah.com/muslim:684c');
+    expect(url.searchParams.get('title')).toBe('Reference check: Ṣaḥīḥ Muslim 684');
+  });
+
+  it('leaves the link empty when the reference has none', () => {
+    const url = new URL(githubCheckUrl({ id: 'fiqh:x', citation: 'A fiqh position' }));
+    expect(url.searchParams.has('link')).toBe(false);
+  });
+
+  it('matches the field ids in the issue form', () => {
+    const form = readFileSync(join(repo, '.github/ISSUE_TEMPLATE/reference-check.yml'), 'utf8');
+    for (const id of ['ref-id', 'citation', 'link']) expect(form).toContain(`id: ${id}\n`);
+  });
+
+  it('sends the feedback form the reference id', () => {
+    expect(feedbackCheckPath('quran:2:255')).toBe(
+      '/feedback?topic=reference&about=quran%3A2%3A255'
+    );
   });
 });
 

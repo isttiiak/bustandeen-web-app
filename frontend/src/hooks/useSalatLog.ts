@@ -109,8 +109,8 @@ export const NAFL_TYPE_META: NaflTypeMeta[] = [
       '"Whoever prays Fajr in congregation, sits remembering Allah until sunrise, then prays two rak\'ahs — reward like Ḥajj and \'Umrah, complete, complete, complete."',
     fullNoteBn:
       '"যে ব্যক্তি জামাতে ফজর পড়ে, সূর্যোদয় পর্যন্ত আল্লাহর যিকিরে বসে থাকে, তারপর দুই রাকাত পড়ে — তার জন্য হজ্জ ও উমরার পূর্ণ, পূর্ণ, পূর্ণ সওয়াব।"',
-    hadith: 'Tirmidhī 586',
-    hadithBn: 'তিরমিযী ৫৮৬',
+    hadith: 'Tirmidhī 586 (ḥasan, al-Albānī; ḍaʿīf, Darussalam)',
+    hadithBn: 'তিরমিযী ৫৮৬ (হাসান, আলবানী; যঈফ, দারুসসালাম)',
     hadithUrl: 'https://sunnah.com/tirmidhi:586',
     defaultRakat: 2,
   },

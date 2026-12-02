@@ -174,7 +174,7 @@ export const MORNING_ADHKAR: AdhkarItem[] = [
     reference: {
       text: 'Jāmiʿ al-Tirmidhī 3391',
       url: 'https://sunnah.com/tirmidhi:3391',
-      grade: 'Ḥasan',
+      grade: 'Ṣaḥīḥ (Darussalam)',
     },
   },
   SAYYID_AL_ISTIGHFAR,
@@ -227,7 +227,7 @@ export const EVENING_ADHKAR: AdhkarItem[] = [
     reference: {
       text: 'Jāmiʿ al-Tirmidhī 3391',
       url: 'https://sunnah.com/tirmidhi:3391',
-      grade: 'Ḥasan',
+      grade: 'Ṣaḥīḥ (Darussalam)',
     },
   },
   SAYYID_AL_ISTIGHFAR,

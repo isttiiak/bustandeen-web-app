@@ -568,8 +568,8 @@ export const REF_KAZA_WHEN_REMEMBERED: MusafirRef = {
 export const REF_KAZA_MUSLIM: MusafirRef = {
   text: 'Whoever forgets a prayer or sleeps through it, its expiation is to pray it when he remembers it.',
   textBn: 'যে নামায ভুলে যায় বা ঘুমিয়ে থাকে, তার কাফফারা হলো মনে পড়লে তা পড়ে নেওয়া।',
-  source: 'Ṣaḥīḥ Muslim 684a',
-  url: 'https://sunnah.com/muslim:684a',
+  source: 'Ṣaḥīḥ Muslim 684c',
+  url: 'https://sunnah.com/muslim:684c',
   grade: 'Ṣaḥīḥ',
 };
 
@@ -766,8 +766,8 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
         text: 'Muʿādh: On the Tabūk expedition the Prophet ﷺ joined Ẓuhr with ʿAṣr and Maghrib with ʿIshāʾ; he wanted his Ummah not to be put in hardship.',
         textBn:
           'মুআয (রা.): তাবুক অভিযানে নবী ﷺ যোহর-আসর ও মাগরিব-ইশা একসাথে পড়েছেন; তিনি চেয়েছেন উম্মাহ যেন কষ্টে না পড়ে।',
-        source: 'Ṣaḥīḥ Muslim 706a',
-        url: 'https://sunnah.com/muslim:706a',
+        source: 'Ṣaḥīḥ Muslim 706b',
+        url: 'https://sunnah.com/muslim:706b',
         grade: 'Ṣaḥīḥ',
       },
     ],

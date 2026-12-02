@@ -1,0 +1,62 @@
+name: Reference check
+description: Compare one Quran or hadith reference on bustandeen.com/references with its source.
+title: 'Reference check: '
+labels: ['reference-check']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping check our sources.
+
+        1. Pick a reference on https://bustandeen.com/references (the "On GitHub" link on each card fills in the first fields for you).
+        2. Open its source: sunnah.com, quran.com, or the book named on the card.
+        3. Compare the number, the wording and the grade with what the app shows, and with what the app uses it for.
+
+        Please report a match too: "it matches" is a useful check. A short quote and the link are enough; please do not paste long passages of a translation.
+  - type: input
+    id: ref-id
+    attributes:
+      label: Reference id
+      description: As shown on the page, for example bukhari:998 or quran:2:255.
+      placeholder: bukhari:998
+    validations:
+      required: true
+  - type: input
+    id: citation
+    attributes:
+      label: Citation
+      placeholder: Ṣaḥīḥ al-Bukhārī 998
+  - type: input
+    id: link
+    attributes:
+      label: The source you opened
+      description: The link, or the book, edition and page.
+      placeholder: https://sunnah.com/bukhari:998
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: What did you find?
+      options:
+        - It matches (number, wording and grade)
+        - The number is wrong
+        - The wording differs
+        - The grade or the grader differs
+        - The hadith does not say what the app uses it for
+        - The link does not open
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What you compared and what differs. Name the grader or edition when it matters.
+  - type: checkboxes
+    id: credit
+    attributes:
+      label: Credit
+      options:
+        - label: If this check is accepted, show my GitHub username on the reference as the person who checked it.
+          required: false

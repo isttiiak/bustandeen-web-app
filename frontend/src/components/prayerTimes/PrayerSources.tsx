@@ -25,7 +25,10 @@ const SOURCE_REFS: {
     labelKey: 'prayerTimes.sourcesIshraqLabel',
     labelFallback: 'Ishraq/Duha',
     refs: [
-      { cite: 'Tirmidhī 586 (ḥasan)', url: 'https://sunnah.com/tirmidhi:586' },
+      {
+        cite: 'Tirmidhī 586 (ḥasan, al-Albānī; ḍaʿīf, Darussalam)',
+        url: 'https://sunnah.com/tirmidhi:586',
+      },
       { cite: 'Ṣaḥīḥ Muslim 719', url: 'https://sunnah.com/muslim:719' },
     ],
   },
