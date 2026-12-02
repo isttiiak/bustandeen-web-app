@@ -24,8 +24,7 @@
 // The day is the saved PLACE's day (far-zone fix, 2026-10-12): with Dhaka saved
 // and the phone on London time, the day still starts at Fajr in Dhaka and is
 // named by Dhaka's calendar (see utils/placeClock.ts).
-import { calcPrayerTimes } from './prayerTimes.js';
-import { addDaysYmd, placeNoonTs, readSavedPlace } from '@bustandeen/core';
+import { addDaysYmd, placeNoonTs, readSavedPlace, calcPrayerTimes } from '@bustandeen/core';
 import { counterDay, type DayStartMode } from './dayModel.js';
 
 export type { DayStartMode };

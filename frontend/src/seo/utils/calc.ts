@@ -1,5 +1,5 @@
 // Self-contained calculation helpers for the SSG page tree. Deliberately
-// NOT importing utils/prayerTimes.ts or utils/islamicCalendar.ts directly:
+// NOT importing prayerTimes (@bustandeen/core) or utils/islamicCalendar.ts directly:
 // both transitively touch `localStorage` for user-settings overrides
 // (calc method, Asr madhab, Hijri day-adjustment) — safe in the browser,
 // but during `react-dom/server` rendering in Node there is no
@@ -62,7 +62,7 @@ function adhanDay(y: number, m: number, d: number): Date {
  * city's own date whatever the build machine's zone. adhan's "day N" is the
  * UTC day of solar noon, which on the date-line islands (clock UTC+13/+14 at
  * longitudes west of 180°) holds the prayers of civil day N+1. So, as in the
- * app (utils/prayerTimes.ts calcPrayerTimesForDay), the civil day is the
+ * app (calcPrayerTimesForDay in @bustandeen/core), the civil day is the
  * adhan day (tried N, N-1, N+1) whose Dhuhr falls on that date in the zone.
  */
 export function computePrayerTimes(

@@ -18,7 +18,7 @@ import {
   calcPrayerTimesForDay,
   getCurrentAndNextPrayer,
   getPrayerEndTime,
-} from '../../utils/prayerTimes.js';
+} from '@bustandeen/core';
 import { useCycleActive } from '../../hooks/useCycle.js';
 import { useSetTarawih, useTarawihNights } from '../../hooks/useFasting.js';
 import { nightDate } from '../../utils/dayModel.js';

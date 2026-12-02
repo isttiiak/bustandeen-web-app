@@ -7,7 +7,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
 import { FlowerIcon, LeafIcon, PrayerGlyph } from '../icons/IslamicIcons.js';
 import { getHijriDate, formatHijriDate } from '../../utils/islamicCalendar.js';
 import { formatLocaleDate, formatLocaleNumber } from '../../utils/localeDate.js';
-import { translateSalatName } from '../../utils/prayerTimes.js';
+import { translateSalatName } from '@bustandeen/core';
 import type { PrayerStatus } from '../../hooks/useSalatLog.js';
 import { friendlyDate } from './salatParts.js';
 

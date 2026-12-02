@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildTimeline } from '../components/prayerTimes/timeline.js';
-import { calcPrayerTimes } from '../utils/prayerTimes.js';
+import { calcPrayerTimes } from '@bustandeen/core';
 
 // Audit P4-1: buildTimeline is the page's fiqh table (the forbidden windows, the
 // Ishraq/Duha, Awwabin and Tahajjud windows, and the Isha and night arithmetic).

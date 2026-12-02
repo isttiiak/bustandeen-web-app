@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { m as motion, AnimatePresence } from 'framer-motion';
 import { PrayerId } from '../../hooks/useSalatLog.js';
-import { translateSalatName } from '../../utils/prayerTimes.js';
+import { translateSalatName } from '@bustandeen/core';
 import { ClockIcon } from '@heroicons/react/24/outline';
 import { PrayerGlyph } from '../icons/IslamicIcons.js';
 import { friendlyDate, MissedDayChips, DisclosureLabel } from './salatParts.js';
@@ -23,7 +23,7 @@ export interface SalatKazaDebtCardProps {
   >;
   setSelectedDate: React.Dispatch<React.SetStateAction<string>>;
   setShowSettings: React.Dispatch<React.SetStateAction<boolean>>;
-  trackablePrayers: import('../../utils/prayerTimes.js').PrayerInfo[];
+  trackablePrayers: import('@bustandeen/core').PrayerInfo[];
 }
 
 export default function SalatKazaDebtCard({

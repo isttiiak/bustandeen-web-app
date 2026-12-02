@@ -311,7 +311,7 @@ const PRAYER_GLYPHS: Record<string, (p: IconProps) => React.ReactNode> = {
   istikharah: ForkPathIcon,
 };
 
-/** The glyph for a prayer or nafl id (utils/prayerTimes.ts, NAFL_TYPE_META ids). */
+/** The glyph for a prayer or nafl id (prayerTimes in @bustandeen/core, NAFL_TYPE_META ids). */
 export function PrayerGlyph({ id, ...p }: IconProps & { id: string }) {
   const Glyph = PRAYER_GLYPHS[id] ?? DhuhrIcon;
   return <Glyph {...p} />;

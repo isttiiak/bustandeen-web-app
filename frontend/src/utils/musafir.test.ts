@@ -38,8 +38,7 @@ import {
   type MusafirState,
   type PastJourney,
 } from './musafir.js';
-import { setAsrMadhab } from '@bustandeen/core';
-import { calcPrayerTimes } from './prayerTimes.js';
+import { setAsrMadhab, calcPrayerTimes } from '@bustandeen/core';
 import { MemoryStorage } from '../test/memoryStorage.js';
 
 // Audit T2.1. The rules musafir.ts encodes (sources are in the file):

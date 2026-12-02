@@ -19,8 +19,7 @@
 
 import { useEffect, useState } from 'react';
 import type { PrayerId } from '../hooks/useSalatLog.js';
-import { getAsrMadhab } from '@bustandeen/core';
-import { calcPrayerTimesForDay } from './prayerTimes.js';
+import { getAsrMadhab, calcPrayerTimesForDay } from '@bustandeen/core';
 
 // ─── journey state ──────────────────────────────────────────────────────────
 

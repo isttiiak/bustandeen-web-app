@@ -4,7 +4,7 @@ import { m as motion } from 'framer-motion';
 import { BriefcaseIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
 import { formatLocaleNumber } from '../utils/localeDate.js';
 import { translateReference } from '../utils/localeReference.js';
-import { translateSalatName } from '../utils/prayerTimes.js';
+import { translateSalatName } from '@bustandeen/core';
 import {
   journeyDay,
   staysAsResident,

@@ -81,7 +81,7 @@ describe('files that read the saved place', () => {
 
   it('finds the readers', () => {
     expect(readers.map((r) => r.rel)).toEqual(
-      expect.arrayContaining(['core/placeClock.ts', 'utils/prayerTimes.ts', 'utils/geocode.ts'])
+      expect.arrayContaining(['core/placeClock.ts', 'core/prayerTimes.ts', 'utils/geocode.ts'])
     );
   });
 

@@ -10,7 +10,7 @@ import {
 } from '@heroicons/react/24/outline';
 import { BTN_PRIMARY, BTN_SECONDARY, CARD, SECTION_TITLE } from '../bustanStyles.js';
 import { MosqueIcon } from '../icons/IslamicIcons.js';
-import { translateSalatName } from '../../utils/prayerTimes.js';
+import { translateSalatName } from '@bustandeen/core';
 import { SCHOOLS } from '../../utils/musafir.js';
 import { STAY_PRESETS, FIELD, LABEL, chip } from './musafirShared.js';
 import { type MusafirPage } from './useMusafirPage.js';

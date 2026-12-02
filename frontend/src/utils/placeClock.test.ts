@@ -17,8 +17,8 @@ import {
   ymdNoon,
   zoneMismatch,
   zoneOffsetMin,
+  formatTime,
 } from '@bustandeen/core';
-import { formatTime } from './prayerTimes.js';
 import { MemoryStorage } from '../test/memoryStorage.js';
 
 const DHAKA = { latitude: 23.81, longitude: 90.41, name: 'Dhaka, Bangladesh' };

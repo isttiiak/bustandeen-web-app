@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getIshaPhase, getMandatoryWidget, type PrayerTimesResult } from './prayerTimes.js';
+import { getIshaPhase, getMandatoryWidget, type PrayerTimesResult } from '@bustandeen/core';
 
 // ʿIshāʾ's preferred time ends at the middle of the night (Sahih Muslim
 // 612a/612d); after that the arch counts down to Fajr without "best".

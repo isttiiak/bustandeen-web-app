@@ -1,6 +1,9 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  CALC_METHODS,
+  loadZoneLookup,
+  resetZoneLookupForTests,
   PRAYER_META,
   asrBySchool,
   calcPrayerTimes,
@@ -16,8 +19,7 @@ import {
   translateSalatName,
   type PrayerKey,
   type PrayerTimesResult,
-} from './prayerTimes.js';
-import { CALC_METHODS, loadZoneLookup, resetZoneLookupForTests } from '@bustandeen/core';
+} from '@bustandeen/core';
 import i18n from '../i18n.js';
 import { MemoryStorage } from '../test/memoryStorage.js';
 
@@ -25,7 +27,7 @@ import { MemoryStorage } from '../test/memoryStorage.js';
 // packages/core, on a phone in Asia/Dhaka (the tests' zone): 12 places x 6 days with the country default, every
 // method and both ʿAṣr schools; the current/next prayer, nafl window, ʿIshāʾ phase and widget every 20 minutes over
 // two days for 4 places; formatTime in English and Bangla, at home and abroad. RECORD=1 writes the file.
-const FILE = new URL('./prayerTimes.recorded.json', import.meta.url);
+const FILE = new URL('../../../packages/core/tests/prayerTimes.recorded.json', import.meta.url);
 
 const PLACES: Record<string, [number, number]> = {
   dhaka: [23.8103, 90.4125],

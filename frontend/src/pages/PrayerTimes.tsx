@@ -9,13 +9,16 @@ import LocationPicker from '../components/LocationPicker.js';
 import { Cog6ToothIcon, MapPinIcon } from '@heroicons/react/24/outline';
 import { BTN_SECONDARY, CARD } from '../components/bustanStyles.js';
 import { CompassIcon, MosqueIcon } from '../components/icons/IslamicIcons.js';
+import { getHijriToday, formatHijriDate } from '../utils/islamicCalendar.js';
 import {
+  loadZoneLookup,
+  placeToday,
+  placeYmd,
+  ymdNoon,
   calcPrayerTimes,
   getCurrentAndNextPrayer,
   type PrayerTimesResult,
-} from '../utils/prayerTimes.js';
-import { getHijriToday, formatHijriDate } from '../utils/islamicCalendar.js';
-import { loadZoneLookup, placeToday, placeYmd, ymdNoon } from '@bustandeen/core';
+} from '@bustandeen/core';
 import { formatLocaleDate } from '../utils/localeDate.js';
 import {
   reverseGeocodeCity,

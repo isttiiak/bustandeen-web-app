@@ -37,6 +37,30 @@ export {
   setCalcMethod,
 } from './prayerSettings.js';
 export type { AsrMadhab, CalculationMethodId, PrayerDefaultsSuggestion } from './prayerSettings.js';
+export {
+  PRAYER_META,
+  asrBySchool,
+  calcPrayerTimes,
+  calcPrayerTimesForDay,
+  formatTime,
+  getCurrentAndNextPrayer,
+  getCurrentNaflWindow,
+  getForbiddenWindows,
+  getIshaPhase,
+  getIstiwaStart,
+  getMandatoryWidget,
+  getPrayerEndTime,
+  translateSalatName,
+} from './prayerTimes.js';
+export type {
+  ForbiddenWindow,
+  IshaPhase,
+  MandatoryWidgetData,
+  NaflWindow,
+  PrayerInfo,
+  PrayerKey,
+  PrayerTimesResult,
+} from './prayerTimes.js';
 export { calcQiblaBearing } from './qibla.js';
 export {
   addDaysYmd,
@@ -64,4 +88,4 @@ export type { SavedPlace } from './placeClock.js';
 export { getUserTimezoneOffset } from './timezone.js';
 
 /** Core's own version (package.json), not the website's. */
-export const CORE_VERSION = '0.5.0';
+export const CORE_VERSION = '0.6.0';

@@ -5,7 +5,7 @@ import { CheckIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
 import { BTN_PRIMARY } from '../bustanStyles.js';
 import { FajrIcon, MaghribIcon } from '../icons/IslamicIcons.js';
 import ExcusedCard from '../ExcusedCard.js';
-import { formatTime } from '../../utils/prayerTimes.js';
+import { formatTime } from '@bustandeen/core';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { translateReference } from '../../utils/localeReference.js';
 import { INSET } from './ramadanShared.js';

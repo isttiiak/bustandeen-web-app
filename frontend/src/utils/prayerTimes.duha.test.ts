@@ -4,7 +4,7 @@ import {
   getForbiddenWindows,
   getIstiwaStart,
   type PrayerTimesResult,
-} from './prayerTimes.js';
+} from '@bustandeen/core';
 
 // Duha ends where the Istiwa' (zenith) forbidden window starts (Sahih Muslim
 // 831; Sahih al-Bukhari 585). Home and Prayer Times both read getIstiwaStart,

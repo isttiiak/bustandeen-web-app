@@ -2952,7 +2952,7 @@
     "places": [],
     "files": [
       "frontend/src/components/home/HomePrayerHero.tsx",
-      "frontend/src/utils/prayerTimes.ts"
+      "packages/core/src/prayerTimes.ts"
     ],
     "codeNotes": 3
   },
@@ -3250,7 +3250,7 @@
       "frontend/src/components/prayerTimes/PrayerSources.tsx",
       "frontend/src/components/prayerTimes/timeline.ts",
       "frontend/src/locales/en/common.json",
-      "frontend/src/utils/prayerTimes.ts"
+      "packages/core/src/prayerTimes.ts"
     ]
   },
   "muslim:852": {

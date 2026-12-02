@@ -10,7 +10,7 @@ import {
   translateSalatName,
   PRAYER_META,
   type PrayerTimesResult,
-} from '../../utils/prayerTimes.js';
+} from '@bustandeen/core';
 import { getTrackingDay } from '../../utils/trackingDay.js';
 import { salatToday } from '../../utils/salatDay.js';
 import { celebrateAllPrayers, celebrateSmall } from '../../utils/celebrate.js';

@@ -11,7 +11,7 @@ import {
 } from '@heroicons/react/24/outline';
 import { PrayerGlyph } from '../icons/IslamicIcons.js';
 import { type PrayerId, type PrayerStatus, type SalatLog } from '../../hooks/useSalatLog.js';
-import { PRAYER_META, translateSalatName } from '../../utils/prayerTimes.js';
+import { PRAYER_META, translateSalatName } from '@bustandeen/core';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { isQasrPrayer, FARD_RAKAT, travelRakat } from '../../utils/musafir.js';
 import { STATUS_STYLE } from './salatParts.js';

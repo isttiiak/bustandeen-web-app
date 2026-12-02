@@ -8,7 +8,7 @@ import { useQuranSummary } from '../../hooks/useQuran.js';
 import { useAuthStore } from '../../store/useAuthStore.js';
 import { getHomeGoals, goalRows, goalsCardShown, homeSections } from '../../utils/homeSections.js';
 import { useMusafir, useTravelHint } from '../../utils/musafir.js';
-import { calcPrayerTimes, getMandatoryWidget, PRAYER_META } from '../../utils/prayerTimes.js';
+import { calcPrayerTimes, getMandatoryWidget, PRAYER_META } from '@bustandeen/core';
 import { getIslamicDay, getTodaySpecialDays, isFriday } from '../../utils/islamicCalendar.js';
 import { getTodaySadaqahVirtueDay } from '../../utils/sadaqahVirtueDays.js';
 import { useCycleActive, useCycleSummary } from '../../hooks/useCycle.js';

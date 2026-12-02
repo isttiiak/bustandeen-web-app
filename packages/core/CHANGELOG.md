@@ -3,6 +3,13 @@
 Core has its own version. A change in a rule's result is at least a minor version and is listed under
 "Rule changes" with its source.
 
+## 0.6.0
+
+- Prayer times moved from the website's `frontend/src/utils/prayerTimes.ts`, rules unchanged: the place's day and
+  times with its country calibration, ʿAṣr by school, the forbidden and nafl windows, ʿIshāʾ's preferred time, the
+  current and next prayer, and `formatTime`. `adhan` stays a peer dependency (the host's copy). `formatTime` reads the
+  language from the host (`CoreEnv.language`). Every answer is recorded in `tests/prayerTimes.recorded.json`.
+
 ## 0.5.0
 
 - The prayer method and ʿAṣr school settings moved from the website's `frontend/src/utils/salatPrefs.ts` into

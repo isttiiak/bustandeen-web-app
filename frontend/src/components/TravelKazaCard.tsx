@@ -8,7 +8,7 @@ import {
   useAdjustSalatDebt,
   type PrayerId,
 } from '../hooks/useSalatLog.js';
-import { translateSalatName } from '../utils/prayerTimes.js';
+import { translateSalatName } from '@bustandeen/core';
 import { translateReference } from '../utils/localeReference.js';
 import { formatLocaleDate, formatLocaleNumber } from '../utils/localeDate.js';
 import { celebrateSmall } from '../utils/celebrate.js';

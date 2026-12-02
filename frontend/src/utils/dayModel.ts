@@ -14,7 +14,6 @@
 //
 // Without a saved place there is no Fajr to ask, so days are the phone's civil dates.
 import { getIslamicDay } from './islamicCalendar.js';
-import { calcPrayerTimesForDay } from './prayerTimes.js';
 import {
   addDaysYmd,
   deviceYmd,
@@ -22,6 +21,7 @@ import {
   placeToday,
   placeYmd,
   readSavedPlace,
+  calcPrayerTimesForDay,
 } from '@bustandeen/core';
 
 export type DayStartMode = 'fajr' | 'midnight' | 'maghrib';
