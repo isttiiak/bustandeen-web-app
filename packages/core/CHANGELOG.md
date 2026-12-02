@@ -3,6 +3,14 @@
 Core has its own version. A change in a rule's result is at least a minor version and is listed under
 "Rule changes" with its source.
 
+## 0.5.0
+
+- The prayer method and ʿAṣr school settings moved from the website's `frontend/src/utils/salatPrefs.ts` into
+  `prayerSettings.ts`, rules unchanged: the saved choice, else the country's convention (saved place first, then the
+  device), the one-time migration for people who had the old worldwide default, and the suggestion card's offer.
+  Storage comes from the host (`kv`) under the web's key names. The tasbīḥ and guide switches stay on the website.
+  Every answer is recorded in `tests/salatPrefs.recorded.json`.
+
 ## 0.4.0
 
 - The place clock (`placeClock.ts`) and `getUserTimezoneOffset` (`timezone.ts`) moved from the website's

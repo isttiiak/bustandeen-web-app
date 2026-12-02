@@ -1,7 +1,7 @@
 // The country whose moon-sighting records apply when the Hijri date is on
 // Automatic (T4.1). Pure, on-device: nothing about the user is sent.
 
-import { regionCountry } from './salatPrefs.js';
+import { regionCountry } from '@bustandeen/core';
 
 let nameToCode: Map<string, string> | null = null;
 
