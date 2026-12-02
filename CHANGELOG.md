@@ -2,6 +2,21 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.199.6 - The prayer method settings move to the shared rules - 2026-12-02
+
+### Changed (code only)
+
+- The prayer method and ʿAṣr school settings moved from `frontend/src/utils/salatPrefs.ts` to `packages/core/src/prayerSettings.ts` (core 0.5.0), rules unchanged: the saved choice, else the country's convention, the one-time migration and the "your country usually uses" offer. `salatPrefs.ts` keeps the tasbīḥ, dhikr-credit and guide switches.
+- `salatPrefs.ts` no longer needs its knip exception: its unused exports were the moved defaults.
+
+### Fixed
+
+- The References page listed the ʿAṣr shadow rule under "Salat settings: tasbīḥ after prayer", because the file held both. It now shows under the Prayer Times settings, where the ʿAṣr school is chosen.
+
+### Tests
+
+- Every answer of v5.199.5 is recorded from before the move: 6 phone zones, 6 saved places, zone map loaded or not, every stored method and school (valid, invalid, none), then migrating, suggesting, accepting and dismissing, 648 combinations in all, plus blocked storage. The website replays it with the real zone map, core with the recorded zones only.
+
 ## v5.199.5 - The place clock moves to the shared rules - 2026-12-02
 
 ### Changed (code only)

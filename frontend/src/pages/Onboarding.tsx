@@ -30,11 +30,9 @@ import {
 import { useGoal, useUpdateGoal } from '../hooks/useAnalytics.js';
 import { useQuranSummary, useUpdateQuranProfile } from '../hooks/useQuran.js';
 import { useUpdateProfile } from '../hooks/useUserProfile.js';
-import { countryName, loadZoneLookup } from '@bustandeen/core';
-import type { StoredLocation } from '../utils/geocode.js';
-import { formatLocaleNumber } from '../utils/localeDate.js';
-import { asrBySchool, formatTime } from '../utils/prayerTimes.js';
 import {
+  countryName,
+  loadZoneLookup,
   ASR_MADHABS,
   CALC_METHODS,
   dismissPrayerDefaultsSuggestion,
@@ -46,7 +44,10 @@ import {
   setCalcMethod,
   type AsrMadhab,
   type CalculationMethodId,
-} from '../utils/salatPrefs.js';
+} from '@bustandeen/core';
+import type { StoredLocation } from '../utils/geocode.js';
+import { formatLocaleNumber } from '../utils/localeDate.js';
+import { asrBySchool, formatTime } from '../utils/prayerTimes.js';
 import {
   DEFAULT_QURAN_AYAT,
   DEFAULT_ZIKR_GOAL,
