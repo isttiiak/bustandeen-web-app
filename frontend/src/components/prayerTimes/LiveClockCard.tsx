@@ -3,19 +3,17 @@ import { useTranslation } from 'react-i18next';
 import { NoSymbolIcon } from '@heroicons/react/24/outline';
 import { PrayerGlyph } from '../icons/IslamicIcons.js';
 import {
+  addDaysYmd,
+  foreignPlaceZone,
+  placeShortName,
+  placeYmd,
+  readSavedPlace,
   calcPrayerTimesForDay,
   formatTime,
   getCurrentAndNextPrayer,
   getPrayerEndTime,
   PRAYER_META,
   type PrayerTimesResult,
-} from '../../utils/prayerTimes.js';
-import {
-  addDaysYmd,
-  foreignPlaceZone,
-  placeShortName,
-  placeYmd,
-  readSavedPlace,
 } from '@bustandeen/core';
 import { type TLEntry, type ForbiddenTLEntry, type NaflTLEntry } from './timeline.js';
 

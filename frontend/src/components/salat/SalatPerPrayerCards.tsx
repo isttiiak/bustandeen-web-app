@@ -12,7 +12,7 @@ import {
 import { MosqueIcon, PrayerGlyph, TasbihIcon } from '../icons/IslamicIcons.js';
 import { CARD, SECTION_TITLE } from '../bustanStyles.js';
 import type { SalatAnalytics } from '../../hooks/useSalatLog.js';
-import { PRAYER_META } from '../../utils/prayerTimes.js';
+import { PRAYER_META } from '@bustandeen/core';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 
 /** One card per prayer: completion, the stats and the streaks. */

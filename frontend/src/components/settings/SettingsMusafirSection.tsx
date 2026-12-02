@@ -13,7 +13,7 @@ import {
   useMusafir,
 } from '../../utils/musafir.js';
 import { formatLocaleDate } from '../../utils/localeDate.js';
-import { translateSalatName } from '../../utils/prayerTimes.js';
+import { translateSalatName } from '@bustandeen/core';
 import { salatToday } from '../../utils/salatDay.js';
 import { SectionCard, Toggle } from './settingsParts.js';
 

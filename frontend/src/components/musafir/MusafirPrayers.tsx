@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { LinkIcon } from '@heroicons/react/24/outline';
 import { CARD, SECTION_TITLE } from '../bustanStyles.js';
 import { MosqueIcon, PrayerGlyph } from '../icons/IslamicIcons.js';
-import { translateSalatName } from '../../utils/prayerTimes.js';
+import { translateSalatName } from '@bustandeen/core';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { FARD_RAKAT, travelRakat, isQasrPrayer } from '../../utils/musafir.js';
 import { PRAYERS } from './musafirShared.js';

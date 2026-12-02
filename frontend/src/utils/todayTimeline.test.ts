@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { PrayerTimesResult } from './prayerTimes.js';
+import { type PrayerTimesResult } from '@bustandeen/core';
 import {
   adhkarWindow,
   buildTimeline,

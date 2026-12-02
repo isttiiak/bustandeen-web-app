@@ -11,8 +11,10 @@ import {
   placeToday,
   readSavedPlace,
   ymdNoon,
+  formatTime,
+  PRAYER_META,
+  translateSalatName,
 } from '@bustandeen/core';
-import { formatTime, PRAYER_META, translateSalatName } from '../../utils/prayerTimes.js';
 import { formatLocaleDate, formatLocaleNumber } from '../../utils/localeDate.js';
 import { formatHijriDate, getHijriToday } from '../../utils/islamicCalendar.js';
 import { useExcusedPrayers } from '../../hooks/useCycle.js';

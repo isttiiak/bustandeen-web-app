@@ -47,7 +47,7 @@ import {
 } from '@bustandeen/core';
 import type { StoredLocation } from '../utils/geocode.js';
 import { formatLocaleNumber } from '../utils/localeDate.js';
-import { asrBySchool, formatTime } from '../utils/prayerTimes.js';
+import { asrBySchool, formatTime } from '@bustandeen/core';
 import {
   DEFAULT_QURAN_AYAT,
   DEFAULT_ZIKR_GOAL,

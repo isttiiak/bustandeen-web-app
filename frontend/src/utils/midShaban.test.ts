@@ -6,8 +6,7 @@ import { REFERENCES } from '../data/references/registry.js';
 import { dayEvents } from './calendarEvents.js';
 import type { CalendarDay } from './calendarMonth.js';
 import { SPECIAL_DAYS, getIslamicDay, getTodaySpecialDays } from './islamicCalendar.js';
-import { loadZoneLookup } from '@bustandeen/core';
-import { calcPrayerTimesForDay } from './prayerTimes.js';
+import { loadZoneLookup, calcPrayerTimesForDay } from '@bustandeen/core';
 import { specialDayIds } from './specialDayRules.js';
 import { setDayStartModeLocal, type DayStartMode } from './trackingDay.js';
 

@@ -3,7 +3,7 @@ import { m as motion } from 'framer-motion';
 import TabNav from '../components/TabNav.js';
 import { BriefcaseIcon, Cog6ToothIcon } from '@heroicons/react/24/outline';
 import { type PrayerId, type PrayerStatus } from '../hooks/useSalatLog.js';
-import { getPrayerEndTime, formatTime, translateSalatName } from '../utils/prayerTimes.js';
+import { getPrayerEndTime, formatTime, translateSalatName } from '@bustandeen/core';
 import { FlowerIcon } from '../components/icons/IslamicIcons.js';
 import { useExcusedPrayers } from '../hooks/useCycle.js';
 import ExcusedCard from '../components/ExcusedCard.js';

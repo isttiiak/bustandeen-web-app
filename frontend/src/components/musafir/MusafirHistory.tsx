@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { MapIcon, MapPinIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { CARD, SECTION_TITLE } from '../bustanStyles.js';
-import { translateSalatName } from '../../utils/prayerTimes.js';
+import { translateSalatName } from '@bustandeen/core';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { type MusafirPage } from './useMusafirPage.js';
 

@@ -7,8 +7,8 @@ import {
   type CalcMethodId,
   loadZoneLookup,
   resetZoneLookupForTests,
+  calcPrayerTimesForDay,
 } from '@bustandeen/core';
-import { calcPrayerTimesForDay } from './prayerTimes.js';
 import { computePrayerTimes } from '../seo/utils/calc.js';
 import { cityBySlug } from '../seo/data/cities.js';
 import { MemoryStorage } from '../test/memoryStorage.js';

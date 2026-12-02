@@ -75,7 +75,7 @@ import {
   readHijriInputs,
   writeHijriInput,
 } from '../utils/islamicCalendar.js';
-import { calcPrayerTimesForDay, formatTime } from '../utils/prayerTimes.js';
+import { calcPrayerTimesForDay, formatTime } from '@bustandeen/core';
 
 // The Islamic calendar (Library): today's Hijri date with what is coming,
 // a month grid with the user's calendars (English, Hijri, Bengali), Islamic

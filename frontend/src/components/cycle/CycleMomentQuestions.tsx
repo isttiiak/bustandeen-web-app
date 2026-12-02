@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { translateSalatName } from '../../utils/prayerTimes.js';
+import { translateSalatName } from '@bustandeen/core';
 import type { EndMark, MomentSlot, StartMark } from '../../hooks/useCycle.js';
 import { CHIP, CHIP_IDLE, CHIP_PINK } from './rayhanahShared.js';
 

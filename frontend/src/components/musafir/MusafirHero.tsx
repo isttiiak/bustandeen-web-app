@@ -11,7 +11,7 @@ import {
 } from '@heroicons/react/24/outline';
 import { BTN_PRIMARY, BTN_SECONDARY } from '../bustanStyles.js';
 import { CrescentIcon, DuaHandsIcon, MosqueIcon } from '../icons/IslamicIcons.js';
-import { translateSalatName } from '../../utils/prayerTimes.js';
+import { translateSalatName } from '@bustandeen/core';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { REF_SADAQAH } from '../../utils/musafir.js';
 import { PILL } from './musafirShared.js';

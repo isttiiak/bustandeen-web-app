@@ -9,7 +9,7 @@ import type {
   PrayerLocation,
   MissedReason,
 } from '../../hooks/useSalatLog.js';
-import { PRAYER_META, getPrayerEndTime, translateSalatName } from '../../utils/prayerTimes.js';
+import { PRAYER_META, getPrayerEndTime, translateSalatName } from '@bustandeen/core';
 import { isQasrPrayer, jamPartner } from '../../utils/musafir.js';
 import { todayStr, isFuturePrayer, STATUS_STYLE } from './salatParts.js';
 import type { SalatTrackerState } from './useSalatTrackerState.js';

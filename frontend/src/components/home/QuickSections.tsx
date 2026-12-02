@@ -24,8 +24,7 @@ import { counterHref, getQuickZikr, type QuickZikr } from '../../utils/zikrQuick
 import { zikrDisplayName } from '../../utils/zikrLibrary.js';
 import { getDayRuling, VOLUNTARY_BY_ID } from '../../utils/fastingRules.js';
 import { nextSunnahFast, quickFastPlan } from '../../utils/fastingQuick.js';
-import { calcPrayerTimesForDay, formatTime } from '../../utils/prayerTimes.js';
-import { deviceYmd, ymdNoon } from '@bustandeen/core';
+import { deviceYmd, ymdNoon, calcPrayerTimesForDay, formatTime } from '@bustandeen/core';
 import { celebrateSmall } from '../../utils/celebrate.js';
 import ZikrLogCountsModal from '../zikr/ZikrLogCountsModal.js';
 import ZikrQuickConfirm from '../zikr/ZikrQuickConfirm.js';

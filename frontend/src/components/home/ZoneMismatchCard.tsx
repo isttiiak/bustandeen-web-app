@@ -12,8 +12,8 @@ import {
   placeShortName,
   readSavedPlace,
   zoneMismatch,
+  formatTime,
 } from '@bustandeen/core';
-import { formatTime } from '../../utils/prayerTimes.js';
 
 export default function ZoneMismatchCard({ now }: { now: Date }) {
   const { t } = useTranslation();

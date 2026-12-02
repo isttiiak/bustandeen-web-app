@@ -17,7 +17,7 @@ import {
   type MissedReason,
   type SalatLog,
 } from '../../hooks/useSalatLog.js';
-import { translateSalatName } from '../../utils/prayerTimes.js';
+import { translateSalatName } from '@bustandeen/core';
 import { recitationsFor, recitationHref } from '../../utils/postSalatQuran.js';
 import { isQasrPrayer, jamPartner } from '../../utils/musafir.js';
 import { LOCATION_TAGS } from './salatParts.js';

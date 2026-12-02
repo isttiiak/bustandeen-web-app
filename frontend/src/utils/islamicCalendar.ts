@@ -2,7 +2,6 @@
 // Uses Intl.DateTimeFormat with the islamic-umalqura calendar.
 // The Islamic day starts at Maghrib: getHijriToday() accounts for this.
 
-import { calcPrayerTimes, calcPrayerTimesForDay } from './prayerTimes.js';
 import {
   addDaysYmd,
   deviceYmd,
@@ -10,6 +9,8 @@ import {
   readSavedPlace,
   weekdayOfYmd,
   ymdNoon,
+  calcPrayerTimes,
+  calcPrayerTimesForDay,
 } from '@bustandeen/core';
 import {
   clampOffset,
