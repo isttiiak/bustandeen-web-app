@@ -1,7 +1,10 @@
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 import {
   ArrowTopRightOnSquareIcon,
+  ChatBubbleLeftEllipsisIcon,
   CheckBadgeIcon,
+  CodeBracketIcon,
   ExclamationTriangleIcon,
   PencilSquareIcon,
   QuestionMarkCircleIcon,
@@ -11,7 +14,15 @@ import { CARD } from '../bustanStyles.js';
 import { REF_PAGES, placeHref, type RefPage, type RefPlace } from '../../data/references/pages.js';
 import { translateReference } from '../../utils/localeReference.js';
 import { DESK_CHECK, type DeskResult, type RefKind } from '../../data/references/registry.js';
-import type { ManualStatus, MappedReference } from '../../data/references/referenceExport.js';
+import {
+  feedbackCheckPath,
+  githubCheckUrl,
+  type ManualStatus,
+  type MappedReference,
+} from '../../data/references/referenceExport.js';
+
+const HELP_LINK =
+  'inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-control border border-brand-border text-xs font-bold text-white/80 hover:text-white hover:border-brand-emerald/40 transition-colors';
 
 export const KIND_KEYS: Record<RefKind, string> = {
   quran: 'references.kind.quran',
@@ -194,6 +205,13 @@ export default function ReferenceCard({ entry }: { entry: MappedReference }) {
           {t(`references.desk.${entry.desk}`, DESK_FALLBACK[entry.desk])}
           <span className="font-normal text-white/60">· {entry.deskDate ?? DESK_CHECK.date}</span>
         </span>
+        {entry.apiCheck && (
+          <span className="inline-flex items-center gap-1 text-[11px] font-bold rounded-full border border-brand-border text-white/80 px-2 py-0.5">
+            <CheckBadgeIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            {t('references.apiChip', 'sunnah.com API check')}
+            <span className="font-normal text-white/60">· {entry.apiCheck}</span>
+          </span>
+        )}
         <span
           className={`inline-flex items-center gap-1 text-[11px] font-bold rounded-full border px-2 py-0.5 ${
             manual
@@ -221,6 +239,36 @@ export default function ReferenceCard({ entry }: { entry: MappedReference }) {
           )}
         </div>
       )}
+
+      <div className="flex flex-wrap items-center gap-2 border-t border-brand-border/60 pt-2">
+        <span className="text-xs text-white/70">
+          {t('references.help.cardLead', 'Checked it at the source?')}
+        </span>
+        <a
+          href={githubCheckUrl(entry)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={HELP_LINK}
+          aria-label={t('references.help.githubAria', 'Report a check of {{citation}} on GitHub', {
+            citation: entry.citation,
+          })}
+        >
+          <CodeBracketIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
+          {t('references.help.github', 'On GitHub')}
+        </a>
+        <Link
+          to={feedbackCheckPath(entry.id)}
+          className={HELP_LINK}
+          aria-label={t(
+            'references.help.feedbackAria',
+            'Report a check of {{citation}} through the feedback form',
+            { citation: entry.citation }
+          )}
+        >
+          <ChatBubbleLeftEllipsisIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
+          {t('references.help.feedback', 'Feedback form')}
+        </Link>
+      </div>
     </li>
   );
 }

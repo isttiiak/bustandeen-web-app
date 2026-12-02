@@ -445,8 +445,8 @@
             "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ سُبْحَانَ اللَّهِ الْعَظِيمِ"
            <p class="text-white/75 text-xs italic">
             "SubḥānAllāhi wa biḥamdih, SubḥānAllāhil-ʿAẓīm"
-           <a class="inline-block mt-1 text-brand-gold text-[11px] underline underline-offset-2" href="https://sunnah.com/bukhari:6406" rel="noreferrer" target="_blank">
-            "Bukhārī 6406"
+           <a class="inline-block mt-1 text-brand-gold text-[11px] underline underline-offset-2" href="https://sunnah.com/bukhari:6682" rel="noreferrer" target="_blank">
+            "Bukhārī 6682"
         <div class="rounded-control bg-brand-info/10 border border-brand-info/40 p-3 space-y-1.5">
          <p class="text-brand-info text-xs font-bold flex items-center gap-1.5">
           <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

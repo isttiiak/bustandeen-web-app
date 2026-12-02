@@ -364,11 +364,11 @@ export default function RamadanAnalytics() {
                 {t('ramadanAnalytics.lastTenHadith')}{' '}
                 <a
                   className="underline text-brand-gold"
-                  href="https://sunnah.com/bukhari:2017"
+                  href="https://sunnah.com/bukhari:2024"
                   target="_blank"
                   rel="noreferrer"
                 >
-                  {translateReference('Ṣaḥīḥ al-Bukhārī 2017', i18n.language)}
+                  {translateReference('Ṣaḥīḥ al-Bukhārī 2024', i18n.language)}
                 </a>
                 .{t('ramadanAnalytics.lastTenNote')}
               </p>

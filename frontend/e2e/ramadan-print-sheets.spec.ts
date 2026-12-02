@@ -106,7 +106,7 @@ test('the live page explains what the paper leaves out', async ({ page }) => {
   await expect(about.getByText('Where the dates come from')).toBeVisible();
   await expect(about).toContainText('Umm al-Qura');
   await about.getByText('The 30th fast').click();
-  await expect(about).toContainText('Bukhari 1909');
+  await expect(about).toContainText('Muslim 1081a');
   const tiles = page.locator('[data-fasting-length]');
   await expect(tiles).toContainText('Shortest fast');
   await expect(tiles).toContainText('Longest fast');

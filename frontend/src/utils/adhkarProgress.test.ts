@@ -70,7 +70,9 @@ describe('adhkar content', () => {
     for (const i of all.filter((x) => x.reference.grade !== 'Quran')) {
       expect(i.reference.text, i.id).toMatch(/\d/);
       expect(i.reference.url, i.id).toMatch(/^https:\/\/sunnah\.com\//);
-      expect(i.reference.grade, i.id).toMatch(/^(Ṣaḥīḥ|Ḥasan)$/);
+      // A grader may be named in brackets; a weak grade never passes.
+      expect(i.reference.grade, i.id).toMatch(/^(Ṣaḥīḥ|Ḥasan)( \([A-Za-zāīūḥṣḍṭẓʿʾ ,-]+\))?$/);
+      expect(i.reference.grade, i.id).not.toMatch(/ḍaʿīf|da'?if|weak/i);
     }
   });
 

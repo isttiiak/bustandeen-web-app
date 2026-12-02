@@ -416,10 +416,10 @@
              "Muʾakkadah (confirmed)"
            <p class="text-white/30 text-xs leading-relaxed mt-0.5">
             "Part of the Prophet's ﷺ twelve daily rawātib — Witr comes after this, separately (see the Witr reminder below)."
-           <a class="text-brand-emerald/50 text-xs underline hover:text-brand-emerald/80 transition-colors mt-0.5 inline-block" href="https://sunnah.com/muslim:728" rel="noopener noreferrer" target="_blank">
+           <a class="text-brand-emerald/50 text-xs underline hover:text-brand-emerald/80 transition-colors mt-0.5 inline-block" href="https://sunnah.com/tirmidhi:415" rel="noopener noreferrer" target="_blank">
             <svg aria-hidden="true" class="inline w-3.5 h-3.5 mr-1 -mt-0.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
              <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">
-            "Ṣaḥīḥ Muslim 728"
+            "Ṣaḥīḥ Muslim 728; Jāmiʿ at-Tirmidhī 415"
             "·"
             "Ṣaḥīḥ"
          <div class="px-3 py-2.5 border-t border-brand-gold/20 flex items-start gap-2 bg-brand-gold/5">

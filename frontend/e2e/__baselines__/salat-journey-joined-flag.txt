@@ -536,7 +536,7 @@
              <span>
               <span class="text-white/40">
                "·"
-              <button class="underline underline-offset-2 decoration-dotted transition-colors text-white/60 hover:text-brand-emerald" title="Recited each night before sleeping — it pleads for the one who reads it.: Jāmiʿ at-Tirmidhī 2891 (Ḥasan)">
+              <button class="underline underline-offset-2 decoration-dotted transition-colors text-white/60 hover:text-brand-emerald" title="Thirty verses that intercede for their reciter until he is forgiven.: Jāmiʿ at-Tirmidhī 2891 (Ḥasan)">
                "Al-Mulk"
          <button aria-expanded="true" class="w-full flex items-center justify-center gap-1.5 py-1.5 border-t border-brand-border/50 text-white/50 hover:text-white text-xs transition-colors">
           <span class="inline-flex items-center gap-1">

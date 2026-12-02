@@ -50,22 +50,21 @@ export const DUAS: DuaEntry[] = [
     reference: {
       text: "Jami' at-Tirmidhi",
       url: 'https://sunnah.com/tirmidhi:2083',
-      grade: 'Ḥasan',
+      grade: 'Ṣaḥīḥ (Darussalam)',
     },
   },
   {
     id: 'anxiety',
     situation: { en: 'Anxiety & Grief', bn: 'উদ্বেগ ও দুঃখ', ar: 'الهم والحزن' },
     arabic:
-      'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ',
+      'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْجُبْنِ وَالْبُخْلِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ',
     transliteration:
-      "Allahumma inni a'udhu bika minal-hammi wal-hazani, wal-'ajzi wal-kasali, wal-bukhli wal-jubni, wa dala'id-dayni wa ghalabatir-rijal",
+      "Allahumma inni a'udhu bika minal-hammi wal-hazani, wal-'ajzi wal-kasali, wal-jubni wal-bukhli, wa dala'id-dayni wa ghalabatir-rijal",
     translation: {
-      en: 'O Allah, I seek refuge in You from anxiety and grief, from helplessness and laziness, from miserliness and cowardice, from being overwhelmed by debt and overpowered by others.',
-      bn: 'হে আল্লাহ, আমি তোমার কাছে আশ্রয় চাই উদ্বেগ ও দুঃখ থেকে, অক্ষমতা ও অলসতা থেকে, কৃপণতা ও ভীরুতা থেকে, ঋণের বোঝা ও মানুষের প্রাধান্য থেকে।',
+      en: 'O Allah, I seek refuge in You from anxiety and grief, from helplessness and laziness, from cowardice and miserliness, from being overwhelmed by debt and overpowered by others.',
+      bn: 'হে আল্লাহ, আমি তোমার কাছে আশ্রয় চাই উদ্বেগ ও দুঃখ থেকে, অক্ষমতা ও অলসতা থেকে, ভীরুতা ও কৃপণতা থেকে, ঋণের বোঝা ও মানুষের প্রাধান্য থেকে।',
     },
-    arabicNote:
-      'من الأدعية الجامعة التي كان النبي ﷺ يكثر من قولها صباحًا ومساءً لطرد الهم وتفريج الكرب.',
+    arabicNote: 'من الأدعية الجامعة التي كان النبي ﷺ يكثر من قولها لطرد الهم وتفريج الكرب.',
     reference: { text: 'Sahih al-Bukhari', url: 'https://sunnah.com/bukhari:6369', grade: 'Ṣaḥīḥ' },
   },
   {
@@ -87,11 +86,11 @@ export const DUAS: DuaEntry[] = [
   {
     id: 'anger',
     situation: { en: 'Anger', bn: 'রাগ', ar: 'الغضب' },
-    arabic: 'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ',
-    transliteration: "A'udhu billahi minash-shaytanir-rajim",
+    arabic: 'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ',
+    transliteration: "A'udhu billahi minash-shaytan",
     translation: {
-      en: 'I seek refuge in Allah from the accursed Shaytan.',
-      bn: 'আমি অভিশপ্ত শয়তান থেকে আল্লাহর কাছে আশ্রয় চাইছি।',
+      en: 'I seek refuge in Allah from Shaytan.',
+      bn: 'আমি শয়তান থেকে আল্লাহর কাছে আশ্রয় চাইছি।',
     },
     arabicNote: 'أخبر النبي ﷺ أن من قالها عند الغضب سكن غضبه، لأن الغضب من نزغ الشيطان.',
     reference: { text: 'Sahih al-Bukhari', url: 'https://sunnah.com/bukhari:3282', grade: 'Ṣaḥīḥ' },
@@ -134,8 +133,8 @@ export const DUAS: DuaEntry[] = [
   {
     id: 'leaving-home',
     situation: { en: 'Leaving the Home', bn: 'ঘর থেকে বের হওয়া', ar: 'الخروج من المنزل' },
-    arabic: 'بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',
-    transliteration: "Bismillah, tawakkaltu 'alallah, wa la hawla wa la quwwata illa billah",
+    arabic: 'بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',
+    transliteration: "Bismillah, tawakkaltu 'alallah, la hawla wa la quwwata illa billah",
     translation: {
       en: 'In the name of Allah, I place my trust in Allah, and there is no power or might except with Allah.',
       bn: 'আল্লাহর নামে, আমি আল্লাহর উপর ভরসা করলাম, আর আল্লাহ ছাড়া কোনো শক্তি-সামর্থ্য নেই।',
@@ -158,23 +157,22 @@ export const DUAS: DuaEntry[] = [
   {
     id: 'rain',
     situation: { en: 'Rain', bn: 'বৃষ্টি', ar: 'المطر' },
-    arabic: 'اللَّهُمَّ صَيِّبًا نَافِعًا',
-    transliteration: "Allahumma sayyiban nafi'an",
+    arabic: 'صَيِّبًا نَافِعًا',
+    transliteration: "Sayyiban nafi'an",
     translation: {
-      en: 'O Allah, (make it) a beneficial rain cloud.',
-      bn: 'হে আল্লাহ, এটাকে উপকারী বৃষ্টি বানিয়ে দাও।',
+      en: '(Make it) a beneficial rain cloud.',
+      bn: 'এটাকে উপকারী বৃষ্টি বানিয়ে দাও।',
     },
-    arabicNote:
-      'كان النبي ﷺ إذا رأى المطر قال هذا الدعاء، لأن وقت نزول المطر من أوقات إجابة الدعاء.',
+    arabicNote: 'كان النبي ﷺ إذا رأى المطر قال هذا الدعاء.',
     reference: { text: 'Sahih al-Bukhari', url: 'https://sunnah.com/bukhari:1032', grade: 'Ṣaḥīḥ' },
   },
   {
     id: 'forgiveness',
     situation: { en: 'Seeking Forgiveness', bn: 'ক্ষমা প্রার্থনা', ar: 'الاستغفار' },
     arabic:
-      'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',
+      'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',
     transliteration:
-      "Allahumma anta Rabbi la ilaha illa anta, khalaqtani wa ana 'abduka, wa ana 'ala 'ahdika wa wa'dika mastata'tu, a'udhu bika min sharri ma sana'tu, abu'u laka bini'matika 'alayya, wa abu'u bidhanbi faghfir li fa'innahu la yaghfirudh-dhunuba illa anta",
+      "Allahumma anta Rabbi la ilaha illa anta, khalaqtani wa ana 'abduka, wa ana 'ala 'ahdika wa wa'dika mastata'tu, a'udhu bika min sharri ma sana'tu, abu'u laka bini'matika 'alayya, wa abu'u laka bidhanbi faghfir li fa'innahu la yaghfirudh-dhunuba illa anta",
     translation: {
       en: 'O Allah, You are my Lord, there is no god but You. You created me and I am Your servant, and I hold to Your covenant and promise as best I can. I seek refuge in You from the evil of what I have done. I acknowledge Your favor upon me, and I acknowledge my sin, so forgive me — for none forgives sins except You.',
       bn: 'হে আল্লাহ, তুমিই আমার রব, তুমি ছাড়া কোনো সত্য ইলাহ নেই। তুমি আমাকে সৃষ্টি করেছ, আর আমি তোমার বান্দা, আমি যথাসাধ্য তোমার প্রতিশ্রুতি ও ওয়াদার উপর আছি। আমি আমার কৃতকর্মের অনিষ্ট থেকে তোমার কাছে আশ্রয় চাই। আমি তোমার নিয়ামতের কথা স্বীকার করছি, আর আমার পাপের কথাও স্বীকার করছি, তাই আমাকে ক্ষমা করে দাও, কারণ তুমি ছাড়া কেউ পাপ ক্ষমা করতে পারে না।',
@@ -227,11 +225,11 @@ export const DUAS: DuaEntry[] = [
   {
     id: 'after-eating',
     situation: { en: 'After Eating', bn: 'খাবার পরে', ar: 'بعد الطعام' },
-    arabic: 'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ',
+    arabic: 'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا الطَّعَامَ وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ',
     transliteration:
-      "Alhamdu lillahil-ladhi at'amani hadha wa razaqanihi min ghayri hawlin minni wa la quwwah",
+      "Alhamdu lillahil-ladhi at'amani hadhat-ta'ama wa razaqanihi min ghayri hawlin minni wa la quwwah",
     translation: {
-      en: 'All praise is for Allah who fed me this and provided it for me, without any might or power on my part.',
+      en: 'All praise is for Allah who fed me this food and provided it for me, without any might or power on my part.',
       bn: 'সমস্ত প্রশংসা আল্লাহর জন্য, যিনি আমাকে এই খাবার খাওয়ালেন এবং আমার কোনো শক্তি-সামর্থ্য ছাড়াই আমাকে এটা দান করলেন।',
     },
     arabicNote: 'من قال هذا الدعاء بعد الطعام غُفر له ما تقدم من ذنبه، كما ورد في الحديث.',

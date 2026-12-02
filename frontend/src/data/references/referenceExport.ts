@@ -3,8 +3,30 @@
 // /references.json (which the native app reads instead of hunting for the
 // same sources again).
 import { DESK_CHECK, REFERENCES, type ReferenceEntry } from './registry.js';
+import { API_CHECK, API_CHECKED } from './apiCheck.js';
 import { REF_PAGES, type RefPlace } from './pages.js';
 import usageJson from './usage.generated.json';
+
+/** The public web repository: reference checks are opened as issues here. */
+const REPO_URL = 'https://github.com/isttiiak/bustandeen-web-app';
+
+/** A new GitHub issue for one reference, with the form's fields filled in
+ * (GitHub issue forms take a field's id as a query parameter). */
+export function githubCheckUrl(r: Pick<ReferenceEntry, 'id' | 'citation' | 'url'>): string {
+  const q = new URLSearchParams({
+    template: 'reference-check.yml',
+    title: `Reference check: ${r.citation}`,
+    'ref-id': r.id,
+    citation: r.citation,
+  });
+  if (r.url) q.set('link', r.url);
+  return `${REPO_URL}/issues/new?${q.toString()}`;
+}
+
+/** The site's feedback form, about one reference (no account needed). */
+export function feedbackCheckPath(id: string): string {
+  return `/feedback?topic=reference&about=${encodeURIComponent(id)}`;
+}
 
 export type ManualStatus = 'source-verified' | 'scholar-confirmed' | 'needs-correction';
 
@@ -24,6 +46,8 @@ export interface MappedReference extends ReferenceEntry {
   codeNotes: number;
   /** Source files that cite it (for the admin checklist and the native app). */
   files: string[];
+  /** Date of the sunnah.com API check, when it covered this reference. */
+  apiCheck?: string;
   manual?: ManualCheck;
 }
 
@@ -44,10 +68,19 @@ export function mappedReferences(
       places: (u?.places ?? []).filter((p) => p.page in REF_PAGES),
       codeNotes: u?.codeNotes ?? 0,
       files: u?.files ?? [],
+      ...(API_CHECKED.has(r.id) ? { apiCheck: API_CHECK.date } : {}),
       ...(m ? { manual: m } : {}),
     };
   });
 }
+
+/** How anyone can help check a reference (also in the README). */
+export const CONTRIBUTE = {
+  githubIssueForm: `${REPO_URL}/issues/new?template=reference-check.yml`,
+  feedbackForm: 'https://bustandeen.com/feedback?topic=reference',
+  credit:
+    'An accepted check is marked "Checked at the source" with the GitHub username of the person who checked it, if they agreed to be named.',
+} as const;
 
 /** The /references.json document: the registry and where each reference is
  * used. Manual checks change without a deploy, so they are not in this file:
@@ -56,8 +89,10 @@ export function mappedReferences(
 export function referencesDocument(usage: Usage = USAGE) {
   return {
     about:
-      'Bustandeen reference map: every Quran, hadith, scholarly, fiqh and data source the app cites, what it is used for, where it appears, and how it was desk-checked. Desk checks are not a scholar’s review. Manual checks (a person at the source, or a scholar) are live at manualChecksUrl.',
+      'Bustandeen reference map: every Quran, hadith, scholarly, fiqh and data source the app cites, what it is used for, where it appears, and how it was desk-checked (hadith: also against the sunnah.com API, see apiCheck). Desk checks are not a scholar’s review. Manual checks (a person at the source, or a scholar) are live at manualChecksUrl.',
     deskCheck: DESK_CHECK,
+    apiCheck: API_CHECK,
+    contribute: CONTRIBUTE,
     manualChecksUrl: 'https://bustandeen.com/api/references/checks',
     pages: REF_PAGES,
     references: mappedReferences({}, usage).map(({ manual: _manual, ...r }) => r),

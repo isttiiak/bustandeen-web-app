@@ -77,9 +77,9 @@ const ENTRIES: Record<DaifTopic, DaifEntry> = {
     verdict: 'Ḍaʿīf.',
     verdictBn: 'যঈফ।',
     practice:
-      'Bustandeen shows it because it is so widely quoted that silence would be more confusing than disclosure, but always beside an authentic alternative. Ramadan\'s established virtue needs no weak support: "When Ramadan begins, the gates of Paradise are opened…" (Ṣaḥīḥ al-Bukhārī 1899).',
+      'Bustandeen shows it because it is so widely quoted that silence would be more confusing than disclosure, but always beside an authentic alternative. Ramadan\'s established virtue needs no weak support: "When Ramadan begins, the gates of Paradise are opened…" (Ṣaḥīḥ al-Bukhārī 1898).',
     practiceBn:
-      'Bustandeen এটি দেখায় কারণ এটি এত ব্যাপকভাবে উদ্ধৃত হয় যে চুপ থাকার চেয়ে প্রকাশ করাই বেশি স্পষ্ট, তবে সবসময় একটি সহীহ বিকল্পের পাশে। রমজানের প্রতিষ্ঠিত ফযীলতের জন্য কোনো দুর্বল সমর্থনের প্রয়োজন নেই: "রমজান শুরু হলে জান্নাতের দরজাগুলো খুলে দেওয়া হয়…" (সহীহ বুখারী ১৮৯৯)।',
+      'Bustandeen এটি দেখায় কারণ এটি এত ব্যাপকভাবে উদ্ধৃত হয় যে চুপ থাকার চেয়ে প্রকাশ করাই বেশি স্পষ্ট, তবে সবসময় একটি সহীহ বিকল্পের পাশে। রমজানের প্রতিষ্ঠিত ফযীলতের জন্য কোনো দুর্বল সমর্থনের প্রয়োজন নেই: "রমজান শুরু হলে জান্নাতের দরজাগুলো খুলে দেওয়া হয়…" (সহীহ বুখারী ১৮৯৮)।',
   },
   'waqiah-poverty': {
     id: 'waqiah-poverty',

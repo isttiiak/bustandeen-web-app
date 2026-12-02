@@ -115,7 +115,7 @@ const SALAT_RECITATIONS: SalatRecitation[] = [
     label: 'Al-Mulk',
     surah: 67,
     emoji: '🌙',
-    note: 'Recited each night before sleeping — it pleads for the one who reads it.',
+    note: 'Thirty verses that intercede for their reciter until he is forgiven.',
     source: 'Jāmiʿ at-Tirmidhī 2891',
     sourceUrl: 'https://sunnah.com/tirmidhi:2891',
     grade: 'Ḥasan',

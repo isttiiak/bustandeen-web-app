@@ -453,7 +453,7 @@
               <p class="text-white/70 text-[11px] leading-relaxed">
                ""Whoever prays Fajr in congregation, sits remembering Allah until sunrise, then prays two rak'ahs — reward like Ḥajj and 'Umrah, complete, complete, complete.""
               <p class="text-white/60 text-[11px] italic">
-               "Tirmidhī 586"
+               "Tirmidhī 586 (ḥasan, al-Albānī; ḍaʿīf, Darussalam)"
               <a class="text-brand-info/80 text-[11px] underline hover:text-brand-info" href="https://sunnah.com/tirmidhi:586" rel="noopener noreferrer" target="_blank">
                <svg aria-hidden="true" class="inline w-3.5 h-3.5 mr-1 -mt-0.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">

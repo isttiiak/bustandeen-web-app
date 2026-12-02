@@ -142,7 +142,7 @@ export const VOLUNTARY_META: VoluntaryMeta[] = [
     virtue:
       'Three days each month — with every good deed multiplied by ten, it equals fasting the whole year.',
     ref: {
-      text: '"Fast three days of every month — the 13th, 14th, and 15th."',
+      text: '"The Messenger of Allah ﷺ used to command us to fast the white days: the thirteenth, fourteenth and fifteenth."',
       source: 'Sunan Abī Dāwūd 2449',
       url: 'https://sunnah.com/abudawud:2449',
       grade: 'Ṣaḥīḥ',
@@ -323,7 +323,7 @@ export const PROHIBITED_INFO: ProhibitionInfo[] = [
       {
         text: '"The days of Tashrīq are days of eating, drinking and remembrance of Allah."',
         source: 'Ṣaḥīḥ Muslim 1141',
-        url: 'https://sunnah.com/muslim:1141a',
+        url: 'https://sunnah.com/muslim:1141b',
         grade: 'Ṣaḥīḥ',
       },
     ],

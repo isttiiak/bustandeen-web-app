@@ -123,7 +123,7 @@ export function buildTimeline(
       ),
       hadith: t(
         'prayerTimes.ishraqDuhaHadith',
-        '"Whoever prays Fajr in congregation, then sits remembering Allah until the sun rises, then prays two rak\'ahs — he will have a reward like that of Hajj and \'Umrah, complete, complete, complete." · Tirmidhi 586 (ḥasan, al-Albānī); Duha: "The Prophet ﷺ used to pray Duha four rak\'ahs and would add more as Allah willed." · Sahih Muslim 719'
+        '"Whoever prays Fajr in congregation, then sits remembering Allah until the sun rises, then prays two rak\'ahs — he will have a reward like that of Hajj and \'Umrah, complete, complete, complete." · Tirmidhi 586 (ḥasan, al-Albānī; ḍaʿīf, Darussalam); Duha: "The Prophet ﷺ used to pray Duha four rak\'ahs and would add more as Allah willed." · Sahih Muslim 719; Abu Hurayrah (RA): "My close friend advised me to pray two rak\'ahs of Duha and not to sleep before praying Witr." · Sahih al-Bukhari 1981'
       ),
       hadithUrl: 'https://sunnah.com/tirmidhi:586',
       glyph: 'ishraq',
@@ -177,7 +177,7 @@ export function buildTimeline(
       label: t('prayerTimes.forbiddenSunset', 'Forbidden: At Sunset'),
       note: t(
         'prayerTimes.forbiddenSunsetNote',
-        'Prayer is forbidden during the ~17 minutes the sun visibly sets (turns yellow and descends to the horizon). This is the "time of sunset" mentioned in the hadith. Nafl is allowed between Asr and this window. Obligatory (qada) make-up prayers are permitted. Maghrib begins shortly after sunset.'
+        'Prayer is forbidden during the ~17 minutes the sun visibly sets (turns yellow and descends to the horizon). This is the "time of sunset" mentioned in the hadith. Nafl is allowed between Asr and this window (Abū Dāwūd 1274). Obligatory (qada) make-up prayers are permitted. Maghrib begins shortly after sunset.'
       ),
       hadith: t(
         'prayerTimes.forbiddenSunsetHadith',
@@ -221,7 +221,7 @@ export function buildTimeline(
       ),
       hadith: t(
         'prayerTimes.awwabinHadith',
-        '"Whoever prays six rak\'ahs after Maghrib without speaking anything bad between them, those six rak\'ahs will be counted for him as equivalent to twelve years of worship." · Sunan Ibn Majah 1167 (very weak: ḍaʿīf jiddan, al-Albānī); Abu Hurayrah (RA): "My close friend advised me to pray two rak\'ahs of Duha and not to sleep before praying Witr." · Sahih al-Bukhari 1981'
+        '"Whoever prays six rak\'ahs after Maghrib without speaking anything bad between them, those six rak\'ahs will be counted for him as equivalent to twelve years of worship." · Sunan Ibn Majah 1167 (very weak: ḍaʿīf jiddan, al-Albānī)'
       ),
       hadithUrl: 'https://sunnah.com/ibnmajah:1167',
       glyph: 'awwabin',

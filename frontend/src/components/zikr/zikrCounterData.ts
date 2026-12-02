@@ -138,7 +138,7 @@ export const DHIKR_HADITHS: Record<
   'SubhanAllah wa bihamdihi': {
     textKey: 'zikr.hadith.subhanallahWaBihamdihi',
     textFallback:
-      '"Whoever says \'SubhanAllahi wa bihamdihi\' 100 times, his sins will be forgiven even if they were as much as the foam of the sea."',
+      '"Whoever says \'SubhanAllahi wa bihamdihi\' 100 times a day, his sins will be forgiven even if they were as much as the foam of the sea."',
     source: 'Ṣaḥīḥ al-Bukhārī 6405',
     url: 'https://sunnah.com/bukhari:6405',
     grade: 'Ṣaḥīḥ',

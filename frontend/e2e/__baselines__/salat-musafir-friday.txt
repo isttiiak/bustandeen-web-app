@@ -316,7 +316,7 @@
          <div class="px-3 py-1.5 border-t border-brand-info/15 bg-brand-info/5 text-[11px] sm:text-xs text-brand-info flex items-center gap-1.5">
           <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
            <path d="<587:fc8297e1>" stroke-linecap="round" stroke-linejoin="round">
-          "Travelling: Ẓuhr instead of Jumu'ah (Muslim 1218a)"
+          "Travelling: Ẓuhr instead of Jumu'ah (Muslim 1218a; Bukhārī 45)"
          <button aria-expanded="false" class="w-full flex items-center justify-center gap-1.5 py-1.5 border-t border-brand-border/50 text-white/50 hover:text-white text-xs transition-colors">
           <span class="inline-flex items-center gap-1">
            "Details"

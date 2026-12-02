@@ -1,13 +1,22 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowDownTrayIcon, BookOpenIcon, MagnifyingGlassIcon } from '@heroicons/react/24/outline';
+import {
+  ArrowDownTrayIcon,
+  BookOpenIcon,
+  ChatBubbleLeftEllipsisIcon,
+  CodeBracketIcon,
+  MagnifyingGlassIcon,
+  UserGroupIcon,
+} from '@heroicons/react/24/outline';
+import { Link } from 'react-router';
 import AnimatedBackground from '../components/AnimatedBackground.js';
 import Seo from '../components/Seo.js';
 import ReportReference from '../components/ReportReference.js';
 import ReferenceCard, { KIND_KEYS } from '../components/references/ReferenceCard.js';
 import { BTN_SECONDARY, CARD, OPTION_OFF, OPTION_ON, TILE } from '../components/bustanStyles.js';
 import { DESK_CHECK, type RefKind } from '../data/references/registry.js';
-import { mappedReferences } from '../data/references/referenceExport.js';
+import { API_CHECK } from '../data/references/apiCheck.js';
+import { CONTRIBUTE, mappedReferences } from '../data/references/referenceExport.js';
 import { useReferenceChecks } from '../hooks/useReferenceChecks.js';
 import { REF_PAGES } from '../data/references/pages.js';
 
@@ -130,6 +139,15 @@ export default function References() {
             </p>
             <p>
               <span className="text-white font-semibold">
+                {t('references.apiLabel', 'sunnah.com API check')} ({API_CHECK.date}):
+              </span>{' '}
+              {t(
+                'references.apiText',
+                'every hadith from the six books, Ḥiṣn al-Muslim and at-Targhīb was looked up again through the official sunnah.com API, and its English, Arabic and grades (with who graded them) were read beside what the app shows and what it uses the hadith for. Mistakes were fixed; what still needs a source or a scholar is marked "Desk check incomplete" with a note. Bangla wording was not part of this check.'
+              )}
+            </p>
+            <p>
+              <span className="text-white font-semibold">
                 {t('references.manualLabel', 'Manual check')}:
               </span>{' '}
               {t(
@@ -147,6 +165,69 @@ export default function References() {
               <ArrowDownTrayIcon className="w-4 h-4" aria-hidden="true" />
               {t('references.download', 'Download as JSON')}
             </a>
+          </section>
+
+          <section
+            className={`${CARD} p-5 space-y-3 text-sm text-white/80 leading-relaxed`}
+            aria-labelledby="ref-help-title"
+          >
+            <h2
+              id="ref-help-title"
+              className="font-display text-white font-bold text-base flex items-center gap-2"
+            >
+              <UserGroupIcon className="w-5 h-5 text-brand-gold shrink-0" aria-hidden="true" />
+              {t('references.help.title', 'Help us check the references')}
+            </h2>
+            <p>
+              {t(
+                'references.help.intro',
+                'Bustandeen is open source, and so is this list. Anyone can check a reference: you do not need to be a scholar to see whether a number, a wording or a grade matches its source.'
+              )}
+            </p>
+            <ol className="list-decimal ps-5 space-y-1">
+              <li>
+                {t(
+                  'references.help.step1',
+                  'Pick a reference below. "Desk check incomplete" and "Manual check: not yet" are good places to start.'
+                )}
+              </li>
+              <li>
+                {t(
+                  'references.help.step2',
+                  'Open its source (the link on the card) and compare the number, the wording and the grade with what the app shows.'
+                )}
+              </li>
+              <li>
+                {t(
+                  'references.help.step3',
+                  'Tell us what you found, even if everything matches: on GitHub, or through the feedback form if you have no GitHub account.'
+                )}
+              </li>
+            </ol>
+            <p className="text-white/70 text-xs">
+              {t(
+                'references.help.credit',
+                'When a check is accepted, the reference is marked "Checked at the source" with your GitHub username, if you agree to be named. Corrections are made by a person, one by one, and religious wording is only changed from the source itself.'
+              )}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <a
+                href={CONTRIBUTE.githubIssueForm}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${BTN_SECONDARY} !text-xs min-h-[44px]`}
+              >
+                <CodeBracketIcon className="w-4 h-4" aria-hidden="true" />
+                {t('references.help.githubButton', 'Open a check on GitHub')}
+              </a>
+              <Link
+                to="/feedback?topic=reference"
+                className={`${BTN_SECONDARY} !text-xs min-h-[44px]`}
+              >
+                <ChatBubbleLeftEllipsisIcon className="w-4 h-4" aria-hidden="true" />
+                {t('references.help.feedbackButton', 'Use the feedback form')}
+              </Link>
+            </div>
           </section>
 
           <div className="space-y-3">

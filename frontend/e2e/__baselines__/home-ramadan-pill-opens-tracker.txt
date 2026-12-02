@@ -94,8 +94,8 @@
         <p class="text-white/85 text-sm pt-2 leading-relaxed max-w-md mx-auto">
          "The gates open for you"
          <br>
-         <a class="inline-block mt-1 text-brand-gold text-[11px] underline underline-offset-2" href="https://sunnah.com/bukhari:1899" rel="noreferrer" target="_blank">
-          "Ṣaḥīḥ al-Bukhārī 1899"
+         <a class="inline-block mt-1 text-brand-gold text-[11px] underline underline-offset-2" href="https://sunnah.com/muslim:1079a" rel="noreferrer" target="_blank">
+          "Ṣaḥīḥ Muslim 1079a"
        <section class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-5 space-y-3" data-testid="ramadan-sheet-card">
         <h2 class="font-display text-white font-bold text-base flex items-center gap-2">
          <svg aria-hidden="true" class="w-5 h-5 text-brand-gold" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
@@ -188,8 +188,8 @@
           <span>
            ""When Ramadan begins, the gates of Paradise are opened, the gates of Hell are closed, and the devils are chained.""
            <br>
-           <a class="inline-block mt-1 text-brand-gold text-[11px] underline underline-offset-2" href="https://sunnah.com/bukhari:1899" rel="noreferrer" target="_blank">
-            "Bukhārī 1899"
+           <a class="inline-block mt-1 text-brand-gold text-[11px] underline underline-offset-2" href="https://sunnah.com/muslim:1079a" rel="noreferrer" target="_blank">
+            "Muslim 1079a"
          <li class="flex gap-2.5 text-sm text-white/80 leading-relaxed">
           <span aria-hidden="true" class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-gold shrink-0">
           <span>

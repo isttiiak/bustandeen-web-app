@@ -291,7 +291,7 @@
             <p class="font-bold text-sm text-red-400">
              "Forbidden: At Sunset"
             <p class="text-white/65 text-xs truncate">
-             "Prayer is forbidden during the ~17 minutes the sun visibly sets (turns yellow and descends to the horizon). This is the "time of sunset" mentioned in the hadith. Nafl is allowed between Asr and this window. Obligatory (qada) make-up prayers are permitted. Maghrib begins shortly after sunset."
+             "Prayer is forbidden during the ~17 minutes the sun visibly sets (turns yellow and descends to the horizon). This is the "time of sunset" mentioned in the hadith. Nafl is allowed between Asr and this window (Abū Dāwūd 1274). Obligatory (qada) make-up prayers are permitted. Maghrib begins shortly after sunset."
           <div class="text-right shrink-0 flex items-center gap-2">
            <div>
             <p class="text-white/80 text-xs tabular-nums">
@@ -352,7 +352,7 @@
           <p class="text-white/85 text-sm leading-relaxed">
            "2–6 voluntary rak'ahs between Maghrib and Isha. Recommended for those who often return (awwab) to Allah with remembrance and repentance."
           <p class="text-white/70 text-xs italic leading-relaxed">
-           ""Whoever prays six rak'ahs after Maghrib without speaking anything bad between them, those six rak'ahs will be counted for him as equivalent to twelve years of worship." · Sunan Ibn Majah 1167 (very weak: ḍaʿīf jiddan, al-Albānī); Abu Hurayrah (RA): "My close friend advised me to pray two rak'ahs of Duha and not to sleep before praying Witr." · Sahih al-Bukhari 1981"
+           ""Whoever prays six rak'ahs after Maghrib without speaking anything bad between them, those six rak'ahs will be counted for him as equivalent to twelve years of worship." · Sunan Ibn Majah 1167 (very weak: ḍaʿīf jiddan, al-Albānī)"
           <a class="inline-flex items-center gap-1 text-xs text-brand-gold underline underline-offset-2" href="https://sunnah.com/ibnmajah:1167" rel="noopener noreferrer" target="_blank">
            <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">
