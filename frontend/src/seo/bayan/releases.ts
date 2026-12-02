@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.199.4',
+    date: '2026-12-02',
+    text: {
+      en: {
+        title: 'Country settings join the shared rules',
+        added: [
+          'Each country’s prayer-time method now sits in the shared home for the website and the coming phone app. Your prayer times are the same as before.',
+        ],
+      },
+      bn: {
+        title: 'দেশভিত্তিক হিসাব এক জায়গায়',
+        added: [
+          'প্রতিটি দেশের নামাজের সময় হিসাবের পদ্ধতি এখন ওয়েবসাইট ও আসন্ন মোবাইল অ্যাপের জন্য একই জায়গায় রাখা হয়েছে। আপনার নামাজের সময় আগের মতোই আছে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.199.3',
     date: '2026-12-02',
     text: {

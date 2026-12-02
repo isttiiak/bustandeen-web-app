@@ -10,7 +10,7 @@ import {
   getPrayerDefaultsSuggestion,
   type AsrMadhab,
 } from '../utils/salatPrefs.js';
-import { countryName } from '../utils/countryDefaults.js';
+import { countryName } from '@bustandeen/core';
 
 /**
  * One-time card for people who were already using prayer times before the

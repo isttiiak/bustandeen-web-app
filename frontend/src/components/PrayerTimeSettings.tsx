@@ -32,7 +32,7 @@ import {
   countryAt,
   regionCountry,
 } from '../utils/salatPrefs.js';
-import { countryName, countryTimeAdjustments } from '../utils/countryDefaults.js';
+import { countryName, countryTimeAdjustments } from '@bustandeen/core';
 
 /**
  * Prayer Times settings: a right-side DRAWER, same shape as SalatSettings.

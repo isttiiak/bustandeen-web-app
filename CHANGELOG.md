@@ -2,6 +2,17 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.199.4 - The country defaults move to the shared rules - 2026-12-02
+
+### Changed (code only)
+
+- `frontend/src/utils/countryDefaults.ts` moved to `packages/core` (0.3.0), code unchanged: each country's method and Asr school, its national calibration, and time zone to country. The app and the static pages import it from `@bustandeen/core`.
+- The reference scan reads `packages/core/src` too, so a source cited by a moved rule keeps its place in the reference map.
+
+### Tests
+
+- Every answer of v5.199.2 is recorded from before the move: 53 countries, 11 calibrations, 114 time zones, every two-letter code with every method. The official-timetable tests stay on the website, since they also test its prayer times.
+
 ## v5.199.3 - websocket-driver security update - 2026-12-02
 
 ### Security

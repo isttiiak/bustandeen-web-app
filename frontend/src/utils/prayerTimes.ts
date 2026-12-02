@@ -5,7 +5,7 @@ import {
   countryTimeAdjustments,
   sehriEnd,
   type TimeAdjustments,
-} from './countryDefaults.js';
+} from '@bustandeen/core';
 import i18n from '../i18n.js';
 import { addDaysYmd, foreignPlaceZone, placeYmd } from './placeClock.js';
 
@@ -14,7 +14,7 @@ export type PrayerKey = 'fajr' | 'sunrise' | 'dhuhr' | 'asr' | 'maghrib' | 'isha
 export interface PrayerTimesResult {
   fajr: Date;
   /** When sehri ends: Fajr, or a few minutes before it where the country's
-   * timetable says so (Bangladesh: 3 min, utils/countryDefaults.ts). */
+   * timetable says so (Bangladesh: 3 min, packages/core/src/countryDefaults.ts). */
   sehri: Date;
   sunrise: Date;
   dhuhr: Date;

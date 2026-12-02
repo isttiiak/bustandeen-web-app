@@ -1,0 +1,399 @@
+{
+  "defaults": {
+    "BD": {
+      "method": "Karachi",
+      "asr": "hanafi"
+    },
+    "PK": {
+      "method": "Karachi",
+      "asr": "hanafi"
+    },
+    "IN": {
+      "method": "Karachi",
+      "asr": "hanafi"
+    },
+    "AF": {
+      "method": "Karachi",
+      "asr": "hanafi"
+    },
+    "SA": {
+      "method": "UmmAlQura",
+      "asr": "standard"
+    },
+    "YE": {
+      "method": "UmmAlQura",
+      "asr": "standard"
+    },
+    "OM": {
+      "method": "UmmAlQura",
+      "asr": "standard"
+    },
+    "BH": {
+      "method": "UmmAlQura",
+      "asr": "standard"
+    },
+    "AE": {
+      "method": "Dubai",
+      "asr": "standard"
+    },
+    "KW": {
+      "method": "Kuwait",
+      "asr": "standard"
+    },
+    "QA": {
+      "method": "Qatar",
+      "asr": "standard"
+    },
+    "EG": {
+      "method": "Egyptian",
+      "asr": "standard"
+    },
+    "SD": {
+      "method": "Egyptian",
+      "asr": "standard"
+    },
+    "LY": {
+      "method": "Egyptian",
+      "asr": "standard"
+    },
+    "SY": {
+      "method": "Egyptian",
+      "asr": "standard"
+    },
+    "IQ": {
+      "method": "Egyptian",
+      "asr": "standard"
+    },
+    "LB": {
+      "method": "Egyptian",
+      "asr": "standard"
+    },
+    "JO": {
+      "method": "Egyptian",
+      "asr": "standard"
+    },
+    "PS": {
+      "method": "Egyptian",
+      "asr": "standard"
+    },
+    "TR": {
+      "method": "Turkey",
+      "asr": "standard"
+    },
+    "MY": {
+      "method": "Singapore",
+      "asr": "standard"
+    },
+    "SG": {
+      "method": "Singapore",
+      "asr": "standard"
+    },
+    "BN": {
+      "method": "Singapore",
+      "asr": "standard"
+    },
+    "ID": {
+      "method": "Singapore",
+      "asr": "standard"
+    },
+    "US": {
+      "method": "NorthAmerica",
+      "asr": "standard"
+    },
+    "CA": {
+      "method": "NorthAmerica",
+      "asr": "standard"
+    },
+    "GB": {
+      "method": "MoonsightingCommittee",
+      "asr": "standard"
+    },
+    "IE": {
+      "method": "MoonsightingCommittee",
+      "asr": "standard"
+    },
+    "FR": {
+      "method": "MuslimWorldLeague",
+      "asr": "standard"
+    },
+    "DE": {
+      "method": "MuslimWorldLeague",
+      "asr": "standard"
+    },
+    "NL": {
+      "method": "MuslimWorldLeague",
+      "asr": "standard"
+    },
+    "BE": {
+      "method": "MuslimWorldLeague",
+      "asr": "standard"
+    },
+    "ES": {
+      "method": "MuslimWorldLeague",
+      "asr": "standard"
+    },
+    "IT": {
+      "method": "MuslimWorldLeague",
+      "asr": "standard"
+    },
+    "SE": {
+      "method": "MuslimWorldLeague",
+      "asr": "standard"
+    },
+    "NO": {
+      "method": "MuslimWorldLeague",
+      "asr": "standard"
+    },
+    "DK": {
+      "method": "MuslimWorldLeague",
+      "asr": "standard"
+    },
+    "AT": {
+      "method": "MuslimWorldLeague",
+      "asr": "standard"
+    },
+    "CH": {
+      "method": "MuslimWorldLeague",
+      "asr": "standard"
+    },
+    "FI": {
+      "method": "MuslimWorldLeague",
+      "asr": "standard"
+    },
+    "IR": {
+      "method": "Tehran",
+      "asr": "standard"
+    },
+    "UZ": {
+      "method": "MuslimWorldLeague",
+      "asr": "hanafi"
+    },
+    "KZ": {
+      "method": "MuslimWorldLeague",
+      "asr": "hanafi"
+    },
+    "TJ": {
+      "method": "MuslimWorldLeague",
+      "asr": "hanafi"
+    },
+    "KG": {
+      "method": "MuslimWorldLeague",
+      "asr": "hanafi"
+    },
+    "TM": {
+      "method": "MuslimWorldLeague",
+      "asr": "hanafi"
+    },
+    "MA": {
+      "method": "MuslimWorldLeague",
+      "asr": "standard"
+    },
+    "DZ": {
+      "method": "MuslimWorldLeague",
+      "asr": "standard"
+    },
+    "TN": {
+      "method": "MuslimWorldLeague",
+      "asr": "standard"
+    },
+    "NG": {
+      "method": "MuslimWorldLeague",
+      "asr": "standard"
+    },
+    "SN": {
+      "method": "MuslimWorldLeague",
+      "asr": "standard"
+    },
+    "ML": {
+      "method": "MuslimWorldLeague",
+      "asr": "standard"
+    },
+    "NE": {
+      "method": "MuslimWorldLeague",
+      "asr": "standard"
+    }
+  },
+  "adjustments": {
+    "BD": {
+      "sehri": -3,
+      "maghrib": 3,
+      "checkedAgainst": "Islamic Foundation Bangladesh's timetable"
+    },
+    "MY": {
+      "fajrAngle": 18,
+      "fajr": 3,
+      "sehri": -3,
+      "sunrise": -2,
+      "dhuhr": 2,
+      "asr": 3,
+      "maghrib": 3,
+      "isha": 3,
+      "checkedAgainst": "JAKIM's timetable",
+      "methodName": "JAKIM",
+      "pageNote": "JAKIM's timetable also shows imsak, 10 minutes before Subuh, as a caution; the fast itself begins at Subuh."
+    },
+    "TR": {
+      "sehri": -1,
+      "maghrib": 1,
+      "checkedAgainst": "Diyanet's timetable"
+    },
+    "SG": {
+      "sehri": -1,
+      "maghrib": 1,
+      "checkedAgainst": "MUIS's timetable"
+    },
+    "ID": {
+      "maghrib": 2,
+      "checkedAgainst": "Kemenag's timetable",
+      "pageNote": "Kemenag's timetable also shows imsak, 10 minutes before Subuh, as a caution; the fast itself begins at Subuh."
+    },
+    "SA": {
+      "sehri": -1,
+      "maghrib": 2,
+      "checkedAgainst": "the Umm al-Qura calendar"
+    },
+    "QA": {
+      "sehri": -2,
+      "maghrib": 3,
+      "checkedAgainst": "the Ministry of Awqaf's timetable"
+    },
+    "AE": {
+      "sehri": -1,
+      "maghrib": 1,
+      "checkedAgainst": "the timetables of IACAD Dubai and Awqaf"
+    },
+    "EG": {
+      "sehri": -1,
+      "checkedAgainst": "the published Cairo timetable"
+    },
+    "MA": {
+      "fajrAngle": 19,
+      "sehri": -1,
+      "maghrib": 4,
+      "checkedAgainst": "the Ministry of Habous's timetable",
+      "methodName": "Moroccan (Ministry of Habous)"
+    },
+    "GB": {
+      "maghrib": 1,
+      "checkedAgainst": "East London Mosque's timetable",
+      "iftarOnly": true,
+      "pageNote": "Many UK masjids, for example East London Mosque, end suhoor earlier than this: follow your local masjid."
+    }
+  },
+  "zones": {
+    "Asia/Dhaka": "BD",
+    "Asia/Karachi": "PK",
+    "Asia/Kolkata": "IN",
+    "Asia/Calcutta": "IN",
+    "Asia/Kabul": "AF",
+    "Asia/Riyadh": "SA",
+    "Asia/Aden": "YE",
+    "Asia/Muscat": "OM",
+    "Asia/Bahrain": "BH",
+    "Asia/Dubai": "AE",
+    "Asia/Kuwait": "KW",
+    "Asia/Qatar": "QA",
+    "Africa/Cairo": "EG",
+    "Africa/Khartoum": "SD",
+    "Africa/Tripoli": "LY",
+    "Asia/Damascus": "SY",
+    "Asia/Baghdad": "IQ",
+    "Asia/Beirut": "LB",
+    "Asia/Amman": "JO",
+    "Asia/Gaza": "PS",
+    "Asia/Hebron": "PS",
+    "Europe/Istanbul": "TR",
+    "Asia/Istanbul": "TR",
+    "Asia/Kuala_Lumpur": "MY",
+    "Asia/Kuching": "MY",
+    "Asia/Singapore": "SG",
+    "Asia/Brunei": "BN",
+    "Asia/Jakarta": "ID",
+    "Asia/Pontianak": "ID",
+    "Asia/Makassar": "ID",
+    "Asia/Jayapura": "ID",
+    "America/New_York": "US",
+    "America/Chicago": "US",
+    "America/Denver": "US",
+    "America/Phoenix": "US",
+    "America/Los_Angeles": "US",
+    "America/Anchorage": "US",
+    "America/Detroit": "US",
+    "Pacific/Honolulu": "US",
+    "America/Indiana/Indianapolis": "US",
+    "America/Indiana/Knox": "US",
+    "America/Indiana/Marengo": "US",
+    "America/Indiana/Petersburg": "US",
+    "America/Indiana/Tell_City": "US",
+    "America/Indiana/Vincennes": "US",
+    "America/Kentucky/Louisville": "US",
+    "America/Kentucky/Monticello": "US",
+    "America/Menominee": "US",
+    "America/North_Dakota/Beulah": "US",
+    "America/North_Dakota/New_Salem": "US",
+    "America/Boise": "US",
+    "America/Juneau": "US",
+    "America/Sitka": "US",
+    "America/Yakutat": "US",
+    "America/Nome": "US",
+    "America/Adak": "US",
+    "America/Toronto": "CA",
+    "America/Vancouver": "CA",
+    "America/Edmonton": "CA",
+    "America/Winnipeg": "CA",
+    "America/Halifax": "CA",
+    "America/Regina": "CA",
+    "America/St_Johns": "CA",
+    "America/Moncton": "CA",
+    "America/Glace_Bay": "CA",
+    "America/Goose_Bay": "CA",
+    "America/Blanc-Sablon": "CA",
+    "America/Atikokan": "CA",
+    "America/Iqaluit": "CA",
+    "America/Rankin_Inlet": "CA",
+    "America/Cambridge_Bay": "CA",
+    "America/Inuvik": "CA",
+    "America/Swift_Current": "CA",
+    "America/Creston": "CA",
+    "America/Dawson_Creek": "CA",
+    "America/Fort_Nelson": "CA",
+    "America/Whitehorse": "CA",
+    "America/Dawson": "CA",
+    "Europe/London": "GB",
+    "Europe/Dublin": "IE",
+    "Europe/Paris": "FR",
+    "Europe/Berlin": "DE",
+    "Europe/Amsterdam": "NL",
+    "Europe/Brussels": "BE",
+    "Europe/Madrid": "ES",
+    "Atlantic/Canary": "ES",
+    "Africa/Ceuta": "ES",
+    "Europe/Rome": "IT",
+    "Europe/Stockholm": "SE",
+    "Europe/Oslo": "NO",
+    "Europe/Copenhagen": "DK",
+    "Europe/Vienna": "AT",
+    "Europe/Zurich": "CH",
+    "Europe/Helsinki": "FI",
+    "Asia/Tehran": "IR",
+    "Asia/Tashkent": "UZ",
+    "Asia/Samarkand": "UZ",
+    "Asia/Almaty": "KZ",
+    "Asia/Qostanay": "KZ",
+    "Asia/Qyzylorda": "KZ",
+    "Asia/Aqtobe": "KZ",
+    "Asia/Aqtau": "KZ",
+    "Asia/Atyrau": "KZ",
+    "Asia/Oral": "KZ",
+    "Asia/Dushanbe": "TJ",
+    "Asia/Bishkek": "KG",
+    "Asia/Ashgabat": "TM",
+    "Africa/Casablanca": "MA",
+    "Africa/Algiers": "DZ",
+    "Africa/Tunis": "TN",
+    "Africa/Lagos": "NG",
+    "Africa/Dakar": "SN",
+    "Africa/Bamako": "ML",
+    "Africa/Niamey": "NE"
+  }
+}

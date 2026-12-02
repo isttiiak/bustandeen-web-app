@@ -13,7 +13,7 @@ import { getHijriOffsetSource } from './islamicCalendar.js';
 import { calcPrayerTimesForDay } from './prayerTimes.js';
 import { addDaysYmd, placeZone, type SavedPlace } from './placeClock.js';
 import { countryAt, getCalcMethod, type CalculationMethodId } from './salatPrefs.js';
-import { countryTimeAdjustments, type TimeAdjustments } from './countryDefaults.js';
+import { countryTimeAdjustments, type TimeAdjustments } from '@bustandeen/core';
 import type { RamadanWindow } from './ramadan.js';
 
 export interface RamadanSheetRow {

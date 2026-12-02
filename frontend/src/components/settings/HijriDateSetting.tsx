@@ -5,7 +5,7 @@ import { OPTION_OFF, OPTION_ON } from '../bustanStyles.js';
 import { useMoonSightingRecords } from '../../hooks/useMoonSighting.js';
 import { useUpdateProfile } from '../../hooks/useUserProfile.js';
 import { useAuthStore } from '../../store/useAuthStore.js';
-import { countryName } from '../../utils/countryDefaults.js';
+import { countryName } from '@bustandeen/core';
 import { formatLocaleDate } from '../../utils/localeDate.js';
 import { getTrackingDay } from '../../utils/trackingDay.js';
 import {

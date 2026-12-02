@@ -12,7 +12,7 @@ import {
   setAsrMadhab,
   setCalcMethod,
 } from './salatPrefs.js';
-import { countryFromTimeZone, prayerDefaultsForCountry } from './countryDefaults.js';
+import { countryFromTimeZone, prayerDefaultsForCountry } from '@bustandeen/core';
 import { loadZoneLookup, resetZoneLookupForTests } from './placeClock.js';
 
 // Audit T1.9 / FIQH-01. The rule this protects: country defaults apply to

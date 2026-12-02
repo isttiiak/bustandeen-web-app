@@ -292,7 +292,7 @@ const FILE_RULES: [RegExp, Rule][] = [
   [/seo\/bayan\//, noItem(r('bayan', 'Credits and How we calculate', 'কৃতজ্ঞতা ও হিসাব পদ্ধতি'))],
   [/src\/sw\.ts$/, r('quranReader', 'Offline cache of translations', 'অনুবাদের অফলাইন ক্যাশ')],
   [
-    /utils\/countryDefaults\.ts$/,
+    /packages\/core\/src\/countryDefaults\.ts$/,
     r('prayerTimes', 'Calculation method by country', 'দেশ অনুযায়ী হিসাব পদ্ধতি'),
   ],
   [/utils\/(quranData|tafsir)\.ts$/, r('quranReader', 'Translations and tafsīr', 'অনুবাদ ও তাফসীর')],
