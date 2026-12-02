@@ -47,8 +47,8 @@ const SADAQAH_VIRTUE_DAYS: SadaqahVirtueDay[] = [
     title: "It's Ramadan: the most generous month",
     desc: 'The Prophet ﷺ was already the most generous of people, and became even more generous every night of Ramadan.',
     reference: {
-      text: '"Allah\'s Messenger ﷺ was the most generous of all people, and he used to reach the peak in generosity in the month of Ramaḍān." · Ṣaḥīḥ al-Bukhārī 1902',
-      url: 'https://sunnah.com/bukhari:1902',
+      text: '"Allah\'s Messenger ﷺ was the most generous of all the people, and he used to reach the peak in generosity in the month of Ramaḍān." · Ṣaḥīḥ al-Bukhārī 6',
+      url: 'https://sunnah.com/bukhari:6',
       grade: 'Ṣaḥīḥ',
     },
   },

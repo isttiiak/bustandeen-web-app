@@ -463,6 +463,18 @@ export const REFERENCES: ReferenceEntry[] = [
     desk: 'verified',
   },
   {
+    id: 'abudawud:1274',
+    kind: 'hadith',
+    citation: 'Sunan Abī Dāwūd 1274',
+    url: 'https://sunnah.com/abudawud:1274',
+    grade: 'Ṣaḥīḥ (al-Albānī)',
+    purpose: 'Forbidden times: no prayer after ʿAṣr except while the sun is still high.',
+    desk: 'verified',
+    deskNote:
+      'sunnah.com API check: added as the source of "nafl is allowed between ʿAṣr and this window". Madhhabs differ on this; a scholar has been asked.',
+    deskDate: '2026-12-02',
+  },
+  {
     id: 'abudawud:1501',
     kind: 'hadith',
     citation: 'Sunan Abī Dāwūd 1501',
@@ -596,6 +608,18 @@ export const REFERENCES: ReferenceEntry[] = [
     desk: 'weak',
   },
   {
+    id: 'bukhari:6',
+    kind: 'hadith',
+    citation: 'Ṣaḥīḥ al-Bukhārī 6',
+    url: 'https://sunnah.com/bukhari:6',
+    grade: 'Ṣaḥīḥ',
+    purpose: 'Sadaqah: the Prophet ﷺ was the most generous of people, and most of all in Ramadan.',
+    desk: 'corrected',
+    deskNote:
+      'sunnah.com API check: the sadaqah screen cited 1902 for this wording; it is the wording of Bukhārī 6, which it now cites.',
+    deskDate: '2026-12-02',
+  },
+  {
     id: 'bukhari:37',
     kind: 'hadith',
     citation: 'Ṣaḥīḥ al-Bukhārī 37',
@@ -604,6 +628,30 @@ export const REFERENCES: ReferenceEntry[] = [
     purpose:
       'Nafl list: Tarāwīḥ, "whoever prays in Ramadan with faith… his past sins are forgiven".',
     desk: 'verified',
+  },
+  {
+    id: 'bukhari:45',
+    kind: 'hadith',
+    citation: 'Ṣaḥīḥ al-Bukhārī 45',
+    url: 'https://sunnah.com/bukhari:45',
+    grade: 'Ṣaḥīḥ',
+    purpose: 'Musafir: the day at ʿArafah was a Friday (ʿUmar, on the revelation of 5:3).',
+    desk: 'verified',
+    deskNote:
+      'sunnah.com API check: added beside Muslim 1218a, which does not say the day was a Friday.',
+    deskDate: '2026-12-02',
+  },
+  {
+    id: 'bukhari:159',
+    kind: 'hadith',
+    citation: 'Ṣaḥīḥ al-Bukhārī 159',
+    url: 'https://sunnah.com/bukhari:159',
+    grade: 'Ṣaḥīḥ',
+    purpose: 'Nafl list: two rakʿahs after wuḍūʾ (ʿUthmān’s wuḍūʾ, then two rakʿahs).',
+    desk: 'verified',
+    deskNote:
+      'sunnah.com API check: added as the source of the "2 rakʿahs after wuḍūʾ" on the nafl list.',
+    deskDate: '2026-12-02',
   },
   {
     id: 'bukhari:248',
@@ -636,7 +684,7 @@ export const REFERENCES: ReferenceEntry[] = [
     purpose: 'Rayhanah: istiḥāḍah ("that is a vein, not menstruation"): prayer resumes.',
     desk: 'unverified',
     deskNote:
-      'sunnah.com API check: open: this hadith does not mention a fresh wuḍūʾ for each prayer, which the Rayhanah screen says; a second source is being checked.',
+      'sunnah.com API check: open: this hadith does not mention a fresh wuḍūʾ for each prayer, which the Rayhanah screen says. Bukhārī 228 has it, reported by Hishām from his father ʿUrwah; a scholar is asked whether those are the Prophet’s ﷺ words before it is cited.',
     deskDate: '2026-12-02',
   },
   {
@@ -689,7 +737,7 @@ export const REFERENCES: ReferenceEntry[] = [
       'Forbidden times: no prayer after the morning prayer till the sun rises, and after ʿAṣr till it sets.',
     desk: 'corrected',
     deskNote:
-      'The sunrise quote cited 581; its wording is 586, so it now cites 586. sunnah.com API check: open: the forbidden-times card also says nafl is allowed between ʿAṣr and sunset, which this hadith does not support; the question is with a scholar.',
+      'The sunrise quote cited 581; its wording is 586, so it now cites 586. sunnah.com API check: the forbidden-times card also says nafl is allowed between ʿAṣr and sunset; that line now cites Abū Dāwūd 1274. Madhhabs differ, so a scholar has been asked.',
     deskDate: '2026-12-02',
   },
   {
@@ -917,7 +965,7 @@ export const REFERENCES: ReferenceEntry[] = [
     purpose: 'Nafl list: two rakʿahs after wuḍūʾ (Bilāl’s footsteps in Paradise).',
     desk: 'unverified',
     deskNote:
-      'sunnah.com API check: open: in this hadith Bilāl says he prayed "as much as was written for me" after wuḍūʾ, not "two rakʿahs"; the nafl list’s wording is being corrected.',
+      'sunnah.com API check: open: in this hadith Bilāl says he prayed "as much as was written for me" after wuḍūʾ, not "two rakʿahs"; the nafl list’s quote is being corrected. The "two rakʿahs" now cite Bukhārī 159.',
     deskDate: '2026-12-02',
   },
   {
@@ -978,18 +1026,6 @@ export const REFERENCES: ReferenceEntry[] = [
     grade: 'Ṣaḥīḥ',
     purpose: 'Ramadan: Laylat al-Qadr and the fast of Ramadan with faith forgive past sins.',
     desk: 'verified',
-  },
-  {
-    id: 'bukhari:1902',
-    kind: 'hadith',
-    citation: 'Ṣaḥīḥ al-Bukhārī 1902',
-    url: 'https://sunnah.com/bukhari:1902',
-    grade: 'Ṣaḥīḥ',
-    purpose: 'Sadaqah: the Prophet ﷺ was most generous in Ramadan.',
-    desk: 'unverified',
-    deskNote:
-      'sunnah.com API check: open: the generosity wording on the sadaqah screen is not this hadith’s; the right number is being checked.',
-    deskDate: '2026-12-02',
   },
   {
     id: 'bukhari:1909',
@@ -1105,6 +1141,9 @@ export const REFERENCES: ReferenceEntry[] = [
     grade: 'Ṣaḥīḥ',
     purpose: 'Fasting & calendar: fasting on the two Eids is forbidden.',
     desk: 'verified',
+    deskNote:
+      'sunnah.com API check: the API keeps this under a merged or lettered number; read there, it matches.',
+    deskDate: '2026-12-02',
   },
   {
     id: 'bukhari:2017',
@@ -1113,9 +1152,22 @@ export const REFERENCES: ReferenceEntry[] = [
     url: 'https://sunnah.com/bukhari:2017',
     grade: 'Ṣaḥīḥ',
     purpose: 'Ramadan: seek Laylat al-Qadr in the odd nights of the last ten.',
-    desk: 'unverified',
+    desk: 'verified',
     deskNote:
-      'sunnah.com API check: the calendar’s use (seek it in the odd nights) matches. Open: the Ramadan analytics quote about the last ten nights is not in this hadith; the right number is being checked.',
+      'sunnah.com API check: matches its use (seek it in the odd nights). The Ramadan analytics quote now cites Bukhārī 2024.',
+    deskDate: '2026-12-02',
+  },
+  {
+    id: 'bukhari:2024',
+    kind: 'hadith',
+    citation: 'Ṣaḥīḥ al-Bukhārī 2024',
+    url: 'https://sunnah.com/bukhari:2024',
+    grade: 'Ṣaḥīḥ',
+    purpose:
+      'Ramadan analytics: in the last ten nights the Prophet ﷺ tightened his waist-wrapper, prayed all night and woke his family.',
+    desk: 'corrected',
+    deskNote:
+      'sunnah.com API check: this quote cited Bukhārī 2017, which does not have it; it is the wording of 2024, which it now cites.',
     deskDate: '2026-12-02',
   },
   {
@@ -1257,6 +1309,9 @@ export const REFERENCES: ReferenceEntry[] = [
     grade: 'Ṣaḥīḥ',
     purpose: 'Rayhanah: no fatigue or pain touches a Muslim but sins are wiped away.',
     desk: 'verified',
+    deskNote:
+      'sunnah.com API check: the API keeps this under a merged or lettered number; read there, it matches.',
+    deskDate: '2026-12-02',
   },
   {
     id: 'bukhari:6306',
@@ -1359,7 +1414,7 @@ export const REFERENCES: ReferenceEntry[] = [
     purpose: 'Zikr and Rayhanah adhkar: two words light on the tongue, heavy on the scale.',
     desk: 'unverified',
     deskNote:
-      'sunnah.com API check: the Rayhanah adhkar now cite this hadith (it has the two phrases in their order). Open: the zikr library item "SubhanAllahil-Azim wa bihamdihi" also cites it, but this hadith has the two phrases separately; the right source is being checked.',
+      'sunnah.com API check: the Rayhanah adhkar now cite this hadith (it has the two phrases in their order). Open: the zikr library item "SubhanAllahil-Azim wa bihamdihi" also cites it, but this hadith has the two phrases separately. The exact phrase is in Tirmidhī 3464 (ḥasan ṣaḥīḥ gharīb per at-Tirmidhī, ḍaʿīf per Darussalam), with a different virtue; how to show it is being decided.',
     deskDate: '2026-12-02',
   },
   {
@@ -1433,7 +1488,7 @@ export const REFERENCES: ReferenceEntry[] = [
     purpose: 'Nafl list: Ṣalāt al-Ḥājah.',
     desk: 'corrected',
     deskNote:
-      'Very weak (al-Albānī). It now carries that label. sunnah.com API check: open: the nafl list adds sending blessings on the Prophet ﷺ, which this narration does not have; the wording is being corrected.',
+      'Very weak (al-Albānī). It now carries that label. sunnah.com API check: sending blessings on the Prophet ﷺ is not in this narration; the nafl list now cites Tirmidhī 479 for that wording, first, with its grade.',
     deskDate: '2026-12-02',
   },
   {
@@ -1484,6 +1539,9 @@ export const REFERENCES: ReferenceEntry[] = [
     grade: 'Ṣaḥīḥ',
     purpose: 'Musafir: wiping over socks, three days for the traveller.',
     desk: 'verified',
+    deskNote:
+      'sunnah.com API check: the API keeps this under a merged or lettered number; read there, it matches.',
+    deskDate: '2026-12-02',
   },
   {
     id: 'muslim:335',
@@ -1838,9 +1896,9 @@ export const REFERENCES: ReferenceEntry[] = [
     grade: 'Ṣaḥīḥ',
     purpose:
       'Musafir: at ʿArafah on a Friday the Prophet ﷺ prayed Ẓuhr and ʿAṣr (travellers pray Ẓuhr, not Jumuʿah).',
-    desk: 'unverified',
+    desk: 'corrected',
     deskNote:
-      'sunnah.com API check: open: this narration does not say the day at ʿArafah was a Friday; a second source is being checked.',
+      'sunnah.com API check: this narration does not say the day at ʿArafah was a Friday; Bukhārī 45, which does, is now cited beside it.',
     deskDate: '2026-12-02',
   },
   {
@@ -2054,6 +2112,19 @@ export const REFERENCES: ReferenceEntry[] = [
     grade: 'Ḥasan (al-Albānī)',
     purpose: 'Sunnah guide: four rakʿahs before ʿAṣr.',
     desk: 'verified',
+  },
+  {
+    id: 'tirmidhi:479',
+    kind: 'hadith',
+    citation: 'Jāmiʿ at-Tirmidhī 479',
+    url: 'https://sunnah.com/tirmidhi:479',
+    grade: 'Ḍaʿīf (Darussalam)',
+    purpose:
+      'Nafl list: Ṣalāt al-Ḥājah, with praising Allah and sending blessings on the Prophet ﷺ.',
+    desk: 'weak',
+    deskNote:
+      'sunnah.com API check: the nafl list’s wording (praise Allah, send blessings on the Prophet ﷺ) is in this narration, not in Ibn Mājah 1384; it is now cited first, with its grade.',
+    deskDate: '2026-12-02',
   },
   {
     id: 'tirmidhi:553',

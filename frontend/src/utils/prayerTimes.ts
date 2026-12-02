@@ -194,7 +194,7 @@ export function getForbiddenWindows(times: PrayerTimesResult): ForbiddenWindow[]
       // This is the "time of sunset" described in the hadith — not the full period from Asr.
       // Reference: "At three times … when it is about to set." — Ṣaḥīḥ Muslim 831
       label: 'Forbidden — At Sunset',
-      note: 'Prayer is forbidden during the ~17 minutes the sun is visibly setting (turning yellow and descending). This is the actual "time of sunset" mentioned in the hadith. You may perform nafl between Asr and this window. Maghrib begins shortly after sunset.',
+      note: 'Prayer is forbidden during the ~17 minutes the sun is visibly setting (turning yellow and descending). This is the actual "time of sunset" mentioned in the hadith. You may perform nafl between Asr and this window (Abū Dāwūd 1274). Maghrib begins shortly after sunset.',
       start: new Date(times.sunset.getTime() - 17 * MIN),
       end: times.sunset,
     },

@@ -4,12 +4,12 @@ All notable changes to Ihsan are documented here. Format is loosely [Keep a Chan
 
 ## v5.200.0 - Hadith references checked against the sunnah.com API, and open to everyone to check - 2026-12-02
 
-Every hadith reference from the six books, Ḥiṣn al-Muslim and at-Targhīb (187 entries) was looked up again through the official sunnah.com API, and its English, Arabic and graders were read beside what the app shows and what it uses the hadith for. Only our ids are kept in the repo; nothing the API returned is stored here.
+Every hadith reference from the six books, Ḥiṣn al-Muslim and at-Targhīb (195 entries, in two requests) was looked up again through the official sunnah.com API, and its English, Arabic and graders were read beside what the app shows and what it uses the hadith for. Only our ids are kept in the repo; nothing the API returned is stored here.
 
 ### Fixed
 
 - **Wording:** the fasting page's white-days line now uses the hadith's wording (Abū Dāwūd 2449, as the calendar); the Fajr sunnah note no longer says "never left even on a journey" (not in Muslim 725); the Mulk note after ʿIshāʾ uses the Quran page's line (Tirmidhī 2891 does not say "before sleeping"); Bukhārī 1981 (Ḍuḥā and Witr) moved from the Awwābīn row to the Ishrāq/Ḍuḥā row; the zikr counter says "100 times a day" (Bukhārī 6405).
-- **Citations:** the twelve rawātib also cite Tirmidhī 415, which lists them (Muslim 728 does not); the Rayhanah adhkar cite Bukhārī 6682, which has the phrases in our order (6406 has them reversed; its registry entry is removed); Musafir links Muslim 684c and 706b, and the Tashrīq line Muslim 1141b, where the quoted words are.
+- **Citations:** the Ramadan analytics last-ten quote cites Bukhārī 2024 (not 2017) and the sadaqah Ramadan line Bukhārī 6 (not 1902), the hadith that have those words; the nafl list's "2 rakʿahs after wuḍūʾ" also cites Bukhārī 159, and Ṣalāt al-Ḥājah cites Tirmidhī 479 (ḍaʿīf, Darussalam) first, where the ṣalawāt wording is; travelling on Friday also cites Bukhārī 45 (the day at ʿArafah was a Friday); the forbidden-times note's "nafl is allowed between ʿAṣr and this window" cites Abū Dāwūd 1274. The twelve rawātib also cite Tirmidhī 415, which lists them (Muslim 728 does not); the Rayhanah adhkar cite Bukhārī 6682, which has the phrases in our order (6406 has them reversed; its registry entry is removed); Musafir links Muslim 684c and 706b, and the Tashrīq line Muslim 1141b, where the quoted words are.
 - **Grades:** Tirmidhī 586 (Ishrāq) shows al-Albānī's ḥasan and Darussalam's ḍaʿīf, inline as the Awwābīn grade on the same timeline; Tirmidhī 3391 and 2083 show Darussalam's ṣaḥīḥ instead of an unnamed "Ḥasan"; the Ibn Mājah 1167 note names Darussalam's grade correctly.
 - **Arabic on the duʿā pages** now follows the cited narration: Bukhārī 6369 (al-jubni wal-bukhli), 3282 (no ar-rajīm), 1032 (no Allāhumma), 6306 (laka bidhanbī), Abū Dāwūd 5095 (lā ḥawla) and 4023 (hādhā aṭ-ṭaʿām), with their transliteration and translations. Two Arabic notes lose words that are not in the hadith.
 
@@ -21,9 +21,10 @@ Every hadith reference from the six books, Ḥiṣn al-Muslim and at-Targhīb (1
 
 ### Still open (marked "Desk check incomplete" with a note on /references)
 
-- Waiting for a second API request: Bukhārī 2017 (Ramadan analytics quote), 6682 (zikr library item), 1899 ("gates of Paradise"), 1902, 1909, 306 (Rayhanah wuḍūʾ), Muslim 1218 (Friday at ʿArafah).
-- Waiting for wording from the owner: Bukhārī 1149 (Bilāl), Ibn Mājah 1384 (Ṣalāt al-Ḥājah).
-- With a scholar: Tirmidhī 686 (day of doubt grade), the forbidden-times note on Bukhārī 586.
+- Needs another source: Bukhārī 1899 ("gates of Paradise": 1898 has Paradise only, 1899's Arabic says the gates of the sky), 1909 (the 30th fast).
+- Owner's or scholar's decision: Bukhārī 6682 (the zikr library item's phrase is in Tirmidhī 3464, graded differently), 306 (in Bukhārī 228 the wuḍūʾ for every prayer is ʿUrwah's report).
+- Waiting for wording from the owner: Bukhārī 1149 (Bilāl's words).
+- With a scholar: Tirmidhī 686 (day of doubt grade), and the forbidden-times note (now sourced, but madhhabs differ).
 - Waiting for explainer text: Tirmidhī 3585 (ʿArafah duʿā) is ḍaʿīf per Darussalam; a special day with a ḍaʿīf grade must show a weak-narration explainer (`specialDayScreen.test.ts`), so the page keeps "Ḥasan" until that text is written.
 - Bukhārī 248 (ghusl steps from other narrations), Muslim 689 (travel note), Muslim 2709a link.
 
@@ -302,6 +303,7 @@ A batch from daily use.
 - **Top surahs** no longer count surahs finished in the khatam journey (server and client), and a surah listened to the end on the Listen page now counts. Counts already recorded from khatam cannot be separated and stay.
 - **Friends:** the three-dot menu sat outside the arch's curve; it is now level with the icon, inside the arch.
 - The "Allāhu Akbar" card hadith was already fixed in v5.191.0.
+
 ## v5.193.1 - Reference map links highlight the citation - 2026-11-28
 
 ### Changed
@@ -489,22 +491,22 @@ Audit P4-1 is done. The 13 pages that were over (or near) 1,000 lines were split
 
 ### The series in numbers
 
-| Page | Before | After |
-|---|---|---|
-| SalatTracker | 1,828 | 466 |
-| RayhanahCycle | 1,628 | 145 |
-| Settings | 1,499 | 127 |
-| SalatAnalytics | 1,416 | 206 |
-| QuranReader | 1,360 | 100 |
-| Friends | 1,309 | 142 |
-| ZikrAnalytics | 1,167 | 367 |
-| CycleAnalytics | 1,151 | 196 |
-| Home | 1,145 | 127 |
-| MusafirMode | 1,086 | 111 |
-| RamadanTracker | 1,057 | 100 |
-| PrayerTimes | 1,018 | 208 |
-| AdminSadaqah | 989 | 58 |
-| **Total** | **16,653** | **2,353** |
+| Page           | Before     | After     |
+| -------------- | ---------- | --------- |
+| SalatTracker   | 1,828      | 466       |
+| RayhanahCycle  | 1,628      | 145       |
+| Settings       | 1,499      | 127       |
+| SalatAnalytics | 1,416      | 206       |
+| QuranReader    | 1,360      | 100       |
+| Friends        | 1,309      | 142       |
+| ZikrAnalytics  | 1,167      | 367       |
+| CycleAnalytics | 1,151      | 196       |
+| Home           | 1,145      | 127       |
+| MusafirMode    | 1,086      | 111       |
+| RamadanTracker | 1,057      | 100       |
+| PrayerTimes    | 1,018      | 208       |
+| AdminSadaqah   | 989        | 58        |
+| **Total**      | **16,653** | **2,353** |
 
 The proof: 217 browser characterization tests (normalised DOM dumps and the exact requests each write queues), 323 browser baselines and 114 server-render or golden files, each recorded on the old page before its move and passing unchanged after it. Line checks show every moved line accounted for. Two real bugs found along the way were fixed separately (v5.190.79).
 
@@ -1568,6 +1570,7 @@ Hifz is a simple feature and is meant to stay one. This only fixes what was wron
 ### Not changed
 
 - Stored data and every number shown.
+
 ## v5.190.19 - A deleted donation is kept as a record, not erased (audit P1-13) - 2026-11-17
 
 ### Fixed
@@ -1790,6 +1793,7 @@ The code answers cleanly either way, but the guarantee comes from the index, whi
 ### Not changed
 
 - No stored data is touched and nothing is migrated.
+
 ## v5.190.5 - Read-only count of accounts pushed into the future (audit P0-3 repair, step 1) - 2026-11-16
 
 ### Added
@@ -1923,7 +1927,7 @@ The code answers cleanly either way, but the guarantee comes from the index, whi
   1. **Timetable**: fast, date, weekday, suhoor ends, iftar (Maghrib), a star on the fasts after the odd nights of the last ten (21, 23, 25, 27, 29), the dashed "if Ramadan has 30 days" row, and two side blocks: the **Laylat al-Qadr duʿā** (Arabic copied verbatim from the Ibn Majah 3850 / Tirmidhi 3513 matn, transliteration, meaning; Tirmidhi 3513 Sahih (Darussalam), Ibn Majah 3850) and **Zakat al-Fitr** ("before the Eid prayer", Bukhari 1503, the expected Eid dates; Bangladesh: Islamic Foundation's 1447 amounts, Tk 110 to Tk 2,805 per person, announced 25 Feb 2026, with the source, until the 1448 amounts are announced; elsewhere "ask your masjid").
   2. **Timetable + checklist**: the same times with boxes for the five prayers, tarawih, nafl and a column for Quran pages.
   3. **Ramadan checklist**: name, a 30-juz khatm tracker, intentions, and a row per fast for fasted, five prayers, tarawih, Quran pages, tahajjud, duha, morning and evening adhkar, sadaqah, plus "Zakat al-Fitr given before the Eid prayer".
-  Each in **colour** (light Bustan sage and gold tints, the default) or **black and white**. Header: city (Bangladesh: district and division), Ramadan Hijri year and Gregorian range, the page's QR code. Footer: the page address only. The paper carries no basis or first-fast box and no explanations: they moved to the live page.
+     Each in **colour** (light Bustan sage and gold tints, the default) or **black and white**. Header: city (Bangladesh: district and division), Ramadan Hijri year and Gregorian range, the page's QR code. Footer: the page address only. The paper carries no basis or first-fast box and no explanations: they moved to the live page.
 - **Live page**: a "Print this Ramadan" panel (three sheets + ink, the ink remembered on the device), **fasting-length tiles** (shortest fast, longest fast, how much the days grow, and a line with the first and last day), and **"About these dates and times"** (where the dates come from, how the times are found, the 30th fast, the odd nights, your local masjid, and in Bangladesh the fitra amounts). Stars on the screen table too.
 - **Worldwide Ramadan pages moved to the Bustan look** (arch hero, theme tokens, light and dark), like the Bangladesh district pages.
 

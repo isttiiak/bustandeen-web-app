@@ -895,7 +895,8 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
         text: 'Jābir (the Farewell Ḥajj, at ʿArafah): Bilāl called the adhān and iqāmah and he led Ẓuhr, then the iqāmah and he led ʿAṣr, praying nothing between them.',
         textBn:
           'জাবির (বিদায় হজ্জ, আরাফায়): বিলাল আযান ও ইকামত দিলেন, তিনি যোহর পড়ালেন, তারপর ইকামত দিয়ে আসর পড়ালেন, মাঝে কিছু পড়েননি।',
-        source: 'Ṣaḥīḥ Muslim 1218a',
+        // That the day was a Friday: ʿUmar in Ṣaḥīḥ al-Bukhārī 45.
+        source: 'Ṣaḥīḥ Muslim 1218a; Ṣaḥīḥ al-Bukhārī 45 (the day was a Friday)',
         url: 'https://sunnah.com/muslim:1218a',
         grade: 'Ṣaḥīḥ',
       },

@@ -176,7 +176,7 @@ export function buildTimeline(
       label: t('prayerTimes.forbiddenSunset', 'Forbidden: At Sunset'),
       note: t(
         'prayerTimes.forbiddenSunsetNote',
-        'Prayer is forbidden during the ~17 minutes the sun visibly sets (turns yellow and descends to the horizon). This is the "time of sunset" mentioned in the hadith. Nafl is allowed between Asr and this window. Obligatory (qada) make-up prayers are permitted. Maghrib begins shortly after sunset.'
+        'Prayer is forbidden during the ~17 minutes the sun visibly sets (turns yellow and descends to the horizon). This is the "time of sunset" mentioned in the hadith. Nafl is allowed between Asr and this window (Abū Dāwūd 1274). Obligatory (qada) make-up prayers are permitted. Maghrib begins shortly after sunset.'
       ),
       hadith: t(
         'prayerTimes.forbiddenSunsetHadith',

@@ -55,7 +55,7 @@
  {
   "kind": "forbidden",
   "label": "prayerTimes.forbiddenSunset :: Forbidden: At Sunset",
-  "note": "prayerTimes.forbiddenSunsetNote :: Prayer is forbidden during the ~17 minutes the sun visibly sets (turns yellow and descends to the horizon). This is the \"time of sunset\" mentioned in the hadith. Nafl is allowed between Asr and this window. Obligatory (qada) make-up prayers are permitted. Maghrib begins shortly after sunset.",
+  "note": "prayerTimes.forbiddenSunsetNote :: Prayer is forbidden during the ~17 minutes the sun visibly sets (turns yellow and descends to the horizon). This is the \"time of sunset\" mentioned in the hadith. Nafl is allowed between Asr and this window (Abū Dāwūd 1274). Obligatory (qada) make-up prayers are permitted. Maghrib begins shortly after sunset.",
   "hadith": "prayerTimes.forbiddenSunsetHadith :: \"At three times the Prophet ﷺ forbade us to pray: ... when it is about to set.\" · Sahih Muslim 831; Sahih al-Bukhari 586",
   "hadithUrl": "https://sunnah.com/muslim:831",
   "start": "2026-10-16T11:15:00.000Z",

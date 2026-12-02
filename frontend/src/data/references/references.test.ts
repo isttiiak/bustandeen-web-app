@@ -105,14 +105,7 @@ describe('sunnah.com API check', () => {
   });
 
   it('does not claim the references it did not cover', () => {
-    for (const id of [
-      'bukhari:1991',
-      'bukhari:5641',
-      'muslim:276',
-      'nasai-kubra:9848',
-      'bayhaqi-shuab:2269',
-      'ibnkhuzaymah:1887',
-    ]) {
+    for (const id of ['nasai-kubra:9848', 'bayhaqi-shuab:2269', 'ibnkhuzaymah:1887']) {
       expect(API_CHECKED.has(id), id).toBe(false);
     }
     expect([...API_CHECKED].some((id) => byId.get(id)?.kind === 'quran')).toBe(false);

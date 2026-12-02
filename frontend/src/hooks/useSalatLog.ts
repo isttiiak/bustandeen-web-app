@@ -172,8 +172,8 @@ export const NAFL_TYPE_META: NaflTypeMeta[] = [
       'Bilāl (RA) was asked about his deed in Paradise. He said: "I do not do anything except that whenever I perform wudu, I pray two rak\'ahs."',
     fullNoteBn:
       'বিলাল (রা)-কে জান্নাতে তাঁর আমল সম্পর্কে জিজ্ঞাসা করা হয়েছিল। তিনি বলেছিলেন: "আমি এছাড়া আর কিছু করি না যে, যখনই ওযু করি, দুই রাকাত নামায পড়ি।"',
-    hadith: 'Ṣaḥīḥ al-Bukhārī 1149',
-    hadithBn: 'সহীহ বুখারী ১১৪৯',
+    hadith: 'Ṣaḥīḥ al-Bukhārī 1149, 159',
+    hadithBn: 'সহীহ বুখারী ১১৪৯, ১৫৯',
     hadithUrl: 'https://sunnah.com/bukhari:1149',
     defaultRakat: 2,
   },
@@ -204,9 +204,9 @@ export const NAFL_TYPE_META: NaflTypeMeta[] = [
       '"Whoever has a need with Allah or any human being, let him perform wudu, pray two rak\'ahs, then praise Allah, send blessings upon the Prophet ﷺ, then make du\'a."',
     fullNoteBn:
       '"যার আল্লাহর কাছে অথবা কোনো মানুষের কাছে কোনো প্রয়োজন আছে, সে যেন ওযু করে, দুই রাকাত নামায পড়ে, তারপর আল্লাহর প্রশংসা করে, নবী ﷺ-এর প্রতি দরুদ পাঠ করে, তারপর দু\'আ করে।"',
-    hadith: 'Sunan Ibn Mājah 1384 · very weak (ḍaʿīf jiddan, al-Albānī)',
-    hadithBn: 'সুনান ইবনে মাজাহ ১৩৮৪ · অত্যন্ত দুর্বল (যঈফ জিদ্দান, আলবানী)',
-    hadithUrl: 'https://sunnah.com/ibnmajah:1384',
+    hadith: 'Tirmidhī 479 (ḍaʿīf, Darussalam); Ibn Mājah 1384 (very weak, al-Albānī)',
+    hadithBn: 'তিরমিযী ৪৭৯ (যঈফ, দারুসসালাম); ইবনে মাজাহ ১৩৮৪ (অত্যন্ত দুর্বল, আলবানী)',
+    hadithUrl: 'https://sunnah.com/tirmidhi:479',
     defaultRakat: 2,
   },
   {

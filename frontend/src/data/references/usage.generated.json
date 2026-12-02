@@ -117,6 +117,28 @@
       "frontend/src/utils/musafir.ts"
     ]
   },
+  "abudawud:1274": {
+    "places": [
+      {
+        "page": "prayerTimes",
+        "section": "Day timeline cards",
+        "sectionBn": "দিনের টাইমলাইন কার্ড",
+        "text": "Abū Dāwūd 1274"
+      },
+      {
+        "page": "prayerTimes",
+        "section": "Islamic midnight",
+        "sectionBn": "ইসলামিক মধ্যরাত",
+        "item": "Forbidden — At Sunset",
+        "text": "Abū Dāwūd 1274"
+      }
+    ],
+    "files": [
+      "frontend/src/components/prayerTimes/timeline.ts",
+      "frontend/src/locales/en/common.json",
+      "frontend/src/utils/prayerTimes.ts"
+    ]
+  },
   "abudawud:1501": {
     "places": [
       {
@@ -527,7 +549,7 @@
         "section": "Nafl prayers list",
         "sectionBn": "নফল নামাযের তালিকা",
         "item": "Tahiyyat al-Wudu'",
-        "text": "Ṣaḥīḥ al-Bukhārī 1149"
+        "text": "Ṣaḥīḥ al-Bukhārī 1149, 159"
       }
     ],
     "files": [
@@ -572,6 +594,20 @@
     ],
     "files": [
       "frontend/src/seo/locales/ramadanSheet.ts"
+    ]
+  },
+  "bukhari:159": {
+    "places": [
+      {
+        "page": "salat",
+        "section": "Nafl prayers list",
+        "sectionBn": "নফল নামাযের তালিকা",
+        "item": "Tahiyyat al-Wudu'",
+        "text": "Ṣaḥīḥ al-Bukhārī 1149, 159"
+      }
+    ],
+    "files": [
+      "frontend/src/hooks/useSalatLog.ts"
     ]
   },
   "bukhari:1804": {
@@ -639,20 +675,6 @@
     ],
     "files": [
       "frontend/src/components/ramadan/RamadanCountdown.tsx"
-    ]
-  },
-  "bukhari:1902": {
-    "places": [
-      {
-        "page": "sadaqah",
-        "section": "Blessed days to give",
-        "sectionBn": "দানের বরকতময় দিন",
-        "item": "It's Ramadan: the most generous month",
-        "text": "Ṣaḥīḥ al-Bukhārī 1902"
-      }
-    ],
-    "files": [
-      "frontend/src/utils/sadaqahVirtueDays.ts"
     ]
   },
   "bukhari:1909": {
@@ -899,12 +921,6 @@
       },
       {
         "page": "ramadanAnalytics",
-        "section": "Last ten nights and Rayhanah days",
-        "sectionBn": "শেষ দশ রাত ও রায়হানাহর দিন",
-        "text": "Ṣaḥīḥ al-Bukhārī 2017"
-      },
-      {
-        "page": "ramadanAnalytics",
         "section": "Weak-narration explainer (“Why is this marked ḍaʿīf?”)",
         "sectionBn": "দুর্বল বর্ণনার ব্যাখ্যা (“কেন যঈফ?”)",
         "item": "The three ʿashras",
@@ -922,10 +938,22 @@
       "frontend/src/components/ramadan/RamadanLastTen.tsx",
       "frontend/src/components/ramadan/ramadanShared.ts",
       "frontend/src/locales/en/common.json",
-      "frontend/src/pages/RamadanAnalytics.tsx",
       "frontend/src/seo/locales/ramadanSheet.ts",
       "frontend/src/utils/islamicCalendar.ts",
       "frontend/src/utils/ramadan.ts"
+    ]
+  },
+  "bukhari:2024": {
+    "places": [
+      {
+        "page": "ramadanAnalytics",
+        "section": "Last ten nights and Rayhanah days",
+        "sectionBn": "শেষ দশ রাত ও রায়হানাহর দিন",
+        "text": "Ṣaḥīḥ al-Bukhārī 2024"
+      }
+    ],
+    "files": [
+      "frontend/src/pages/RamadanAnalytics.tsx"
     ]
   },
   "bukhari:2311": {
@@ -1198,6 +1226,27 @@
       "frontend/src/utils/zikrLibrary.ts"
     ]
   },
+  "bukhari:45": {
+    "places": [
+      {
+        "page": "musafir",
+        "section": "Musafir guide",
+        "sectionBn": "মুসাফির নির্দেশিকা",
+        "item": "Friday on the road",
+        "text": "Ṣaḥīḥ al-Bukhārī 45"
+      },
+      {
+        "page": "salat",
+        "section": "Friday while travelling",
+        "sectionBn": "সফরে শুক্রবার",
+        "text": "Bukhārī 45"
+      }
+    ],
+    "files": [
+      "frontend/src/locales/en/common.json",
+      "frontend/src/utils/musafir.ts"
+    ]
+  },
   "bukhari:4563": {
     "places": [
       {
@@ -1312,6 +1361,20 @@
     ],
     "files": [
       "frontend/src/utils/musafir.ts"
+    ]
+  },
+  "bukhari:6": {
+    "places": [
+      {
+        "page": "sadaqah",
+        "section": "Blessed days to give",
+        "sectionBn": "দানের বরকতময় দিন",
+        "item": "It's Ramadan: the most generous month",
+        "text": "Ṣaḥīḥ al-Bukhārī 6"
+      }
+    ],
+    "files": [
+      "frontend/src/utils/sadaqahVirtueDays.ts"
     ]
   },
   "bukhari:627": {
@@ -2208,7 +2271,7 @@
         "section": "Nafl prayers list",
         "sectionBn": "নফল নামাযের তালিকা",
         "item": "Ṣalāt al-Ḥājat",
-        "text": "Sunan Ibn Mājah 1384"
+        "text": "Ibn Mājah 1384"
       }
     ],
     "files": [
@@ -4416,6 +4479,20 @@
     ],
     "files": [
       "frontend/src/utils/sunnahGuide.ts"
+    ]
+  },
+  "tirmidhi:479": {
+    "places": [
+      {
+        "page": "salat",
+        "section": "Nafl prayers list",
+        "sectionBn": "নফল নামাযের তালিকা",
+        "item": "Ṣalāt al-Ḥājat",
+        "text": "Tirmidhī 479"
+      }
+    ],
+    "files": [
+      "frontend/src/hooks/useSalatLog.ts"
     ]
   },
   "tirmidhi:553": {
