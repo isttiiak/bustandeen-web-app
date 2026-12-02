@@ -2,6 +2,12 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.199.3 - websocket-driver security update - 2026-12-02
+
+### Security
+
+- `websocket-driver` 0.7.5 -> 0.8.2 in the backend and frontend lockfiles (with `websocket-extensions` 0.1.4 -> 0.3.0). It comes with Firebase's Realtime Database, which the app does not use. Five advisories published 2026-12-01 (crashes, memory exhaustion): GHSA-c4gv-fww2-jp3r, GHSA-v36f-rjg3-3v46, GHSA-9g4r-f5gq-qjrr, GHSA-7487-9gcw-9w8w, GHSA-v674-7268-hvqh. 0.8.2 fixes all five; 0.8.3 was a few hours old.
+
 ## v5.199.2 - The Qibla bearing moves to the shared rules - 2026-12-02
 
 ### Changed (code only)
