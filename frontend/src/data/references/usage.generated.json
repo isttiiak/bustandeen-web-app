@@ -2085,13 +2085,13 @@
   "fiqh:asr-shadow": {
     "places": [
       {
-        "page": "salat",
-        "section": "Salat settings: tasbīḥ after prayer",
-        "sectionBn": "সালাত সেটিংস: নামাযের পর তাসবীহ"
+        "page": "prayerTimes",
+        "section": "Prayer time settings: ʿAṣr school",
+        "sectionBn": "নামাজের সময়ের সেটিং: আসরের মাযহাব"
       }
     ],
     "files": [
-      "frontend/src/utils/salatPrefs.ts"
+      "packages/core/src/prayerSettings.ts"
     ]
   },
   "fiqh:hayd-max": {

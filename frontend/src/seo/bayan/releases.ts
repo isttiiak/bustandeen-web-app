@@ -49,6 +49,24 @@ export const RELEASES: Release[] = [
     },
   },
   {
+    version: '5.199.6',
+    date: '2026-12-02',
+    text: {
+      en: {
+        title: 'Prayer method settings join the shared rules',
+        added: [
+          'Your calculation method and ʿAṣr school setting now sit in the shared home for the website and the coming phone app. Your choice and your prayer times are the same as before.',
+        ],
+      },
+      bn: {
+        title: 'নামাজের সময় হিসাবের সেটিং এক জায়গায়',
+        added: [
+          'আপনার হিসাবের পদ্ধতি ও আসরের মাযহাবের সেটিং এখন ওয়েবসাইট ও আসন্ন মোবাইল অ্যাপের জন্য একই জায়গায় রাখা হয়েছে। আপনার বেছে নেওয়া সেটিং ও নামাজের সময় আগের মতোই আছে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.199.5',
     date: '2026-12-02',
     text: {

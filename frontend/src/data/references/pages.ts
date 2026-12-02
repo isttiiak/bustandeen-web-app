@@ -295,6 +295,10 @@ const FILE_RULES: [RegExp, Rule][] = [
     /packages\/core\/src\/countryDefaults\.ts$/,
     r('prayerTimes', 'Calculation method by country', 'দেশ অনুযায়ী হিসাব পদ্ধতি'),
   ],
+  [
+    /packages\/core\/src\/prayerSettings\.ts$/,
+    r('prayerTimes', 'Prayer time settings: ʿAṣr school', 'নামাজের সময়ের সেটিং: আসরের মাযহাব'),
+  ],
   [/utils\/(quranData|tafsir)\.ts$/, r('quranReader', 'Translations and tafsīr', 'অনুবাদ ও তাফসীর')],
   [/utils\/fastingRules\.ts$/, r('fasting', 'Fasting guide', 'রোজার নির্দেশিকা')],
   [/utils\/fridayHour\.ts$/, r('home', 'Friday hour reminder', 'জুমার সময়ের রিমাইন্ডার')],

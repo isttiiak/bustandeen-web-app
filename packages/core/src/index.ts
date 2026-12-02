@@ -19,6 +19,24 @@ export type {
   PrayerDefaults,
   TimeAdjustments,
 } from './countryDefaults.js';
+export {
+  ASR_MADHABS,
+  CALC_METHODS,
+  DEFAULT_ASR_MADHAB,
+  DEFAULT_CALC_METHOD,
+  acceptPrayerDefaultsSuggestion,
+  countryAt,
+  dismissPrayerDefaultsSuggestion,
+  getAsrMadhab,
+  getCalcMethod,
+  getPrayerDefaultsSuggestion,
+  migratePrayerDefaultsOnce,
+  regionCountry,
+  regionPrayerDefaults,
+  setAsrMadhab,
+  setCalcMethod,
+} from './prayerSettings.js';
+export type { AsrMadhab, CalculationMethodId, PrayerDefaultsSuggestion } from './prayerSettings.js';
 export { calcQiblaBearing } from './qibla.js';
 export {
   addDaysYmd,
@@ -46,4 +64,4 @@ export type { SavedPlace } from './placeClock.js';
 export { getUserTimezoneOffset } from './timezone.js';
 
 /** Core's own version (package.json), not the website's. */
-export const CORE_VERSION = '0.4.0';
+export const CORE_VERSION = '0.5.0';

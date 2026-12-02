@@ -41,12 +41,11 @@ describe('knip', () => {
     ]);
   });
 
-  it('only three frontend files are excused from the unused-exports check, on purpose', () => {
+  it('only two frontend files are excused from the unused-exports check, on purpose', () => {
     // salat/calculation modules: their unused names are kept (documented defaults and helpers)
     expect(Object.keys(JSON.parse(read('frontend/knip.json')).ignoreIssues ?? {}).sort()).toEqual([
       'src/hooks/useSalatLog.ts',
       'src/seo/utils/calc.ts',
-      'src/utils/salatPrefs.ts',
     ]);
   });
 

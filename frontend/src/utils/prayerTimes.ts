@@ -1,5 +1,4 @@
 import * as adhan from 'adhan';
-import { countryAt, getAsrMadhab, getCalcMethod, type CalculationMethodId } from './salatPrefs.js';
 import {
   applyTimeAdjustments,
   countryTimeAdjustments,
@@ -8,6 +7,10 @@ import {
   addDaysYmd,
   foreignPlaceZone,
   placeYmd,
+  countryAt,
+  getAsrMadhab,
+  getCalcMethod,
+  type CalculationMethodId,
 } from '@bustandeen/core';
 import i18n from '../i18n.js';
 
@@ -120,7 +123,7 @@ export function calcPrayerTimesForDay(lat: number, lng: number, ymd: string): Pr
     placeDay(lat, lng, ymd, (day) => {
       const params = methodParams(method, adjustments);
       // ʿAṣr (and therefore the end of Ẓuhr) differs by school — see
-      // utils/salatPrefs.ts. Read per call for the same reason as the method.
+      // prayerSettings.ts in @bustandeen/core. Read per call for the same reason as the method.
       if (getAsrMadhab() === 'hanafi') params.madhab = adhan.Madhab.Hanafi;
       return new adhan.PrayerTimes(coords, day, params);
     }),

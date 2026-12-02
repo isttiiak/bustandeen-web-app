@@ -1,5 +1,9 @@
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  countryFromTimeZone,
+  prayerDefaultsForCountry,
+  loadZoneLookup,
+  resetZoneLookupForTests,
   acceptPrayerDefaultsSuggestion,
   dismissPrayerDefaultsSuggestion,
   getAsrMadhab,
@@ -11,12 +15,6 @@ import {
   regionPrayerDefaults,
   setAsrMadhab,
   setCalcMethod,
-} from './salatPrefs.js';
-import {
-  countryFromTimeZone,
-  prayerDefaultsForCountry,
-  loadZoneLookup,
-  resetZoneLookupForTests,
 } from '@bustandeen/core';
 
 // Audit T1.9 / FIQH-01. The rule this protects: country defaults apply to
