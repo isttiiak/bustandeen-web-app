@@ -29,6 +29,8 @@ import { describe, expect, it } from 'vitest';
 
 const frontend = fileURLToPath(new URL('.', import.meta.url));
 const backend = fileURLToPath(new URL('../../backend/src/', import.meta.url));
+// The shared core (placeClock reads the saved place) is scanned too, as core/...
+const core = fileURLToPath(new URL('../../packages/core/src/', import.meta.url));
 
 const walk = (dir: string): string[] =>
   readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
@@ -50,9 +52,12 @@ const ALLOWED_WITH_NETWORK: Record<string, string> = {
     'the opt-in place-name lookup to OpenStreetMap; its limits are checked in test 4 below',
 };
 
-const frontendFiles = walk(frontend)
-  .filter((f) => !/\.test\.tsx?$/.test(f))
-  .map((f) => ({ rel: f.slice(frontend.length).replace(/\\/g, '/'), src: stripComments(read(f)) }));
+const frontendFiles = [
+  ...walk(frontend).map((f) => ({ f, rel: f.slice(frontend.length) })),
+  ...walk(core).map((f) => ({ f, rel: 'core/' + f.slice(core.length) })),
+]
+  .filter(({ f }) => !/\.test\.tsx?$/.test(f))
+  .map(({ f, rel }) => ({ rel: rel.replace(/\\/g, '/'), src: stripComments(read(f)) }));
 
 describe('the server has no place for coordinates', () => {
   const files = walk(backend).filter((f) => !/\.test\.[jt]sx?$/.test(f));
@@ -76,7 +81,7 @@ describe('files that read the saved place', () => {
 
   it('finds the readers', () => {
     expect(readers.map((r) => r.rel)).toEqual(
-      expect.arrayContaining(['utils/placeClock.ts', 'utils/prayerTimes.ts', 'utils/geocode.ts'])
+      expect.arrayContaining(['core/placeClock.ts', 'utils/prayerTimes.ts', 'utils/geocode.ts'])
     );
   });
 

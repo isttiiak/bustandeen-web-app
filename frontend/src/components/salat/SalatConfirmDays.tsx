@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { formatLocaleDate } from '../../utils/localeDate.js';
-import { ymdNoon } from '../../utils/placeClock.js';
+import { ymdNoon } from '@bustandeen/core';
 
 /** For someone who used the Hijri day before v5.196.0: the two dates around the change,
  *  which are not counted as missed, to confirm. Gone once none of their prayers is open. */

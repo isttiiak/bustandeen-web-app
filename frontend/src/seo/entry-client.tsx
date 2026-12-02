@@ -7,6 +7,7 @@
 // as <script type="application/json" id="seo-page">. Nothing else from the
 // app (router, Firebase, React Query, i18next, framer-motion) is loaded.
 
+import '../coreHost.js';
 import { createRoot } from 'react-dom/client';
 import type { CityEntry } from './data/cities.js';
 import type { SeoLang } from './locales/chrome.js';

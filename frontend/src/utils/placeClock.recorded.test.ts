@@ -22,8 +22,8 @@ import {
   zoneMismatch,
   zoneOffsetMin,
   type SavedPlace,
-} from './placeClock.js';
-import { getUserTimezoneOffset } from './timezone.js';
+  getUserTimezoneOffset,
+} from '@bustandeen/core';
 import { MemoryStorage } from '../test/memoryStorage.js';
 
 // Every answer of v5.199.4, recorded before the file moved to packages/core, on a phone in Asia/Dhaka (the tests'
@@ -40,7 +40,10 @@ interface Place {
   ymd: Row<string>;
 }
 const R = JSON.parse(
-  readFileSync(new URL('./placeClock.recorded.json', import.meta.url), 'utf8')
+  readFileSync(
+    new URL('../../../packages/core/tests/placeClock.recorded.json', import.meta.url),
+    'utf8'
+  )
 ) as {
   at: string[];
   days: string[];

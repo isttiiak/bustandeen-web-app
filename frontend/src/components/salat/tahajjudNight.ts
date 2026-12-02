@@ -1,5 +1,5 @@
 import { nightDate, prayerDate } from '../../utils/dayModel.js';
-import { readSavedPlace } from '../../utils/placeClock.js';
+import { readSavedPlace } from '@bustandeen/core';
 import { calcPrayerTimesForDay } from '../../utils/prayerTimes.js';
 
 /**

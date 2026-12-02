@@ -5,9 +5,10 @@ import {
   COUNTRY_TIME_ADJUSTMENTS,
   countryTimeAdjustments,
   type CalcMethodId,
+  loadZoneLookup,
+  resetZoneLookupForTests,
 } from '@bustandeen/core';
 import { calcPrayerTimesForDay } from './prayerTimes.js';
-import { loadZoneLookup, resetZoneLookupForTests } from './placeClock.js';
 import { computePrayerTimes } from '../seo/utils/calc.js';
 import { cityBySlug } from '../seo/data/cities.js';
 import { MemoryStorage } from '../test/memoryStorage.js';

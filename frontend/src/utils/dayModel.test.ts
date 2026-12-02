@@ -3,7 +3,7 @@ import { MemoryStorage } from '../test/memoryStorage.js';
 import { openPrayerDate, prayerDate } from './dayModel.js';
 import { salatDayQuery, salatOpenDay, salatToday } from './salatDay.js';
 import { calcPrayerTimesForDay } from './prayerTimes.js';
-import { loadZoneLookup } from './placeClock.js';
+import { loadZoneLookup } from '@bustandeen/core';
 import { getTrackingDay, setDayStartModeLocal, type DayStartMode } from './trackingDay.js';
 
 // The day model (time audit). The prayer date is the date, at the saved place, of the

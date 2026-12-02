@@ -26,7 +26,7 @@ vi.mock('react-hot-toast', () => ({ default: { error: toastError, success: vi.fn
 const { useZikrStore } = await import('./useZikrStore.js');
 const { getTrackingDay } = await import('../utils/trackingDay.js');
 const { peekSyncOutbox, clearSyncOutbox } = await import('../utils/syncOutbox.js');
-const { addDaysYmd, placeNoonTs } = await import('../utils/placeClock.js');
+const { addDaysYmd, placeNoonTs } = await import('@bustandeen/core');
 
 type Body = {
   today: string;

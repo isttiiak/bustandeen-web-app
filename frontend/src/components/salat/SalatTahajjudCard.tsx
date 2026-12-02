@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { CheckIcon, MinusIcon, PlusIcon } from '@heroicons/react/24/outline';
 import { useSetTahajjud, useTahajjud } from '../../hooks/useTahajjud.js';
 import { formatLocaleDate, formatLocaleNumber } from '../../utils/localeDate.js';
-import { ymdNoon } from '../../utils/placeClock.js';
+import { ymdNoon } from '@bustandeen/core';
 import { formatTime, translateSalatName } from '../../utils/prayerTimes.js';
 import { PrayerGlyph } from '../icons/IslamicIcons.js';
 import PlaceNote from '../PlaceNote.js';

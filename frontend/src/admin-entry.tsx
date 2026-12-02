@@ -4,6 +4,7 @@
 // isolation). Deliberately missing here: the app's Firebase, its service
 // worker, the PWA manifest, analytics and the persisted query cache (admin
 // data is never written to this device's storage).
+import './coreHost.js';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router';

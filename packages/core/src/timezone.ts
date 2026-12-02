@@ -1,4 +1,4 @@
-// Timezone detection utility for frontend
+// The offset sent to the server with a day.
 
 import { placeClockOffsetMin } from './placeClock.js';
 

@@ -19,7 +19,7 @@ import {
 import { useFriendsList } from '../../hooks/useSocial.js';
 import { useFastingSummary, useUpdateFastingProfile } from '../../hooks/useFasting.js';
 import { salatToday } from '../../utils/salatDay.js';
-import { addDaysYmd } from '../../utils/placeClock.js';
+import { addDaysYmd } from '@bustandeen/core';
 import { getRamadanWindow } from '../../utils/ramadan.js';
 import { celebrateSmall } from '../../utils/celebrate.js';
 import { OfflineQueuedError } from '../../utils/syncOutbox.js';

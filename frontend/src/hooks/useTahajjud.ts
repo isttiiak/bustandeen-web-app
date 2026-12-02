@@ -3,7 +3,7 @@ import toast from 'react-hot-toast';
 import i18n from '../i18n.js';
 import api from '../lib/api.js';
 import { useAuthStore } from '../store/useAuthStore.js';
-import { placeToday } from '../utils/placeClock.js';
+import { placeToday } from '@bustandeen/core';
 import { OfflineQueuedError, sendOrQueue } from '../utils/syncOutbox.js';
 
 interface TahajjudEntry {

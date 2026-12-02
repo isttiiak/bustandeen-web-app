@@ -106,6 +106,8 @@ const settle = () => vi.advanceTimersByTimeAsync(1_000);
 /** A fresh copy of the store module: a new tab on the same profile. */
 async function importFresh(): Promise<StoreModule> {
   vi.resetModules();
+  // A fresh module graph has a fresh core: bind it again, as the page's entry does.
+  await import('../coreHost.js');
   return (await import('./useZikrStore.js')) as StoreModule;
 }
 

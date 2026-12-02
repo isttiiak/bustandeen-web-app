@@ -4,7 +4,7 @@ import type { CalendarEvent } from '../../utils/calendarEvents.js';
 import type { CalendarDay, CalendarKind } from '../../utils/calendarMonth.js';
 import type { HijriYmd } from '../../utils/hijriOffset.js';
 import { formatLocaleDate } from '../../utils/localeDate.js';
-import { ymdNoon } from '../../utils/placeClock.js';
+import { ymdNoon } from '@bustandeen/core';
 
 // Words and numbers of the Islamic calendar screen. The Bengali calendar is
 // always written in Bangla (digits and month names), in either app language.

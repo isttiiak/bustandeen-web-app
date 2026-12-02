@@ -12,7 +12,7 @@ import {
   placeShortName,
   readSavedPlace,
   zoneMismatch,
-} from '../../utils/placeClock.js';
+} from '@bustandeen/core';
 import { formatTime } from '../../utils/prayerTimes.js';
 
 export default function ZoneMismatchCard({ now }: { now: Date }) {

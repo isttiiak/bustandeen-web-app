@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { autoHijriCountry } from './hijriCountry.js';
-import { loadZoneLookup, resetZoneLookupForTests } from './placeClock.js';
+import { loadZoneLookup, resetZoneLookupForTests } from '@bustandeen/core';
 import { MemoryStorage } from '../test/memoryStorage.js';
 
 // Automatic Hijri date (T4.1): the country whose moon-sighting records apply.

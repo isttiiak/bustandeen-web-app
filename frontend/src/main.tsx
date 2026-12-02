@@ -1,4 +1,6 @@
-﻿// First: a demo whose tab was closed puts the device's settings back before
+﻿// Core before anything reads the saved place (src/coreHost.ts).
+import './coreHost.js';
+// Then: a demo whose tab was closed puts the device's settings back before
 // any store reads them (U9).
 import './utils/demoRestoreBoot.js';
 import React from 'react';
@@ -28,7 +30,7 @@ import { initStaleChunkReload } from './utils/staleChunkReload.js';
 import { initAnalytics } from './utils/analytics.js';
 import { mountConsentBanner } from './utils/consentBanner.js';
 import { migratePrayerDefaultsOnce } from './utils/salatPrefs.js';
-import { loadZoneLookup, readSavedPlace } from './utils/placeClock.js';
+import { loadZoneLookup, readSavedPlace } from '@bustandeen/core';
 import { initErrorReporting } from './utils/errorReporting.js';
 import { API_BASE } from './lib/api.js';
 import { retireAdminSession } from './utils/retireAdminSession.js';

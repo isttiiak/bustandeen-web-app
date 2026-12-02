@@ -18,7 +18,7 @@ import {
   notifySalatUpdateDropped,
 } from '../utils/outboxStatus.js';
 import { outboxOpOwnership } from '../utils/outboxOwner.js';
-import { getUserTimezoneOffset } from '../utils/timezone.js';
+import { getUserTimezoneOffset } from '@bustandeen/core';
 import { salatDayQuery, salatOpenDay, salatToday, salatWindow } from '../utils/salatDay.js';
 
 // Thrown from a mutationFn to tell onError/onSettled "this wasn't a real

@@ -22,8 +22,7 @@ import {
 } from '../utils/ramadanSheet.js';
 import { ramadanStartBasis, type RamadanWindow } from '../utils/ramadan.js';
 import { getHijriOffsetSource } from '../utils/islamicCalendar.js';
-import { countryName } from '@bustandeen/core';
-import { placeShortName, placeZone, readSavedPlace } from '../utils/placeClock.js';
+import { countryName, placeShortName, placeZone, readSavedPlace } from '@bustandeen/core';
 import { formatTime } from '../utils/prayerTimes.js';
 import { formatLocaleDate, formatLocaleNumber } from '../utils/localeDate.js';
 
