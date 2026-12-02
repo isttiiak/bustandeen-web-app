@@ -163,7 +163,7 @@ export function countryAt(lat: number, lng: number): string | null {
   return zone ? countryFromTimeZone(zone) : deviceCountry();
 }
 
-const DEFAULTS_MIGRATED_KEY = 'bustandeen_prayer_defaults_v1';
+const DEFAULTS_MIGRATED_FLAG = 'bustandeen_prayer_defaults_v1';
 const SUGGEST_KEY = 'bustandeen_prayer_defaults_suggest';
 
 /**
@@ -181,8 +181,8 @@ const SUGGEST_KEY = 'bustandeen_prayer_defaults_suggest';
 export function migratePrayerDefaultsOnce(): void {
   const kv = coreEnv().kv;
   try {
-    if (kv.getItem(DEFAULTS_MIGRATED_KEY)) return;
-    kv.setItem(DEFAULTS_MIGRATED_KEY, '1');
+    if (kv.getItem(DEFAULTS_MIGRATED_FLAG)) return;
+    kv.setItem(DEFAULTS_MIGRATED_FLAG, '1');
     if (!kv.getItem('bustandeen_location')) return;
 
     let pinned = false;
