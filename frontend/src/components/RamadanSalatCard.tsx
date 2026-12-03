@@ -12,8 +12,7 @@ import {
   type PrayerStatus,
   type NaflType,
 } from '../hooks/useSalatLog.js';
-import { translateSalatName } from '@bustandeen/core';
-import { getTrackingDay } from '../utils/trackingDay.js';
+import { translateSalatName, getTrackingDay } from '@bustandeen/core';
 import { useZikrStore } from '../store/useZikrStore.js';
 import {
   getTasbihMode,

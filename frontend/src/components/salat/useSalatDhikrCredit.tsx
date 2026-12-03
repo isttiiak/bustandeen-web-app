@@ -12,7 +12,7 @@ import {
   setDhikrCredited,
 } from '../../utils/salatPrefs.js';
 import { todayStr } from './salatParts.js';
-import { getTrackingDay } from '../../utils/trackingDay.js';
+import { getTrackingDay } from '@bustandeen/core';
 import type { SalatTrackerState } from './useSalatTrackerState.js';
 
 // Audit P4-1: the Salat → Zikr credit, moved verbatim from pages/SalatTracker.tsx.

@@ -56,7 +56,7 @@ vi.mock('../components/RayhanahSettingsDrawer.js', () => ({ default: () => null 
 vi.mock('../components/ConfirmDialog.js', () => ({ default: () => null }));
 
 import CycleAnalytics from './CycleAnalytics.js';
-import { getTrackingDay } from '../utils/trackingDay.js';
+import { getTrackingDay } from '@bustandeen/core';
 
 // Audit P4-1: the browser baselines show the demo sister's cycle analytics, one
 // dataset. This server-renders the page from fixtures that reach every branch

@@ -1,6 +1,5 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { placeYmd, calcPrayerTimes } from '@bustandeen/core';
-import { getTrackingDay } from './trackingDay.js';
+import { placeYmd, calcPrayerTimes, getTrackingDay } from '@bustandeen/core';
 import { getHijriToday, getTodaySpecialDays, isFriday, isPostMaghrib } from './islamicCalendar.js';
 import { MemoryStorage } from '../test/memoryStorage.js';
 

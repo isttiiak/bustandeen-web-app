@@ -22,7 +22,7 @@ import {
 import { FastingCategory, FastingStatus, VOLUNTARY_BY_ID } from '../utils/fastingRules.js';
 import { useWorshipCorrelation } from '../hooks/useInsights.js';
 import { formatLocaleNumber } from '../utils/localeDate.js';
-import { fastDate } from '../utils/dayModel.js';
+import { fastDate } from '@bustandeen/core';
 
 // Chart palette: identity per category, fixed order, never cycled. The
 // `--c-data-*` tokens equal the brand colours on dark (unchanged) and are

@@ -2,7 +2,7 @@
 // the user's ±1 day moon-sighting adjustment), consistent with every other
 // hijri-dependent feature (CLAUDE.md convention).
 import { getHijriDate, type HijriDaySource } from './islamicCalendar.js';
-import { fastDate } from './dayModel.js';
+import { fastDate } from '@bustandeen/core';
 
 interface RamadanDayInfo {
   /** Gregorian local date string YYYY-MM-DD */

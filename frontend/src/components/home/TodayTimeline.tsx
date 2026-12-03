@@ -10,8 +10,8 @@ import {
   translateSalatName,
   PRAYER_META,
   type PrayerTimesResult,
+  getTrackingDay,
 } from '@bustandeen/core';
-import { getTrackingDay } from '../../utils/trackingDay.js';
 import { salatToday } from '../../utils/salatDay.js';
 import { celebrateAllPrayers, celebrateSmall } from '../../utils/celebrate.js';
 import { translateReference } from '../../utils/localeReference.js';

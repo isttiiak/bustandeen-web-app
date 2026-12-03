@@ -11,7 +11,7 @@ import {
 } from '../../hooks/useAnalytics.js';
 import { useEscapeKey } from '../../hooks/useEscapeKey.js';
 import { useZikrStore } from '../../store/useZikrStore.js';
-import { getTrackingDay } from '../../utils/trackingDay.js';
+import { getTrackingDay } from '@bustandeen/core';
 
 export type ChartInfo = Record<string, { title: string; body: string }>;
 

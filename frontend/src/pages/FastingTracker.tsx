@@ -52,7 +52,7 @@ import {
   VOLUNTARY_BY_ID,
   DayCaution,
 } from '../utils/fastingRules.js';
-import { calcPrayerTimesForDay, formatTime } from '@bustandeen/core';
+import { calcPrayerTimesForDay, formatTime, fastDate } from '@bustandeen/core';
 import { formatLocaleDate } from '../utils/localeDate.js';
 import { translateReference } from '../utils/localeReference.js';
 import MusafirBanner from '../components/MusafirBanner.js';
@@ -74,7 +74,6 @@ import FastingProgressChips from '../components/fasting/FastingProgressChips.js'
 import FastingWeekStrip from '../components/fasting/FastingWeekStrip.js';
 import FastingMonthCalendar from '../components/fasting/FastingMonthCalendar.js';
 import RamadanQadaWarning from '../components/fasting/RamadanQadaWarning.js';
-import { fastDate } from '../utils/dayModel.js';
 
 // ─── component ────────────────────────────────────────────────────────────────
 

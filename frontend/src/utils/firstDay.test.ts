@@ -1,9 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryStorage } from '../test/memoryStorage.js';
 import { firstDayOpen } from './firstDay.js';
-import { loadZoneLookup, calcPrayerTimesForDay } from '@bustandeen/core';
+import {
+  loadZoneLookup,
+  calcPrayerTimesForDay,
+  setDayStartModeLocal,
+  type DayStartMode,
+} from '@bustandeen/core';
 import { salatDayQuery, salatWindow } from './salatDay.js';
-import { setDayStartModeLocal, type DayStartMode } from './trackingDay.js';
 
 // A new person's first day (owner, 2026-11-30) is counted from the first prayer that begins
 // after they start: every salat read says how many of the prayer date's five have begun.

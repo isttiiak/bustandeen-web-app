@@ -1,8 +1,12 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { tahajjudNight } from './tahajjudNight.js';
-import { loadZoneLookup, calcPrayerTimesForDay } from '@bustandeen/core';
-import { setDayStartModeLocal, type DayStartMode } from '../../utils/trackingDay.js';
+import {
+  loadZoneLookup,
+  calcPrayerTimesForDay,
+  setDayStartModeLocal,
+  type DayStartMode,
+} from '@bustandeen/core';
 
 // Time audit g: from Isha to Fajr the card is Tonight's (the coming date), beside the
 // still-open Isha; at any other time it is the night of the date on screen.

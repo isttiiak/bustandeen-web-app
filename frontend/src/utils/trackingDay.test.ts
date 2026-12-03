@@ -9,7 +9,7 @@ import {
   isNewTrackingDay,
   setDayStartModeLocal,
   type DayStartMode,
-} from './trackingDay.js';
+} from '@bustandeen/core';
 import { MemoryStorage } from '../test/memoryStorage.js';
 
 // Audit T2.1. The rule: the worship day starts at Fajr by default (or civil

@@ -1,8 +1,12 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from 'vitest';
-import { loadZoneLookup, calcPrayerTimesForDay } from '@bustandeen/core';
+import {
+  loadZoneLookup,
+  calcPrayerTimesForDay,
+  setDayStartModeLocal,
+  type DayStartMode,
+} from '@bustandeen/core';
 import { prayersDue } from '../utils/salatDay.js';
-import { setDayStartModeLocal, type DayStartMode } from '../utils/trackingDay.js';
 import { insightsDay } from './useInsights.js';
 import { circleQuery } from './useSocial.js';
 import { resetDays } from './useStatsResets.js';

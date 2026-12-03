@@ -24,11 +24,10 @@ import { counterHref, getQuickZikr, type QuickZikr } from '../../utils/zikrQuick
 import { zikrDisplayName } from '../../utils/zikrLibrary.js';
 import { getDayRuling, VOLUNTARY_BY_ID } from '../../utils/fastingRules.js';
 import { nextSunnahFast, quickFastPlan } from '../../utils/fastingQuick.js';
-import { deviceYmd, ymdNoon, calcPrayerTimesForDay, formatTime } from '@bustandeen/core';
+import { deviceYmd, ymdNoon, calcPrayerTimesForDay, formatTime, fastDate } from '@bustandeen/core';
 import { celebrateSmall } from '../../utils/celebrate.js';
 import ZikrLogCountsModal from '../zikr/ZikrLogCountsModal.js';
 import ZikrQuickConfirm from '../zikr/ZikrQuickConfirm.js';
-import { fastDate } from '../../utils/dayModel.js';
 
 /** Home's per-habit quick sections (T3.4 E): one compact card each, at most
  *  two rows of actions, in the user's habit order (utils/homeSections.ts). */

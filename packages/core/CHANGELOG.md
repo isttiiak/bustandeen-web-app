@@ -3,6 +3,13 @@
 Core has its own version. A change in a rule's result is at least a minor version and is listed under
 "Rule changes" with its source.
 
+## 0.7.0
+
+- The five days and the tracking day moved from the website, rules unchanged: `dayModel.ts` (prayer date, open
+  prayer date, fast date, night, counter day and its range) with `getIslamicDay` from its `islamicCalendar.ts`, and
+  `trackingDay.ts` (the day-start mode, the tracking day and its midday). The mode is read through the host's storage
+  under `bustandeen_day_start_mode`. Every answer is recorded in `tests/dayModel.recorded.json`.
+
 ## 0.6.0
 
 - Prayer times moved from the website's `frontend/src/utils/prayerTimes.ts`, rules unchanged: the place's day and

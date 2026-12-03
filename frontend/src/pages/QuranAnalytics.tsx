@@ -23,7 +23,7 @@ import {
 } from '../hooks/useQuran.js';
 import { loadSurahList, surahDisplayName, type SurahMeta } from '../utils/quranData.js';
 import { formatLocaleDate, formatLocaleNumber, formatLocaleTime } from '../utils/localeDate.js';
-import { getTrackingDay } from '../utils/trackingDay.js';
+import { getTrackingDay } from '@bustandeen/core';
 import { BookOpenIcon, FireIcon, SpeakerWaveIcon } from '@heroicons/react/24/outline';
 import { Star8Icon } from '../components/icons/IslamicIcons.js';
 import { CARD, SECTION_TITLE, TILE } from '../components/bustanStyles.js';

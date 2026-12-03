@@ -5,10 +5,15 @@ import en from '../locales/en/common.json';
 import { REFERENCES } from '../data/references/registry.js';
 import { dayEvents } from './calendarEvents.js';
 import type { CalendarDay } from './calendarMonth.js';
-import { SPECIAL_DAYS, getIslamicDay, getTodaySpecialDays } from './islamicCalendar.js';
-import { loadZoneLookup, calcPrayerTimesForDay } from '@bustandeen/core';
+import { SPECIAL_DAYS, getTodaySpecialDays } from './islamicCalendar.js';
+import {
+  getIslamicDay,
+  loadZoneLookup,
+  calcPrayerTimesForDay,
+  setDayStartModeLocal,
+  type DayStartMode,
+} from '@bustandeen/core';
 import { specialDayIds } from './specialDayRules.js';
-import { setDayStartModeLocal, type DayStartMode } from './trackingDay.js';
 
 // Time audit M26 (owner, 2026-11-30): the night is the one between 14 and 15 Sha'ban, so
 // only 15 is marked. 14 was marked too, and there the calendar said the night begins at

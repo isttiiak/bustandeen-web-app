@@ -4,7 +4,7 @@ import { CARD, SECTION_TITLE } from '../bustanStyles.js';
 import type { useZikrSessions } from '../../hooks/useAnalytics.js';
 import { zikrDisplayName } from '../../utils/zikrLibrary.js';
 import { formatLocaleDate, formatLocaleNumber, formatLocaleTime } from '../../utils/localeDate.js';
-import { getTrackingDay } from '../../utils/trackingDay.js';
+import { getTrackingDay } from '@bustandeen/core';
 
 /** Session history for one chosen day. */
 export function ZikrSessionsCard({

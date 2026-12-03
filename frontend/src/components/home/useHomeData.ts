@@ -8,14 +8,19 @@ import { useQuranSummary } from '../../hooks/useQuran.js';
 import { useAuthStore } from '../../store/useAuthStore.js';
 import { getHomeGoals, goalRows, goalsCardShown, homeSections } from '../../utils/homeSections.js';
 import { useMusafir, useTravelHint } from '../../utils/musafir.js';
-import { calcPrayerTimes, getMandatoryWidget, PRAYER_META } from '@bustandeen/core';
-import { getIslamicDay, getTodaySpecialDays, isFriday } from '../../utils/islamicCalendar.js';
+import {
+  calcPrayerTimes,
+  getMandatoryWidget,
+  PRAYER_META,
+  getIslamicDay,
+  fastDate,
+} from '@bustandeen/core';
+import { getTodaySpecialDays, isFriday } from '../../utils/islamicCalendar.js';
 import { getTodaySadaqahVirtueDay } from '../../utils/sadaqahVirtueDays.js';
 import { useCycleActive, useCycleSummary } from '../../hooks/useCycle.js';
 import { useUiStore } from '../../store/useUiStore.js';
 import { prayerDateTimes, salatToday } from '../../utils/salatDay.js';
 import { getRamadanWindow } from '../../utils/ramadan.js';
-import { fastDate } from '../../utils/dayModel.js';
 import { getFridayHour } from '../../utils/fridayHour.js';
 import { HIGHLIGHT_CAP, orderHighlights } from '../../utils/homeSpecial.js';
 import { useUpdateProfile, useUserProfile } from '../../hooks/useUserProfile.js';

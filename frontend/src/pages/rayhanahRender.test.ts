@@ -59,7 +59,7 @@ vi.mock('react-dom', async (original) => ({
 
 import en from '../locales/en/common.json';
 import RayhanahCycle from './RayhanahCycle.js';
-import { getTrackingDay } from '../utils/trackingDay.js';
+import { getTrackingDay } from '@bustandeen/core';
 
 // Audit P4-1: the demo never keeps a started period, so the browser baselines show
 // only the quiet page and its dialogs. This server-renders the unmodified page for
