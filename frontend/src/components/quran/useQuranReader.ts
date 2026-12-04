@@ -49,8 +49,10 @@ export function useQuranReader() {
   const { mutate: setResumeServer } = useSetResume();
   const [tafsirOpen, setTafsirOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
-  const { arabicFont, showTranslit, zoom, changeZoom, fs, editions, editionLabel } =
+  const { arabicFont, showTranslit, zoom, changeZoom, fs, editions, editionLabel, reloadPrefs } =
     useReaderPrefs();
+  // The Quran settings drawer, opened from the reader's top bar.
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   // free/single reads track a resume position; khatam uses the server bookmark,
   // bundles are bounded — neither uses local resume.
@@ -99,10 +101,15 @@ export function useQuranReader() {
     registerSurah(surahNo);
   }, [registerSurah, surahNo]);
 
+  // Auto-play: when an ayah's recitation ends, move to the next one (the
+  // audio hook then recites it). Set once navigation exists, below.
+  const advanceRef = useRef<() => boolean>(() => false);
   const { playing, wordIdx, volume, stopAudio, playAyah, changeVolume } = useReaderAudio(
+    surahNo,
     current,
     idx,
-    t
+    t,
+    () => advanceRef.current()
   );
 
   const { pendingRef, syncResume, goToIdx, goNext, goPrev } = useReaderNavigation({
@@ -130,6 +137,14 @@ export function useQuranReader() {
     suppressSaveRef,
   });
 
+  // Within the view only: the last ayah's end stops the run rather than
+  // finishing the surah (and its redirect or next-surah jump) on its own.
+  advanceRef.current = () => {
+    if (idx >= lastIdx) return false;
+    goNext();
+    return true;
+  };
+
   const {
     fullscreen,
     splitTafsir,
@@ -151,6 +166,7 @@ export function useQuranReader() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (['INPUT', 'SELECT', 'TEXTAREA'].includes((e.target as HTMLElement)?.tagName)) return;
+      if (settingsOpen) return; // the drawer is on top: keys belong to it
       if (e.key === 'ArrowRight') {
         e.preventDefault();
         goNext();
@@ -165,7 +181,7 @@ export function useQuranReader() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [goNext, goPrev, toggleFullscreen]);
+  }, [goNext, goPrev, toggleFullscreen, settingsOpen]);
 
   const isBookmarked = !!summary?.bookmarks?.some(
     (b) => b.surah === surahNo && b.ayah === (current?.numberInSurah ?? 0)
@@ -200,6 +216,14 @@ export function useQuranReader() {
     fs,
     editions,
     editionLabel,
+    settingsOpen,
+    openSettings: () => {
+      setSettingsOpen(true);
+    },
+    closeSettings: () => {
+      setSettingsOpen(false);
+      reloadPrefs();
+    },
     countsGoal,
     surahs,
     ayat,

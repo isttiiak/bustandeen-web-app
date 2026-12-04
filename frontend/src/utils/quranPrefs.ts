@@ -84,6 +84,18 @@ export function setListenCountsAsAyat(on: boolean): void {
   localStorage.setItem(LISTEN_COUNTS_KEY, on ? '1' : '0');
 }
 
+// ── Reader: play the next āyah on its own ───────────────────────────────────
+
+const AUTOPLAY_KEY = 'bustandeen_quran_autoplay';
+
+/** Off by default: the reader recites one āyah per tap unless this is on. */
+export function autoPlayAyat(): boolean {
+  return localStorage.getItem(AUTOPLAY_KEY) === '1';
+}
+export function setAutoPlayAyat(on: boolean): void {
+  localStorage.setItem(AUTOPLAY_KEY, on ? '1' : '0');
+}
+
 // ── Reciter + translations (also read directly by quranData.ts) ────────────
 
 const RECITER_KEY = 'bustandeen_reciter';
@@ -93,4 +105,15 @@ export function getReciterId(): string {
 }
 export function setReciterId(id: string): void {
   localStorage.setItem(RECITER_KEY, id);
+}
+
+/** The reader's one-āyah recitation has its own reciter (Istiak, 2026-12-04):
+ * someone may listen to whole surahs from one voice and read with another. */
+const AYAH_RECITER_KEY = 'bustandeen_ayah_reciter';
+
+export function getAyahReciterId(): string {
+  return localStorage.getItem(AYAH_RECITER_KEY) || 'dossari';
+}
+export function setAyahReciterId(id: string): void {
+  localStorage.setItem(AYAH_RECITER_KEY, id);
 }

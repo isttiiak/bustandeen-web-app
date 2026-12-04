@@ -64,9 +64,9 @@ const DATA_FLOW_ROWS = [
 /** Each provider's own privacy policy, opened in a new tab. Only addresses that
  * loaded and named the provider's policy on 2026-11-28 are listed. A row with
  * no entry has no policy link: sunnah.com, IRD Foundation and flagcdn publish
- * none we could find; the alquran.cloud / Islamic Network / mp3quran row names
- * three providers and only mp3quran has a policy page, so it has none rather
- * than one that covers a third of the row. Never guess an address. The QUL row
+ * none we could find; the alquran.cloud / Islamic Network / mp3quran / EveryAyah
+ * row names four providers and only mp3quran has a policy page, so it has none
+ * rather than one that covers a part of the row. Never guess an address. The QUL row
  * links to Tarteel, QUL's owner. */
 const POLICY_URLS: Partial<Record<(typeof DATA_FLOW_ROWS)[number], string>> = {
   vercel: 'https://vercel.com/legal/privacy-notice',

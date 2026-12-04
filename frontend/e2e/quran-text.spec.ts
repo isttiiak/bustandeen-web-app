@@ -69,12 +69,11 @@ test('a surah opened once reads with no network', async ({ page, context }) => {
   await context.setOffline(false);
 });
 
-test('a guest reads a surah without signing in, and is told nothing is saved (U9)', async ({
-  page,
-}) => {
+test('a guest reads a surah without signing in, and is not asked to (U9)', async ({ page }) => {
   await page.goto('/quran/read/112');
   await expect(page.getByText(firstAyah, { exact: true })).toBeVisible();
-  await expect(page.getByText(/reading as a guest/)).toBeVisible();
+  // v5.201.0: no "reading as a guest" line; sign-in is asked only on saving.
+  await expect(page.getByText(/reading as a guest/)).toHaveCount(0);
   await expect(page.getByTestId('preview-gate')).toHaveCount(0);
   // The bookmark shows, and a tap asks to sign in instead of saving (U10).
   await page.getByRole('button', { name: 'Bookmark this ayah' }).click();

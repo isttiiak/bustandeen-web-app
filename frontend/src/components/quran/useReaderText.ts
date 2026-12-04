@@ -47,11 +47,12 @@ export function useReaderText({
   const [loading, setLoading] = useState(true);
   const [idx, setIdx] = useState(0); // index within `ayat`
   const [resumeAyah, setResumeAyah] = useState<number | null>(null); // continue-or-restart prompt
-  // Which translations the loaded text carries, to notice a language switch.
+  // Which translations (and transliteration) the loaded text carries, to
+  // notice a language switch or a change made in the settings drawer.
   const loadedEditionsRef = useRef<string | null>(null);
   // Read on every render (a small storage read): the app re-renders when the
   // language changes, and that is when the default translation changes.
-  const editionsKey = selectedTranslations().join(',');
+  const editionsKey = `${selectedTranslations().join(',')}|${showTranslit ? 'tr' : ''}`;
 
   const surahMeta = useMemo(
     () => surahs.find((s) => s.number === surahNo) ?? null,
@@ -70,7 +71,7 @@ export function useReaderText({
     resumePromptDoneRef.current = false;
     suppressSaveRef.current = false;
     seenRef.current = new Set();
-    loadedEditionsRef.current = selectedTranslations().join(',');
+    loadedEditionsRef.current = `${selectedTranslations().join(',')}|${showTranslit ? 'tr' : ''}`;
     // The surah list is only the header (name, ayah count); the Arabic is
     // bundled, so a failed list (offline before it was ever cached) must not
     // stop the surah from opening.
@@ -101,9 +102,10 @@ export function useReaderText({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- reload the surah text only when the surah number changes; showTranslit, startAyah and t are read at that moment, so a language or option change must not reload it and reset the reading position
   }, [surahNo]);
 
-  // The language button changes the default translation: swap the translations
-  // in place, keeping the position. A translation the user chose in settings
-  // does not follow the language, so the key stays the same and nothing reloads.
+  // The language button changes the default translation, and the settings
+  // drawer can change the translations or transliteration: swap them in place,
+  // keeping the position. A translation the user chose in settings does not
+  // follow the language, so a language switch alone then reloads nothing.
   useEffect(() => {
     if (loadedEditionsRef.current === null || loadedEditionsRef.current === editionsKey) return;
     let alive = true;

@@ -21,6 +21,33 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.201.0',
+    date: '2026-12-04',
+    text: {
+      en: {
+        title:
+          'Quran settings in the reader, āyah auto-play, and Listen remembers where you stopped',
+        added: [
+          'A settings button in the Quran reader. Change your translation, transliteration or reciter without leaving the surah.',
+          'Auto-play āyāt: turn it on in Quran settings and the reader moves to the next āyah and recites it, until you pause.',
+          'Single-āyah recitation in the reader is now Yasser Al-Dossari by default, like Listen. You can pick a different reciter for the reader and for Listen.',
+          'Listen remembers where you stopped in each surah. When you come back, continue from there or start over, even if your connection dropped.',
+        ],
+        removed: ['The "reading as a guest" line in the reader. You can read without signing in.'],
+      },
+      bn: {
+        title: 'রিডারে কুরআন সেটিংস, আয়াত অটো-প্লে, আর শোনায় থামার জায়গা মনে থাকে',
+        added: [
+          'কুরআন রিডারে সেটিংস বোতাম। সূরা না ছেড়েই অনুবাদ, প্রতিবর্ণীকরণ বা ক্বারী বদলান।',
+          'আয়াত অটো-প্লে: কুরআন সেটিংসে চালু করলে রিডার নিজেই পরের আয়াতে যায় ও তিলাওয়াত করে, যতক্ষণ না আপনি থামান।',
+          'রিডারে এক আয়াতের তিলাওয়াত এখন শোনার মতোই শুরুতে ইয়াসির আদ-দাওসারির। রিডার ও শোনার জন্য আলাদা ক্বারী বেছে নিতে পারেন।',
+          'শোনার সময় প্রতিটি সূরায় কোথায় থেমেছিলেন তা মনে থাকে। ফিরে এলে সেখান থেকে চালিয়ে যান বা শুরু থেকে শুনুন, ইন্টারনেট চলে গেলেও।',
+        ],
+        removed: ['রিডারে "অতিথি হিসেবে পড়ছেন" লাইনটি। সাইন ইন না করেই পড়তে পারেন।'],
+      },
+    },
+  },
+  {
     version: '5.200.3',
     date: '2026-12-04',
     text: {
