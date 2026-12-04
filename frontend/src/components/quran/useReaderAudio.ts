@@ -2,14 +2,16 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 import type { TFunction } from 'i18next';
 import { ayahAudioUrl, type AyahText } from '../../utils/quranData.js';
-import { autoPlayAyat, getAyahReciterId } from '../../utils/quranPrefs.js';
+import { autoNextAyah, autoPlayAyat, getAyahReciterId } from '../../utils/quranPrefs.js';
 
 /**
  * Recite the current ayah, highlight its words, and the volume.
  *
  * By default one tap recites one ayah. With "Auto-play āyāt" on (Quran
- * settings), the end of an ayah moves the reader to the next one and recites
- * it too, until the user pauses or the surah's last ayah in view ends.
+ * settings), every ayah that comes on screen is recited, until the user
+ * pauses. With "Move to the next āyah" on too (the default), the end of an
+ * ayah moves the reader on by itself, until the last ayah in view ends; off,
+ * the reader stays put and the next ayah plays when the user opens it.
  * `onAyahEnded` returns true when it moved on (false at the end of the view).
  */
 export function useReaderAudio(
@@ -78,11 +80,16 @@ export function useReaderAudio(
       a.addEventListener('ended', () => {
         if (audioRef.current !== a) return; // a newer ayah took over
         stopAudio();
-        // Auto-play is read at this moment, so a change in settings applies
-        // to the very next ayah.
-        if (!(runningRef.current && autoPlayAyat() && onEndedRef.current())) {
+        // The settings are read at this moment, so a change applies to the
+        // very next ayah.
+        if (!runningRef.current || !autoPlayAyat()) {
           runningRef.current = false;
+          return;
         }
+        // Auto next off: stay on this ayah. The run goes on, so the next
+        // ayah the reader opens is recited by itself.
+        if (!autoNextAyah()) return;
+        if (!onEndedRef.current()) runningRef.current = false;
       });
       a.addEventListener('error', () => {
         if (audioRef.current !== a) return;

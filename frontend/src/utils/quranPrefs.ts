@@ -96,6 +96,18 @@ export function setAutoPlayAyat(on: boolean): void {
   localStorage.setItem(AUTOPLAY_KEY, on ? '1' : '0');
 }
 
+const AUTONEXT_KEY = 'bustandeen_quran_autonext';
+
+/** With auto-play on: move to the next āyah when one ends (on by default).
+ * Off, the reader stays on the āyah (its meaning, its tafsir) and the next
+ * āyah plays by itself only when the reader opens it. */
+export function autoNextAyah(): boolean {
+  return localStorage.getItem(AUTONEXT_KEY) !== '0';
+}
+export function setAutoNextAyah(on: boolean): void {
+  localStorage.setItem(AUTONEXT_KEY, on ? '1' : '0');
+}
+
 // ── Reciter + translations (also read directly by quranData.ts) ────────────
 
 const RECITER_KEY = 'bustandeen_reciter';
