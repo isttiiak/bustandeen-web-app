@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.200.3',
+    date: '2026-12-04',
+    text: {
+      en: {
+        title: 'The Prayer Times timeline joins the shared rules',
+        added: [
+          'The times on the Prayer Times page timeline (Ishraq and Duha, the forbidden times, Awwabin, the end of Isha and Tahajjud) are now worked out in the shared home for the website and the coming phone app, so both will show the same times. The page looks and works exactly as before.',
+        ],
+      },
+      bn: {
+        title: 'নামাযের সময় পাতার টাইমলাইন এখন একই নিয়মে',
+        added: [
+          'নামাযের সময় পাতার টাইমলাইনের সময়গুলো (ইশরাক ও দুহা, নিষিদ্ধ সময়, আওয়াবিন, এশার শেষ সময় ও তাহাজ্জুদ) এখন ওয়েবসাইট ও আসন্ন মোবাইল অ্যাপের জন্য একই জায়গায় হিসাব হয়, তাই দুটোতেই একই সময় দেখাবে। পাতাটি দেখতে ও কাজে আগের মতোই আছে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.200.2',
     date: '2026-12-04',
     text: {
