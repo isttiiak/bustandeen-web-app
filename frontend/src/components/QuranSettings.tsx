@@ -23,11 +23,10 @@ import {
   setTranslitEnabled,
   listenCountsAsAyat,
   setListenCountsAsAyat,
-  autoPlayAyat,
-  setAutoPlayAyat,
 } from '../utils/quranPrefs.js';
 import ExtLink from './ExtLink.js';
 import { ReciterSettings } from './quran/ReciterSettings.js';
+import { ReaderPlaybackSettings } from './quran/ReaderPlaybackSettings.js';
 import { SettingsToggleCard } from './quran/SettingsToggleCard.js';
 
 /** FontKind → the PATCH /api/quran/profile field it syncs to. */
@@ -107,7 +106,6 @@ export default function QuranSettings({ open, onClose }: { open: boolean; onClos
   const [arabicFontId, setArabicFontId] = useState(() => getArabicFont().id);
   const [translit, setTranslit] = useState(translitEnabled);
   const [listenCounts, setListenCounts] = useState(listenCountsAsAyat);
-  const [autoPlay, setAutoPlay] = useState(autoPlayAyat);
   const [fontSizes, setFontSizes] = useState<Record<FontKind, number>>({
     arabic: getFontPx('arabic'),
     translation: getFontPx('translation'),
@@ -120,7 +118,6 @@ export default function QuranSettings({ open, onClose }: { open: boolean; onClos
   useEffect(() => {
     if (open) {
       setTranslations(selectedTranslations());
-      setAutoPlay(autoPlayAyat());
     }
   }, [open]);
 
@@ -425,20 +422,8 @@ export default function QuranSettings({ open, onClose }: { open: boolean; onClos
                 }}
               />
 
-              {/* ── Reader: recite the next āyah on its own ── */}
-              <SettingsToggleCard
-                tone="info"
-                title={t('quranSettings.autoPlayTitle', 'Auto-play āyāt')}
-                description={t(
-                  'quranSettings.autoPlayDesc',
-                  'In the reader, play once and the recitation moves on to the next āyah by itself, until you pause or the surah ends.'
-                )}
-                checked={autoPlay}
-                onChange={(on) => {
-                  setAutoPlay(on);
-                  setAutoPlayAyat(on);
-                }}
-              />
+              {/* ── Reader: auto-play and moving on ── */}
+              <ReaderPlaybackSettings open={open} />
 
               {/* ── Listening → ayat counting ── */}
               <SettingsToggleCard
@@ -549,6 +534,14 @@ export default function QuranSettings({ open, onClose }: { open: boolean; onClos
                   {t('nav.settingsDangerZone', 'Settings → Danger zone')}
                 </a>
                 .
+              </p>
+
+              {/* Keyboard shortcuts of the reader (no keyboard on a phone) */}
+              <p className="hidden sm:block text-white/70 text-[11px] leading-relaxed">
+                {t(
+                  'quranSettings.keyboardHint',
+                  'Keyboard in the reader: ← → move between āyāt, F for fullscreen, Esc to leave it.'
+                )}
               </p>
             </div>
           </motion.aside>

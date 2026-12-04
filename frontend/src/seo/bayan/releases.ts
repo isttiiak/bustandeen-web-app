@@ -21,6 +21,26 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.202.0',
+    date: '2026-12-04',
+    text: {
+      en: {
+        title: 'Listen and stay on an āyah in the Quran reader',
+        added: [
+          'A new Quran setting, "Move to the next āyah", under Auto-play āyāt. Turn it off to stay on an āyah after its recitation and read its meaning or tafsir. The next āyah plays by itself when you open it.',
+          'The keyboard shortcuts of the reader are now listed at the bottom of Quran settings.',
+        ],
+      },
+      bn: {
+        title: 'কুরআন রিডারে শুনুন, আর আয়াতেই থাকুন',
+        added: [
+          'কুরআন সেটিংসে "আয়াত স্বয়ংক্রিয়ভাবে চালান"-এর নিচে নতুন সেটিং "পরের আয়াতে নিজে যান"। বন্ধ রাখলে তিলাওয়াত শেষে আয়াতেই থাকবে, যাতে অর্থ বা তাফসীর পড়তে পারেন। পরের আয়াত খুললে সেটি নিজে থেকে বাজবে।',
+          'রিডারের কিবোর্ড শর্টকাট এখন কুরআন সেটিংসের নিচে দেখা যায়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.201.0',
     date: '2026-12-04',
     text: {
