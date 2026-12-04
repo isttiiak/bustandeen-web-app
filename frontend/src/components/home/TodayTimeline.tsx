@@ -10,6 +10,7 @@ import {
   translateSalatName,
   PRAYER_META,
   type PrayerTimesResult,
+  type SavedPlace,
   getTrackingDay,
 } from '@bustandeen/core';
 import { salatToday } from '../../utils/salatDay.js';
@@ -39,6 +40,7 @@ const KAZA_BTN =
  */
 export default function TodayTimeline({
   times,
+  place,
   now,
   log,
   excused,
@@ -46,6 +48,8 @@ export default function TodayTimeline({
   showAdhkar = true,
 }: {
   times: PrayerTimesResult;
+  /** The saved place: ʿIshāʾ's end (the Islamic midnight) from its real next Fajr. */
+  place?: SavedPlace | null;
   now: Date;
   log: SalatLog | undefined;
   excused: boolean;
@@ -72,7 +76,7 @@ export default function TodayTimeline({
       tasbeeh: current?.tasbeeh ?? false,
       ayatulKursi: current?.ayatulKursi ?? false,
       windowStart: row.time.toISOString(),
-      windowEnd: getPrayerEndTime(row.id, times).toISOString(),
+      windowEnd: getPrayerEndTime(row.id, times, place).toISOString(),
     });
     const doneAfter = rows.filter(
       (r) => r.id === row.id || r.status === 'completed' || r.status === 'kaza'

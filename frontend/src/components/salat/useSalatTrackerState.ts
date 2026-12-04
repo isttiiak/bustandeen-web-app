@@ -113,7 +113,7 @@ export function useSalatTrackerState() {
     try {
       const loc = JSON.parse(stored) as { latitude: number; longitude: number };
       const times = calcPrayerTimesForDay(loc.latitude, loc.longitude, selectedDate);
-      const info = getCurrentAndNextPrayer(times, minuteNow);
+      const info = getCurrentAndNextPrayer(times, minuteNow, loc);
       return {
         times: {
           fajr: times.fajr,
@@ -123,6 +123,8 @@ export function useSalatTrackerState() {
           isha: times.isha,
         } as Record<string, Date>,
         full: times,
+        // The saved place: the night's ends (ʿIshāʾ's midnight, the next Fajr) from its real days.
+        place: loc,
         nextTime: info.nextTime,
         // During the sun-setting forbidden window (last ~17 min before
         // Maghrib), Asr is technically over but Maghrib hasn't begun — don't
@@ -159,7 +161,7 @@ export function useSalatTrackerState() {
   // waiting until the day rolls over into "missed".
   const isOverdueToday = (prayerId: PrayerId): boolean => {
     if (!isToday || !todayPrayerTimes?.full) return false;
-    const end = getPrayerEndTime(prayerId, todayPrayerTimes.full);
+    const end = getPrayerEndTime(prayerId, todayPrayerTimes.full, todayPrayerTimes.place);
     return minuteNow > end;
   };
 

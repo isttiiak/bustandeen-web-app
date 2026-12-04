@@ -88,7 +88,7 @@ export default function PrayerTimes() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only re-run when the coordinates themselves change, not on every saveLocation identity
   }, [location?.latitude, location?.longitude]);
 
-  const info = times ? getCurrentAndNextPrayer(times, now) : null;
+  const info = times ? getCurrentAndNextPrayer(times, now, location) : null;
 
   const timeline = useMemo(
     () => (times ? buildTimeline(times, t, now, location) : []),

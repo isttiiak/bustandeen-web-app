@@ -136,7 +136,7 @@ export function useSalatPrayerHandlers(
       // library + saved location. Omitted when there's no location set.
       const windowStartDate = todayPrayerTimes?.times[prayer];
       const windowEndDate = todayPrayerTimes?.full
-        ? getPrayerEndTime(prayer, todayPrayerTimes.full)
+        ? getPrayerEndTime(prayer, todayPrayerTimes.full, todayPrayerTimes.place)
         : undefined;
       updatePrayer.mutate({
         prayer,
@@ -235,7 +235,9 @@ export function useSalatPrayerHandlers(
     const windowOf = (p: PrayerId) => {
       const start = isToday ? todayPrayerTimes?.times[p] : undefined;
       const end =
-        isToday && todayPrayerTimes?.full ? getPrayerEndTime(p, todayPrayerTimes.full) : undefined;
+        isToday && todayPrayerTimes?.full
+          ? getPrayerEndTime(p, todayPrayerTimes.full, todayPrayerTimes.place)
+          : undefined;
       return {
         windowStart: start ? start.toISOString() : undefined,
         windowEnd: end ? end.toISOString() : undefined,

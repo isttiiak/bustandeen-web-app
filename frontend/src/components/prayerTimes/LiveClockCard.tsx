@@ -50,7 +50,7 @@ export default function LiveClockCard({
     return () => clearInterval(iv);
   }, []);
 
-  const info = times ? getCurrentAndNextPrayer(times, now) : null;
+  const info = times ? getCurrentAndNextPrayer(times, now, location) : null;
 
   // Suhoor and iftar of the next fast: today's until Maghrib, then
   // tomorrow's. The same times as the Ramadan page (sehri is its own time,
@@ -86,7 +86,7 @@ export default function LiveClockCard({
         ? times.fajr
         : info.current === 'maghrib' && now < times.fajr
           ? info.nextTime // last night's ʿIshāʾ (far north in summer)
-          : getPrayerEndTime(info.current, times)
+          : getPrayerEndTime(info.current, times, location)
       : null;
   const endMs = currentEnd ? currentEnd.getTime() - now.getTime() : null;
 
