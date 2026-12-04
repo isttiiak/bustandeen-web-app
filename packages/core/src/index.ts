@@ -82,6 +82,19 @@ export {
   isNewTrackingDay,
   setDayStartModeLocal,
 } from './trackingDay.js';
+export { dayTimeline } from './dayTimeline.js';
+export type {
+  DayTimelineEntry,
+  DayTimelineEvent,
+  DayTimelineEventId,
+  DayTimelineForbidden,
+  DayTimelineForbiddenId,
+  DayTimelineId,
+  DayTimelineNafl,
+  DayTimelineNaflId,
+  DayTimelinePrayer,
+  DayTimelinePrayerId,
+} from './dayTimeline.js';
 export { calcQiblaBearing } from './qibla.js';
 export {
   addDaysYmd,
@@ -109,4 +122,4 @@ export type { SavedPlace } from './placeClock.js';
 export { getUserTimezoneOffset } from './timezone.js';
 
 /** Core's own version (package.json), not the website's. */
-export const CORE_VERSION = '0.7.0';
+export const CORE_VERSION = '0.8.0';

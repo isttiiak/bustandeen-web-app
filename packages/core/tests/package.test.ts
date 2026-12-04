@@ -49,6 +49,7 @@ describe('core package', () => {
       'countryFromTimeZone',
       'countryName',
       'countryTimeAdjustments',
+      'dayTimeline',
       'deviceCountry',
       'deviceYmd',
       'deviceZone',
