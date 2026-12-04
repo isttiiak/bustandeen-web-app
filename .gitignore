@@ -80,3 +80,5 @@ docs/design/ramadan-print-sheet/
 # GitHub issue templates are repo-facing too (SEC-06).
 !.github/ISSUE_TEMPLATE/*.md
 archive/* 
+# Native app planning kit (seed for the separate bustandeen-app repo) - local only
+native-app/
