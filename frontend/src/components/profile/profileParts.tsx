@@ -1,5 +1,6 @@
 // Profile page building blocks (audit T2.4: moved out of pages/Profile.tsx unchanged): country/city data, preset avatars, date helpers, types, flag and Google logo.
 import React from 'react';
+import { PROFILE_COUNTRY_CODES } from '@bustandeen/core';
 import { formatLocaleDate } from '../../utils/localeDate.js';
 
 // ── Country → Cities data ─────────────────────────────────────────────────────
@@ -198,67 +199,9 @@ export const COUNTRIES_CITIES: Record<string, string[]> = {
 
 export const SORTED_COUNTRIES = Object.keys(COUNTRIES_CITIES).sort();
 
-export const COUNTRY_CODES: Record<string, string> = {
-  Afghanistan: 'AF',
-  Algeria: 'DZ',
-  Australia: 'AU',
-  Azerbaijan: 'AZ',
-  Bangladesh: 'BD',
-  Belgium: 'BE',
-  'Bosnia and Herzegovina': 'BA',
-  Brazil: 'BR',
-  Brunei: 'BN',
-  Canada: 'CA',
-  China: 'CN',
-  Egypt: 'EG',
-  France: 'FR',
-  Germany: 'DE',
-  Ghana: 'GH',
-  India: 'IN',
-  Indonesia: 'ID',
-  Iran: 'IR',
-  Iraq: 'IQ',
-  Jordan: 'JO',
-  Kazakhstan: 'KZ',
-  Kenya: 'KE',
-  Kuwait: 'KW',
-  Kyrgyzstan: 'KG',
-  Lebanon: 'LB',
-  Libya: 'LY',
-  Malaysia: 'MY',
-  Maldives: 'MV',
-  Mali: 'ML',
-  Mauritania: 'MR',
-  Morocco: 'MA',
-  Netherlands: 'NL',
-  Niger: 'NE',
-  Nigeria: 'NG',
-  Oman: 'OM',
-  Pakistan: 'PK',
-  Palestine: 'PS',
-  Philippines: 'PH',
-  Qatar: 'QA',
-  Russia: 'RU',
-  'Saudi Arabia': 'SA',
-  Senegal: 'SN',
-  'Sierra Leone': 'SL',
-  Somalia: 'SO',
-  'South Africa': 'ZA',
-  Spain: 'ES',
-  Sudan: 'SD',
-  Syria: 'SY',
-  Tajikistan: 'TJ',
-  Tanzania: 'TZ',
-  Tunisia: 'TN',
-  Turkey: 'TR',
-  Turkmenistan: 'TM',
-  Uganda: 'UG',
-  'United Arab Emirates': 'AE',
-  'United Kingdom': 'GB',
-  'United States': 'US',
-  Uzbekistan: 'UZ',
-  Yemen: 'YE',
-};
+/** Name → ISO code, from core's table: the same names map to a country for the
+ * Hijri date on Automatic (core's countryCodeFromName), on every engine. */
+export const COUNTRY_CODES: Readonly<Record<string, string>> = PROFILE_COUNTRY_CODES;
 
 export function CountryFlag({ countryName }: { countryName: string }) {
   const code = COUNTRY_CODES[countryName];

@@ -1,6 +1,7 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { autoHijriCountry } from './hijriCountry.js';
-import { loadZoneLookup, resetZoneLookupForTests } from '@bustandeen/core';
+import { countryCodeFromName, loadZoneLookup, resetZoneLookupForTests } from '@bustandeen/core';
+import { COUNTRIES_CITIES, COUNTRY_CODES } from '../components/profile/profileParts.js';
 import { MemoryStorage } from '../test/memoryStorage.js';
 
 // Automatic Hijri date (T4.1): the country whose moon-sighting records apply.
@@ -64,5 +65,15 @@ describe('autoHijriCountry', () => {
     process.env.TZ = 'Asia/Dhaka';
     save(LONDON);
     expect(autoHijriCountry(undefined)).toBe('GB');
+  });
+});
+
+describe('the profile country list', () => {
+  it('is the list core maps, so every country a user picks finds its records', () => {
+    expect(Object.keys(COUNTRIES_CITIES).sort()).toEqual(Object.keys(COUNTRY_CODES).sort());
+    for (const name of Object.keys(COUNTRIES_CITIES)) {
+      expect(countryCodeFromName(name), name).toBe(COUNTRY_CODES[name]);
+    }
+    expect(autoHijriCountry('United Kingdom')).toBe('GB');
   });
 });

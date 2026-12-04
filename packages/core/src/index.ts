@@ -96,7 +96,7 @@ export {
   ummAlQura,
 } from './hijriOffset.js';
 export type { HijriDaySource, HijriInputs, HijriYmd, MoonSightingRecord } from './hijriOffset.js';
-export { autoHijriCountry, countryCodeFromName } from './hijriCountry.js';
+export { PROFILE_COUNTRY_CODES, autoHijriCountry, countryCodeFromName } from './hijriCountry.js';
 export type {
   DayTimelineEntry,
   DayTimelineEvent,
@@ -136,4 +136,4 @@ export type { SavedPlace } from './placeClock.js';
 export { getUserTimezoneOffset } from './timezone.js';
 
 /** Core's own version (package.json), not the website's. */
-export const CORE_VERSION = '0.10.0';
+export const CORE_VERSION = '0.11.0';

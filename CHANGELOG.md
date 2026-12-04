@@ -2,6 +2,18 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.202.3 - The Hijri date's country, the same on every device - 2026-12-05
+
+### Fixed
+
+- **The profile country picks the right moon-sighting records on every engine** (core 0.11.0): `autoHijriCountry` built its country-name map from `Intl.DisplayNames`, which the native app's engine (Hermes) lacks, so the app would have ignored the profile country and used the zone. The map is now a static table in core, `PROFILE_COUNTRY_CODES`, which is also the profile page's country list (`profileParts.tsx` reads `COUNTRY_CODES` from it), so every country a user can pick maps.
+- **United Kingdom is GB:** Node named the reserved code `UK` "United Kingdom", so a UK profile got `UK` while a UK zone got `GB`. Moon-sighting records use ISO codes, so a UK committee's records are `GB`.
+- Bosnia and Herzegovina, Palestine and Turkey from the profile list now map (Node spells them "Bosnia & Herzegovina", "Palestinian Territories" and "Türkiye", so they fell back to the zone); those three spellings map too.
+
+### Tests
+
+- `packages/core/fixtures/hijri.json`: the `country` answers are rerecorded with seven more names; only "United Kingdom" changed (UK → GB). Every Hijri day and moment is unchanged. Core replays the names with `Intl.DisplayNames` removed; the website checks its country list is core's table.
+
 ## v5.202.2 - The Hijri date moves to the shared rules - 2026-12-05
 
 ### Changed (code only)
