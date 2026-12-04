@@ -225,9 +225,19 @@ export const CREDITS: Record<BayanLang, Credit[]> = {
       href: 'https://tanzil.net',
     },
     {
-      what: 'Translations and recitation',
-      who: 'Al Quran Cloud, Islamic Network, mp3quran, EveryAyah',
+      what: 'Translations',
+      who: 'Al Quran Cloud and Islamic Network',
       href: 'https://alquran.cloud',
+    },
+    {
+      what: 'Āyah-by-āyah recitation in the reader',
+      who: 'EveryAyah.com (Mishary Alafasy from Islamic Network)',
+      href: 'https://everyayah.com',
+    },
+    {
+      what: 'Whole-surah recitation in Listen',
+      who: 'mp3quran.net and Islamic Network',
+      href: 'https://mp3quran.net',
     },
     { what: 'Tafsir', who: 'Quran.com', href: 'https://quran.com' },
     { what: 'Hadith references', who: 'sunnah.com', href: 'https://sunnah.com' },
@@ -254,9 +264,19 @@ export const CREDITS: Record<BayanLang, Credit[]> = {
       href: 'https://tanzil.net',
     },
     {
-      what: 'অনুবাদ ও তিলাওয়াত',
-      who: 'Al Quran Cloud, Islamic Network, mp3quran, EveryAyah',
+      what: 'অনুবাদ',
+      who: 'Al Quran Cloud ও Islamic Network',
       href: 'https://alquran.cloud',
+    },
+    {
+      what: 'রিডারে আয়াত ধরে তিলাওয়াত',
+      who: 'EveryAyah.com (মিশারি আলাফাসি Islamic Network থেকে)',
+      href: 'https://everyayah.com',
+    },
+    {
+      what: 'লিসেনে পুরো সূরার তিলাওয়াত',
+      who: 'mp3quran.net ও Islamic Network',
+      href: 'https://mp3quran.net',
     },
     { what: 'তাফসীর', who: 'Quran.com', href: 'https://quran.com' },
     { what: 'হাদিসের সূত্র', who: 'sunnah.com', href: 'https://sunnah.com' },

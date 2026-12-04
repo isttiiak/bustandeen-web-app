@@ -14,7 +14,7 @@ All notable changes to Ihsan are documented here. Format is loosely [Keep a Chan
 
 ### Changed
 
-- **Privacy, sources and credits** name EveryAyah as the source of single-āyah audio; `vercel.json` adds `https://everyayah.com` to `media-src`; the `data:quran-audio` reference covers it.
+- **Credit for EveryAyah:** bayan Credits splits recitation into its own entries, "Āyah-by-āyah recitation in the reader: EveryAyah.com" (linked) and "Whole-surah recitation in Listen: mp3quran.net and Islamic Network"; the reader's reciter setting and the Listen footer name their audio source (Listen no longer says "the Islamic Network CDN" for all of it). EveryAyah publishes no terms of use we could find, so it is credited wherever its audio is used. Privacy and sources also name EveryAyah as the source of single-āyah audio; `vercel.json` adds `https://everyayah.com` to `media-src`; the `data:quran-audio` reference covers it.
 
 ### Removed
 

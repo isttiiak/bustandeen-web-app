@@ -1912,7 +1912,7 @@
     "dailyGoal": "daily goal",
     "andStreak": "and streak",
     "signInToSave": "(sign in to save it)",
-    "loggedTail": ", counted from each surah's own length. Recitation streamed free from the Islamic Network CDN.",
+    "loggedTail": ", counted from each surah's own length. Recitation streamed free from mp3quran.net and Islamic Network.",
     "rayhanahNote": "During Rayhanah days, listening keeps your Quran connection, and your Noor, alive.",
     "timerActive": "Active listening time this visit",
     "timerPaused": "Paused. Press play to keep counting"
@@ -2002,7 +2002,7 @@
     "khatamResetDesc": "Bookmark back to 1:1, journey un-started. Completed count stays.",
     "khatamResetDone": "Khatam journey reset",
     "ayahReciterLabel": "Reciter in the reader",
-    "ayahReciterNote": "One āyah at a time, while you read.",
+    "ayahReciterNote": "One āyah at a time, while you read. Audio from EveryAyah.com (Alafasy from Islamic Network).",
     "autoPlayDesc": "In the reader, play once and the recitation moves on to the next āyah by itself, until you pause or the surah ends.",
     "autoPlayTitle": "Auto-play āyāt",
     "listenDesc": "When on, listening time is converted into āyāt and logged toward your daily goal and streak.",

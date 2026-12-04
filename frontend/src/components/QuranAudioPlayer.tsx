@@ -486,7 +486,7 @@ export default function QuranAudioPlayer() {
               {!user && ` ${t('quranAudioPlayer.signInToSave', '(sign in to save it)')}`}
               {t(
                 'quranAudioPlayer.loggedTail',
-                ", counted from each surah's own length. Recitation streamed free from the Islamic Network CDN."
+                ", counted from each surah's own length. Recitation streamed free from mp3quran.net and Islamic Network."
               )}
               {user?.gender === 'female' && (
                 <>

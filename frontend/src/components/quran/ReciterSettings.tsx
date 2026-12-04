@@ -73,7 +73,10 @@ export function ReciterSettings({ onListenChange }: { onListenChange: (id: strin
           {options}
         </select>
         <p className="text-white/70 text-[10px] mt-1">
-          {t('quranSettings.ayahReciterNote', 'One āyah at a time, while you read.')}
+          {t(
+            'quranSettings.ayahReciterNote',
+            'One āyah at a time, while you read. Audio from EveryAyah.com (Alafasy from Islamic Network).'
+          )}
         </p>
       </div>
     </div>
