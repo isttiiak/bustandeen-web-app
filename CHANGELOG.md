@@ -2,6 +2,28 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.201.0 - Quran: settings in the reader, āyah auto-play, Yasser Al-Dossari everywhere, and Listen remembers where you stopped - 2026-12-04
+
+### Added
+
+- **Reader settings:** a gear in the reader's top bar opens the Quran settings drawer on the page. Translations and transliteration chosen there swap in place (`useReaderText` keys the editions on translations + transliteration), so a translation that follows the app language can be fixed without leaving the surah.
+- **Auto-play āyāt** (Quran settings, off by default, `bustandeen_quran_autoplay`): during a listening run the end of an āyah moves the reader on and recites the next, until pause, an error or the last āyah in view. The setting is read at each āyah's end, so a change applies to the next one.
+- **Reciter in the reader** (`bustandeen_ayah_reciter`, default `dossari`): the one-āyah recitation now defaults to Yasser Al-Dossari from EveryAyah (`everyayah.com/data/Yasser_Ad-Dussary_128kbps/`), with Abdul Basit, Husary, Sudais, Maher and Minshawi from EveryAyah and Alafasy from Islamic Network. The Listen reciter setting is renamed "Reciter in Listen".
+- **Listen: continue or start over.** The heard position (`audio.currentTime`) is saved per surah and reciter on this device (`bustandeen_listen_pos`, 30 most recent surahs): about once a second while playing, and at once on pause, surah or reciter change, tab hidden and page leave. Returning to the surah with the same reciter offers Continue (2 s before the saved second) or Start over. A dropped connection stops playback where the buffer ran out, so the saved point is the last one heard. All seven Listen reciters' files are constant-bitrate MP3 with byte ranges (checked 2026-12-04), so the seek lands on the saved second. Finishing the surah or seeking under 5 s forgets it.
+- Both new reader prefs sync across devices (`prefsSync.ts` and `userPrefs.service.ts` allowlists).
+
+### Changed
+
+- **Privacy, sources and credits** name EveryAyah as the source of single-āyah audio; `vercel.json` adds `https://everyayah.com` to `media-src`; the `data:quran-audio` reference covers it.
+
+### Removed
+
+- The reader's "You are reading as a guest" line. Guests read without a sign-in prompt; saving (a bookmark) still asks.
+
+### Tests
+
+- `utils/listenResume.test.ts`; `QuranSettings.tsx` split into `ReciterSettings.tsx` and `SettingsToggleCard.tsx` (cap 590), `QuranAudioPlayer.tsx` cap 506.
+
 ## v5.200.2 - Privacy: the phone app asks for approximate location only - 2026-12-04
 
 Text-only: no behaviour change. The native app (Android and iPhone) now has a saved place for prayer times, so the privacy page says how it asks for location.
