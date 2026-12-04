@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.202.2',
+    date: '2026-12-05',
+    text: {
+      en: {
+        title: 'The Hijri date joins the shared rules',
+        added: [
+          "The Hijri date rule (your own -1/+1 day, then your country's moon-sighting announcements, then Umm al-Qura) now sits in the shared home for the website and the coming phone app, so both will show the same date. Your Hijri date is the same as before.",
+        ],
+      },
+      bn: {
+        title: 'হিজরি তারিখের হিসাব এক জায়গায়',
+        added: [
+          'হিজরি তারিখের নিয়ম (আপনার নিজের -১/+১ দিন, তারপর আপনার দেশের চাঁদ দেখার ঘোষণা, তারপর উম্মুল কুরা) এখন ওয়েবসাইট ও আসন্ন মোবাইল অ্যাপের জন্য একই জায়গায় রাখা হয়েছে, তাই দুটোতেই একই তারিখ দেখাবে। আপনার হিজরি তারিখ আগের মতোই আছে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.202.1',
     date: '2026-12-04',
     text: {

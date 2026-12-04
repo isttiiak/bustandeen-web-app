@@ -7,6 +7,7 @@
 // the screen says that a Hijri date begins at the previous Maghrib.
 
 import { bengaliDate, type BengaliDate } from './bengaliCalendar.js';
+import type { HijriInputs } from '@bustandeen/core';
 import {
   addDays,
   resolveHijriDay,
@@ -17,12 +18,8 @@ import {
 
 export type CalendarKind = 'greg' | 'hijri' | 'bn';
 
-export interface HijriInputs {
-  manual: boolean;
-  userOffset: number;
-  country: string | null;
-  records: readonly MoonSightingRecord[];
-}
+/** The Hijri inputs are core's (packages/core/src/hijriOffset.ts). */
+export type { HijriInputs };
 
 export interface CalendarDay {
   ymd: string;

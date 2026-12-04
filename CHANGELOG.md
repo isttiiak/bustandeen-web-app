@@ -2,6 +2,18 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.202.2 - The Hijri date moves to the shared rules - 2026-12-05
+
+### Changed (code only)
+
+- The Hijri date rule moved from `frontend/src/utils/hijriOffset.ts` and `hijriCountry.ts` to `packages/core` (0.10.0), rule unchanged: the user's own -1/0/+1 offset first, then the country's moon-sighting records (late and early month starts carried back to the nearest month that can take the day, a 30th day when the next month's record starts later), then plain Umm al-Qura. The Umm al-Qura formatter and its per-day cache moved with it, so the prerendered Ramadan calendars still build one formatter. The two website files now re-export core, so no import path changed.
+- `autoHijriCountry` and `countryCodeFromName` (profile country, else the saved place's, else the phone's) moved with it. `HijriInputs` is core's; `calendarMonth.ts` re-exports it.
+- New in core: `resolveHijriToday(inputs, now?)`, the Hijri date of the Islamic day (from Maghrib at the saved place) from explicit inputs, for the native app. The storage keys, the records cache, `syncHijriFromServer`, the window event and `formatHijriDate` stay in `islamicCalendar.ts`.
+
+### Tests
+
+- Every answer of v5.202.1 is recorded from before the move as golden vectors in `packages/core/fixtures/hijri.json` (the native app replays them on Hermes): `resolveHijriDay` for every day from 1 Nov 2026 to 30 Apr 2027 in 16 cases (no record, a record on time, late, two days late and early, a 30th day, the user's -1 and +1, records that contradict each other, a record too far from Umm al-Qura, another country's record), `autoHijriCountry` for profile names, and the Hijri date of the Islamic day every 30 minutes around 1 Ramadan 1448 in Dhaka. The website and core both replay them.
+
 ## v5.202.1 - One night for Home and the Prayer Times page - 2026-12-04
 
 No rule changed: the night is still ʿIshāʾ to Fajr. The end of ʿIshāʾ's preferred time (the Islamic midnight), the Tahajjud window and the next Fajr now come from the saved place's real yesterday and tomorrow instead of today's times ± 24 h, from one helper in core (0.9.0, `getNight`), so Home and the Prayer Times page can no longer show two answers.
