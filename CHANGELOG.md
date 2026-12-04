@@ -2,7 +2,7 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
-## v5.200.4 - One night for Home and the Prayer Times page - 2026-12-04
+## v5.201.1 - One night for Home and the Prayer Times page - 2026-12-04
 
 No rule changed: the night is still ʿIshāʾ to Fajr. The end of ʿIshāʾ's preferred time (the Islamic midnight), the Tahajjud window and the next Fajr now come from the saved place's real yesterday and tomorrow instead of today's times ± 24 h, from one helper in core (0.9.0, `getNight`), so Home and the Prayer Times page can no longer show two answers.
 
@@ -15,6 +15,27 @@ No rule changed: the night is still ʿIshāʾ to Fajr. The end of ʿIshāʾ's pr
 ### Tests
 
 - The night's answers in core 0.8.0 are recorded before the change (`packages/core/tests/night.recorded.json`, 1,665 moments): Dhaka, London (default and 18° methods, both clock changes), Reykjavik and Tromso at the solstices and the March equinox. Without a place every answer is unchanged; with a place every change is the dropped shortcut's size or listed in the test, and Home and the page agree at every moment. The timeline record and the page baselines (`prayerTimeline.baselines/`, `salatTrackerRender.baselines/`) change only in ʿIshāʾ's best and final end and Tahajjud.
+## v5.201.0 - Quran: settings in the reader, āyah auto-play, Yasser Al-Dossari everywhere, and Listen remembers where you stopped - 2026-12-04
+
+### Added
+
+- **Reader settings:** a gear in the reader's top bar opens the Quran settings drawer on the page. Translations and transliteration chosen there swap in place (`useReaderText` keys the editions on translations + transliteration), so a translation that follows the app language can be fixed without leaving the surah.
+- **Auto-play āyāt** (Quran settings, off by default, `bustandeen_quran_autoplay`): during a listening run the end of an āyah moves the reader on and recites the next, until pause, an error or the last āyah in view. The setting is read at each āyah's end, so a change applies to the next one.
+- **Reciter in the reader** (`bustandeen_ayah_reciter`, default `dossari`): the one-āyah recitation now defaults to Yasser Al-Dossari from EveryAyah (`everyayah.com/data/Yasser_Ad-Dussary_128kbps/`), with Abdul Basit, Husary, Sudais, Maher and Minshawi from EveryAyah and Alafasy from Islamic Network. The Listen reciter setting is renamed "Reciter in Listen".
+- **Listen: continue or start over.** The heard position (`audio.currentTime`) is saved per surah and reciter on this device (`bustandeen_listen_pos`, 30 most recent surahs): about once a second while playing, and at once on pause, surah or reciter change, tab hidden and page leave. Returning to the surah with the same reciter offers Continue (2 s before the saved second) or Start over. A dropped connection stops playback where the buffer ran out, so the saved point is the last one heard. All seven Listen reciters' files are constant-bitrate MP3 with byte ranges (checked 2026-12-04), so the seek lands on the saved second. Finishing the surah or seeking under 5 s forgets it.
+- Both new reader prefs sync across devices (`prefsSync.ts` and `userPrefs.service.ts` allowlists).
+
+### Changed
+
+- **Credit for EveryAyah:** bayan Credits splits recitation into its own entries, "Āyah-by-āyah recitation in the reader: EveryAyah.com" (linked) and "Whole-surah recitation in Listen: mp3quran.net and Islamic Network"; the reader's reciter setting and the Listen footer name their audio source (Listen no longer says "the Islamic Network CDN" for all of it). EveryAyah publishes no terms of use we could find, so it is credited wherever its audio is used. Privacy and sources also name EveryAyah as the source of single-āyah audio; `vercel.json` adds `https://everyayah.com` to `media-src`; the `data:quran-audio` reference covers it.
+
+### Removed
+
+- The reader's "You are reading as a guest" line. Guests read without a sign-in prompt; saving (a bookmark) still asks.
+
+### Tests
+
+- `utils/listenResume.test.ts`; `QuranSettings.tsx` split into `ReciterSettings.tsx` and `SettingsToggleCard.tsx` (cap 590), `QuranAudioPlayer.tsx` cap 506.
 
 ## v5.200.3 - The Prayer Times timeline moves to the shared rules - 2026-12-04
 

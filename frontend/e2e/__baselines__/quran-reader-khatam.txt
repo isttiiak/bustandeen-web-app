@@ -70,6 +70,10 @@
          "Khatam journey"
         <span class="hidden sm:inline">
          "Keys: ← → · F fullscreen"
+        <button aria-label="Quran settings" class="w-11 h-11 -my-2 -mr-2 grid place-items-center rounded-control text-white/70 hover:text-white hover:bg-brand-surface" title="Quran settings" type="button">
+         <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="<999:41ef0701>" stroke-linecap="round" stroke-linejoin="round">
+          <path d="<35:449f351c>" stroke-linecap="round" stroke-linejoin="round">
       <div class="flex flex-wrap items-center gap-2 text-[11px]">
        <span class="px-2.5 py-1 rounded-full bg-brand-deep border border-brand-border text-white/70 font-bold">
         "1"

@@ -20,6 +20,8 @@ import {
   type SurahMeta,
 } from '../utils/quranData.js';
 import { listenCountsAsAyat } from '../utils/quranPrefs.js';
+import { useListenResume } from './quran/useListenResume.js';
+import { ListenResumePrompt } from './quran/ListenResumePrompt.js';
 
 function formatListeningTime(totalSec: number): string {
   const h = Math.floor(totalSec / 3600);
@@ -156,6 +158,8 @@ export default function QuranAudioPlayer() {
 
   const surah = useMemo(() => surahs.find((s) => s.number === surahNo) ?? null, [surahs, surahNo]);
   const src = (RECITERS.find((r) => r.id === reciter) ?? RECITERS[0]!).url(surahNo);
+  // Where the listener stopped in this surah: continue or start over.
+  const resume = useListenResume(audioRef, surahNo, reciter, src);
 
   const onTimeUpdate = () => {
     const a = audioRef.current;
@@ -189,6 +193,7 @@ export default function QuranAudioPlayer() {
       }
     }
     lastTimeRef.current = a.currentTime;
+    resume.record(false);
   };
 
   useEffect(() => {
@@ -199,21 +204,22 @@ export default function QuranAudioPlayer() {
     }
   }, [volume, muted]);
 
-  const togglePlay = () => {
+  const startPlayback = () => {
     const a = audioRef.current;
     if (!a) return;
     a.volume = volume;
     a.muted = muted;
-    if (playing) {
-      a.pause();
-    } else {
-      // Offline / blocked: play() rejects and no 'play' progress follows, so
-      // make sure we don't stay in a "playing" state that would run the timer.
-      a.play().catch(() => {
-        setPlaying(false);
-        setBuffering(false);
-      });
-    }
+    // Offline / blocked: play() rejects and no 'play' progress follows, so
+    // make sure we don't stay in a "playing" state that would run the timer.
+    a.play().catch(() => {
+      setPlaying(false);
+      setBuffering(false);
+    });
+  };
+
+  const togglePlay = () => {
+    if (playing) audioRef.current?.pause();
+    else startPlayback();
   };
 
   // Listening to a surah from start to finish counts as one completion toward
@@ -229,6 +235,7 @@ export default function QuranAudioPlayer() {
 
   const changeSurah = (n: number) => {
     const clamped = Math.min(114, Math.max(1, n));
+    resume.record(true); // keep where the surah being left was stopped
     setSurahNo(clamped);
     localStorage.setItem('bustandeen_last_surah', String(clamped));
     setProgress(0);
@@ -244,6 +251,7 @@ export default function QuranAudioPlayer() {
     a.currentTime = t;
     lastTimeRef.current = t; // don't count the jump as listening
     setProgress(t);
+    resume.onSeek(t);
   };
 
   return (
@@ -259,6 +267,7 @@ export default function QuranAudioPlayer() {
             className="select select-xs bg-brand-surface/60 border-brand-border text-white/80 rounded-control max-w-[45%]"
             value={reciter}
             onChange={(e) => {
+              resume.record(true);
               setReciter(e.target.value);
               localStorage.setItem('bustandeen_reciter', e.target.value);
             }}
@@ -436,6 +445,7 @@ export default function QuranAudioPlayer() {
               onPause={() => {
                 setPlaying(false);
                 setBuffering(false);
+                resume.record(true);
               }}
               onWaiting={() => setBuffering(true)}
               onStalled={() => setBuffering(true)}
@@ -445,11 +455,28 @@ export default function QuranAudioPlayer() {
               }}
               onPlaying={() => setBuffering(false)}
               onTimeUpdate={onTimeUpdate}
-              onLoadedMetadata={(e) => setDuration((e.target as HTMLAudioElement).duration)}
+              onLoadedMetadata={(e) => {
+                setDuration((e.target as HTMLAudioElement).duration);
+                const at = resume.applyPendingSeek(); // a "Continue" waiting to seek
+                if (at !== null) {
+                  lastTimeRef.current = at; // the jump is not listening
+                  setProgress(at);
+                }
+              }}
               onEnded={() => {
                 setPlaying(false); // one surah at a time — no autoplay (Istiak's spec)
                 creditFullListen();
+                resume.onEnded();
               }}
+            />
+
+            <ListenResumePrompt
+              offer={resume.offer}
+              surahName={
+                surah ? surahDisplayName(surah, i18n.language) : t('quranReader.thisSurah')
+              }
+              onContinue={() => resume.continueListening(startPlayback)}
+              onStartOver={resume.startOver}
             />
 
             <p className="text-white/60 text-[11px] leading-relaxed">
@@ -459,7 +486,7 @@ export default function QuranAudioPlayer() {
               {!user && ` ${t('quranAudioPlayer.signInToSave', '(sign in to save it)')}`}
               {t(
                 'quranAudioPlayer.loggedTail',
-                ", counted from each surah's own length. Recitation streamed free from the Islamic Network CDN."
+                ", counted from each surah's own length. Recitation streamed free from mp3quran.net and Islamic Network."
               )}
               {user?.gender === 'female' && (
                 <>

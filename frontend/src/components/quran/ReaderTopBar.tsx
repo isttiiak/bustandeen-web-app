@@ -1,9 +1,16 @@
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { Cog6ToothIcon } from '@heroicons/react/24/outline';
 import type { ReaderMode } from './useReaderText.js';
 
-/** Back, the mode badges and the keyboard hint. */
-export function ReaderTopBar({ mode }: { mode: ReaderMode }) {
+/** Back, the mode badges, the keyboard hint and the Quran settings button. */
+export function ReaderTopBar({
+  mode,
+  onOpenSettings,
+}: {
+  mode: ReaderMode;
+  onOpenSettings: () => void;
+}) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   return (
@@ -33,38 +40,16 @@ export function ReaderTopBar({ mode }: { mode: ReaderMode }) {
         <span className="hidden sm:inline">
           {t('quranReader.keyboardHint', 'Keys: ← → · F fullscreen')}
         </span>
+        <button
+          type="button"
+          aria-label={t('quranSettings.title', 'Quran settings')}
+          title={t('quranSettings.title', 'Quran settings')}
+          onClick={onOpenSettings}
+          className="w-11 h-11 -my-2 -mr-2 grid place-items-center rounded-control text-white/70 hover:text-white hover:bg-brand-surface"
+        >
+          <Cog6ToothIcon className="w-5 h-5" aria-hidden="true" />
+        </button>
       </div>
     </div>
-  );
-}
-
-/** A guest reads freely (U9); nothing is saved without an account. */
-export function ReaderGuestNote({ user }: { user: unknown }) {
-  const { t } = useTranslation();
-  const navigate = useNavigate();
-  return (
-    <>
-      {!user && (
-        <p className="text-xs text-white/70 leading-relaxed">
-          {t(
-            'quranReader.guestNote',
-            'You are reading as a guest. Sign in to save your place, bookmarks and daily goal.'
-          )}{' '}
-          <button
-            type="button"
-            className="hit-44 font-semibold text-brand-emerald underline underline-offset-2"
-            onClick={() => {
-              sessionStorage.setItem(
-                'bustandeen_redirect',
-                window.location.pathname + window.location.search
-              );
-              navigate('/login');
-            }}
-          >
-            {t('app.signIn', 'Sign In')}
-          </button>
-        </p>
-      )}
-    </>
   );
 }

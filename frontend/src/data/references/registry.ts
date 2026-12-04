@@ -2566,11 +2566,12 @@ export const REFERENCES: ReferenceEntry[] = [
   {
     id: 'data:quran-audio',
     kind: 'data',
-    citation: 'Islamic Network and mp3quran.net (recitation audio)',
+    citation: 'Islamic Network, mp3quran.net and EveryAyah (recitation audio)',
     url: 'https://alquran.cloud',
-    purpose: 'Quran listen and reader: recitation audio files.',
+    purpose:
+      'Quran listen and reader: recitation audio files (whole surahs, and single āyāt from EveryAyah).',
     desk: 'verified',
-    match: ['cdn.islamic.network', 'mp3quran.net/'],
+    match: ['cdn.islamic.network', 'mp3quran.net/', 'everyayah.com/'],
   },
   {
     id: 'data:adhan-js',
