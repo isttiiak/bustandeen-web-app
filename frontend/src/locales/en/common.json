@@ -1477,7 +1477,7 @@
       "body0": "Bustandeen shows Quran, hadith and related content from named sources. We do not write or change religious texts, and we do not publish rulings of our own.",
       "body1": "Quran Foundation (Quran.com): Bustandeen uses the Quran Foundation APIs for content such as tafsir. Quran.com and QuranReflect are Quran Foundation projects. Our server fetches this content, so Quran Foundation never sees your device, your account or your worship records.",
       "body2": "sunnah.com: hadith text and references from sunnah.com are fetched by our server where an API is used, and every hadith is credited with its collection, number and grade. sunnah.com receives nothing about you.",
-      "body3": "Islamic Network (alquran.cloud) gives Quran translations, transliteration and audio. Where we use them, IRD Foundation (hadith and Islamic reference data), the King Fahd Glorious Quran Printing Complex (Quran text and fonts) and the Quranic Universal Library, QUL by Tarteel (Quran data sets) are credited on the References page. The Arabic Quran text built into the app is the Tanzil Project's Uthmani text.",
+      "body3": "Islamic Network (alquran.cloud) gives Quran translations, transliteration and audio; mp3quran and EveryAyah give recitations. Where we use them, IRD Foundation (hadith and Islamic reference data), the King Fahd Glorious Quran Printing Complex (Quran text and fonts) and the Quranic Universal Library, QUL by Tarteel (Quran data sets) are credited on the References page. The Arabic Quran text built into the app is the Tanzil Project's Uthmani text.",
       "body4": "Your reading and worship records never go to these sources. Our server asks them for content only, with no account details, and the app keeps what it has loaded on your device. When your device loads a file straight from a source (such as audio), that source can see your IP address like any website, and its own privacy policy applies.",
       "body5": "Your worship records are religious data. You choose what to log, you can export or delete any part of it or your whole account at any time, and we never sell or share it, including with these sources. For privacy questions write to ansar@bustandeen.com or to Gazipur-1750, Dhaka, Bangladesh; we answer within 30 days."
     },
@@ -1515,7 +1515,7 @@
       "title": "Services we rely on",
       "body0": "Only if you allow it, Google Analytics 4 counts page views (with IP anonymised). It is off by default: a banner asks once, Settings lets you change your mind at any time, and until you say yes nothing is loaded from Google and no cookie is set. It only sees general page addresses: private areas such as Rayhanah, Friends, Settings, Profile, Musafir, the sadaqah forms and sign-in links are never reported, and no worship data is ever sent to it.",
       "body1": "Firebase (Google) handles sign-in, Vercel hosts the app, and MongoDB Atlas stores the database.",
-      "body2": "The Arabic Quran text (from the Tanzil Project) is part of the app itself. Translations, tafsir and recitation audio come from quran.com, alquran.cloud, the Islamic Network and mp3quran; flags come from flagcdn. Fonts are part of the app itself, so loading them contacts no one. Like any website, those services can see your IP address when your device loads their files."
+      "body2": "The Arabic Quran text (from the Tanzil Project) is part of the app itself. Translations, tafsir and recitation audio come from quran.com, alquran.cloud, the Islamic Network, mp3quran and EveryAyah; flags come from flagcdn. Fonts are part of the app itself, so loading them contacts no one. Like any website, those services can see your IP address when your device loads their files."
     },
     "dataFlow": {
       "title": "Who handles your data",
@@ -1551,7 +1551,7 @@
           "receives": "Your email address and the email we send you (welcome, password reset and email confirmation links, replies, donation status)."
         },
         "quran": {
-          "name": "alquran.cloud, Islamic Network, mp3quran",
+          "name": "alquran.cloud, Islamic Network, mp3quran, EveryAyah",
           "why": "Quran translations, transliteration and recitation.",
           "receives": "Your IP address and which surah or āyah your device loads. Tafsir comes from quran.com through our server, so quran.com never sees you."
         },
@@ -1889,6 +1889,11 @@
     "yourChoice": "Read it your way, from surah 1 to 114, at whatever pace feels right."
   },
   "quranAudioPlayer": {
+    "continueListening": "Continue listening?",
+    "leftOffAt": "You stopped {{name}} at {{time}}.",
+    "pickUpOrRestart": "Pick up from there, or start over from the beginning.",
+    "startOver": "Start over",
+    "continue": "Continue",
     "title": "Listen to the Quran",
     "reciterLabel": "Reciter",
     "surahLabel": "Surah",
@@ -1980,8 +1985,7 @@
     "volumeOff": "Volume off",
     "whyThisDua": "Why this duʿā",
     "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out",
-    "guestNote": "You are reading as a guest. Sign in to save your place, bookmarks and daily goal."
+    "zoomOut": "Zoom out"
   },
   "quranSettings": {
     "arabicFont": "Arabic font",
@@ -1997,6 +2001,10 @@
     "khatamJourney": "Khatam journey",
     "khatamResetDesc": "Bookmark back to 1:1, journey un-started. Completed count stays.",
     "khatamResetDone": "Khatam journey reset",
+    "ayahReciterLabel": "Reciter in the reader",
+    "ayahReciterNote": "One āyah at a time, while you read.",
+    "autoPlayDesc": "In the reader, play once and the recitation moves on to the next āyah by itself, until you pause or the surah ends.",
+    "autoPlayTitle": "Auto-play āyāt",
     "listenDesc": "When on, listening time is converted into āyāt and logged toward your daily goal and streak.",
     "listenTitle": "Count listening as āyāt",
     "noGoal": "No goal",
@@ -2008,8 +2016,8 @@
     "readingProgress": "Reading progress",
     "readingResetDesc": "Zero surah completion counts and reader positions. Logs, bookmarks and goal stay.",
     "readingResetDone": "Reading progress reset",
-    "reciterLabel": "Default reciter",
-    "reciterNote": "Used by the Listen tab. The single-āyah recitation in the reader uses Alafasy (the only free per-āyah source).",
+    "reciterLabel": "Reciter in Listen",
+    "reciterNote": "Whole surahs in the Listen tab.",
     "resetFail": "Could not reset. Try again",
     "resetKhatam": "Reset khatam",
     "resetProgress": "Reset progress",

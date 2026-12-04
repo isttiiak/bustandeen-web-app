@@ -262,9 +262,27 @@ export async function loadSurahText(
   }));
 }
 
-/** Per-ayah audio (Alafasy — the edition with full per-ayah coverage). */
-export function ayahAudioUrl(globalAyahNumber: number): string {
-  return `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${globalAyahNumber}.mp3`;
+/** EveryAyah's per-āyah folders, one per reciter in Quran settings. Each was
+ * checked (HTTP 206, CORS open) on 2026-12-04; Dossari and Husary for the last
+ * āyah of all 114 surahs, the rest on samples across the mushaf. */
+const EVERYAYAH_FOLDERS: Record<string, string> = {
+  dossari: 'Yasser_Ad-Dussary_128kbps',
+  abdulbasit: 'Abdul_Basit_Murattal_192kbps',
+  husary: 'Husary_128kbps',
+  sudais: 'Abdurrahmaan_As-Sudais_192kbps',
+  maher: 'MaherAlMuaiqly128kbps',
+  minshawi: 'Minshawy_Murattal_128kbps',
+};
+
+/** One āyah's recitation. Yasser Al-Dossari unless another reciter is chosen;
+ * Alafasy keeps coming from the Islamic Network CDN, numbered across the mushaf. */
+export function ayahAudioUrl(surah: number, ayah: AyahText, reciterId = 'dossari'): string {
+  if (reciterId === 'alafasy') {
+    return `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${ayah.number}.mp3`;
+  }
+  const folder = EVERYAYAH_FOLDERS[reciterId] ?? EVERYAYAH_FOLDERS.dossari;
+  const pad = (n: number) => String(n).padStart(3, '0');
+  return `https://everyayah.com/data/${folder}/${pad(surah)}${pad(ayah.numberInSurah)}.mp3`;
 }
 
 // ── Juz lookup (standard 30-juz boundaries by surah:ayah) ─────────────────────

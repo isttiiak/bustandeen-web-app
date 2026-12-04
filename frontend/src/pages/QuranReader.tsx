@@ -5,8 +5,9 @@ import { ReaderChips } from '../components/quran/ReaderChips.js';
 import { ReaderResumePrompt } from '../components/quran/ReaderResumePrompt.js';
 import { ReaderSplitTafsir } from '../components/quran/ReaderSplitTafsir.js';
 import { ReaderTafsirSection } from '../components/quran/ReaderTafsirSection.js';
-import { ReaderGuestNote, ReaderTopBar } from '../components/quran/ReaderTopBar.js';
+import { ReaderTopBar } from '../components/quran/ReaderTopBar.js';
 import { useQuranReader } from '../components/quran/useQuranReader.js';
+import QuranSettings from '../components/QuranSettings.js';
 import ShareAyahModal from '../components/ShareAyahModal.js';
 import { useSignInGate } from '../components/SignInSheet.js';
 
@@ -35,7 +36,6 @@ export default function QuranReader() {
   const reader = useQuranReader();
   const {
     mode,
-    user,
     cardRef,
     fullscreen,
     current,
@@ -45,14 +45,15 @@ export default function QuranReader() {
     surahMeta,
     editions,
     showTranslit,
+    settingsOpen,
+    openSettings,
+    closeSettings,
   } = reader;
 
   return (
     <div className="min-h-screen bg-brand-void pb-16">
       <div className="max-w-3xl mx-auto px-4 pt-4 space-y-4">
-        <ReaderTopBar mode={mode} />
-
-        <ReaderGuestNote user={user} />
+        <ReaderTopBar mode={mode} onOpenSettings={openSettings} />
 
         {/* info chips */}
         <ReaderChips reader={reader} />
@@ -94,6 +95,8 @@ export default function QuranReader() {
           initialTranslit={showTranslit}
         />
       )}
+      {/* Translations, fonts and auto-play, without leaving the āyah */}
+      <QuranSettings open={settingsOpen} onClose={closeSettings} />
       {gate.sheet}
     </div>
   );

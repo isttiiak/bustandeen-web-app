@@ -226,7 +226,7 @@ export const CREDITS: Record<BayanLang, Credit[]> = {
     },
     {
       what: 'Translations and recitation',
-      who: 'Al Quran Cloud, Islamic Network, mp3quran',
+      who: 'Al Quran Cloud, Islamic Network, mp3quran, EveryAyah',
       href: 'https://alquran.cloud',
     },
     { what: 'Tafsir', who: 'Quran.com', href: 'https://quran.com' },
@@ -255,7 +255,7 @@ export const CREDITS: Record<BayanLang, Credit[]> = {
     },
     {
       what: 'অনুবাদ ও তিলাওয়াত',
-      who: 'Al Quran Cloud, Islamic Network, mp3quran',
+      who: 'Al Quran Cloud, Islamic Network, mp3quran, EveryAyah',
       href: 'https://alquran.cloud',
     },
     { what: 'তাফসীর', who: 'Quran.com', href: 'https://quran.com' },

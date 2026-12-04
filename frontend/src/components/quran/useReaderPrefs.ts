@@ -3,21 +3,27 @@ import { useTranslation } from 'react-i18next';
 import { getArabicFont, getFontPx, translitEnabled } from '../../utils/quranPrefs.js';
 import { selectedTranslations, TRANSLATIONS } from '../../utils/quranData.js';
 
-/** The reader's typography, in-app zoom and the translations in use. */
-export function useReaderPrefs() {
-  useTranslation();
-  // Typography prefs — read once per mount (the settings drawer writes them)
-  const arabicFont = useMemo(() => getArabicFont(), []);
-  const baseFs = useMemo(
-    () => ({
+function readStoredPrefs() {
+  return {
+    arabicFont: getArabicFont(),
+    baseFs: {
       arabic: getFontPx('arabic'),
       translation: getFontPx('translation'),
       translit: getFontPx('translit'),
       tafsir: getFontPx('tafsir'),
-    }),
-    []
-  );
-  const showTranslit = useMemo(() => translitEnabled(), []);
+    },
+    showTranslit: translitEnabled(),
+  };
+}
+
+/** The reader's typography, in-app zoom and the translations in use. */
+export function useReaderPrefs() {
+  useTranslation();
+  // Typography prefs: read on mount and again when the settings drawer,
+  // opened from the reader, closes (`reloadPrefs`).
+  const [stored, setStored] = useState(readStoredPrefs);
+  const reloadPrefs = useCallback(() => setStored(readStoredPrefs()), []);
+  const { arabicFont, baseFs, showTranslit } = stored;
   // In-app ZOOM (Istiak's spec): big screens have room to spare — scale every
   // reader text together, without touching the browser zoom. Persisted.
   const [zoom, setZoom] = useState<number>(() => {
@@ -45,5 +51,5 @@ export function useReaderPrefs() {
   const editions = selectedTranslations();
   const editionLabel = (id: string) => TRANSLATIONS.find((tf) => tf.id === id)?.label ?? id;
 
-  return { arabicFont, showTranslit, zoom, changeZoom, fs, editions, editionLabel };
+  return { arabicFont, showTranslit, zoom, changeZoom, fs, editions, editionLabel, reloadPrefs };
 }

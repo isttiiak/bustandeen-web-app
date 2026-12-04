@@ -23,11 +23,12 @@ import {
   setTranslitEnabled,
   listenCountsAsAyat,
   setListenCountsAsAyat,
-  getReciterId,
-  setReciterId,
+  autoPlayAyat,
+  setAutoPlayAyat,
 } from '../utils/quranPrefs.js';
 import ExtLink from './ExtLink.js';
-import Switch from './Switch.js';
+import { ReciterSettings } from './quran/ReciterSettings.js';
+import { SettingsToggleCard } from './quran/SettingsToggleCard.js';
 
 /** FontKind → the PATCH /api/quran/profile field it syncs to. */
 const FONT_SYNC_FIELD = {
@@ -39,19 +40,9 @@ const FONT_SYNC_FIELD = {
 
 /**
  * Quran settings — a right-side DRAWER (Istiak's spec), available from every
- * Quran tab. Manages: daily āyāt goal, default reciter, up to TWO
+ * Quran tab and the reader. Manages: daily āyāt goal, reciters, up to TWO
  * translations (English + Bengali), Arabic & translation font sizes.
  */
-const RECITER_OPTIONS = [
-  { id: 'dossari', name: 'Yasser Al-Dossari (default)' },
-  { id: 'alafasy', name: 'Mishary Alafasy' },
-  { id: 'abdulbasit', name: 'Abdul Basit (Murattal)' },
-  { id: 'husary', name: 'Mahmoud Al-Husary' },
-  { id: 'sudais', name: 'Abdur-Rahman As-Sudais' },
-  { id: 'maher', name: 'Maher Al-Muaiqly' },
-  { id: 'minshawi', name: 'Muhammad Al-Minshawi' },
-];
-
 /** Free-range px slider (Istiak's spec: full flexibility, not 3 steps).
  * Writes straight to localStorage for instant feedback — the parent also
  * gets `onCommit` on every change so it can push the value to the server
@@ -112,11 +103,11 @@ export default function QuranSettings({ open, onClose }: { open: boolean; onClos
 
   const savedGoal = summary?.profile.dailyGoalAyat ?? 0;
   const [goal, setGoal] = useState<number>(savedGoal);
-  const [reciter, setReciter] = useState(getReciterId);
   const [translations, setTranslations] = useState<string[]>(selectedTranslations);
   const [arabicFontId, setArabicFontId] = useState(() => getArabicFont().id);
   const [translit, setTranslit] = useState(translitEnabled);
   const [listenCounts, setListenCounts] = useState(listenCountsAsAyat);
+  const [autoPlay, setAutoPlay] = useState(autoPlayAyat);
   const [fontSizes, setFontSizes] = useState<Record<FontKind, number>>({
     arabic: getFontPx('arabic'),
     translation: getFontPx('translation'),
@@ -127,7 +118,10 @@ export default function QuranSettings({ open, onClose }: { open: boolean; onClos
   // The default translation follows the app's language, and a choice made on
   // another device may have arrived: re-read whenever the drawer opens.
   useEffect(() => {
-    if (open) setTranslations(selectedTranslations());
+    if (open) {
+      setTranslations(selectedTranslations());
+      setAutoPlay(autoPlayAyat());
+    }
   }, [open]);
 
   // Keep the local goal field in sync when the drawer (re)opens with fresh data
@@ -326,33 +320,7 @@ export default function QuranSettings({ open, onClose }: { open: boolean; onClos
                 </p>
               </div>
 
-              <div>
-                <label className="text-white/80 text-xs font-bold" htmlFor="q-reciter">
-                  {t('quranSettings.reciterLabel', 'Default reciter')}
-                </label>
-                <select
-                  id="q-reciter"
-                  className="select select-sm w-full mt-1.5 bg-shade/30 border-brand-border text-white rounded-control"
-                  value={reciter}
-                  onChange={(e) => {
-                    setReciter(e.target.value);
-                    setReciterId(e.target.value);
-                    updateProfile.mutate({ reciterId: e.target.value });
-                  }}
-                >
-                  {RECITER_OPTIONS.map((r) => (
-                    <option key={r.id} value={r.id}>
-                      {r.name}
-                    </option>
-                  ))}
-                </select>
-                <p className="text-white/70 text-[10px] mt-1">
-                  {t(
-                    'quranSettings.reciterNote',
-                    'Used by the Listen tab. The single-āyah recitation in the reader uses Alafasy (the only free per-āyah source).'
-                  )}
-                </p>
-              </div>
+              <ReciterSettings onListenChange={(id) => updateProfile.mutate({ reciterId: id })} />
 
               <div className="space-y-2.5">
                 <p className="text-white/80 text-xs font-bold">
@@ -442,58 +410,51 @@ export default function QuranSettings({ open, onClose }: { open: boolean; onClos
               </div>
 
               {/* ── Transliteration (pronunciation aid, free source) ── */}
-              <div className="rounded-card border border-brand-border bg-brand-surface/50 shadow-elev-1 p-4">
-                <label className="flex items-center justify-between gap-3 cursor-pointer">
-                  <div>
-                    <p className="text-white text-sm font-bold">
-                      {t('quranSettings.translitTitle', 'Transliteration')}
-                    </p>
-                    <p className="text-white/70 text-[11px] mt-0.5">
-                      {t(
-                        'quranSettings.translitDesc',
-                        'Latin pronunciation under the Arabic, for readers still learning the script.'
-                      )}
-                    </p>
-                  </div>
-                  <Switch
-                    tone="gold"
-                    size="sm"
-                    checked={translit}
-                    onChange={(e) => {
-                      setTranslit(e.target.checked);
-                      setTranslitEnabled(e.target.checked);
-                      updateProfile.mutate({ translitEnabled: e.target.checked });
-                    }}
-                  />
-                </label>
-              </div>
+              <SettingsToggleCard
+                tone="gold"
+                title={t('quranSettings.translitTitle', 'Transliteration')}
+                description={t(
+                  'quranSettings.translitDesc',
+                  'Latin pronunciation under the Arabic, for readers still learning the script.'
+                )}
+                checked={translit}
+                onChange={(on) => {
+                  setTranslit(on);
+                  setTranslitEnabled(on);
+                  updateProfile.mutate({ translitEnabled: on });
+                }}
+              />
+
+              {/* ── Reader: recite the next āyah on its own ── */}
+              <SettingsToggleCard
+                tone="info"
+                title={t('quranSettings.autoPlayTitle', 'Auto-play āyāt')}
+                description={t(
+                  'quranSettings.autoPlayDesc',
+                  'In the reader, play once and the recitation moves on to the next āyah by itself, until you pause or the surah ends.'
+                )}
+                checked={autoPlay}
+                onChange={(on) => {
+                  setAutoPlay(on);
+                  setAutoPlayAyat(on);
+                }}
+              />
 
               {/* ── Listening → ayat counting ── */}
-              <div className="rounded-card border border-brand-border bg-brand-surface/50 shadow-elev-1 p-4">
-                <label className="flex items-center justify-between gap-3 cursor-pointer">
-                  <div>
-                    <p className="text-white text-sm font-bold">
-                      {t('quranSettings.listenTitle', 'Count listening as āyāt')}
-                    </p>
-                    <p className="text-white/70 text-[11px] mt-0.5">
-                      {t(
-                        'quranSettings.listenDesc',
-                        'When on, listening time is converted into āyāt and logged toward your daily goal and streak.'
-                      )}
-                    </p>
-                  </div>
-                  <Switch
-                    tone="info"
-                    size="sm"
-                    checked={listenCounts}
-                    onChange={(e) => {
-                      setListenCounts(e.target.checked);
-                      setListenCountsAsAyat(e.target.checked);
-                      updateProfile.mutate({ listenCountsAsAyat: e.target.checked });
-                    }}
-                  />
-                </label>
-              </div>
+              <SettingsToggleCard
+                tone="info"
+                title={t('quranSettings.listenTitle', 'Count listening as āyāt')}
+                description={t(
+                  'quranSettings.listenDesc',
+                  'When on, listening time is converted into āyāt and logged toward your daily goal and streak.'
+                )}
+                checked={listenCounts}
+                onChange={(on) => {
+                  setListenCounts(on);
+                  setListenCountsAsAyat(on);
+                  updateProfile.mutate({ listenCountsAsAyat: on });
+                }}
+              />
 
               {/* ── Text sizes — one slider per text kind (Istiak's spec) ── */}
               <div className="rounded-card border border-brand-border bg-brand-surface/50 shadow-elev-1 p-4 space-y-4">
