@@ -27,13 +27,13 @@ export const RELEASES: Release[] = [
       en: {
         title: 'The privacy page explains location in the phone app',
         added: [
-          'The privacy page now says that in the Bustandeen app for Android and iPhone, "Use my location" asks for your approximate location once, only when you tap it, and never in the background. Your location still stays on your phone.',
+          'The privacy page now says that in the Bustandeen app for Android and iPhone, "Use my location" asks for your approximate location once, only when you tap it, and never in the background. Your location is still never sent to Bustandeen.',
         ],
       },
       bn: {
         title: 'মোবাইল অ্যাপে অবস্থান নিয়ে গোপনীয়তা পাতায় ব্যাখ্যা',
         added: [
-          'গোপনীয়তা পাতায় এখন লেখা আছে, অ্যান্ড্রয়েড ও আইফোনের বুস্তানদীন অ্যাপে "আমার অবস্থান ব্যবহার করুন" শুধু আপনি চাপলে একবার আপনার আনুমানিক অবস্থান চায়, কখনো ব্যাকগ্রাউন্ডে নয়। আপনার অবস্থান আগের মতোই আপনার ফোনেই থাকে।',
+          'গোপনীয়তা পাতায় এখন লেখা আছে, অ্যান্ড্রয়েড ও আইফোনের বুস্তানদীন অ্যাপে "আমার অবস্থান ব্যবহার করুন" শুধু আপনি চাপলে একবার আপনার আনুমানিক অবস্থান চায়, কখনো ব্যাকগ্রাউন্ডে নয়। আপনার অবস্থান আগের মতোই কখনো বুস্তানদীনে পাঠানো হয় না।',
         ],
       },
     },
