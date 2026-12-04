@@ -59,6 +59,7 @@ export const SYNCED_PREF_KEYS: ReadonlySet<string> = new Set([
   'bustandeen_quran_translit',
   'bustandeen_quran_listen_counts',
   'bustandeen_quran_autoplay',
+  'bustandeen_quran_autonext',
   'bustandeen_reciter',
   'bustandeen_ayah_reciter',
   'bustandeen_quran_translations',

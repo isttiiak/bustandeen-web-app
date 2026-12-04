@@ -21,7 +21,7 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
-    version: '5.201.1',
+    version: '5.202.1',
     date: '2026-12-04',
     text: {
       en: {
@@ -36,6 +36,26 @@ export const RELEASES: Release[] = [
         fixed: [
           'এশার উত্তম সময়ের শেষ (মধ্যরাত), তাহাজ্জুদের সময় ও ফজরের কাউন্টডাউন এখন আপনার জায়গার গতকাল ও আগামীকালের আসল সময় থেকে হিসাব হয়, আজকের সময় এক দিন সরিয়ে নয়। বেশিরভাগ দিনে পার্থক্য এক মিনিট বা তার কম; অনেক উত্তরের দেশে বিষুবের কাছাকাছি কয়েক মিনিট।',
           'হোম পাতা ও নামাযের সময় পাতা এখন সবসময় একই তাহাজ্জুদের সময় ও একই মধ্যরাত দেখায়। আগে ফজরের আগে এক মিনিট পর্যন্ত, আর অনেক উত্তরের দেশে কয়েক মিনিট পার্থক্য হতে পারত। নিয়ম বদলায়নি: রাত এশা থেকে ফজর পর্যন্ত।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.202.0',
+    date: '2026-12-04',
+    text: {
+      en: {
+        title: 'Listen and stay on an āyah in the Quran reader',
+        added: [
+          'A new Quran setting, "Move to the next āyah", under Auto-play āyāt. Turn it off to stay on an āyah after its recitation and read its meaning or tafsir. The next āyah plays by itself when you open it.',
+          'The keyboard shortcuts of the reader are now listed at the bottom of Quran settings.',
+        ],
+      },
+      bn: {
+        title: 'কুরআন রিডারে শুনুন, আর আয়াতেই থাকুন',
+        added: [
+          'কুরআন সেটিংসে "আয়াত স্বয়ংক্রিয়ভাবে চালান"-এর নিচে নতুন সেটিং "পরের আয়াতে নিজে যান"। বন্ধ রাখলে তিলাওয়াত শেষে আয়াতেই থাকবে, যাতে অর্থ বা তাফসীর পড়তে পারেন। পরের আয়াত খুললে সেটি নিজে থেকে বাজবে।',
+          'রিডারের কিবোর্ড শর্টকাট এখন কুরআন সেটিংসের নিচে দেখা যায়।',
         ],
       },
     },

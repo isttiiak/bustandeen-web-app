@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { Cog6ToothIcon } from '@heroicons/react/24/outline';
 import type { ReaderMode } from './useReaderText.js';
 
-/** Back, the mode badges, the keyboard hint and the Quran settings button. */
+/** Back, the mode badges and the Quran settings button (its drawer lists the
+ * keyboard shortcuts). */
 export function ReaderTopBar({
   mode,
   onOpenSettings,
@@ -37,9 +38,6 @@ export function ReaderTopBar({
             {t('quranReader.specialSelection', 'Special selection')}
           </span>
         )}
-        <span className="hidden sm:inline">
-          {t('quranReader.keyboardHint', 'Keys: ← → · F fullscreen')}
-        </span>
         <button
           type="button"
           aria-label={t('quranSettings.title', 'Quran settings')}

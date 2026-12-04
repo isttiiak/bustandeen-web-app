@@ -59,7 +59,7 @@ export function ReciterSettings({ onListenChange }: { onListenChange: (id: strin
       </div>
       <div>
         <label className="text-white/80 text-xs font-bold" htmlFor="q-ayah-reciter">
-          {t('quranSettings.ayahReciterLabel', 'Reciter in the reader')}
+          {t('quranSettings.ayahReciterLabel', 'Reciter in the reader (āyah by āyah)')}
         </label>
         <select
           id="q-ayah-reciter"

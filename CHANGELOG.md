@@ -2,7 +2,7 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
-## v5.201.1 - One night for Home and the Prayer Times page - 2026-12-04
+## v5.202.1 - One night for Home and the Prayer Times page - 2026-12-04
 
 No rule changed: the night is still ʿIshāʾ to Fajr. The end of ʿIshāʾ's preferred time (the Islamic midnight), the Tahajjud window and the next Fajr now come from the saved place's real yesterday and tomorrow instead of today's times ± 24 h, from one helper in core (0.9.0, `getNight`), so Home and the Prayer Times page can no longer show two answers.
 
@@ -15,6 +15,19 @@ No rule changed: the night is still ʿIshāʾ to Fajr. The end of ʿIshāʾ's pr
 ### Tests
 
 - The night's answers in core 0.8.0 are recorded before the change (`packages/core/tests/night.recorded.json`, 1,665 moments): Dhaka, London (default and 18° methods, both clock changes), Reykjavik and Tromso at the solstices and the March equinox. Without a place every answer is unchanged; with a place every change is the dropped shortcut's size or listed in the test, and Home and the page agree at every moment. The timeline record and the page baselines (`prayerTimeline.baselines/`, `salatTrackerRender.baselines/`) change only in ʿIshāʾ's best and final end and Tahajjud.
+
+## v5.202.0 - Quran reader: stay on an āyah while auto-play goes on - 2026-12-04
+
+### Added
+
+- **Move to the next āyah** (Quran settings, under Auto-play āyāt, on by default, `bustandeen_quran_autonext`, synced across devices): off, the end of an āyah no longer opens the next one. The reader stays on it, so its meaning and tafsir can be read, and the listening run goes on: the next āyah the reader opens is recited by itself. On, nothing changes from v5.201.0. The setting is read at each āyah's end.
+
+### Changed
+
+- "Auto-play āyāt" describes what it does now: after play, each āyah opened is recited until pause.
+- The reader's reciter setting reads "Reciter in the reader (āyah by āyah)".
+- The keyboard hint ("Keys: ← → · F fullscreen") left the reader's top bar; the Quran settings drawer lists the shortcuts at its bottom (← →, F, Esc), on wider screens only, like before.
+
 ## v5.201.0 - Quran: settings in the reader, āyah auto-play, Yasser Al-Dossari everywhere, and Listen remembers where you stopped - 2026-12-04
 
 ### Added
@@ -418,6 +431,7 @@ A batch from daily use.
 - **Top surahs** no longer count surahs finished in the khatam journey (server and client), and a surah listened to the end on the Listen page now counts. Counts already recorded from khatam cannot be separated and stay.
 - **Friends:** the three-dot menu sat outside the arch's curve; it is now level with the icon, inside the arch.
 - The "Allāhu Akbar" card hadith was already fixed in v5.191.0.
+
 ## v5.193.1 - Reference map links highlight the citation - 2026-11-28
 
 ### Changed
@@ -605,22 +619,22 @@ Audit P4-1 is done. The 13 pages that were over (or near) 1,000 lines were split
 
 ### The series in numbers
 
-| Page | Before | After |
-|---|---|---|
-| SalatTracker | 1,828 | 466 |
-| RayhanahCycle | 1,628 | 145 |
-| Settings | 1,499 | 127 |
-| SalatAnalytics | 1,416 | 206 |
-| QuranReader | 1,360 | 100 |
-| Friends | 1,309 | 142 |
-| ZikrAnalytics | 1,167 | 367 |
-| CycleAnalytics | 1,151 | 196 |
-| Home | 1,145 | 127 |
-| MusafirMode | 1,086 | 111 |
-| RamadanTracker | 1,057 | 100 |
-| PrayerTimes | 1,018 | 208 |
-| AdminSadaqah | 989 | 58 |
-| **Total** | **16,653** | **2,353** |
+| Page           | Before     | After     |
+| -------------- | ---------- | --------- |
+| SalatTracker   | 1,828      | 466       |
+| RayhanahCycle  | 1,628      | 145       |
+| Settings       | 1,499      | 127       |
+| SalatAnalytics | 1,416      | 206       |
+| QuranReader    | 1,360      | 100       |
+| Friends        | 1,309      | 142       |
+| ZikrAnalytics  | 1,167      | 367       |
+| CycleAnalytics | 1,151      | 196       |
+| Home           | 1,145      | 127       |
+| MusafirMode    | 1,086      | 111       |
+| RamadanTracker | 1,057      | 100       |
+| PrayerTimes    | 1,018      | 208       |
+| AdminSadaqah   | 989        | 58        |
+| **Total**      | **16,653** | **2,353** |
 
 The proof: 217 browser characterization tests (normalised DOM dumps and the exact requests each write queues), 323 browser baselines and 114 server-render or golden files, each recorded on the old page before its move and passing unchanged after it. Line checks show every moved line accounted for. Two real bugs found along the way were fixed separately (v5.190.79).
 
@@ -1684,6 +1698,7 @@ Hifz is a simple feature and is meant to stay one. This only fixes what was wron
 ### Not changed
 
 - Stored data and every number shown.
+
 ## v5.190.19 - A deleted donation is kept as a record, not erased (audit P1-13) - 2026-11-17
 
 ### Fixed
@@ -1906,6 +1921,7 @@ The code answers cleanly either way, but the guarantee comes from the index, whi
 ### Not changed
 
 - No stored data is touched and nothing is migrated.
+
 ## v5.190.5 - Read-only count of accounts pushed into the future (audit P0-3 repair, step 1) - 2026-11-16
 
 ### Added
@@ -2039,7 +2055,7 @@ The code answers cleanly either way, but the guarantee comes from the index, whi
   1. **Timetable**: fast, date, weekday, suhoor ends, iftar (Maghrib), a star on the fasts after the odd nights of the last ten (21, 23, 25, 27, 29), the dashed "if Ramadan has 30 days" row, and two side blocks: the **Laylat al-Qadr duʿā** (Arabic copied verbatim from the Ibn Majah 3850 / Tirmidhi 3513 matn, transliteration, meaning; Tirmidhi 3513 Sahih (Darussalam), Ibn Majah 3850) and **Zakat al-Fitr** ("before the Eid prayer", Bukhari 1503, the expected Eid dates; Bangladesh: Islamic Foundation's 1447 amounts, Tk 110 to Tk 2,805 per person, announced 25 Feb 2026, with the source, until the 1448 amounts are announced; elsewhere "ask your masjid").
   2. **Timetable + checklist**: the same times with boxes for the five prayers, tarawih, nafl and a column for Quran pages.
   3. **Ramadan checklist**: name, a 30-juz khatm tracker, intentions, and a row per fast for fasted, five prayers, tarawih, Quran pages, tahajjud, duha, morning and evening adhkar, sadaqah, plus "Zakat al-Fitr given before the Eid prayer".
-  Each in **colour** (light Bustan sage and gold tints, the default) or **black and white**. Header: city (Bangladesh: district and division), Ramadan Hijri year and Gregorian range, the page's QR code. Footer: the page address only. The paper carries no basis or first-fast box and no explanations: they moved to the live page.
+     Each in **colour** (light Bustan sage and gold tints, the default) or **black and white**. Header: city (Bangladesh: district and division), Ramadan Hijri year and Gregorian range, the page's QR code. Footer: the page address only. The paper carries no basis or first-fast box and no explanations: they moved to the live page.
 - **Live page**: a "Print this Ramadan" panel (three sheets + ink, the ink remembered on the device), **fasting-length tiles** (shortest fast, longest fast, how much the days grow, and a line with the first and last day), and **"About these dates and times"** (where the dates come from, how the times are found, the 30th fast, the odd nights, your local masjid, and in Bangladesh the fitra amounts). Stars on the screen table too.
 - **Worldwide Ramadan pages moved to the Bustan look** (arch hero, theme tokens, light and dark), like the Bangladesh district pages.
 
