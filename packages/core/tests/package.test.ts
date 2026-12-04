@@ -70,6 +70,7 @@ describe('core package', () => {
       'getIstiwaStart',
       'getMaghribTime',
       'getMandatoryWidget',
+      'getNight',
       'getPrayerDefaultsSuggestion',
       'getPrayerEndTime',
       'getTrackingDay',

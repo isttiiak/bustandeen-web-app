@@ -431,7 +431,7 @@
                "best"
                ")"
              <p class="text-white/40 text-[10px] leading-none">
-              "window → 04:40 AM"
+              "window → 04:41 AM"
           <span class="inline-flex items-center gap-1 text-white/50 text-xs font-medium px-2 py-1 rounded-control border border-brand-border">
            <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<175:6aa1ffbb>" stroke-linecap="round" stroke-linejoin="round">

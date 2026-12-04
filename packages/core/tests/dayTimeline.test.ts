@@ -2,15 +2,22 @@ import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { dayTimeline, type DayTimelineEntry } from '../src/dayTimeline.js';
 import { calcPrayerTimes, calcPrayerTimesForDay, getForbiddenWindows } from '../src/prayerTimes.js';
-import { loadZoneLookup, resetZoneLookupForTests } from '../src/placeClock.js';
+import {
+  addDaysYmd,
+  loadZoneLookup,
+  placeYmd,
+  resetZoneLookupForTests,
+} from '../src/placeClock.js';
 import { configureCore, resetCoreForTests } from '../src/env.js';
+import { expectAsRecorded } from './timelineShift.js';
 
 // Every time the website's Prayer Times timeline showed in v5.200.2, recorded before its window-time math moved here,
 // on a phone in Asia/Dhaka (the tests' zone): Dhaka, London, Reykjavik and Tromso on an equinox and both solstices,
 // every 3 hours over 36 hours plus named moments (before Fajr, midday, after Maghrib) and one without a saved place.
 // Core has no zone map of its own, so here the map knows the recorded places only; the website replays the same
 // record with the real map through its own buildTimeline (frontend/src/utils/dayTimeline.recorded.test.ts, which
-// also rewrites it with RECORD=1).
+// wrote it; it is not rewritten). Since 0.9.0 the night after Fajr closes at the place's real tomorrow's Fajr, not
+// today's + 24 h: those three instants are compared moved by that difference (timelineShift.ts), sizes listed below.
 const FILE = new URL('./dayTimeline.recorded.json', import.meta.url);
 
 const PLACES: Record<string, [number, number]> = {
@@ -70,15 +77,32 @@ const at = (lat: number, lng: number, now: Date, place = true) =>
     now
   );
 
+/** Real tomorrow's Fajr minus today's + 24 h at the place, at `now`. */
+const endShift = (lat: number, lng: number, now: Date) => {
+  const t = calcPrayerTimes(lat, lng, now);
+  const next = calcPrayerTimesForDay(lat, lng, addDaysYmd(placeYmd(lat, lng, t.dhuhr), 1));
+  return next.fajr.getTime() - (t.fajr.getTime() + 86_400_000);
+};
+
+/** The largest move of the night's end per place, in seconds (the shortcut's error, whole minutes as adhan rounds). */
+const LARGEST_SHIFT_S: Record<string, number> = {
+  dhaka: 120,
+  london: 180,
+  reykjavik: 300,
+  tromso: 540,
+};
+
 async function record() {
   await loadZoneLookup();
   const out: Record<string, unknown> = {};
+  const shifts: Record<string, number | null> = {};
   for (const [key, [lat, lng]] of Object.entries(PLACES)) {
     for (const day of DAYS) {
       const start = new Date(`${day}T00:00:00Z`).getTime() - 12 * 3_600_000;
       for (let i = 0; i < 12; i++) {
         const now = new Date(start + i * 3 * 3_600_000);
         out[`${key}|${now.toISOString()}`] = at(lat, lng, now).map(row);
+        shifts[`${key}|${now.toISOString()}`] = endShift(lat, lng, now);
       }
       const day0 = calcPrayerTimesForDay(lat, lng, day);
       const named: [string, Date, number][] = [
@@ -88,24 +112,32 @@ async function record() {
       ];
       for (const [name, base, min] of named) {
         if (Number.isNaN(base.getTime())) continue;
-        out[`${key}|${day}|${name}`] = at(lat, lng, new Date(base.getTime() + min * 60_000)).map(
-          row
-        );
+        const now = new Date(base.getTime() + min * 60_000);
+        out[`${key}|${day}|${name}`] = at(lat, lng, now).map(row);
+        shifts[`${key}|${day}|${name}`] = endShift(lat, lng, now);
       }
     }
   }
   const dawn = new Date('2026-10-16T03:30:00+06:00');
   out['no-place|dhaka|before-fajr'] = at(23.8103, 90.4125, dawn, false).map(row);
-  return out;
+  shifts['no-place|dhaka|before-fajr'] = null;
+  return { out, shifts };
 }
 
 describe('dayTimeline, as recorded', () => {
-  it('gives every recorded entry and instant', async () => {
-    const now = await record();
-    const recorded = JSON.parse(readFileSync(FILE, 'utf8')) as Record<string, unknown>;
+  it("gives every recorded entry and instant, tonight closing at the real tomorrow's Fajr", async () => {
+    const { out: now, shifts } = await record();
+    const recorded = JSON.parse(readFileSync(FILE, 'utf8')) as Record<string, unknown[][]>;
     expect(Object.keys(recorded)).toHaveLength(4 * 3 * 12 + 33 + 1);
     expect(Object.keys(now).sort()).toEqual(Object.keys(recorded).sort());
-    for (const [key, value] of Object.entries(recorded)) expect(now[key], key).toEqual(value);
+    const largest: Record<string, number> = { dhaka: 0, london: 0, reykjavik: 0, tromso: 0 };
+    for (const [key, value] of Object.entries(recorded)) {
+      const fail = (m: string) => expect.fail(`${key}: ${m}`);
+      const moved = expectAsRecorded(now[key] as unknown[][], value, shifts[key]!, fail);
+      const place = key.split('|')[0]!;
+      if (place in largest) largest[place] = Math.max(largest[place]!, Math.abs(moved) / 1000);
+    }
+    expect(largest).toEqual(LARGEST_SHIFT_S);
   });
 });
 

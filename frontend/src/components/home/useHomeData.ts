@@ -150,7 +150,8 @@ export function useHomeData() {
     try {
       const loc = JSON.parse(stored) as { latitude: number; longitude: number };
       const times = calcPrayerTimes(loc.latitude, loc.longitude, prayerNow);
-      const widget = getMandatoryWidget(times, prayerNow);
+      // With the place, the night (ʿIshāʾ's midnight, Tahajjud) uses its real yesterday and tomorrow.
+      const widget = getMandatoryWidget(times, prayerNow, loc);
 
       // "Ends in" countdown for the currently active state
       const endTarget =
@@ -163,7 +164,7 @@ export function useHomeData() {
         endMm = Math.floor((sec % 3600) / 60);
       }
       const timelineTimes = prayerDateTimes(prayerNow) ?? times;
-      return { ...widget, times, timelineTimes, endHh, endMm };
+      return { ...widget, times, timelineTimes, endHh, endMm, place: loc };
     } catch {
       return null;
     }

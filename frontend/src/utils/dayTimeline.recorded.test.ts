@@ -1,11 +1,14 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  addDaysYmd,
   calcPrayerTimes,
   calcPrayerTimesForDay,
   loadZoneLookup,
+  placeYmd,
   resetZoneLookupForTests,
 } from '@bustandeen/core';
+import { expectAsRecorded } from '../../../packages/core/tests/timelineShift.js';
 import { buildTimeline, type TLEntry } from '../components/prayerTimes/timeline.js';
 import { MemoryStorage } from '../test/memoryStorage.js';
 
@@ -14,7 +17,9 @@ import { MemoryStorage } from '../test/memoryStorage.js';
 // an equinox and both solstices, every 3 hours over 36 hours (so after midnight before Fajr, midday, after Maghrib,
 // and hours when the place's date is not the phone's), plus named moments and one without a saved place. Only ids,
 // kinds and instants are recorded: the words stay on the website. Core replays the same file
-// (packages/core/tests/dayTimeline.test.ts). RECORD=1 writes it.
+// (packages/core/tests/dayTimeline.test.ts). It is not rewritten: since core 0.9.0 the night after Fajr closes at the
+// place's real tomorrow's Fajr, not today's + 24 h: those instants are compared moved by that difference
+// (timelineShift.ts; sizes in core's dayTimeline.test.ts).
 const FILE = new URL('../../../packages/core/tests/dayTimeline.recorded.json', import.meta.url);
 
 const PLACES: Record<string, [number, number]> = {
@@ -58,9 +63,17 @@ afterEach(() => {
   resetZoneLookupForTests();
 });
 
+/** Real tomorrow's Fajr minus today's + 24 h at the place, at `now`. */
+const endShift = (lat: number, lng: number, now: Date) => {
+  const times = calcPrayerTimes(lat, lng, now);
+  const next = calcPrayerTimesForDay(lat, lng, addDaysYmd(placeYmd(lat, lng, times.dhuhr), 1));
+  return next.fajr.getTime() - (times.fajr.getTime() + 86_400_000);
+};
+
 async function record() {
   await loadZoneLookup();
   const out: Record<string, unknown> = {};
+  const shifts: Record<string, number | null> = {};
   const at = (key: string, lat: number, lng: number, now: Date, place = true) => {
     const times = calcPrayerTimes(lat, lng, now);
     const loc = place ? { latitude: lat, longitude: lng, name: key } : null;
@@ -73,6 +86,7 @@ async function record() {
       for (let i = 0; i < 12; i++) {
         const now = new Date(start + i * 3 * 3_600_000);
         out[`${key}|${now.toISOString()}`] = at(key, lat, lng, now);
+        shifts[`${key}|${now.toISOString()}`] = endShift(lat, lng, now);
       }
       const day0 = calcPrayerTimesForDay(lat, lng, day);
       const named: [string, Date, number][] = [
@@ -82,22 +96,29 @@ async function record() {
       ];
       for (const [name, base, min] of named) {
         if (Number.isNaN(base.getTime())) continue;
-        out[`${key}|${day}|${name}`] = at(key, lat, lng, new Date(base.getTime() + min * 60_000));
+        const now = new Date(base.getTime() + min * 60_000);
+        out[`${key}|${day}|${name}`] = at(key, lat, lng, now);
+        shifts[`${key}|${day}|${name}`] = endShift(lat, lng, now);
       }
     }
   }
   const dawn = new Date('2026-10-16T03:30:00+06:00');
   out['no-place|dhaka|before-fajr'] = at('dhaka', 23.8103, 90.4125, dawn, false);
-  return out;
+  shifts['no-place|dhaka|before-fajr'] = null;
+  return { out, shifts };
 }
 
 describe('the day timeline, as recorded', () => {
   it('gives every recorded entry and instant', async () => {
-    const now = await record();
-    if (process.env.RECORD === '1') writeFileSync(FILE, JSON.stringify(now) + '\n');
-    const recorded = JSON.parse(readFileSync(FILE, 'utf8')) as Record<string, unknown>;
+    const { out: now, shifts } = await record();
+    const recorded = JSON.parse(readFileSync(FILE, 'utf8')) as Record<string, unknown[][]>;
     expect(Object.keys(recorded).length).toBeGreaterThan(4 * 3 * 12);
     expect(Object.keys(now).sort()).toEqual(Object.keys(recorded).sort());
-    for (const [key, value] of Object.entries(recorded)) expect(now[key], key).toEqual(value);
+    let moved = 0;
+    for (const [key, value] of Object.entries(recorded)) {
+      const fail = (m: string) => expect.fail(`${key}: ${m}`);
+      if (expectAsRecorded(now[key] as unknown[][], value, shifts[key]!, fail) !== 0) moved++;
+    }
+    expect(moved).toBeGreaterThan(0);
   });
 });

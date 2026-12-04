@@ -135,7 +135,7 @@
            <p class="text-white/65 text-xs uppercase tracking-widest leading-none mb-1">
             "Next in"
            <p class="text-brand-gold font-bold text-lg tabular-nums leading-none">
-            "4h 50m 00s"
+            "4h 51m 00s"
          <div class="w-full h-px bg-brand-border">
          <div class="flex items-center justify-between px-1">
           <div class="flex items-center gap-2.5">
@@ -150,7 +150,7 @@
            <p class="text-white/60 text-xs leading-none mb-1">
             "starts at"
            <p class="text-white/85 font-semibold text-sm tabular-nums">
-            "04:40 AM"
+            "04:41 AM"
         <div class="mt-3 rounded-control border border-brand-border bg-brand-surface/60 px-3 py-2.5" data-testid="prayer-fast-times">
          <p class="text-white/65 text-[11px] uppercase tracking-widest font-bold">
           "For tomorrow's fast"
@@ -379,10 +379,10 @@
           <div class="text-right shrink-0 flex items-center gap-2">
            <div>
             <p class="text-white/80 text-xs tabular-nums">
-             "01:22 AM"
+             "01:23 AM"
             <p class="text-white/60 text-xs">
              "→"
-             "04:40 AM"
+             "04:41 AM"
            <svg aria-hidden="true" class="w-4 h-4 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
        <div class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 overflow-hidden">

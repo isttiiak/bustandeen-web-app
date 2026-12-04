@@ -1,10 +1,10 @@
 // The day timeline of the Prayer Times page: the five prayers, the forbidden windows, the nafl windows and sunset,
 // as dated entries in time order. Moved from the website's frontend/src/components/prayerTimes/timeline.ts with no
 // rule change. It gives ids, kinds and instants only: labels, notes and hadith stay with each host, keyed by id.
-import { addDaysYmd, placeYmd, type SavedPlace } from './placeClock.js';
+import { type SavedPlace } from './placeClock.js';
 import {
-  calcPrayerTimesForDay,
   getForbiddenWindows,
+  getNight,
   getPrayerEndTime,
   type PrayerTimesResult,
 } from './prayerTimes.js';
@@ -45,8 +45,6 @@ export interface DayTimelineNafl {
 export type DayTimelineEntry =
   DayTimelinePrayer | DayTimelineEvent | DayTimelineForbidden | DayTimelineNafl;
 
-const DAY_MS = 86_400_000;
-
 function entryTime(e: DayTimelineEntry): number {
   return e.kind === 'prayer' || e.kind === 'event' ? e.time.getTime() : e.start.getTime();
 }
@@ -58,9 +56,10 @@ function entryTime(e: DayTimelineEntry): number {
  * - Forbidden windows: exactly `getForbiddenWindows` (sunrise to +20 min, 10 min before Ẓuhr to Ẓuhr, the 17 min
  *   before sunset), so Home and this timeline cannot drift apart.
  * - Awwābīn: Maghrib to ʿIshāʾ.
- * - Before Fajr the night that is ending is shown: ʿIshāʾ comes from yesterday's place day (when the place is
- *   known), the night closes at today's Fajr, and ʿIshāʾ's `finalEndTime` is that Fajr. After Fajr the night is
- *   tonight's, closing at today's Fajr + 24 h.
+ * - The night is `getNight` (the one helper Home uses too): before Fajr the night that is ending, from yesterday's
+ *   ʿIshāʾ at the place to today's Fajr, with ʿIshāʾ's `finalEndTime` that Fajr; after Fajr tonight's, from today's
+ *   ʿIshāʾ to tomorrow's Fajr at the place. Without a place it is tonight's night with tomorrow's Fajr taken as
+ *   today's + 24 h, as before 0.9.0.
  * - Tahajjud: the last third of that night. ʿIshāʾ's best end: its middle (the Islamic midnight).
  *
  * Entries are sorted by start (prayers and events by their time); equal times keep the order above.
@@ -72,20 +71,12 @@ export function dayTimeline(
 ): DayTimelineEntry[] {
   // Before today's Fajr we are still in last night's ʿIshāʾ/Tahajjud window.
   const isBeforeFajr = now < times.fajr;
-  let ishaTime: Date;
-  let nightEnd: Date; // the Fajr that closes this night
-  if (isBeforeFajr && place) {
-    const yesterday = addDaysYmd(placeYmd(place.latitude, place.longitude, now), -1);
-    ishaTime = calcPrayerTimesForDay(place.latitude, place.longitude, yesterday).isha;
-    nightEnd = times.fajr;
-  } else {
-    ishaTime = times.isha;
-    nightEnd = new Date(times.fajr.getTime() + DAY_MS);
-  }
-
-  const nightDuration = nightEnd.getTime() - ishaTime.getTime();
-  const tahajjudStart = new Date(ishaTime.getTime() + (nightDuration * 2) / 3);
-  const islamicMidnight = new Date((ishaTime.getTime() + nightEnd.getTime()) / 2);
+  // Without a place (released apps' calls), tonight's night as before 0.9.0, even before Fajr.
+  const night = place ? getNight(times, place, now) : getNight(times, null);
+  const ishaTime = night.start;
+  const nightEnd = night.end; // the Fajr that closes this night
+  const tahajjudStart = night.lastThirdStart;
+  const islamicMidnight = night.middle;
 
   const [sunriseWindow, zenithWindow, sunsetWindow] = getForbiddenWindows(times);
 

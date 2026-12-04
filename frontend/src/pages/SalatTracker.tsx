@@ -3,7 +3,7 @@ import { m as motion } from 'framer-motion';
 import TabNav from '../components/TabNav.js';
 import { BriefcaseIcon, Cog6ToothIcon } from '@heroicons/react/24/outline';
 import { type PrayerId, type PrayerStatus } from '../hooks/useSalatLog.js';
-import { getPrayerEndTime, formatTime, translateSalatName } from '@bustandeen/core';
+import { getNight, getPrayerEndTime, formatTime, translateSalatName } from '@bustandeen/core';
 import { FlowerIcon } from '../components/icons/IslamicIcons.js';
 import { useExcusedPrayers } from '../hooks/useCycle.js';
 import ExcusedCard from '../components/ExcusedCard.js';
@@ -333,12 +333,18 @@ export default function SalatTracker() {
                     // End times — only shown for today
                     const prayerEndTime =
                       todayPrayerTimes?.full && isToday
-                        ? formatTime(getPrayerEndTime(prayerId, todayPrayerTimes.full))
+                        ? formatTime(
+                            getPrayerEndTime(
+                              prayerId,
+                              todayPrayerTimes.full,
+                              todayPrayerTimes.place
+                            )
+                          )
                         : null;
                     // Isha has a secondary "final window" end (tomorrow's Fajr)
                     const ishaFinalEndTime =
                       prayerId === 'isha' && todayPrayerTimes?.full && isToday
-                        ? formatTime(new Date(todayPrayerTimes.full.fajr.getTime() + 86_400_000))
+                        ? formatTime(getNight(todayPrayerTimes.full, todayPrayerTimes.place).end)
                         : null;
 
                     return (

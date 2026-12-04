@@ -49,6 +49,7 @@ export {
   getIshaPhase,
   getIstiwaStart,
   getMandatoryWidget,
+  getNight,
   getPrayerEndTime,
   translateSalatName,
 } from './prayerTimes.js';
@@ -57,6 +58,7 @@ export type {
   IshaPhase,
   MandatoryWidgetData,
   NaflWindow,
+  Night,
   PrayerInfo,
   PrayerKey,
   PrayerTimesResult,
@@ -122,4 +124,4 @@ export type { SavedPlace } from './placeClock.js';
 export { getUserTimezoneOffset } from './timezone.js';
 
 /** Core's own version (package.json), not the website's. */
-export const CORE_VERSION = '0.8.0';
+export const CORE_VERSION = '0.9.0';

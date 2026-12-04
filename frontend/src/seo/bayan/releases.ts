@@ -21,6 +21,26 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.202.1',
+    date: '2026-12-04',
+    text: {
+      en: {
+        title: 'The night now ends at the real next Fajr',
+        fixed: [
+          "The end of the best time for Isha (the middle of the night), the Tahajjud time and the countdown to Fajr now use the real times of yesterday and tomorrow for your place, not today's times moved by a day. Most days this changes them by a minute or less; far north around the equinox by a few minutes.",
+          'The home page and the Prayer Times page now always show the same Tahajjud time and the same middle of the night. Before Fajr they could differ by up to a minute, and by a few minutes far north. The rule is unchanged: the night is from Isha to Fajr.',
+        ],
+      },
+      bn: {
+        title: 'রাত এখন আসল পরের ফজরে শেষ হয়',
+        fixed: [
+          'এশার উত্তম সময়ের শেষ (মধ্যরাত), তাহাজ্জুদের সময় ও ফজরের কাউন্টডাউন এখন আপনার জায়গার গতকাল ও আগামীকালের আসল সময় থেকে হিসাব হয়, আজকের সময় এক দিন সরিয়ে নয়। বেশিরভাগ দিনে পার্থক্য এক মিনিট বা তার কম; অনেক উত্তরের দেশে বিষুবের কাছাকাছি কয়েক মিনিট।',
+          'হোম পাতা ও নামাযের সময় পাতা এখন সবসময় একই তাহাজ্জুদের সময় ও একই মধ্যরাত দেখায়। আগে ফজরের আগে এক মিনিট পর্যন্ত, আর অনেক উত্তরের দেশে কয়েক মিনিট পার্থক্য হতে পারত। নিয়ম বদলায়নি: রাত এশা থেকে ফজর পর্যন্ত।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.202.0',
     date: '2026-12-04',
     text: {

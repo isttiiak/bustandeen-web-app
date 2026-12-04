@@ -2,6 +2,20 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.202.1 - One night for Home and the Prayer Times page - 2026-12-04
+
+No rule changed: the night is still ʿIshāʾ to Fajr. The end of ʿIshāʾ's preferred time (the Islamic midnight), the Tahajjud window and the next Fajr now come from the saved place's real yesterday and tomorrow instead of today's times ± 24 h, from one helper in core (0.9.0, `getNight`), so Home and the Prayer Times page can no longer show two answers.
+
+### Fixed
+
+- **Home and Prayer Times agree on the night:** before Fajr, Home's Tahajjud start and ʿIshāʾ countdown used today's ʿIshāʾ - 24 h while the Prayer Times timeline used yesterday's real ʿIshāʾ: up to 40 s (Tahajjud) and 60 s (midnight) apart in Dhaka and London, and at the equinox up to 150 s in Reykjavik and 200 s in Tromso. Both now read `getNight`.
+- **The night's end is the real next Fajr:** ʿIshāʾ's best end, Tahajjud and "next: Fajr" after ʿIshāʾ used today's Fajr + 24 h. The difference is how far Fajr or ʿIshāʾ moves in a day: up to 1 min in Dhaka (2 min at the March equinox), 3 min in London, 5 min in Reykjavik and 11 min in Tromso at the equinox. The Islamic midnight moves by half of it, the last third by up to two thirds.
+- The place is passed from every caller: the Home widget and hero (`getMandatoryWidget`), Home's Today timeline, the Prayer Times page's clock card and timeline, and the Salat page (ʿIshāʾ's end and final end, the overdue check and the early/mid/late window it records).
+
+### Tests
+
+- The night's answers in core 0.8.0 are recorded before the change (`packages/core/tests/night.recorded.json`, 1,665 moments): Dhaka, London (default and 18° methods, both clock changes), Reykjavik and Tromso at the solstices and the March equinox. Without a place every answer is unchanged; with a place every change is the dropped shortcut's size or listed in the test, and Home and the page agree at every moment. The timeline record and the page baselines (`prayerTimeline.baselines/`, `salatTrackerRender.baselines/`) change only in ʿIshāʾ's best and final end and Tahajjud.
+
 ## v5.202.0 - Quran reader: stay on an āyah while auto-play goes on - 2026-12-04
 
 ### Added

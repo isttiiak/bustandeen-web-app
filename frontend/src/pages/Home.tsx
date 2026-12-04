@@ -95,6 +95,7 @@ export default function Home() {
               <TodayTimeline
                 key={s}
                 times={prayerWidgetData.timelineTimes}
+                place={prayerWidgetData.place}
                 now={prayerNow}
                 log={salatLog}
                 excused={!!cycleActive}
