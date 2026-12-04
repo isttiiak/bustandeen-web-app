@@ -2,6 +2,15 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.200.2 - Privacy: the phone app asks for approximate location only - 2026-12-04
+
+Text-only: no behaviour change. The native app (Android and iPhone) now has a saved place for prayer times, so the privacy page says how it asks for location.
+
+### Changed
+
+- **Privacy, stays on your device only:** the prayer-times location line adds that in the Bustandeen app for Android and iPhone, "Use my location" asks for your approximate location once, only when you tap it, and never in the background (Android coarse location only, iOS when-in-use). The rest is unchanged: times are computed on the phone, the location never goes to our servers, and only the opt-in OpenStreetMap place names send a fix rounded to about 1 km to Nominatim (`privacy.deviceOnly.body1`).
+- **Privacy:** "Last updated" is 4 December 2026 (the terms page keeps its own date).
+
 ## v5.200.1 - The five days move to the shared rules - 2026-12-03
 
 ### Changed (code only)

@@ -1481,7 +1481,7 @@
       "body4": "Your reading and worship records never go to these sources. Our server asks them for content only, with no account details, and the app keeps what it has loaded on your device. When your device loads a file straight from a source (such as audio), that source can see your IP address like any website, and its own privacy policy applies.",
       "body5": "Your worship records are religious data. You choose what to log, you can export or delete any part of it or your whole account at any time, and we never sell or share it, including with these sources. For privacy questions write to ansar@bustandeen.com or to Gazipur-1750, Dhaka, Bangladesh; we answer within 30 days."
     },
-    "lastUpdated": "Last updated: 28 November 2026",
+    "lastUpdated": "Last updated: 4 December 2026",
     "srTitle": "Privacy Policy, Bustandeen",
     "subtitle": "Short, honest, no legalese.",
     "whatWeStore": {
@@ -1497,7 +1497,7 @@
     },
     "deviceOnly": {
       "title": "Stays on your device only",
-      "body0": "Your prayer-times location (latitude and longitude). It is used to calculate times on your device and is never sent to our servers.",
+      "body0": "Your prayer-times location (latitude and longitude). It is used to calculate times on your device and is never sent to our servers. In the Bustandeen app for Android and iPhone, \"Use my location\" asks for your approximate location once, only when you tap it, and never in the background.",
       "body1": "Place names (showing your location as \"Dhaka, Bangladesh\", or finding a city you type) come from a city list inside the app by default, so nothing leaves your device. If you switch place names to OpenStreetMap, your location rounded to about 1 km, or the city you type, goes to OpenStreetMap's Nominatim service.",
       "body2": "Preferences (language, units, discreet mode, hide BMI), cached Quran text, counts waiting to sync while you are offline, and your sign-in token.",
       "body3": "A copy of your recent records (prayers, Quran, fasting, zikr), kept for up to a day so the app opens instantly, and wiped when you sign out. Rayhanah (cycle) data is never kept in this copy: it is fetched fresh each time."
