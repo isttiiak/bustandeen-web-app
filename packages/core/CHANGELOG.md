@@ -3,6 +3,16 @@
 Core has its own version. A change in a rule's result is at least a minor version and is listed under
 "Rule changes" with its source.
 
+## 0.8.0
+
+- `dayTimeline(times, place, now)` (`dayTimeline.ts`): the Prayer Times page's day timeline, moved from the website's
+  `frontend/src/components/prayerTimes/timeline.ts`. No rule change. It gives the five prayers (with ʿIshāʾ's best end,
+  the Islamic midnight, and before Fajr its final end), the three forbidden windows, sunset, and the Ishrāq/Ḍuḥā,
+  Awwābīn and Tahajjud windows as dated entries with a stable `id` and `kind`, sorted by time, and no display strings:
+  each host keeps its own words, keyed by id. Before Fajr the night that is ending is used, with ʿIshāʾ from yesterday's
+  place day. The forbidden windows are taken from `getForbiddenWindows`, so Home and the timeline cannot differ (they
+  already agreed to the millisecond). Every answer is recorded in `tests/dayTimeline.recorded.json`.
+
 ## 0.7.0
 
 - The five days and the tracking day moved from the website, rules unchanged: `dayModel.ts` (prayer date, open

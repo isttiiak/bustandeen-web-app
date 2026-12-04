@@ -24,6 +24,19 @@ All notable changes to Ihsan are documented here. Format is loosely [Keep a Chan
 
 - `utils/listenResume.test.ts`; `QuranSettings.tsx` split into `ReciterSettings.tsx` and `SettingsToggleCard.tsx` (cap 590), `QuranAudioPlayer.tsx` cap 506.
 
+## v5.200.3 - The Prayer Times timeline moves to the shared rules - 2026-12-04
+
+Code only: the page looks and behaves exactly as before. This prepares the phone app's Prayer Times screen, which will take every time from core.
+
+### Changed (code only)
+
+- The window-time math of the Prayer Times page's day timeline moved from `frontend/src/components/prayerTimes/timeline.ts` to `packages/core` (0.8.0) as `dayTimeline(times, place, now)`, rules unchanged: Ishrāq/Ḍuḥā (sunrise + 20 min to the Istiwāʾ window), the three forbidden windows, sunset, Awwābīn, ʿIshāʾ's best end (the Islamic midnight) and final end, the Tahajjud window (the last third of the night), and, before Fajr, yesterday's ʿIshāʾ at the place. Core returns ids, kinds and instants in time order; `buildTimeline` keeps every label, note, hadith and link, keyed by id.
+- The timeline's forbidden windows now come from `getForbiddenWindows` (what Home shows), whose times were already the same: 0 minutes apart in every recorded case.
+
+### Tests
+
+- Every id, kind and instant of the timeline in v5.200.2 is recorded from before the move (`packages/core/tests/dayTimeline.recorded.json`): Dhaka, London, Reykjavik and Tromso on the March equinox and both solstices, every 3 hours over 36 hours, plus before Fajr, midday and after Maghrib, and once without a saved place. The website replays it through `buildTimeline` with the real zone map, core through `dayTimeline` with the recorded zones; the page's full-text baselines (`prayerTimeline.baselines/`) are unchanged.
+
 ## v5.200.2 - Privacy: the phone app asks for approximate location only - 2026-12-04
 
 Text-only: no behaviour change. The native app (Android and iPhone) now has a saved place for prayer times, so the privacy page says how it asks for location.
