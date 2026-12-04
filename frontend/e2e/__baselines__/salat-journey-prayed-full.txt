@@ -420,7 +420,7 @@
                "best"
                ")"
              <p class="text-white/40 text-[10px] leading-none">
-              "window → 04:40 AM"
+              "window → 04:41 AM"
           <div aria-label="Isha" class="flex items-center gap-1" role="group">
            <button aria-pressed="true" class="hit-44 flex items-center gap-1 px-1.5 py-1.5 sm:px-2.5 rounded-control text-[11px] sm:text-xs font-bold border transition-colors bg-brand-emerald/10 border-brand-emerald text-brand-emerald" style="transform: none" tabindex="0" type="button">
             <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

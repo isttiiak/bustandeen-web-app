@@ -99,11 +99,11 @@
         <p class="font-display text-3xl font-semibold text-white leading-tight mt-0.5">
          "Isha"
         <p class="text-white/60 text-sm mt-1">
-         "Best time has passed, still valid until 04:40 AM"
+         "Best time has passed, still valid until 04:41 AM"
         <p class="text-sm text-white/70 mt-1">
          "Ends in"
          <b class="tabular-nums text-brand-gold">
-          "4h 50m"
+          "4h 51m"
         <div class="mt-4 pt-3 border-t border-brand-border/70 flex flex-col items-center gap-1 text-sm">
          <span class="inline-flex flex-wrap items-center justify-center gap-x-1.5 text-white/60">
           <svg aria-hidden="true" class="w-4 h-4 text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
@@ -111,7 +111,7 @@
           "Next"
           <b class="text-brand-emerald">
            "Fajr"
-          "04:40 AM"
+          "04:41 AM"
         <a aria-label="Today's prayers, open Salat" class="relative z-10 block mt-3 mx-auto w-fit rounded-control px-1 py-1 hover:bg-white/5 active:scale-[0.98] transition" data-discover="true" data-testid="arch-prayer-row" href="/salat">
          <div class="relative">
           <span aria-hidden="true" class="absolute top-[11px] h-0.5 rounded-full bg-brand-border" style="left: 22px; right: 22px">

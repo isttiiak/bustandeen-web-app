@@ -362,7 +362,7 @@
           <div class="mt-0.5 space-y-0.5">
            <p class="text-white/60 text-xs leading-none">
             "→"
-            "12:39 AM"
+            "12:40 AM"
         <div class="rounded-card border overflow-hidden shadow-elev-1 transition-colors border-brand-border bg-brand-deep ">
          <button aria-expanded="false" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left">
           <div class="flex items-center gap-3 flex-1 min-w-0">
@@ -377,10 +377,10 @@
           <div class="text-right shrink-0 flex items-center gap-2">
            <div>
             <p class="text-white/80 text-xs tabular-nums">
-             "02:22 AM"
+             "02:24 AM"
             <p class="text-white/60 text-xs">
              "→"
-             "05:49 AM"
+             "05:51 AM"
            <svg aria-hidden="true" class="w-4 h-4 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
        <div class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 overflow-hidden">

@@ -112,11 +112,11 @@
           "Next"
           <b class="text-brand-emerald">
            "Fajr"
-          "04:40 AM"
+          "04:41 AM"
           <span class="text-white/50">
            "("
            "in"
-           "9h 40m"
+           "9h 41m"
            ")"
         <a aria-label="Today's prayers, open Salat" class="relative z-10 block mt-3 mx-auto w-fit rounded-control px-1 py-1 hover:bg-white/5 active:scale-[0.98] transition" data-discover="true" data-testid="arch-prayer-row" href="/salat">
          <div class="relative">
