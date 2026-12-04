@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   resolveHijriDay,
   resolveHijriToday,
@@ -7,7 +7,11 @@ import {
   type HijriDaySource,
   type MoonSightingRecord,
 } from '../src/hijriOffset.js';
-import { autoHijriCountry, countryCodeFromName } from '../src/hijriCountry.js';
+import {
+  PROFILE_COUNTRY_CODES,
+  autoHijriCountry,
+  countryCodeFromName,
+} from '../src/hijriCountry.js';
 import { loadZoneLookup, resetZoneLookupForTests } from '../src/placeClock.js';
 import { configureCore, resetCoreForTests, type KeyValueStore } from '../src/env.js';
 
@@ -127,6 +131,58 @@ describe('the Hijri helpers', () => {
     expect(countryCodeFromName('')).toBeNull();
     expect(countryCodeFromName(null)).toBeNull();
     expect(countryCodeFromName('Narnia')).toBeNull();
+  });
+
+  it('maps every name of the profile list to its ISO code, the UK to GB as its records use', () => {
+    expect(Object.keys(PROFILE_COUNTRY_CODES)).toHaveLength(59);
+    for (const [name, code] of Object.entries(PROFILE_COUNTRY_CODES)) {
+      expect(code, name).toMatch(/^[A-Z]{2}$/);
+      expect(countryCodeFromName(name), name).toBe(code);
+    }
+    expect(countryCodeFromName('United Kingdom')).toBe('GB');
+    // The browser's spellings a pre-filled profile can hold (from the saved place's name)
+    expect(countryCodeFromName('Türkiye')).toBe('TR');
+    expect(countryCodeFromName('Bosnia & Herzegovina')).toBe('BA');
+    expect(countryCodeFromName('Palestinian Territories')).toBe('PS');
+  });
+
+  it('gives the same countries with no Intl.DisplayNames (Hermes)', async () => {
+    const names = [
+      ...Object.keys(PROFILE_COUNTRY_CODES),
+      'Türkiye',
+      'Narnia',
+      '',
+      null,
+      ...fixture.country.map((c) => c[0]),
+    ];
+    const withIntl = names.map((n) => [n, countryCodeFromName(n), autoHijriCountry(n)]);
+    const realIntl = Intl;
+    vi.stubGlobal(
+      'Intl',
+      new Proxy(realIntl, { get: (t, k) => (k === 'DisplayNames' ? undefined : Reflect.get(t, k)) })
+    );
+    vi.resetModules();
+    try {
+      expect(Intl.DisplayNames).toBeUndefined();
+      // A fresh copy of the module, so its map is built with no Intl.DisplayNames
+      const freshEnv = await import('../src/env.js');
+      freshEnv.configureCore({
+        kv: store,
+        t: (_key, defaultValue) => defaultValue,
+        language: () => 'en',
+        now: () => new Date(),
+        loadZoneLookup: () => Promise.resolve(recordedMap),
+      });
+      const fresh = await import('../src/hijriCountry.js');
+      const without = names.map((n) => [
+        n,
+        fresh.countryCodeFromName(n),
+        fresh.autoHijriCountry(n),
+      ]);
+      expect(without).toEqual(withIntl);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it('caches Umm al-Qura per day without sharing answers between days', () => {

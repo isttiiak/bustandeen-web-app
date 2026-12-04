@@ -18,7 +18,8 @@ import { MemoryStorage } from '../test/memoryStorage.js';
 //     1 Ramadan = 8 Feb, 1 Shawwal = 9 Mar, Ramadan 29 days) with no record, a record on time, a late, two days late
 //     and early record, a 30th day, the user's -1 and +1, records that contradict each other, a record too far from
 //     Umm al-Qura, and another country's record. The records are fixtures, not real committee decisions.
-//   country: autoHijriCountry for profile country names, with no saved place.
+//   country: autoHijriCountry for profile country names, with no saved place. Rerecorded with core 0.11.0 (v5.202.3),
+//     whose static name table replaced Intl.DisplayNames: "United Kingdom" is GB (was UK), and new names were added.
 //   today: the Hijri date of the Islamic day (from Maghrib at the saved place) every 30 minutes around 1 Ramadan.
 const FILE = new URL('../../../packages/core/fixtures/hijri.json', import.meta.url);
 
@@ -107,6 +108,14 @@ const COUNTRY_NAMES: (string | null)[] = [
   'Pakistan',
   'Malaysia',
   'United States',
+  // Added with core 0.11.0: the profile list's names Intl spells differently, and those spellings
+  'Bosnia and Herzegovina',
+  'Palestine',
+  'Turkey',
+  'United Arab Emirates',
+  'Bosnia & Herzegovina',
+  'Palestinian Territories',
+  'Türkiye',
   'Narnia',
   '',
   null,
@@ -197,7 +206,7 @@ async function record() {
   return {
     about:
       'Golden vectors for the Hijri date (@bustandeen/core hijriOffset.ts and hijriCountry.ts), recorded from the ' +
-      'website v5.202.1 on Node in Asia/Dhaka. resolve: days = [day, hijriYear, hijriMonth, hijriDay, offset, ' +
+      'website v5.202.1 on Node in Asia/Dhaka (country: v5.202.3, core 0.11.0). resolve: days = [day, hijriYear, hijriMonth, hijriDay, offset, ' +
       'source, record id] from resolveHijriDay({manual, userOffset, country, records, day}). country: [profile ' +
       'country, autoHijriCountry] with no saved place on a phone in Asia/Dhaka. today: rows = [instant ms, Islamic ' +
       'day, hijriYear, hijriMonth, hijriDay, offset, source, record id] for the place saved (or none) at that ' +

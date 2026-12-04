@@ -35,6 +35,7 @@ describe('core package', () => {
       'DEFAULT_CALC_METHOD',
       'FALLBACK_PRAYER_DEFAULTS',
       'PRAYER_META',
+      'PROFILE_COUNTRY_CODES',
       'acceptPrayerDefaultsSuggestion',
       'addDays',
       'addDaysYmd',

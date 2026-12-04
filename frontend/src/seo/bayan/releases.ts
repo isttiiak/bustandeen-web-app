@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.202.3',
+    date: '2026-12-05',
+    text: {
+      en: {
+        title: "Your country's moon-sighting dates, on every device",
+        fixed: [
+          'With the Hijri date on Automatic, your profile country picks whose moon-sighting announcements apply. The United Kingdom, Bosnia and Herzegovina, Palestine and Turkey are now always matched to the right country, and the coming phone app will match every country in the list the same way.',
+        ],
+      },
+      bn: {
+        title: 'প্রতিটি ডিভাইসে আপনার দেশের চাঁদ দেখার তারিখ',
+        fixed: [
+          'হিজরি তারিখ স্বয়ংক্রিয় থাকলে আপনার প্রোফাইলের দেশ ঠিক করে কোন দেশের চাঁদ দেখার ঘোষণা মানা হবে। যুক্তরাজ্য, বসনিয়া ও হার্জেগোভিনা, ফিলিস্তিন ও তুরস্ক এখন সবসময় সঠিক দেশের সাথে মিলবে, আর আসন্ন মোবাইল অ্যাপও তালিকার প্রতিটি দেশ একইভাবে মেলাবে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.202.2',
     date: '2026-12-05',
     text: {
