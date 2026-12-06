@@ -2,6 +2,30 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.203.0 - Count kaza debt: on or off - 2026-12-06
+
+The owner's decision of 2026-12-06 (task WEB-04): the app helps and never decides, so its automatic marks are visible and undoable, and counting the kaza debt is the person's choice.
+
+### Added
+
+- **"Count kaza debt" on/off** in the Kaza Debt card on the Salat page, and as a choice on the onboarding "Your prayer times" step (default on). Stored on the debt record as `SalatDebt.counting`: absent on every existing record means on, so nothing changes for existing accounts and an app that does not know the field keeps working. `PUT /api/salat/debt/counting` (`{ on }`, with the usual `today`/`openDay` query); every debt reply now carries `counting`.
+- **Off:** the sweep counts nothing and moves nothing; an unlogged past prayer stays pending and shows "Not logged". The days already over are counted first, as they were while it was on, and the debt already counted stays (reset stays available). A Miss the person taps still adds one owed.
+- **On again:** counting starts on that prayer date. The cursor moves to the day before (`$max`, never backwards), so the days while it was off are never counted back-dated; a rest day that stops being one while off is not counted either.
+- **Automatic marks are visible:** the sweep's `missed` now carries `prayers.<id>.auto: true` and shows "Not logged, counted as owed", with a dashed Miss. Any mark of the person's own clears it; a tap on Miss confirms it as theirs instead of clearing it, Done or Kaza changes it in one tap and pays the unit back as before. Rows swept before this release have no flag and show as a plain Miss.
+
+### Unchanged
+
+- The sweep already counts at the end of the prayer date (`openDay`, v5.194.4), not the civil date; the server still computes no prayer times. Showing each prayer's own end time stays display-only and can come later from core.
+- The compare-and-swap on the cursor is kept and now also refuses a sweep once the setting is off, so a read racing the switch counts nothing twice. Rest days never create debt in either mode.
+
+### Changed (code only)
+
+- The onboarding "Your prayer times" step moved to `components/onboarding/OnboardingPrayerStep.tsx` (ʿAṣr school and method unchanged, still saved on Next; the kaza choice is saved on the tap), and `useSalatDebt` with the `SalatDebt` type moved to `hooks/useSalatDebt.ts`, re-exported from `useSalatLog.ts`. `Onboarding.tsx` is off the size list; `useSalatLog.ts`'s cap is lowered to 824.
+
+### Tests
+
+- `kazaDebtSetting.e2e.test.js` (22): an old record is on, never marked kaza, an entry made before the sweep, off counts the days over first and then nothing, a hand Miss counts while off, reset while off, a first choice before any record (onboarding), on again never back-dated, toggling mid-day both ways, a mark made while off, three rest-day cases, concurrent sweeps and reads racing the switch, and over HTTP an old client that sends only `today`. Frontend: the Miss tap on an automatic mark, the row labels (`salatPrayerRowAuto.test.ts`), and the demo's switch. The two Salat render baselines of a past day gain the "Not logged" line.
+
 ## v5.202.3 - The Hijri date's country, the same on every device - 2026-12-05
 
 ### Fixed

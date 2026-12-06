@@ -96,9 +96,10 @@ export function useSalatPrayerHandlers(
       return;
     }
     const current = log?.prayers[prayer];
-    // If tapping the already-active status, clear it (toggle off)
+    // If tapping the already-active status, clear it (toggle off). A Miss the app counted by
+    // itself (WEB-04) is confirmed instead: the tap makes it the person's own.
     const newStatus: PrayerStatus =
-      normaliseStatus(current?.status) === status ? 'pending' : status;
+      normaliseStatus(current?.status) === status && !current?.auto ? 'pending' : status;
 
     // Moving AWAY from completed/kaza: deduct any tasbih/ayatulKursi zikr that
     // was auto-credited. The server clears these flags on non-completed statuses,

@@ -52,6 +52,9 @@ export interface IPrayerEntry {
   qasr?: boolean;
   /** Musafir mode: combined with its pair prayer (jamʿ). */
   jam?: JamKind;
+  /** Marked `missed` by the automatic sweep (an unlogged prayer counted as owed), not by the
+   * person. Cleared by any mark of their own. Absent on rows swept before WEB-04. */
+  auto?: boolean;
 }
 
 export interface INaflEntry {
@@ -92,6 +95,7 @@ const prayerEntrySchema = new Schema<IPrayerEntry>(
     missedReason: { type: String, enum: MISSED_REASONS },
     qasr: { type: Boolean },
     jam: { type: String, enum: JAM_KINDS },
+    auto: { type: Boolean },
   },
   { _id: false }
 );

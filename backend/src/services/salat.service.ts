@@ -149,6 +149,8 @@ export async function updatePrayerStatus(
     if (status === 'pending') entry.prayedAt = undefined;
     else if (entry.status !== status) entry.prayedAt = believableMoment(prayedAt) ?? new Date();
     entry.status = status;
+    // Any mark of the person's own, a Miss included, replaces the sweep's automatic one.
+    entry.auto = undefined;
 
     // Jumu'ah, for brothers (a sister's Friday Ẓuhr is an ordinary Ẓuhr, see isSister):
     // Friday's Dhuhr is only valid as a congregational mosque prayer,

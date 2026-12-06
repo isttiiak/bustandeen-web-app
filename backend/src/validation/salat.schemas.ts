@@ -135,6 +135,19 @@ export const resetSalatDebtSchema = z.object({
   }),
 });
 
+// "Count kaza debt" on/off (WEB-04). The query carries the sweep's day, as on every salat read.
+export const setSalatDebtCountingSchema = z.object({
+  query: z.object({
+    today: clientToday.optional(),
+    openDay: clientToday.optional(),
+    prayerDates,
+    begun,
+  }),
+  body: z.object({
+    on: z.boolean(),
+  }),
+});
+
 export const salatDebtHistorySchema = z.object({
   query: z.object({
     days: z.coerce.number().int().positive().max(3650).default(30),

@@ -14,6 +14,7 @@ import {
   adjustSalatDebtSchema,
   setSalatDebtSchema,
   resetSalatDebtSchema,
+  setSalatDebtCountingSchema,
   salatDebtHistorySchema,
   resetSalatSchema,
   salatBounceBackSchema,
@@ -62,6 +63,13 @@ router.patch(
 router.patch('/debt/set', requireAuth, validate(setSalatDebtSchema), salatController.setDebt);
 // POST /api/salat/debt/reset — zero the running debt and start counting fresh from today
 router.post('/debt/reset', requireAuth, validate(resetSalatDebtSchema), salatController.resetDebt);
+// PUT /api/salat/debt/counting — "Count kaza debt" on/off (WEB-04)
+router.put(
+  '/debt/counting',
+  requireAuth,
+  validate(setSalatDebtCountingSchema),
+  salatController.setDebtCounting
+);
 // GET /api/salat/debt/history — weekly accumulation-vs-payback buckets for the chart
 router.get(
   '/debt/history',

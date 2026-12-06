@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { m as motion, AnimatePresence } from 'framer-motion';
-import { PrayerId } from '../../hooks/useSalatLog.js';
+import { PrayerId, useSetSalatDebtCounting } from '../../hooks/useSalatLog.js';
+import { useAuthStore } from '../../store/useAuthStore.js';
+import Switch from '../Switch.js';
 import { translateSalatName } from '@bustandeen/core';
 import { ClockIcon } from '@heroicons/react/24/outline';
 import { PrayerGlyph } from '../icons/IslamicIcons.js';
@@ -42,6 +44,10 @@ export default function SalatKazaDebtCard({
   trackablePrayers,
 }: SalatKazaDebtCardProps) {
   const { t } = useTranslation();
+  const user = useAuthStore((s) => s.user);
+  const setCounting = useSetSalatDebtCounting();
+  // WEB-04 "Count kaza debt": absent from an older server, so on.
+  const counting = debt?.counting !== false;
   return (
     <>
       {!isLoading && (
@@ -83,6 +89,12 @@ export default function SalatKazaDebtCard({
                         count: debt?.totalOwed ?? 0,
                       })
                     : t('salatTracker.kazaDebtNone', 'Nothing owed, MashaAllah')}
+                  {!counting && (
+                    <span className="text-white/50">
+                      {' · '}
+                      {t('salatTracker.kazaCountingOffShort', 'not counted automatically')}
+                    </span>
+                  )}
                   {debt?.since && (
                     <span className="text-white/50">
                       {' · '}
@@ -109,11 +121,40 @@ export default function SalatKazaDebtCard({
                 className="overflow-hidden border-t border-brand-border/70"
               >
                 <div className="px-3 py-3 space-y-2">
+                  <label className="flex items-center gap-3 pb-2 border-b border-brand-border/50 cursor-pointer">
+                    <span className="flex-1 min-w-0">
+                      <span className="block text-white/80 text-xs font-semibold">
+                        {t('salatTracker.kazaCountingLabel', 'Count kaza debt')}
+                      </span>
+                      <span className="block text-white/50 text-[11px] leading-relaxed mt-0.5">
+                        {counting
+                          ? t(
+                              'salatTracker.kazaCountingOnHint',
+                              'A prayer not logged by the end of its day is counted as owed. You can change it in one tap.'
+                            )
+                          : t(
+                              'salatTracker.kazaCountingOffHint',
+                              'Nothing is counted for you. A prayer you do not log stays open until you mark it.'
+                            )}
+                      </span>
+                    </span>
+                    <Switch
+                      tone="gold"
+                      checked={counting}
+                      disabled={!user || setCounting.isPending}
+                      onChange={(e) => setCounting.mutate(e.target.checked)}
+                    />
+                  </label>
                   <p className="text-white/60 text-[11px] leading-relaxed">
-                    {t(
-                      'salatTracker.kazaDebtHint',
-                      "Added automatically once a prayer's day passes without it being logged, so there is no need to tap Miss yourself. Owe some from before you started tracking, or need to correct a number? Just edit it directly below."
-                    )}
+                    {counting
+                      ? t(
+                          'salatTracker.kazaDebtHint',
+                          "Added automatically once a prayer's day passes without it being logged, so there is no need to tap Miss yourself. Owe some from before you started tracking, or need to correct a number? Just edit it directly below."
+                        )
+                      : t(
+                          'salatTracker.kazaDebtHintOff',
+                          'Only a Miss you mark yourself is added. Owe some from before you started tracking, or need to correct a number? Just edit it directly below.'
+                        )}
                   </p>
                   {trackablePrayers.map((prayer) => {
                     const prayerId = prayer.id as PrayerId;

@@ -21,6 +21,28 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.203.0',
+    date: '2026-12-06',
+    text: {
+      en: {
+        title: 'Count kaza debt: your choice',
+        added: [
+          'A new switch, "Count kaza debt", in the Kaza Debt card on the Salat page. On (as before): a prayer not logged by the end of its day is counted as owed. Off: nothing is counted for you, and a prayer you do not log stays open until you mark it. New accounts choose during setup.',
+          'A prayer the app counted by itself now says "Not logged, counted as owed". One tap on Done, Kaza or Miss makes it your own.',
+          'Turning it off keeps what was already counted. Turning it on again counts from that day, never the days before.',
+        ],
+      },
+      bn: {
+        title: 'কাযা ঋণ গণনা: আপনার পছন্দ',
+        added: [
+          'সালাত পাতার কাযা ঋণ কার্ডে নতুন সুইচ "কাযা ঋণ গণনা করুন"। চালু থাকলে (আগের মতো): দিন শেষ হওয়া পর্যন্ত কোনো নামায লগ না হলে সেটি বাকি হিসেবে গণনা হয়। বন্ধ থাকলে: নিজে থেকে কিছু গণনা হয় না, আর যে নামায লগ করেননি, আপনি চিহ্নিত না করা পর্যন্ত তা খোলা থাকে। নতুন অ্যাকাউন্ট শুরুতেই এটি বেছে নেয়।',
+          'অ্যাপ নিজে থেকে যে নামায গণনা করেছে, তাতে এখন লেখা থাকে "লগ হয়নি, বাকি হিসেবে গণনা হয়েছে"। সম্পন্ন, কাযা বা ছুটে গেছে-তে এক চাপেই তা আপনার নিজের চিহ্ন হয়ে যায়।',
+          'বন্ধ করলে আগে গণনা হওয়াগুলো থেকে যায়। আবার চালু করলে সেদিন থেকে গণনা শুরু হয়, আগের দিনগুলো নয়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.202.3',
     date: '2026-12-05',
     text: {

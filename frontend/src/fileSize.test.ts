@@ -44,12 +44,11 @@ const PAGE_CAPS: Record<string, number> = {
   'pages/IslamicCalendar.tsx': 692,
   'pages/AdminZikrRequests.tsx': 672,
   'pages/QuranAnalytics.tsx': 627,
-  'pages/Onboarding.tsx': 607,
 };
 
 /** Components and hooks over the limit, at their length when this guard was added. */
 const PART_CAPS: Record<string, number> = {
-  'hooks/useSalatLog.ts': 843,
+  'hooks/useSalatLog.ts': 824,
   'components/calendar/DownloadSheet.tsx': 806,
   'components/Navbar.tsx': 622,
   'components/QuranSettings.tsx': 590,

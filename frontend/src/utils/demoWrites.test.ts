@@ -32,6 +32,17 @@ describe('the demo kaza debt', () => {
     expect(write('adjust', 'patch', { prayer: 'maghrib', delta: -1 }).owed.maghrib).toBe(0);
   });
 
+  it('"Count kaza debt" switches off and on, keeping the counts (WEB-04)', () => {
+    expect(get()).toMatchObject({ counting: true });
+    const before = get().totalOwed;
+    expect(write('counting?today=2026-10-15', 'put', { on: false })).toMatchObject({
+      counting: false,
+      totalOwed: before,
+    });
+    expect(get()).toMatchObject({ counting: false });
+    expect(write('counting', 'put', { on: true })).toMatchObject({ counting: true });
+  });
+
   it('a reset zeroes every count and starts from the given day', () => {
     const after = write('reset', 'post', { today: '2026-10-15' });
     expect(after.totalOwed).toBe(0);

@@ -123,6 +123,26 @@ describe('the kaza debt count', () => {
   });
 });
 
+describe('a Miss the app counted by itself (WEB-04)', () => {
+  it("a tap on Miss confirms it as the person's own instead of clearing it", () => {
+    const s = fakeState({}, { fajr: { status: 'missed', auto: true } });
+    handlers(s).handleStatus('fajr', 'missed');
+    expect(sent(s.updatePrayer)[0]).toMatchObject({ prayer: 'fajr', status: 'missed' });
+  });
+
+  it('a Miss the person marked is still cleared by a second tap', () => {
+    const s = fakeState({}, { fajr: { status: 'missed' } });
+    handlers(s).handleStatus('fajr', 'missed');
+    expect(sent(s.updatePrayer)[0]).toMatchObject({ prayer: 'fajr', status: 'pending' });
+  });
+
+  it('one tap on Kaza changes it', () => {
+    const s = fakeState({}, { fajr: { status: 'missed', auto: true } });
+    handlers(s).handleStatus('fajr', 'kaza');
+    expect(sent(s.updatePrayer)[0]).toMatchObject({ prayer: 'fajr', status: 'kaza' });
+  });
+});
+
 describe('marking a prayer', () => {
   it('cannot be logged before its time today (unless it was joined early)', () => {
     const later = new Date(Date.now() + 3_600_000);
