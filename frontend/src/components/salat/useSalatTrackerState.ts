@@ -225,9 +225,12 @@ export function useSalatTrackerState() {
   const { data: debt } = useSalatDebt();
   // A past day whose prayers were never logged reads as "missed" (derived on read, no DB
   // writes). Not a date the app asks to confirm: its prayers are still open.
-  // Nor one that had begun before a new person started.
+  // Nor one that had begun before a new person started. Nor any, with "Count kaza debt" off
+  // (owner, 2026-12-07): nothing is counted for the person, so an unmarked prayer stays
+  // neutral, "Not logged", instead of reading as a Miss.
   const isPastDay = selectedDate < salatOpenDay() && !debt?.confirmDates?.includes(selectedDate);
-  const readsMissed = (prayer: PrayerId) => isPastDay && !firstDayOpen(debt, selectedDate, prayer);
+  const readsMissed = (prayer: PrayerId) =>
+    isPastDay && debt?.counting !== false && !firstDayOpen(debt, selectedDate, prayer);
   const setDebtExact = useSetSalatDebt();
   const [debtExpanded, setDebtExpanded] = useState(false);
   const [legendExpanded, setLegendExpanded] = useState(false);

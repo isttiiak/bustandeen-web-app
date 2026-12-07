@@ -217,6 +217,25 @@ const CASES: Array<[string, () => string]> = [
     () => render([seedLog(logOf('2026-10-10')), seedWeek], '/salat?date=2026-10-10'),
   ],
   [
+    // "Count kaza debt" off (owner, 2026-12-07): the same day stays neutral, "Not logged".
+    'past-day-unlogged-counting-off-reads-neutral',
+    () =>
+      render(
+        [
+          seedLog(logOf('2026-10-10')),
+          seedWeek,
+          (qc) =>
+            qc.setQueryData(['salat', 'debt'], {
+              owed: { fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 },
+              totalOwed: 0,
+              since: '2026-09-01',
+              counting: false,
+            }),
+        ],
+        '/salat?date=2026-10-10'
+      ),
+  ],
+  [
     'past-day-at-the-start-date',
     () => {
       localStorage.setItem('bustandeen_salat_start_date', '2026-10-10');
