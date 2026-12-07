@@ -2,6 +2,19 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.203.1 - Count kaza debt off: a past prayer stays neutral - 2026-12-07
+
+Owner, 2026-12-07: with "Count kaza debt" off, nothing is counted for the person, so a prayer they did not mark is not shown as a Miss.
+
+### Changed
+
+- **Off: an unmarked prayer on a past day reads "Not logged", not as a Miss.** The Salat page painted such a prayer red, as if missed (`readsMissed` in `useSalatTrackerState.ts`), in the prayer card and in the day's summary (screen readers heard "Miss"). With the setting off it now keeps the neutral card and the "Not logged" line. On is unchanged.
+- Decided with it: the Bangla strings of v5.203.0 are approved, and the rules apply from v5.203.0 on. Rows the sweep marked before it (no `auto` flag) stay as they are, a plain Miss.
+
+### Tests
+
+- New Salat render baseline `past-day-unlogged-counting-off-reads-neutral`: the day of `past-day-unlogged-reads-as-missed` with the setting off.
+
 ## v5.203.0 - Count kaza debt: on or off - 2026-12-06
 
 The owner's decision of 2026-12-06 (task WEB-04): the app helps and never decides, so its automatic marks are visible and undoable, and counting the kaza debt is the person's choice.

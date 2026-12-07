@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.203.1',
+    date: '2026-12-07',
+    text: {
+      en: {
+        title: 'Kaza counting off: unmarked prayers stay neutral',
+        fixed: [
+          'With "Count kaza debt" turned off, a prayer you did not mark on an earlier day now shows as "Not logged" instead of in red like a missed prayer. Nothing is decided for you until you mark it.',
+        ],
+      },
+      bn: {
+        title: 'কাযা গণনা বন্ধ: চিহ্নিত না করা নামায নিরপেক্ষ থাকে',
+        fixed: [
+          '"কাযা ঋণ গণনা করুন" বন্ধ থাকলে আগের দিনের যে নামায চিহ্নিত করেননি, তা এখন ছুটে যাওয়া নামাযের মতো লাল না দেখিয়ে "লগ হয়নি" দেখায়। আপনি চিহ্নিত না করা পর্যন্ত আপনার হয়ে কিছু ঠিক করা হয় না।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.203.0',
     date: '2026-12-06',
     text: {
