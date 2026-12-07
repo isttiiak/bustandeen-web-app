@@ -448,6 +448,16 @@
             <path d="<26:9a55c0b0>" stroke-linecap="round" stroke-linejoin="round">
         <div class="overflow-hidden border-t border-brand-border/70" style="height: auto; opacity: 1">
          <div class="px-3 py-3 space-y-2">
+          <label class="flex items-center gap-3 pb-2 border-b border-brand-border/50 cursor-pointer">
+           <span class="flex-1 min-w-0">
+            <span class="block text-white/80 text-xs font-semibold">
+             "Count kaza debt"
+            <span class="block text-white/50 text-[11px] leading-relaxed mt-0.5">
+             "A prayer not logged by the end of its day is counted as owed. You can change it in one tap."
+           <span class="relative inline-flex shrink-0 items-center w-11 h-6 ">
+            <input checked="" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=true>
+            <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-gold peer-checked:border-brand-gold">
+            <span aria-hidden="true" class="absolute left-[3px] top-1/2 -translate-y-1/2 rounded-full bg-white/60 shadow-elev-1 transition-transform motion-reduce:transition-none peer-checked:bg-on-color peer-disabled:opacity-50 w-[18px] h-[18px] peer-checked:translate-x-5">
           <p class="text-white/60 text-[11px] leading-relaxed">
            "Added automatically once a prayer's day passes without it being logged, so there is no need to tap Miss yourself. Owe some from before you started tracking, or need to correct a number? Just edit it directly below."
           <div class="flex items-center gap-2 py-1.5 border-t border-brand-border/50 first:border-t-0">
