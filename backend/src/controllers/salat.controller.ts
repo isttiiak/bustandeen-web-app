@@ -328,6 +328,23 @@ export const resetDebt = async (req: Request, res: Response, next: NextFunction)
   }
 };
 
+/** "Count kaza debt" on or off (WEB-04). */
+export const setDebtCounting = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const { on } = req.body as { on: boolean };
+    // The first salat read of a new account may be this one (onboarding): its first day too.
+    await catchUp(req);
+    const debt = await salatDebtService.setCounting(req.user.uid, on, sweepDay(req));
+    res.json({ ok: true, ...debt });
+  } catch (err) {
+    next(err);
+  }
+};
+
 export const adjustDebt = async (
   req: Request,
   res: Response,

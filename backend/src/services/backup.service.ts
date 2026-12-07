@@ -430,6 +430,7 @@ function sanitiseDebt(raw: PlainDoc): PlainDoc {
     out.skippedRestDays = [...new Set(raw.skippedRestDays.filter(usableDay))].slice(0, 5_000);
   }
   if (typeof raw.restDaysSeeded === 'boolean') out.restDaysSeeded = raw.restDaysSeeded;
+  if (raw.counting === false) out.counting = false;
   if (isObj(raw.firstDay) && usableDay(raw.firstDay.date)) {
     const begun = wholeUpTo(raw.firstDay.begun, PRAYER_IDS.length);
     out.firstDay = { date: raw.firstDay.date, begun: begun ?? null };

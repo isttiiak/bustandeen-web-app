@@ -223,6 +223,8 @@
            <div class="min-w-0">
             <p class="font-bold text-sm leading-none text-red-400">
              "Fajr"
+            <p class="text-white/50 text-xs mt-0.5">
+             "Not logged"
           <div aria-label="Fajr" class="flex items-center gap-1" role="group">
            <button aria-pressed="false" class="hit-44 flex items-center gap-1 px-1.5 py-1.5 sm:px-2.5 rounded-control text-[11px] sm:text-xs font-bold border transition-colors bg-brand-deep border-brand-border text-white/60 hover:text-white hover:border-brand-emerald/50" tabindex="0" type="button">
             <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -246,6 +248,8 @@
            <div class="min-w-0">
             <p class="font-bold text-sm leading-none text-red-400">
              "Dhuhr"
+            <p class="text-white/50 text-xs mt-0.5">
+             "Not logged"
           <div aria-label="Dhuhr" class="flex items-center gap-1" role="group">
            <button aria-pressed="false" class="hit-44 flex items-center gap-1 px-1.5 py-1.5 sm:px-2.5 rounded-control text-[11px] sm:text-xs font-bold border transition-colors bg-brand-deep border-brand-border text-white/60 hover:text-white hover:border-brand-emerald/50" tabindex="0" type="button">
             <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -269,6 +273,8 @@
            <div class="min-w-0">
             <p class="font-bold text-sm leading-none text-red-400">
              "Asr"
+            <p class="text-white/50 text-xs mt-0.5">
+             "Not logged"
           <div aria-label="Asr" class="flex items-center gap-1" role="group">
            <button aria-pressed="false" class="hit-44 flex items-center gap-1 px-1.5 py-1.5 sm:px-2.5 rounded-control text-[11px] sm:text-xs font-bold border transition-colors bg-brand-deep border-brand-border text-white/60 hover:text-white hover:border-brand-emerald/50" tabindex="0" type="button">
             <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -291,6 +297,8 @@
            <div class="min-w-0">
             <p class="font-bold text-sm leading-none text-red-400">
              "Maghrib"
+            <p class="text-white/50 text-xs mt-0.5">
+             "Not logged"
           <div aria-label="Maghrib" class="flex items-center gap-1" role="group">
            <button aria-pressed="false" class="hit-44 flex items-center gap-1 px-1.5 py-1.5 sm:px-2.5 rounded-control text-[11px] sm:text-xs font-bold border transition-colors bg-brand-deep border-brand-border text-white/60 hover:text-white hover:border-brand-emerald/50" tabindex="0" type="button">
             <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -314,6 +322,8 @@
            <div class="min-w-0">
             <p class="font-bold text-sm leading-none text-red-400">
              "Isha"
+            <p class="text-white/50 text-xs mt-0.5">
+             "Not logged"
           <div aria-label="Isha" class="flex items-center gap-1" role="group">
            <button aria-pressed="false" class="hit-44 flex items-center gap-1 px-1.5 py-1.5 sm:px-2.5 rounded-control text-[11px] sm:text-xs font-bold border transition-colors bg-brand-deep border-brand-border text-white/60 hover:text-white hover:border-brand-emerald/50" tabindex="0" type="button">
             <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

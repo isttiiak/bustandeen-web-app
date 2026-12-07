@@ -19,6 +19,8 @@ export interface SalatDebtSummary {
   totalOwed: number;
   /** Civil date the current counting period started (see ISalatDebt.since). */
   since: string | null;
+  /** "Count kaza debt" (WEB-04): false = unlogged prayers are not counted automatically. */
+  counting: boolean;
 }
 
 function todayDateString(): string {
@@ -43,7 +45,7 @@ function toSummary(doc: ISalatDebt | null): SalatDebtSummary {
     }
   }
   const totalOwed = PRAYER_IDS.reduce((sum, id) => sum + owed[id], 0);
-  return { owed, totalOwed, since: doc?.since ?? null };
+  return { owed, totalOwed, since: doc?.since ?? null, counting: doc?.counting !== false };
 }
 
 export interface FirstDay {
@@ -363,7 +365,10 @@ export async function releaseExcusedDebt(userId: string, today: string): Promise
     // The day's own log should not read "missed" either.
     await SalatLog.updateOne(
       { userId, date: u.missedDate, [`prayers.${u.prayer}.status`]: 'missed' },
-      { $set: { [`prayers.${u.prayer}.status`]: 'pending' } }
+      {
+        $set: { [`prayers.${u.prayer}.status`]: 'pending' },
+        $unset: { [`prayers.${u.prayer}.auto`]: '' },
+      }
     );
   }
   return released;
@@ -384,9 +389,12 @@ export async function releaseExcusedDebt(userId: string, today: string): Promise
  */
 export async function restoreUncoveredDays(userId: string, today: string): Promise<number> {
   const doc = await SalatDebt.findOne({ userId }).select(
-    'since lastAccrualDate skippedRestDays restDaysSeeded'
+    'since lastAccrualDate skippedRestDays restDaysSeeded counting'
   );
   if (!doc || !doc.lastAccrualDate) return 0;
+  // Off: nothing is counted automatically. The days stay remembered: only a sweep while it
+  // was on remembers a day, so such a day is counted once it is on again.
+  if (doc.counting === false) return 0;
   if (doc.restDaysSeeded && doc.skippedRestDays.length === 0) return 0;
 
   const since = doc.since ?? '';
@@ -414,10 +422,10 @@ export async function restoreUncoveredDays(userId: string, today: string): Promi
     // so a failure leaves the day remembered for the next call instead of lost.
     const counted = await runInTransactionRetryingDuplicates(async () => {
       const claimed = await SalatDebt.updateOne(
-        { userId, skippedRestDays: day },
+        { userId, skippedRestDays: day, counting: { $ne: false } },
         { $pull: { skippedRestDays: day } }
       );
-      if (claimed.modifiedCount !== 1) return false; // another call already restored it
+      if (claimed.modifiedCount !== 1) return false; // another call restored it, or it is off
       if (day < since) return false; // before a reset: not part of the counter
       await countMissedDay(userId, day);
       return true;
@@ -446,7 +454,10 @@ async function countMissedDay(userId: string, day: string): Promise<void> {
   );
   if (pending.length === 0) return;
   if (!log) log = new SalatLog({ userId, date: day });
-  for (const pid of pending) log.prayers[pid].status = 'missed';
+  for (const pid of pending) {
+    log.prayers[pid].status = 'missed';
+    log.prayers[pid].auto = true;
+  }
   await log.save();
   for (const pid of pending) await adjustDebt(userId, pid, 1, day, undefined, true);
 }
@@ -504,6 +515,10 @@ export async function ensureCaughtUp(
     return;
   }
 
+  // "Count kaza debt" is off: nothing is counted and the cursor stays where it is. Turning it
+  // on again moves the cursor to the day before (setCounting), never back-dated.
+  if (doc.counting === false) return;
+
   // The sweep works in chunks, each one a transaction that moves the cursor
   // only together with the work it stands for (audit P1-2). The cursor used to
   // be claimed BEFORE the work, so a timeout or error afterwards lost that whole
@@ -540,6 +555,37 @@ export async function ensureCaughtUpOrLog(
   }
 }
 
+/**
+ * "Count kaza debt" on or off (WEB-04). `today` is the sweep's day (the earliest open prayer
+ * date the app sends, see sweepDay in the controller).
+ *
+ * - Off: the days already over are counted first, as they were while it was on, then nothing
+ *   more is counted automatically. The debt already counted stays (reset stays available).
+ * - On again: counting starts on `today`; the cursor moves to the day before it, so the days
+ *   while it was off are never counted back-dated. `$max` never moves the cursor backwards,
+ *   and a sweep racing the switch fails its compare-and-swap on the cursor or on `counting`.
+ */
+export async function setCounting(
+  userId: string,
+  on: boolean,
+  today?: string
+): Promise<SalatDebtSummary> {
+  const latest = latestPossibleToday();
+  const asked = today ?? todayDateString();
+  const t = asked > latest ? latest : asked;
+  // Creates the record when there is none, and counts what is over while the old value holds.
+  await ensureCaughtUp(userId, t);
+  if (on) {
+    await SalatDebt.updateOne(
+      { userId, counting: false },
+      { $unset: { counting: '' }, $max: { lastAccrualDate: shiftDateStr(t, -1) } }
+    );
+  } else {
+    await SalatDebt.updateOne({ userId }, { $set: { counting: false } });
+  }
+  return getDebtReadOnly(userId);
+}
+
 /** Most days one sweep transaction covers. */
 export const SWEEP_CHUNK_DAYS = 31;
 
@@ -564,8 +610,9 @@ async function sweepChunk(
   held: Set<string>
 ): Promise<boolean> {
   return runInTransactionRetryingDuplicates(async () => {
+    // Also refused once "Count kaza debt" is off: a sweep racing the switch counts nothing.
     const claimed = await SalatDebt.findOneAndUpdate(
-      { userId, lastAccrualDate: from },
+      { userId, lastAccrualDate: from, counting: { $ne: false } },
       { $set: { lastAccrualDate: to } }
     );
     if (!claimed) return false;
@@ -606,6 +653,8 @@ async function sweepChunk(
             logMap.set(day, log);
           }
           log.prayers[pid].status = 'missed';
+          // Shown as "not logged, counted as owed": the sweep's mark, not the person's.
+          log.prayers[pid].auto = true;
           logChanged = true;
         }
       }

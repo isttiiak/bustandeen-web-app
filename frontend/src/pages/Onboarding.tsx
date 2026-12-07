@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import toast from 'react-hot-toast';
 import {
   BookOpenIcon,
-  CheckIcon,
   ChevronDownIcon,
   ChevronLeftIcon,
   ChevronUpIcon,
@@ -12,8 +11,8 @@ import {
   MapPinIcon,
 } from '@heroicons/react/24/outline';
 import LocationPicker from '../components/LocationPicker.js';
+import OnboardingPrayerStep from '../components/onboarding/OnboardingPrayerStep.js';
 import {
-  AsrIcon,
   CrescentIcon,
   LeafIcon,
   MosqueIcon,
@@ -25,7 +24,6 @@ import {
   CARD,
   OPTION_OFF,
   OPTION_ON,
-  SECTION_TITLE,
 } from '../components/bustanStyles.js';
 import { useGoal, useUpdateGoal } from '../hooks/useAnalytics.js';
 import { useQuranSummary, useUpdateQuranProfile } from '../hooks/useQuran.js';
@@ -33,8 +31,6 @@ import { useUpdateProfile } from '../hooks/useUserProfile.js';
 import {
   countryName,
   loadZoneLookup,
-  ASR_MADHABS,
-  CALC_METHODS,
   dismissPrayerDefaultsSuggestion,
   getAsrMadhab,
   getCalcMethod,
@@ -47,7 +43,7 @@ import {
 } from '@bustandeen/core';
 import type { StoredLocation } from '../utils/geocode.js';
 import { formatLocaleNumber } from '../utils/localeDate.js';
-import { asrBySchool, formatTime } from '@bustandeen/core';
+import { asrBySchool } from '@bustandeen/core';
 import {
   DEFAULT_QURAN_AYAT,
   DEFAULT_ZIKR_GOAL,
@@ -326,95 +322,16 @@ export default function Onboarding() {
         )}
 
         {step === 1 && (
-          <div className="space-y-4">
-            <section className={`${CARD} p-5`}>
-              <h2 className={SECTION_TITLE}>
-                <AsrIcon className="w-5 h-5 text-brand-emerald" aria-hidden="true" />
-                {t('salatSettings.asrTitle', 'ʿAṣr timing (madhab)')}
-              </h2>
-              <p className="text-white/70 text-xs mt-1 leading-relaxed">
-                {t(
-                  'onboarding.asrDesc',
-                  'The schools differ on when ʿAṣr begins, and Ẓuhr lasts until it does. Choose the one you follow.'
-                )}
-              </p>
-              <div className="mt-3 space-y-2.5" role="radiogroup">
-                {ASR_MADHABS.map((m) => {
-                  const active = madhab === m.id;
-                  const time = asrTimes ? formatTime(asrTimes[m.id]) : null;
-                  return (
-                    <button
-                      key={m.id}
-                      role="radio"
-                      aria-checked={active}
-                      onClick={() => setMadhab(m.id)}
-                      className={`w-full text-left p-3.5 rounded-control border transition-colors ${active ? OPTION_ON : OPTION_OFF}`}
-                    >
-                      <span className="flex items-center justify-between gap-2">
-                        <span className="font-bold text-sm">
-                          {m.id === 'hanafi'
-                            ? t('onboarding.asrHanafi', 'Ḥanafī')
-                            : t('onboarding.asrStandard', 'Shāfiʿī, Mālikī, Ḥanbalī')}
-                        </span>
-                        <span className="flex items-center gap-2 shrink-0">
-                          {usualLabel && m.id === region.asr && (
-                            <span className="text-[10px] font-semibold text-brand-gold border border-brand-gold/40 rounded-full px-2 py-0.5">
-                              {usualLabel}
-                            </span>
-                          )}
-                          {active && (
-                            <CheckIcon className="w-4 h-4 text-brand-emerald" aria-hidden="true" />
-                          )}
-                        </span>
-                      </span>
-                      <span className="block text-white/70 text-xs mt-1 leading-relaxed">
-                        {m.id === 'hanafi'
-                          ? t(
-                              'onboarding.asrHanafiDetail',
-                              "ʿAṣr when an object's shadow is twice its length."
-                            )
-                          : t(
-                              'onboarding.asrStandardDetail',
-                              "ʿAṣr when an object's shadow equals its length."
-                            )}
-                      </span>
-                      {time && (
-                        <span className="block text-white text-xs font-semibold mt-1.5 tabular-nums">
-                          {t('onboarding.asrToday', 'ʿAṣr today: {{time}}', { time })}
-                        </span>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            </section>
-
-            <section className={`${CARD} p-5`}>
-              <h2 className={SECTION_TITLE}>
-                <MosqueIcon className="w-5 h-5 text-brand-emerald" aria-hidden="true" />
-                {t('salatSettings.calcMethodTitle', 'Calculation method')}
-              </h2>
-              <p className="text-white/70 text-xs mt-1 leading-relaxed">
-                {t(
-                  'onboarding.methodDesc',
-                  'Sets Fajr and ʿIshāʾ. If your times feel off from your mosque, change it later in Prayer time settings.'
-                )}
-              </p>
-              <select
-                value={method}
-                onChange={(e) => setMethod(e.target.value as CalculationMethodId)}
-                aria-label={t('salatSettings.calcMethodTitle', 'Calculation method')}
-                className="select select-bordered w-full mt-3 bg-shade/30 border-brand-border text-white text-sm rounded-control"
-              >
-                {CALC_METHODS.map((m) => (
-                  <option key={m.id} value={m.id} className="bg-brand-deep text-white">
-                    {m.label}
-                    {usualLabel && m.id === region.method ? ` · ${usualLabel}` : ''}
-                  </option>
-                ))}
-              </select>
-            </section>
-          </div>
+          <OnboardingPrayerStep
+            madhab={madhab}
+            setMadhab={setMadhab}
+            method={method}
+            setMethod={setMethod}
+            asrTimes={asrTimes}
+            usualLabel={usualLabel}
+            regionAsr={region.asr}
+            regionMethod={region.method}
+          />
         )}
 
         {step === 2 && (

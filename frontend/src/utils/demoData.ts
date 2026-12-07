@@ -867,12 +867,16 @@ function demoToggleBookmark(body: unknown) {
 // that answer straight into its cache, and a bare `{ ok: true }` (no counts)
 // broke the page after any edit.
 type DemoPrayer = 'fajr' | 'dhuhr' | 'asr' | 'maghrib' | 'isha';
-let demoDebt: { owed: Record<DemoPrayer, number>; since: string } | null = null;
+let demoDebt: { owed: Record<DemoPrayer, number>; since: string; counting: boolean } | null = null;
 function demoDebtNow() {
-  demoDebt ??= { owed: { fajr: 1, dhuhr: 1, asr: 1, maghrib: 0, isha: 1 }, since: dateStr(30) };
+  demoDebt ??= {
+    owed: { fajr: 1, dhuhr: 1, asr: 1, maghrib: 0, isha: 1 },
+    since: dateStr(30),
+    counting: true,
+  };
   const owed = { ...demoDebt.owed };
   const totalOwed = Object.values(owed).reduce((a, b) => a + b, 0);
-  return { ok: true, owed, totalOwed, since: demoDebt.since };
+  return { ok: true, owed, totalOwed, since: demoDebt.since, counting: demoDebt.counting };
 }
 function demoDebtWrite(url: string, body: unknown) {
   const b = (typeof body === 'string' ? JSON.parse(body) : (body ?? {})) as {
@@ -880,10 +884,13 @@ function demoDebtWrite(url: string, body: unknown) {
     count?: number;
     delta?: number;
     today?: string;
+    on?: boolean;
   };
   demoDebtNow();
   const debt = demoDebt!;
-  if (url.includes('/api/salat/debt/reset')) {
+  if (url.includes('/api/salat/debt/counting')) {
+    if (typeof b.on === 'boolean') debt.counting = b.on;
+  } else if (url.includes('/api/salat/debt/reset')) {
     debt.owed = { fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 };
     debt.since = b.today ?? dateStr(0);
   } else if (b.prayer && b.prayer in debt.owed) {
@@ -952,7 +959,7 @@ export function getDemoResponse(
   }
   if (method === 'post' && /\/api\/quran\/bookmark(\?|$)/.test(url))
     return demoToggleBookmark(body);
-  if (method !== 'get' && /\/api\/salat\/debt\/(set|adjust|reset)(\?|$)/.test(url))
+  if (method !== 'get' && /\/api\/salat\/debt\/(set|adjust|reset|counting)(\?|$)/.test(url))
     return demoDebtWrite(url, body);
   if (method !== 'get') return { ok: true };
 

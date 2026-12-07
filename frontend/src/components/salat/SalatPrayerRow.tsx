@@ -57,6 +57,10 @@ export default function SalatPrayerRow({
   handleStatus: (prayer: PrayerId, status: PrayerStatus) => void;
 }) {
   const { t } = useTranslation();
+  // WEB-04: a Miss the app counted by itself reads as what it is, and a past prayer nobody
+  // marked (kaza debt not counted, or a day still open) says it is not logged.
+  const autoMissed = status === 'missed' && entry?.auto === true;
+  const notLogged = status === 'pending' && !isToday && !isFuture;
 
   return (
     <>
@@ -144,6 +148,17 @@ export default function SalatPrayerRow({
                 )}
               </div>
             )}
+            {autoMissed ? (
+              <p className="text-white/60 text-xs mt-0.5">
+                {t('salatTracker.autoMissed', 'Not logged, counted as owed')}
+              </p>
+            ) : (
+              notLogged && (
+                <p className="text-white/50 text-xs mt-0.5">
+                  {t('salatTracker.notLogged', 'Not logged')}
+                </p>
+              )
+            )}
             {isJumuah && (
               <p className="text-brand-emerald text-xs mt-0.5">
                 {t('salatTracker.jumuahReplacesDhuhr', 'Replaces Dhuhr, prayed at the mosque')}
@@ -197,7 +212,9 @@ export default function SalatPrayerRow({
                 aria-pressed={status === b.s}
                 className={`hit-44 flex items-center gap-1 px-1.5 py-1.5 sm:px-2.5 rounded-control text-[11px] sm:text-xs font-bold border transition-colors ${
                   status === b.s
-                    ? b.on
+                    ? autoMissed
+                      ? `${b.on} border-dashed`
+                      : b.on
                     : `bg-brand-deep border-brand-border text-white/60 hover:text-white ${b.hover}`
                 }`}
               >

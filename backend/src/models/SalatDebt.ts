@@ -31,6 +31,11 @@ export interface ISalatDebt extends Document {
    * (`begun`; null while that is not known: no place). Those prayers are never counted as
    * missed by the sweep; marks by hand count. Absent on older records. */
   firstDay?: { date: string; begun: number | null };
+  /** "Count kaza debt" (WEB-04). false = the sweep counts nothing automatically and unlogged
+   * prayers stay open; the person's own Miss still counts. Absent (every record from before
+   * the setting) = on, so an old app keeps the behaviour it always had. Turning it on again
+   * moves the cursor to the day before, so nothing is counted back-dated. */
+  counting?: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -67,6 +72,7 @@ const salatDebtSchema = new Schema<ISalatDebt>(
     skippedRestDays: { type: [String], default: [] },
     restDaysSeeded: { type: Boolean, default: false },
     firstDay: { type: firstDaySchema },
+    counting: { type: Boolean },
   },
   { timestamps: true }
 );

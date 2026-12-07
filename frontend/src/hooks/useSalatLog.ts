@@ -20,6 +20,10 @@ import {
 import { outboxOpOwnership } from '../utils/outboxOwner.js';
 import { getUserTimezoneOffset } from '@bustandeen/core';
 import { salatDayQuery, salatOpenDay, salatToday, salatWindow } from '../utils/salatDay.js';
+import type { SalatDebt } from './useSalatDebt.js';
+
+// The debt read and "Count kaza debt" live in useSalatDebt.ts; imported from here as before.
+export { useSalatDebt, useSetSalatDebtCounting, type SalatDebt } from './useSalatDebt.js';
 
 // Thrown from a mutationFn to tell onError/onSettled "this wasn't a real
 // failure — it's queued for replay, keep the optimistic UI as-is."
@@ -262,6 +266,8 @@ interface PrayerEntry {
   qasr?: boolean;
   /** Musafir mode: joined with its pair prayer. */
   jam?: JamKind;
+  /** Missed by the server's sweep, not the person (WEB-04); any mark of theirs clears it. */
+  auto?: boolean;
 }
 
 type JamKind = 'taqdim' | 'takhir';
@@ -541,31 +547,6 @@ export function useUpdateNafl() {
       void qc.invalidateQueries({ queryKey: ['salat', 'log', vars.date] });
       void qc.invalidateQueries({ queryKey: ['salat', 'analytics'] });
     },
-  });
-}
-
-export interface SalatDebt {
-  owed: Record<PrayerId, number>;
-  totalOwed: number;
-  /** Date the current counting period started; null with no debt doc yet. */
-  since: string | null;
-  /** Dates to confirm after the switch to prayer dates (absent in some replies). */
-  confirmDates?: string[];
-  firstDay?: { date: string; notCounted: PrayerId[] } | null;
-}
-
-export function useSalatDebt() {
-  const user = useAuthStore((s) => s.user);
-  return useQuery({
-    queryKey: ['salat', 'debt'],
-    queryFn: async () => {
-      const { data } = await api.get<SalatDebt & { ok: boolean }>(
-        `/api/salat/debt?${salatDayQuery()}`
-      );
-      return data;
-    },
-    enabled: !!user,
-    staleTime: 60_000,
   });
 }
 
