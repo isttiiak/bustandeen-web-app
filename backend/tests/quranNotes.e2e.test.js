@@ -91,6 +91,14 @@ describe('personal notes', () => {
     expect((await p.save(1, 1, 'x'.repeat(QURAN_NOTE_MAX))).status).toBe(200);
   });
 
+  test('an operator in place of a number changes no note', async () => {
+    const p = person();
+    await p.save(1, 1, 'kept');
+    expect((await p.save({ $gt: 0 }, { $gt: 0 }, '')).status).toBe(400);
+    expect((await p.save(1, { $ne: null }, 'x')).status).toBe(400);
+    expect(await p.notes()).toMatchObject([{ surah: 1, ayah: 1, text: 'kept' }]);
+  });
+
   test('deleted with the Quran data and with the account, others untouched', async () => {
     const [a, b, c] = [person(), person(), person()];
     for (const p of [a, b, c]) await p.save(1, 1, 'x');
