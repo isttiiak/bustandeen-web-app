@@ -172,13 +172,32 @@ export default function QuranKhatam() {
               </div>
               <div className={TILE}>
                 <p className="font-display text-2xl font-bold text-brand-emerald">
-                  {summary.pace != null ? formatLocaleNumber(summary.pace) : '-'}
+                  {summary.khatam?.pace != null ? formatLocaleNumber(summary.khatam.pace) : '-'}
                 </p>
                 <p className="text-white/60 text-[10px] font-bold uppercase mt-1">
                   {t('quranKhatam.ayatPerDay')}
                 </p>
               </div>
+              <div className={TILE}>
+                <p className="font-display text-2xl font-bold text-brand-info">
+                  {formatLocaleNumber(summary.todayByTrack?.khatam ?? 0)}
+                </p>
+                <p className="text-white/60 text-[10px] font-bold uppercase mt-1">
+                  {t('quranKhatam.today')}
+                </p>
+              </div>
+              <div className={TILE}>
+                <p className="font-display text-2xl font-bold text-brand-warm">
+                  {formatLocaleNumber(summary.khatam?.last30Ayat ?? 0)}
+                </p>
+                <p className="text-white/60 text-[10px] font-bold uppercase mt-1">
+                  {t('quranKhatam.last30')}
+                </p>
+              </div>
             </div>
+            <p className="text-white/60 text-xs leading-relaxed px-1">
+              {t('quranKhatam.ownNumbers')}
+            </p>
 
             <div className={`${CARD} p-5`}>
               <h3 className={`${SECTION_TITLE} mb-2`}>

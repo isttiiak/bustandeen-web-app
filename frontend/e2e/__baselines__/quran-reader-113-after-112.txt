@@ -97,7 +97,7 @@
          "āyāt"
        <span class="px-2.5 py-1 rounded-full bg-brand-deep border border-brand-border text-white/50">
         "Juz"
-        "30"
+        "–"
        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-emerald/10 border border-brand-emerald/30 text-brand-emerald font-bold">
         <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
          <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">
@@ -119,77 +119,9 @@
         <button aria-label="Bookmark this ayah" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full grid place-items-center border bg-brand-deep border-brand-border shadow-elev-1 text-brand-gold hover:border-brand-gold/50">
          <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path d="<130:6944eb92>" stroke-linecap="round" stroke-linejoin="round">
-        <button aria-label="Share as image" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full grid place-items-center border bg-brand-deep border-brand-border shadow-elev-1 text-white/50 hover:text-white hover:border-brand-emerald/50" title="Share as image">
-         <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="<261:468cc947>" stroke-linecap="round" stroke-linejoin="round">
         <button aria-label="Fullscreen" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full grid place-items-center border bg-brand-deep border-brand-border shadow-elev-1 text-white/50 hover:text-white">
          <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path d="<149:fc91cdc0>" stroke-linecap="round" stroke-linejoin="round">
        <div class="contents">
-        <div class=" w-full text-center space-y-6 sm:space-y-8 pt-2 sm:pt-8" style="opacity: 1; transform: none">
-         <div class="space-y-0.5">
-          <p class="text-white/50 text-xs font-bold tracking-widest">
-           "·"
-           <span class="text-brand-emerald/80 text-sm">
-            "4"
-           <span class="text-white/50">
-            "/"
-         <p class="leading-[2.1] text-reader-text" dir="rtl" lang="ar" style="font-size: 30px; font-family: Tahoma, "Segoe UI", "Noto Naskh Arabic", system-ui, sans-serif">
-          <span class="transition-colors duration-150 rounded px-0.5 cursor-default hover:bg-shade/15">
-           "وَلَمْ"
-          <span class="transition-colors duration-150 rounded px-0.5 cursor-default hover:bg-shade/15">
-           "يَكُن"
-          <span class="transition-colors duration-150 rounded px-0.5 cursor-default hover:bg-shade/15">
-           "لَّهُۥ"
-          <span class="transition-colors duration-150 rounded px-0.5 cursor-default hover:bg-shade/15">
-           "كُفُوًا"
-          <span class="transition-colors duration-150 rounded px-0.5 cursor-default hover:bg-shade/15">
-           "أَحَدٌۢ"
-         <div class="space-y-3 max-w-2xl mx-auto">
-          <p class="text-white/60 leading-relaxed" style="font-size: 15px">
-         <p class="text-white/50 text-[10px]">
-          <a class="underline" href="https://tanzil.net" rel="noreferrer" target="_blank">
-           "Tanzil"
-          "·"
-          "English: Ṣaḥīḥ International"
-          "·"
-          <a class="underline" href="https://quran.com/113/4" rel="noreferrer" target="_blank">
-           "quran.com/"
-           "113"
-           "/"
-           "4"
-        <div class="flex items-center justify-between gap-3 w-full max-w-4xl mx-auto mt-8 ">
-         <button aria-label="Previous ayah" class="flex items-center gap-1.5 min-w-0 px-4 py-2.5 rounded-control bg-brand-deep border border-brand-border shadow-elev-1 text-white/80 hover:text-white disabled:opacity-30 text-sm font-bold">
-          <svg aria-hidden="true" class="w-4 h-4 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-           <path d="<27:f0982344>" stroke-linecap="round" stroke-linejoin="round">
-          <span class="truncate">
-           "Previous"
-         <button aria-label="Next ayah" class="flex items-center gap-1.5 min-w-0 px-5 py-2.5 rounded-control bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 text-on-color text-sm font-bold border-0">
-          <span class="truncate">
-           "Next surah"
-          <svg aria-hidden="true" class="w-4 h-4 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-           <path d="<25:4a69be8b>" stroke-linecap="round" stroke-linejoin="round">
-      <div class="flex items-center justify-between gap-3 text-xs text-white/60">
-       <div class="flex items-center gap-2">
-        <label class="font-bold" for="id5">
-         "Jump to āyah"
-        <select class="select select-xs bg-brand-surface/60 border-brand-border text-white/80 rounded-lg" id="id5" value="4">
-         <option value="1">
-          "1"
-         <option value="2">
-          "2"
-         <option value="3">
-          "3"
-         <option value="4">
-          "4"
-       <div class="flex items-center gap-1.5 shrink-0">
-        <button aria-label="Volume" class="text-white/50 hover:text-white">
-         <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="<273:27a516e6>" stroke-linecap="round" stroke-linejoin="round">
-        <input aria-label="Recitation volume" class="range range-xs w-24 [--range-shdw:theme(colors.brand.emerald-dim)]" max="100" min="0" type="range" value="40" value="40">
-      <div class="space-y-3">
-       <div class="flex gap-2">
-        <button class="flex-1 flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold border shadow-elev-1 transition-colors bg-brand-deep border-brand-border text-white/80 hover:text-white">
-         <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">
-         "Tafsir"
+        <div class="min-h-[40vh] grid place-items-center">
+         <span class="loading loading-spinner loading-lg text-brand-emerald">

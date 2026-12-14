@@ -8,9 +8,27 @@
     "date": "2026-10-15",
     "count": 4,
     "surah": 112,
-    "advanceKhatm": false,
-    "completedSurah": true
+    "track": "read",
+    "completedSurah": true,
+    "ayat": [
+     1,
+     2,
+     3,
+     4
+    ]
    },
+   "owner": "demo-001"
+  },
+  {
+   "tracker": "quran",
+   "method": "put",
+   "url": "/api/quran/resume",
+   "body": {
+    "surah": 112,
+    "ayah": 0
+   },
+   "key": "quran:resume:112",
+   "coalesce": "replace",
    "owner": "demo-001"
   }
  ],

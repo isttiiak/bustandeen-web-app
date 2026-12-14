@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState, type MutableRefObject } from 'rea
 import toast from 'react-hot-toast';
 import type { TFunction } from 'i18next';
 import type { useQuranSummary } from '../../hooks/useQuran.js';
-import { getResume, saveResume } from '../../utils/quranReaderResume.js';
+import { getReach, getResume, saveResume } from '../../utils/quranReaderResume.js';
+import type { SurahReading } from '../../utils/surahReading.js';
 import {
   loadSurahList,
   loadSurahText,
@@ -11,7 +12,13 @@ import {
   type SurahMeta,
 } from '../../utils/quranData.js';
 
-export type ReaderMode = 'free' | 'khatam' | 'bundle' | 'single';
+const READER_MODES = ['free', 'khatam', 'bundle', 'single'] as const;
+export type ReaderMode = (typeof READER_MODES)[number];
+
+/** The `mode` of a reader link; anything unknown is a free read. */
+export function readerMode(raw: string | null): ReaderMode {
+  return READER_MODES.find((m) => m === raw) ?? 'free';
+}
 
 /** The surah's text, the position in it, and the "continue where you left off?" offer. */
 export function useReaderText({
@@ -24,7 +31,7 @@ export function useReaderText({
   showTranslit,
   user,
   summary,
-  seenRef,
+  reading,
   suppressSaveRef,
   t,
 }: {
@@ -37,7 +44,7 @@ export function useReaderText({
   showTranslit: boolean;
   user: unknown;
   summary: ReturnType<typeof useQuranSummary>['data'];
-  seenRef: MutableRefObject<Set<number>>;
+  reading: SurahReading;
   suppressSaveRef: MutableRefObject<boolean>;
   t: TFunction;
 }) {
@@ -67,10 +74,12 @@ export function useReaderText({
   useEffect(() => {
     let alive = true;
     setLoading(true);
+    // The surah before must not stand in for this one when it cannot be loaded.
+    setAyat([]);
+    setIdx(0);
     setResumeAyah(null);
     resumePromptDoneRef.current = false;
     suppressSaveRef.current = false;
-    seenRef.current = new Set();
     loadedEditionsRef.current = `${selectedTranslations().join(',')}|${showTranslit ? 'tr' : ''}`;
     // The surah list is only the header (name, ayah count); the Arabic is
     // bundled, so a failed list (offline before it was ever cached) must not
@@ -85,6 +94,7 @@ export function useReaderText({
         setAyat(text);
         const initialIdx = Math.min(text.length - 1, Math.max(0, startAyah - 1));
         setIdx(initialIdx);
+        reading.restart(initialIdx);
         setLoading(false);
       })
       .catch(() => {
@@ -126,13 +136,23 @@ export function useReaderText({
   // Offer "continue where you left off?" once text (and, when signed in, the
   // server summary) is available. Server position wins over the local cache.
   useEffect(() => {
-    if (loading || !usesResume || hasStart || resumePromptDoneRef.current) return;
+    if (loading || !usesResume || resumePromptDoneRef.current) return;
     if (user && !summary) return; // wait for the authoritative copy
     resumePromptDoneRef.current = true;
     const serverPos = Number(summary?.profile.readerPos?.[String(surahNo)] ?? 0);
     const saved = serverPos > 0 ? serverPos : getResume(surahNo);
+    const reach =
+      serverPos > 0 ? summary?.profile.readerReach?.[String(surahNo)] : getReach(surahNo);
+    if (hasStart) {
+      // Home's "Continue" opens the saved place itself: the same reading goes
+      // on. Any other place (a saved āyah) begins one of its own.
+      if (saved > 1 && saved === startAyah && idx === startAyah - 1) {
+        reading.resume(idx, reach);
+      }
+      return;
+    }
     if (saved > 1 && saved <= ayat.length) {
-      saveResume(surahNo, saved); // refresh the local cache from the server
+      saveResume(surahNo, saved, reach); // refresh the local cache from the server
       setResumeAyah(saved);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- offer the resume prompt once the text and the server summary are ready (resumePromptDoneRef stops repeats); ayat.length is read at that moment

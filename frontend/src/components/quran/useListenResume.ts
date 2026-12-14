@@ -8,7 +8,7 @@ import {
 
 /** Continue a little before the saved second, so the word that was cut off
  * is heard whole. */
-const REWIND_SEC = 2;
+export const REWIND_SEC = 2;
 const SAVE_EVERY_MS = 1000;
 
 /**
@@ -50,6 +50,7 @@ export function useListenResume(
       // prompt open and no continue still waiting to seek.
       if (
         a &&
+        !a.ended && // a finished surah has nothing to continue
         k.offer === null &&
         pendingSeekRef.current === null &&
         a.getAttribute('src') === k.src &&

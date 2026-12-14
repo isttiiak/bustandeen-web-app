@@ -149,7 +149,16 @@
         <h2 class="font-display text-xl font-bold text-white mt-4">
          "Today's reading"
         <p class="text-white/70 text-sm mt-1 leading-relaxed max-w-sm mx-auto">
-         "Every ayah counts toward your daily goal: reader, khatam and listening all add up."
+         "Read a surah again and it counts again. Going back a few āyāt while reading does not add to the count. Khatam, reading and listening add up here and keep their own numbers."
+        <p class="text-white/60 text-xs mt-2 flex flex-wrap justify-center gap-x-3">
+         <span>
+          "Khatam"
+          <b>
+           "5"
+         <span>
+          "Reading"
+          <b>
+           "2"
         <div class="flex flex-col sm:flex-row sm:justify-center gap-2 mt-5">
          <button class="btn-solid inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-on-color bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 transition disabled:opacity-50 disabled:cursor-not-allowed">
           <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

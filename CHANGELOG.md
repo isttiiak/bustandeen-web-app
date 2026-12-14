@@ -2,6 +2,38 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.205.0 - Honest Quran tracking: khatam, reading and listening apart - 2026-12-14
+
+Owner, 2026-12-14: stepping back two or three āyāt and forward again filled the daily goal, the khatam and general reading shared one count, the listening timer stopped with the screen off and restarted with each surah, and a session said nothing about what was done in it.
+
+### Changed
+
+- **An āyah counts once per reading of its surah.** Stepping back and forward, jumping back, and "Continue" after leaving (on this device or another) stay in the same reading and add nothing until you pass the furthest place you reached. Finishing the surah, "Start over" or choosing its first āyah begins a new reading, so a surah read three times in a day counts three times (`utils/surahReading.ts`). The app now says which āyāt were read (`ayat` + `track` on `POST /api/quran/read-ayat`), and the saved place carries how far that reading had got (`reach` on `PUT /api/quran/resume`, `readerReach`). Listening follows the same rule. In the khatam an āyah counts once per khatam. Older app versions that send a bare count still work.
+- **The khatam, general reading and listening have their own numbers** (`khatamAyat`, `readAyat`, `listenAyat` per day). The daily goal stays one goal for all three. The khatam page shows its own pace, and its finish estimate uses khatam reading only.
+- **The khatam bookmark moves only over āyāt read in order.** Nothing behind it counts again, and an āyah read ahead waits until the gap is read.
+- **Listening time comes from the recitation itself** (`utils/listenMeter.ts`), not a one-second timer, so it is right with the screen off. The player shows "Listened today" over all surahs, and it goes into the statistics.
+
+### Added
+
+- **Richer session history**: khatam, reading or listening, which surahs and āyāt, time spent reading and time in tafsir, and which āyah's tafsir was opened. Time on a page left open stops counting after a pause that fits the length of the āyah.
+- **Quran statistics** can show all, khatam, reading or listening, and the time spent in tafsir.
+- **Privacy**: Quran settings can keep only the time and the number of āyāt (the server then stores nothing else), and can clear the details of past sessions (`DELETE /api/quran/session-details`). `/privacy` says all of this.
+
+### Fixed
+
+- A session or āyāt that could not be saved (offline, or the page closed) were lost; they now wait in the outbox. A late, older save never shortens a session.
+- **Broken words in the Bangla translations** (owner: 3:97, 3:125). All 6236 āyāt of both Bangla editions were scanned: 51 of Muhiuddin Khan's and 3 of Zohurul Hoque's had a damaged word, already in Tanzil's own file. They are mended when shown, so copies saved on a device are too (`utils/translationFixes.ts`, sources there).
+- Offline, a surah that could not be loaded showed the one before it under its own name, and going on credited it as read. Nothing is shown or counted until its text is there.
+- A surah heard to its end no longer offers to "Continue" from its last second.
+
+### Notes
+
+- Days before this version have no split between khatam, reading and listening; their totals are unchanged. No migration and no index change.
+
+### Tests
+
+- `quranTracking.e2e.test.js` (backend), `quranTracking.test.ts` (frontend), and Playwright cases that step back and forward in the khatam and in general reading, and read a surah again.
+
 ## v5.204.1 - Deleting an account: the emails you sent us - 2026-12-14
 
 Owner, 2026-12-14: emails people write to us are kept after an account is deleted, and the site says so.

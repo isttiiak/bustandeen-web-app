@@ -53,6 +53,9 @@ router.get('/tafsir', requireAuth, validate(quranTafsirSchema), quranController.
 // POST /api/quran/session — periodic upsert of the in-progress reading session
 router.post('/session', requireAuth, validate(quranSessionSaveSchema), quranController.saveSession);
 
+// DELETE /api/quran/session-details — forget what past sessions held, keep their times
+router.delete('/session-details', requireAuth, quranController.clearSessionDetails);
+
 // GET /api/quran/sessions?date= — reading sessions for a day (history list)
 router.get(
   '/sessions',

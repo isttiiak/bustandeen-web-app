@@ -234,6 +234,8 @@ function buildQuranSummary() {
     },
     todayPages: 1,
     todayAyat: 7,
+    todayByTrack: { khatam: 5, read: 2, listen: 0 },
+    khatam: { last30Ayat: 96, activeDays30: 22, pace: 5 },
     goalMet: false,
     streak: 5,
     bestStreak: 14,
@@ -719,19 +721,34 @@ function buildQuranRange(url: string) {
     const d = new Date(toDate.getTime() - (span - 1 - i) * 864e5);
     const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     const ayat = seedInt(i + 1400, 0, 4) === 0 ? 0 : seedInt(i + 1500, 4, 22);
-    return { date, ayat, pages: Math.round(ayat / 15), units: ayat };
+    const khatam = Math.round(ayat * 0.6);
+    const listen = Math.round(ayat * 0.2);
+    return {
+      date,
+      ayat,
+      pages: Math.round(ayat / 15),
+      units: ayat,
+      khatam,
+      read: ayat - khatam - listen,
+      listen,
+    };
   });
   const activeDays = history.filter((h) => h.units > 0).length;
+  const sum = (k: 'khatam' | 'read' | 'listen') => history.reduce((n, h) => n + h[k], 0);
   return {
     ok: true,
     history,
     stats: {
-      readSec: activeDays * 540,
+      readSec: activeDays * 420,
+      tafsirSec: activeDays * 120,
       listenSec: activeDays * 300,
       readSessions: activeDays,
       listenSessions: Math.round(activeDays * 0.6),
       activeDays,
-      totalUnits: history.reduce((sum, h) => sum + h.units, 0),
+      totalUnits: history.reduce((n, h) => n + h.units, 0),
+      khatamAyat: sum('khatam'),
+      readAyat: sum('read'),
+      listenAyat: sum('listen'),
     },
   };
 }
@@ -749,15 +766,28 @@ function buildQuranSessions(date: string | null) {
         pagesRead: 1,
         surahs: [18],
         source: 'read',
+        id: 'demo-read',
+        mode: 'khatam',
+        tafsirSec: 300,
+        parts: [{ surah: 18, sec: 780, ayat: 7, from: 1, to: 7 }],
+        tafsir: [{ surah: 18, ayah: 5, edition: 169, sec: 300 }],
       },
       {
         start: atTime(day, 22, 0),
-        end: atTime(day, 22, 8),
-        activeDurationSec: 470,
-        ayahCount: 30,
+        end: atTime(day, 22, 12),
+        activeDurationSec: 700,
+        ayahCount: 34,
         pagesRead: 0,
-        surahs: [67],
+        surahs: [67, 112],
         source: 'listen',
+        id: 'demo-listen',
+        mode: null,
+        tafsirSec: 0,
+        parts: [
+          { surah: 67, sec: 660, ayat: 30, from: 1, to: 30 },
+          { surah: 112, sec: 40, ayat: 4, from: 1, to: 4 },
+        ],
+        tafsir: [],
       },
     ],
   };

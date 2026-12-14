@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { ayahCountOf } from '../utils/surahAyahCounts.js';
+import { QURAN_SESSION_MODES } from '../models/QuranReadingSession.js';
 import { clientToday, replayedClientToday } from './clientDay.js';
 
 const dateStr = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -37,6 +39,7 @@ export const quranProfileSchema = z.object({
     listenCountsAsAyat: z.boolean().optional(),
     reciterId: z.string().trim().min(1).max(40).optional(),
     translations: z.array(z.string().trim().min(1).max(20)).max(2).optional(),
+    sessionDetails: z.boolean().optional(),
   }),
 });
 
@@ -45,6 +48,8 @@ export const quranResumeSchema = z.object({
     surah: z.number().int().min(1).max(114),
     // ayah 0 clears the resume position for that surah
     ayah: z.number().int().min(0).max(286),
+    /** The stretch read in this reading: [first āyah, furthest reached] (v5.205.0) */
+    reach: z.tuple([z.number().int().min(1).max(286), z.number().int().min(1).max(286)]).optional(),
   }),
 });
 
@@ -59,16 +64,25 @@ export const quranDuaBookmarkSchema = z.object({
 });
 
 export const quranReadAyatSchema = z.object({
-  body: z.object({
-    date: replayedClientToday,
-    // count 0 is allowed only to carry a pure surah-completion signal
-    count: z.number().int().min(0).max(700),
-    surah: z.number().int().min(1).max(114).optional(),
-    advanceKhatm: z.boolean().default(false),
-    /** Set when this reading reached the LAST ayah of `surah` — credits a
-     * completion toward the "top surahs" list. */
-    completedSurah: z.boolean().default(false),
-  }),
+  body: z
+    .object({
+      date: replayedClientToday,
+      // count 0 is allowed only to carry a pure surah-completion signal
+      count: z.number().int().min(0).max(700),
+      surah: z.number().int().min(1).max(114).optional(),
+      /** Which āyāt of `surah` (v5.205.0). With it the server ignores
+       * `count`, which older apps send alone. */
+      ayat: z.array(z.number().int().min(1).max(286)).min(1).max(286).optional(),
+      track: z.enum(['khatam', 'read', 'listen']).optional(),
+      advanceKhatm: z.boolean().default(false),
+      /** Set when this reading reached the LAST ayah of `surah` — credits a
+       * completion toward the "top surahs" list. */
+      completedSurah: z.boolean().default(false),
+    })
+    .refine((b) => !b.ayat || b.ayat.every((a) => a <= ayahCountOf(b.surah ?? 0)), {
+      message: 'ayat must be āyāt of the given surah',
+      path: ['ayat'],
+    }),
 });
 
 export const quranBookmarkSchema = z.object({
@@ -126,6 +140,44 @@ export const quranSessionSaveSchema = z.object({
     pagesRead: z.number().int().min(0).max(700).default(0),
     surahs: z.array(z.number().int().min(1).max(114)).max(50).default([]),
     source: z.enum(['read', 'listen']).default('read'),
+    mode: z.enum(QURAN_SESSION_MODES).optional(),
+    tafsirSec: z
+      .number()
+      .int()
+      .min(0)
+      .max(6 * 3600)
+      .default(0),
+    parts: z
+      .array(
+        z.object({
+          surah: z.number().int().min(1).max(114),
+          sec: z
+            .number()
+            .int()
+            .min(0)
+            .max(6 * 3600),
+          ayat: z.number().int().min(0).max(7000),
+          from: z.number().int().min(1).max(286).optional(),
+          to: z.number().int().min(1).max(286).optional(),
+        })
+      )
+      .max(114)
+      .default([]),
+    tafsir: z
+      .array(
+        z.object({
+          surah: z.number().int().min(1).max(114),
+          ayah: z.number().int().min(1).max(286),
+          edition: z.number().int().min(1),
+          sec: z
+            .number()
+            .int()
+            .min(0)
+            .max(6 * 3600),
+        })
+      )
+      .max(200)
+      .default([]),
   }),
 });
 

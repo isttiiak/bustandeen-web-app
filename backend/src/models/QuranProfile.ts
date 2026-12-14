@@ -18,11 +18,18 @@ export interface IQuranProfile extends Document {
   dailyGoalAyat: number;
   /** Global ayah index of the khatam bookmark (0..6235) */
   currentAyah: number;
+  /** Āyāt read in the khatam ahead of the bookmark (utils/ayahRanges.ts),
+   * waiting for the gap before them to be read. Nearly always empty. */
+  khatamAhead: number[];
   /** When the user explicitly began their khatam journey (opt-in); null = not started */
   khatamStartedAt: Date | null;
   /** Reader resume positions per surah ("1".."114" → ayah) — server-side so
    * "continue where you left off" is consistent across devices */
   readerPos: Map<string, number>;
+  /** Beside each resume position, the stretch read so far in that same reading
+   * of the surah: [first āyah, furthest āyah reached]. Someone who stepped back
+   * and left does not count those āyāt again on "Continue" (v5.205.0). */
+  readerReach: Map<string, number[]>;
   /** Saved duʿā ids from the curated "Duas from the Quran" list */
   savedDuas: string[];
   /** Times each surah has been read to the end ("1".."114") — powers the
@@ -52,6 +59,9 @@ export interface IQuranProfile extends Document {
    * (a user legitimately choosing the default value must not look
    * "unset"). */
   displayPrefsSet: boolean;
+  /** Keep which surahs, āyāt and tafsir each session held. Off: only its time
+   * and āyah count are stored (the person's privacy choice, v5.205.0). */
+  sessionDetails: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -64,8 +74,10 @@ const quranProfileSchema = new Schema<IQuranProfile>(
     khatmCount: { type: Number, default: 0, min: 0 },
     dailyGoalAyat: { type: Number, default: 0, min: 0, max: 6236 },
     currentAyah: { type: Number, default: 0, min: 0, max: 6235 },
+    khatamAhead: { type: [Number], default: [] },
     khatamStartedAt: { type: Date, default: null },
     readerPos: { type: Map, of: Number, default: {} },
+    readerReach: { type: Map, of: [Number], default: {} },
     savedDuas: { type: [String], default: [] },
     surahCounts: { type: Map, of: Number, default: {} },
     bookmarks: {
@@ -88,6 +100,7 @@ const quranProfileSchema = new Schema<IQuranProfile>(
     reciterId: { type: String, default: 'dossari', maxlength: 40 },
     translations: { type: [String], default: ['en.sahih'] },
     displayPrefsSet: { type: Boolean, default: false },
+    sessionDetails: { type: Boolean, default: true },
   },
   { timestamps: true }
 );

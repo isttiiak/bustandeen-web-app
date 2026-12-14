@@ -1488,7 +1488,7 @@
       "title": "What we store",
       "body0": "Your email and sign-in details (from Firebase, using email or Google), a display name, and a profile picture (your Google photo or a drawn avatar) and country if you add them. We never store your password.",
       "body1": "Worship logs: zikr counts, salat statuses (including home or mosque, and your kaza ledger), fasting, Quran progress, hifz progress and Ramadan data. These are tied to your user ID, never to your device fingerprint.",
-      "body2": "Timing details: when you count zikr (kept for 90 days, to power session history and the time-of-day chart) and when you read or listen to the Quran (start, end and active minutes of each session).",
+      "body2": "Timing details: when you count zikr (kept for 90 days, to power session history and the time-of-day chart) and your Quran sessions: start, end and active minutes, which surahs and āyāt you read or heard, and which āyah's tafsir you opened and for how long. These sessions are shown only to you, never to friends. In Quran settings you can keep only the time and the number of āyāt, or clear the details of past sessions. For a surah you have not finished, we keep the āyah you stopped at and how far you had read, so you can continue from there.",
       "body3": "Rayhanah Cycle data, if you use it: start and end dates, daily flow, symptom and mood notes, and the height and weight you choose to add. Notes and body stats are encrypted (AES-256-GCM) before they reach the database.",
       "body4": "Friends: mutual connections, and the Noor scores worked out from your own activity.",
       "body5": "Messages you send us: feedback and contact forms, zikr requests, and sadaqah donation details (optional name, email, phone, payment method, transaction ID, amount, date, message, and an IP address to prevent abuse).",
@@ -1787,23 +1787,30 @@
       "ayahCount": "{{n}} āyāt",
       "durationHm": "{{h}}h {{m}}m",
       "durationM": "{{m}}m",
+      "durationS": "{{s}}s",
       "empty": "No sessions logged for this day",
       "sourceListen": "Listening",
       "sourceRead": "Reading",
       "title": "Quran sessions",
       "idleNote": "Active: {{duration}}",
-      "idleHint": "Audio kept playing while idle"
+      "idleHint": "The page stayed open longer than it was used",
+      "modeKhatam": "Khatam",
+      "modeBundle": "Selected āyāt",
+      "readPart": "Reading {{duration}}",
+      "tafsirPart": "Tafsir {{duration}}",
+      "tafsirOpened": "Tafsir opened",
+      "private": "This history is shown only to you, never to friends. In Quran settings you can stop keeping the details, or clear them."
     },
     "title": "Quran Analytics",
     "topSurahsEmpty": "Read a few surahs and they'll appear here",
     "topSurahsTitle": "Top surahs",
     "info": {
       "chartTitle": "Daily Quran Chart",
-      "chartBody": "How many āyāt you read or listened to each day over the selected period. Each bar is one day: taller means more āyāt. Days you skipped show as empty. Hover a bar to see the date and count.",
+      "chartBody": "How many āyāt you read or listened to each day over the selected period. Each bar is one day: taller means more āyāt. Days you skipped show as empty. Reading or hearing a surah again counts again. Going back over a few āyāt in the same reading does not. Khatam, other reading and listening each have their own view.",
       "timeOfDayTitle": "Time of Day",
       "timeOfDayBody": "When during the day you spend time with the Quran, averaged over the last 30 days, reading and listening combined. Helps you find your best time and build a consistent habit.",
       "sessionsTitle": "Quran Sessions",
-      "sessionsBody": "Sessions logged for the selected day: a book icon for reading, headphones for listening. The time shown is the wall-clock start and end. The duration is active time only. If you fell asleep or left audio playing, the active count will be much less than the time gap shown."
+      "sessionsBody": "Your Quran sessions on the selected day. The duration is active time only: reading pauses when the page is left untouched for longer than its āyah or tafsir needs, and listening counts only the recitation that really played, with the screen off too. Time with the tafsir open is shown on its own, with each āyah you opened it for. A session counts every āyah you read in it, even one you had already read that day."
     },
     "kpi_readTime": "Time reading",
     "kpi_listenTime": "Time listening",
@@ -1813,7 +1820,15 @@
     "chartTitle": "Āyāt per day",
     "chartTitleMonthly": "Āyāt per month",
     "timeOfDayTitle": "Time of day",
-    "timeOfDaySubtitle": "last 30 days"
+    "timeOfDaySubtitle": "last 30 days",
+    "kpi_tafsirTime": "Time in tafsir",
+    "track": {
+      "all": "All",
+      "khatam": "Khatam",
+      "read": "Reading",
+      "listen": "Listening",
+      "since": "Khatam, reading and listening are counted apart from version 5.205. Earlier days show under All only."
+    }
   },
   "quranBookmarks": {
     "ayahNo": "Āyah {{n}} →",
@@ -1844,7 +1859,7 @@
     "title": "Browse"
   },
   "quranHabit": {
-    "allCountAsOne": "Every ayah counts toward your daily goal: reader, khatam and listening all add up.",
+    "allCountAsOne": "Read a surah again and it counts again. Going back a few āyāt while reading does not add to the count. Khatam, reading and listening add up here and keep their own numbers.",
     "ayatToday": "ayat today",
     "beginKhatam": "Begin khatam",
     "beginYourJourney": "Begin your Quran journey",
@@ -1887,7 +1902,10 @@
     "title": "Khatam",
     "whyOrderBody": "The muṣḥaf order is the arrangement the Prophet ﷺ approved and the Companions preserved. It is how the Quran has been read, memorised and completed for 1400 years.",
     "whyOrderTitle": "Why does the khatam follow muṣḥaf order?",
-    "yourChoice": "Read it your way, from surah 1 to 114, at whatever pace feels right."
+    "yourChoice": "Read it your way, from surah 1 to 114, at whatever pace feels right.",
+    "today": "ayat today",
+    "last30": "ayat (30d)",
+    "ownNumbers": "Only what you read in the khatam counts here. Other surahs and listening have their own numbers in Analytics, and all of them count toward your daily goal."
   },
   "quranAudioPlayer": {
     "continueListening": "Continue listening?",
@@ -1915,8 +1933,9 @@
     "signInToSave": "(sign in to save it)",
     "loggedTail": ", counted from each surah's own length. Recitation streamed free from mp3quran.net and Islamic Network.",
     "rayhanahNote": "During Rayhanah days, listening keeps your Quran connection, and your Noor, alive.",
-    "timerActive": "Active listening time this visit",
-    "timerPaused": "Paused. Press play to keep counting"
+    "timerActive": "All your listening today, over every surah. It is part of your Quran analytics.",
+    "timerPaused": "All your listening today, over every surah. Press play to go on.",
+    "listenedToday": "Listened today"
   },
   "quranListen": {
     "listeningCounts": "Listening to ayah counts toward your daily ayat goal.",
@@ -2042,7 +2061,15 @@
     "translationsLabel": "Translations",
     "translitDesc": "Latin pronunciation under the Arabic, for readers still learning the script.",
     "translitTitle": "Transliteration",
-    "yesReset": "Yes, reset"
+    "yesReset": "Yes, reset",
+    "sessionDetailsTitle": "Keep session details",
+    "sessionDetailsDesc": "Which surahs, āyāt and tafsir you opened in each session, for your own history. Off: only the time and the number of āyāt are kept. Either way it is shown only to you.",
+    "sessionDetailsFail": "Could not save. Please try again.",
+    "clearDetails": "Clear the details of past sessions",
+    "clearDetailsTitle": "Clear session details?",
+    "clearDetailsMsg": "Past sessions will no longer say which surahs, āyāt and tafsir they held. Their times, your āyah counts, streak, goal and khatam stay. This cannot be undone.",
+    "clearDetailsYes": "Yes, clear",
+    "clearDetailsDone": "Session details cleared"
   },
   "ramadan": {
     "addWhichKind": "Add which kind?",

@@ -20,14 +20,23 @@ import {
   useQuranSessions,
   useQuranTimeOfDay,
   QURAN_TOTAL_AYAT,
+  type QuranTrack,
 } from '../hooks/useQuran.js';
 import { loadSurahList, surahDisplayName, type SurahMeta } from '../utils/quranData.js';
-import { formatLocaleDate, formatLocaleNumber, formatLocaleTime } from '../utils/localeDate.js';
+import { formatLocaleDate, formatLocaleNumber } from '../utils/localeDate.js';
 import { getTrackingDay } from '@bustandeen/core';
-import { BookOpenIcon, FireIcon, SpeakerWaveIcon } from '@heroicons/react/24/outline';
+import {
+  BookOpenIcon,
+  ChatBubbleBottomCenterTextIcon,
+  FireIcon,
+  LockClosedIcon,
+  SpeakerWaveIcon,
+} from '@heroicons/react/24/outline';
+import { QuranSessionCard } from '../components/quran/QuranSessionCard.js';
 import { Star8Icon } from '../components/icons/IslamicIcons.js';
-import { CARD, SECTION_TITLE, TILE } from '../components/bustanStyles.js';
+import { CARD, OPTION_OFF, OPTION_ON, SECTION_TITLE, TILE } from '../components/bustanStyles.js';
 
+type ChartTrack = 'all' | QuranTrack;
 type RangePeriod = 'month' | 'last30' | 'alltime';
 interface MonthSel {
   year: number;
@@ -54,6 +63,7 @@ export default function QuranAnalytics() {
     const now = new Date();
     return { year: now.getFullYear(), month: now.getMonth() + 1 };
   });
+  const [track, setTrack] = useState<ChartTrack>('all');
   const [showMonthPicker, setShowMonthPicker] = useState(false);
   const [pickerYear, setPickerYear] = useState(() => new Date().getFullYear());
 
@@ -128,7 +138,9 @@ export default function QuranAnalytics() {
   };
 
   const chart = useMemo(() => {
-    const byDate = new Map((range?.history ?? []).map((h) => [h.date, h.units]));
+    const byDate = new Map(
+      (range?.history ?? []).map((h) => [h.date, track === 'all' ? h.units : (h[track] ?? 0)])
+    );
     const bars: Array<{ key: string; label: string; units: number }> = [];
     if (rangePeriod === 'alltime') {
       // Monthly buckets from the first month with any activity through this
@@ -159,10 +171,12 @@ export default function QuranAnalytics() {
     }
     const max = Math.max(1, ...bars.map((d) => d.units));
     return { bars, max, monthly: rangePeriod === 'alltime' };
-  }, [range, rangePeriod, rangeFrom, rangeTo]);
+  }, [range, rangePeriod, rangeFrom, rangeTo, track]);
 
   const fmtDuration = (sec: number): string => {
-    const totalMin = sec > 0 ? Math.max(1, Math.round(sec / 60)) : 0;
+    if (sec > 0 && sec < 60)
+      return t('quranAnalytics.sessions.durationS', { s: formatLocaleNumber(sec) });
+    const totalMin = Math.round(sec / 60);
     const h = Math.floor(totalMin / 60);
     const m = totalMin % 60;
     return h > 0
@@ -172,6 +186,20 @@ export default function QuranAnalytics() {
         })
       : t('quranAnalytics.sessions.durationM', { m: formatLocaleNumber(m) });
   };
+
+  const trackTotal = !range
+    ? 0
+    : track === 'all'
+      ? range.stats.totalUnits
+      : ({
+          khatam: range.stats.khatamAyat,
+          read: range.stats.readAyat,
+          listen: range.stats.listenAyat,
+        }[track] ?? 0);
+  // Days logged before the tracks were kept apart only show under "All".
+  const hasUnsplitDays = (range?.history ?? []).some(
+    (h) => h.units > 0 && !h.khatam && !h.read && !h.listen
+  );
 
   const khatmPct = summary ? (summary.profile.currentAyah / QURAN_TOTAL_AYAT) * 100 : 0;
   const maxTop = Math.max(1, ...(summary?.topSurahs ?? []).map((t) => t.completions));
@@ -332,8 +360,8 @@ export default function QuranAnalytics() {
                 );
               })()}
 
-            {/* range KPIs: time spent reading vs listening in the selected window */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {/* range KPIs: time reading, in tafsir and listening in the selected window */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               <div className={TILE}>
                 <p className="font-display text-xl font-bold text-brand-emerald flex items-center justify-center gap-1">
                   <BookOpenIcon className="w-4 h-4" aria-hidden="true" />
@@ -341,6 +369,15 @@ export default function QuranAnalytics() {
                 </p>
                 <p className="text-white/60 text-[10px] font-bold uppercase mt-1">
                   {t('quranAnalytics.kpi_readTime', 'Time reading')}
+                </p>
+              </div>
+              <div className={TILE}>
+                <p className="font-display text-xl font-bold text-brand-gold flex items-center justify-center gap-1">
+                  <ChatBubbleBottomCenterTextIcon className="w-4 h-4" aria-hidden="true" />
+                  {range ? fmtDuration(range.stats.tafsirSec ?? 0) : '-'}
+                </p>
+                <p className="text-white/60 text-[10px] font-bold uppercase mt-1">
+                  {t('quranAnalytics.kpi_tafsirTime')}
                 </p>
               </div>
               <div className={TILE}>
@@ -409,10 +446,23 @@ export default function QuranAnalytics() {
                   />
                 </h2>
                 <span className="text-white/60 text-xs">
-                  {t('quranAnalytics.daysWithQuran', {
-                    active: formatLocaleNumber(range?.stats.activeDays ?? 0),
-                  })}
+                  {t('quranAnalytics.kpi_ayatInRange', { n: formatLocaleNumber(trackTotal) })}
                 </span>
+              </div>
+              <div className="flex flex-wrap gap-1.5 mb-3" role="group">
+                {(['all', 'khatam', 'read', 'listen'] as const).map((k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    aria-pressed={track === k}
+                    onClick={() => setTrack(k)}
+                    className={`min-h-[44px] sm:min-h-0 px-3 py-1.5 rounded-control border text-xs font-bold transition-colors ${
+                      track === k ? OPTION_ON : OPTION_OFF
+                    }`}
+                  >
+                    {t(`quranAnalytics.track.${k}`)}
+                  </button>
+                ))}
               </div>
               <div className="flex items-end gap-[3px] h-28">
                 {chart.bars.map((d) => (
@@ -424,6 +474,9 @@ export default function QuranAnalytics() {
                   />
                 ))}
               </div>
+              {track !== 'all' && hasUnsplitDays && (
+                <p className="text-white/60 text-[11px] mt-2">{t('quranAnalytics.track.since')}</p>
+              )}
               <div className="flex justify-between text-[10px] text-white/60 mt-1">
                 <span>{chart.bars[0]?.label.slice(chart.monthly ? 0 : 5)}</span>
                 <span>
@@ -480,7 +533,7 @@ export default function QuranAnalytics() {
               <p className="text-white/70 text-xs mt-2">
                 {summary?.estDaysToKhatm
                   ? t('quranAnalytics.paceEstimate', {
-                      pace: formatLocaleNumber(summary.pace ?? 0),
+                      pace: formatLocaleNumber(summary.khatam?.pace ?? 0),
                       days: formatLocaleNumber(summary.estDaysToKhatm),
                     })
                   : t('quranAnalytics.paceEmpty')}
@@ -525,93 +578,24 @@ export default function QuranAnalytics() {
                 <p className="text-white/60 text-xs text-center py-4">{t('common.loading')}</p>
               ) : sessions && sessions.length > 0 ? (
                 <div className="space-y-2">
-                  {sessions.map((s, i) => {
-                    const wallClockMs = new Date(s.end).getTime() - new Date(s.start).getTime();
-                    const activeMin = Math.max(1, Math.round(s.activeDurationSec / 60));
-                    const wallClockMin = Math.round(wallClockMs / 60_000);
-                    // Flag sessions where the user was mostly idle (fell asleep, audio kept playing)
-                    const isLongIdle =
-                      wallClockMin > 0 && wallClockMin > activeMin * 2 && wallClockMin > 30;
-                    const h = Math.floor(activeMin / 60);
-                    const m = activeMin % 60;
-                    const duration =
-                      h > 0
-                        ? t('quranAnalytics.sessions.durationHm', { h, m })
-                        : t('quranAnalytics.sessions.durationM', { m });
-                    return (
-                      <div
-                        key={i}
-                        className="flex items-center justify-between gap-3 rounded-control bg-brand-surface/50 border border-brand-border p-3"
-                      >
-                        <div className="min-w-0">
-                          <p className="text-white text-sm font-semibold tabular-nums flex items-center gap-1.5">
-                            <span
-                              className="text-brand-emerald"
-                              title={
-                                s.source === 'listen'
-                                  ? t('quranAnalytics.sessions.sourceListen', 'Listening')
-                                  : t('quranAnalytics.sessions.sourceRead', 'Reading')
-                              }
-                            >
-                              {s.source === 'listen' ? (
-                                <SpeakerWaveIcon className="w-4 h-4" />
-                              ) : (
-                                <BookOpenIcon className="w-4 h-4" />
-                              )}
-                            </span>
-                            {formatLocaleTime(new Date(s.start), {
-                              hour: 'numeric',
-                              minute: '2-digit',
-                            })}
-                            {' – '}
-                            {formatLocaleTime(new Date(s.end), {
-                              hour: 'numeric',
-                              minute: '2-digit',
-                            })}
-                          </p>
-                          <div className="flex flex-wrap gap-1 mt-1">
-                            {s.surahs.map((surahNo) => (
-                              <span
-                                key={surahNo}
-                                className="px-1.5 py-0.5 rounded-md bg-shade/30 border border-brand-border text-[10px] text-white/70"
-                              >
-                                {nameOf(surahNo)}
-                              </span>
-                            ))}
-                            {s.ayahCount > 0 && (
-                              <span className="px-1.5 py-0.5 rounded-md bg-shade/30 border border-brand-border text-[10px] text-white/70">
-                                {t('quranAnalytics.sessions.ayahCount', {
-                                  n: formatLocaleNumber(s.ayahCount),
-                                })}
-                              </span>
-                            )}
-                            {isLongIdle && (
-                              <span
-                                className="px-1.5 py-0.5 rounded-md bg-brand-gold/10 border border-brand-gold/20 text-[10px] text-brand-gold"
-                                title={t(
-                                  'quranAnalytics.sessions.idleHint',
-                                  'Audio kept playing while idle'
-                                )}
-                              >
-                                {t('quranAnalytics.sessions.idleNote', 'Active: {{duration}}', {
-                                  duration,
-                                })}
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                        <p className="font-display text-brand-emerald font-bold text-lg shrink-0 whitespace-nowrap">
-                          {duration}
-                        </p>
-                      </div>
-                    );
-                  })}
+                  {sessions.map((s) => (
+                    <QuranSessionCard
+                      key={s.id ?? s.start}
+                      session={s}
+                      nameOf={nameOf}
+                      formatDuration={fmtDuration}
+                    />
+                  ))}
                 </div>
               ) : (
                 <p className="text-white/60 text-xs text-center py-4">
                   {t('quranAnalytics.sessions.empty', 'No sessions logged for this day')}
                 </p>
               )}
+              <p className="text-white/60 text-[11px] leading-relaxed mt-3 flex gap-1.5">
+                <LockClosedIcon className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
+                {t('quranAnalytics.sessions.private')}
+              </p>
             </div>
           </>
         )}

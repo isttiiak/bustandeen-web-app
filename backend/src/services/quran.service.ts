@@ -4,10 +4,16 @@ import QuranProfile, {
   QURAN_TOTAL_PAGES,
   QURAN_TOTAL_AYAT,
 } from '../models/QuranProfile.js';
-import QuranReadingSession from '../models/QuranReadingSession.js';
+import QuranReadingSession, {
+  type QuranSessionMode,
+  type QuranSessionPart,
+  type QuranSessionTafsir,
+} from '../models/QuranReadingSession.js';
 import User from '../models/User.js';
 import { resetAreas } from './statsReset.service.js';
 import { DEFAULT_TIMEZONE_OFFSET } from '../utils/timezone-flexible.js';
+import { SURAH_AYAH_COUNTS } from '../utils/surahAyahCounts.js';
+import { addAyat, advanceKhatam } from '../utils/ayahRanges.js';
 
 /** Unit math: 1 mushaf page ≈ 10 ayat (6236/604). Units = ayat-equivalents. */
 const AYAT_PER_PAGE = 10;
@@ -86,15 +92,45 @@ export interface AyatReadResult {
   khatmCompleted: boolean;
 }
 
+/** The three ways āyāt are counted. They share the daily goal and nothing else. */
+export type QuranTrack = 'khatam' | 'read' | 'listen';
+
+const TRACK_FIELD = new Map<QuranTrack, keyof IQuranLog>([
+  ['khatam', 'khatamAyat'],
+  ['read', 'readAyat'],
+  ['listen', 'listenAyat'],
+]);
+
+/** 0-based index of a surah's first āyah across the mushaf. */
+function surahStart(surah: number): number {
+  return SURAH_AYAH_COUNTS.slice(1, surah).reduce((sum, n) => sum + n, 0);
+}
+
+function pageOfIndex(index: number): number {
+  return Math.min(
+    QURAN_TOTAL_PAGES - 1,
+    Math.floor(index / (QURAN_TOTAL_AYAT / QURAN_TOTAL_PAGES))
+  );
+}
+
 /**
- * v4 ayah engine: log `count` ayat for the day toward the daily goal/streak,
- * (khatam mode) advance the global-ayah bookmark — wrapping at 6236 completes
- * a khatm — and, when `completedSurah` is set, credit ONE completion of that
- * surah toward the "top surahs" list. Reading duas/bundles passes count 0 and
- * completedSurah false, so they never touch the goal (Istiak's spec).
+ * v4 ayah engine: logs āyāt for the day toward the daily goal/streak, moves the
+ * khatam bookmark (reaching 6236 completes a khatm) and, when `completedSurah`
+ * is set, credits ONE completion of that surah toward the "top surahs" list.
+ * Reading duas/bundles passes count 0 and completedSurah false, so they never
+ * touch the goal (Istiak's spec).
  * A surah read inside the khatam journey never counts toward the top surahs:
  * khatam is its own journey (Istiak, 2026-11-28), so completedSurah is ignored
- * whenever the read advances the khatam bookmark.
+ * on the khatam track.
+ *
+ * The client says WHICH āyāt (`ayat`, v5.205.0) and sends each once per reading
+ * of the surah: stepping back and forward again is not new reading, starting the
+ * surah again is, as often as it is read. There is no limit per day (Istiak,
+ * 2026-12-14). Retries are caught by the request's op id. In the khatam an āyah
+ * counts once per khatam, and the bookmark only crosses āyāt read in order.
+ * Before that a client sent only how many, so stepping back a few āyāt counted
+ * them anew and moved the bookmark past āyāt nobody had read. A bare `count` is
+ * still accepted from older app versions and their offline queues.
  */
 export async function addAyatReading(
   userId: string,
@@ -102,46 +138,75 @@ export async function addAyatReading(
     date: string;
     count: number;
     surah?: number;
+    ayat?: number[];
+    track?: QuranTrack;
     advanceKhatm?: boolean;
     completedSurah?: boolean;
   }
 ): Promise<AyatReadResult> {
-  const { date, count, surah, advanceKhatm, completedSurah } = input;
+  const { date, count, surah, completedSurah } = input;
+  // Older clients: khatam had its own flag, and only listening sent no surah.
+  const track: QuranTrack =
+    input.track ?? (input.advanceKhatm ? 'khatam' : surah === undefined ? 'listen' : 'read');
 
-  const log =
-    count > 0
-      ? await QuranLog.findOneAndUpdate(
-          { userId, date },
-          { $inc: { ayat: count }, $setOnInsert: { pages: 0 } },
-          { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true }
-        )
-      : await QuranLog.findOneAndUpdate(
-          { userId, date },
-          { $setOnInsert: { pages: 0, ayat: 0 } },
-          { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true }
-        );
-
+  // $eq: whatever arrives is compared as a value, never read as a query operator.
+  const thatDay = { userId: { $eq: userId }, date: { $eq: date } };
+  let log = await QuranLog.findOneAndUpdate(
+    thatDay,
+    { $setOnInsert: { pages: 0, ayat: 0 } },
+    { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true }
+  );
   const profile = await getOrCreateProfile(userId);
-  // Top-surah counter now tracks how many times a surah was READ TO THE END,
-  // not raw ayat — a far more meaningful "most-read" signal.
-  if (completedSurah && !advanceKhatm && surah && surah >= 1 && surah <= 114) {
-    const key = String(surah);
-    profile.surahCounts.set(key, (profile.surahCounts.get(key) ?? 0) + 1);
-  }
+
+  const indexes =
+    input.ayat && surah !== undefined
+      ? input.ayat.map((ayah) => surahStart(surah) + ayah - 1)
+      : null;
 
   let khatmCompleted = false;
-  if (advanceKhatm) {
-    let pos = profile.currentAyah + count;
-    while (pos >= QURAN_TOTAL_AYAT) {
-      pos -= QURAN_TOTAL_AYAT;
-      profile.khatmCount += 1;
-      khatmCompleted = true;
+  let advanced = 0;
+  let added = indexes ? new Set(indexes).size : count;
+  if (track === 'khatam') {
+    if (indexes) {
+      const ahead = profile.khatamAhead ?? [];
+      added = addAyat(
+        ahead,
+        indexes.filter((i) => i >= profile.currentAyah)
+      ).added;
+      const next = advanceKhatam(profile.currentAyah, ahead, indexes, QURAN_TOTAL_AYAT);
+      ({ advanced } = next);
+      khatmCompleted = next.completed;
+      if (next.completed) profile.khatmCount += 1;
+      profile.currentAyah = next.bookmark;
+      profile.khatamAhead = next.ahead;
+    } else {
+      let pos = profile.currentAyah + count;
+      while (pos >= QURAN_TOTAL_AYAT) {
+        pos -= QURAN_TOTAL_AYAT;
+        profile.khatmCount += 1;
+        khatmCompleted = true;
+      }
+      advanced = count;
+      profile.currentAyah = pos;
     }
-    profile.currentAyah = pos;
-    profile.currentPage = Math.min(
-      QURAN_TOTAL_PAGES - 1,
-      Math.floor(pos / (QURAN_TOTAL_AYAT / QURAN_TOTAL_PAGES))
-    );
+    profile.currentPage = pageOfIndex(profile.currentAyah);
+  }
+
+  const trackAyat = track === 'khatam' ? advanced : added;
+  if (added > 0 || trackAyat > 0) {
+    log =
+      (await QuranLog.findOneAndUpdate(
+        thatDay,
+        { $inc: { ayat: added, [TRACK_FIELD.get(track) ?? 'readAyat']: trackAyat } },
+        { returnDocument: 'after' }
+      )) ?? log;
+  }
+
+  // Top-surah counter now tracks how many times a surah was READ TO THE END,
+  // not raw ayat — a far more meaningful "most-read" signal.
+  if (completedSurah && track !== 'khatam' && surah && surah >= 1 && surah <= 114) {
+    const key = String(surah);
+    profile.surahCounts.set(key, (profile.surahCounts.get(key) ?? 0) + 1);
   }
   await profile.save();
 
@@ -186,14 +251,21 @@ export async function getHistory(
 }
 
 export interface QuranRangeResult {
-  history: Array<{ date: string; ayat: number; pages: number; units: number }>;
+  history: Array<
+    { date: string; ayat: number; pages: number; units: number } & Record<QuranTrack, number>
+  >;
   stats: {
+    /** Reading time without the tafsir, which has its own total */
     readSec: number;
+    tafsirSec: number;
     listenSec: number;
     readSessions: number;
     listenSessions: number;
     activeDays: number;
     totalUnits: number;
+    khatamAyat: number;
+    readAyat: number;
+    listenAyat: number;
   };
 }
 
@@ -208,13 +280,16 @@ export async function getRange(
   to: string
 ): Promise<QuranRangeResult> {
   const logs = await QuranLog.find({ userId, date: { $gte: from, $lte: to } })
-    .select('date pages ayat')
+    .select('date pages ayat khatamAyat readAyat listenAyat')
     .sort({ date: 1 });
   const history = logs.map((l) => ({
     date: l.date,
     ayat: l.ayat ?? 0,
     pages: l.pages ?? 0,
     units: unitsOf(l),
+    khatam: l.khatamAyat ?? 0,
+    read: l.readAyat ?? 0,
+    listen: l.listenAyat ?? 0,
   }));
 
   const rows = (await QuranReadingSession.aggregate([
@@ -229,21 +304,32 @@ export async function getRange(
       $group: {
         _id: { $ifNull: ['$source', 'read'] },
         totalSec: { $sum: '$activeDurationSec' },
+        tafsirSec: { $sum: { $ifNull: ['$tafsirSec', 0] } },
         sessions: { $sum: 1 },
       },
     },
-  ])) as Array<{ _id: string; totalSec: number; sessions: number }>;
+  ])) as Array<{ _id: string; totalSec: number; tafsirSec: number; sessions: number }>;
   const bySource = (src: string) => rows.find((r) => r._id === src);
+  const reading = bySource('read');
+  const sumOf = (track: QuranTrack) =>
+    history.reduce(
+      (sum, h) => sum + (track === 'khatam' ? h.khatam : track === 'read' ? h.read : h.listen),
+      0
+    );
 
   return {
     history,
     stats: {
-      readSec: Math.round(bySource('read')?.totalSec ?? 0),
+      readSec: Math.round((reading?.totalSec ?? 0) - (reading?.tafsirSec ?? 0)),
+      tafsirSec: Math.round(reading?.tafsirSec ?? 0),
       listenSec: Math.round(bySource('listen')?.totalSec ?? 0),
-      readSessions: bySource('read')?.sessions ?? 0,
+      readSessions: reading?.sessions ?? 0,
       listenSessions: bySource('listen')?.sessions ?? 0,
       activeDays: history.filter((h) => h.units > 0).length,
       totalUnits: history.reduce((sum, h) => sum + h.units, 0),
+      khatamAyat: sumOf('khatam'),
+      readAyat: sumOf('read'),
+      listenAyat: sumOf('listen'),
     },
   };
 }
@@ -262,6 +348,7 @@ export interface QuranProfileUpdate {
   listenCountsAsAyat?: boolean;
   reciterId?: string;
   translations?: string[];
+  sessionDetails?: boolean;
 }
 
 const DISPLAY_PREF_KEYS = [
@@ -286,10 +373,8 @@ export async function updateProfile(
   if (input.dailyGoalAyat !== undefined) profile.dailyGoalAyat = input.dailyGoalAyat;
   if (input.currentAyah !== undefined) {
     profile.currentAyah = input.currentAyah;
-    profile.currentPage = Math.min(
-      QURAN_TOTAL_PAGES - 1,
-      Math.floor(input.currentAyah / (QURAN_TOTAL_AYAT / QURAN_TOTAL_PAGES))
-    );
+    profile.khatamAhead = []; // it belonged to the old place
+    profile.currentPage = pageOfIndex(input.currentAyah);
   }
   if (input.arabicFont !== undefined) profile.arabicFont = input.arabicFont;
   if (input.fontArabicPx !== undefined) profile.fontArabicPx = input.fontArabicPx;
@@ -300,6 +385,7 @@ export async function updateProfile(
   if (input.listenCountsAsAyat !== undefined) profile.listenCountsAsAyat = input.listenCountsAsAyat;
   if (input.reciterId !== undefined) profile.reciterId = input.reciterId;
   if (input.translations !== undefined) profile.translations = input.translations;
+  if (input.sessionDetails !== undefined) profile.sessionDetails = input.sessionDetails;
   const prefKeys: readonly string[] = DISPLAY_PREF_KEYS;
   if (Object.entries(input).some(([k, v]) => prefKeys.includes(k) && v !== undefined)) {
     profile.displayPrefsSet = true;
@@ -310,11 +396,21 @@ export async function updateProfile(
 
 /** Save (or clear with ayah 0) the per-surah reader resume position —
  * server-side so "continue where you left off" agrees across devices. */
-export async function setResume(userId: string, surah: number, ayah: number): Promise<void> {
+export async function setResume(
+  userId: string,
+  surah: number,
+  ayah: number,
+  reach?: [number, number]
+): Promise<void> {
   const profile = await getOrCreateProfile(userId);
-  if (ayah <= 0) profile.readerPos.delete(String(surah));
-  else profile.readerPos.set(String(surah), ayah);
+  const key = String(surah);
+  if (ayah <= 0) profile.readerPos.delete(key);
+  else profile.readerPos.set(key, ayah);
+  // An older app sends none: what another device stored no longer fits.
+  if (ayah > 0 && reach) profile.readerReach.set(key, reach);
+  else profile.readerReach.delete(key);
   profile.markModified('readerPos');
+  profile.markModified('readerReach');
   await profile.save();
 }
 
@@ -343,6 +439,7 @@ export async function startKhatam(userId: string): Promise<IQuranProfile> {
 export async function resetKhatam(userId: string): Promise<IQuranProfile> {
   const profile = await getOrCreateProfile(userId);
   profile.currentAyah = 0;
+  profile.khatamAhead = [];
   profile.currentPage = 0;
   profile.khatamStartedAt = null;
   await profile.save();
@@ -368,6 +465,8 @@ export interface QuranSummary {
     totalAyat: number; // 6236
     khatamStartedAt: string | null;
     readerPos: Record<string, number>;
+    /** [first, furthest] āyah of the reading each position belongs to */
+    readerReach: Record<string, number[]>;
     savedDuas: string[];
     arabicFont: 'clean' | 'naskh' | 'uthmani';
     fontArabicPx: number;
@@ -379,10 +478,20 @@ export interface QuranSummary {
     reciterId: string;
     translations: string[];
     displayPrefsSet: boolean;
+    sessionDetails: boolean;
   };
   todayPages: number;
   /** Today's ayat-equivalents (ayat + pages·10) — the v4 goal/streak unit */
   todayAyat: number;
+  /** Today by track (v5.205.0) */
+  todayByTrack: Record<QuranTrack, number>;
+  /** The khatam's own numbers: nothing read or heard elsewhere is in them */
+  khatam: {
+    last30Ayat: number;
+    activeDays30: number;
+    /** Āyāt a day over the last week of khatam reading; null without any */
+    pace: number | null;
+  };
   goalMet: boolean;
   streak: number;
   bestStreak: number;
@@ -390,7 +499,8 @@ export interface QuranSummary {
   stats: { last30Pages: number; allTimePages: number; last30Units: number; allTimeUnits: number };
   /** Average units/day over the last 7 days; null when no recent reading */
   pace: number | null;
-  /** Estimated days to finish the current khatm at the current pace */
+  /** Estimated days to finish the current khatm at the KHATAM pace. Before
+   * v5.205.0 other surahs and listening made it look closer than it was. */
   estDaysToKhatm: number | null;
   /** Top-5 most-completed surahs (times read to the end) */
   topSurahs: Array<{ surah: number; completions: number }>;
@@ -413,7 +523,7 @@ export async function getSummary(userId: string, today?: string): Promise<QuranS
   const [profile, logs, allTimeAgg] = await Promise.all([
     getOrCreateProfile(userId),
     QuranLog.find({ userId, date: { $gte: from, $lte: end } })
-      .select('date pages ayat')
+      .select('date pages ayat khatamAyat readAyat listenAyat')
       .sort({ date: 1 }),
     QuranLog.aggregate([
       { $match: { userId, ...(since ? { date: { $gte: since } } : {}) } },
@@ -484,7 +594,20 @@ export async function getSummary(userId: string, today?: string): Promise<QuranS
 
   const pace = last7Sum > 0 ? Math.round((last7Sum / 7) * 10) / 10 : null;
   const remainingAyat = QURAN_TOTAL_AYAT - profile.currentAyah;
-  const estDaysToKhatm = pace && pace > 0 ? Math.ceil(remainingAyat / pace) : null;
+  const khatamDays = logs.filter((l) => l.date >= since30 && (l.khatamAyat ?? 0) > 0);
+  const khatamWeek = khatamDays.filter((l) => l.date >= shiftDateStr(end, -6));
+  // Averaged from the first khatam day known, up to a week: the split began in
+  // v5.205.0, and a first day divided by seven would promise a far-off date.
+  const firstKhatamDay = logs.find((l) => (l.khatamAyat ?? 0) > 0)?.date;
+  let paceDays = 1;
+  while (paceDays < 7 && firstKhatamDay && shiftDateStr(end, -paceDays) >= firstKhatamDay) {
+    paceDays++;
+  }
+  const khatamPace = khatamWeek.length
+    ? Math.round((khatamWeek.reduce((sum, l) => sum + l.khatamAyat, 0) / paceDays) * 10) / 10
+    : null;
+  const estDaysToKhatm = khatamPace ? Math.ceil(remainingAyat / khatamPace) : null;
+  const todayLog = logs.find((l) => l.date === end);
 
   const baseline = new Map(Object.entries(lastReset?.surahBaseline ?? {}));
   const topSurahs = [...profile.surahCounts.entries()]
@@ -507,6 +630,7 @@ export async function getSummary(userId: string, today?: string): Promise<QuranS
       totalAyat: QURAN_TOTAL_AYAT,
       khatamStartedAt: profile.khatamStartedAt ? profile.khatamStartedAt.toISOString() : null,
       readerPos: Object.fromEntries(profile.readerPos ?? new Map()),
+      readerReach: Object.fromEntries(profile.readerReach ?? new Map()),
       savedDuas: profile.savedDuas ?? [],
       arabicFont: profile.arabicFont,
       fontArabicPx: profile.fontArabicPx,
@@ -518,9 +642,20 @@ export async function getSummary(userId: string, today?: string): Promise<QuranS
       reciterId: profile.reciterId,
       translations: profile.translations,
       displayPrefsSet: profile.displayPrefsSet,
+      sessionDetails: profile.sessionDetails ?? true,
     },
     todayPages,
     todayAyat,
+    todayByTrack: {
+      khatam: todayLog?.khatamAyat ?? 0,
+      read: todayLog?.readAyat ?? 0,
+      listen: todayLog?.listenAyat ?? 0,
+    },
+    khatam: {
+      last30Ayat: khatamDays.reduce((sum, l) => sum + l.khatamAyat, 0),
+      activeDays30: khatamDays.length,
+      pace: khatamPace,
+    },
     // goal 0 = no goal set — never "met"
     goalMet: profile.dailyGoalAyat > 0 && todayAyat >= profile.dailyGoalAyat,
     streak,
@@ -623,6 +758,10 @@ export interface QuranSessionSavePayload {
   pagesRead: number;
   surahs: number[];
   source: 'read' | 'listen';
+  mode?: QuranSessionMode;
+  tafsirSec?: number;
+  parts?: QuranSessionPart[];
+  tafsir?: QuranSessionTafsir[];
 }
 
 /**
@@ -631,7 +770,11 @@ export interface QuranSessionSavePayload {
  * teardown, so it's idempotent-safe on retries. `activeDurationSec` is the
  * SESSION'S RUNNING TOTAL, not a delta; the delta since the last save is what
  * gets credited to that day's QuranLog, so a crediting bug here can't double
- * count even if the client resends the same total.
+ * count even if the client resends the same total. A save that was queued
+ * offline can arrive after a newer one; it is older, so it changes nothing.
+ *
+ * With "Keep session details" off (the person's choice), which surahs, āyāt and
+ * tafsir it held is dropped here, whatever the client sent.
  */
 export async function saveReadingSession(
   userId: string,
@@ -645,6 +788,10 @@ export async function saveReadingSession(
     clientSessionId: payload.clientSessionId,
   }).select('activeDurationSec');
   const prevDuration = existing?.activeDurationSec ?? 0;
+  if (activeDurationSec < prevDuration) return { activeDurationSec: prevDuration };
+
+  const profile = await QuranProfile.findOne({ userId }).select('sessionDetails').lean();
+  const details = profile?.sessionDetails !== false;
   const delta = Math.max(0, activeDurationSec - prevDuration);
 
   await QuranReadingSession.findOneAndUpdate(
@@ -655,6 +802,7 @@ export async function saveReadingSession(
         clientSessionId: payload.clientSessionId,
         startedAt: payload.startedAt,
         source: payload.source,
+        ...(payload.mode ? { mode: payload.mode } : {}),
       },
       $set: {
         date: payload.date,
@@ -662,7 +810,10 @@ export async function saveReadingSession(
         activeDurationSec,
         ayahCount: payload.ayahCount,
         pagesRead: payload.pagesRead,
-        surahs: payload.surahs.slice(0, 50),
+        tafsirSec: Math.min(payload.tafsirSec ?? 0, activeDurationSec),
+        surahs: details ? payload.surahs.slice(0, 50) : [],
+        parts: details ? (payload.parts ?? []) : [],
+        tafsir: details ? (payload.tafsir ?? []) : [],
       },
     },
     { upsert: true, setDefaultsOnInsert: true }
@@ -679,7 +830,21 @@ export async function saveReadingSession(
   return { activeDurationSec };
 }
 
+/**
+ * Forgets which surahs, āyāt and tafsir past sessions held. Times, āyah counts,
+ * the goal, streak, khatam and the places to continue from all stay.
+ */
+export async function clearSessionDetails(userId: string): Promise<{ sessions: number }> {
+  const res = await QuranReadingSession.updateMany(
+    { userId },
+    { $set: { surahs: [], parts: [], tafsir: [] } }
+  );
+  return { sessions: res.modifiedCount };
+}
+
 export interface QuranReadingSessionSummary {
+  /** The client's own id, so it can tell the session still running from past ones */
+  id: string;
   start: Date;
   end: Date;
   activeDurationSec: number;
@@ -687,6 +852,10 @@ export interface QuranReadingSessionSummary {
   pagesRead: number;
   surahs: number[];
   source: 'read' | 'listen';
+  mode: QuranSessionMode | null;
+  tafsirSec: number;
+  parts: QuranSessionPart[];
+  tafsir: QuranSessionTafsir[];
 }
 
 /** Sessions for a given tracking day — a date-picker driven history list,
@@ -699,11 +868,15 @@ export async function getReadingSessionsForDay(
 ): Promise<QuranReadingSessionSummary[]> {
   const sessions = await QuranReadingSession.find({ userId, date: dateStr })
     .sort({ startedAt: 1 })
-    .select('startedAt endedAt activeDurationSec ayahCount pagesRead surahs source');
+    .select(
+      'clientSessionId startedAt endedAt activeDurationSec ayahCount pagesRead surahs source mode tafsirSec parts tafsir'
+    )
+    .lean();
 
   return sessions
     .filter((s) => s.activeDurationSec >= MIN_SESSION_SEC_TO_LIST)
     .map((s) => ({
+      id: s.clientSessionId,
       start: s.startedAt,
       end: s.endedAt,
       activeDurationSec: s.activeDurationSec,
@@ -711,6 +884,10 @@ export async function getReadingSessionsForDay(
       pagesRead: s.pagesRead,
       surahs: s.surahs,
       source: s.source ?? 'read',
+      mode: s.mode ?? null,
+      tafsirSec: s.tafsirSec ?? 0,
+      parts: s.parts ?? [],
+      tafsir: s.tafsir ?? [],
     }));
 }
 
