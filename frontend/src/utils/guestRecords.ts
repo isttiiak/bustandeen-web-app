@@ -30,6 +30,8 @@ export const GUEST_QURAN_SUMMARY: QuranSummary = {
   },
   todayPages: 0,
   todayAyat: 0,
+  todayByTrack: { khatam: 0, read: 0, listen: 0 },
+  khatam: { last30Ayat: 0, activeDays30: 0, pace: null },
   goalMet: false,
   streak: 0,
   bestStreak: 0,

@@ -21,21 +21,9 @@ export const read = async (req: Request, res: Response, next: NextFunction): Pro
 
 export const readAyat = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
-    const { date, count, surah, advanceKhatm, completedSurah } = req.body as {
-      date: string;
-      count: number;
-      surah?: number;
-      advanceKhatm?: boolean;
-      completedSurah?: boolean;
-    };
+    const input = req.body as Parameters<typeof quranService.addAyatReading>[1];
     const body = await runIdempotent(res, async () => {
-      const result = await quranService.addAyatReading(req.user.uid, {
-        date,
-        count,
-        surah,
-        advanceKhatm,
-        completedSurah,
-      });
+      const result = await quranService.addAyatReading(req.user.uid, input);
       return {
         ok: true,
         khatmCompleted: result.khatmCompleted,
@@ -106,8 +94,12 @@ export const getSummary = async (
 
 export const setResume = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
-    const { surah, ayah } = req.body as { surah: number; ayah: number };
-    await quranService.setResume(req.user.uid, surah, ayah);
+    const { surah, ayah, reach } = req.body as {
+      surah: number;
+      ayah: number;
+      reach?: [number, number];
+    };
+    await quranService.setResume(req.user.uid, surah, ayah, reach);
     res.json({ ok: true });
   } catch (err) {
     next(err);
@@ -199,38 +191,24 @@ export const saveSession = async (
   next: NextFunction
 ): Promise<void> => {
   try {
-    const {
-      clientSessionId,
-      date,
-      startedAt,
-      endedAt,
-      activeDurationSec,
-      ayahCount,
-      pagesRead,
-      surahs,
-      source,
-    } = req.body as {
-      clientSessionId: string;
-      date: string;
-      startedAt: Date;
-      endedAt: Date;
-      activeDurationSec: number;
-      ayahCount: number;
-      pagesRead: number;
-      surahs: number[];
-      source: 'read' | 'listen';
-    };
-    const result = await quranService.saveReadingSession(req.user.uid, {
-      clientSessionId,
-      date,
-      startedAt,
-      endedAt,
-      activeDurationSec,
-      ayahCount,
-      pagesRead,
-      surahs,
-      source,
-    });
+    const result = await quranService.saveReadingSession(
+      req.user.uid,
+      req.body as quranService.QuranSessionSavePayload
+    );
+    res.json({ ok: true, ...result });
+  } catch (err) {
+    next(err);
+  }
+};
+
+// DELETE /api/quran/session-details — forget what past sessions held, keep their times
+export const clearSessionDetails = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const result = await quranService.clearSessionDetails(req.user.uid);
     res.json({ ok: true, ...result });
   } catch (err) {
     next(err);

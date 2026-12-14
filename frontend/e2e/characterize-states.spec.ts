@@ -1715,11 +1715,57 @@ test('quran reader: the khatam journey reads in order and advances the bookmark'
   page,
   context,
 }) => {
-  await open(page, { as: 'brother' }, '/quran/read/1?mode=khatam');
+  // The demo's khatam bookmark is at the end of Al-Isra, so the journey goes on here.
+  await open(page, { as: 'brother' }, '/quran/read/18?mode=khatam');
   await expectBaseline(page, 'quran-reader.khatam');
   await context.setOffline(true);
   for (let i = 0; i < 5; i++) await press(page, 'Next ayah');
   expectText(await outbox(page), 'quran-reader.khatam.outbox');
+});
+
+test('quran reader: stepping back to re-read adds nothing, only new āyāt count', async ({
+  page,
+  context,
+}) => {
+  for (const path of ['/quran/read/18?mode=khatam', '/quran/read/1']) {
+    await open(page, { as: 'brother' }, path);
+    await context.setOffline(true);
+    // Two āyāt read, back two, then on to the sixth: five read, sent as one batch.
+    for (const way of [...'NNPPNNNN']) {
+      await press(page, way === 'N' ? 'Next ayah' : 'Previous ayah');
+    }
+    expect(await outbox(page)).not.toContain('"ayat"'); // four so far, not six
+    await press(page, 'Next ayah');
+    const sent = [...(await outbox(page)).matchAll(/"ayat": \[([^\]]*)\]/g)];
+    expect(sent.flatMap((m) => JSON.parse(`[${m[1]}]`) as number[])).toEqual([1, 2, 3, 4, 5]);
+    await context.setOffline(false);
+    await page.evaluate(() => localStorage.clear());
+  }
+});
+
+test('quran reader: a surah read again counts again, and Continue does not', async ({
+  page,
+  context,
+}) => {
+  const sentAyat = async () =>
+    [...(await outbox(page)).matchAll(/"ayat": \[([^\]]*)\]/g)].map(
+      (m) => JSON.parse(`[${m[1]}]`) as number[]
+    );
+  await open(page, { as: 'brother' }, '/quran/read/112');
+  await context.setOffline(true);
+  for (let i = 0; i < 4; i++) await press(page, 'Next ayah');
+  await go(page, '/quran/read/112'); // the same surah once more
+  for (let i = 0; i < 2; i++) await press(page, 'Next ayah');
+  await press(page, 'Previous ayah'); // left one āyah back
+  await go(page, '/quran');
+  await go(page, '/quran/read/112');
+  await press(page, 'Continue');
+  for (let i = 0; i < 3; i++) await press(page, 'Next ayah');
+  expect(await sentAyat()).toEqual([
+    [1, 2, 3, 4],
+    [1, 2],
+    [3, 4],
+  ]);
 });
 
 test('quran reader: a bundle shows no goal, and finishing returns to the Quran home', async ({

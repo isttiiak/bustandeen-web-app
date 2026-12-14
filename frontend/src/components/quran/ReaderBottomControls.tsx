@@ -5,7 +5,7 @@ import type { QuranReaderState } from './useQuranReader.js';
 /** Jump to an āyah (left) and the recitation volume (right). */
 export function ReaderBottomControls({ reader }: { reader: QuranReaderState }) {
   const { t } = useTranslation();
-  const { loading, ayat, mode, idx, goToIdx, volume, changeVolume } = reader;
+  const { loading, ayat, mode, idx, jumpTo, volume, changeVolume } = reader;
   return (
     <>
       {!loading && ayat.length > 0 && (
@@ -23,7 +23,7 @@ export function ReaderBottomControls({ reader }: { reader: QuranReaderState }) {
                 id="jump-ayah"
                 className="select select-xs bg-brand-surface/60 border-brand-border text-white/80 rounded-lg"
                 value={idx + 1}
-                onChange={(e) => goToIdx(Number(e.target.value) - 1)}
+                onChange={(e) => jumpTo(Number(e.target.value) - 1)}
               >
                 {ayat.map((a) => (
                   <option key={a.number} value={a.numberInSurah}>

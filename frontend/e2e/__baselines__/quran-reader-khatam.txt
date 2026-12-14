@@ -74,7 +74,7 @@
           <path d="<35:449f351c>" stroke-linecap="round" stroke-linejoin="round">
       <div class="flex flex-wrap items-center gap-2 text-[11px]">
        <span class="px-2.5 py-1 rounded-full bg-brand-deep border border-brand-border text-white/70 font-bold">
-        "1"
+        "18"
         "."
         "…"
         <span class="text-white/60">
@@ -83,7 +83,7 @@
          "āyāt"
        <span class="px-2.5 py-1 rounded-full bg-brand-deep border border-brand-border text-white/50">
         "Juz"
-        "1"
+        "15"
        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-emerald/10 border border-brand-emerald/30 text-brand-emerald font-bold">
         <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
          <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">
@@ -129,6 +129,30 @@
            "ٱلرَّحْمَٰنِ"
           <span class="transition-colors duration-150 rounded px-0.5 cursor-default hover:bg-shade/15">
            "ٱلرَّحِيمِ"
+          <span class="transition-colors duration-150 rounded px-0.5 cursor-default hover:bg-shade/15">
+           "ٱلْحَمْدُ"
+          <span class="transition-colors duration-150 rounded px-0.5 cursor-default hover:bg-shade/15">
+           "لِلَّهِ"
+          <span class="transition-colors duration-150 rounded px-0.5 cursor-default hover:bg-shade/15">
+           "ٱلَّذِىٓ"
+          <span class="transition-colors duration-150 rounded px-0.5 cursor-default hover:bg-shade/15">
+           "أَنزَلَ"
+          <span class="transition-colors duration-150 rounded px-0.5 cursor-default hover:bg-shade/15">
+           "عَلَىٰ"
+          <span class="transition-colors duration-150 rounded px-0.5 cursor-default hover:bg-shade/15">
+           "عَبْدِهِ"
+          <span class="transition-colors duration-150 rounded px-0.5 cursor-default hover:bg-shade/15">
+           "ٱلْكِتَٰبَ"
+          <span class="transition-colors duration-150 rounded px-0.5 cursor-default hover:bg-shade/15">
+           "وَلَمْ"
+          <span class="transition-colors duration-150 rounded px-0.5 cursor-default hover:bg-shade/15">
+           "يَجْعَل"
+          <span class="transition-colors duration-150 rounded px-0.5 cursor-default hover:bg-shade/15">
+           "لَّهُۥ"
+          <span class="transition-colors duration-150 rounded px-0.5 cursor-default hover:bg-shade/15">
+           "عِوَجَا"
+          <span class="transition-colors duration-150 rounded px-0.5 cursor-default hover:bg-shade/15">
+           "ۜ"
          <div class="space-y-3 max-w-2xl mx-auto">
           <p class="text-white/60 leading-relaxed" style="font-size: 15px">
          <p class="text-white/50 text-[10px]">
@@ -137,9 +161,9 @@
           "·"
           "English: Ṣaḥīḥ International"
           "·"
-          <a class="underline" href="https://quran.com/1/1" rel="noreferrer" target="_blank">
+          <a class="underline" href="https://quran.com/18/1" rel="noreferrer" target="_blank">
            "quran.com/"
-           "1"
+           "18"
            "/"
            "1"
         <div class="flex items-center justify-between gap-3 w-full max-w-4xl mx-auto mt-8 ">

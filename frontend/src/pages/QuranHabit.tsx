@@ -95,6 +95,10 @@ export default function QuranHabit() {
   // Goal is OPT-IN (0 = not set); khatam starts only when the user says so.
   const goal = summary?.profile.dailyGoalAyat ?? 0;
   const today = summary?.todayAyat ?? 0;
+  // Khatam, other reading and listening share the goal but are counted apart.
+  const todayTracks = (['khatam', 'read', 'listen'] as const)
+    .map((k) => [k, summary?.todayByTrack?.[k] ?? 0] as const)
+    .filter(([, n]) => n > 0);
   const pct = goal > 0 ? Math.min(100, (today / goal) * 100) : 0;
   const khatamStarted =
     !!summary?.profile.khatamStartedAt || (summary?.profile.currentAyah ?? 0) > 0;
@@ -163,6 +167,15 @@ export default function QuranHabit() {
           <p className="text-white/70 text-sm mt-1 leading-relaxed max-w-sm mx-auto">
             {goal > 0 ? t('quranHabit.allCountAsOne') : t('quranHabit.noGoalYet')}
           </p>
+          {todayTracks.length > 0 && (
+            <p className="text-white/60 text-xs mt-2 flex flex-wrap justify-center gap-x-3">
+              {todayTracks.map(([k, n]) => (
+                <span key={k}>
+                  {t(`quranAnalytics.track.${k}`)} <b>{formatLocaleNumber(n)}</b>
+                </span>
+              ))}
+            </p>
+          )}
           <div className="flex flex-col sm:flex-row sm:justify-center gap-2 mt-5">
             {khatamStarted ? (
               <button

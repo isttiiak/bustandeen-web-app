@@ -8,8 +8,15 @@
     "date": "2026-10-15",
     "count": 5,
     "surah": 2,
-    "advanceKhatm": false,
-    "completedSurah": false
+    "track": "read",
+    "completedSurah": false,
+    "ayat": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
    },
    "owner": "demo-001"
   }

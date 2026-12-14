@@ -3,13 +3,14 @@ import { m as motion, AnimatePresence } from 'framer-motion';
 import { BookOpenIcon } from '@heroicons/react/24/outline';
 import { BTN_PRIMARY, BTN_SECONDARY } from '../bustanStyles.js';
 import { surahDisplayName } from '../../utils/quranData.js';
-import { clearResume } from '../../utils/quranReaderResume.js';
+import { clearResume, getReach } from '../../utils/quranReaderResume.js';
 import type { QuranReaderState } from './useQuranReader.js';
 
 /** "Continue where you left off?": pick up from the saved āyah or start over. */
 export function ReaderResumePrompt({ reader }: { reader: QuranReaderState }) {
   const { t, i18n } = useTranslation();
-  const { resumeAyah, setResumeAyah, surahMeta, surahNo, ayat, syncResume, setIdx } = reader;
+  const { resumeAyah, setResumeAyah, surahMeta, surahNo, ayat, syncResume, reading, setIdx } =
+    reader;
   return (
     <AnimatePresence>
       {resumeAyah !== null && (
@@ -50,6 +51,7 @@ export function ReaderResumePrompt({ reader }: { reader: QuranReaderState }) {
                 onClick={() => {
                   clearResume(surahNo);
                   syncResume(0);
+                  reading.restart();
                   setIdx(0);
                   setResumeAyah(null);
                 }}
@@ -59,7 +61,9 @@ export function ReaderResumePrompt({ reader }: { reader: QuranReaderState }) {
               <button
                 className={`flex-1 !py-2 ${BTN_PRIMARY}`}
                 onClick={() => {
-                  setIdx(Math.min(ayat.length - 1, resumeAyah - 1));
+                  const at = Math.min(ayat.length - 1, resumeAyah - 1);
+                  reading.resume(at, getReach(surahNo));
+                  setIdx(at);
                   setResumeAyah(null);
                 }}
               >

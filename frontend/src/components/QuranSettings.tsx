@@ -28,6 +28,7 @@ import ExtLink from './ExtLink.js';
 import { ReciterSettings } from './quran/ReciterSettings.js';
 import { ReaderPlaybackSettings } from './quran/ReaderPlaybackSettings.js';
 import { SettingsToggleCard } from './quran/SettingsToggleCard.js';
+import { SessionDetailsSettings } from './quran/SessionDetailsSettings.js';
 
 /** FontKind → the PATCH /api/quran/profile field it syncs to. */
 const FONT_SYNC_FIELD = {
@@ -440,6 +441,9 @@ export default function QuranSettings({ open, onClose }: { open: boolean; onClos
                   updateProfile.mutate({ listenCountsAsAyat: on });
                 }}
               />
+
+              {/* ── Privacy of the session history ── */}
+              {summary && <SessionDetailsSettings on={summary.profile.sessionDetails ?? true} />}
 
               {/* ── Text sizes — one slider per text kind (Istiak's spec) ── */}
               <div className="rounded-card border border-brand-border bg-brand-surface/50 shadow-elev-1 p-4 space-y-4">

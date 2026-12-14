@@ -15,8 +15,9 @@ import { useReaderAudio } from './useReaderAudio.js';
 import { useReaderFullscreen } from './useReaderFullscreen.js';
 import { useReaderNavigation } from './useReaderNavigation.js';
 import { useReaderPrefs } from './useReaderPrefs.js';
+import { SurahReading } from '../../utils/surahReading.js';
 import { useReaderTafsir } from './useReaderTafsir.js';
-import { useReaderText, type ReaderMode } from './useReaderText.js';
+import { readerMode, useReaderText } from './useReaderText.js';
 
 /**
  * Everything the reading room needs: the route (surah, mode, bounds), the
@@ -32,7 +33,7 @@ export function useQuranReader() {
   const { t, i18n } = useTranslation();
 
   const surahNo = Math.min(114, Math.max(1, Number(surahParam) || 1));
-  const mode = (params.get('mode') ?? 'free') as ReaderMode;
+  const mode = readerMode(params.get('mode'));
   // When opened from "Duas from the Quran": carries the story/evidence panel
   const dua = useMemo(() => {
     const id = params.get('dua');
@@ -58,7 +59,8 @@ export function useQuranReader() {
   // bundles are bounded — neither uses local resume.
   const usesResume = mode === 'free' || mode === 'single';
   const countsGoal = mode !== 'bundle';
-  const seenRef = useRef(new Set<number>());
+  // Which āyāt of this reading of the surah were already counted
+  const [reading] = useState(() => new SurahReading());
   const suppressSaveRef = useRef(false);
 
   const {
@@ -83,23 +85,10 @@ export function useQuranReader() {
     showTranslit,
     user,
     summary,
-    seenRef,
+    reading,
     suppressSaveRef,
     t,
   });
-
-  // The clock starts when the āyāt are on screen: a surah that takes 10 seconds
-  // to load must not count as reading (Istiak, 2026-11-28).
-  const readingSession = useQuranReadingSession({
-    extendedIdle: tafsirOpen,
-    // Designing a share card isn't reading time either.
-    paused: shareOpen || loading,
-    enabled: !!user && !isDemoMode,
-  });
-  const { registerSurah, registerAyahRead } = readingSession;
-  useEffect(() => {
-    registerSurah(surahNo);
-  }, [registerSurah, surahNo]);
 
   // Auto-play: when an ayah's recitation ends, move to the next one (the
   // audio hook then recites it). Set once navigation exists, below.
@@ -112,38 +101,7 @@ export function useQuranReader() {
     () => advanceRef.current()
   );
 
-  const { pendingRef, syncResume, goToIdx, goNext, goPrev } = useReaderNavigation({
-    user,
-    surahNo,
-    mode,
-    countsGoal,
-    usesResume,
-    readAyat,
-    setResumeServer,
-    ayat,
-    summary,
-    registerAyahRead,
-    stopAudio,
-    idx,
-    setIdx,
-    lastIdx,
-    firstIdx,
-    surahMeta,
-    dua,
-    navigate,
-    t,
-    i18n,
-    seenRef,
-    suppressSaveRef,
-  });
-
-  // Within the view only: the last ayah's end stops the run rather than
-  // finishing the surah (and its redirect or next-surah jump) on its own.
-  advanceRef.current = () => {
-    if (idx >= lastIdx) return false;
-    goNext();
-    return true;
-  };
+  const words = useMemo(() => (current ? current.arabic.split(' ') : []), [current]);
 
   const {
     fullscreen,
@@ -162,6 +120,60 @@ export function useQuranReader() {
     splitTafsir,
     fs,
   });
+
+  // The clock starts when the āyāt are on screen: a surah that takes 10 seconds
+  // to load must not count as reading (Istiak, 2026-11-28).
+  // Fullscreen covers the panel under the card: there only the split shows it.
+  const tafsirShown = fullscreen ? splitTafsir : tafsirOpen;
+  const readingSession = useQuranReadingSession({
+    mode,
+    // Designing a share card isn't reading time either.
+    paused: shareOpen || loading,
+    enabled: !!user && !isDemoMode,
+    screen: current && {
+      surah: surahNo,
+      ayah: current.numberInSurah,
+      words: words.length,
+      tafsir:
+        tafsirShown && tafsir.data?.text
+          ? { edition: tafsirEdition, chars: tafsir.data.text.length }
+          : null,
+      reciting: playing,
+    },
+  });
+
+  const { pendingRef, syncResume, jumpTo, goNext, goPrev } = useReaderNavigation({
+    user,
+    surahNo,
+    mode,
+    countsGoal,
+    usesResume,
+    readAyat,
+    setResumeServer,
+    ayat,
+    summary,
+    addAyat: readingSession.addAyat,
+    stopAudio,
+    idx,
+    setIdx,
+    lastIdx,
+    firstIdx,
+    surahMeta,
+    dua,
+    navigate,
+    t,
+    i18n,
+    reading,
+    suppressSaveRef,
+  });
+
+  // Within the view only: the last ayah's end stops the run rather than
+  // finishing the surah (and its redirect or next-surah jump) on its own.
+  advanceRef.current = () => {
+    if (idx >= lastIdx) return false;
+    goNext();
+    return true;
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -191,8 +203,6 @@ export function useQuranReader() {
     mode === 'khatam' && summary && surahs.length
       ? locateGlobalAyah(summary.profile.currentAyah, surahs)
       : null;
-
-  const words = useMemo(() => (current ? current.arabic.split(' ') : []), [current]);
 
   return {
     user,
@@ -229,7 +239,6 @@ export function useQuranReader() {
     ayat,
     loading,
     idx,
-    setIdx,
     resumeAyah,
     setResumeAyah,
     surahMeta,
@@ -242,7 +251,9 @@ export function useQuranReader() {
     playAyah,
     changeVolume,
     syncResume,
-    goToIdx,
+    jumpTo,
+    reading,
+    setIdx,
     goNext,
     goPrev,
     fullscreen,

@@ -79,7 +79,8 @@ describe('Quran API', () => {
     expect(res.body.streak).toBe(3);
     expect(res.body.stats.allTimePages).toBe(11);
     expect(res.body.pace).toBeGreaterThan(0);
-    expect(res.body.estDaysToKhatm).toBeGreaterThan(0);
+    // The finish date comes from khatam āyāt only (v5.205.0), and there are none yet
+    expect(res.body.estDaysToKhatm).toBeNull();
   });
 
   test('khatm completes and wraps when the bookmark crosses 604', async () => {

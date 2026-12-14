@@ -21,6 +21,40 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.205.0',
+    date: '2026-12-14',
+    text: {
+      en: {
+        title: 'Quran tracking that counts what you really read',
+        added: [
+          'Your khatam, your other reading and your listening now each have their own numbers. Your daily goal is still one goal for all of them.',
+          'The session history shows which surahs and āyāt you read or heard, how long you read, how long you spent in tafsir, and which tafsir you opened.',
+          'In Quran settings you can choose to keep only the time and the number of āyāt, or clear the details of past sessions. This history is never shown to friends.',
+        ],
+        fixed: [
+          'Going back a few āyāt and forward again no longer fills your goal, even if you leave the page and continue later. Reading a surah again from the start does count again, as many times as you read it.',
+          'Listening time is now right when the screen is off, and the player shows all your listening for the day, not only the current surah.',
+          'A page left open no longer counts as reading time.',
+          'Some words in the Bangla translations showed broken letters and numbers. We checked every āyah and repaired them.',
+        ],
+      },
+      bn: {
+        title: 'কুরআনের হিসাব: সত্যিই যতটুকু পড়েছেন',
+        added: [
+          'আপনার খতম, অন্য পড়া ও শোনার এখন আলাদা আলাদা হিসাব আছে। দৈনিক লক্ষ্য আগের মতোই সবগুলোর জন্য একটি।',
+          'সেশন ইতিহাসে দেখা যায় কোন সূরা ও আয়াত পড়েছেন বা শুনেছেন, কতক্ষণ পড়েছেন, তাফসীরে কত সময় দিয়েছেন এবং কোন তাফসীর খুলেছেন।',
+          'কুরআন সেটিংসে গিয়ে শুধু সময় ও আয়াতের সংখ্যা রাখতে পারেন, বা আগের সেশনের বিস্তারিত মুছতে পারেন। এই ইতিহাস বন্ধুদের কখনো দেখানো হয় না।',
+        ],
+        fixed: [
+          'কয়েক আয়াত পিছিয়ে আবার সামনে গেলে আর লক্ষ্য পূরণ হয়ে যায় না। পাতা ছেড়ে গিয়ে পরে চালিয়ে গেলেও না। তবে কোনো সূরা শুরু থেকে আবার পড়লে তা আবার গণনা হয়, যতবার পড়বেন ততবার।',
+          'স্ক্রিন বন্ধ থাকলেও এখন শোনার সময় ঠিক থাকে, আর প্লেয়ারে শুধু চলতি সূরা নয়, সারা দিনের শোনার সময় দেখা যায়।',
+          'পাতা খোলা রেখে দিলে তা আর পড়ার সময় হিসেবে ধরা হয় না।',
+          'বাংলা অনুবাদের কিছু শব্দে ভাঙা অক্ষর ও সংখ্যা দেখা যেত। প্রতিটি আয়াত দেখে সেগুলো ঠিক করা হয়েছে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.204.1',
     date: '2026-12-14',
     text: {

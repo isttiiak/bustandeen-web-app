@@ -8,6 +8,14 @@ export interface IQuranLog extends Document {
   pages: number;
   /** Ayat read that day (v4 ayah engine; 1 page ≈ 10 ayat for unit math) */
   ayat: number;
+  /** The same day kept apart by track (v5.205.0). Older days only have `ayat`,
+   * so these never claim to add up to it. */
+  /** Āyāt the khatam bookmark moved forward */
+  khatamAyat: number;
+  /** Āyāt read outside the khatam */
+  readAyat: number;
+  /** Āyāt heard on the Listen page */
+  listenAyat: number;
   /** Active reading seconds that day, rolled up from QuranReadingSession */
   durationSec: number;
   createdAt: Date;
@@ -20,6 +28,9 @@ const quranLogSchema = new Schema<IQuranLog>(
     date: { type: String, required: true },
     pages: { type: Number, default: 0, min: 0, max: 700 },
     ayat: { type: Number, default: 0, min: 0, max: 7000 },
+    khatamAyat: { type: Number, default: 0, min: 0 },
+    readAyat: { type: Number, default: 0, min: 0 },
+    listenAyat: { type: Number, default: 0, min: 0 },
     durationSec: { type: Number, default: 0, min: 0 },
   },
   { timestamps: true }

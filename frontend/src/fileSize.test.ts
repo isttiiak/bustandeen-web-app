@@ -43,7 +43,7 @@ const PAGE_CAPS: Record<string, number> = {
   'pages/ZikrCounter.tsx': 873,
   'pages/IslamicCalendar.tsx': 692,
   'pages/AdminZikrRequests.tsx': 672,
-  'pages/QuranAnalytics.tsx': 627,
+  'pages/QuranAnalytics.tsx': 612,
 };
 
 /** Components and hooks over the limit, at their length when this guard was added. */

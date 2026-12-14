@@ -3,12 +3,7 @@ import toast from 'react-hot-toast';
 import { m as motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { PlayIcon, PauseIcon, ForwardIcon, BackwardIcon } from '@heroicons/react/24/solid';
-import {
-  ClockIcon,
-  PauseCircleIcon,
-  SpeakerWaveIcon,
-  SpeakerXMarkIcon,
-} from '@heroicons/react/24/outline';
+import { SpeakerWaveIcon, SpeakerXMarkIcon } from '@heroicons/react/24/outline';
 import { CARD } from './bustanStyles.js';
 import { useAuthStore } from '../store/useAuthStore.js';
 import { useReadAyat } from '../hooks/useQuran.js';
@@ -19,71 +14,28 @@ import {
   surahMeaningDisplay,
   type SurahMeta,
 } from '../utils/quranData.js';
+import { LISTEN_RESUME_MIN_SEC } from '../utils/listenResume.js';
 import { listenCountsAsAyat } from '../utils/quranPrefs.js';
-import { useListenResume } from './quran/useListenResume.js';
+import { ListenMeter } from '../utils/listenMeter.js';
+import { RECITERS } from './quran/audioReciters.js';
+import { ListenedToday } from './quran/ListenedToday.js';
+import { REWIND_SEC, useListenResume } from './quran/useListenResume.js';
 import { ListenResumePrompt } from './quran/ListenResumePrompt.js';
 
-function formatListeningTime(totalSec: number): string {
-  const h = Math.floor(totalSec / 3600);
-  const m = Math.floor((totalSec % 3600) / 60);
-  const s = totalSec % 60;
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${m}:${pad(s)}`;
-}
+/** Āyāt are sent in small batches (and on every pause), not one request each. */
+const SEND_EVERY_AYAT = 5;
 
 /**
  * Audio Quran: all 114 surahs, streamed from the free Islamic Network CDN
  * (the audio backend of alquran.cloud; no storage cost on our side).
  *
  * LISTENING AUTO-LOG (v4.3, ayah units): listening feeds the SAME āyah goal
- * as reading. As you listen, we convert real listened time into āyāt using
- * the surah's own length (numberOfAyahs ÷ track duration), so a full listen
- * logs ≈ the surah's āyah count — finally fine-grained enough for a 1-āyah
- * goal. Seeks/jumps are ignored. This is also how Rayhanah users keep their
+ * as reading. As you listen, the part really heard becomes āyāt using the
+ * surah's own length (numberOfAyahs ÷ track duration), so a full listen logs
+ * the surah's āyah count. Seeks are ignored, and a passage heard again the same
+ * day adds time but no āyāt. This is also how Rayhanah users keep their
  * Quran connection — and their Noor — alive.
  */
-
-// Full-surah audio only exists for some editions on each CDN — every entry
-// here was verified (HTTP 200) against its host. islamic.network takes the
-// plain surah number; mp3quran.net wants it zero-padded to 3 digits.
-const RECITERS: Array<{ id: string; name: string; url: (n: number) => string }> = [
-  // Priority pair (Istiak's spec): Yasser Al-Dossari default, Alafasy second.
-  {
-    id: 'dossari',
-    name: 'Yasser Al-Dossari',
-    url: (n) => `https://server11.mp3quran.net/yasser/${String(n).padStart(3, '0')}.mp3`,
-  },
-  {
-    id: 'alafasy',
-    name: 'Mishary Alafasy',
-    url: (n) => `https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${n}.mp3`,
-  },
-  {
-    id: 'abdulbasit',
-    name: 'Abdul Basit (Murattal)',
-    url: (n) => `https://cdn.islamic.network/quran/audio-surah/128/ar.abdulbasitmurattal/${n}.mp3`,
-  },
-  {
-    id: 'husary',
-    name: 'Mahmoud Al-Husary',
-    url: (n) => `https://server13.mp3quran.net/husr/${String(n).padStart(3, '0')}.mp3`,
-  },
-  {
-    id: 'sudais',
-    name: 'Abdur-Rahman As-Sudais',
-    url: (n) => `https://server11.mp3quran.net/sds/${String(n).padStart(3, '0')}.mp3`,
-  },
-  {
-    id: 'maher',
-    name: 'Maher Al-Muaiqly',
-    url: (n) => `https://server12.mp3quran.net/maher/${String(n).padStart(3, '0')}.mp3`,
-  },
-  {
-    id: 'minshawi',
-    name: 'Muhammad Al-Minshawi',
-    url: (n) => `https://server10.mp3quran.net/minsh/${String(n).padStart(3, '0')}.mp3`,
-  },
-];
 
 function fmtClock(sec: number): string {
   if (!Number.isFinite(sec)) return '0:00';
@@ -119,28 +71,17 @@ export default function QuranAudioPlayer() {
   });
   const [muted, setMuted] = useState(false);
 
-  // A listening session runs for as long as this component is mounted
-  // (the whole Listen page visit), driven by whether audio is ACTUALLY
-  // playing — not tab visibility/idle (background/screen-off playback should
-  // still count, unlike the Reader where those signal "walked away").
-  const readingSession = useQuranReadingSession({
-    source: 'listen',
-    // `playing` alone turns true the instant Play is pressed, even if nothing
-    // ever loads (offline PWA: the CDN stream can't start and the button just
-    // buffers). Only count time while sound is really coming out.
-    isActiveOverride: playing && !buffering,
-    enabled: !!user && !isDemoMode,
-  });
-  const { registerSurah, registerAyahRead } = readingSession;
-  useEffect(() => {
-    registerSurah(surahNo);
-  }, [registerSurah, surahNo]);
+  // Time is what the recitation really played, read from its position
+  // (utils/listenMeter.ts), so it is right with the screen off too.
+  const session = useQuranReadingSession({ source: 'listen', enabled: !!user && !isDemoMode });
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  // Listening accumulators — survive pause, reset when the surah changes.
-  const listenedRef = useRef(0); // total continuous seconds this surah
-  const loggedAyatRef = useRef(0); // āyāt already logged this surah
-  const lastTimeRef = useRef(0);
+  const meterRef = useRef(new ListenMeter());
+  // Āyāt already taken in this listening of the surah; hearing it again from its
+  // start is a new listening and counts again.
+  const heardAyatRef = useRef(new Set<number>());
+  const fromStartRef = useRef(false); // sent back to the start, not heard yet
+  const unsentRef = useRef<{ surah: number; ayat: number[] }>({ surah: 0, ayat: [] });
 
   useEffect(() => {
     let alive = true;
@@ -161,39 +102,86 @@ export default function QuranAudioPlayer() {
   // Where the listener stopped in this surah: continue or start over.
   const resume = useListenResume(audioRef, surahNo, reciter, src);
 
+  /** Sends the āyāt heard so far to the day's count. */
+  const sendAyat = () => {
+    const { surah: heardSurah, ayat } = unsentRef.current;
+    if (!ayat.length) return;
+    unsentRef.current = { surah: heardSurah, ayat: [] };
+    readAyat.mutate({ surah: heardSurah, track: 'listen', ayat });
+    toast.success(
+      t('quranAudioPlayer.ayahLogged', {
+        count: ayat.length,
+        defaultValue: '+{{count}} āyah(s) logged toward your goal',
+      }),
+      { id: 'quran-listen', duration: 2000 }
+    );
+  };
+  const sendAyatRef = useRef(sendAyat);
+  sendAyatRef.current = sendAyat;
+  // Leaving the page, or a phone about to freeze it: send what is waiting.
+  useEffect(() => {
+    const onHide = () => {
+      if (document.hidden) sendAyatRef.current();
+    };
+    document.addEventListener('visibilitychange', onHide);
+    return () => {
+      document.removeEventListener('visibilitychange', onHide);
+      sendAyatRef.current();
+    };
+  }, []);
+
+  /** The next thing heard begins a new listening of the surah. */
+  const newListening = () => {
+    meterRef.current.reset();
+    heardAyatRef.current.clear();
+    fromStartRef.current = false;
+  };
+
+  /** "Continue": the āyāt before this place were counted when they were heard. */
+  const goOnFrom = (sec: number, length: number) => {
+    const stoppedAt = Math.min(length, sec + REWIND_SEC); // "Continue" goes back a little
+    const done = meterRef.current.continueFrom(stoppedAt, length, surah?.numberOfAyahs ?? 0);
+    for (const n of done) heardAyatRef.current.add(n);
+    onMoved(); // the jump is not listening
+    setProgress(sec);
+  };
+
+  /** Takes in what was heard since the last look. Safe to call at any moment. */
+  const takeIn = () => {
+    const a = audioRef.current;
+    if (!a || a.getAttribute('src') !== src) return;
+    const afresh = fromStartRef.current;
+    const { sec, until } = meterRef.current.advance(a.currentTime, Date.now(), afresh);
+    if (sec <= 0) return;
+    if (afresh) heardAyatRef.current.clear();
+    fromStartRef.current = false;
+    setBuffering(false); // it moves, so it is playing
+    session.addHeard({ surah: surahNo, sec, until });
+    // Every āyah is taken as an equal share of the surah's recording.
+    const total = surah?.numberOfAyahs ?? 0;
+    const fresh = meterRef.current
+      .ayatHeard(a.duration, total)
+      .filter((n) => !heardAyatRef.current.has(n));
+    if (!fresh.length) return;
+    for (const n of fresh) heardAyatRef.current.add(n);
+    session.addAyat(surahNo, fresh);
+    if (!user || !listenCountsAsAyat()) return;
+    unsentRef.current = { surah: surahNo, ayat: [...unsentRef.current.ayat, ...fresh] };
+    if (unsentRef.current.ayat.length >= SEND_EVERY_AYAT) sendAyat();
+  };
+
   const onTimeUpdate = () => {
     const a = audioRef.current;
     if (!a) return;
     setProgress(a.currentTime);
-    // Count only continuous listening (ignore seeks/jumps > 2s)
-    const delta = a.currentTime - lastTimeRef.current;
-    if (delta > 0 && delta <= 2) {
-      listenedRef.current += delta;
-      // Convert listened seconds into āyāt using THIS surah's own length.
-      const total = surah?.numberOfAyahs ?? 0;
-      const dur = a.duration;
-      if (user && total > 0 && Number.isFinite(dur) && dur > 0 && listenCountsAsAyat()) {
-        const target = Math.min(total, Math.floor((listenedRef.current / dur) * total));
-        const diff = target - loggedAyatRef.current;
-        if (diff >= 1) {
-          loggedAyatRef.current = target;
-          registerAyahRead(diff);
-          readAyat.mutate({ count: diff });
-          toast.success(
-            t('quranAudioPlayer.ayahLogged', {
-              count: diff,
-              defaultValue: '+{{count}} āyah(s) logged toward your goal',
-            }),
-            {
-              id: 'quran-listen',
-              duration: 2000,
-            }
-          );
-        }
-      }
-    }
-    lastTimeRef.current = a.currentTime;
+    takeIn();
     resume.record(false);
+  };
+
+  /** The position was moved, not listened to: measure from the new place. */
+  const onMoved = () => {
+    const a = audioRef.current;
+    if (a) meterRef.current.markAt(a.currentTime, Date.now());
   };
 
   useEffect(() => {
@@ -222,36 +210,49 @@ export default function QuranAudioPlayer() {
     else startPlayback();
   };
 
-  // Listening to a surah from start to finish counts as one completion toward
-  // "top surahs", like reading it to the end does. Needs real continuous
-  // listening (seeking to the end does not add up to it).
-  const creditFullListen = () => {
+  const onSurahEnded = () => {
+    setPlaying(false); // one surah at a time — no autoplay (Istiak's spec)
+    takeIn();
+    sendAyat();
+    session.saveNow();
+    // Listening to a surah from start to finish counts as one completion toward
+    // "top surahs", like reading it to the end does. Needs real listening
+    // (seeking to the end does not add up to it).
     const a = audioRef.current;
-    if (!user || isDemoMode || !a || !Number.isFinite(a.duration) || a.duration <= 0) return;
-    if (listenedRef.current < a.duration * 0.9) return;
-    listenedRef.current = 0; // a replay needs a whole new listen
-    readAyat.mutate({ count: 0, surah: surahNo, completedSurah: true });
+    if (
+      user &&
+      !isDemoMode &&
+      a &&
+      a.duration > 0 &&
+      meterRef.current.heardSec() >= a.duration * 0.9
+    ) {
+      readAyat.mutate({ surah: surahNo, track: 'listen', ayat: [], completedSurah: true });
+    }
+    newListening(); // a replay needs a whole new listen
+    resume.onEnded();
   };
 
   const changeSurah = (n: number) => {
     const clamped = Math.min(114, Math.max(1, n));
+    takeIn();
+    sendAyat();
     resume.record(true); // keep where the surah being left was stopped
     setSurahNo(clamped);
     localStorage.setItem('bustandeen_last_surah', String(clamped));
     setProgress(0);
-    lastTimeRef.current = 0;
-    listenedRef.current = 0;
-    loggedAyatRef.current = 0;
+    newListening();
   };
 
   const seek = (e: React.ChangeEvent<HTMLInputElement>) => {
     const a = audioRef.current;
     if (!a || !duration) return;
     const t = (Number(e.target.value) / 100) * duration;
+    takeIn();
     a.currentTime = t;
-    lastTimeRef.current = t; // don't count the jump as listening
+    onMoved(); // don't count the jump as listening
     setProgress(t);
     resume.onSeek(t);
+    fromStartRef.current = t < LISTEN_RESUME_MIN_SEC;
   };
 
   return (
@@ -267,6 +268,8 @@ export default function QuranAudioPlayer() {
             className="select select-xs bg-brand-surface/60 border-brand-border text-white/80 rounded-control max-w-[45%]"
             value={reciter}
             onChange={(e) => {
+              takeIn();
+              meterRef.current.reset(); // another recording, at another pace
               resume.record(true);
               setReciter(e.target.value);
               localStorage.setItem('bustandeen_reciter', e.target.value);
@@ -325,23 +328,11 @@ export default function QuranAudioPlayer() {
             )}
 
             {!!user && !isDemoMode && (
-              <p className="text-center">
-                <span
-                  title={
-                    readingSession.isPaused
-                      ? t('quranAudioPlayer.timerPaused', 'Paused. Press play to keep counting')
-                      : t('quranAudioPlayer.timerActive', 'Active listening time this visit')
-                  }
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-brand-border bg-brand-surface/60 text-white/70 text-[11px] font-bold tabular-nums"
-                >
-                  {readingSession.isPaused ? (
-                    <PauseCircleIcon className="w-3.5 h-3.5" aria-hidden="true" />
-                  ) : (
-                    <ClockIcon className="w-3.5 h-3.5" aria-hidden="true" />
-                  )}
-                  {formatListeningTime(readingSession.activeSec)}
-                </span>
-              </p>
+              <ListenedToday
+                playing={playing}
+                thisVisitSec={session.activeSec}
+                isOwnSession={session.isOwnSession}
+              />
             )}
 
             {/* transport */}
@@ -438,17 +429,28 @@ export default function QuranAudioPlayer() {
               preload="none"
               onPlay={(e) => {
                 setPlaying(true);
+                onMoved(); // the wait before this was not listening
                 // 'play' fires when playback is requested, before any data has
                 // arrived; only 'playing' below confirms audio is running.
                 setBuffering((e.target as HTMLAudioElement).readyState < 3);
               }}
               onPause={() => {
+                takeIn();
                 setPlaying(false);
                 setBuffering(false);
+                sendAyat();
+                session.saveNow();
                 resume.record(true);
               }}
+              onSeeking={onMoved}
+              onEmptied={() => {
+                // Another surah or reciter was loaded: it waits for play
+                setPlaying(false);
+                setBuffering(false);
+              }}
+              // Not 'stalled': the download can rest while what is already
+              // loaded plays on, and that used to stop the timer.
               onWaiting={() => setBuffering(true)}
-              onStalled={() => setBuffering(true)}
               onError={() => {
                 setPlaying(false);
                 setBuffering(false);
@@ -458,16 +460,9 @@ export default function QuranAudioPlayer() {
               onLoadedMetadata={(e) => {
                 setDuration((e.target as HTMLAudioElement).duration);
                 const at = resume.applyPendingSeek(); // a "Continue" waiting to seek
-                if (at !== null) {
-                  lastTimeRef.current = at; // the jump is not listening
-                  setProgress(at);
-                }
+                if (at !== null) goOnFrom(at, (e.target as HTMLAudioElement).duration);
               }}
-              onEnded={() => {
-                setPlaying(false); // one surah at a time — no autoplay (Istiak's spec)
-                creditFullListen();
-                resume.onEnded();
-              }}
+              onEnded={onSurahEnded}
             />
 
             <ListenResumePrompt
@@ -475,7 +470,11 @@ export default function QuranAudioPlayer() {
               surahName={
                 surah ? surahDisplayName(surah, i18n.language) : t('quranReader.thisSurah')
               }
-              onContinue={() => resume.continueListening(startPlayback)}
+              onContinue={() => {
+                resume.continueListening(startPlayback);
+                const a = audioRef.current; // already loaded: it has moved now
+                if (a && a.readyState >= 1) goOnFrom(a.currentTime, a.duration);
+              }}
               onStartOver={resume.startOver}
             />
 

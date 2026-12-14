@@ -138,7 +138,7 @@ const FILE_RULES: [RegExp, Rule][] = [
     r('salat', 'Musafir banner (fasting while travelling)', 'মুসাফির ব্যানার (সফরে রোজা)'),
   ],
   [
-    /components\/QuranAudioPlayer\.tsx$/,
+    /components\/quran\/audioReciters\.ts$/,
     noItem(r(['quranListen', 'quranReader'], 'Recitation audio', 'তিলাওয়াতের অডিও')),
   ],
   [

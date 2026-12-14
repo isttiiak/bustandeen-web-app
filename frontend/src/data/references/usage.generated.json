@@ -1955,7 +1955,7 @@
       }
     ],
     "files": [
-      "frontend/src/components/QuranAudioPlayer.tsx",
+      "frontend/src/components/quran/audioReciters.ts",
       "frontend/src/utils/quranData.ts"
     ]
   },
@@ -2015,7 +2015,8 @@
       "frontend/src/components/library/adhkarParts.tsx",
       "frontend/src/components/quran/ReaderAyahPane.tsx",
       "frontend/src/pages/About.tsx",
-      "frontend/src/seo/bayan/pages.ts"
+      "frontend/src/seo/bayan/pages.ts",
+      "frontend/src/utils/translationFixes.ts"
     ]
   },
   "data:umm-al-qura": {
