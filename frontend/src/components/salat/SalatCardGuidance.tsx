@@ -8,6 +8,7 @@ import { getShowSunnahGuide, getShowNaflGuide } from '../../utils/salatPrefs.js'
 import { SUNNAH_GUIDE, JUMUAH_SUNNAH_GUIDE, type SunnahSlot } from '../../utils/sunnahGuide.js';
 import { translateReference } from '../../utils/localeReference.js';
 import { SunnahGuidanceRow, RefIcon } from './salatParts.js';
+import { useDiscreet } from '../../hooks/useDiscreet.js';
 
 /** The travel sunnah note, the sunnah guidance, the Witr reminder and the istiḥāḍa reminder. */
 export default function SalatCardGuidance({
@@ -28,6 +29,7 @@ export default function SalatCardGuidance({
   cycleActive: CycleActive | null;
 }) {
   const { t, i18n } = useTranslation();
+  const discreet = useDiscreet();
   const navigate = useNavigate();
 
   return (
@@ -119,9 +121,9 @@ export default function SalatCardGuidance({
       )}
 
       {/* Istihadha wudu-renewal reminder — only for TODAY's
-                        prayers, and only while her logged cycle is actively
+                        prayers, and never in discreet mode, and only while her logged cycle is actively
                         flagged beyond the madhab's hayd/nifas maximum. */}
-      {isToday && !isFuture && cycleActive?.beyondMax && (
+      {isToday && !isFuture && cycleActive?.beyondMax && !discreet && (
         <div className="px-3 py-2.5 border-t border-brand-pink/20 flex items-start gap-2 bg-brand-pink/5">
           <FlowerIcon className="w-4 h-4 mt-px shrink-0 text-brand-pink" />
           <div className="min-w-0">

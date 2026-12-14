@@ -26,6 +26,7 @@ import { useFastingHistory, useTarawihNights } from '../hooks/useFasting.js';
 import { useCycleSummary } from '../hooks/useCycle.js';
 import { getRamadanWindow } from '../utils/ramadan.js';
 import { fastDate } from '@bustandeen/core';
+import { useDiscreet } from '../hooks/useDiscreet.js';
 
 /**
  * Ramadan analytics — how the month actually went, not a scoreboard.
@@ -96,6 +97,7 @@ export default function RamadanAnalytics() {
   const { data: history } = useFastingHistory(400, true);
   const { data: tarawihNights } = useTarawihNights();
   const { data: cycleSummary } = useCycleSummary();
+  const discreet = useDiscreet();
 
   const model = useMemo(() => {
     const byDate = new Map<string, { status: string; tarawih?: boolean }>();
@@ -264,7 +266,7 @@ export default function RamadanAnalytics() {
               </div>
               <p className="text-white/75 text-xs mt-1.5">
                 {formatLocaleNumber(model.rate)}% {t('ramadanAnalytics.rateDescription')}
-                {model.excused > 0 && (
+                {model.excused > 0 && !discreet && (
                   <>
                     {' '}
                     · {formatLocaleNumber(model.excused)} {t('ramadanAnalytics.excusedNote')}
@@ -412,14 +414,15 @@ export default function RamadanAnalytics() {
               <div className="grid grid-cols-10 gap-1">
                 {model.days.map((d) => {
                   let cls = 'bg-shade/20 border-transparent';
-                  if (d.excused) cls = 'bg-brand-pink/50 border-brand-pink/60';
+                  if (d.excused && !discreet) cls = 'bg-brand-pink/50 border-brand-pink/60';
                   else if (d.fasted) cls = 'bg-data-good border-data-good';
                   else if (d.broken) cls = 'bg-red-400/70 border-red-400';
-                  else if (d.unlogged) cls = 'bg-transparent border-white/55 border-dashed';
+                  else if (d.unlogged || (d.excused && d.date < today))
+                    cls = 'bg-transparent border-white/55 border-dashed';
                   return (
                     <div
                       key={d.date}
-                      title={`${t('ramadanAnalytics.ramadanDayTitle', { day: d.dayNumber })}${d.fasted ? ` · ${t('ramadanAnalytics.fasted')}` : d.broken ? ` · ${t('ramadanAnalytics.broken')}` : d.excused ? ` · ${t('ramadanAnalytics.excused')}` : d.unlogged ? ` · ${t('ramadanAnalytics.notLoggedShort')}` : ''}${d.tarawih ? ` · ${t('ramadanAnalytics.tarawih')}` : ''}`}
+                      title={`${t('ramadanAnalytics.ramadanDayTitle', { day: d.dayNumber })}${d.fasted ? ` · ${t('ramadanAnalytics.fasted')}` : d.broken ? ` · ${t('ramadanAnalytics.broken')}` : d.excused && !discreet ? ` · ${t('ramadanAnalytics.excused')}` : d.unlogged || (d.excused && d.date < today) ? ` · ${t('ramadanAnalytics.notLoggedShort')}` : ''}${d.tarawih ? ` · ${t('ramadanAnalytics.tarawih')}` : ''}`}
                       className={`relative aspect-square rounded border ${cls}`}
                     >
                       {d.tarawih && (
@@ -443,12 +446,14 @@ export default function RamadanAnalytics() {
                       t('ramadanAnalytics.notLoggedShort'),
                     ],
                   ] as const
-                ).map(([sw, label]) => (
-                  <span key={label} className="inline-flex items-center gap-1">
-                    <span className={`w-3 h-3 rounded-sm border ${sw}`} aria-hidden="true" />
-                    {label}
-                  </span>
-                ))}
+                )
+                  .filter(([sw]) => !(discreet && sw.includes('pink')))
+                  .map(([sw, label]) => (
+                    <span key={label} className="inline-flex items-center gap-1">
+                      <span className={`w-3 h-3 rounded-sm border ${sw}`} aria-hidden="true" />
+                      {label}
+                    </span>
+                  ))}
                 <span className="inline-flex items-center gap-1">
                   <MosqueIcon className="w-3.5 h-3.5 text-brand-info" aria-hidden="true" />
                   {t('ramadanAnalytics.tarawih')}
@@ -457,20 +462,25 @@ export default function RamadanAnalytics() {
             </section>
 
             <p className="text-white/65 text-[11px] leading-relaxed">
-              <FlowerIcon
-                className="inline w-3.5 h-3.5 mr-1 text-brand-pink align-[-2px]"
-                aria-hidden="true"
-              />
-              {t('ramadanAnalytics.excusedFootnote')} (
-              <a
-                className="underline text-brand-gold"
-                href="https://sunnah.com/muslim:335"
-                target="_blank"
-                rel="noreferrer"
-              >
-                {translateReference('Muslim 335', i18n.language)}
-              </a>
-              ). {t('ramadanAnalytics.somethingWrong')}{' '}
+              {!discreet && (
+                <>
+                  <FlowerIcon
+                    className="inline w-3.5 h-3.5 mr-1 text-brand-pink align-[-2px]"
+                    aria-hidden="true"
+                  />
+                  {t('ramadanAnalytics.excusedFootnote')} (
+                  <a
+                    className="underline text-brand-gold"
+                    href="https://sunnah.com/muslim:335"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {translateReference('Muslim 335', i18n.language)}
+                  </a>
+                  ).{' '}
+                </>
+              )}
+              {t('ramadanAnalytics.somethingWrong')}{' '}
               <Link to="/feedback" className="text-brand-emerald underline underline-offset-2">
                 {t('ramadanAnalytics.tellUs')}
               </Link>

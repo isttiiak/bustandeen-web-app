@@ -197,9 +197,15 @@ export interface CycleSummary extends CycleStatus {
     startMark: StartMark | null;
     endMark: EndMark | null;
   }>;
-  /** Wellness notes for the last ~60 days (flow/symptoms/moods/garden) */
-  /** The start and end days that excuse only SOME prayers, with the prayers excused. */
+  /** The start and end days that excuse only SOME prayers, with the prayers excused.
+   * Kept for app versions that do not read `excusedDays` yet. */
   partialDays: Array<{ date: string; excused: FardPrayer[] }>;
+  /** EVERY day that excuses a prayer, with the prayers excused: all five on the days inside
+   * an episode, past episodes included, so a finished one keeps reading as excused. It
+   * travels only in this response, which the client never saves on the device; do not copy
+   * it into the salat responses, which are saved. */
+  excusedDays: Array<{ date: string; excused: FardPrayer[] }>;
+  /** Wellness notes for the last ~60 days (flow/symptoms/moods/garden) */
   days: Array<{
     date: string;
     flow: string | null;
@@ -220,13 +226,13 @@ export async function getSummary(userId: string, today: string): Promise<CycleSu
     CycleDay.find({ userId, date: { $gte: daysSince, $lte: today } }).select('date enc'),
   ]);
   const earliest = logs.reduce((m, l) => (l.startDate < m ? l.startDate : m), today);
-  const partial = await getPartialExcusedMap(userId, earliest, today);
+  const excusedDays = [...(await getExcusedPrayersByDay(userId, earliest, today))].map(
+    ([date, excused]) => ({ date, excused: PRAYER_ORDER.filter((p) => excused.has(p)) })
+  );
   return {
     ...status,
-    partialDays: [...partial].map(([date, excused]) => ({
-      date,
-      excused: PRAYER_ORDER.filter((p) => excused.has(p)),
-    })),
+    partialDays: excusedDays.filter((d) => d.excused.length < PRAYER_ORDER.length),
+    excusedDays,
     logs: logs.map((l) => ({
       _id: String(l._id),
       type: l.type,
@@ -247,6 +253,38 @@ export async function getSummary(userId: string, today: string): Promise<CycleSu
         decryptJsonForDisplay<ICycleDayContent>(d.enc, fieldContexts.cycleDay(userId, d.date)) ??
         EMPTY_DAY_CONTENT;
       return { date: d.date, ...content };
+    }),
+  };
+}
+
+export interface CycleHistory {
+  logs: Array<{ type: 'hayd' | 'nifas'; startDate: string; endDate: string | null }>;
+  days: Array<{ date: string; flow: string | null; symptoms: string[]; moods: string[] }>;
+}
+
+/** Everything she logged, oldest first, for the report and the CSV she makes on her own device.
+ * The summary holds only the last 24 episodes and 60 days of notes, so a "full" export built
+ * from it would leave the rest out. No prayer, school or garden data: a doctor may read it. */
+export async function getHistory(userId: string, today: string): Promise<CycleHistory> {
+  const [logs, days] = await Promise.all([
+    CycleLog.find({ userId }).sort({ startDate: 1 }).select('type startDate endDate').lean(),
+    CycleDay.find({ userId, date: { $lte: today } })
+      .sort({ date: 1 })
+      .select('date enc')
+      .lean(),
+  ]);
+  return {
+    logs: logs.map((l) => ({ type: l.type, startDate: l.startDate, endDate: l.endDate })),
+    days: days.flatMap((d) => {
+      const note = decryptJsonForDisplay<ICycleDayContent>(
+        d.enc,
+        fieldContexts.cycleDay(userId, d.date)
+      );
+      if (!note) return [];
+      const { flow = null, symptoms = [], moods = [] } = note;
+      return flow || symptoms.length || moods.length
+        ? [{ date: d.date, flow, symptoms, moods }]
+        : [];
     }),
   };
 }
@@ -399,7 +437,13 @@ export async function endCycle(
 export async function editCycleLog(
   userId: string,
   logId: string,
-  input: { startDate?: string; endDate?: string | null }
+  input: {
+    startDate?: string;
+    endDate?: string | null;
+    /** Her answers for the dates being saved; without them a changed day has none. */
+    startMark?: StartMark;
+    endMark?: EndMark;
+  }
 ): Promise<{ ok: boolean; error?: string; log?: ICycleLog }> {
   const log = await CycleLog.findOne({ userId, _id: logId });
   if (!log) return { ok: false, error: 'Cycle not found.' };
@@ -445,6 +489,8 @@ export async function editCycleLog(
   // Different dates no longer match the answers about when it began and ended.
   if (startDate !== log.startDate) log.startMark = null;
   if (endDate !== log.endDate) log.endMark = null;
+  if (input.startMark) log.startMark = input.startMark;
+  if (input.endMark && endDate !== null) log.endMark = input.endMark;
   log.startDate = startDate;
   log.endDate = endDate;
   try {
@@ -488,6 +534,21 @@ export async function getExcusedIntervals(
 ): Promise<Array<{ start: string; end: string | null }>> {
   const rows = await CycleLog.find({ userId }).select('startDate endDate');
   return rows.map((r) => ({ start: r.startDate, end: r.endDate }));
+}
+
+/**
+ * Tells whether a date lies inside any episode, its start and end day included. For the
+ * streaks of acts that are lifted from her or that the schools differ on (fasting, reciting
+ * the Quran): such a day with nothing logged is no miss, so it neither breaks the streak nor
+ * adds to it. A day on which she did log something counts as usual. Zikr is open to her in
+ * every school, so its streak does not use this.
+ *
+ * Only for what the person sees themselves. A streak shown to friends must not use it: one
+ * that survives a week of nothing would tell them why.
+ */
+export async function getRestDayTest(userId: string): Promise<(date: string) => boolean> {
+  const intervals = await getExcusedIntervals(userId);
+  return (date) => intervals.some((iv) => iv.start <= date && (iv.end === null || date <= iv.end));
 }
 
 /** Every episode with its answers, and the user's school: what the prayer-level rules read. */

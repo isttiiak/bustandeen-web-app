@@ -3,10 +3,12 @@ import { ArrowDownTrayIcon, ArrowUpTrayIcon } from '@heroicons/react/24/outline'
 import { BTN_SECONDARY } from '../bustanStyles.js';
 import { useAuthStore } from '../../store/useAuthStore.js';
 import { useBackupActions } from './useBackupActions.js';
+import { useDiscreet } from '../../hooks/useDiscreet.js';
 
 /** Full backup, Excel report and restore, with their notes. */
 export function SettingsBackupControls() {
   const { t } = useTranslation();
+  const discreet = useDiscreet();
   const { user } = useAuthStore();
   const {
     exporting,
@@ -63,7 +65,9 @@ export function SettingsBackupControls() {
       </div>
       <p className="text-white/70 text-[11px] mb-2 leading-relaxed">
         {t('settings.backupNote')}
-        {user?.gender === 'female' ? ` ${t('settings.backupNoteCycle')}` : ''}
+        {user?.gender === 'female'
+          ? ` ${t(discreet ? 'settings.backupNoteWellness' : 'settings.backupNoteCycle')}`
+          : ''}
       </p>
       <p className="text-white/70 text-[11px] mb-4 leading-relaxed">{t('settings.excelNote')}</p>
     </>

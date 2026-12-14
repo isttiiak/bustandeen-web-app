@@ -17,8 +17,6 @@ import {
 } from '@bustandeen/core';
 import { formatLocaleDate, formatLocaleNumber } from '../../utils/localeDate.js';
 import { formatHijriDate, getHijriToday } from '../../utils/islamicCalendar.js';
-import { useExcusedPrayers } from '../../hooks/useCycle.js';
-import { salatToday } from '../../utils/salatDay.js';
 import type { HomeState } from './useHomeData.js';
 
 /** The prayer arch links to /prayer-times as a stretched link: an overlay
@@ -63,13 +61,11 @@ function ArchNow() {
 /** The prayer window under the screen's one arch, or the invitation to set a place. */
 export function HomePrayerHero({ home }: { home: HomeState }) {
   const { t } = useTranslation();
-  // Prayers a Rayhanah episode excuses today (it started or ended today)
-  const endDayExcused = useExcusedPrayers(salatToday());
   const {
     prayerWidgetData,
     prayerNow,
     salatLog,
-    cycleActive,
+    salatExcused,
     archPills,
     highlights,
     todaySpecialDays,
@@ -277,8 +273,8 @@ export function HomePrayerHero({ home }: { home: HomeState }) {
               <PrayerRow
                 log={salatLog}
                 current={prayerWidgetData.currentMandatory}
-                excused={!!cycleActive}
-                excusedIds={endDayExcused}
+                excused={salatExcused.whole}
+                excusedIds={salatExcused.prayers}
                 name={prayerName}
               />
             )}

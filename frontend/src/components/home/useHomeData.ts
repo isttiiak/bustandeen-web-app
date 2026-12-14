@@ -18,6 +18,7 @@ import {
 import { getTodaySpecialDays, isFriday } from '../../utils/islamicCalendar.js';
 import { getTodaySadaqahVirtueDay } from '../../utils/sadaqahVirtueDays.js';
 import { useCycleActive, useCycleSummary } from '../../hooks/useCycle.js';
+import { useExcusedOn } from '../../hooks/useExcusedDays.js';
 import { useUiStore } from '../../store/useUiStore.js';
 import { prayerDateTimes, salatToday } from '../../utils/salatDay.js';
 import { getRamadanWindow } from '../../utils/ramadan.js';
@@ -29,6 +30,7 @@ import {
   markOnboardedLocally,
   onboardingMode,
 } from '../../utils/onboarding.js';
+import { excusedShownAs } from '../../hooks/useDiscreet.js';
 
 /** Home's queries, its minute clock and everything derived from them. */
 export function useHomeData() {
@@ -116,17 +118,22 @@ export function useHomeData() {
   // below — an accepted approximation of "brand new," not true lifetime.
   const isNewSalatUser = salatAnalytics?.prayedTotal === 0;
 
-  // Salat completed count for today
+  // Prayer times widget state
+  const [prayerNow, setPrayerNow] = useState(new Date());
+  const discreetMode = useUiStore((s) => s.discreetMode);
+  // Excused by Rayhanah on the prayer date: the whole day, or some prayers of it
+  const salatExcused = useExcusedOn(salatToday());
+  // Salat completed count for today (an excused prayer counts as settled, as on the Salat page)
   const salatCompletedToday = useMemo(() => {
     if (!salatLog) return null;
     return PRAYER_META.filter((p) => p.isTrackable).filter((p) => {
+      if (salatExcused.prayers.some((id) => id === p.id))
+        return excusedShownAs(p.id, salatToday(prayerNow), discreetMode, prayerNow) !== 'pending';
       const s = salatLog.prayers[p.id as 'fajr' | 'dhuhr' | 'asr' | 'maghrib' | 'isha']?.status;
       return s === 'completed' || s === 'kaza';
     }).length;
-  }, [salatLog]);
+  }, [salatLog, salatExcused, discreetMode, prayerNow]);
 
-  // Prayer times widget state
-  const [prayerNow, setPrayerNow] = useState(new Date());
   // Widget shows hours+minutes only — 60s granularity is sufficient.
   useEffect(() => {
     const t = setInterval(() => setPrayerNow(new Date()), 60_000);
@@ -173,7 +180,6 @@ export function useHomeData() {
 
   const cycleActive = useCycleActive();
   const { data: cycleSummary } = useCycleSummary();
-  const discreetMode = useUiStore((s) => s.discreetMode);
   // The whole ummah counts down to Ramadan — a small pill on the fasting card
   // eslint-disable-next-line react-hooks/exhaustive-deps -- recalculated when the date changes: getRamadanWindow reads it itself
   const ramadan = useMemo(() => getRamadanWindow(), [fastToday]);
@@ -243,6 +249,7 @@ export function useHomeData() {
     zikrGoalPct,
     isNewSalatUser,
     salatCompletedToday,
+    salatExcused,
     prayerNow,
     todaySpecialDays,
     sadaqahVirtueDay,

@@ -274,6 +274,9 @@ function parseDays(url: string): number {
 }
 
 function buildCycleSummary() {
+  const five = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+  const excused = (from: number, to: number) =>
+    Array.from({ length: from - to + 1 }, (_, i) => ({ date: dateStr(from - i), excused: five }));
   return {
     ok: true,
     active: null,
@@ -288,6 +291,8 @@ function buildCycleSummary() {
       basedOnCycles: 4,
     },
     madhab: 'majority',
+    // The days of the logs below, as the server lists them.
+    excusedDays: [...excused(120, 115), ...excused(92, 86), ...excused(64, 58), ...excused(36, 30)],
     logs: [
       { _id: 'log-001', type: 'hayd', startDate: dateStr(36), endDate: dateStr(30) },
       { _id: 'log-002', type: 'hayd', startDate: dateStr(64), endDate: dateStr(58) },
@@ -1041,6 +1046,10 @@ export function getDemoResponse(
   if (url.includes('/api/quran/history')) return buildQuranHistory();
   if (url.includes('/api/cycle/active')) return { ok: true, active: null };
   if (url.includes('/api/cycle/summary')) return buildCycleSummary();
+  if (url.includes('/api/cycle/history')) {
+    const { logs, days } = buildCycleSummary();
+    return { ok: true, logs, days };
+  }
   if (url.includes('/api/social/summary')) return buildSocialSummary(gender);
   if (url.includes('/api/social/alltime')) {
     // A believable year: each full-detail person's today score, ~5 months over

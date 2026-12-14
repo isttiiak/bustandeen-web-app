@@ -36,10 +36,12 @@ export function HomeGoals({ home }: { home: HomeState }) {
     zikrGoalPct,
     isNewSalatUser,
     salatCompletedToday,
+    salatExcused,
     salatAnalytics,
     fastingSummary,
     quranSummary,
     cycleActive,
+    discreetMode,
     ramadan,
   } = home;
 
@@ -60,20 +62,21 @@ export function HomeGoals({ home }: { home: HomeState }) {
       id: 'salat',
       icon: MosqueIcon,
       title: t('home.salatTitle'),
-      stats: cycleActive
-        ? { label: t('home.rayhanah'), value: t('home.excused') }
-        : isNewSalatUser
-          ? { label: t('home.today'), value: t('home.salatStart', 'Tap to begin') }
-          : {
-              label: t('home.today'),
-              value:
-                salatCompletedToday !== null
-                  ? `${formatLocaleNumber(salatCompletedToday)}/${formatLocaleNumber(5)}`
-                  : `-/${formatLocaleNumber(5)}`,
-            },
+      stats:
+        salatExcused.whole && !discreetMode
+          ? { label: t('home.rayhanah'), value: t('home.excused') }
+          : isNewSalatUser
+            ? { label: t('home.today'), value: t('home.salatStart', 'Tap to begin') }
+            : {
+                label: t('home.today'),
+                value:
+                  salatCompletedToday !== null
+                    ? `${formatLocaleNumber(salatCompletedToday)}/${formatLocaleNumber(5)}`
+                    : `-/${formatLocaleNumber(5)}`,
+              },
       link: '/salat',
       progress:
-        !cycleActive && salatCompletedToday !== null
+        (discreetMode || !salatExcused.whole) && salatCompletedToday !== null
           ? Math.round((salatCompletedToday / 5) * 100)
           : null,
       accent: 'brand-info',
@@ -86,14 +89,15 @@ export function HomeGoals({ home }: { home: HomeState }) {
       id: 'fasting',
       icon: CrescentIcon,
       title: t('home.fastingTitle'),
-      stats: cycleActive
-        ? { label: t('home.rayhanah'), value: t('home.excused') }
-        : {
-            label: t('home.thisMonth'),
-            value: fastingSummary
-              ? `${formatLocaleNumber(fastingSummary.stats.thisMonth)} ${t('home.fasts')}`
-              : '-',
-          },
+      stats:
+        cycleActive && !discreetMode
+          ? { label: t('home.rayhanah'), value: t('home.excused') }
+          : {
+              label: t('home.thisMonth'),
+              value: fastingSummary
+                ? `${formatLocaleNumber(fastingSummary.stats.thisMonth)} ${t('home.fasts')}`
+                : '-',
+            },
       link: '/fasting',
       accent: 'brand-gold',
       border: 'border-brand-gold/15',

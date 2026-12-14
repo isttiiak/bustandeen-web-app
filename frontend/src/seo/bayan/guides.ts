@@ -454,7 +454,7 @@ export const GUIDES: Guide[] = [
     slug: 'rayhanah',
     icon: 'leaf',
     appPath: '/cycle',
-    updated: '2026-10-14',
+    updated: '2026-12-14',
     text: {
       en: {
         title: 'Rayhanah',
@@ -463,14 +463,20 @@ export const GUIDES: Guide[] = [
           {
             heading: 'Your days, your worship',
             paragraphs: [
-              'Rayhanah keeps your cycle next to your worship. On your days salat is excused, so no kaza is added, and Ramadan days you could not fast go to your make-up count.',
+              'Rayhanah keeps your cycle next to your worship. On your days salat is excused, so no kaza is added, and Ramadan days you could not fast go to your make-up count. These days keep your streaks alive without adding to them.',
+            ],
+          },
+          {
+            heading: 'A report for your doctor',
+            paragraphs: [
+              'In Rayhanah Analytics, under Full history, you can make a PDF of your cycles. Choose how many cycles and what it includes, look at the preview, then download it. It is made on your device and not sent anywhere.',
             ],
           },
           {
             heading: 'Private by design',
             paragraphs: [
               'Your entries are encrypted, never shared with friends and never sent to any AI. They need your own account; nothing is entered or kept for a guest.',
-              'Discreet mode hides the Rayhanah and cycle-day wording from the home screen and menu (it says Wellness instead), for a shared phone.',
+              'Discreet mode hides the Rayhanah and cycle-day wording from the home screen and menu (it says Wellness instead) and shows excused prayers like prayers that are done, for a shared phone. Nothing is recorded as prayed.',
             ],
           },
         ],
@@ -483,14 +489,20 @@ export const GUIDES: Guide[] = [
           {
             heading: 'আপনার দিন, আপনার ইবাদত',
             paragraphs: [
-              'রায়হানাহ আপনার চক্রকে ইবাদতের পাশেই রাখে। আপনার দিনগুলোতে নামায মাফ, তাই কোনো কাযা যোগ হয় না, আর রমজানের যে দিনগুলোতে রোজা রাখতে পারেননি সেগুলো কাযা রোজার হিসাবে যায়।',
+              'রায়হানাহ আপনার চক্রকে ইবাদতের পাশেই রাখে। আপনার দিনগুলোতে নামায মাফ, তাই কোনো কাযা যোগ হয় না, আর রমজানের যে দিনগুলোতে রোজা রাখতে পারেননি সেগুলো কাযা রোজার হিসাবে যায়। এই দিনগুলোতে আপনার ধারাবাহিকতা ভাঙে না, আবার কিছু যোগও হয় না।',
+            ],
+          },
+          {
+            heading: 'ডাক্তারের জন্য রিপোর্ট',
+            paragraphs: [
+              'রায়হানাহ বিশ্লেষণের সম্পূর্ণ ইতিহাস অংশে আপনার চক্রের একটি PDF তৈরি করতে পারেন। কতগুলো চক্র ও কী কী থাকবে তা বেছে নিন, প্রিভিউ দেখুন, তারপর ডাউনলোড করুন। এটি আপনার ডিভাইসেই তৈরি হয়, কোথাও পাঠানো হয় না।',
             ],
           },
           {
             heading: 'গোপনীয়তাই এর ভিত্তি',
             paragraphs: [
               'আপনার তথ্য এনক্রিপ্ট করা থাকে, কখনো বন্ধুদের সাথে শেয়ার হয় না, আর কোনো AI-তে পাঠানো হয় না। এর জন্য আপনার নিজের অ্যাকাউন্ট লাগে; অতিথির জন্য কিছু লেখা বা রাখা হয় না।',
-              'গোপন মোড হোম স্ক্রিন ও মেনু থেকে রায়হানাহ ও চক্রের দিনের লেখা লুকিয়ে রাখে (সেখানে ওয়েলনেস লেখা থাকে), শেয়ার করা ফোনের জন্য।',
+              'সংযত মোড হোম স্ক্রিন ও মেনু থেকে রায়হানাহ ও চক্রের দিনের লেখা লুকিয়ে রাখে (সেখানে ওয়েলনেস লেখা থাকে), আর অব্যাহতির নামাজ আদায় করা নামাজের মতোই দেখায়, শেয়ার করা ফোনের জন্য। কিছুই আদায় হিসেবে সংরক্ষণ হয় না।',
             ],
           },
         ],

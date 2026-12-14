@@ -1,6 +1,7 @@
 import HifzEntry, { IHifzEntry, HifzState, HifzResult } from '../models/HifzEntry.js';
 import HifzProfile, { IHifzProfile } from '../models/HifzProfile.js';
 import HifzLog, { IHifzLog } from '../models/HifzLog.js';
+import { getRestDayTest } from './cycle.service.js';
 import { ayahCountOf, nextAyahPosition } from '../utils/surahAyahCounts.js';
 
 function todayDateString(): string {
@@ -299,8 +300,9 @@ export async function getSummary(userId: string, today?: string): Promise<HifzSu
   const end = today ?? todayDateString();
   const windowSince = shiftDateStr(end, -364);
 
-  const [profile, log, allEntries, logsInWindow, dueCount] = await Promise.all([
+  const [profile, isRest, log, allEntries, logsInWindow, dueCount] = await Promise.all([
     getOrCreateProfile(userId),
+    getRestDayTest(userId),
     getOrCreateLog(userId, end),
     HifzEntry.find({ userId }).select('surah state').lean(),
     HifzLog.find({ userId, date: { $gte: windowSince, $lte: end } })
@@ -315,7 +317,8 @@ export async function getSummary(userId: string, today?: string): Promise<HifzSu
   );
   const hasActivity = (d: string) => activeByDate.get(d) ?? false;
 
-  // Streak with a single-day grace, same rule as the Quran/zikr streaks.
+  // Streak with a single-day grace, same rule as the Quran streak: a Rayhanah day with
+  // nothing logged is no miss.
   let streak = 0;
   {
     let misses = 0;
@@ -324,7 +327,7 @@ export async function getSummary(userId: string, today?: string): Promise<HifzSu
       if (hasActivity(cursor)) {
         streak++;
         misses = 0;
-      } else {
+      } else if (!isRest(cursor)) {
         misses++;
         if (misses >= 2) break;
       }
@@ -340,7 +343,7 @@ export async function getSummary(userId: string, today?: string): Promise<HifzSu
     if (hasActivity(d)) {
       run++;
       bestMisses = 0;
-    } else {
+    } else if (!isRest(d)) {
       bestMisses++;
       if (bestMisses >= 2) run = 0;
     }

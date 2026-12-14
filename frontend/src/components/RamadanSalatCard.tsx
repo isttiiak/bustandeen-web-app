@@ -7,7 +7,6 @@ import {
   useSalatLog,
   useUpdatePrayer,
   useUpdateNafl,
-  NAFL_TYPE_META,
   type PrayerId,
   type PrayerStatus,
   type NaflType,
@@ -23,6 +22,7 @@ import {
   wasDhikrCredited,
   setDhikrCredited,
 } from '../utils/salatPrefs.js';
+import { excusedShownAs, useDiscreet } from '../hooks/useDiscreet.js';
 import { celebrateSmall, celebrateAllPrayers } from '../utils/celebrate.js';
 import { formatLocaleNumber } from '../utils/localeDate.js';
 import {
@@ -35,7 +35,8 @@ import {
 } from '@heroicons/react/24/outline';
 import { CrescentIcon, MosqueIcon, PrayerGlyph, TasbihIcon } from './icons/IslamicIcons.js';
 import { CARD, SECTION_TITLE } from './bustanStyles.js';
-import { naflChoices } from './salat/salatParts.js';
+import ExcusedPrayerRow from './salat/ExcusedPrayerRow.js';
+import { MIN_RAKAT, naflChoices, suggestedRakat } from './salat/salatParts.js';
 
 /**
  * The salat tracker, inlined into /ramadan.
@@ -58,25 +59,18 @@ const PRAYERS: { id: PrayerId; name: string }[] = [
   { id: 'isha', name: 'Isha' },
 ];
 
+const NO_PRAYERS: PrayerId[] = [];
+
 /** Small toggle chip used for Done / Kaza / after-salat tags (T3.2). */
 const chip = (on: boolean, onCls: string) =>
   `inline-flex items-center gap-1 px-2 py-1 rounded-control text-[11px] font-bold border transition-colors ${
     on ? onCls : 'bg-brand-deep border-brand-border text-white/75 hover:text-white'
   }`;
 
-const MIN_RAKAT = 2;
-
-function suggestedRakat(types: NaflType[]): number {
-  if (types.length === 0) return MIN_RAKAT;
-  return types.reduce(
-    (sum, id) => sum + (NAFL_TYPE_META.find((m) => m.id === id)?.defaultRakat ?? MIN_RAKAT),
-    0
-  );
-}
-
 export default function RamadanSalatCard({
   date,
   excused,
+  excusedIds = NO_PRAYERS,
   tarawih,
   tarawihNight,
   onToggleTarawih,
@@ -84,6 +78,8 @@ export default function RamadanSalatCard({
 }: {
   date: string;
   excused: boolean;
+  /** Rayhanah starts or ends that day: the prayers it excuses. The others stay open to log. */
+  excusedIds?: PrayerId[];
   /** Tarawih lives on the FastingLog row, not the salat log, so the owning
    * page passes it down rather than this card fetching it twice. Omit both
    * props outside Ramadan and the row simply doesn't render. */
@@ -97,6 +93,7 @@ export default function RamadanSalatCard({
 }) {
   const { t, i18n } = useTranslation();
   const { data: log } = useSalatLog(date);
+  const discreet = useDiscreet();
   const updatePrayer = useUpdatePrayer();
   const updateNafl = useUpdateNafl();
   const queryClient = useQueryClient();
@@ -112,9 +109,10 @@ export default function RamadanSalatCard({
     () =>
       PRAYERS.filter((p) => {
         const s = log?.prayers?.[p.id]?.status;
+        if (excusedIds.includes(p.id)) return excusedShownAs(p.id, date, discreet) !== 'pending';
         return s === 'completed' || s === 'kaza';
       }).length,
-    [log]
+    [log, excusedIds, date, discreet]
   );
 
   const normalise = (raw?: string): PrayerStatus =>
@@ -135,7 +133,7 @@ export default function RamadanSalatCard({
     if (next === 'completed' || next === 'kaza') {
       const after = PRAYERS.filter((p) => {
         const s = p.id === prayer ? next : log?.prayers?.[p.id]?.status;
-        return s === 'completed' || s === 'kaza';
+        return excusedIds.includes(p.id) || s === 'completed' || s === 'kaza';
       }).length;
       if (after >= 5) celebrateAllPrayers();
       else celebrateSmall();
@@ -235,7 +233,7 @@ export default function RamadanSalatCard({
         <span className="text-white/80 text-sm font-bold tabular-nums">{doneCount}/5</span>
       </div>
 
-      {excused ? (
+      {excused && !discreet ? (
         <p className="text-brand-pink text-sm leading-relaxed">
           {t('ramadanSalat.excusedMessage')}
         </p>
@@ -243,6 +241,8 @@ export default function RamadanSalatCard({
         <>
           <div className="space-y-1.5">
             {PRAYERS.map((p) => {
+              if (excusedIds.includes(p.id))
+                return <ExcusedPrayerRow key={p.id} {...p} date={date} />;
               const entry = log?.prayers?.[p.id];
               const status = normalise(entry?.status);
               const done = status === 'completed' || status === 'kaza';

@@ -21,6 +21,50 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.206.0',
+    date: '2026-12-14',
+    text: {
+      en: {
+        title: 'Rayhanah days no longer break a streak',
+        added: [
+          'Your excused days now keep a streak alive. They add nothing to it and take nothing from it, for salat, tahajjud, Monday and Thursday fasts, Quran and hifz.',
+          'Forgot to log the end of a period? You can now choose one of the last three days or any other date.',
+          'New: a PDF report of your cycles, for a doctor or for yourself. Choose how many cycles and what it includes, see a preview, then download it. It is made on your device and not sent anywhere.',
+          'In the prayer calendar, Rayhanah days now look like full days, so you can show or share it. If you want to see them as flowers, turn that on in Rayhanah settings.',
+          'Discreet mode now reveals nothing outside the Rayhanah page: Home has no row for it, and excused prayers look like prayers that are done. Nothing is recorded as prayed.',
+        ],
+        fixed: [
+          'After a period ended, its days looked empty on the Salat page and in the prayer calendar. They no longer do.',
+          'Changing the end date of a period now asks before or after which prayer it stopped. Before, the whole last day was excused, even the prayers you owed.',
+          'Excused days are no longer offered as kaza. Nothing is owed for them.',
+          'The CSV export of your history now has all of it. Before, older periods and notes could be missing.',
+          'Rayhanah settings are larger and easier to read.',
+          'On the first day of a period you can still log the prayers that were due before it began.',
+          'The current salat streak now shows its full length for everyone, whichever period you choose in the analytics.',
+        ],
+      },
+      bn: {
+        title: 'রায়হানাহর দিনগুলোতে আর ধারাবাহিকতা ভাঙে না',
+        added: [
+          'অব্যাহতির দিনগুলোতে এখন আপনার ধারাবাহিকতা বজায় থাকে। এতে কিছু যোগও হয় না, কমেও না। সালাত, তাহাজ্জুদ, সোম ও বৃহস্পতিবারের রোজা, কুরআন ও হিফজ, সবখানেই একই নিয়ম।',
+          'রায়হানাহর দিন শেষ হওয়ার কথা লিখতে ভুলে গেছেন? এখন শেষ তিন দিনের একটি বা অন্য যেকোনো তারিখ বেছে নিতে পারবেন।',
+          'নতুন: আপনার চক্রের একটি PDF রিপোর্ট, ডাক্তারকে দেখানোর জন্য বা নিজের জন্য। কতগুলো চক্র ও কী কী থাকবে তা বেছে নিন, প্রিভিউ দেখুন, তারপর ডাউনলোড করুন। এটি আপনার ডিভাইসেই তৈরি হয়, কোথাও পাঠানো হয় না।',
+          'নামাজের ক্যালেন্ডারে রায়হানাহর দিনগুলো এখন পূর্ণ দিনের মতো দেখায়, তাই ক্যালেন্ডারটি অন্যকে দেখাতে বা শেয়ার করতে পারেন। দিনগুলো ফুল হিসেবে দেখতে চাইলে রায়হানাহ সেটিংস থেকে চালু করুন।',
+          'সংযত মোডে এখন রায়হানাহর পাতার বাইরে কিছুই প্রকাশ পায় না: হোমে এর কোনো সারি থাকে না, আর অব্যাহতির নামাজগুলো আদায় করা নামাজের মতোই দেখায়। কিছুই আদায় হিসেবে সংরক্ষণ হয় না।',
+        ],
+        fixed: [
+          'রায়হানাহর দিন শেষ হলে সালাতের পাতায় ও নামাজের ক্যালেন্ডারে সেই দিনগুলো খালি দেখাত। এখন আর তা হয় না।',
+          'শেষের তারিখ বদলালে এখন জিজ্ঞেস করা হয়, কোন নামাজের আগে বা পরে শেষ হয়েছে। আগে শেষ দিনের পুরোটাই অব্যাহতি ধরা হতো, এমনকি যে নামাজগুলো আপনার ওপর ফরজ ছিল সেগুলোও।',
+          'অব্যাহতির দিনগুলো আর কাযা হিসেবে দেখানো হয় না। সেগুলোর জন্য কিছুই বাকি থাকে না।',
+          'আপনার ইতিহাসের CSV ফাইলে এখন সব তথ্য থাকে। আগে পুরোনো মাসিক ও নোট বাদ পড়তে পারত।',
+          'রায়হানাহ সেটিংস এখন আরও বড় ও সহজে পড়ার মতো।',
+          'প্রথম দিনে, শুরু হওয়ার আগে যে নামাজ ফরজ হয়েছিল, তা এখনো লগ করা যায়।',
+          'বিশ্লেষণে যে সময়ই বেছে নিন, চলতি সালাতের ধারাবাহিকতা এখন সবার জন্য পুরোটাই দেখায়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.205.0',
     date: '2026-12-14',
     text: {

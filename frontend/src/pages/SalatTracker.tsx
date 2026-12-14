@@ -3,10 +3,10 @@ import { m as motion } from 'framer-motion';
 import TabNav from '../components/TabNav.js';
 import { BriefcaseIcon, Cog6ToothIcon } from '@heroicons/react/24/outline';
 import { type PrayerId, type PrayerStatus } from '../hooks/useSalatLog.js';
-import { getNight, getPrayerEndTime, formatTime, translateSalatName } from '@bustandeen/core';
-import { FlowerIcon } from '../components/icons/IslamicIcons.js';
-import { useExcusedPrayers } from '../hooks/useCycle.js';
+import { getNight, getPrayerEndTime, formatTime } from '@bustandeen/core';
+import { useExcusedDates, useExcusedOn } from '../hooks/useExcusedDays.js';
 import ExcusedCard from '../components/ExcusedCard.js';
+import ExcusedPrayerRow from '../components/salat/ExcusedPrayerRow.js';
 import SalatSettings from '../components/SalatSettings.js';
 import Seo from '../components/Seo.js';
 import MusafirBanner from '../components/MusafirBanner.js';
@@ -39,6 +39,7 @@ import { useSalatTrackerState } from '../components/salat/useSalatTrackerState.j
 import { useSalatNaflDebt } from '../components/salat/useSalatNaflDebt.js';
 import { useSalatDhikrCredit } from '../components/salat/useSalatDhikrCredit.js';
 import { useSalatPrayerHandlers } from '../components/salat/useSalatPrayerHandlers.js';
+import { excusedShownAs, useDiscreet } from '../hooks/useDiscreet.js';
 
 // ─── component ───────────────────────────────────────────────────────────────
 
@@ -113,8 +114,14 @@ export default function SalatTracker() {
     toggleJoined,
     handleSubTag,
   } = useSalatPrayerHandlers(state, creditDhikr);
-  // Prayers a Rayhanah episode excuses on the day it started or ended
-  const endDayExcused = useExcusedPrayers(selectedDate);
+  // What Rayhanah excuses on this date, long after the episode ended too. The running one
+  // shows the rest card; a day that excuses only some prayers keeps the others open to log.
+  const discreet = useDiscreet();
+  const excusedOn = useExcusedOn(selectedDate);
+  const endDayExcused = excusedOn.prayers;
+  const restDay =
+    !discreet && excusedOn.whole && !!cycleActive && selectedDate >= cycleActive.startDate;
+  const excusedDates = useExcusedDates();
 
   return (
     // Bustan Arch (audit T3.2): one arch hero (day + leaf marks), flat cards
@@ -172,15 +179,14 @@ export default function SalatTracker() {
       <div className="p-4 sm:p-6 lg:p-8">
         <div className="max-w-xl mx-auto space-y-5">
           {(() => {
-            const excused = !!(cycleActive && selectedDate >= cycleActive.startDate);
             const marks = trackablePrayers.map((p) => {
               const raw = normaliseStatus(log?.prayers[p.id as PrayerId]?.status);
               return {
                 id: p.id,
                 name: p.name,
-                // A prayer excused on the day the episode ended is a flower, and counts as done
+                // An excused prayer is a flower, and counts as settled (discreet mode: done)
                 status: (endDayExcused.includes(p.id as PrayerId)
-                  ? 'excused'
+                  ? excusedShownAs(p.id, selectedDate, discreet)
                   : raw === 'pending' && readsMissed(p.id as PrayerId)
                     ? 'missed'
                     : raw) as PrayerStatus | 'excused',
@@ -206,7 +212,7 @@ export default function SalatTracker() {
                 }}
                 marks={marks}
                 completedCount={doneCount}
-                excused={excused}
+                excused={restDay}
               />
             );
           })()}
@@ -232,6 +238,7 @@ export default function SalatTracker() {
           {/* Weekly summary — quick glance at the last 7 days, tap a day to jump */}
           <SalatWeekStrip
             calendarOpen={calendarOpen}
+            excusedDates={excusedDates.whole}
             selectedDate={selectedDate}
             setCalMonth={setCalMonth}
             setCalendarOpen={setCalendarOpen}
@@ -244,6 +251,7 @@ export default function SalatTracker() {
           <SalatMonthCalendar
             calMonth={calMonth}
             calendarDataMap={calendarDataMap}
+            excusedDates={excusedDates.whole}
             calendarOpen={calendarOpen}
             selectedDate={selectedDate}
             setCalMonth={setCalMonth}
@@ -253,7 +261,7 @@ export default function SalatTracker() {
           />
 
           {/* Rayhanah days — salat fully excused (never made up) */}
-          {cycleActive && selectedDate >= cycleActive.startDate ? (
+          {restDay ? (
             <ExcusedCard feature="salat" />
           ) : (
             <>
@@ -266,29 +274,9 @@ export default function SalatTracker() {
                 <div className="space-y-2">
                   {trackablePrayers.map((prayer, i) => {
                     const prayerId = prayer.id as PrayerId;
-                    // Not owed: excused by the Rayhanah episode that started or ended today
-                    if (endDayExcused.includes(prayerId)) {
-                      return (
-                        <div
-                          key={prayer.id}
-                          data-testid={`excused-prayer-${prayer.id}`}
-                          className="rounded-card border border-brand-pink/30 bg-brand-pink/[0.06] shadow-elev-1 px-4 py-3 flex items-center gap-3"
-                        >
-                          <FlowerIcon className="w-6 h-6 text-brand-pink shrink-0" />
-                          <div className="min-w-0">
-                            <p className="text-white font-bold text-sm">
-                              {translateSalatName(prayer.id, prayer.name, t)}
-                            </p>
-                            <p className="text-white/70 text-xs">
-                              {t(
-                                'salatTracker.excusedPrayerNote',
-                                'Excused: its time ended before your Rayhanah days did. Nothing to log.'
-                              )}
-                            </p>
-                          </div>
-                        </div>
-                      );
-                    }
+                    // Not owed: excused by a Rayhanah episode
+                    if (endDayExcused.includes(prayerId))
+                      return <ExcusedPrayerRow key={prayer.id} {...prayer} date={selectedDate} />;
                     const entry = log?.prayers[prayerId];
                     // Normalise legacy DB values (old model used 'prayed'/'mosque') to new schema
                     const rawStatus = (entry?.status ?? 'pending') as string;
@@ -467,34 +455,40 @@ export default function SalatTracker() {
                 </div>
               )}
 
-              {/* Tahajjud, by night: Tonight's card from Isha to Fajr */}
-              <SalatTahajjudCard
-                selectedDate={selectedDate}
-                isToday={isToday}
-                canSave={() => {
-                  if (!user) setShowGuestDialog(true);
-                  return !!user;
-                }}
-              />
+              {/* No prayer, obligatory or nafl, on a day that is excused as a whole */}
+              {!excusedOn.whole && (
+                <>
+                  {/* Tahajjud, by night: Tonight's card from Isha to Fajr */}
+                  <SalatTahajjudCard
+                    selectedDate={selectedDate}
+                    isToday={isToday}
+                    canSave={() => {
+                      if (!user) setShowGuestDialog(true);
+                      return !!user;
+                    }}
+                  />
 
-              {/* Nafl Prayer card — tile-grid redesign */}
-              <SalatNaflCard
-                getTypeRakat={getTypeRakat}
-                handleNaflToggle={handleNaflToggle}
-                handleNaflTypeToggle={handleNaflTypeToggle}
-                handleTypeRakat={handleTypeRakat}
-                isLoading={isLoading}
-                naflEntry={naflEntry}
-                naflExpanded={naflExpanded}
-                naflInfoExpanded={naflInfoExpanded}
-                naflTotalRakat={naflTotalRakat}
-                setNaflExpanded={setNaflExpanded}
-                setNaflInfoExpanded={setNaflInfoExpanded}
-              />
+                  {/* Nafl Prayer card — tile-grid redesign */}
+                  <SalatNaflCard
+                    getTypeRakat={getTypeRakat}
+                    handleNaflToggle={handleNaflToggle}
+                    handleNaflTypeToggle={handleNaflTypeToggle}
+                    handleTypeRakat={handleTypeRakat}
+                    isLoading={isLoading}
+                    naflEntry={naflEntry}
+                    naflExpanded={naflExpanded}
+                    naflInfoExpanded={naflInfoExpanded}
+                    naflTotalRakat={naflTotalRakat}
+                    setNaflExpanded={setNaflExpanded}
+                    setNaflInfoExpanded={setNaflInfoExpanded}
+                  />
+                </>
+              )}
 
               {/* Kaza debt — missed prayers owed, paid back one at a time */}
               <SalatKazaDebtCard
                 calendarDataMap={calendarDataMap}
+                excusedDates={excusedDates}
                 commitDebtEdit={commitDebtEdit}
                 debt={debt}
                 debtDrafts={debtDrafts}

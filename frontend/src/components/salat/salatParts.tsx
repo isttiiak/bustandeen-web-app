@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { getHijriToday } from '../../utils/islamicCalendar.js';
 import { salatOpenDay, salatToday } from '../../utils/salatDay.js';
 import {
+  NAFL_TYPE_META,
   SELECTABLE_NAFL_TYPES,
   type NaflType,
   type PrayerId,
@@ -215,6 +216,15 @@ export const STATUS_STYLE: Record<PrayerStatus, { bg: string; border: string; te
   },
 };
 
+/** Rak'ahs the picked nafl kinds usually add up to. */
+export function suggestedRakat(types: NaflType[]): number {
+  if (types.length === 0) return MIN_RAKAT;
+  return types.reduce(
+    (sum, id) => sum + (NAFL_TYPE_META.find((m) => m.id === id)?.defaultRakat ?? MIN_RAKAT),
+    0
+  );
+}
+
 // ─── MissedDayChips ──────────────────────────────────────────────────────────
 // Clickable date chips inside the kaza debt panel. Shows recent days that had
 // at least one missed prayer (completed < 5). First row is always visible;
@@ -226,12 +236,16 @@ const MAX_EXPANDED_ROWS = 3;
 
 export function MissedDayChips({
   calendarDataMap,
+  excused,
   t,
   setSelectedDate,
   setExpandedPrayer,
   setCalendarOpen,
 }: {
   calendarDataMap: Map<string, number>;
+  /** Excused days are not owed, so their kaza is never offered; while they are not known yet
+   * no day is. */
+  excused: { whole: ReadonlySet<string>; known: boolean };
   t: TFunction;
   setSelectedDate: (d: string) => void;
   setExpandedPrayer: (p: PrayerId | null) => void;
@@ -240,7 +254,7 @@ export function MissedDayChips({
   const [expanded, setExpanded] = useState(false);
   const openDay = salatOpenDay();
   const missedDays = Array.from(calendarDataMap.entries())
-    .filter(([d, c]) => d < openDay && c < 5)
+    .filter(([d, c]) => excused.known && d < openDay && c < 5 && !excused.whole.has(d))
     .sort(([a], [b]) => b.localeCompare(a)); // newest first
 
   if (missedDays.length === 0) return null;

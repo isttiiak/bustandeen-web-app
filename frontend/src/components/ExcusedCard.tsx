@@ -3,14 +3,29 @@ import { useTranslation } from 'react-i18next';
 import { translateReference } from '../utils/localeReference.js';
 import { FlowerIcon } from './icons/IslamicIcons.js';
 import { CARD, REF_LINK } from './bustanStyles.js';
+import { useDiscreet } from '../hooks/useDiscreet.js';
 
 /**
  * Shown in place of salat/fasting logging while a Rayhanah cycle is active.
  * Tone: sweet, powerful, zero guilt (Istiak's spec: a flower, motivating). The
  * flower is the drawn Rayhanah mark now that redesigned screens carry no emoji.
+ * In discreet mode (a shared phone) it reads like any day with nothing logged.
  */
 export default function ExcusedCard({ feature }: { feature: 'salat' | 'fasting' }) {
   const { t, i18n } = useTranslation();
+  const discreet = useDiscreet();
+  if (discreet)
+    return (
+      <div className={`${CARD} p-6 sm:p-8 text-center space-y-3`}>
+        <p className="text-white/80 text-sm">{t('excusedCard.nothingLogged')}</p>
+        <Link
+          to="/zikr"
+          className="inline-flex items-center rounded-control px-3 py-2 text-sm font-bold border border-brand-border bg-brand-surface/50 hover:bg-brand-surface text-white/80 transition-colors"
+        >
+          {t('excusedCard.doDhikr')}
+        </Link>
+      </div>
+    );
   const CARD_PHRASES = [
     t('excusedCard.phrase1'),
     t('excusedCard.phrase2'),

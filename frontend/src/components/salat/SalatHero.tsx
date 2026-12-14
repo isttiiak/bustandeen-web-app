@@ -20,7 +20,7 @@ export interface SalatHeroProps {
   /** Display status per fard prayer, in order (past unlogged = 'missed'). */
   marks: { id: string; name: string; status: PrayerStatus | 'excused' }[];
   completedCount: number;
-  /** Rayhanah days: salat is excused, so no marks or count. */
+  /** A day of the running Rayhanah episode with every prayer excused: no marks or count. */
   excused: boolean;
 }
 
@@ -137,7 +137,12 @@ export default function SalatHero({
             })}
           </ul>
           <p className="mt-3 text-sm text-white/60">
-            {completedCount === 5 ? (
+            {marks.every((m) => m.status === 'excused') ? (
+              t(
+                'salatTracker.excusedDay',
+                'An excused day: nothing is owed and nothing to make up.'
+              )
+            ) : completedCount === 5 ? (
               <span className="text-brand-emerald font-semibold">
                 {t('salatTracker.allCompleted', 'All five prayers done, MashaAllah!')}
               </span>

@@ -4,7 +4,6 @@ import { m as motion, AnimatePresence } from 'framer-motion';
 import { CheckIcon } from '@heroicons/react/24/outline';
 import { celebrateSmall } from '../../utils/celebrate.js';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
-import { addDaysYmd } from '@bustandeen/core';
 import { OfflineQueuedError } from '../../utils/syncOutbox.js';
 import { CrescentIcon, DropIcon, FlowerIcon } from '../icons/IslamicIcons.js';
 import { BTN_PRIMARY, BTN_SECONDARY } from '../bustanStyles.js';
@@ -18,6 +17,7 @@ import {
   BACKDROP,
 } from './rayhanahShared.js';
 import { Ref } from './RayhanahBits.js';
+import CycleDayPicker from './CycleDayPicker.js';
 import CycleMomentQuestions, { isMarkComplete } from './CycleMomentQuestions.js';
 import { type RayhanahPage } from './useRayhanahPage.js';
 import type { EndMark, StartMark } from '../../hooks/useCycle.js';
@@ -72,7 +72,7 @@ export default function RayhanahDialogs({ page }: { page: RayhanahPage }) {
               initial={{ scale: 0.95, y: 10 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.95, y: 10 }}
-              className={`${DIALOG} border-brand-pink/40`}
+              className={`${DIALOG} border-brand-pink/40 max-h-[90vh] overflow-y-auto`}
               role="dialog"
               aria-label={t('rayhanah.logTheStart', 'Log the start')}
               onClick={(e) => e.stopPropagation()}
@@ -81,19 +81,14 @@ export default function RayhanahDialogs({ page }: { page: RayhanahPage }) {
                 <FlowerIcon className="w-6 h-6 text-brand-pink" />
                 {t('rayhanah.logTheStart', 'Log the start')}
               </h3>
-              <div>
-                <label className="text-white/75 text-xs font-bold" htmlFor="cycle-start-date">
-                  {t('rayhanah.startDate', 'Start date')}
-                </label>
-                <input
-                  id="cycle-start-date"
-                  type="date"
-                  value={startDate}
-                  max={today}
-                  onChange={(e) => setStartDate(e.target.value)}
-                  className="input input-bordered w-full mt-1 rounded-control bg-brand-surface/50 border-brand-border text-white"
-                />
-              </div>
+              <CycleDayPicker
+                id="cycle-start-date"
+                label={t('rayhanah.startDayLabel', 'Which day did it start?')}
+                dateLabel={t('rayhanah.startDate', 'Start date')}
+                today={today}
+                value={startDate}
+                onChange={setStartDate}
+              />
               <div className="flex gap-2">
                 {(['hayd', 'nifas'] as const).map((item) => (
                   <button
@@ -116,7 +111,9 @@ export default function RayhanahDialogs({ page }: { page: RayhanahPage }) {
               />
               <button
                 className={`${BTN_PRIMARY} w-full`}
-                disabled={startCycle.isPending || !isMarkComplete('start', school, startMark)}
+                disabled={
+                  startCycle.isPending || !startDate || !isMarkComplete('start', school, startMark)
+                }
                 onClick={() =>
                   startCycle.mutate(
                     { date: startDate, type: startType, startMark: startMark ?? undefined },
@@ -161,7 +158,7 @@ export default function RayhanahDialogs({ page }: { page: RayhanahPage }) {
               initial={{ scale: 0.95, y: 10 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.95, y: 10 }}
-              className={`${DIALOG} border-brand-pink/40`}
+              className={`${DIALOG} border-brand-pink/40 max-h-[90vh] overflow-y-auto`}
               role="dialog"
               aria-label={t('rayhanah.logTheEnd', 'Log the end')}
               onClick={(e) => e.stopPropagation()}
@@ -170,30 +167,15 @@ export default function RayhanahDialogs({ page }: { page: RayhanahPage }) {
                 <FlowerIcon className="w-6 h-6 text-brand-pink" />
                 {t('rayhanah.logTheEnd', 'Log the end')}
               </h3>
-              <div
-                className="flex gap-2"
-                role="group"
-                aria-label={t('rayhanah.endDayLabel', 'Which day did it stop?')}
-              >
-                {(['today', 'yesterday'] as const).map((item) => (
-                  <button
-                    key={item}
-                    type="button"
-                    aria-pressed={endOn === item}
-                    disabled={
-                      item === 'yesterday' &&
-                      !!summary?.active &&
-                      addDaysYmd(today, -1) < summary.active.startDate
-                    }
-                    className={`flex-1 justify-center ${CHIP} rounded-control py-2 ${endOn === item ? CHIP_PINK : CHIP_IDLE}`}
-                    onClick={() => setEndOn(item)}
-                  >
-                    {item === 'today'
-                      ? t('rayhanah.endToday', 'Today')
-                      : t('rayhanah.endYesterday', 'Yesterday')}
-                  </button>
-                ))}
-              </div>
+              <CycleDayPicker
+                id="cycle-end-date"
+                label={t('rayhanah.endDayLabel', 'Which day did it stop?')}
+                dateLabel={t('rayhanah.endDate', 'End date')}
+                today={today}
+                min={summary?.active?.startDate}
+                value={endOn}
+                onChange={setEndOn}
+              />
               <CycleMomentQuestions
                 mode="end"
                 school={school}
@@ -202,7 +184,13 @@ export default function RayhanahDialogs({ page }: { page: RayhanahPage }) {
               />
               <button
                 className={`${BTN_PRIMARY} w-full`}
-                disabled={endCycle.isPending || !isMarkComplete('end', school, endMark)}
+                disabled={
+                  endCycle.isPending ||
+                  !endOn ||
+                  endOn > today ||
+                  (!!summary?.active && endOn < summary.active.startDate) ||
+                  !isMarkComplete('end', school, endMark)
+                }
                 onClick={handleEndConfirmed}
               >
                 {endCycle.isPending ? (

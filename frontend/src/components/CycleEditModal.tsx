@@ -4,13 +4,21 @@ import { useTranslation } from 'react-i18next';
 import { m as motion, AnimatePresence } from 'framer-motion';
 import toast from 'react-hot-toast';
 import { PencilSquareIcon } from '@heroicons/react/24/outline';
-import { useEditCycleLog } from '../hooks/useCycle.js';
+import {
+  useCycleSummary,
+  useEditCycleLog,
+  type EndMark,
+  type StartMark,
+} from '../hooks/useCycle.js';
+import CycleMomentQuestions, { isMarkComplete } from './cycle/CycleMomentQuestions.js';
 import { BTN_PRIMARY, BTN_SECONDARY } from './bustanStyles.js';
 
 export interface CycleEditTarget {
   _id: string;
   startDate: string;
   endDate: string | null;
+  startMark?: StartMark | null;
+  endMark?: EndMark | null;
 }
 
 interface Props {
@@ -26,11 +34,25 @@ export default function CycleEditModal({ target, today, onClose }: Props) {
   const editCycle = useEditCycleLog();
   const [start, setStart] = useState('');
   const [end, setEnd] = useState('');
+  const [startMark, setStartMark] = useState<StartMark | null>(null);
+  const [endMark, setEndMark] = useState<EndMark | null>(null);
+  const school = useCycleSummary().data?.madhab ?? 'majority';
+
+  // The answers belong to their day: a new day needs new ones, or the whole day would count as
+  // excused and prayers she owes would be hidden. A day saved without an answer can get one.
+  const startMoved = !!target && start !== target.startDate;
+  const endMoved = !!target && end !== '' && end !== target.endDate;
+  const askEnd = endMoved || (end !== '' && !!target && !target.endMark);
+  const answered =
+    (!startMoved || isMarkComplete('start', school, startMark)) &&
+    (!askEnd || (!endMoved && !endMark) || isMarkComplete('end', school, endMark));
 
   useEffect(() => {
     if (target) {
       setStart(target.startDate);
       setEnd(target.endDate ?? '');
+      setStartMark(null);
+      setEndMark(null);
     }
   }, [target]);
 
@@ -52,7 +74,7 @@ export default function CycleEditModal({ target, today, onClose }: Props) {
             initial={{ scale: 0.95, y: 10 }}
             animate={{ scale: 1, y: 0 }}
             exit={{ scale: 0.95, y: 10 }}
-            className="w-full max-w-sm rounded-card bg-brand-deep border border-brand-pink/40 shadow-elev-3 p-6 space-y-4"
+            className="w-full max-w-sm rounded-card bg-brand-deep border border-brand-pink/40 shadow-elev-3 p-6 space-y-4 max-h-[90vh] overflow-y-auto"
             role="dialog"
             aria-label={t('rayhanah.editCycleAriaLabel', 'Edit cycle')}
           >
@@ -82,6 +104,14 @@ export default function CycleEditModal({ target, today, onClose }: Props) {
                   className="input input-sm w-full mt-1 rounded-control bg-brand-surface/50 border-brand-border text-white"
                 />
               </div>
+              {startMoved && (
+                <CycleMomentQuestions
+                  mode="start"
+                  school={school}
+                  value={startMark}
+                  onChange={(m) => setStartMark(m as StartMark)}
+                />
+              )}
               <div>
                 <label className="text-white/75 text-xs font-bold" htmlFor="edit-cycle-end">
                   {t('rayhanah.endDate', 'End date')}
@@ -112,6 +142,14 @@ export default function CycleEditModal({ target, today, onClose }: Props) {
                   </p>
                 )}
               </div>
+              {askEnd && (
+                <CycleMomentQuestions
+                  mode="end"
+                  school={school}
+                  value={endMark}
+                  onChange={(m) => setEndMark(m as EndMark)}
+                />
+              )}
             </div>
             <div className="flex gap-2">
               <button className={`${BTN_SECONDARY} flex-1`} onClick={onClose}>
@@ -119,10 +157,16 @@ export default function CycleEditModal({ target, today, onClose }: Props) {
               </button>
               <button
                 className={`${BTN_PRIMARY} flex-1`}
-                disabled={editCycle.isPending || !start}
+                disabled={editCycle.isPending || !start || !answered}
                 onClick={() =>
                   editCycle.mutate(
-                    { logId: target._id, startDate: start, endDate: end === '' ? null : end },
+                    {
+                      logId: target._id,
+                      startDate: start,
+                      endDate: end === '' ? null : end,
+                      ...(startMoved && startMark ? { startMark } : {}),
+                      ...(askEnd && endMark ? { endMark } : {}),
+                    },
                     {
                       onSuccess: () => {
                         toast.success(

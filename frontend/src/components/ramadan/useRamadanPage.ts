@@ -10,6 +10,7 @@ import {
 } from '../../hooks/useFasting.js';
 import { useCycleSummary } from '../../hooks/useCycle.js';
 import { useSalatLog } from '../../hooks/useSalatLog.js';
+import { useExcusedOn } from '../../hooks/useExcusedDays.js';
 import { useAnalytics } from '../../hooks/useAnalytics.js';
 import { useQuranSummary } from '../../hooks/useQuran.js';
 import { getRamadanWindow, nightFastDate } from '../../utils/ramadan.js';
@@ -20,6 +21,7 @@ import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { useSignInGate } from '../SignInSheet.js';
 
 import { ASHRA_META, type WorshipId } from './ramadanShared.js';
+import { excusedShownAs, useDiscreet } from '../../hooks/useDiscreet.js';
 
 /** The Ramadan tracker's state: today's fast, the month's logs, suhoor and iftar, the night. */
 export function useRamadanPage() {
@@ -61,8 +63,10 @@ export function useRamadanPage() {
     return false;
   };
   const excusedToday = isExcused(today);
-  // The prayers' row can still be yesterday's (before Fajr).
-  const salatExcused = isExcused(prayerDay);
+  // The prayers' row can still be yesterday's (before Fajr). On the day an episode starts or
+  // ends only some prayers are excused: the others stay open to log.
+  const salatExcused = useExcusedOn(prayerDay);
+  const discreet = useDiscreet();
 
   const ASHRA = ASHRA_META.map((a) => ({
     ...a,
@@ -77,7 +81,9 @@ export function useRamadanPage() {
     (d) => logsByDate.get(d.date)?.status === 'completed'
   ).length;
   const tarawihCount = window_.days.filter((d) => logsByDate.get(d.date)?.tarawih).length;
-  const excusedCount = window_.days.filter((d) => d.date <= today && isExcused(d.date)).length;
+  const excusedCount = discreet
+    ? 0
+    : window_.days.filter((d) => d.date <= today && isExcused(d.date)).length;
 
   // Suhoor/iftar from the saved location
   const prayerTimes = useMemo(() => {
@@ -189,6 +195,8 @@ export function useRamadanPage() {
     { value: string; suffix?: string; hint: string }
   > => {
     const fardDone = (['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'] as const).filter((p) => {
+      if (salatExcused.prayers.includes(p))
+        return excusedShownAs(p, prayerDay, discreet) !== 'pending';
       const s = salatLog?.prayers?.[p]?.status;
       return s === 'completed' || s === 'kaza';
     }).length;
@@ -206,7 +214,12 @@ export function useRamadanPage() {
       salat: {
         value: String(fardDone),
         suffix: '/5',
-        hint: fardDone === 5 ? t('ramadan.allFive') : t('ramadan.tapToLog'),
+        hint:
+          salatExcused.whole && !discreet
+            ? t('home.excused')
+            : fardDone === 5
+              ? t('ramadan.allFive')
+              : t('ramadan.tapToLog'),
       },
       nafl: {
         value: String(naflRakat),
@@ -228,7 +241,7 @@ export function useRamadanPage() {
         hint: zikrGoal && zikrTotal >= zikrGoal ? t('ramadan.goalMet') : t('ramadan.tapToCount'),
       },
     };
-  }, [salatLog, zikrAnalytics, quranSummary, t]);
+  }, [salatLog, salatExcused, discreet, prayerDay, zikrAnalytics, quranSummary, t]);
 
   const logToday = (status: 'completed' | 'intended') => {
     if (!gate.canSave()) return;

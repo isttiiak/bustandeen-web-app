@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { useDiscreet, useShownDone } from '../../hooks/useDiscreet.js';
 import { m as motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
 import { formatLocaleDate, formatLocaleNumber } from '../../utils/localeDate.js';
@@ -7,6 +8,8 @@ import { todayStr, dayDotClass } from './salatParts.js';
 export interface SalatMonthCalendarProps {
   calMonth: string;
   calendarDataMap: Map<string, number>;
+  /** Rayhanah days: a flower-coloured dot, never a missed one (discreet mode: an ordinary full day) */
+  excusedDates: ReadonlySet<string>;
   calendarOpen: boolean;
   selectedDate: string;
   setCalMonth: React.Dispatch<React.SetStateAction<string>>;
@@ -20,6 +23,7 @@ export interface SalatMonthCalendarProps {
 export default function SalatMonthCalendar({
   calMonth,
   calendarDataMap,
+  excusedDates,
   calendarOpen,
   selectedDate,
   setCalMonth,
@@ -28,6 +32,8 @@ export default function SalatMonthCalendar({
   setSelectedDate,
 }: SalatMonthCalendarProps) {
   const { t } = useTranslation();
+  const discreet = useDiscreet();
+  const shownDone = useShownDone();
   return (
     <>
       <AnimatePresence>
@@ -92,7 +98,12 @@ export default function SalatMonthCalendar({
                     const isTod = dateStr === todayStr();
                     const salatStart = localStorage.getItem('bustandeen_salat_start_date');
                     const isBeforeStart = salatStart ? dateStr < salatStart : false;
-                    const dot = completed != null ? dayDotClass(completed) : undefined;
+                    const isExcused = !discreet && excusedDates.has(dateStr);
+                    const dot = isExcused
+                      ? 'bg-brand-pink'
+                      : completed != null
+                        ? dayDotClass(discreet ? shownDone(dateStr, completed) : completed)
+                        : undefined;
                     cells.push(
                       <button
                         key={dateStr}
@@ -113,6 +124,11 @@ export default function SalatMonthCalendar({
                         </span>
                         {dot && !isFuture && !isBeforeStart && (
                           <span className={`w-1 h-1 rounded-full ${dot}`} aria-hidden="true" />
+                        )}
+                        {isExcused && (
+                          <span className="sr-only">
+                            {t('salatTracker.excusedPrayer', 'Excused')}
+                          </span>
                         )}
                       </button>
                     );

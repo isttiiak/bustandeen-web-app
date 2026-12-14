@@ -25,6 +25,7 @@ import type { IncomingNudge } from '../../hooks/useNudges.js';
 import { formatCountdown, useSecondsUntil } from '../../hooks/useSecondsUntil.js';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { Avatar, type SvgIcon } from './friendsParts.js';
+import { useDiscreet } from '../../hooks/useDiscreet.js';
 
 /** One stat chip under a leaderboard row. `on` = the gold "done today" look. */
 function Chip({
@@ -83,6 +84,7 @@ export function CircleRow({
   onOpenNudge?: (f: FriendStats) => void;
 }) {
   const { t } = useTranslation();
+  const discreet = useDiscreet();
   const detail = f.visibility === 'detail' && f.score !== undefined;
   const shown = board === 'week' ? (f.weekScore ?? f.score ?? 0) : (f.score ?? 0);
   const week = board === 'week' && f.week ? f.week : null;
@@ -112,7 +114,7 @@ export function CircleRow({
             )}
           </p>
           {/* U3: only ever "on her cycle"; nothing on other days */}
-          {f.onCycle === true && (
+          {f.onCycle === true && !(f.isMe && discreet) && (
             <span className="inline-flex items-center gap-1 mt-0.5 text-[11px] font-semibold text-brand-pink">
               <FlowerIcon className="w-3.5 h-3.5" />
               {t('friends.onCycle', 'on her cycle')}

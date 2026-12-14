@@ -27,6 +27,7 @@ import {
   type AdhkarPeriod,
   type TimelineRow,
 } from '../../utils/todayTimeline.js';
+import { excusedShownAs, useDiscreet } from '../../hooks/useDiscreet.js';
 
 const KAZA_BTN =
   "relative min-h-0 min-w-0 text-[11px] font-bold px-2 py-0.5 rounded-full border border-brand-gold/60 bg-brand-gold/10 text-brand-gold hover:bg-brand-gold/20 motion-safe:animate-soft-glow before:absolute before:-inset-x-2 before:-inset-y-3 before:content-['']";
@@ -44,6 +45,7 @@ export default function TodayTimeline({
   now,
   log,
   excused,
+  excusedIds = [],
   travelling,
   showAdhkar = true,
 }: {
@@ -53,18 +55,28 @@ export default function TodayTimeline({
   now: Date;
   log: SalatLog | undefined;
   excused: boolean;
+  /** Rayhanah starts or ends today: the prayers it excuses, which are never offered as Kaza */
+  excusedIds?: PrayerId[];
   travelling: boolean;
   /** Settings → Home: the adhkār cards can be turned off. */
   showAdhkar?: boolean;
 }) {
   const { t } = useTranslation();
   const updatePrayer = useUpdatePrayer();
+  const discreet = useDiscreet();
   const statuses = Object.fromEntries(
-    TIMELINE_PRAYERS.map((id) => [id, log?.prayers[id]?.status])
+    TIMELINE_PRAYERS.map((id) => [
+      id,
+      discreet && excusedIds.includes(id)
+        ? excusedShownAs(id, salatToday(now), true, now)
+        : log?.prayers[id]?.status,
+    ])
   ) as Record<PrayerId, string | undefined>;
   const rows = buildTimeline(times, now, statuses);
   const name = (id: string) =>
     translateSalatName(id, PRAYER_META.find((p) => p.id === id)?.name ?? '', t);
+
+  const isExcused = (id: PrayerId) => excused || excusedIds.includes(id);
 
   const markDone = (row: TimelineRow) => {
     const current = log?.prayers[row.id];
@@ -79,7 +91,11 @@ export default function TodayTimeline({
       windowEnd: getPrayerEndTime(row.id, times, place).toISOString(),
     });
     const doneAfter = rows.filter(
-      (r) => r.id === row.id || r.status === 'completed' || r.status === 'kaza'
+      (r) =>
+        r.id === row.id ||
+        excusedIds.includes(r.id) ||
+        r.status === 'completed' ||
+        r.status === 'kaza'
     ).length;
     if (doneAfter >= 5) celebrateAllPrayers();
     else celebrateSmall();
@@ -103,7 +119,8 @@ export default function TodayTimeline({
   };
 
   const statusTag = (row: TimelineRow) => {
-    if (excused && row.status === 'pending') return t('home.excused');
+    if (!discreet && isExcused(row.id) && (excusedIds.includes(row.id) || row.status === 'pending'))
+      return t('home.excused');
     if (row.status === 'completed') return t('home.timelineDone', 'Done');
     if (row.status === 'kaza') return t('home.timelineKaza', 'Kaza');
     if (row.status === 'missed') return t('home.timelineMiss', 'Miss');
@@ -123,7 +140,7 @@ export default function TodayTimeline({
             status: row.status,
             times,
             now,
-            excused,
+            excused: isExcused(row.id),
             travelling,
           };
           const canMark = row.current && canMarkFromHome(rules);

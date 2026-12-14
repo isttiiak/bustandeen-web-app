@@ -425,13 +425,17 @@
           <svg aria-hidden="true" class="w-5 h-5 text-brand-pink" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
            <path d="<555:678fdcb9>" stroke-linecap="round" stroke-linejoin="round">
           "Full history"
-         <div class="flex items-center gap-2">
-          <button class="inline-flex items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-bold border border-brand-border bg-brand-surface/50 text-white/85 hover:border-brand-info/50 transition-colors">
-           <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+         <div class="flex flex-wrap items-center gap-2">
+          <button class="inline-flex items-center gap-1.5 min-h-[44px] rounded-control px-3 text-sm font-bold border border-brand-border bg-brand-surface/50 text-white/85 hover:border-brand-info/50 transition-colors disabled:opacity-50">
+           <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="<282:0c57dcd9>" stroke-linecap="round" stroke-linejoin="round">
+           "PDF report"
+          <button class="inline-flex items-center gap-1.5 min-h-[44px] rounded-control px-3 text-sm font-bold border border-brand-border bg-brand-surface/50 text-white/85 hover:border-brand-info/50 transition-colors disabled:opacity-50">
+           <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<108:fee7c9f9>" stroke-linecap="round" stroke-linejoin="round">
            "Export CSV"
-          <button class="inline-flex items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-bold border border-brand-pink/50 bg-brand-pink/10 text-brand-pink hover:bg-brand-pink/20 transition-colors">
-           <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <button class="inline-flex items-center gap-1.5 min-h-[44px] rounded-control px-3 text-sm font-bold border border-brand-pink/50 bg-brand-pink/10 text-brand-pink hover:bg-brand-pink/20 transition-colors">
+           <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<22:6e48e65f>" stroke-linecap="round" stroke-linejoin="round">
            "Log a past period"
         <div class="space-y-1.5">

@@ -425,13 +425,17 @@
           <svg aria-hidden="true" class="w-5 h-5 text-brand-pink" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
            <path d="<555:678fdcb9>" stroke-linecap="round" stroke-linejoin="round">
           "Full history"
-         <div class="flex items-center gap-2">
-          <button class="inline-flex items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-bold border border-brand-border bg-brand-surface/50 text-white/85 hover:border-brand-info/50 transition-colors">
-           <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+         <div class="flex flex-wrap items-center gap-2">
+          <button class="inline-flex items-center gap-1.5 min-h-[44px] rounded-control px-3 text-sm font-bold border border-brand-border bg-brand-surface/50 text-white/85 hover:border-brand-info/50 transition-colors disabled:opacity-50">
+           <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="<282:0c57dcd9>" stroke-linecap="round" stroke-linejoin="round">
+           "PDF report"
+          <button class="inline-flex items-center gap-1.5 min-h-[44px] rounded-control px-3 text-sm font-bold border border-brand-border bg-brand-surface/50 text-white/85 hover:border-brand-info/50 transition-colors disabled:opacity-50">
+           <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<108:fee7c9f9>" stroke-linecap="round" stroke-linejoin="round">
            "Export CSV"
-          <button class="inline-flex items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-bold border border-brand-pink/50 bg-brand-pink/10 text-brand-pink hover:bg-brand-pink/20 transition-colors">
-           <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <button class="inline-flex items-center gap-1.5 min-h-[44px] rounded-control px-3 text-sm font-bold border border-brand-pink/50 bg-brand-pink/10 text-brand-pink hover:bg-brand-pink/20 transition-colors">
+           <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<22:6e48e65f>" stroke-linecap="round" stroke-linejoin="round">
            "Log a past period"
         <div class="space-y-1.5">
@@ -583,7 +587,7 @@
        "v"
        "<version>"
  <div class="fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm grid place-items-center p-4" style="opacity: 1">
-  <div aria-label="Edit cycle" class="w-full max-w-sm rounded-card bg-brand-deep border border-brand-pink/40 shadow-elev-3 p-6 space-y-4" role="dialog" style="transform: none">
+  <div aria-label="Edit cycle" class="w-full max-w-sm rounded-card bg-brand-deep border border-brand-pink/40 shadow-elev-3 p-6 space-y-4 max-h-[90vh] overflow-y-auto" role="dialog" style="transform: none">
    <div>
     <h3 class="font-display text-white font-bold text-xl flex items-center gap-2">
      <svg aria-hidden="true" class="w-5 h-5 text-brand-pink" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -602,6 +606,25 @@
      <input class="input input-sm w-full mt-1 rounded-control bg-brand-surface/50 border-brand-border text-white" id="id6" max="2026-10-15" min="2026-09-09" type="date" value="2026-09-15" value="2026-09-15">
      <button class="mt-1.5 text-brand-pink text-[11px] underline underline-offset-2">
       "Clear the end date, this cycle is still ongoing"
+    <div class="space-y-3">
+     <div aria-label="Which time of day?" class="space-y-1.5" role="radiogroup">
+      <p class="text-white/85 text-xs font-bold">
+       "Before or after which prayer did it stop?"
+      <div class="grid grid-cols-1 gap-1.5">
+       <button aria-checked="false" class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors rounded-control py-2 px-3 text-left bg-brand-surface/50 border-brand-border text-white/75 hover:text-white hover:border-brand-pink/40" data-testid="moment-fajr" role="radio" type="button">
+        "In Fajr time (before sunrise)"
+       <button aria-checked="false" class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors rounded-control py-2 px-3 text-left bg-brand-surface/50 border-brand-border text-white/75 hover:text-white hover:border-brand-pink/40" data-testid="moment-morning" role="radio" type="button">
+        "After sunrise, before Dhuhr"
+       <button aria-checked="false" class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors rounded-control py-2 px-3 text-left bg-brand-surface/50 border-brand-border text-white/75 hover:text-white hover:border-brand-pink/40" data-testid="moment-dhuhr" role="radio" type="button">
+        "In Dhuhr time"
+       <button aria-checked="false" class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors rounded-control py-2 px-3 text-left bg-brand-surface/50 border-brand-border text-white/75 hover:text-white hover:border-brand-pink/40" data-testid="moment-asr" role="radio" type="button">
+        "In Asr time"
+       <button aria-checked="false" class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors rounded-control py-2 px-3 text-left bg-brand-surface/50 border-brand-border text-white/75 hover:text-white hover:border-brand-pink/40" data-testid="moment-maghrib" role="radio" type="button">
+        "In Maghrib time"
+       <button aria-checked="false" class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors rounded-control py-2 px-3 text-left bg-brand-surface/50 border-brand-border text-white/75 hover:text-white hover:border-brand-pink/40" data-testid="moment-isha" role="radio" type="button">
+        "In Isha time (night, until Fajr)"
+     <p class="text-white/70 text-[11px] leading-relaxed">
+      "Your answers decide which of that day’s prayers are not owed, following the school chosen in Rayhanah settings. The time you tap is not used."
    <div class="flex gap-2">
     <button class="inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-white/80 hover:text-white bg-brand-deep border border-brand-border hover:border-brand-emerald/40 shadow-elev-1 transition-colors flex-1">
      "Cancel"

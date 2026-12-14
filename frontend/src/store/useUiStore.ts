@@ -40,6 +40,8 @@ interface UiState {
    * shared device or over-the-shoulder scenario. Purely cosmetic/local; the
    * underlying data and page are unaffected once she's actually on /cycle. */
   discreetMode: boolean;
+  /** Her excused days as flowers on the prayer calendar (off: they read as full days) */
+  salatCalendarFlowers: boolean;
   /** Rayhanah body-stats display units (values are always stored metric) */
   cycleHeightUnit: 'm' | 'ft';
   cycleWeightUnit: 'kg' | 'lbs';
@@ -65,6 +67,7 @@ interface UiState {
   setZikrAudioVolume: (val: number) => void;
   setZikrPlayOnTap: (val: boolean) => void;
   setDiscreetMode: (val: boolean) => void;
+  setSalatCalendarFlowers: (val: boolean) => void;
 }
 
 export type ReduceMotionMode = 'auto' | 'on' | 'off';
@@ -97,6 +100,7 @@ type StoredPrefs = Pick<
   | 'zikrAudioVolume'
   | 'zikrPlayOnTap'
   | 'discreetMode'
+  | 'salatCalendarFlowers'
   | 'cycleHeightUnit'
   | 'cycleWeightUnit'
   | 'hideBmi'
@@ -121,6 +125,7 @@ function readStoredPrefs(): StoredPrefs {
     zikrAudioVolume: parseFloat(localStorage.getItem('bustandeen_zikr_volume') || '0.7'),
     zikrPlayOnTap: localStorage.getItem('bustandeen_zikr_play_on_tap') === '1',
     discreetMode: localStorage.getItem('bustandeen_discreet_mode') === '1',
+    salatCalendarFlowers: localStorage.getItem('bustandeen_salat_calendar_flowers') === '1',
     cycleHeightUnit: localStorage.getItem('bustandeen_cycle_height_unit') === 'ft' ? 'ft' : 'm',
     cycleWeightUnit: localStorage.getItem('bustandeen_cycle_weight_unit') === 'lbs' ? 'lbs' : 'kg',
     hideBmi: localStorage.getItem('bustandeen_hide_bmi') === '1',
@@ -231,5 +236,10 @@ export const useUiStore = create<UiState>((set) => ({
   setDiscreetMode: (val) => {
     localStorage.setItem('bustandeen_discreet_mode', val ? '1' : '0');
     set({ discreetMode: !!val });
+  },
+
+  setSalatCalendarFlowers: (val) => {
+    localStorage.setItem('bustandeen_salat_calendar_flowers', val ? '1' : '0');
+    set({ salatCalendarFlowers: !!val });
   },
 }));

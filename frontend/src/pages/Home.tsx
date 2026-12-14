@@ -35,6 +35,7 @@ export default function Home() {
     sadaqahVirtueDay,
     prayerWidgetData,
     cycleActive,
+    salatExcused,
     discreetMode,
     isFridayToday,
     fridayHour,
@@ -98,7 +99,8 @@ export default function Home() {
                 place={prayerWidgetData.place}
                 now={prayerNow}
                 log={salatLog}
-                excused={!!cycleActive}
+                excused={salatExcused.whole}
+                excusedIds={salatExcused.prayers}
                 travelling={!!musafir}
                 showAdhkar={homeAdhkar}
               />

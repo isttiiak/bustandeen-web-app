@@ -20,6 +20,20 @@ export const getSummary = async (
   }
 };
 
+export const getHistory = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const history = await cycleService.getHistory(req.user.uid, dayOrToday(req.query.today));
+    res.set('Cache-Control', 'no-store');
+    res.json({ ok: true, ...history });
+  } catch (err) {
+    next(err);
+  }
+};
+
 export const startCycle = async (
   req: Request,
   res: Response,
@@ -158,8 +172,15 @@ export const upsertDay = async (req: Request, res: Response, next: NextFunction)
 export const editLog = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const logId = typeof req.params.logId === 'string' ? req.params.logId : '';
-    const { startDate, endDate } = req.body as { startDate?: string; endDate?: string | null };
-    const result = await cycleService.editCycleLog(req.user.uid, logId, { startDate, endDate });
+    const { startDate, endDate, startMark, endMark } = req.body as Parameters<
+      typeof cycleService.editCycleLog
+    >[2];
+    const result = await cycleService.editCycleLog(req.user.uid, logId, {
+      startDate,
+      endDate,
+      startMark,
+      endMark,
+    });
     if (!result.ok) {
       res.status(400).json({ ok: false, error: result.error });
       return;

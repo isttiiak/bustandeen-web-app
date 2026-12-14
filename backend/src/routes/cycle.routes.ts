@@ -24,6 +24,9 @@ const noBody = idempotent({ storeBody: false });
 // GET /api/cycle/summary?today= — status + prediction + recent logs
 router.get('/summary', requireAuth, cycleController.getSummary);
 
+// GET /api/cycle/history?today= — every episode and note, for the report she downloads
+router.get('/history', requireAuth, cycleController.getHistory);
+
 // POST /api/cycle/start — begin a hayd/nifas episode
 router.post('/start', requireAuth, validate(startCycleSchema), noBody, cycleController.startCycle);
 

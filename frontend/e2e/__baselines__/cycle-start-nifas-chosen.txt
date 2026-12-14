@@ -480,7 +480,7 @@
        "v"
        "<version>"
  <div class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm grid place-items-center p-4" style="opacity: 1">
-  <div aria-label="Log the start" class="w-full max-w-sm rounded-card bg-brand-deep border shadow-elev-3 p-6 space-y-4 border-brand-pink/40" role="dialog" style="transform: none">
+  <div aria-label="Log the start" class="w-full max-w-sm rounded-card bg-brand-deep border shadow-elev-3 p-6 space-y-4 border-brand-pink/40 max-h-[90vh] overflow-y-auto" role="dialog" style="transform: none">
    <h3 class="font-display text-white font-bold text-xl flex items-center gap-2">
     <svg aria-hidden="true" class="w-6 h-6 text-brand-pink" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
      <circle cx="12.00" cy="7.80" r="3">
@@ -490,10 +490,18 @@
      <circle cx="8.01" cy="10.70" r="3">
      <circle cx="12" cy="12" r="1.6">
     "Log the start"
-   <div>
-    <label class="text-white/75 text-xs font-bold" for="id5">
-     "Start date"
-    <input class="input input-bordered w-full mt-1 rounded-control bg-brand-surface/50 border-brand-border text-white" id="id5" max="2026-10-15" type="date" value="2026-10-15" value="2026-10-15">
+   <div class="space-y-2">
+    <div aria-label="Which day did it start?" class="flex flex-wrap gap-2" role="group">
+     <button aria-pressed="true" class="flex-auto justify-center whitespace-nowrap min-h-[44px] inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors bg-brand-pink/15 border-brand-pink/60 text-brand-pink disabled:opacity-40" type="button">
+      "Today, 15 Oct"
+     <button aria-pressed="false" class="flex-auto justify-center whitespace-nowrap min-h-[44px] inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors bg-brand-surface/50 border-brand-border text-white/75 hover:text-white hover:border-brand-pink/40 disabled:opacity-40" type="button">
+      "Yesterday, 14 Oct"
+     <button aria-pressed="false" class="flex-auto justify-center whitespace-nowrap min-h-[44px] inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors bg-brand-surface/50 border-brand-border text-white/75 hover:text-white hover:border-brand-pink/40 disabled:opacity-40" type="button">
+      "13 Oct"
+    <div>
+     <label class="text-white/75 text-xs font-bold" for="id5">
+      "Start date"
+     <input class="input input-bordered w-full mt-1 rounded-control bg-brand-surface/50 border-brand-border text-white" id="id5" max="2026-10-15" type="date" value="2026-10-15" value="2026-10-15">
    <div class="flex gap-2">
     <button aria-pressed="false" class="flex-1 justify-center inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors rounded-control py-2 bg-brand-surface/50 border-brand-border text-white/75 hover:text-white hover:border-brand-pink/40">
      "Period (hayd)"
