@@ -1,8 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { addDaysYmd } from '@bustandeen/core';
+import { formatDayMonth } from '../../utils/localeDate.js';
 import { CHIP, CHIP_IDLE, CHIP_PINK } from './rayhanahShared.js';
 
-/** The last three days as one tap each (most often it is one of them), and any earlier date. */
+/** The last three days as one tap each (most often it is one of them), and any earlier date,
+ * which then shows as a chosen pill of its own. */
 export default function CycleDayPicker({
   id,
   label,
@@ -21,21 +23,32 @@ export default function CycleDayPicker({
   onChange: (date: string) => void;
 }) {
   const { t } = useTranslation();
+  const yesterday = addDaysYmd(today, -1);
   const days = [
-    { date: today, name: t('rayhanah.endToday', 'Today') },
-    { date: addDaysYmd(today, -1), name: t('rayhanah.endYesterday', 'Yesterday') },
-    { date: addDaysYmd(today, -2), name: t('rayhanah.endDayBefore', 'Day before yesterday') },
+    { date: today, name: `${t('rayhanah.endToday', 'Today')}, ${formatDayMonth(today)}` },
+    {
+      date: yesterday,
+      name: `${t('rayhanah.endYesterday', 'Yesterday')}, ${formatDayMonth(yesterday)}`,
+    },
   ];
+  const dayBefore = addDaysYmd(today, -2);
+  days.push({ date: dayBefore, name: formatDayMonth(dayBefore) });
+  if (value && !days.some((d) => d.date === value)) {
+    days.push({
+      date: value,
+      name: formatDayMonth(value, value.slice(0, 4) !== today.slice(0, 4)),
+    });
+  }
   return (
     <div className="space-y-2">
-      <div className="flex gap-2" role="group" aria-label={label}>
+      <div className="flex flex-wrap gap-2" role="group" aria-label={label}>
         {days.map((d) => (
           <button
             key={d.date}
             type="button"
             aria-pressed={value === d.date}
             disabled={!!min && d.date < min}
-            className={`flex-1 justify-center text-center leading-tight ${CHIP} rounded-control py-2 ${value === d.date ? CHIP_PINK : CHIP_IDLE} disabled:opacity-40`}
+            className={`flex-auto justify-center whitespace-nowrap min-h-[44px] ${CHIP} ${value === d.date ? CHIP_PINK : CHIP_IDLE} disabled:opacity-40`}
             onClick={() => onChange(d.date)}
           >
             {d.name}

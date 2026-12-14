@@ -1,5 +1,14 @@
 import type { CycleSummary } from '../hooks/useCycle.js';
 
+type CycleLogDates = Pick<CycleSummary['logs'][number], 'type' | 'startDate' | 'endDate'>;
+type CycleDayNotes = Pick<CycleSummary['days'][number], 'date' | 'flow' | 'symptoms' | 'moods'>;
+
+/** Every episode and note she logged (/api/cycle/history); the summary has only the recent ones. */
+export interface CycleHistory {
+  logs: CycleLogDates[];
+  days: CycleDayNotes[];
+}
+
 // Rayhanah privacy rule: these numbers are computed on the device from the
 // user's own cycle data; nothing here is sent to an AI or shown to friends.
 
@@ -27,7 +36,7 @@ export const SYMPTOM_LABEL: Record<string, string> = {
 };
 
 /** The analytics page's statistics: gaps, lengths, predictions, PMS pattern, trend, alerts. */
-export function computeCycleStats(summary: CycleSummary | undefined, today: string) {
+export function computeCycleStats(summary: CycleHistory | undefined, today: string) {
   const hayd = (summary?.logs ?? [])
     .filter((l) => l.type === 'hayd')
     .sort((a, b) => a.startDate.localeCompare(b.startDate));

@@ -20,6 +20,20 @@ export const getSummary = async (
   }
 };
 
+export const getHistory = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const history = await cycleService.getHistory(req.user.uid, dayOrToday(req.query.today));
+    res.set('Cache-Control', 'no-store');
+    res.json({ ok: true, ...history });
+  } catch (err) {
+    next(err);
+  }
+};
+
 export const startCycle = async (
   req: Request,
   res: Response,

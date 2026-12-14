@@ -1046,6 +1046,10 @@ export function getDemoResponse(
   if (url.includes('/api/quran/history')) return buildQuranHistory();
   if (url.includes('/api/cycle/active')) return { ok: true, active: null };
   if (url.includes('/api/cycle/summary')) return buildCycleSummary();
+  if (url.includes('/api/cycle/history')) {
+    const { logs, days } = buildCycleSummary();
+    return { ok: true, logs, days };
+  }
   if (url.includes('/api/social/summary')) return buildSocialSummary(gender);
   if (url.includes('/api/social/alltime')) {
     // A believable year: each full-detail person's today score, ~5 months over

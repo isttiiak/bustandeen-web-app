@@ -467,6 +467,12 @@ export const GUIDES: Guide[] = [
             ],
           },
           {
+            heading: 'A report for your doctor',
+            paragraphs: [
+              'In Rayhanah Analytics, under Full history, you can make a PDF of your cycles. Choose how many cycles and what it includes, look at the preview, then download it. It is made on your device and not sent anywhere.',
+            ],
+          },
+          {
             heading: 'Private by design',
             paragraphs: [
               'Your entries are encrypted, never shared with friends and never sent to any AI. They need your own account; nothing is entered or kept for a guest.',
@@ -484,6 +490,12 @@ export const GUIDES: Guide[] = [
             heading: 'আপনার দিন, আপনার ইবাদত',
             paragraphs: [
               'রায়হানাহ আপনার চক্রকে ইবাদতের পাশেই রাখে। আপনার দিনগুলোতে নামায মাফ, তাই কোনো কাযা যোগ হয় না, আর রমজানের যে দিনগুলোতে রোজা রাখতে পারেননি সেগুলো কাযা রোজার হিসাবে যায়। এই দিনগুলোতে আপনার ধারাবাহিকতা ভাঙে না, আবার কিছু যোগও হয় না।',
+            ],
+          },
+          {
+            heading: 'ডাক্তারের জন্য রিপোর্ট',
+            paragraphs: [
+              'রায়হানাহ বিশ্লেষণের সম্পূর্ণ ইতিহাস অংশে আপনার চক্রের একটি PDF তৈরি করতে পারেন। কতগুলো চক্র ও কী কী থাকবে তা বেছে নিন, প্রিভিউ দেখুন, তারপর ডাউনলোড করুন। এটি আপনার ডিভাইসেই তৈরি হয়, কোথাও পাঠানো হয় না।',
             ],
           },
           {

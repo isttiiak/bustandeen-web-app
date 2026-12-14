@@ -27,6 +27,17 @@ export function formatLocaleNumber(n: number, options?: Intl.NumberFormatOptions
   return n.toLocaleString(INTL_LOCALE[lang] ?? 'en-US', options);
 }
 
+/** A YYYY-MM-DD day as "14 Dec", or "14 Dec 2026", day first in every language. */
+export function formatDayMonth(day: string, withYear = false): string {
+  const d = new Date(`${day}T12:00:00`);
+  const parts = [
+    formatLocaleNumber(d.getDate()),
+    formatLocaleDate(d, { month: 'short' }),
+    ...(withYear ? [formatLocaleNumber(d.getFullYear(), { useGrouping: false })] : []),
+  ];
+  return parts.join(' ');
+}
+
 /** A YYYY-MM-DD day as "8 Oct 2026" in the app language (U7 fresh-start labels). */
 export function formatDayLabel(day: string): string {
   return formatLocaleDate(new Date(`${day}T12:00:00`), {

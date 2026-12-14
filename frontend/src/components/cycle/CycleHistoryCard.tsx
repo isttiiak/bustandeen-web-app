@@ -1,7 +1,10 @@
+import { lazy, Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import toast from 'react-hot-toast';
 import {
   ArrowDownTrayIcon,
   CalendarDaysIcon,
+  DocumentTextIcon,
   HeartIcon,
   PencilSquareIcon,
   PlusIcon,
@@ -9,13 +12,21 @@ import {
 } from '@heroicons/react/24/outline';
 import { FlowerIcon } from '../icons/IslamicIcons.js';
 import { CARD, SECTION_TITLE } from '../bustanStyles.js';
-import type { CycleSummary } from '../../hooks/useCycle.js';
+import { useFetchCycleHistory, type CycleSummary } from '../../hooks/useCycle.js';
+import { useDiscreet } from '../../hooks/useDiscreet.js';
+import { buildCycleCsv } from '../../utils/cycleReport.js';
+import { downloadBlob } from '../../utils/pdfFile.js';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { daysBetween } from '../../utils/cycleStats.js';
 import type { CycleEditTarget } from '../CycleEditModal.js';
 import { FOOT, fmtFull } from './cycleAnalyticsParts.js';
 
-/** Full history: every logged cycle, edit and delete, "log a past period" and the CSV export. */
+const CycleReportDialog = lazy(() => import('./CycleReportDialog.js'));
+
+const EXPORT_BTN =
+  'inline-flex items-center gap-1.5 min-h-[44px] rounded-control px-3 text-sm font-bold border border-brand-border bg-brand-surface/50 text-white/85 hover:border-brand-info/50 transition-colors disabled:opacity-50';
+
+/** Full history: every logged cycle, edit and delete, "log a past period", the PDF report and the CSV export. */
 export function CycleHistoryCard({
   summary,
   today,
@@ -37,46 +48,24 @@ export function CycleHistoryCard({
 }) {
   const { t } = useTranslation();
 
-  const exportCsv = () => {
-    const logs = summary?.logs ?? [];
-    const days = summary?.days ?? [];
-    const lines = ['Type,Start Date,End Date,Duration (days),Flow,Symptoms,Moods'];
-    for (const l of logs) {
-      const dur = l.endDate ? daysBetween(l.startDate, l.endDate) + 1 : 'ongoing';
-      const periodDays = days.filter(
-        (d) => d.date >= l.startDate && d.date <= (l.endDate ?? today)
-      );
-      if (periodDays.length > 0) {
-        for (const d of periodDays) {
-          lines.push(
-            [
-              l.type,
-              d.date,
-              l.endDate ?? '',
-              String(dur),
-              d.flow ?? '',
-              d.symptoms.join('; '),
-              (d.moods ?? []).join('; '),
-            ]
-              .map((v) => `"${v}"`)
-              .join(',')
-          );
-        }
-      } else {
-        lines.push(
-          [l.type, l.startDate, l.endDate ?? '', String(dur), '', '', '']
-            .map((v) => `"${v}"`)
-            .join(',')
-        );
-      }
+  const discreet = useDiscreet();
+  const fetchHistory = useFetchCycleHistory();
+  const [reportOpen, setReportOpen] = useState(false);
+  const [exporting, setExporting] = useState(false);
+
+  const exportCsv = async () => {
+    setExporting(true);
+    try {
+      const csv = buildCycleCsv(await fetchHistory(today), today);
+      const name = discreet ? 'wellness-export' : 'rayhanah-cycle-export';
+      downloadBlob(new Blob([csv], { type: 'text/csv;charset=utf-8;' }), `${name}-${today}.csv`);
+    } catch {
+      toast.error(t('cycleReport.loadFailed', 'Your history could not be loaded.'), {
+        id: 'cycle-csv',
+      });
+    } finally {
+      setExporting(false);
     }
-    const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `rayhanah-cycle-export-${today}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
   };
 
   return (
@@ -86,18 +75,21 @@ export function CycleHistoryCard({
           <CalendarDaysIcon className="w-5 h-5 text-brand-pink" />
           {t('cycleAnalytics.fullHistoryTitle', 'Full history')}
         </h2>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {(summary?.logs ?? []).length > 0 && (
-            <button
-              className="inline-flex items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-bold border border-brand-border bg-brand-surface/50 text-white/85 hover:border-brand-info/50 transition-colors"
-              onClick={exportCsv}
-            >
-              <ArrowDownTrayIcon className="w-3.5 h-3.5" />
-              {t('cycleAnalytics.exportCsv', 'Export CSV')}
-            </button>
+            <>
+              <button className={EXPORT_BTN} onClick={() => setReportOpen(true)}>
+                <DocumentTextIcon className="w-4 h-4" aria-hidden="true" />
+                {t('cycleReport.dialogTitle', 'PDF report')}
+              </button>
+              <button className={EXPORT_BTN} disabled={exporting} onClick={() => void exportCsv()}>
+                <ArrowDownTrayIcon className="w-4 h-4" aria-hidden="true" />
+                {t('cycleAnalytics.exportCsv', 'Export CSV')}
+              </button>
+            </>
           )}
           <button
-            className="inline-flex items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-bold border border-brand-pink/50 bg-brand-pink/10 text-brand-pink hover:bg-brand-pink/20 transition-colors"
+            className="inline-flex items-center gap-1.5 min-h-[44px] rounded-control px-3 text-sm font-bold border border-brand-pink/50 bg-brand-pink/10 text-brand-pink hover:bg-brand-pink/20 transition-colors"
             onClick={() => {
               setPastStart('');
               setPastEnd('');
@@ -105,7 +97,7 @@ export function CycleHistoryCard({
               setPastOpen(true);
             }}
           >
-            <PlusIcon className="w-3.5 h-3.5" />
+            <PlusIcon className="w-4 h-4" aria-hidden="true" />
             {t('cycleAnalytics.logPastPeriod', 'Log a past period')}
           </button>
         </div>
@@ -176,6 +168,15 @@ export function CycleHistoryCard({
           'Estimates only. They help you prepare; they never define you. If bleeding patterns worry you, speak to a doctor; for the fiqh of unusual bleeding see the istiḥāḍa note on the Cycle page.'
         )}
       </p>
+      {reportOpen && (
+        <Suspense fallback={null}>
+          <CycleReportDialog
+            today={today}
+            pregnant={!!summary?.pregnancy?.active}
+            onClose={() => setReportOpen(false)}
+          />
+        </Suspense>
+      )}
     </section>
   );
 }

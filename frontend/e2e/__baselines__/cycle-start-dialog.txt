@@ -491,13 +491,13 @@
      <circle cx="12" cy="12" r="1.6">
     "Log the start"
    <div class="space-y-2">
-    <div aria-label="Which day did it start?" class="flex gap-2" role="group">
-     <button aria-pressed="true" class="flex-1 justify-center text-center leading-tight inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors rounded-control py-2 bg-brand-pink/15 border-brand-pink/60 text-brand-pink disabled:opacity-40" type="button">
-      "Today"
-     <button aria-pressed="false" class="flex-1 justify-center text-center leading-tight inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors rounded-control py-2 bg-brand-surface/50 border-brand-border text-white/75 hover:text-white hover:border-brand-pink/40 disabled:opacity-40" type="button">
-      "Yesterday"
-     <button aria-pressed="false" class="flex-1 justify-center text-center leading-tight inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors rounded-control py-2 bg-brand-surface/50 border-brand-border text-white/75 hover:text-white hover:border-brand-pink/40 disabled:opacity-40" type="button">
-      "Day before yesterday"
+    <div aria-label="Which day did it start?" class="flex flex-wrap gap-2" role="group">
+     <button aria-pressed="true" class="flex-auto justify-center whitespace-nowrap min-h-[44px] inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors bg-brand-pink/15 border-brand-pink/60 text-brand-pink disabled:opacity-40" type="button">
+      "Today, 15 Oct"
+     <button aria-pressed="false" class="flex-auto justify-center whitespace-nowrap min-h-[44px] inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors bg-brand-surface/50 border-brand-border text-white/75 hover:text-white hover:border-brand-pink/40 disabled:opacity-40" type="button">
+      "Yesterday, 14 Oct"
+     <button aria-pressed="false" class="flex-auto justify-center whitespace-nowrap min-h-[44px] inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors bg-brand-surface/50 border-brand-border text-white/75 hover:text-white hover:border-brand-pink/40 disabled:opacity-40" type="button">
+      "13 Oct"
     <div>
      <label class="text-white/75 text-xs font-bold" for="id5">
       "Start date"

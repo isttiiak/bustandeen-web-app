@@ -257,6 +257,38 @@ export async function getSummary(userId: string, today: string): Promise<CycleSu
   };
 }
 
+export interface CycleHistory {
+  logs: Array<{ type: 'hayd' | 'nifas'; startDate: string; endDate: string | null }>;
+  days: Array<{ date: string; flow: string | null; symptoms: string[]; moods: string[] }>;
+}
+
+/** Everything she logged, oldest first, for the report and the CSV she makes on her own device.
+ * The summary holds only the last 24 episodes and 60 days of notes, so a "full" export built
+ * from it would leave the rest out. No prayer, school or garden data: a doctor may read it. */
+export async function getHistory(userId: string, today: string): Promise<CycleHistory> {
+  const [logs, days] = await Promise.all([
+    CycleLog.find({ userId }).sort({ startDate: 1 }).select('type startDate endDate').lean(),
+    CycleDay.find({ userId, date: { $lte: today } })
+      .sort({ date: 1 })
+      .select('date enc')
+      .lean(),
+  ]);
+  return {
+    logs: logs.map((l) => ({ type: l.type, startDate: l.startDate, endDate: l.endDate })),
+    days: days.flatMap((d) => {
+      const note = decryptJsonForDisplay<ICycleDayContent>(
+        d.enc,
+        fieldContexts.cycleDay(userId, d.date)
+      );
+      if (!note) return [];
+      const { flow = null, symptoms = [], moods = [] } = note;
+      return flow || symptoms.length || moods.length
+        ? [{ date: d.date, flow, symptoms, moods }]
+        : [];
+    }),
+  };
+}
+
 export interface CycleDayResult extends ICycleDayContent {
   date: string;
 }

@@ -6,6 +6,7 @@ import { OfflineQueuedError, sendOrQueue } from '../utils/syncOutbox.js';
 import { useAuthStore } from '../store/useAuthStore.js';
 import { refreshAfterCycleChange } from './useExcusedDays.js';
 import { salatToday } from '../utils/salatDay.js';
+import type { CycleHistory } from '../utils/cycleStats.js';
 
 /** Where in the day it happened: in a prayer's time, or after sunrise and before Dhuhr. */
 export type MomentSlot = 'fajr' | 'morning' | 'dhuhr' | 'asr' | 'maghrib' | 'isha';
@@ -95,6 +96,27 @@ export function useCycleSummary(enabled = true) {
     enabled: !!user && isFemale && enabled,
     staleTime: 60_000,
   });
+}
+
+/** Everything she logged, for the report and the CSV. Its key starts with 'cycle', so it is
+ * never saved on the device (persistPolicy.ts), and it is dropped once the dialog closes. */
+const cycleHistoryQuery = (today: string) => ({
+  queryKey: ['cycle', 'history', today],
+  queryFn: async () => {
+    const { data } = await api.get<CycleHistory & { ok: boolean }>(
+      `/api/cycle/history?today=${today}`
+    );
+    return data;
+  },
+  gcTime: 0,
+});
+
+export const useCycleHistory = (today: string) => useQuery(cycleHistoryQuery(today));
+
+/** The same, once, for a button. */
+export function useFetchCycleHistory() {
+  const qc = useQueryClient();
+  return (today: string) => qc.fetchQuery(cycleHistoryQuery(today));
 }
 
 /** Just the active state. Whether a DATE is excused is useExcusedDays.ts: past episodes count too. */
