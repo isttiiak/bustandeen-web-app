@@ -12,7 +12,7 @@ import SalatLog, {
   JamKind,
 } from '../models/SalatLog.js';
 import * as salatDebtService from './salatDebt.service.js';
-import { getExcusedDaySet, getPartialExcusedMap } from './cycle.service.js';
+import { getExcusedDaySet, getExcusedPrayersByDay, getPartialExcusedMap } from './cycle.service.js';
 import { inTransaction, runInTransactionRetryingDuplicates } from '../utils/transaction.js';
 
 export function todayDateString(): string {
@@ -330,6 +330,56 @@ export interface SalatAnalyticsResult {
   missedReasons: Record<string, number>;
 }
 
+/** Days read at a time while following a streak back. */
+const STREAK_CHUNK_DAYS = 120;
+
+/**
+ * The streaks running on `today`: days with every prayer done (`all`), and each prayer on
+ * its own. Read backwards in chunks, only as far as a streak is still alive.
+ *
+ * What Rayhanah excuses is neither done nor missed: a whole excused day, and for one
+ * prayer's streak a day that excuses that prayer, is stepped over. It keeps the streak
+ * alive and adds nothing to it. On a start or end day the prayers still owed decide.
+ */
+async function getRunningStreaks(
+  userId: string,
+  today: string,
+  /** From this day on a day may still be unfinished without ending the streak. */
+  openFrom: string,
+  trackedFrom: string
+): Promise<Record<'all' | PrayerId, number>> {
+  const count = { all: 0, fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 };
+  const alive = new Set(['all', ...PRAYER_IDS] as const);
+  const floor = trackedFrom < today ? trackedFrom : today;
+  let end = today;
+  while (alive.size > 0 && end >= floor) {
+    const chunkStart = shiftDateStr(end, -(STREAK_CHUNK_DAYS - 1));
+    const start = chunkStart > floor ? chunkStart : floor;
+    const [logs, excusedBy] = await Promise.all([
+      SalatLog.find({ userId, date: { $gte: start, $lte: String(end) } })
+        .select('date prayers')
+        .lean(),
+      getExcusedPrayersByDay(userId, start, end),
+    ]);
+    const byDate = new Map(logs.map((l) => [l.date, l]));
+    for (let day = end; day >= start && alive.size > 0; day = shiftDateStr(day, -1)) {
+      const owed = PRAYER_IDS.filter((pid) => !excusedBy.get(day)?.has(pid));
+      const isDone = (pid: PrayerId): boolean => {
+        const s = byDate.get(day)?.prayers?.[pid]?.status;
+        return s === 'completed' || s === 'kaza';
+      };
+      for (const key of alive) {
+        const mine = key === 'all' ? owed : owed.filter((pid) => pid === key);
+        if (mine.length === 0) continue; // excused: stepped over
+        if (mine.every(isDone)) count[key]++;
+        else if (count[key] > 0 || day < openFrom) alive.delete(key);
+      }
+    }
+    end = shiftDateStr(start, -1);
+  }
+  return count;
+}
+
 export async function getSalatAnalytics(
   userId: string,
   days: number,
@@ -548,55 +598,35 @@ export async function getSalatAnalytics(
     if (runStreak > bestStreak) bestStreak = runStreak;
   }
 
-  let currentStreak = 0;
-  // Only a day still in progress may be unfinished without ending the streak.
-  const streakStart = (done: (date: string) => boolean): string => {
-    let from = today;
-    while (from >= openFrom && !excused.has(from) && !done(from)) from = shiftDateStr(from, -1);
-    return from;
-  };
-  let cursor = streakStart(isAllDone);
-  while (cursor >= statsCutoff) {
-    if (excused.has(cursor)) {
-      cursor = shiftDateStr(cursor, -1);
-      continue;
-    }
-    if (!isAllDone(cursor)) break;
-    currentStreak++;
-    cursor = shiftDateStr(cursor, -1);
-  }
-
-  // Per-prayer streaks — same best/current-run logic as the all-5 streak
-  // above, but for one prayer at a time (e.g. "42-day Fajr streak").
+  // Per-prayer best runs: the same, for one prayer at a time (e.g. "42-day Fajr streak"). A
+  // prayer excused that day neither breaks nor extends its run.
   const isPrayerDone = (pid: PrayerId, date: string): boolean => {
-    if (excusedHere(date, pid)) return true;
-    const log = logMap.get(date);
-    if (!log) return false;
-    const s = log.prayers[pid]?.status;
+    const s = logMap.get(date)?.prayers[pid]?.status;
     return s === 'completed' || s === 'kaza';
   };
   for (const pid of PRAYER_IDS) {
-    let pBest = 0;
-    let pRun = 0;
+    let run = 0;
     for (let i = 0; i < effectiveDays; i++) {
       const date = shiftDateStr(statsCutoff, i);
-      if (excused.has(date)) continue;
-      pRun = isPrayerDone(pid, date) ? pRun + 1 : 0;
-      if (pRun > pBest) pBest = pRun;
+      if (excused.has(date) || excusedHere(date, pid)) continue;
+      run = isPrayerDone(pid, date) ? run + 1 : 0;
+      if (run > perPrayer[pid].bestStreak) perPrayer[pid].bestStreak = run;
     }
-    let pCurrent = 0;
-    let pCursor = streakStart((date) => isPrayerDone(pid, date));
-    while (pCursor >= statsCutoff) {
-      if (excused.has(pCursor)) {
-        pCursor = shiftDateStr(pCursor, -1);
-        continue;
-      }
-      if (!isPrayerDone(pid, pCursor)) break;
-      pCurrent++;
-      pCursor = shiftDateStr(pCursor, -1);
-    }
-    perPrayer[pid].currentStreak = pCurrent;
-    perPrayer[pid].bestStreak = pBest;
+  }
+
+  // The running streaks are not cut at the window: "this month" read 1 on the day after a
+  // period that began the month, however long the streak before it was. They go back to the
+  // first tracked day (or the last fresh start). A best run is never below the running one.
+  const trackedFrom = [resetDate, trackingStart].reduce<string | undefined>(
+    (max, d) => (d && (!max || d > max) ? d : max),
+    undefined
+  );
+  const running = await getRunningStreaks(userId, today, openFrom, trackedFrom ?? statsCutoff);
+  const currentStreak = running.all;
+  bestStreak = Math.max(bestStreak, currentStreak);
+  for (const pid of PRAYER_IDS) {
+    perPrayer[pid].currentStreak = running[pid];
+    perPrayer[pid].bestStreak = Math.max(perPrayer[pid].bestStreak, running[pid]);
   }
 
   // Weekly mosque attendance trend — 7-day buckets ending "today", oldest

@@ -454,7 +454,7 @@ export const GUIDES: Guide[] = [
     slug: 'rayhanah',
     icon: 'leaf',
     appPath: '/cycle',
-    updated: '2026-10-14',
+    updated: '2026-12-14',
     text: {
       en: {
         title: 'Rayhanah',
@@ -463,14 +463,14 @@ export const GUIDES: Guide[] = [
           {
             heading: 'Your days, your worship',
             paragraphs: [
-              'Rayhanah keeps your cycle next to your worship. On your days salat is excused, so no kaza is added, and Ramadan days you could not fast go to your make-up count.',
+              'Rayhanah keeps your cycle next to your worship. On your days salat is excused, so no kaza is added, and Ramadan days you could not fast go to your make-up count. These days keep your streaks alive without adding to them.',
             ],
           },
           {
             heading: 'Private by design',
             paragraphs: [
               'Your entries are encrypted, never shared with friends and never sent to any AI. They need your own account; nothing is entered or kept for a guest.',
-              'Discreet mode hides the Rayhanah and cycle-day wording from the home screen and menu (it says Wellness instead), for a shared phone.',
+              'Discreet mode hides the Rayhanah and cycle-day wording from the home screen and menu (it says Wellness instead), and shows excused prayers as a plain dash, for a shared phone.',
             ],
           },
         ],
@@ -483,14 +483,14 @@ export const GUIDES: Guide[] = [
           {
             heading: 'আপনার দিন, আপনার ইবাদত',
             paragraphs: [
-              'রায়হানাহ আপনার চক্রকে ইবাদতের পাশেই রাখে। আপনার দিনগুলোতে নামায মাফ, তাই কোনো কাযা যোগ হয় না, আর রমজানের যে দিনগুলোতে রোজা রাখতে পারেননি সেগুলো কাযা রোজার হিসাবে যায়।',
+              'রায়হানাহ আপনার চক্রকে ইবাদতের পাশেই রাখে। আপনার দিনগুলোতে নামায মাফ, তাই কোনো কাযা যোগ হয় না, আর রমজানের যে দিনগুলোতে রোজা রাখতে পারেননি সেগুলো কাযা রোজার হিসাবে যায়। এই দিনগুলোতে আপনার ধারাবাহিকতা ভাঙে না, আবার কিছু যোগও হয় না।',
             ],
           },
           {
             heading: 'গোপনীয়তাই এর ভিত্তি',
             paragraphs: [
               'আপনার তথ্য এনক্রিপ্ট করা থাকে, কখনো বন্ধুদের সাথে শেয়ার হয় না, আর কোনো AI-তে পাঠানো হয় না। এর জন্য আপনার নিজের অ্যাকাউন্ট লাগে; অতিথির জন্য কিছু লেখা বা রাখা হয় না।',
-              'গোপন মোড হোম স্ক্রিন ও মেনু থেকে রায়হানাহ ও চক্রের দিনের লেখা লুকিয়ে রাখে (সেখানে ওয়েলনেস লেখা থাকে), শেয়ার করা ফোনের জন্য।',
+              'গোপন মোড হোম স্ক্রিন ও মেনু থেকে রায়হানাহ ও চক্রের দিনের লেখা লুকিয়ে রাখে (সেখানে ওয়েলনেস লেখা থাকে), আর অব্যাহতির নামাজ শুধু একটি সাধারণ দাগ হিসেবে দেখায়, শেয়ার করা ফোনের জন্য।',
             ],
           },
         ],

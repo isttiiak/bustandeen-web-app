@@ -1,7 +1,9 @@
 import { useTranslation } from 'react-i18next';
+import { useExcusedLook } from '../../hooks/useExcusedLook.js';
 import { m as motion } from 'framer-motion';
 import { ArrowPathIcon, InformationCircleIcon } from '@heroicons/react/24/outline';
 import { CARD, SECTION_TITLE, TILE } from '../bustanStyles.js';
+import { useExcusedDates } from '../../hooks/useExcusedDays.js';
 import type { SalatAnalytics, useSalatDebt } from '../../hooks/useSalatLog.js';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { ALL_TIME_DAYS } from './useSalatAnalyticsPage.js';
@@ -18,11 +20,30 @@ export function SalatAnalyticsSummary({
   debt: ReturnType<typeof useSalatDebt>['data'];
 }) {
   const { t } = useTranslation();
+  const look = useExcusedLook();
   const isSister = useAuthStore((s) => s.user?.gender === 'female');
+  const { whole } = useExcusedDates();
+  // Excused days of the window: the server leaves them out of every number. The window is the
+  // last `periodDays` cells of the calendar (a longer one than the calendar: the whole calendar).
+  const excusedCount = data.calendarData
+    .slice(-data.periodDays)
+    .filter((c) => whole.has(c.date)).length;
   return (
     <>
+      {excusedCount > 0 && (
+        <div className={`flex items-center gap-3 px-4 py-3 rounded-control ${look.panel}`}>
+          <look.Icon className={`w-5 h-5 shrink-0 ${look.text}`} aria-hidden="true" />
+          <p className="text-sm text-white/70">
+            {t('salatAnalytics.excusedDaysNote', {
+              days: formatLocaleNumber(excusedCount),
+              defaultValue:
+                'Excused days left out: {{days}}. They are not missed, nothing is owed for them, and your streak carries on after them.',
+            })}
+          </p>
+        </div>
+      )}
       {/* Period note — shown when tracking start or a reset shortened the window (not for "All time", which is expected to) */}
-      {data.totalDays < data.periodDays && days !== ALL_TIME_DAYS && (
+      {data.totalDays + excusedCount < data.periodDays && days !== ALL_TIME_DAYS && (
         <div className="flex items-center gap-3 px-4 py-3 rounded-control bg-brand-emerald/10 border border-brand-emerald/20">
           <ArrowPathIcon className="w-5 h-5 shrink-0 text-brand-emerald" aria-hidden="true" />
           <p className="text-sm text-white/70">
@@ -41,7 +62,9 @@ export function SalatAnalyticsSummary({
         {[
           {
             label: t('salatAnalytics.completion'),
-            value: `${formatLocaleNumber(data.completionRate)}%`,
+            // No prayer was due in the window (all of it excused): no rate, not 0%
+            value:
+              data.totalPossiblePrayers > 0 ? `${formatLocaleNumber(data.completionRate)}%` : '-',
             accent: 'text-brand-emerald',
           },
           {

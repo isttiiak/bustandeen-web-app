@@ -559,7 +559,7 @@
          <path d="<11:81e625cc>">
         "Discreet mode"
        <span class="block text-white/70 text-[11px] leading-relaxed mt-0.5">
-        "Hides "Rayhanah"/cycle-day wording from the home screen and menu, for a shared device. This page itself is unchanged once you open it."
+        "Hides "Rayhanah"/cycle-day wording from the home screen and menu, and shows excused prayers and days as a plain dash, for a shared device. This page itself is unchanged once you open it."
       <span class="relative inline-flex shrink-0 items-center w-9 h-5 mt-0.5">
        <input class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=false>
        <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-emerald peer-checked:border-brand-emerald">

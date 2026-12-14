@@ -36,6 +36,7 @@ export function HomeGoals({ home }: { home: HomeState }) {
     zikrGoalPct,
     isNewSalatUser,
     salatCompletedToday,
+    salatExcused,
     salatAnalytics,
     fastingSummary,
     quranSummary,
@@ -60,7 +61,7 @@ export function HomeGoals({ home }: { home: HomeState }) {
       id: 'salat',
       icon: MosqueIcon,
       title: t('home.salatTitle'),
-      stats: cycleActive
+      stats: salatExcused.whole
         ? { label: t('home.rayhanah'), value: t('home.excused') }
         : isNewSalatUser
           ? { label: t('home.today'), value: t('home.salatStart', 'Tap to begin') }
@@ -73,7 +74,7 @@ export function HomeGoals({ home }: { home: HomeState }) {
             },
       link: '/salat',
       progress:
-        !cycleActive && salatCompletedToday !== null
+        !salatExcused.whole && salatCompletedToday !== null
           ? Math.round((salatCompletedToday / 5) * 100)
           : null,
       accent: 'brand-info',

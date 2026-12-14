@@ -10,6 +10,7 @@ import {
 } from '../../hooks/useFasting.js';
 import { useCycleSummary } from '../../hooks/useCycle.js';
 import { useSalatLog } from '../../hooks/useSalatLog.js';
+import { useExcusedOn } from '../../hooks/useExcusedDays.js';
 import { useAnalytics } from '../../hooks/useAnalytics.js';
 import { useQuranSummary } from '../../hooks/useQuran.js';
 import { getRamadanWindow, nightFastDate } from '../../utils/ramadan.js';
@@ -61,8 +62,9 @@ export function useRamadanPage() {
     return false;
   };
   const excusedToday = isExcused(today);
-  // The prayers' row can still be yesterday's (before Fajr).
-  const salatExcused = isExcused(prayerDay);
+  // The prayers' row can still be yesterday's (before Fajr). On the day an episode starts or
+  // ends only some prayers are excused: the others stay open to log.
+  const salatExcused = useExcusedOn(prayerDay);
 
   const ASHRA = ASHRA_META.map((a) => ({
     ...a,
@@ -189,6 +191,7 @@ export function useRamadanPage() {
     { value: string; suffix?: string; hint: string }
   > => {
     const fardDone = (['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'] as const).filter((p) => {
+      if (salatExcused.prayers.includes(p)) return true;
       const s = salatLog?.prayers?.[p]?.status;
       return s === 'completed' || s === 'kaza';
     }).length;
@@ -206,7 +209,11 @@ export function useRamadanPage() {
       salat: {
         value: String(fardDone),
         suffix: '/5',
-        hint: fardDone === 5 ? t('ramadan.allFive') : t('ramadan.tapToLog'),
+        hint: salatExcused.whole
+          ? t('home.excused')
+          : fardDone === 5
+            ? t('ramadan.allFive')
+            : t('ramadan.tapToLog'),
       },
       nafl: {
         value: String(naflRakat),
@@ -228,7 +235,7 @@ export function useRamadanPage() {
         hint: zikrGoal && zikrTotal >= zikrGoal ? t('ramadan.goalMet') : t('ramadan.tapToCount'),
       },
     };
-  }, [salatLog, zikrAnalytics, quranSummary, t]);
+  }, [salatLog, salatExcused, zikrAnalytics, quranSummary, t]);
 
   const logToday = (status: 'completed' | 'intended') => {
     if (!gate.canSave()) return;

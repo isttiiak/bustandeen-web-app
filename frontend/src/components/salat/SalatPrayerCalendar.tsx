@@ -1,8 +1,10 @@
 import { useTranslation } from 'react-i18next';
+import { useExcusedLook } from '../../hooks/useExcusedLook.js';
 import { useNavigate } from 'react-router';
 import { m as motion } from 'framer-motion';
 import { CARD, SECTION_TITLE } from '../bustanStyles.js';
 import { InfoButton } from '../ChartInfoModal.js';
+import { useExcusedDates } from '../../hooks/useExcusedDays.js';
 import type { SalatAnalytics } from '../../hooks/useSalatLog.js';
 import { formatLocaleDate, formatLocaleNumber } from '../../utils/localeDate.js';
 import type { ChartInfo, SetInfoTopic } from './useSalatAnalyticsPage.js';
@@ -33,8 +35,11 @@ export function SalatPrayerCalendar({
   setInfoTopic: SetInfoTopic;
 }) {
   const { t } = useTranslation();
+  const look = useExcusedLook();
   const navigate = useNavigate();
   const DAY_LABELS = dayLabels;
+  const excusedDates = useExcusedDates().whole;
+  const anyExcused = data.calendarData.some((c) => excusedDates.has(c.date));
 
   // Group calendar data into weeks (Fri–Thu, Islamic week) for the heatmap
   const calendarWeeks = (() => {
@@ -133,7 +138,8 @@ export function SalatPrayerCalendar({
                     // bright-red "0 completed" cell, indistinguishable from a day
                     // actually logged with nothing done. `cell.logged` comes from
                     // the backend's own SalatLog existence check.
-                    const isLogged = cell.logged;
+                    const isExcused = excusedDates.has(cell.date);
+                    const isLogged = cell.logged && !isExcused;
                     const isToday = cell.date === todayStr;
                     const isFuture = cell.date > todayStr;
                     return (
@@ -146,16 +152,24 @@ export function SalatPrayerCalendar({
                           duration: 0.25,
                         }}
                         className="tooltip"
-                        data-tip={t('salatAnalytics.calendarTip', {
-                          date: cell.date,
-                          completed: formatLocaleNumber(cell.completed),
-                        })}
+                        data-tip={
+                          isExcused
+                            ? t('salatAnalytics.calendarTipExcused', { date: cell.date })
+                            : t('salatAnalytics.calendarTip', {
+                                date: cell.date,
+                                completed: formatLocaleNumber(cell.completed),
+                              })
+                        }
                       >
                         <button
                           onClick={() => !isFuture && navigate(`/salat?date=${cell.date}`)}
                           disabled={isFuture}
-                          aria-label={`${cell.date}: ${cell.completed}/5`}
-                          className={`w-7 h-7 rounded-md flex items-center justify-center text-[11px] font-bold transition-transform ${calendarCellClass(cell.completed, isLogged)} ${
+                          aria-label={
+                            isExcused
+                              ? t('salatAnalytics.calendarTipExcused', { date: cell.date })
+                              : `${cell.date}: ${cell.completed}/5`
+                          }
+                          className={`w-7 h-7 rounded-md flex items-center justify-center text-[11px] font-bold transition-transform ${isExcused ? look.cell : calendarCellClass(cell.completed, isLogged)} ${
                             isFuture ? 'cursor-default' : 'hover:scale-110 cursor-pointer'
                           } ${
                             isToday
@@ -163,6 +177,7 @@ export function SalatPrayerCalendar({
                               : ''
                           }`}
                         >
+                          {isExcused && <look.Icon className="w-4 h-4" aria-hidden="true" />}
                           {isLogged && (
                             <span className={cell.completed > 0 ? 'text-white' : 'text-white/80'}>
                               {formatLocaleNumber(cell.completed)}
@@ -190,6 +205,14 @@ export function SalatPrayerCalendar({
             ))}
             <span className="text-white/70 text-xs ml-1">{t('salatAnalytics.more')}</span>
             <span className="text-white/70 text-xs ml-2">{t('salatAnalytics.prayersPerDay')}</span>
+            {anyExcused && (
+              <span className="flex items-center gap-1.5 ml-2 text-white/70 text-xs">
+                <span className={`w-5 h-5 rounded flex items-center justify-center ${look.cell}`}>
+                  <look.Icon className="w-3 h-3" aria-hidden="true" />
+                </span>
+                {t('salatTracker.excusedPrayer', 'Excused')}
+              </span>
+            )}
           </div>
         </div>
       </motion.div>

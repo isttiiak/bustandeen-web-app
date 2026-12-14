@@ -18,6 +18,7 @@ import {
 import { getTodaySpecialDays, isFriday } from '../../utils/islamicCalendar.js';
 import { getTodaySadaqahVirtueDay } from '../../utils/sadaqahVirtueDays.js';
 import { useCycleActive, useCycleSummary } from '../../hooks/useCycle.js';
+import { useExcusedOn } from '../../hooks/useExcusedDays.js';
 import { useUiStore } from '../../store/useUiStore.js';
 import { prayerDateTimes, salatToday } from '../../utils/salatDay.js';
 import { getRamadanWindow } from '../../utils/ramadan.js';
@@ -116,14 +117,17 @@ export function useHomeData() {
   // below — an accepted approximation of "brand new," not true lifetime.
   const isNewSalatUser = salatAnalytics?.prayedTotal === 0;
 
-  // Salat completed count for today
+  // Excused by Rayhanah on the prayer date: the whole day, or some prayers of it
+  const salatExcused = useExcusedOn(salatToday());
+  // Salat completed count for today (an excused prayer counts as settled, as on the Salat page)
   const salatCompletedToday = useMemo(() => {
     if (!salatLog) return null;
     return PRAYER_META.filter((p) => p.isTrackable).filter((p) => {
+      if (salatExcused.prayers.some((id) => id === p.id)) return true;
       const s = salatLog.prayers[p.id as 'fajr' | 'dhuhr' | 'asr' | 'maghrib' | 'isha']?.status;
       return s === 'completed' || s === 'kaza';
     }).length;
-  }, [salatLog]);
+  }, [salatLog, salatExcused]);
 
   // Prayer times widget state
   const [prayerNow, setPrayerNow] = useState(new Date());
@@ -243,6 +247,7 @@ export function useHomeData() {
     zikrGoalPct,
     isNewSalatUser,
     salatCompletedToday,
+    salatExcused,
     prayerNow,
     todaySpecialDays,
     sadaqahVirtueDay,

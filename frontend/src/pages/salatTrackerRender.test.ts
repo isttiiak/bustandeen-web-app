@@ -145,6 +145,20 @@ const seedCycle = (active: Record<string, unknown>) => (qc: QueryClient) =>
     partnerSync: { enabled: false, partnerUid: null },
     pregnancy: { active: false, dueDate: null, weeksAlong: null },
   });
+const FIVE = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+/** The summary with the excused days the server lists, for a finished or a running episode. */
+const seedExcused =
+  (
+    excusedDays: Array<{ date: string; excused: string[] }>,
+    active: Record<string, unknown> | null = null
+  ) =>
+  (qc: QueryClient) => {
+    seedCycle(active as Record<string, unknown>)(qc);
+    qc.setQueryData(['cycle', 'summary', getTrackingDay()], (old: object) => ({
+      ...old,
+      excusedDays,
+    }));
+  };
 // Tarawih is kept by night, named after the fast that follows it.
 const seedTarawih = (nights: string[]) => (qc: QueryClient) => {
   qc.setQueryData(['fasting', 'tarawih'], nights);
@@ -258,6 +272,36 @@ const CASES: Array<[string, () => string]> = [
           beyondMax: false,
         }),
         seedWeek,
+      ]),
+  ],
+  [
+    // Owner, 2026-12-14: after the period ended its middle days read as empty or missed.
+    'rayhanah-day-of-a-finished-period-stays-excused',
+    () =>
+      render(
+        [
+          seedLog(logOf('2026-10-10')),
+          seedWeek,
+          seedDebt,
+          seedExcused(['2026-10-09', '2026-10-10'].map((date) => ({ date, excused: FIVE }))),
+        ],
+        '/salat?date=2026-10-10'
+      ),
+  ],
+  [
+    // The period began in Asr today: Fajr and Dhuhr are still hers to log.
+    'rayhanah-starts-today-the-owed-prayers-stay-open',
+    () =>
+      render([
+        seedLog(logOf(DAY, { fajr: { status: 'completed', location: 'home' } })),
+        seedWeek,
+        seedExcused([{ date: DAY, excused: ['asr', 'maghrib', 'isha'] }], {
+          type: 'hayd',
+          startDate: DAY,
+          dayCount: 1,
+          maxDays: 15,
+          beyondMax: false,
+        }),
       ]),
   ],
   [

@@ -10,6 +10,7 @@ import QuranReadingSession, {
   type QuranSessionTafsir,
 } from '../models/QuranReadingSession.js';
 import User from '../models/User.js';
+import { getRestDayTest } from './cycle.service.js';
 import { resetAreas } from './statsReset.service.js';
 import { DEFAULT_TIMEZONE_OFFSET } from '../utils/timezone-flexible.js';
 import { SURAH_AYAH_COUNTS } from '../utils/surahAyahCounts.js';
@@ -520,8 +521,9 @@ export async function getSummary(userId: string, today?: string): Promise<QuranS
   // totals and the top surahs. The khatm count and progress always stay.
   const from = since && since > windowSince ? since : windowSince;
 
-  const [profile, logs, allTimeAgg] = await Promise.all([
+  const [profile, isRest, logs, allTimeAgg] = await Promise.all([
     getOrCreateProfile(userId),
+    getRestDayTest(userId),
     QuranLog.find({ userId, date: { $gte: from, $lte: end } })
       .select('date pages ayat khatamAyat readAyat listenAyat')
       .sort({ date: 1 }),
@@ -540,7 +542,8 @@ export async function getSummary(userId: string, today?: string): Promise<QuranS
 
   // Streak with grace: allow a single-day gap (same rule as zikr). Missing
   // ONE day keeps the chain alive if the surrounding days are read; missing
-  // TWO consecutive days breaks it.
+  // TWO consecutive days breaks it. A Rayhanah day with nothing read is no miss: the
+  // schools differ on reciting in those days, so the app never counts it against her.
   let streak = 0;
   const hasReading = (d: string) => (byDate.get(d) ?? 0) > 0;
   {
@@ -550,7 +553,7 @@ export async function getSummary(userId: string, today?: string): Promise<QuranS
       if (hasReading(cursor)) {
         streak++;
         misses = 0;
-      } else {
+      } else if (!isRest(cursor)) {
         misses++;
         if (misses >= 2) break;
       }
@@ -566,7 +569,7 @@ export async function getSummary(userId: string, today?: string): Promise<QuranS
     if (hasReading(d)) {
       run++;
       bestMisses = 0;
-    } else {
+    } else if (!isRest(d)) {
       bestMisses++;
       if (bestMisses >= 2) run = 0;
     }

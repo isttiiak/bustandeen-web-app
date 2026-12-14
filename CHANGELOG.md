@@ -2,6 +2,36 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.206.0 - Rayhanah: excused days stay excused, and keep a streak alive - 2026-12-14
+
+Owner, 2026-12-14: after a period ended its excused prayers showed empty, the heat map had empty boxes, and the streak was lost for those days. One rule for the whole app, without hurting privacy or the fiqh.
+
+### The rule
+
+- **An excused day is neither done nor missed.** It keeps a streak alive and adds nothing to it. On the first and last day the prayers still owed decide. It holds for salat, tahajjud, Monday and Thursday fasts, Quran and hifz (the schools differ on reciting). Zikr is unchanged: it stays open to her.
+
+### Fixed
+
+- **Days of a finished period** showed empty on the Salat page, the week strip, the month and the heat map: the app only knew the first and last day. They now show as excused everywhere (`excusedDays` in the cycle summary; `partialDays` stays for the native app and older clients).
+- **"Quick-mark kaza" offered excused days.** It never does now, and waits until the excused days are known.
+- **The first day of a period**: prayers owed from before it began can be logged; they were hidden, and could later be counted as kaza.
+- **The current salat streak was cut at the chosen window** ("30d"). It is now counted back to its real start, for everyone (`getRunningStreaks`).
+- Adding, editing or deleting a period now refreshes salat, fasting, Quran and hifz at once.
+- Analytics shows no "0%" when no prayer was due in the window.
+
+### Privacy
+
+- Excused dates are only in the cycle summary, which is never saved on the device, and are joined to salat data on screen. Salat responses do not carry them. What friends see is unchanged.
+- Discreet mode covers the excused marks on the salat screens and in the Home prayer row, and the rest card on the salat and fasting pages: a plain dash, no pink, no mention of Rayhanah (`useExcusedLook`). The Ramadan month grid and the istihada reminder are unchanged.
+
+### Notes
+
+- No migration and no index change; no saved prayer, fast or reading is touched. `cycleExcusal.ts` is unchanged: days past a school's maximum wait for the scholar (issue 431).
+
+### Tests
+
+- `rayhanahStreaks.e2e.test.js` (backend); `salatExcusedDays.test.ts`, `useExcusedLook.test.ts` and two new Salat page renders (frontend).
+
 ## v5.205.0 - Honest Quran tracking: khatam, reading and listening apart - 2026-12-14
 
 Owner, 2026-12-14: stepping back two or three āyāt and forward again filled the daily goal, the khatam and general reading shared one count, the listening timer stopped with the screen off and restarted with each surah, and a session said nothing about what was done in it.

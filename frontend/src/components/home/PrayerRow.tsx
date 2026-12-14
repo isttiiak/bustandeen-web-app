@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { CheckIcon, XMarkIcon } from '@heroicons/react/24/outline';
-import { FlowerIcon } from '../icons/IslamicIcons.js';
+import { useExcusedLook } from '../../hooks/useExcusedLook.js';
 import type { SalatLog } from '../../hooks/useSalatLog.js';
 import { TIMELINE_PRAYERS, type TimelinePrayer } from '../../utils/todayTimeline.js';
 
@@ -13,7 +13,7 @@ const DOT: Record<RowStatus, string> = {
   kaza: 'bg-brand-gold border-brand-gold',
   missed: 'bg-brand-deep border-red-300',
   pending: 'bg-brand-deep border-brand-border',
-  excused: 'bg-brand-deep border-brand-pink/60',
+  excused: 'bg-brand-deep border-brand-border',
 };
 
 /** Column width and gap in px (w-11, gap-4): the track's geometry. */
@@ -40,11 +40,12 @@ export default function PrayerRow({
   log: SalatLog;
   current: string | null;
   excused: boolean;
-  /** Prayers excused on the day a Rayhanah episode was marked finished: a flower, counted as done */
+  /** The prayers Rayhanah excuses that day: a flower, counted as settled */
   excusedIds?: string[];
   name: (id: string) => string;
 }) {
   const { t } = useTranslation();
+  const look = useExcusedLook();
   const statuses = TIMELINE_PRAYERS.map((id) =>
     excusedIds.includes(id) ? 'excused' : normalise(log.prayers[id]?.status)
   );
@@ -98,13 +99,15 @@ export default function PrayerRow({
                   className={`w-6 h-6 rounded-full border-[1.5px] flex items-center justify-center ${
                     isCurrent
                       ? 'bg-brand-deep border-brand-emerald ring-2 ring-brand-emerald/25'
-                      : DOT[st]
+                      : st === 'excused' && !look.discreet
+                        ? 'bg-brand-deep border-brand-pink/60'
+                        : DOT[st]
                   }`}
                 >
                   {prayed(st) && st !== 'excused' && (
                     <CheckIcon className="w-3.5 h-3.5 text-on-color" />
                   )}
-                  {st === 'excused' && <FlowerIcon className="w-3.5 h-3.5 text-brand-pink" />}
+                  {st === 'excused' && <look.Icon className={`w-3.5 h-3.5 ${look.text}`} />}
                   {st === 'missed' && <XMarkIcon className="w-3 h-3 text-red-300" />}
                 </span>
                 <span

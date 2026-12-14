@@ -21,6 +21,38 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.206.0',
+    date: '2026-12-14',
+    text: {
+      en: {
+        title: 'Rayhanah days no longer break a streak',
+        added: [
+          'Your excused days now keep a streak alive. They add nothing to it and take nothing from it, for salat, tahajjud, Monday and Thursday fasts, Quran and hifz.',
+          'In discreet mode, excused prayers and days now show as a plain dash on the prayer pages, with no flower and no mention of Rayhanah.',
+        ],
+        fixed: [
+          'After a period ended, its days looked empty on the Salat page and in the prayer calendar. They now show as excused.',
+          'Excused days are no longer offered as kaza. Nothing is owed for them.',
+          'On the first day of a period you can still log the prayers that were due before it began.',
+          'The current salat streak now shows its full length for everyone, whichever period you choose in the analytics.',
+        ],
+      },
+      bn: {
+        title: 'রায়হানাহর দিনগুলোতে আর ধারাবাহিকতা ভাঙে না',
+        added: [
+          'অব্যাহতির দিনগুলোতে এখন আপনার ধারাবাহিকতা বজায় থাকে। এতে কিছু যোগও হয় না, কমেও না। সালাত, তাহাজ্জুদ, সোম ও বৃহস্পতিবারের রোজা, কুরআন ও হিফজ, সবখানেই একই নিয়ম।',
+          'গোপন মোডে এখন সালাতের পাতায় অব্যাহতির নামাজ ও দিনগুলো শুধু একটি সাধারণ দাগ হিসেবে দেখা যায়। সেখানে ফুল বা রায়হানাহর উল্লেখ থাকে না।',
+        ],
+        fixed: [
+          'রায়হানাহর দিন শেষ হলে সালাতের পাতায় ও নামাজের ক্যালেন্ডারে সেই দিনগুলো খালি দেখাত। এখন সেগুলো অব্যাহতি হিসেবে দেখা যায়।',
+          'অব্যাহতির দিনগুলো আর কাযা হিসেবে দেখানো হয় না। সেগুলোর জন্য কিছুই বাকি থাকে না।',
+          'প্রথম দিনে, শুরু হওয়ার আগে যে নামাজ ফরজ হয়েছিল, তা এখনো লগ করা যায়।',
+          'বিশ্লেষণে যে সময়ই বেছে নিন, চলতি সালাতের ধারাবাহিকতা এখন সবার জন্য পুরোটাই দেখায়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.205.0',
     date: '2026-12-14',
     text: {

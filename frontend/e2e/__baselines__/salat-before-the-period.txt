@@ -201,13 +201,17 @@
           "W"
          <span class="text-xs font-bold text-white/70">
           "14"
-         <span aria-hidden="true" class="w-2 h-2 rounded-full bg-data-mid" title="3 of 5 prayed">
+         <span aria-hidden="true" class="w-2 h-2 rounded-full bg-brand-pink" title="Excused">
+         <span class="sr-only">
+          "Excused"
         <button aria-label="Select T 15 (Today)" aria-pressed="false" class="hit-44 flex-1 min-w-0 flex flex-col items-center gap-1 py-2 rounded-control border transition-colors bg-brand-deep/50 border-brand-border/60 hover:border-brand-emerald/30" tabindex="0">
          <span class="text-[9px] uppercase font-bold text-brand-emerald">
           "T"
          <span class="text-xs font-bold text-white/70">
           "15"
-         <span aria-hidden="true" class="w-2 h-2 rounded-full bg-data-mid" title="4 of 5 prayed">
+         <span aria-hidden="true" class="w-2 h-2 rounded-full bg-brand-pink" title="Excused">
+         <span class="sr-only">
+          "Excused"
         <button aria-expanded="false" aria-label="Open month calendar" class="shrink-0 flex flex-col items-center justify-center gap-1 px-2 py-2 rounded-control border transition-colors bg-brand-deep/50 border-brand-border/60 text-white/60 hover:border-brand-emerald/30 hover:text-white" title="Open month calendar">
          <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path d="<555:678fdcb9>" stroke-linecap="round" stroke-linejoin="round">

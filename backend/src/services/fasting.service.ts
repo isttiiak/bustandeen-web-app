@@ -5,7 +5,7 @@ import FastingLog, {
   VoluntaryKind,
 } from '../models/FastingLog.js';
 import FastingProfile, { IFastingProfile } from '../models/FastingProfile.js';
-import { getExcusedIntervals } from './cycle.service.js';
+import { getRestDayTest } from './cycle.service.js';
 import { resetDateFor } from './statsReset.service.js';
 
 function todayDateString(): string {
@@ -20,7 +20,12 @@ function shiftDateStr(dateStr: string, delta: number): string {
   return dt.toISOString().substring(0, 10);
 }
 
-function computeMonThuStreak(monThuDates: Set<string>, today: string): number {
+/** `isRest`: a Monday or Thursday on which she may not fast (Rayhanah) is skipped. */
+function computeMonThuStreak(
+  monThuDates: Set<string>,
+  today: string,
+  isRest: (date: string) => boolean
+): number {
   let streak = 0;
   const d = new Date(today + 'T12:00:00Z');
   d.setUTCDate(d.getUTCDate() - 1);
@@ -30,7 +35,7 @@ function computeMonThuStreak(monThuDates: Set<string>, today: string): number {
       const dateStr = d.toISOString().substring(0, 10);
       if (monThuDates.has(dateStr)) {
         streak++;
-      } else {
+      } else if (!isRest(dateStr)) {
         break;
       }
     }
@@ -43,7 +48,11 @@ function computeMonThuStreak(monThuDates: Set<string>, today: string): number {
  * from today — see computeMonThuStreak for that). Walks every Mon/Thu
  * calendar date from the earliest logged one through `today`, same
  * gap-breaks-the-chain rule as the current streak. */
-function computeBestMonThuStreak(monThuDates: Set<string>, today: string): number {
+function computeBestMonThuStreak(
+  monThuDates: Set<string>,
+  today: string,
+  isRest: (date: string) => boolean
+): number {
   if (monThuDates.size === 0) return 0;
   const earliest = [...monThuDates].sort()[0]!;
   let best = 0;
@@ -57,7 +66,7 @@ function computeBestMonThuStreak(monThuDates: Set<string>, today: string): numbe
       if (monThuDates.has(dateStr)) {
         current++;
         if (current > best) best = current;
-      } else {
+      } else if (!isRest(dateStr)) {
         current = 0;
       }
     }
@@ -267,7 +276,7 @@ export async function getSummary(userId: string, today?: string): Promise<Fastin
     { $set: { status: 'completed' } }
   );
 
-  const [profile, completedLogs, monThuLogs, recentLogs, since] = await Promise.all([
+  const [profile, completedLogs, monThuLogs, recentLogs, since, isExcused] = await Promise.all([
     getOrCreateProfile(userId),
     // Plain objects with only the fields used: this reads every completed fast
     // the person ever logged (audit P1-14), so each row should be cheap.
@@ -285,6 +294,7 @@ export async function getSummary(userId: string, today?: string): Promise<Fastin
       .lean(),
     getHistory(userId, 60, end),
     resetDateFor(userId, 'fasting'),
+    getRestDayTest(userId),
   ]);
   // A fresh start (U7) bounds the running stats only. Qaḍāʾ made up,
   // kaffārah and vows are obligations and always count every fast.
@@ -325,9 +335,6 @@ export async function getSummary(userId: string, today?: string): Promise<Fastin
   if (kaffarahDates.length > 0) {
     const lastDate = kaffarahDates[kaffarahDates.length - 1]!;
     const dateSet = new Set(kaffarahDates);
-    const excusedIntervals = await getExcusedIntervals(userId);
-    const isExcused = (date: string): boolean =>
-      excusedIntervals.some((iv) => iv.start <= date && (iv.end === null || date <= iv.end));
 
     let cursor = lastDate;
     while (dateSet.has(cursor) || isExcused(cursor)) {
@@ -372,8 +379,8 @@ export async function getSummary(userId: string, today?: string): Promise<Fastin
       thisMonth,
       last30,
       voluntaryTotal,
-      monThuStreak: computeMonThuStreak(monThuDateSet, end),
-      bestMonThuStreak: computeBestMonThuStreak(monThuDateSet, end),
+      monThuStreak: computeMonThuStreak(monThuDateSet, end, isExcused),
+      bestMonThuStreak: computeBestMonThuStreak(monThuDateSet, end, isExcused),
       since,
     },
     recentLogs,

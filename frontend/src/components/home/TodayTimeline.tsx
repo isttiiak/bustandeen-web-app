@@ -44,6 +44,7 @@ export default function TodayTimeline({
   now,
   log,
   excused,
+  excusedIds = [],
   travelling,
   showAdhkar = true,
 }: {
@@ -53,6 +54,8 @@ export default function TodayTimeline({
   now: Date;
   log: SalatLog | undefined;
   excused: boolean;
+  /** Rayhanah starts or ends today: the prayers it excuses, which are never offered as Kaza */
+  excusedIds?: PrayerId[];
   travelling: boolean;
   /** Settings → Home: the adhkār cards can be turned off. */
   showAdhkar?: boolean;
@@ -65,6 +68,8 @@ export default function TodayTimeline({
   const rows = buildTimeline(times, now, statuses);
   const name = (id: string) =>
     translateSalatName(id, PRAYER_META.find((p) => p.id === id)?.name ?? '', t);
+
+  const isExcused = (id: PrayerId) => excused || excusedIds.includes(id);
 
   const markDone = (row: TimelineRow) => {
     const current = log?.prayers[row.id];
@@ -79,7 +84,11 @@ export default function TodayTimeline({
       windowEnd: getPrayerEndTime(row.id, times, place).toISOString(),
     });
     const doneAfter = rows.filter(
-      (r) => r.id === row.id || r.status === 'completed' || r.status === 'kaza'
+      (r) =>
+        r.id === row.id ||
+        excusedIds.includes(r.id) ||
+        r.status === 'completed' ||
+        r.status === 'kaza'
     ).length;
     if (doneAfter >= 5) celebrateAllPrayers();
     else celebrateSmall();
@@ -103,7 +112,8 @@ export default function TodayTimeline({
   };
 
   const statusTag = (row: TimelineRow) => {
-    if (excused && row.status === 'pending') return t('home.excused');
+    if (isExcused(row.id) && (excusedIds.includes(row.id) || row.status === 'pending'))
+      return t('home.excused');
     if (row.status === 'completed') return t('home.timelineDone', 'Done');
     if (row.status === 'kaza') return t('home.timelineKaza', 'Kaza');
     if (row.status === 'missed') return t('home.timelineMiss', 'Miss');
@@ -123,7 +133,7 @@ export default function TodayTimeline({
             status: row.status,
             times,
             now,
-            excused,
+            excused: isExcused(row.id),
             travelling,
           };
           const canMark = row.current && canMarkFromHome(rules);

@@ -10,6 +10,7 @@ import { friendlyDate, MissedDayChips, DisclosureLabel } from './salatParts.js';
 
 export interface SalatKazaDebtCardProps {
   calendarDataMap: Map<string, number>;
+  excusedDates: { whole: ReadonlySet<string>; known: boolean };
   commitDebtEdit: (prayer: import('../../hooks/useSalatLog.js').PrayerId, rawValue: string) => void;
   debt: (import('../../hooks/useSalatLog.js').SalatDebt & { ok: boolean }) | undefined;
   debtDrafts: Partial<Record<import('../../hooks/useSalatLog.js').PrayerId, string>>;
@@ -30,6 +31,7 @@ export interface SalatKazaDebtCardProps {
 
 export default function SalatKazaDebtCard({
   calendarDataMap,
+  excusedDates,
   commitDebtEdit,
   debt,
   debtDrafts,
@@ -214,6 +216,7 @@ export default function SalatKazaDebtCard({
                       already fetched (completed < 5 = at least one gap). */}
                   <MissedDayChips
                     calendarDataMap={calendarDataMap}
+                    excused={excusedDates}
                     t={t}
                     setSelectedDate={setSelectedDate}
                     setExpandedPrayer={setExpandedPrayer}

@@ -1,10 +1,10 @@
-import { useMemo } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 import i18n from '../i18n.js';
 import api from '../lib/api.js';
 import { OfflineQueuedError, sendOrQueue } from '../utils/syncOutbox.js';
 import { useAuthStore } from '../store/useAuthStore.js';
+import { refreshAfterCycleChange } from './useExcusedDays.js';
 import { salatToday } from '../utils/salatDay.js';
 
 /** Where in the day it happened: in a prayer's time, or after sunrise and before Dhuhr. */
@@ -66,6 +66,9 @@ export interface CycleSummary {
   }>;
   /** Start and end days that excuse only some prayers, with the prayers excused (computed on the server). */
   partialDays?: Array<{ date: string; excused: FardId[] }>;
+  /** Every day that excuses a prayer, past episodes included (all five inside an episode). Read
+   * it through useExcusedDays.ts. */
+  excusedDays?: Array<{ date: string; excused: FardId[] }>;
   days: CycleDayNote[];
   partnerSync: { enabled: boolean; partnerUid: string | null };
   pregnancy: { active: boolean; dueDate: string | null; weeksAlong: number | null };
@@ -94,14 +97,7 @@ export function useCycleSummary(enabled = true) {
   });
 }
 
-/** The fard prayers excused on `date` because an episode started or ended that day (the
- * server works them out from her answers and her school). Empty on an ordinary day. */
-export function useExcusedPrayers(date: string): FardId[] {
-  const days = useCycleSummary().data?.partialDays;
-  return useMemo(() => days?.find((d) => d.date === date)?.excused ?? [], [days, date]);
-}
-
-/** Just the active state — for Salat/Fasting/Home excused checks. */
+/** Just the active state. Whether a DATE is excused is useExcusedDays.ts: past episodes count too. */
 export function useCycleActive(): CycleActive | null {
   const { data } = useCycleSummary();
   return data?.active ?? null;
@@ -132,7 +128,7 @@ export function useStartCycle() {
     networkMode: 'always',
     mutationFn: (vars: { date: string; type: 'hayd' | 'nifas'; startMark?: StartMark }) =>
       sendOrQueue({ tracker: 'cycle', method: 'post', url: '/api/cycle/start', body: vars }),
-    onSuccess: () => void qc.invalidateQueries({ queryKey: ['cycle'] }),
+    onSuccess: () => refreshAfterCycleChange(qc),
     onError: (err: unknown) => {
       if (err instanceof OfflineQueuedError) return cycleOfflineToast();
       toast.error(
@@ -149,7 +145,7 @@ export function useEndCycle() {
     networkMode: 'always',
     mutationFn: (vars: { date: string; endMark?: EndMark }) =>
       sendOrQueue({ tracker: 'cycle', method: 'post', url: '/api/cycle/end', body: vars }),
-    onSuccess: () => void qc.invalidateQueries({ queryKey: ['cycle'] }),
+    onSuccess: () => refreshAfterCycleChange(qc),
     onError: (err: unknown) => {
       if (err instanceof OfflineQueuedError) return cycleOfflineToast();
       toast.error(
@@ -190,7 +186,7 @@ export function useSetMadhab() {
       const { data } = await api.patch('/api/cycle/profile', { madhab });
       return data;
     },
-    onSuccess: () => void qc.invalidateQueries({ queryKey: ['cycle'] }),
+    onSuccess: () => refreshAfterCycleChange(qc),
     onError: () =>
       toast.error(
         i18n.t('rayhanah.toast.settingFail', 'Could not update this setting. Please try again.'),
@@ -240,7 +236,7 @@ export function useAddPastCycle() {
         i18n.t('rayhanah.toast.pastAdded', 'Past cycle added. Your predictions will improve.'),
         { id: 'cycle-past' }
       );
-      void qc.invalidateQueries({ queryKey: ['cycle'] });
+      refreshAfterCycleChange(qc);
     },
     onError: (err: unknown) => {
       if (err instanceof OfflineQueuedError) return cycleOfflineToast();
@@ -324,7 +320,7 @@ export function useEditCycleLog() {
       const { data } = await api.patch(`/api/cycle/logs/${logId}`, body);
       return data as { ok: boolean };
     },
-    onSuccess: () => void qc.invalidateQueries({ queryKey: ['cycle'] }),
+    onSuccess: () => refreshAfterCycleChange(qc),
     onError: (err: unknown) => {
       const msg = (err as { response?: { data?: { error?: string } } })?.response?.data?.error;
       toast.error(
@@ -342,7 +338,7 @@ export function useDeleteCycleLog() {
       await api.delete(`/api/cycle/logs/${logId}`);
       return logId;
     },
-    onSuccess: () => void qc.invalidateQueries({ queryKey: ['cycle'] }),
+    onSuccess: () => refreshAfterCycleChange(qc),
     onError: () =>
       toast.error(
         i18n.t('rayhanah.toast.deleteFail', 'Could not delete this entry. Please try again.'),

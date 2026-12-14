@@ -952,12 +952,20 @@ test.describe('salat during a Rayhanah period', () => {
       const res = await route.fetch();
       let body = await res.text();
       if (body.includes('basedOnCycles:4')) {
-        const before = body;
-        body = body.replace(
+        // As the server sends it: the running episode, and the prayers excused on each day
+        const swap = (from: string, to: string) => {
+          if (!body.includes(from)) throw new Error('the demo cycle summary was not found');
+          body = body.replace(from, to);
+        };
+        swap(
           'active:null,partnerSync',
           'active:{type:`hayd`,startDate:`2026-10-13`,dayCount:3,maxDays:15,beyondMax:!1},partnerSync'
         );
-        if (body === before) throw new Error('the demo cycle summary was not found');
+        const five = '[`fajr`,`dhuhr`,`asr`,`maghrib`,`isha`]';
+        swap(
+          'excusedDays:[',
+          `excusedDays:[{date:\`2026-10-13\`,excused:[\`maghrib\`,\`isha\`]},{date:\`2026-10-14\`,excused:${five}},{date:\`2026-10-15\`,excused:${five}},`
+        );
       }
       await route.fulfill({ response: res, body });
     });
