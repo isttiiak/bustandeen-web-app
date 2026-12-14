@@ -1481,7 +1481,7 @@
       "body4": "Your reading and worship records never go to these sources. Our server asks them for content only, with no account details, and the app keeps what it has loaded on your device. When your device loads a file straight from a source (such as audio), that source can see your IP address like any website, and its own privacy policy applies.",
       "body5": "Your worship records are religious data. You choose what to log, you can export or delete any part of it or your whole account at any time, and we never sell or share it, including with these sources. For privacy questions write to ansar@bustandeen.com or to Gazipur-1750, Dhaka, Bangladesh; we answer within 30 days."
     },
-    "lastUpdated": "Last updated: 4 December 2026",
+    "lastUpdated": "Last updated: 14 December 2026",
     "srTitle": "Privacy Policy, Bustandeen",
     "subtitle": "Short, honest, no legalese.",
     "whatWeStore": {
@@ -1605,10 +1605,11 @@
       "body4": "Send what you record to any AI service, or use it to train AI."
     },
     "yourControl": {
+      "deleteLink": "How to delete your account",
       "title": "Your control",
       "body0": "Export everything as a JSON backup or Excel file from Settings.",
       "body1": "Delete any feature's data separately from the Settings danger zone.",
-      "body2": "Delete your entire account from your Profile page. Everything you logged is removed, and your login with it. Messages you sent us (feedback and zikr requests) are kept as anonymous notes without your name or email. Sadaqah donation records are kept for accountability, with the details you entered on the form, but no longer linked to your account; the network address saved with a donation is removed. Anyone who had added you as their partner no longer points to you. Rate-limit records keep your account ID until they expire after 30 days, and a log of admin actions keeps only that ID.",
+      "body2": "Delete your entire account at the bottom of Settings, or in the Android app under More, Account. Everything you logged is removed, and your login with it. Messages you sent us (feedback and zikr requests) are kept as anonymous notes without your name or email. Sadaqah donation records are kept for accountability, with the details you entered on the form, but no longer linked to your account; the network address saved with a donation is removed. Anyone who had added you as their partner no longer points to you. Rate-limit records keep your account ID until they expire after 30 days, and a log of admin actions keeps only that ID.",
       "body3": "Hide from friends or keep deeds secret, remove your saved height and weight, or use discreet mode, each with a tap."
     },
     "rights": {
@@ -4289,7 +4290,7 @@
       "body2": "Audio, fonts and text keep the licence of their source, which may limit changing or sharing them. Using the app gives you no rights to them beyond personal reading, study and worship.",
       "body3": "If a source changes its terms or stops a service, a feature may change or be removed. If you find an error in a reference, please tell us and we will correct it."
     },
-    "lastUpdated": "Last updated: 28 November 2026",
+    "lastUpdated": "Last updated: 14 December 2026",
     "agreement": {
       "title": "This agreement",
       "body0": "By creating an account or using Bustandeen (bustandeen.com and the installed app), you agree to these terms and to our Privacy Policy.",
@@ -4319,7 +4320,7 @@
     "data": {
       "title": "Your data",
       "body0": "Your worship records belong to you. We use them only to run the app for you, as described in the Privacy Policy.",
-      "body1": "You can export your data, delete any part of it, or delete your whole account at any time from Settings and your Profile.",
+      "body1": "You can export your data, delete any part of it, or delete your whole account at any time from Settings.",
       "body2": "We never sell your data or show your worship details to anyone."
     },
     "sadaqah": {
@@ -4345,6 +4346,44 @@
     },
     "contactText": "Questions about these terms? Write to",
     "privacyLink": "Read our Privacy Policy"
+  },
+  "deleteAccountPage": {
+    "seoTitle": "Delete your account",
+    "seoDescription": "How to delete your Bustandeen account and its data on the website, in the Android app or by email, what is deleted and what stays.",
+    "heading": "Delete your Bustandeen account",
+    "subtitle": "You can delete your account and its data at any time. Once it is done, it cannot be undone.",
+    "web": {
+      "title": "On the website",
+      "body": "Sign in and open Settings. Delete account is at the very bottom. We ask you to confirm, then to verify that it is you with your password or Google.",
+      "link": "Open Delete account in Settings"
+    },
+    "app": {
+      "title": "In the Android app",
+      "body": "Open More, then Account, then Delete account. We show what is deleted and ask for your password first."
+    },
+    "email": {
+      "title": "If you cannot sign in",
+      "body": "Write to us from the email address of your account and ask us to delete it. We check that it is really you first, and we answer within 30 days. Never send us your password."
+    },
+    "deleted": {
+      "title": "What is deleted",
+      "logs": "Everything you logged, on the website and in the app.",
+      "profile": "Your profile, your friends and the settings saved in your account. Anyone who had added you as their partner no longer points to you.",
+      "login": "Your login. You will not be able to sign in with it again.",
+      "note": "On the website and in the app, this happens at once. Want a copy first? Download a backup from Settings on the website."
+    },
+    "kept": {
+      "title": "What stays",
+      "messages": "Messages you sent us (feedback and zikr requests), as anonymous notes without your name or email. They have no end date.",
+      "sadaqah": "Sadaqah donation records, for accountability, with the details you entered on the form. They are no longer linked to your account, the network address saved with them is removed, and they have no end date.",
+      "ids": "Rate-limit records, with your account ID and IP address, for 30 days. A log of admin actions keeps only your account ID, with no end date.",
+      "emails": "If an email from us could not be delivered to you, its address and subject, for 90 days.",
+      "device": "On your phone or in your browser: the look, the language and your saved place, until you clear them."
+    },
+    "some": {
+      "title": "Delete only some of your data",
+      "body": "You can keep your account. In Settings on the website, the Danger zone just above Delete account removes the data of one feature at a time, for example only zikr or only fasting."
+    }
   },
   "legal": {
     "agreeSignIn": "By continuing, you agree to our <1>Terms of Service</1> and <3>Privacy Policy</3>.",

@@ -177,6 +177,14 @@ export default function Privacy() {
                     </li>
                   ))}
                 </ul>
+                {s.key === 'yourControl' && (
+                  <Link
+                    to="/delete-account"
+                    className="inline-flex items-center mt-1 text-brand-emerald text-xs underline"
+                  >
+                    {t('privacy.yourControl.deleteLink')}
+                  </Link>
+                )}
               </section>
               {s.key === 'thirdParty' && <DataFlowTable />}
             </Fragment>

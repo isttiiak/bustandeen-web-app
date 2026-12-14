@@ -35,7 +35,10 @@ function useSignInNav() {
   const navigate = useNavigate();
   const location = useLocation();
   return (to: '/login' | '/signup') => {
-    sessionStorage.setItem('bustandeen_redirect', location.pathname + location.search);
+    sessionStorage.setItem(
+      'bustandeen_redirect',
+      location.pathname + location.search + location.hash
+    );
     navigate(to);
   };
 }

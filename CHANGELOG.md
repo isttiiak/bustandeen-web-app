@@ -2,6 +2,24 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.204.0 - A public page on deleting your account - 2026-12-14
+
+Google Play asks for a web link, open without signing in, that says how to delete an account and its data (task WEB-05). The deletion itself is unchanged: the page explains and points to the one flow in Settings.
+
+### Added
+
+- **`/delete-account`**, public, in English and Bangla: the three ways (Settings on the website, More > Account > Delete account in the Android app, an email to ansar@bustandeen.com for someone who cannot sign in), what is deleted, what stays and for how long, and how to delete only some data. No form. Linked from Privacy ("Your control"), in the sitemap and `llms.txt`.
+- **`/settings#delete-account`** scrolls to the delete account panel. The scroll of `#nudge-history` moved to `hooks/useScrollToHash.ts`, shared by both.
+
+### Fixed
+
+- **Privacy and Terms named the wrong place.** Privacy said to delete the account from the Profile page and Terms said "from Settings and your Profile"; the panel is only in Settings. Both are corrected in English and Bangla, with new dates.
+- **The sign-in gate keeps the `#` part of the address**, so a guest who opens `/settings#delete-account` lands on the panel after signing in (`SignInSheet.tsx`).
+
+### Tests
+
+- `deleteAccountPage.test.ts` and `e2e/delete-account.spec.ts` (signed out on a phone-sized screen in both languages, the return path through sign-in, the panel in view); the route walk and the axe check cover the page.
+
 ## v5.203.1 - Count kaza debt off: a past prayer stays neutral - 2026-12-07
 
 Owner, 2026-12-07: with "Count kaza debt" off, nothing is counted for the person, so a prayer they did not mark is not shown as a Miss.

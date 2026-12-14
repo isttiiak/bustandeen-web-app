@@ -39,8 +39,9 @@ describe('U10 sign-in gate', () => {
   it('the sheet is a portaled, labelled dialog that keeps the return path', () => {
     expect(sheet).toMatch(/createPortal\(/);
     expect(sheet).toMatch(/role="dialog"[\s\S]*aria-modal="true"[\s\S]*aria-labelledby=/);
-    expect(sheet).toContain(
-      "sessionStorage.setItem('bustandeen_redirect', location.pathname + location.search)"
+    // the whole address, "#" included (/settings#delete-account)
+    expect(sheet).toMatch(
+      /'bustandeen_redirect',\s*location\.pathname \+ location\.search \+ location\.hash/
     );
     expect(sheet).toContain("'Escape'");
   });

@@ -3,7 +3,7 @@ import en from '../locales/en/common.json';
 import bn from '../locales/bn/common.json';
 import navbar from '../components/Navbar.tsx?raw';
 
-// T3.2 About, Privacy, Feedback (and /contact, which redirects to it): the
+// T3.2 About, Privacy, Delete account, Feedback (and /contact, which redirects to it): the
 // pages and the shared FeedbackForm draw SVG icons only, no string in their
 // namespaces has emoji or em dashes (feature/section/type keys are built at
 // runtime, so whole namespaces are checked), at most one arch per screen, no
@@ -14,6 +14,7 @@ const files = import.meta.glob<string>(
   [
     './About.tsx',
     './Privacy.tsx',
+    './DeleteAccount.tsx',
     './Feedback.tsx',
     './Contact.tsx',
     '../components/FeedbackForm.tsx',
@@ -30,9 +31,9 @@ const strings = (node: unknown, prefix: string): [string, string][] =>
     ? [[prefix, node]]
     : Object.entries(node as Tree).flatMap(([k, v]) => strings(v, `${prefix}.${k}`));
 
-describe('About, Privacy and Feedback screens', () => {
+describe('About, Privacy, Delete account and Feedback screens', () => {
   it('finds the files', () => {
-    expect(Object.keys(files).length).toBe(5);
+    expect(Object.keys(files).length).toBe(6);
   });
 
   it.each(Object.keys(files))('%s renders no emoji or em dash', (path) => {
@@ -60,12 +61,15 @@ describe('About, Privacy and Feedback screens', () => {
   it.each([
     ['en', en],
     ['bn', bn],
-  ])('%s: about, privacy, feedback and feedbackForm have no emoji or em dash', (_lang, dict) => {
-    const d = dict as Tree;
-    const bad = ['about', 'privacy', 'feedback', 'feedbackForm']
-      .flatMap((ns) => strings(d[ns], ns))
-      .filter(([k, v]) => !QUOTED.has(k) && DASH_OR_EMOJI.test(v))
-      .map(([k]) => k);
-    expect(bad).toEqual([]);
-  });
+  ])(
+    '%s: about, privacy, delete account, feedback and feedbackForm have no emoji or em dash',
+    (_lang, dict) => {
+      const d = dict as Tree;
+      const bad = ['about', 'privacy', 'deleteAccountPage', 'feedback', 'feedbackForm']
+        .flatMap((ns) => strings(d[ns], ns))
+        .filter(([k, v]) => !QUOTED.has(k) && DASH_OR_EMOJI.test(v))
+        .map(([k]) => k);
+      expect(bad).toEqual([]);
+    }
+  );
 });

@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { BTN_DANGER, BTN_QUIET } from './settingsParts.js';
 import { useAccountDeletion } from './useAccountDeletion.js';
+import { useScrollToHash } from '../../hooks/useScrollToHash.js';
 
 /** Delete the whole account: confirm, then verify it is really you, then erase. */
 export function DeleteAccountPanel() {
@@ -20,8 +21,13 @@ export function DeleteAccountPanel() {
     reauthWithPassword,
     reauthWithGoogle,
   } = useAccountDeletion();
+  // /settings#delete-account (the link on the public /delete-account page)
+  const panelRef = useScrollToHash('delete-account');
   return (
-    <div className="mt-4 rounded-card border border-red-400/40 bg-red-500/[0.06] p-4">
+    <div
+      ref={panelRef}
+      className="mt-4 rounded-card border border-red-400/40 bg-red-500/[0.06] p-4"
+    >
       <p className="text-red-400 font-bold text-sm mb-1">
         {t('settings.deleteAccount', 'Delete account')}
       </p>

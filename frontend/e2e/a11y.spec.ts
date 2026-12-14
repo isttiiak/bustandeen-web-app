@@ -110,6 +110,7 @@ const AXE_ROUTES = [
   '/profile',
   '/about',
   '/privacy',
+  '/delete-account',
 ];
 
 async function axeViolations(page: Page, include?: string): Promise<string[]> {
