@@ -17,7 +17,7 @@ import {
  * person's own (its status, or open). It never says that a prayer is excused: the app may
  * keep salat answers on the device, so it joins those dates on screen itself.
  */
-export type CheckInCell = 'auto' | 'waiting' | PrayerStatus;
+type CheckInCell = 'auto' | 'waiting' | PrayerStatus;
 
 export interface CheckIn {
   due: string;

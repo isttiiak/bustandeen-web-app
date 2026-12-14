@@ -5,7 +5,7 @@ import type { PrayerId } from '../models/SalatLog.js';
  * match the app's (frontend utils/salatPrefs.ts TASBIH_MODES), or the marks of auto-mark
  * would be counted under another zikr.
  */
-export type TasbihMode = 'tahlil' | 'takbir34';
+type TasbihMode = 'tahlil' | 'takbir34';
 
 const TASBIH: Record<TasbihMode, ReadonlyArray<readonly [string, number]>> = {
   takbir34: [
