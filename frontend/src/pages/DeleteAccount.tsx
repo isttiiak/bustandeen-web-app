@@ -20,7 +20,7 @@ import { CARD } from '../components/bustanStyles.js';
 
 /** List keys under deleteAccountPage.* in both locales. */
 export const DELETED_KEYS = ['logs', 'profile', 'login'] as const;
-export const KEPT_KEYS = ['messages', 'sadaqah', 'ids', 'emails', 'device'] as const;
+export const KEPT_KEYS = ['messages', 'inbox', 'sadaqah', 'ids', 'emails', 'device'] as const;
 
 const HEADING = 'text-white font-bold text-sm mb-2 flex items-center gap-2';
 const ICON = 'w-4 h-4 text-brand-emerald shrink-0';

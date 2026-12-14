@@ -2,6 +2,18 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.204.1 - Deleting an account: the emails you sent us - 2026-12-14
+
+Owner, 2026-12-14: emails people write to us are kept after an account is deleted, and the site says so.
+
+### Changed
+
+- **`/delete-account` ("What stays") and Privacy ("Your control")** say that emails sent to us stay in our mailbox, with the name and address, only as long as they are needed to help or to keep a record of the request, and are deleted on request. English and Bangla. Text only: the deletion is unchanged.
+
+### Tests
+
+- `deleteAccountPage.test.ts`: both pages carry the same sentence in both languages.
+
 ## v5.204.0 - A public page on deleting your account - 2026-12-14
 
 Google Play asks for a web link, open without signing in, that says how to delete an account and its data (task WEB-05). The deletion itself is unchanged: the page explains and points to the one flow in Settings.

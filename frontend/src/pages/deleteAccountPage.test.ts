@@ -19,6 +19,13 @@ describe('Delete account page', () => {
     for (const k of KEPT_KEYS) expect(kept[k], k).toBeTruthy();
   });
 
+  it.each([
+    ['en', en],
+    ['bn', bn],
+  ])('%s says the same about emails people sent us as Privacy', (_lang, dict) => {
+    expect(dict.privacy.yourControl.body2).toContain(dict.deleteAccountPage.kept.inbox);
+  });
+
   it('links to the delete account panel, and the panel scrolls to that link', () => {
     expect(page).toContain('to="/settings#delete-account"');
     expect(panel).toContain("useScrollToHash('delete-account')");

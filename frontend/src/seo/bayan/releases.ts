@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.204.1',
+    date: '2026-12-14',
+    text: {
+      en: {
+        title: 'Deleting your account: the emails you sent us',
+        added: [
+          'The Delete account and Privacy pages now say what happens to emails you sent us: they stay in our mailbox only as long as we need them, and we delete them if you ask.',
+        ],
+      },
+      bn: {
+        title: 'অ্যাকাউন্ট মোছা: আমাদের পাঠানো আপনার ইমেইল',
+        added: [
+          'অ্যাকাউন্ট মোছার পাতা ও গোপনীয়তা পাতা এখন জানায় আমাদের পাঠানো আপনার ইমেইলের কী হয়: যতদিন দরকার শুধু ততদিন তা আমাদের মেইলবক্সে থাকে, আর আপনি চাইলে আমরা তা মুছে দিই।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.204.0',
     date: '2026-12-14',
     text: {
