@@ -30,7 +30,7 @@ export const RELEASES: Release[] = [
           'Your excused days now keep a streak alive. They add nothing to it and take nothing from it, for salat, tahajjud, Monday and Thursday fasts, Quran and hifz.',
           'Forgot to log the end of a period? You can now choose one of the last three days or any other date.',
           'New: a PDF report of your cycles, for a doctor or for yourself. Choose how many cycles and what it includes, see a preview, then download it. It is made on your device and not sent anywhere.',
-          'In the prayer calendar, Rayhanah days now look like full days, so you can show or share it. If you want to see them as flowers, turn that on in Salat settings or Rayhanah settings.',
+          'In the prayer calendar, Rayhanah days now look like full days, so you can show or share it. If you want to see them as flowers, turn that on in Rayhanah settings.',
           'Discreet mode now reveals nothing outside the Rayhanah page: Home has no row for it, and excused prayers look like prayers that are done. Nothing is recorded as prayed.',
         ],
         fixed: [
@@ -49,7 +49,7 @@ export const RELEASES: Release[] = [
           'অব্যাহতির দিনগুলোতে এখন আপনার ধারাবাহিকতা বজায় থাকে। এতে কিছু যোগও হয় না, কমেও না। সালাত, তাহাজ্জুদ, সোম ও বৃহস্পতিবারের রোজা, কুরআন ও হিফজ, সবখানেই একই নিয়ম।',
           'রায়হানাহর দিন শেষ হওয়ার কথা লিখতে ভুলে গেছেন? এখন শেষ তিন দিনের একটি বা অন্য যেকোনো তারিখ বেছে নিতে পারবেন।',
           'নতুন: আপনার চক্রের একটি PDF রিপোর্ট, ডাক্তারকে দেখানোর জন্য বা নিজের জন্য। কতগুলো চক্র ও কী কী থাকবে তা বেছে নিন, প্রিভিউ দেখুন, তারপর ডাউনলোড করুন। এটি আপনার ডিভাইসেই তৈরি হয়, কোথাও পাঠানো হয় না।',
-          'নামাজের ক্যালেন্ডারে রায়হানাহর দিনগুলো এখন পূর্ণ দিনের মতো দেখায়, তাই ক্যালেন্ডারটি অন্যকে দেখাতে বা শেয়ার করতে পারেন। দিনগুলো ফুল হিসেবে দেখতে চাইলে সালাত সেটিংস বা রায়হানাহ সেটিংস থেকে চালু করুন।',
+          'নামাজের ক্যালেন্ডারে রায়হানাহর দিনগুলো এখন পূর্ণ দিনের মতো দেখায়, তাই ক্যালেন্ডারটি অন্যকে দেখাতে বা শেয়ার করতে পারেন। দিনগুলো ফুল হিসেবে দেখতে চাইলে রায়হানাহ সেটিংস থেকে চালু করুন।',
           'সংযত মোডে এখন রায়হানাহর পাতার বাইরে কিছুই প্রকাশ পায় না: হোমে এর কোনো সারি থাকে না, আর অব্যাহতির নামাজগুলো আদায় করা নামাজের মতোই দেখায়। কিছুই আদায় হিসেবে সংরক্ষণ হয় না।',
         ],
         fixed: [

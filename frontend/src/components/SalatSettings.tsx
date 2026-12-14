@@ -34,11 +34,8 @@ import {
 } from '../utils/salatPrefs.js';
 import { translateReference } from '../utils/localeReference.js';
 import { useSalatDebt } from '../hooks/useSalatLog.js';
-import { useIsFemale } from '../hooks/useCycle.js';
-import { useDiscreet } from '../hooks/useDiscreet.js';
 import KazaDebtReset from './KazaDebtReset.js';
 import FreshStart from './FreshStart.js';
-import CalendarFlowersToggle from './CalendarFlowersToggle.js';
 import Switch from './Switch.js';
 
 /**
@@ -60,9 +57,6 @@ export default function SalatSettings({ open, onClose }: { open: boolean; onClos
   const [showNafl, setShowNafl] = useState<boolean>(() => getShowNaflGuide());
   const [showAdhkar, setShowAdhkar] = useState<boolean>(() => getShowSalatAdhkar());
   const { data: debt } = useSalatDebt();
-  // Not in discreet mode: the setting itself names Rayhanah (it stays in Rayhanah settings)
-  const isFemale = useIsFemale();
-  const discreet = useDiscreet();
 
   const chooseTasbih = (m: TasbihMode) => {
     setTasbih(m);
@@ -330,8 +324,6 @@ export default function SalatSettings({ open, onClose }: { open: boolean; onClos
                   </label>
                 </div>
               </section>
-
-              {isFemale && !discreet && <CalendarFlowersToggle className={ITEM} />}
 
               {/* ── Kaza debt reset ─────────────────────────────────── */}
               {(debt?.totalOwed ?? 0) > 0 && (

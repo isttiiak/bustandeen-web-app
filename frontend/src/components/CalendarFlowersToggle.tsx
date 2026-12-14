@@ -4,7 +4,8 @@ import { useUiStore } from '../store/useUiStore.js';
 import Switch from './Switch.js';
 
 /** Flowers on the prayer calendar for her excused days. Off at first: they read as full days,
- * so the calendar can be shown or shared. In the Salat settings and the Rayhanah settings. */
+ * so the calendar can be shown or shared. Only in the Rayhanah settings: its
+ * name mentions Rayhanah, and Salat settings may be open in front of others. */
 export default function CalendarFlowersToggle({ className = '' }: { className?: string }) {
   const { t } = useTranslation();
   const discreet = useDiscreet();
