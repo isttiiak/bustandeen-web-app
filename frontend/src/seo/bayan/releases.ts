@@ -21,6 +21,30 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.204.0',
+    date: '2026-12-14',
+    text: {
+      en: {
+        title: 'How to delete your account, on one page',
+        added: [
+          'A new page, bustandeen.com/delete-account, says how to delete your account, what is deleted and what stays. It opens without signing in, and you can reach it from the Privacy page.',
+        ],
+        fixed: [
+          'The Privacy and Terms pages now name the right place to delete your account: the bottom of Settings, not your Profile page.',
+        ],
+      },
+      bn: {
+        title: 'অ্যাকাউন্ট মোছার নিয়ম, এক পাতায়',
+        added: [
+          'নতুন পাতা bustandeen.com/delete-account জানায় কীভাবে আপনার অ্যাকাউন্ট মুছবেন, কী মুছে যায় আর কী থেকে যায়। এটি সাইন ইন ছাড়াই খোলে, আর গোপনীয়তা পাতা থেকেও যাওয়া যায়।',
+        ],
+        fixed: [
+          'গোপনীয়তা ও শর্তাবলি পাতায় এখন অ্যাকাউন্ট মোছার সঠিক জায়গা লেখা আছে: সেটিংসের একেবারে নিচে, প্রোফাইল পাতায় নয়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.203.1',
     date: '2026-12-07',
     text: {

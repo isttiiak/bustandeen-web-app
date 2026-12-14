@@ -14,6 +14,7 @@ Bustandeen helps Muslims build consistent worship habits with authentic Quran an
 - [About](https://bustandeen.com/about): The app's mission and feature overview.
 - [Reference map](https://bustandeen.com/references): Every Quran, hadith, scholarly and data source the app cites, with its purpose and check status ([JSON](https://bustandeen.com/references.json)).
 - [Privacy Policy](https://bustandeen.com/privacy): What data is collected, what stays on-device, and user controls.
+- [Delete your account](https://bustandeen.com/delete-account): How to delete an account and its data, what is deleted and what stays.
 
 ## Reference pages (public, no account needed)
 

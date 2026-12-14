@@ -38,6 +38,7 @@ const ROUTES = [
   '/sadaqah/thank-you',
   '/about',
   '/privacy',
+  '/delete-account',
   '/feedback',
   '/contact',
   '/library/duas',

@@ -25,6 +25,7 @@ import {
   LockClosedIcon,
   ChartBarIcon,
   BookOpenIcon,
+  TrashIcon,
   HomeIcon,
   BriefcaseIcon,
   ClockIcon,
@@ -70,6 +71,7 @@ const PAGE_KEYS: Record<string, string> = {
   '/journey': 'nav.journey',
   '/profile': 'nav.myProfile',
   '/musafir': 'nav.musafir',
+  '/delete-account': 'settings.deleteAccount',
   '/library/duas': 'home.libraryDuaTitle',
   '/library/adhkar': 'home.libraryAdhkarTitle',
   '/library/asma-ul-husna': 'home.libraryAsmaTitle',
@@ -95,6 +97,7 @@ const PAGE_META: Record<
   '/journey': { title: 'Journey', Icon: MapIcon },
   '/about': { title: 'About Bustandeen', Icon: LeafIcon },
   '/privacy': { title: 'Privacy', Icon: LockClosedIcon },
+  '/delete-account': { title: 'Delete account', Icon: TrashIcon },
   '/references': { title: 'Reference Map', Icon: BookOpenIcon },
   '/terms': { title: 'Terms', Icon: DocumentTextIcon },
   '/feedback': { title: 'Feedback', Icon: ChatBubbleLeftRightIcon },
@@ -108,7 +111,7 @@ const PAGE_META: Record<
   '/library/calendar': { title: 'Bustandeen Calendar', Icon: CalendarDaysIcon },
 };
 const HOME_META: (typeof PAGE_META)[string] = { title: 'Home', Icon: HomeIcon };
-// Maps each page to its logical parent for the back button
+// Maps each page to its logical parent for the back button (not listed: Home)
 const PARENT_ROUTES: Record<string, string> = {
   '/zikr': '/',
   '/zikr/analytics': '/zikr',
@@ -123,9 +126,8 @@ const PARENT_ROUTES: Record<string, string> = {
   '/settings': '/',
   '/journey': '/',
   '/about': '/',
-  '/privacy': '/',
+  '/delete-account': '/privacy',
   '/references': '/about',
-  '/terms': '/',
   '/feedback': '/',
   '/contact': '/',
   '/profile': '/',
