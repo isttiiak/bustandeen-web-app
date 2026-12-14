@@ -23,6 +23,7 @@ Owner, 2026-12-14: stepping back two or three āyāt and forward again filled th
 
 - A session or āyāt that could not be saved (offline, or the page closed) were lost; they now wait in the outbox. A late, older save never shortens a session.
 - **Broken words in the Bangla translations** (owner: 3:97, 3:125). All 6236 āyāt of both Bangla editions were scanned: 51 of Muhiuddin Khan's and 3 of Zohurul Hoque's had a damaged word, already in Tanzil's own file. They are mended when shown, so copies saved on a device are too (`utils/translationFixes.ts`, sources there).
+- Offline, a surah that could not be loaded showed the one before it under its own name, and going on credited it as read. Nothing is shown or counted until its text is there.
 - A surah heard to its end no longer offers to "Continue" from its last second.
 
 ### Notes

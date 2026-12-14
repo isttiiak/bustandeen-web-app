@@ -74,6 +74,9 @@ export function useReaderText({
   useEffect(() => {
     let alive = true;
     setLoading(true);
+    // The surah before must not stand in for this one when it cannot be loaded.
+    setAyat([]);
+    setIdx(0);
     setResumeAyah(null);
     resumePromptDoneRef.current = false;
     suppressSaveRef.current = false;

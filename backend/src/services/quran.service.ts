@@ -149,8 +149,10 @@ export async function addAyatReading(
   const track: QuranTrack =
     input.track ?? (input.advanceKhatm ? 'khatam' : surah === undefined ? 'listen' : 'read');
 
+  // $eq: whatever arrives is compared as a value, never read as a query operator.
+  const thatDay = { userId: { $eq: userId }, date: { $eq: date } };
   let log = await QuranLog.findOneAndUpdate(
-    { userId, date },
+    thatDay,
     { $setOnInsert: { pages: 0, ayat: 0 } },
     { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true }
   );
@@ -194,7 +196,7 @@ export async function addAyatReading(
   if (added > 0 || trackAyat > 0) {
     log =
       (await QuranLog.findOneAndUpdate(
-        { userId, date },
+        thatDay,
         { $inc: { ayat: added, [TRACK_FIELD.get(track) ?? 'readAyat']: trackAyat } },
         { returnDocument: 'after' }
       )) ?? log;

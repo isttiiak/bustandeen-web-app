@@ -1751,9 +1751,21 @@ test('quran reader: a surah read again counts again, and Continue does not', asy
     [...(await outbox(page)).matchAll(/"ayat": \[([^\]]*)\]/g)].map(
       (m) => JSON.parse(`[${m[1]}]`) as number[]
     );
-  await open(page, { as: 'brother' }, '/quran/read/112');
+  // The surah is opened again offline, so the service worker must have kept it:
+  // on a slow machine the page opens before the worker is in charge.
+  test.slow();
+  await enterDemo(page, { as: 'brother' });
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 45_000 });
+  await go(page, '/quran/read/112');
+  await page.waitForFunction(async () => !!(await caches.match('/quran/uthmani/112.json')));
   await context.setOffline(true);
   for (let i = 0; i < 4; i++) await press(page, 'Next ayah');
+  // Surah 113 was never opened, so offline it has no text: nothing to finish.
+  await expect(page).toHaveURL(/\/quran\/read\/113/);
+  await expect(page.getByText('Could not load the surah.')).toBeVisible();
+  await expect(button(page, 'Next ayah')).toHaveCount(0);
+  await page.keyboard.press('ArrowRight');
+  await expect(page).toHaveURL(/\/quran\/read\/113/);
   await go(page, '/quran/read/112'); // the same surah once more
   for (let i = 0; i < 2; i++) await press(page, 'Next ayah');
   await press(page, 'Previous ayah'); // left one āyah back

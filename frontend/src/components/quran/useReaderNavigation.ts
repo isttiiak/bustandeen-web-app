@@ -197,6 +197,7 @@ export function useReaderNavigation({
   );
 
   const goNext = useCallback(() => {
+    if (!ayat.length) return; // nothing on screen: nothing read, no surah finished
     stopAudio();
     if (idx < lastIdx) {
       markRead(idx); // moving past the current ayah = it was read
@@ -242,6 +243,7 @@ export function useReaderNavigation({
       celebrateKhatm();
     }
   }, [
+    ayat.length,
     idx,
     lastIdx,
     markRead,
