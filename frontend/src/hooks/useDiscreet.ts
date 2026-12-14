@@ -20,7 +20,7 @@ export const useCalendarFlowers = (): boolean =>
   useUiStore((s) => s.salatCalendarFlowers && !s.discreetMode);
 
 /** How many of a wholly excused day's five prayers are drawn as done: those that have begun. */
-export function excusedDoneCount(date: string, now: Date = new Date()): number {
+function excusedDoneCount(date: string, now: Date = new Date()): number {
   return date === salatToday(now) ? (prayersDue(now) ?? 5) : 5;
 }
 
