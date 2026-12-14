@@ -244,4 +244,252 @@ export const FEATURE_GUIDES: Guide[] = [
       },
     },
   },
+  {
+    slug: 'reading-views',
+    parent: 'quran-habit',
+    icon: 'book',
+    appPath: '/quran/read',
+    updated: '2026-12-15',
+    text: {
+      en: {
+        title: 'Three ways to read',
+        summary: 'One āyah at a time, a surah to scroll, or a full page of Arabic.',
+        sections: [
+          {
+            heading: 'Choosing a view',
+            paragraphs: [
+              'Open any surah. At the top there are three icons: One āyah, List and Page. Tap one at any time. You stay at the same āyah, and the app remembers your choice. It is also in Quran settings, under Reading view.',
+            ],
+          },
+          {
+            heading: 'One āyah',
+            paragraphs: [
+              'One āyah fills the card, with its pronunciation and meaning. Next takes you on and Previous takes you back. It is good for reading slowly and thinking about the meaning.',
+            ],
+          },
+          {
+            heading: 'List',
+            paragraphs: [
+              'One surah to scroll, with an āyah in each row and its pronunciation and meaning under it. The number of an āyah turns green when it has been counted.',
+              'At the end of the surah you can go to the next or the previous one, or use the back button at the top.',
+            ],
+          },
+          {
+            heading: 'Page',
+            paragraphs: [
+              'Only the Arabic, for those who read fast. The āyāt follow each other without a break. When a surah ends, the next one begins under an arch with its name, for as long as you want to read.',
+              'Nothing else is on the page. Tap an āyah to bring up its buttons, and tap it again to hide them.',
+            ],
+          },
+          {
+            heading: 'The buttons of an āyah',
+            paragraphs: ['They are the same in every view.'],
+            list: [
+              'Recite: hear this āyah.',
+              'Save: keep it in the Saved tab.',
+              'Notes: write your own note on it.',
+              'Share: make an image of it.',
+              'Tafsir: read its explanation (when signed in).',
+            ],
+          },
+          {
+            heading: 'What counts as read',
+            paragraphs: [
+              'In One āyah, an āyah counts when you go on to the next. In List and Page it counts when it was on your screen long enough to be read and you have scrolled past it. Āyāt you scroll past quickly are not counted.',
+              'An āyah counts once in a reading, even if you change the view. In a khatam your bookmark moves only over āyāt read in order.',
+            ],
+          },
+          {
+            heading: 'Listening while you read',
+            paragraphs: [
+              'Tap Recite and a small bar appears with pause, volume, speed and stop. With Auto-play āyāt on in Quran settings, One āyah and List go on to the next āyah by themselves. Page recites only the āyah you tapped.',
+              'In List the page follows the recitation. If you scroll away, a button takes you back to the āyah being recited.',
+            ],
+          },
+          {
+            heading: 'Pronunciation and meaning',
+            paragraphs: [
+              'The pronunciation in Latin letters is on at first. You can turn it off in Quran settings, choose the translations you want, and change the size of the text.',
+            ],
+          },
+        ],
+        cta: 'Open the Quran',
+      },
+      bn: {
+        title: 'পড়ার তিনটি ধরন',
+        summary: 'একবারে একটি আয়াত, স্ক্রল করে একটি সূরা, অথবা পুরো পৃষ্ঠা আরবি।',
+        sections: [
+          {
+            heading: 'ধরন বেছে নেওয়া',
+            paragraphs: [
+              'যেকোনো সূরা খুলুন। উপরে তিনটি আইকন আছে: এক আয়াত, তালিকা ও পৃষ্ঠা। যেকোনো সময় চাপুন। আপনি একই আয়াতে থাকবেন, আর অ্যাপ আপনার পছন্দ মনে রাখবে। কুরআন সেটিংসেও "পড়ার ধরন" নামে এটি আছে।',
+            ],
+          },
+          {
+            heading: 'এক আয়াত',
+            paragraphs: [
+              'কার্ডে একটি আয়াত থাকে, সাথে উচ্চারণ ও অর্থ। পরবর্তী চাপলে সামনে যায়, পূর্ববর্তী চাপলে পেছনে। ধীরে পড়া ও অর্থ নিয়ে ভাবার জন্য এটি ভালো।',
+            ],
+          },
+          {
+            heading: 'তালিকা',
+            paragraphs: [
+              'স্ক্রল করে একটি সূরা পড়ুন। প্রতি সারিতে একটি আয়াত, নিচে উচ্চারণ ও অর্থ। আয়াতটি গোনা হলে তার নম্বর সবুজ হয়ে যায়।',
+              'সূরার শেষে পরের বা আগের সূরায় যেতে পারেন, অথবা উপরের ফিরে যাওয়ার বোতাম চাপতে পারেন।',
+            ],
+          },
+          {
+            heading: 'পৃষ্ঠা',
+            paragraphs: [
+              'শুধু আরবি, যারা দ্রুত পড়েন তাদের জন্য। আয়াতগুলো একটির পর একটি একটানা চলে। একটি সূরা শেষ হলে পরেরটি তার নাম লেখা খিলানের নিচে শুরু হয়, যতক্ষণ আপনি পড়তে চান।',
+              'পাতায় আর কিছু থাকে না। বোতাম দেখতে আয়াতে ট্যাপ করুন, আবার ট্যাপ করলে চলে যাবে।',
+            ],
+          },
+          {
+            heading: 'আয়াতের বোতামগুলো',
+            paragraphs: ['সব ধরনেই এগুলো এক।'],
+            list: [
+              'তিলাওয়াত: আয়াতটি শুনুন।',
+              'সেভ: সংরক্ষিত ট্যাবে রাখুন।',
+              'নোট: আয়াতটি নিয়ে নিজের নোট লিখুন।',
+              'শেয়ার: আয়াতটির ছবি তৈরি করুন।',
+              'তাফসীর: ব্যাখ্যা পড়ুন (সাইন ইন করা থাকলে)।',
+            ],
+          },
+          {
+            heading: 'কোনটি পড়া হিসেবে গোনা হয়',
+            paragraphs: [
+              'এক আয়াতে, পরেরটিতে গেলে আয়াতটি গোনা হয়। তালিকা ও পৃষ্ঠায় আয়াতটি পড়ার মতো সময় পর্দায় থাকলে এবং আপনি সেটি পেরিয়ে গেলে গোনা হয়। দ্রুত স্ক্রল করে পেরিয়ে যাওয়া আয়াত গোনা হয় না।',
+              'ধরন বদলালেও একবারের পড়ায় একটি আয়াত একবারই গোনা হয়। খতমে আপনার বুকমার্ক শুধু ক্রমানুসারে পড়া আয়াতের ওপর দিয়ে এগোয়।',
+            ],
+          },
+          {
+            heading: 'পড়ার সাথে শোনা',
+            paragraphs: [
+              'তিলাওয়াত চাপলে ছোট একটি বার আসে, তাতে বিরতি, ভলিউম, গতি ও থামানোর বোতাম থাকে। কুরআন সেটিংসে "আয়াত স্বয়ংক্রিয়ভাবে চালান" চালু থাকলে এক আয়াত ও তালিকা নিজে থেকেই পরের আয়াতে যায়। পৃষ্ঠায় শুধু যে আয়াতে ট্যাপ করেছেন সেটিই তিলাওয়াত হয়।',
+              'তালিকায় পাতাটি তিলাওয়াতের সাথে সাথে চলে। স্ক্রল করে দূরে গেলে একটি বোতাম আপনাকে চলমান আয়াতে ফিরিয়ে আনে।',
+            ],
+          },
+          {
+            heading: 'উচ্চারণ ও অর্থ',
+            paragraphs: [
+              'ল্যাটিন হরফে উচ্চারণ শুরুতে চালু থাকে। কুরআন সেটিংসে এটি বন্ধ করতে, পছন্দের অনুবাদ বেছে নিতে এবং লেখার আকার বদলাতে পারেন।',
+            ],
+          },
+        ],
+        cta: 'কুরআন খুলুন',
+      },
+    },
+  },
+  {
+    slug: 'notes-on-ayat',
+    parent: 'quran-habit',
+    icon: 'book',
+    appPath: '/quran/bookmarks',
+    updated: '2026-12-15',
+    text: {
+      en: {
+        title: 'Notes on an āyah',
+        summary: 'Write what an āyah means to you and find it again in the Saved tab.',
+        sections: [
+          {
+            heading: 'What it is for',
+            paragraphs: [
+              'Some āyāt stay with you: they answer a worry, remind you of a day, or make you grateful. A note keeps that beside the āyah, in your own words.',
+            ],
+          },
+          {
+            heading: 'Writing a note',
+            paragraphs: ['You need to be signed in.'],
+            steps: [
+              'Open a surah and tap Notes under the āyah, beside Save. In the Page view, tap the āyah first.',
+              'Write as much as you like, up to 4,000 characters. The āyah and its meaning stay above your text.',
+              'Tap Save note. The Notes button is filled on āyāt that have one.',
+            ],
+          },
+          {
+            heading: 'Finding your notes',
+            paragraphs: [
+              'Open Saved in the Quran section and choose Notes, between Ayat and Duas. Each note is shown with its āyah, the newest first. From there you can edit it or open the āyah.',
+            ],
+          },
+          {
+            heading: 'Changing or deleting',
+            paragraphs: [
+              'Open the note again to change it. Delete removes it for good. If you leave with unsaved words, the app asks you first.',
+            ],
+          },
+          {
+            heading: 'Time for writing',
+            paragraphs: [
+              'Take your time. The minutes you spend writing are kept in your Quran session history as note time, apart from reading and tafsir.',
+            ],
+          },
+          {
+            heading: 'Your privacy',
+            paragraphs: [
+              'Only you see your notes in the app; friends never do. They are encrypted before they are stored, they are in the backup you can download, and they are deleted with your Quran data or your account.',
+            ],
+          },
+        ],
+        note: {
+          after: 0,
+          bold: 'A note is your own reflection, not a tafsir.',
+          text: ' For what an āyah means, read its tafsir or ask a scholar.',
+        },
+        cta: 'Open Saved',
+      },
+      bn: {
+        title: 'আয়াতে নোট',
+        summary: 'একটি আয়াত আপনার কাছে কী অর্থ বহন করে লিখে রাখুন, সংরক্ষিত ট্যাবে আবার খুঁজে পান।',
+        sections: [
+          {
+            heading: 'এটি কেন',
+            paragraphs: [
+              'কিছু আয়াত মনে থেকে যায়: কোনো দুশ্চিন্তার উত্তর দেয়, কোনো দিনের কথা মনে করায়, বা মনে কৃতজ্ঞতা আনে। নোট সেই কথাটি আপনার নিজের ভাষায় আয়াতের পাশে রেখে দেয়।',
+            ],
+          },
+          {
+            heading: 'নোট লেখা',
+            paragraphs: ['আগে সাইন ইন করা থাকতে হবে।'],
+            steps: [
+              'একটি সূরা খুলে আয়াতের নিচে সেভের পাশে নোট চাপুন। পৃষ্ঠায় আগে আয়াতে ট্যাপ করুন।',
+              'যত ইচ্ছা লিখুন, সর্বোচ্চ ৪,০০০ অক্ষর। আয়াত ও তার অর্থ আপনার লেখার উপরে থাকে।',
+              'নোট সেভ করুন চাপুন। যে আয়াতে নোট আছে সেখানে নোট বোতামটি ভরাট দেখায়।',
+            ],
+          },
+          {
+            heading: 'নোট খুঁজে পাওয়া',
+            paragraphs: [
+              'কুরআন অংশে সংরক্ষিত খুলে আয়াত ও দু’আর মাঝে নোট বেছে নিন। প্রতিটি নোট তার আয়াতসহ দেখা যায়, নতুনটি আগে। সেখান থেকে নোট সম্পাদনা করতে বা আয়াতটি খুলতে পারেন।',
+            ],
+          },
+          {
+            heading: 'বদলানো বা মুছে ফেলা',
+            paragraphs: [
+              'বদলাতে নোটটি আবার খুলুন। মুছুন চাপলে সেটি স্থায়ীভাবে চলে যায়। সেভ না করে বের হতে চাইলে অ্যাপ আগে জিজ্ঞেস করে।',
+            ],
+          },
+          {
+            heading: 'লেখার সময়',
+            paragraphs: [
+              'সময় নিয়ে লিখুন। লেখার মিনিটগুলো আপনার কুরআন সেশনের ইতিহাসে নোটের সময় হিসেবে থাকে, পড়া ও তাফসীর থেকে আলাদা।',
+            ],
+          },
+          {
+            heading: 'আপনার গোপনীয়তা',
+            paragraphs: [
+              'অ্যাপে আপনার নোট শুধু আপনিই দেখেন, বন্ধুরা কখনো নয়। সংরক্ষণের আগে এগুলো এনক্রিপ্ট করা হয়, আপনার ডাউনলোড করা ব্যাকআপে থাকে, আর কুরআনের ডেটা বা অ্যাকাউন্ট মুছলে মুছে যায়।',
+            ],
+          },
+        ],
+        note: {
+          after: 0,
+          bold: 'নোট আপনার নিজের ভাবনা, তাফসীর নয়।',
+          text: ' আয়াতের অর্থ জানতে তাফসীর পড়ুন বা আলেমকে জিজ্ঞেস করুন।',
+        },
+        cta: 'সংরক্ষিত খুলুন',
+      },
+    },
+  },
 ];

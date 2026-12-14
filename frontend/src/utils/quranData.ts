@@ -34,6 +34,14 @@ export interface AyahText {
   /** Latin pronunciation (alquran.cloud en.transliteration) — present only
    * when the reader has transliteration enabled */
   transliteration?: string;
+  /** On a surah's first āyah: the basmala `arabic` opens with, when it is not
+   * part of the āyah itself */
+  bismillah?: string;
+}
+
+/** The āyah's own words, without the basmala in front of a surah's first one. */
+export function ayahWithoutBasmala(a: AyahText): string {
+  return a.bismillah ? a.arabic.slice(a.bismillah.length + 1) : a.arabic;
 }
 
 /** Translations the reader can show (up to two at once — Istiak's spec). */
@@ -237,6 +245,20 @@ async function loadAyahExtras(surah: number, all: string[], withTranslit: boolea
   return extras;
 }
 
+const arabicOf = (text: TanzilSurah): AyahText[] =>
+  arabicAyahs(text).map((arabic, i) => ({
+    numberInSurah: i + 1,
+    number: text.start + i,
+    arabic,
+    translations: [],
+    ...(i === 0 && text.bismillah ? { bismillah: text.bismillah } : {}),
+  }));
+
+/** Only the Arabic of a surah: bundled, so nothing is asked of another site. */
+export async function loadSurahArabic(surah: number): Promise<AyahText[]> {
+  return arabicOf(await loadTanzilSurah(surah));
+}
+
 /** Arabic (Uthmani, bundled Tanzil text) + the selected translations (1–2)
  * for one surah, plus the free transliteration edition when requested
  * (pronunciation aid). If the translations can't be fetched (offline and not
@@ -252,12 +274,13 @@ export async function loadSurahText(
 
   const [text, extras] = await Promise.all([
     loadTanzilSurah(surah),
-    loadAyahExtras(surah, all, withTranslit).catch(() => undefined),
+    loadAyahExtras(surah, all, withTranslit)
+      // Offline, a surah kept before the pronunciation was on still has its meaning
+      .catch(() => (withTranslit ? loadAyahExtras(surah, eds, false) : undefined))
+      .catch(() => undefined),
   ]);
-  return arabicAyahs(text).map((arabic, i) => ({
-    numberInSurah: i + 1,
-    number: text.start + i,
-    arabic,
+  return arabicOf(text).map((a, i) => ({
+    ...a,
     // Mended here and not when saving, so copies already on a device are too.
     translations: eds.map((id, e) =>
       mendTranslation(id, surah, i + 1, extras?.[i]?.translations[e] ?? '')

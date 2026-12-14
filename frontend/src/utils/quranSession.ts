@@ -1,6 +1,7 @@
 /**
  * One Quran session as it is being read or heard: how long, which surahs and
- * āyāt, and the tafsir that was opened. Only totals per surah and per tafsir,
+ * āyāt, the tafsir that was opened and the time spent on personal notes (never
+ * their text). Only totals per surah, per tafsir and per note,
  * never a trail of taps. The server stores it as is, or only its time when the
  * person turned session details off (Quran settings).
  */
@@ -25,6 +26,13 @@ export interface QuranSessionTafsir {
   sec: number;
 }
 
+/** Time spent writing the personal note on one āyah. */
+export interface QuranSessionNote {
+  surah: number;
+  ayah: number;
+  sec: number;
+}
+
 export interface QuranSessionBody {
   clientSessionId: string;
   date: string;
@@ -39,6 +47,8 @@ export interface QuranSessionBody {
   mode?: QuranSessionMode;
   parts: QuranSessionPart[];
   tafsir: QuranSessionTafsir[];
+  notesSec: number;
+  notes: QuranSessionNote[];
 }
 
 /** Away this long, the next reading is a session of its own, not one that says
@@ -51,6 +61,8 @@ const MIN_SAVE_SEC = 5;
 /** Tafsir on screen for less was scrolled past, not opened to be read. */
 const MIN_TAFSIR_SEC = 5;
 const MAX_TAFSIR = 200;
+/** Writing stops for thinking: this long without a key is still writing. */
+const WRITING_STILL_MS = 180_000;
 
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 
@@ -60,7 +72,10 @@ const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(mi
  * two, while Āyat ad-Dayn or a page of tafsir gets the time it needs. Touching,
  * scrolling or the recitation playing starts it again.
  */
-export function stillnessAllowedMs(on: { words: number } | { tafsirChars: number }): number {
+export function stillnessAllowedMs(
+  on: { words: number } | { tafsirChars: number } | { writing: true }
+): number {
+  if ('writing' in on) return WRITING_STILL_MS;
   const sec =
     'words' in on ? clamp(30 + on.words * 3, 60, 300) : clamp(60 + on.tafsirChars / 10, 120, 420);
   return sec * 1000;
@@ -76,6 +91,8 @@ interface Heard {
   ayah?: number;
   /** Set while its tafsir is open and readable */
   tafsirEdition?: number;
+  /** The person's note on this āyah is open */
+  note?: boolean;
 }
 
 export class QuranSessionRecorder {
@@ -88,6 +105,7 @@ export class QuranSessionRecorder {
     { sec: number; ayat: number; read: [number, number] | null; seen: [number, number] | null }
   >();
   private tafsir = new Map<string, QuranSessionTafsir>();
+  private notes = new Map<string, QuranSessionNote>();
 
   constructor(
     private readonly source: 'read' | 'listen',
@@ -105,6 +123,7 @@ export class QuranSessionRecorder {
     this.sec = 0;
     this.parts = new Map();
     this.tafsir = new Map();
+    this.notes = new Map();
   }
 
   get sessionId(): string {
@@ -144,7 +163,7 @@ export class QuranSessionRecorder {
     return p;
   }
 
-  addTime({ surah, sec, until, ayah, tafsirEdition }: Heard): void {
+  addTime({ surah, sec, until, ayah, tafsirEdition, note }: Heard): void {
     if (!(sec > 0)) return;
     // The session starts when time first counts, not when the page opened.
     if (this.sec === 0) this.startedAt = until - sec * 1000;
@@ -153,7 +172,13 @@ export class QuranSessionRecorder {
     const p = this.part(surah);
     p.sec += sec;
     if (ayah) p.seen = widen(p.seen, ayah);
-    if (ayah && tafsirEdition) {
+    if (ayah && note) {
+      // The note covers the tafsir it was opened over.
+      const key = `${surah}:${ayah}`;
+      const n = this.notes.get(key);
+      if (n) n.sec += sec;
+      else this.notes.set(key, { surah, ayah, sec });
+    } else if (ayah && tafsirEdition) {
       const key = `${surah}:${ayah}:${tafsirEdition}`;
       const t = this.tafsir.get(key);
       if (t) t.sec += sec;
@@ -182,6 +207,8 @@ export class QuranSessionRecorder {
       };
     });
     const opened = [...this.tafsir.values()];
+    const written = [...this.notes.values()];
+    const tafsirSec = Math.min(total, Math.round(sumSec(opened)));
     return {
       clientSessionId: this.id,
       date: this.day,
@@ -189,7 +216,7 @@ export class QuranSessionRecorder {
       // Rounded up, so it is never shorter than the whole seconds counted
       endedAt: new Date(Math.ceil(this.lastAt)).toISOString(),
       activeDurationSec: total,
-      tafsirSec: Math.min(total, Math.round(opened.reduce((sum, t) => sum + t.sec, 0))),
+      tafsirSec,
       ayahCount: parts.reduce((sum, p) => sum + p.ayat, 0),
       pagesRead: 0,
       surahs: parts.map((p) => p.surah).slice(0, 50),
@@ -200,9 +227,17 @@ export class QuranSessionRecorder {
         .filter((t) => t.sec >= MIN_TAFSIR_SEC)
         .slice(0, MAX_TAFSIR)
         .map((t) => ({ ...t, sec: Math.round(t.sec) })),
+      notesSec: Math.min(total - tafsirSec, Math.round(sumSec(written))),
+      // As with the tafsir: opened and closed at once is not writing
+      notes: written
+        .filter((n) => n.sec >= MIN_TAFSIR_SEC)
+        .slice(0, MAX_TAFSIR)
+        .map((n) => ({ ...n, sec: Math.round(n.sec) })),
     };
   }
 }
+
+const sumSec = (rows: ReadonlyArray<{ sec: number }>) => rows.reduce((sum, r) => sum + r.sec, 0);
 
 function widen(range: [number, number] | null, ayah: number): [number, number] {
   return range ? [Math.min(range[0], ayah), Math.max(range[1], ayah)] : [ayah, ayah];

@@ -98,6 +98,8 @@ export function fieldContext(field: string, ...owner: string[]): string {
 export const fieldContexts = {
   cycleDay: (userId: string, date: string): string => fieldContext('cycleDay', userId, date),
   bodyStats: (userId: string): string => fieldContext('bodyStats', userId),
+  quranNote: (userId: string, surah: number, ayah: number): string =>
+    fieldContext('quranNote', userId, String(surah), String(ayah)),
   adminTotp: (accountId: string): string => fieldContext('adminTotp', accountId),
   adminTotpPending: (accountId: string): string => fieldContext('adminTotpPending', accountId),
 };

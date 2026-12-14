@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { ayahCountOf } from '../utils/surahAyahCounts.js';
+import { QURAN_NOTE_MAX } from '../models/QuranNote.js';
 import { QURAN_SESSION_MODES } from '../models/QuranReadingSession.js';
 import { clientToday, replayedClientToday } from './clientDay.js';
 
@@ -92,6 +93,20 @@ export const quranBookmarkSchema = z.object({
   }),
 });
 
+// PUT /api/quran/notes: the whole note on one āyah; empty text removes it
+export const quranNoteSchema = z.object({
+  body: z
+    .object({
+      surah: z.number().int().min(1).max(114),
+      ayah: z.number().int().min(1),
+      text: z.string().max(QURAN_NOTE_MAX),
+    })
+    .refine((b) => b.ayah <= ayahCountOf(b.surah), {
+      message: 'ayah must be an āyah of the given surah',
+      path: ['ayah'],
+    }),
+});
+
 export const quranHistorySchema = z.object({
   query: z.object({
     days: z.coerce.number().int().min(1).max(365).default(30),
@@ -169,6 +184,26 @@ export const quranSessionSaveSchema = z.object({
           surah: z.number().int().min(1).max(114),
           ayah: z.number().int().min(1).max(286),
           edition: z.number().int().min(1),
+          sec: z
+            .number()
+            .int()
+            .min(0)
+            .max(6 * 3600),
+        })
+      )
+      .max(200)
+      .default([]),
+    notesSec: z
+      .number()
+      .int()
+      .min(0)
+      .max(6 * 3600)
+      .default(0),
+    notes: z
+      .array(
+        z.object({
+          surah: z.number().int().min(1).max(114),
+          ayah: z.number().int().min(1).max(286),
           sec: z
             .number()
             .int()

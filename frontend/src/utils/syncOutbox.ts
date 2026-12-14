@@ -179,7 +179,7 @@ export async function sendOrQueue<T = unknown>(op: NewSyncOp): Promise<T> {
 const QUERY_ROOTS: Record<SyncTracker, string[][]> = {
   salat: [['salat']],
   fasting: [['fasting']],
-  quran: [['quran']],
+  quran: [['quran'], ['quran-notes']],
   cycle: [['cycle']],
   adhkar: [['adhkar']],
   // A logged count moves the day totals, streak, goal, sessions and Noor.

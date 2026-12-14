@@ -18,6 +18,7 @@ import AdhkarDay from '../src/models/AdhkarDay.js';
 import QuranLog from '../src/models/QuranLog.js';
 import QuranProfile from '../src/models/QuranProfile.js';
 import QuranReadingSession from '../src/models/QuranReadingSession.js';
+import QuranNote from '../src/models/QuranNote.js';
 import HifzEntry from '../src/models/HifzEntry.js';
 import HifzLog from '../src/models/HifzLog.js';
 import HifzProfile from '../src/models/HifzProfile.js';
@@ -206,6 +207,13 @@ async function seedEverything(uid, email) {
     endedAt: new Date('2026-10-07T02:10:00Z'),
     source: 'listen',
   });
+  await QuranNote.create({
+    userId: uid,
+    surah: 94,
+    ayah: 5,
+    enc: encryptJson({ text: 'my own note' }, fieldContexts.quranNote(uid, 94, 5)),
+    writtenAt: new Date('2026-10-07T03:00:00Z'),
+  });
   await HifzProfile.create({
     userId: uid,
     dailyNewTarget: 3,
@@ -321,6 +329,7 @@ describe('Backup v3: export, wipe, import restores exactly', () => {
     expect(f.salat.kaza.events).toHaveLength(2);
     expect(f.adhkar.days).toHaveLength(1);
     expect(f.quran.sessions).toHaveLength(1);
+    expect(f.quran.notes).toMatchObject([{ surah: 94, ayah: 5, text: 'my own note' }]);
     expect(f.hifz.entries).toHaveLength(1);
     expect(f.naseeh.plans).toHaveLength(1);
     expect(f.freshStarts.zikr[0]).toMatchObject({
@@ -394,6 +403,9 @@ describe('Backup v3: export, wipe, import restores exactly', () => {
     expect(decryptJson(day.enc, fieldContexts.cycleDay(A.uid, '2026-09-21'))).toMatchObject({
       flow: 'light',
     });
+    const note = await QuranNote.findOne({ userId: A.uid }).lean();
+    expect(note.enc).not.toContain('my own');
+    expect(note.writtenAt.toISOString()).toBe('2026-10-07T03:00:00.000Z');
     // Partner sharing is never switched on by a file.
     const cp = await CycleProfile.findOne({ userId: A.uid }).lean();
     expect(cp.partnerSyncEnabled).toBe(false);

@@ -15,9 +15,11 @@ import {
   type SurahMeta,
 } from '../utils/quranData.js';
 import { LISTEN_RESUME_MIN_SEC } from '../utils/listenResume.js';
-import { listenCountsAsAyat } from '../utils/quranPrefs.js';
+import { applyRecitationSpeed, listenCountsAsAyat } from '../utils/quranPrefs.js';
+import { useRecitationSpeed } from './quran/useRecitationSpeed.js';
 import { ListenMeter } from '../utils/listenMeter.js';
 import { RECITERS } from './quran/audioReciters.js';
+import { fmtClock } from './quran/fmtClock.js';
 import { ListenedToday } from './quran/ListenedToday.js';
 import { REWIND_SEC, useListenResume } from './quran/useListenResume.js';
 import { ListenResumePrompt } from './quran/ListenResumePrompt.js';
@@ -37,13 +39,6 @@ const SEND_EVERY_AYAT = 5;
  * day adds time but no āyāt. This is also how Rayhanah users keep their
  * Quran connection — and their Noor — alive.
  */
-
-function fmtClock(sec: number): string {
-  if (!Number.isFinite(sec)) return '0:00';
-  const m = Math.floor(sec / 60);
-  const s = Math.floor(sec % 60);
-  return `${m}:${String(s).padStart(2, '0')}`;
-}
 
 export default function QuranAudioPlayer() {
   const { t, i18n } = useTranslation();
@@ -153,7 +148,8 @@ export default function QuranAudioPlayer() {
     const a = audioRef.current;
     if (!a || a.getAttribute('src') !== src) return;
     const afresh = fromStartRef.current;
-    const { sec, until } = meterRef.current.advance(a.currentTime, Date.now(), afresh);
+    const at = a.currentTime;
+    const { sec, until } = meterRef.current.advance(at, Date.now(), afresh, a.playbackRate);
     if (sec <= 0) return;
     if (afresh) heardAyatRef.current.clear();
     fromStartRef.current = false;
@@ -194,9 +190,12 @@ export default function QuranAudioPlayer() {
     }
   }, [volume, muted]);
 
+  useRecitationSpeed(audioRef, takeIn);
+
   const startPlayback = () => {
     const a = audioRef.current;
     if (!a) return;
+    applyRecitationSpeed(a);
     a.volume = volume;
     a.muted = muted;
     // Offline / blocked: play() rejects and no 'play' progress follows, so

@@ -116,6 +116,17 @@ describe('listening time', () => {
     expect(r).toEqual({ sec: 600, until: T + 600_000 });
   });
 
+  it('at another speed counts the minutes spent, and every āyah heard', () => {
+    for (const speed of [0.5, 0.75, 1.25, 1.5]) {
+      const m = new ListenMeter();
+      m.markAt(0, T);
+      const spent = 1200 / speed; // the whole surah with the screen off
+      const { sec } = m.advance(1200, T + spent * 1000, false, speed);
+      expect(sec).toBeCloseTo(spent);
+      expect(m.ayatHeard(1200, 118)).toHaveLength(118);
+    }
+  });
+
   it('a seek, a pause or a stall is not listening', () => {
     const m = new ListenMeter();
     m.markAt(0, T);
@@ -205,6 +216,20 @@ describe('a session', () => {
       parts: [{ surah: 2, sec: 900, ayat: 1, from: 254, to: 254 }],
       tafsir: [{ surah: 2, ayah: 255, edition: 169, sec: 720 }],
     });
+  });
+
+  it('keeps the time spent writing a note apart from the reading', () => {
+    const r = recorder();
+    r.addTime({ surah: 2, ayah: 286, sec: 60, until: T + 60_000 });
+    r.addTime({ surah: 2, ayah: 286, sec: 120, until: T + 180_000, note: true });
+    r.addTime({ surah: 3, ayah: 8, sec: 3, until: T + 183_000, note: true }); // a glance
+    expect(r.body()).toMatchObject({
+      activeDurationSec: 183,
+      tafsirSec: 0,
+      notesSec: 123,
+      notes: [{ surah: 2, ayah: 286, sec: 120 }],
+    });
+    expect(stillnessAllowedMs({ writing: true })).toBe(180_000);
   });
 
   it('keeps each surah heard apart inside one session', () => {

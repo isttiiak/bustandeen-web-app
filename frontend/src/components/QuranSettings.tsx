@@ -26,6 +26,7 @@ import {
 } from '../utils/quranPrefs.js';
 import ExtLink from './ExtLink.js';
 import { ReciterSettings } from './quran/ReciterSettings.js';
+import { RecitationSpeedSettings } from './quran/RecitationSpeedSettings.js';
 import { ReaderPlaybackSettings } from './quran/ReaderPlaybackSettings.js';
 import { SettingsToggleCard } from './quran/SettingsToggleCard.js';
 import { SessionDetailsSettings } from './quran/SessionDetailsSettings.js';
@@ -319,6 +320,8 @@ export default function QuranSettings({ open, onClose }: { open: boolean; onClos
               </div>
 
               <ReciterSettings onListenChange={(id) => updateProfile.mutate({ reciterId: id })} />
+
+              <RecitationSpeedSettings open={open} />
 
               <div className="space-y-2.5">
                 <p className="text-white/80 text-xs font-bold">

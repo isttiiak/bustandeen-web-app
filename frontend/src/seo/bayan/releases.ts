@@ -21,6 +21,34 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.208.0',
+    date: '2026-12-15',
+    text: {
+      en: {
+        title: 'Three ways to read the Quran, and your own notes',
+        added: [
+          'The Quran reader now has three views, with three icons at the top. One āyah: one at a time, as before. List: scroll through a surah, one āyah per row with its pronunciation and meaning. Page: only the Arabic, flowing on from surah to surah.',
+          'Your place, today’s count and the reading timer are the same in all three. While scrolling, an āyah counts once you have had time to read it.',
+          'Write your own note on any āyah: a reflection, a story, something you are grateful for. Your notes are in the Saved tab, between Ayat and Duas. They are encrypted and only you can see them.',
+          'Choose the speed of the recitation in Quran settings, from 0.5x to 1.5x.',
+          'The pronunciation in Latin letters now shows by default. You can turn it off in Quran settings.',
+        ],
+        fixed: ['Sharing an āyah from fullscreen now opens the share window in front.'],
+      },
+      bn: {
+        title: 'কুরআন পড়ার তিনটি ধরন, আর আপনার নিজের নোট',
+        added: [
+          'কুরআন রিডারে এখন তিনভাবে পড়া যায়, উপরে তিনটি আইকন আছে। এক আয়াত: আগের মতো একবারে একটি। তালিকা: স্ক্রল করে একটি সূরা পড়ুন, প্রতি সারিতে একটি আয়াত, উচ্চারণ ও অর্থসহ। পৃষ্ঠা: শুধু আরবি, এক সূরার পর আরেক সূরা একটানা।',
+          'আপনার থামার জায়গা, আজকের হিসাব ও পড়ার সময় তিনটিতেই এক। স্ক্রল করার সময় আয়াতটি পড়ার মতো সময় পেলে তবেই সেটি গোনা হয়।',
+          'যেকোনো আয়াতে নিজের নোট লিখুন: কোনো ভাবনা, কোনো ঘটনা, কোনো কৃতজ্ঞতা। নোটগুলো সংরক্ষিত ট্যাবে আয়াত ও দু’আর মাঝে থাকে। এগুলো এনক্রিপ্ট করা থাকে, শুধু আপনিই দেখতে পান।',
+          'কুরআন সেটিংসে তিলাওয়াতের গতি বেছে নিন, ০.৫ থেকে ১.৫ গুণ।',
+          'ল্যাটিন হরফে উচ্চারণ এখন শুরু থেকেই দেখা যায়। কুরআন সেটিংসে বন্ধ করতে পারেন।',
+        ],
+        fixed: ['ফুলস্ক্রিন থেকে আয়াত শেয়ার করলে শেয়ারের জানালা এখন সামনে খোলে।'],
+      },
+    },
+  },
+  {
     version: '5.207.0',
     date: '2026-12-14',
     text: {

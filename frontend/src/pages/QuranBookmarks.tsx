@@ -24,20 +24,23 @@ import {
   type SurahMeta,
   type AyahText,
 } from '../utils/quranData.js';
-import { translitEnabled } from '../utils/quranPrefs.js';
+import { translitChosen } from '../utils/quranPrefs.js';
 import { QURANIC_DUAS } from '../utils/quranMeta.js';
+import { useQuranNotes } from '../hooks/useQuranNotes.js';
+import { SavedNotes } from '../components/quran/notes/SavedNotes.js';
 import ShareAyahModal from '../components/ShareAyahModal.js';
 import { ShareIcon } from '@heroicons/react/24/outline';
 
 /**
- * Saved: a full tab of its own (Istiak's spec) with TWO sub-tabs:
- * āyāt (organized by surah, Arabic preview) and saved duʿās from the
- * curated list. Each entry opens straight in the reader.
+ * Saved: a full tab of its own (Istiak's spec) with three sub-tabs:
+ * āyāt (organized by surah, Arabic preview), the person's own notes on āyāt,
+ * and saved duʿās from the curated list. Each entry opens straight in the reader.
  */
 export default function QuranBookmarks() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const { data: summary, isLoading } = useQuranSummary();
+  const { data: notes } = useQuranNotes();
   const toggleBookmark = useToggleBookmark();
   const toggleDua = useToggleDuaBookmark();
 
@@ -45,7 +48,7 @@ export default function QuranBookmarks() {
   const [texts, setTexts] = useState<Record<number, AyahText[]>>({});
   const [pendingRemove, setPendingRemove] = useState<QuranBookmark | null>(null);
   const [pendingRemoveDua, setPendingRemoveDua] = useState<string | null>(null);
-  const [tab, setTab] = useState<'ayat' | 'duas'>('ayat');
+  const [tab, setTab] = useState<'ayat' | 'notes' | 'duas'>('ayat');
   const [sharing, setSharing] = useState<QuranBookmark | null>(null);
   // Collapsed by default — a surah card shows only its saved count until
   // opened, so a long list (20 from al-Baqarah + 10 from al-Kahf + ...)
@@ -110,7 +113,7 @@ export default function QuranBookmarks() {
       <div className="max-w-2xl mx-auto px-4 pt-3 pb-16 space-y-4">
         <QuranTabNav active="bookmarks" />
 
-        {/* sub-tabs: saved āyāt vs saved duʿās */}
+        {/* sub-tabs: saved āyāt, personal notes, saved duʿās */}
         <div className={SEGMENT.track}>
           {(
             [
@@ -118,6 +121,7 @@ export default function QuranBookmarks() {
                 'ayat',
                 `${t('quranBookmarks.tabAyat')}${(summary?.bookmarks?.length ?? 0) > 0 ? ` · ${summary?.bookmarks?.length}` : ''}`,
               ],
+              ['notes', `${t('quranNotes.tab')}${notes?.length ? ` · ${notes.length}` : ''}`],
               [
                 'duas',
                 `${t('quranBookmarks.tabDuas')}${savedDuas.length > 0 ? ` · ${savedDuas.length}` : ''}`,
@@ -135,7 +139,9 @@ export default function QuranBookmarks() {
           ))}
         </div>
 
-        {tab === 'duas' ? (
+        {tab === 'notes' ? (
+          <SavedNotes surahs={surahs} />
+        ) : tab === 'duas' ? (
           isLoading ? (
             <div className="grid place-items-center py-12">
               <span className="loading loading-spinner loading-lg text-brand-emerald" />
@@ -372,7 +378,7 @@ export default function QuranBookmarks() {
           surahMeta={metaOf(sharing.surah) ?? null}
           ayahNumberInSurah={sharing.ayah}
           initialEditions={selectedTranslations()}
-          initialTranslit={translitEnabled()}
+          initialTranslit={translitChosen()}
         />
       )}
     </AnimatedBackground>
