@@ -36,6 +36,7 @@ import { translateReference } from '../utils/localeReference.js';
 import { useSalatDebt } from '../hooks/useSalatLog.js';
 import KazaDebtReset from './KazaDebtReset.js';
 import FreshStart from './FreshStart.js';
+import AutoMarkSettings from './salat/AutoMarkSettings.js';
 import Switch from './Switch.js';
 
 /**
@@ -123,6 +124,8 @@ export default function SalatSettings({ open, onClose }: { open: boolean; onClos
             </div>
 
             <div className="p-5 space-y-6">
+              <AutoMarkSettings tasbih={tasbih} autoCount={autoCount} />
+
               {/* ── auto-count dhikr ───────────────────────────────────── */}
               <section>
                 <h3 className={SECTION_TITLE}>

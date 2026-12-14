@@ -103,6 +103,24 @@ test('a guide in Bangla, the language switch and the app link', async ({ page })
   await expect(page.getByRole('heading', { level: 1, name: 'Salat and kaza' })).toBeVisible();
 });
 
+test('a feature guide sits under its main guide and can be searched', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto(`${base()}/home`);
+  await page.getByRole('searchbox').fill('auto-mark');
+  await expect(page.locator('[data-bayan-guide]:visible')).toHaveCount(1);
+  await page.getByRole('link', { name: 'Salat and kaza' }).click();
+  await page.getByRole('link', { name: /^Auto-mark prayers/ }).click();
+  await expect(page).toHaveURL(/\/guides\/auto-mark-prayers$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Auto-mark prayers' })).toBeVisible();
+  for (const path of ['/guides/auto-mark-prayers', '/bn/guides/auto-mark-prayers']) {
+    await page.goto(`${base()}${path}`);
+    expect(await smallTargets(page)).toEqual([]);
+    expect(await axe(page)).toEqual([]);
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+    expect(wide, path).toBe(false);
+  }
+});
+
 test("What's new, How we calculate and Credits pass axe", async ({ page }) => {
   for (const path of ['/whats-new', '/how-we-calculate', '/credits', '/bn/whats-new']) {
     await page.goto(`${base()}${path}`);

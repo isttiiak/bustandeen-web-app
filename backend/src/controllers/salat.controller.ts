@@ -2,6 +2,8 @@ import { Request, Response, NextFunction } from 'express';
 import * as salatService from '../services/salat.service.js';
 import { runIdempotent } from '../middleware/idempotency.js';
 import * as tahajjudService from '../services/tahajjud.service.js';
+import * as salatAutoService from '../services/salatAuto.service.js';
+import * as salatCheckInService from '../services/salatCheckIn.service.js';
 import * as salatDebtService from '../services/salatDebt.service.js';
 import * as prayerDateSwitch from '../services/prayerDateSwitch.service.js';
 import {
@@ -39,6 +41,22 @@ const begunCount = (req: Request): number | null | undefined => {
   return raw === 'none' ? null : Number(raw);
 };
 
+/** What the app says about today for "Auto-mark prayers"; older apps say nothing, and their
+ * prayers are marked once the date is over. */
+const autoContext = (req: Request): salatAutoService.AutoContext => ({
+  closed: String(req.query['closed'] ?? '')
+    .split(',')
+    .filter(Boolean) as PrayerId[],
+  travel: req.query['travel'] === '1',
+});
+
+const todayOf = (req: Request): string =>
+  (req.query['today'] as string | undefined) ?? salatService.todayDateString();
+
+/** The earliest open day for the statistics: a check-in that waits keeps its days open. */
+const statsOpenDay = (req: Request): Promise<string> =>
+  salatAutoService.openDayFor(req.user.uid, sweepDay(req) ?? todayOf(req));
+
 /** The sweep every salat read starts with. The switch to prayer dates is marked first: if
  * that fails nothing is swept, and the next request tries again. */
 async function catchUp(req: Request): Promise<void> {
@@ -51,7 +69,13 @@ async function catchUp(req: Request): Promise<void> {
       return;
     }
   }
-  await salatDebtService.ensureCaughtUpOrLog(req.user.uid, sweepDay(req), today, begunCount(req));
+  await salatDebtService.ensureCaughtUpOrLog(
+    req.user.uid,
+    sweepDay(req),
+    today,
+    begunCount(req),
+    autoContext(req)
+  );
 }
 
 export const getLog = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
@@ -230,7 +254,7 @@ export const getAnalytics = async (
       user?.salatResetDate,
       trackingStart,
       req.query['until'] as string | undefined,
-      sweepDay(req)
+      await statsOpenDay(req)
     );
     res.json({ ok: true, ...analytics });
   } catch (err) {
@@ -296,7 +320,7 @@ export const getJourney = async (
       (user.salatResetHistory ?? []).map((e) => ({ date: e.date, note: e.note ?? '' })),
       today,
       placeOffset(req),
-      sweepDay(req)
+      await statsOpenDay(req)
     );
     res.json({ ok: true, phases });
   } catch (err) {
@@ -307,12 +331,13 @@ export const getJourney = async (
 export const getDebt = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     await catchUp(req);
-    const [debt, confirmDates, firstDay] = await Promise.all([
+    const [debt, confirmDates, autoHeld, firstDay] = await Promise.all([
       salatDebtService.getDebtReadOnly(req.user.uid),
       prayerDateSwitch.datesToConfirm(req.user.uid, sweepDay(req)),
+      prayerDateSwitch.autoHeldDates(req.user.uid),
       salatDebtService.getFirstDay(req.user.uid),
     ]);
-    res.json({ ok: true, ...debt, confirmDates, firstDay });
+    res.json({ ok: true, ...debt, confirmDates, autoHeld, firstDay });
   } catch (err) {
     next(err);
   }
@@ -340,6 +365,83 @@ export const setDebtCounting = async (
     await catchUp(req);
     const debt = await salatDebtService.setCounting(req.user.uid, on, sweepDay(req));
     res.json({ ok: true, ...debt });
+  } catch (err) {
+    next(err);
+  }
+};
+
+/** "Auto-mark prayers". Someone who does not use it costs one small read: no sweep runs, so
+ * the kaza record still starts with their first salat screen. */
+export const getAutoMark = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const open = sweepDay(req) ?? todayOf(req);
+    if ((await salatAutoService.findAuto(req.user.uid))?.on) await catchUp(req);
+    const autoMark = salatAutoService.toAutoSummary(
+      await salatAutoService.findAuto(req.user.uid),
+      open
+    );
+    const checkIn = autoMark.checkInDue
+      ? await salatCheckInService.getCheckIn(req.user.uid, open)
+      : null;
+    res.json({ ok: true, autoMark, checkIn });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const setAutoMark = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    // What is over is settled with the old choices first; a failure stops the change.
+    const today = todayOf(req);
+    const open = sweepDay(req) ?? today;
+    await salatDebtService.ensureCaughtUp(
+      req.user.uid,
+      open,
+      today,
+      begunCount(req),
+      autoContext(req)
+    );
+    const autoMark = await salatAutoService.setAutoMark(
+      req.user.uid,
+      req.body as salatAutoService.AutoMarkInput,
+      today,
+      open,
+      begunCount(req) ?? null
+    );
+    res.json({ ok: true, autoMark });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const answerCheckIn = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const { due, changes } = req.body as {
+      due: string;
+      changes: salatCheckInService.CheckInChange[];
+    };
+    const today = todayOf(req);
+    const autoMark = await salatCheckInService.answerCheckIn(
+      req.user.uid,
+      due,
+      changes,
+      today,
+      sweepDay(req) ?? today,
+      autoContext(req)
+    );
+    res.json({ ok: true, autoMark });
   } catch (err) {
     next(err);
   }

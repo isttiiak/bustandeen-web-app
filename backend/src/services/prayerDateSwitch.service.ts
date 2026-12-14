@@ -1,3 +1,4 @@
+import SalatAutoMark from '../models/SalatAutoMark.js';
 import SalatDebt from '../models/SalatDebt.js';
 import SalatLog, { PRAYER_IDS } from '../models/SalatLog.js';
 import User from '../models/User.js';
@@ -47,10 +48,16 @@ async function switchDate(userId: string): Promise<string | null> {
   return user?.prayerDatesFrom ?? null;
 }
 
-/** The two dates the sweep does not count. */
+/** Dates that waited for a check-in when "Auto-mark prayers" was turned off: the person
+ * marks them (services/salatAuto.service.ts). */
+export async function autoHeldDates(userId: string): Promise<string[]> {
+  return (await SalatAutoMark.findOne({ userId }).select('held').lean())?.held ?? [];
+}
+
+/** The dates the sweep does not count: the two of the switch, and those auto-mark left. */
 export async function heldDates(userId: string): Promise<Set<string>> {
-  const from = await switchDate(userId);
-  return new Set(from ? [shift(from, -1), from] : []);
+  const [from, auto] = await Promise.all([switchDate(userId), autoHeldDates(userId)]);
+  return new Set([...(from ? [shift(from, -1), from] : []), ...auto]);
 }
 
 /** The dates around the zikr day's new name: one of them may be skipped by it. */
@@ -61,12 +68,15 @@ export async function renamedDays(userId: string): Promise<Set<string>> {
 
 /** The held dates, over by `openDay`, that still have an open prayer to confirm. */
 export async function datesToConfirm(userId: string, openDay?: string): Promise<string[]> {
-  const from = await switchDate(userId);
-  if (!from) return [];
+  const [from, auto] = await Promise.all([switchDate(userId), autoHeldDates(userId)]);
   const open = openDay ?? new Date().toISOString().slice(0, 10);
-  if (open > shift(from, ASK_DAYS)) return [];
+  const asked = [
+    ...(from && open <= shift(from, ASK_DAYS) ? [shift(from, -1), from] : []),
+    ...auto.filter((d) => open <= shift(d, ASK_DAYS)),
+  ];
+  if (asked.length === 0) return [];
   const since = (await SalatDebt.findOne({ userId }).select('since').lean())?.since ?? '';
-  const dates = [shift(from, -1), from].filter((d) => d < open && d >= since);
+  const dates = [...new Set(asked)].filter((d) => d < open && d >= since).sort();
   if (dates.length === 0) return [];
   const [logs, excused] = await Promise.all([
     SalatLog.find({ userId, date: { $in: dates } }).lean(),

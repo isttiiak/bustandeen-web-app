@@ -16,6 +16,14 @@ const prayerDates = z.literal('1').optional();
  * Read when a record starts (salatDebt.service FirstDay). Old apps do not send it. */
 const begun = z.enum(['none', '0', '1', '2', '3', '4', '5']).optional();
 
+/** Today's prayers whose time is over at the place, and whether the person is on a journey:
+ * for "Auto-mark prayers". Isha is over with the date itself. Old apps send neither. */
+const closed = z
+  .string()
+  .regex(/^(fajr|dhuhr|asr|maghrib)(,(fajr|dhuhr|asr|maghrib)){0,3}$/)
+  .optional();
+const travel = z.literal('1').optional();
+
 export const updatePrayerSchema = z.object({
   body: z.object({
     prayer: z.enum(['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']),
@@ -51,6 +59,8 @@ export const getSalatLogSchema = z.object({
     openDay: clientToday.optional(),
     prayerDates,
     begun,
+    closed,
+    travel,
   }),
   body: z.object({}).optional(),
 });
@@ -61,6 +71,8 @@ export const getSalatDebtSchema = z.object({
     openDay: clientToday.optional(),
     prayerDates,
     begun,
+    closed,
+    travel,
   }),
   body: z.object({}).optional(),
 });
@@ -93,6 +105,8 @@ export const salatHistorySchema = z.object({
     openDay: clientToday.optional(),
     prayerDates,
     begun,
+    closed,
+    travel,
     // Where the sign-up date is read (analytics).
     timezoneOffset: z.coerce.number().int().min(-720).max(840).optional(),
     until: windowEnd.optional(),
@@ -142,9 +156,48 @@ export const setSalatDebtCountingSchema = z.object({
     openDay: clientToday.optional(),
     prayerDates,
     begun,
+    closed,
+    travel,
   }),
   body: z.object({
     on: z.boolean(),
+  }),
+});
+
+const autoMarkQuery = z.object({
+  today: clientToday,
+  openDay: clientToday.optional(),
+  prayerDates,
+  begun,
+  closed,
+  travel,
+});
+
+export const getAutoMarkSchema = z.object({
+  query: autoMarkQuery,
+  body: z.object({}).optional(),
+});
+
+export const setAutoMarkSchema = z.object({
+  query: autoMarkQuery,
+  body: z.object({
+    on: z.boolean(),
+    place: z.enum(['home', 'mosque', 'jamat']).nullable(),
+    tasbeeh: z.boolean(),
+    ayatulKursi: z.boolean(),
+    every: z.number().int().min(1).max(30),
+  }),
+});
+
+export const answerCheckInSchema = z.object({
+  query: autoMarkQuery,
+  body: z.object({
+    due: windowEnd,
+    changes: z
+      .array(
+        z.object({ date: windowEnd, prayer: prayerIdEnum, status: z.enum(['kaza', 'missed']) })
+      )
+      .max(2000),
   }),
 });
 

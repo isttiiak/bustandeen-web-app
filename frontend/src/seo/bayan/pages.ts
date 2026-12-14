@@ -27,6 +27,9 @@ export interface BayanChrome {
   creditsCardText: string;
   updated: (date: string) => string;
   nextGuide: (title: string) => string;
+  /** Over the feature guides listed under a main guide. */
+  features: string;
+  backTo: (title: string) => string;
   newsIntro: string;
   added: string;
   fixed: string;
@@ -95,6 +98,8 @@ export const CHROME: Record<BayanLang, BayanChrome> = {
     creditsCardText: 'The Quran text, audio, libraries and people this is built on.',
     updated: (date) => `Updated ${date}`,
     nextGuide: (title) => `Next: ${title}`,
+    features: 'Features in detail',
+    backTo: (title) => `Back to ${title}`,
     newsIntro: 'Every release in plain words. Newest first.',
     added: 'New',
     fixed: 'Fixed',
@@ -137,6 +142,8 @@ export const CHROME: Record<BayanLang, BayanChrome> = {
     creditsCardText: 'কুরআনের পাঠ, অডিও, লাইব্রেরি ও যাদের কাজের ওপর এটি গড়া।',
     updated: (date) => `হালনাগাদ ${date}`,
     nextGuide: (title) => `পরের নির্দেশিকা: ${title}`,
+    features: 'ফিচারগুলো বিস্তারিত',
+    backTo: (title) => `${title} পাতায় ফিরে যান`,
     newsIntro: 'প্রতিটি আপডেট সহজ ভাষায়। নতুনগুলো আগে।',
     added: 'নতুন',
     fixed: 'ঠিক করা হয়েছে',

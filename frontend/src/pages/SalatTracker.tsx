@@ -62,6 +62,7 @@ export default function SalatTracker() {
     travelPrayer,
     canJoin,
     readsMissed,
+    willMarkAt,
     isAtStartDate,
     todayPrayerTimes,
     adhkarNow,
@@ -217,14 +218,20 @@ export default function SalatTracker() {
             );
           })()}
 
-          <SalatConfirmDays
-            dates={debt?.confirmDates ?? []}
-            selectedDate={selectedDate}
-            onSelect={(d) => {
-              setSelectedDate(d);
-              setExpandedPrayer(null);
-            }}
-          />
+          {(['switch', 'auto'] as const).map((reason) => (
+            <SalatConfirmDays
+              key={reason}
+              reason={reason}
+              dates={(debt?.confirmDates ?? []).filter(
+                (d) => (debt?.autoHeld?.includes(d) ?? false) === (reason === 'auto')
+              )}
+              selectedDate={selectedDate}
+              onSelect={(d) => {
+                setSelectedDate(d);
+                setExpandedPrayer(null);
+              }}
+            />
+          ))}
 
           {travelDay && musafir && (
             <MusafirBanner state={musafir} today={selectedDate} variant="salat" />
@@ -309,7 +316,11 @@ export default function SalatTracker() {
                     const jamWith = jamPartner(prayerId);
                     // Window auto-closed today (adhan-derived) but never logged —
                     // nudge without forcing it into 'missed' the way a past day does.
-                    const isOverdue = status === 'pending' && isOverdueToday(prayerId);
+                    const markAt = status === 'pending' ? willMarkAt(prayerId) : null;
+                    const isOverdue =
+                      status === 'pending' &&
+                      isOverdueToday(prayerId) &&
+                      (!markAt || prayerId === 'isha');
                     const isExpanded = expandedPrayer === prayerId;
                     const hasSubTag = status === 'completed' || status === 'kaza';
 
@@ -369,6 +380,7 @@ export default function SalatTracker() {
                           prayerStartTime={prayerStartTime}
                           prayerEndTime={prayerEndTime}
                           ishaFinalEndTime={ishaFinalEndTime}
+                          willMarkAt={markAt && formatTime(markAt)}
                           handleStatus={handleStatus}
                         />
 

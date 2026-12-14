@@ -11,6 +11,12 @@ import {
   getPartialExcusedMap,
 } from './cycle.service.js';
 import { heldDates } from './prayerDateSwitch.service.js';
+import {
+  type AutoContext,
+  releaseExcusedMarks,
+  remarkDay,
+  settleAutoMarks,
+} from './salatAuto.service.js';
 import { latestPossibleToday } from '../validation/clientDay.js';
 import { runInTransactionRetryingDuplicates } from '../utils/transaction.js';
 
@@ -453,6 +459,7 @@ async function countMissedDay(userId: string, day: string): Promise<void> {
       (log?.prayers[pid]?.status ?? 'pending') === 'pending'
   );
   if (pending.length === 0) return;
+  if (await remarkDay(userId, day, pending)) return; // auto-mark covered that day
   if (!log) log = new SalatLog({ userId, date: day });
   for (const pid of pending) {
     log.prayers[pid].status = 'missed';
@@ -470,7 +477,9 @@ export async function ensureCaughtUp(
   startDay?: string,
   /** How many of `startDay`'s five have begun; null: not known. Undefined: an app that does
    * not say, whose first day is counted whole. */
-  begun?: number | null
+  begun?: number | null,
+  /** What the app says for "Auto-mark prayers" (salatAuto.service). */
+  auto?: AutoContext
 ): Promise<void> {
   // Never sweep past the latest day that can be "today" anywhere on earth: a
   // cursor claimed in the future would skip every real day until then (audit
@@ -479,8 +488,11 @@ export async function ensureCaughtUp(
   const asked = today ?? todayDateString();
   const t = asked > latest ? latest : asked;
   const start = startDay && startDay > t && startDay <= latest ? startDay : t;
+  await releaseExcusedMarks(userId, start);
   await releaseExcusedDebt(userId, t);
   await restoreUncoveredDays(userId, t);
+  // Before the sweep: what auto-mark covers is done, and what waits for its check-in is open.
+  const sweepTo = await settleAutoMarks(userId, start, t, auto);
   // A new record starts on the PERSON's own day, not the server's UTC date (audit
   // P1-16): west of UTC the UTC date is already tomorrow in the evening, so the
   // schema's UTC defaults marked their first day as already swept and it was never
@@ -525,7 +537,7 @@ export async function ensureCaughtUp(
   // window for good, or left logs saying "missed" with no debt behind them.
   // Now a failure rolls the chunk back and the next request resumes at the same
   // day; a timeout between chunks keeps every finished chunk.
-  const target = shiftDateStr(t, -1); // the last day to count
+  const target = shiftDateStr(sweepTo, -1); // the last day to count
   let from = doc.lastAccrualDate;
   const held = from < target ? await heldDates(userId) : new Set<string>();
   while (from < target) {
@@ -546,10 +558,11 @@ export async function ensureCaughtUpOrLog(
   userId: string,
   today?: string,
   startDay?: string,
-  begun?: number | null
+  begun?: number | null,
+  auto?: AutoContext
 ): Promise<void> {
   try {
-    await ensureCaughtUp(userId, today, startDay, begun);
+    await ensureCaughtUp(userId, today, startDay, begun, auto);
   } catch (err) {
     console.error('salat sweep failed (will retry on the next request):', (err as Error).message);
   }

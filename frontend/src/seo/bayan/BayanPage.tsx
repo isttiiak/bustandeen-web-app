@@ -76,6 +76,10 @@ export function bayanMeta(
   }
 }
 
+/** The main guides, and the feature guides listed under one of them. */
+const MAIN = GUIDES.filter((g) => !g.parent);
+const featuresOf = (slug: string): Guide[] => GUIDES.filter((g) => g.parent === slug);
+
 function guideBySlug(slug: string): Guide {
   const g = GUIDES.find((x) => x.slug === slug);
   if (!g) throw new Error(`Unknown bayan guide: ${slug}`);
@@ -356,18 +360,36 @@ function Home({ lang }: { lang: BayanLang }) {
           {t.guides}
         </h2>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {GUIDES.map((g) => {
+          {MAIN.map((g) => {
             const x = g.text[lang];
+            const features = featuresOf(g.slug);
+            // The search finds a main guide by its features too.
+            const words = [g, ...features].map(
+              (f) => `${f.text[lang].title} ${f.text[lang].summary}`
+            );
             return (
-              <li key={g.slug} data-bayan-guide={`${x.title} ${x.summary}`.toLowerCase()}>
+              <li
+                key={g.slug}
+                data-bayan-guide={words.join(' ').toLowerCase()}
+                className={`${CARD} flex flex-col overflow-hidden hover:border-brand-emerald/60 [&[hidden]]:hidden`}
+              >
                 <a
                   href={bayanPath(lang, { page: 'guide', slug: g.slug })}
-                  className={`${CARD} block h-full p-4 no-underline text-white hover:border-brand-emerald/60`}
+                  className="block flex-1 p-4 no-underline text-white"
                 >
                   <Icon name={g.icon} />
                   <h3 className="font-display text-lg font-bold">{x.title}</h3>
                   <p className="text-sm text-white/75 leading-relaxed mt-1">{x.summary}</p>
                 </a>
+                {features.map((f) => (
+                  <a
+                    key={f.slug}
+                    href={bayanPath(lang, { page: 'guide', slug: f.slug })}
+                    className="flex items-center min-h-[44px] px-4 py-2 border-t border-brand-border text-sm font-semibold text-brand-emerald no-underline hover:bg-brand-surface"
+                  >
+                    {f.text[lang].title}
+                  </a>
+                ))}
               </li>
             );
           })}
@@ -433,9 +455,10 @@ function Home({ lang }: { lang: BayanLang }) {
 
 function GuideView({ lang, slug }: { lang: BayanLang; slug: string }) {
   const t = CHROME[lang];
-  const i = GUIDES.findIndex((g) => g.slug === slug);
   const guide = guideBySlug(slug);
-  const next = GUIDES[(i + 1) % GUIDES.length]!;
+  const parent = guide.parent ? guideBySlug(guide.parent) : null;
+  const features = featuresOf(slug);
+  const next = parent ?? MAIN[(MAIN.indexOf(guide) + 1) % MAIN.length]!;
   const x = guide.text[lang];
   return (
     <>
@@ -444,6 +467,14 @@ function GuideView({ lang, slug }: { lang: BayanLang; slug: string }) {
           {t.guides}
         </a>
         <span aria-hidden="true"> / </span>
+        {parent && (
+          <>
+            <a href={bayanPath(lang, { page: 'guide', slug: parent.slug })} className={LINK}>
+              {parent.text[lang].title}
+            </a>
+            <span aria-hidden="true"> / </span>
+          </>
+        )}
         <span>{x.title}</span>
       </nav>
       <div className="grid gap-8 md:grid-cols-[200px_1fr]">
@@ -474,6 +505,22 @@ function GuideView({ lang, slug }: { lang: BayanLang; slug: string }) {
                   {p}
                 </p>
               ))}
+              {s.steps && (
+                <ol
+                  className={`${lang === 'bn' ? 'list-[bengali]' : 'list-decimal'} pl-5 space-y-2 text-white/85 leading-relaxed mb-3`}
+                >
+                  {s.steps.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ol>
+              )}
+              {s.list && (
+                <ul className="list-disc pl-5 space-y-2 text-white/85 leading-relaxed mb-3">
+                  {s.list.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              )}
               {x.note && x.note.after === n && (
                 <p className="rounded-control border border-brand-gold/40 bg-brand-gold/10 px-4 py-3 text-sm leading-relaxed my-4">
                   <b className="text-brand-gold">{x.note.bold}</b>
@@ -482,6 +529,30 @@ function GuideView({ lang, slug }: { lang: BayanLang; slug: string }) {
               )}
             </section>
           ))}
+          {features.length > 0 && (
+            <section aria-labelledby="features" className="mt-8">
+              <h2 id="features" className="font-display text-xl font-bold mb-3">
+                {t.features}
+              </h2>
+              <ul className="space-y-3">
+                {features.map((f) => (
+                  <li key={f.slug}>
+                    <a
+                      href={bayanPath(lang, { page: 'guide', slug: f.slug })}
+                      className={`${CARD} block p-4 no-underline text-white hover:border-brand-emerald/60`}
+                    >
+                      <span className="block font-display text-lg font-bold">
+                        {f.text[lang].title}
+                      </span>
+                      <span className="block text-sm text-white/75 leading-relaxed mt-1">
+                        {f.text[lang].summary}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           <div className="flex flex-wrap gap-3 mt-6">
             <a
               href={`${APP_ORIGIN}${guide.appPath}`}
@@ -493,7 +564,7 @@ function GuideView({ lang, slug }: { lang: BayanLang; slug: string }) {
               href={bayanPath(lang, { page: 'guide', slug: next.slug })}
               className={`${BTN_SECONDARY} min-h-[44px] no-underline`}
             >
-              {t.nextGuide(next.text[lang].title)}
+              {(parent ? t.backTo : t.nextGuide)(next.text[lang].title)}
             </a>
           </div>
         </article>

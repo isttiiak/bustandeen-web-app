@@ -50,6 +50,12 @@ describe('Bayan content', () => {
         if (x.note) expect(x.note.after).toBeLessThan(x.sections.length);
       }
       expect(g.appPath).toMatch(/^\//);
+      for (const [i, s] of g.text.bn.sections.entries()) {
+        const en = g.text.en.sections[i]!;
+        expect(s.paragraphs.length, s.heading).toBe(en.paragraphs.length);
+        expect(s.list?.length, s.heading).toBe(en.list?.length);
+        expect(s.steps?.length, s.heading).toBe(en.steps?.length);
+      }
     }
     for (const r of RELEASES) {
       expect(Boolean(r.text.en.added) === Boolean(r.text.bn.added)).toBe(true);
@@ -58,6 +64,26 @@ describe('Bayan content', () => {
     }
     expect(CALC_ROWS.bn).toHaveLength(CALC_ROWS.en.length);
     expect(CREDITS.bn).toHaveLength(CREDITS.en.length);
+  });
+
+  it('a feature guide sits under a main guide, and is linked from it and from the home page', () => {
+    const features = GUIDES.filter((g) => g.parent);
+    expect(features.map((g) => g.slug)).toContain('auto-mark-prayers');
+    expect(new Set(GUIDES.map((g) => g.slug)).size).toBe(GUIDES.length);
+    for (const g of features) {
+      const main = GUIDES.find((m) => m.slug === g.parent);
+      expect(main && !main.parent, g.slug).toBe(true);
+      for (const lang of ['en', 'bn'] as const) {
+        const own = `href="${bayanPath(lang, { page: 'guide', slug: g.slug })}"`;
+        const at = (route: BayanRoute) =>
+          renderToStaticMarkup(createElement(BayanPage, { lang, route }));
+        expect(at({ page: 'home' })).toContain(own);
+        expect(at({ page: 'guide', slug: g.parent! })).toContain(own);
+        expect(at({ page: 'guide', slug: g.slug })).toContain(
+          `href="${bayanPath(lang, { page: 'guide', slug: g.parent! })}"`
+        );
+      }
+    }
   });
 
   it('no em dash anywhere; Bangla copy is in Bangla script', () => {

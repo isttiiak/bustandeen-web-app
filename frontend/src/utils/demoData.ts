@@ -1,3 +1,5 @@
+import { addDaysYmd } from '@bustandeen/core';
+import { salatToday } from './salatDay.js';
 import type { AuthUser, AnalyticsResponse } from '../types/api.js';
 
 function dateStr(daysAgo: number): string {
@@ -937,12 +939,32 @@ function demoDebtWrite(url: string, body: unknown) {
   return demoDebtNow();
 }
 
+// "Auto-mark prayers" can be switched and set up in the demo; nothing is marked by it.
+const demoAutoMark = {
+  on: false,
+  place: null,
+  tasbeeh: false,
+  ayatulKursi: false,
+  every: 3,
+  due: null as string | null,
+  checkInDue: false,
+  rev: 0,
+  handled: null,
+};
+
 export function getDemoResponse(
   url: string,
   method: string,
   gender = 'male',
   body?: unknown
 ): unknown {
+  if (url.includes('/api/salat/auto-mark')) {
+    if (method === 'put') {
+      Object.assign(demoAutoMark, typeof body === 'string' ? JSON.parse(body) : body);
+      demoAutoMark.due = demoAutoMark.on ? addDaysYmd(salatToday(), demoAutoMark.every) : null;
+    }
+    return { ok: true, autoMark: { ...demoAutoMark }, checkIn: null };
+  }
   if (url.includes('/api/salat/tahajjud')) {
     const b = (typeof body === 'string' ? JSON.parse(body) : body) as {
       night?: string;
