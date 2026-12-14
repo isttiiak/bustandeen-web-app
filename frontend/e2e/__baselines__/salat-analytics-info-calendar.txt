@@ -944,6 +944,6 @@
      <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
       <path d="<20:bdc9e2a5>" stroke-linecap="round" stroke-linejoin="round">
    <p class="text-white/70 text-sm leading-relaxed whitespace-pre-line">
-    "Every day in the window, coloured by how many of your 5 daily prayers were completed that day, from red (0) to full green (all 5). Today has a green ring. A faint cell means no data at all for that day (nothing logged, or it hasn't happened yet), which is different from a red cell (logged, but nothing done). A flower is an excused day (Rayhanah, for sisters): no prayer was owed, so it is neither empty nor missed."
+    "Every day in the window, coloured by how many of your 5 daily prayers were completed that day, from red (0) to full green (all 5). Today has a green ring. A faint cell means no data at all for that day (nothing logged, or it hasn't happened yet), which is different from a red cell (logged, but nothing done)."
    <button class="inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-white/80 hover:text-white bg-brand-deep border border-brand-border hover:border-brand-emerald/40 shadow-elev-1 transition-colors w-full mt-4">
     "Close"

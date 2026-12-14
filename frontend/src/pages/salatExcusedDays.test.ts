@@ -15,8 +15,9 @@ vi.mock('../store/useAuthStore.js', () => ({
     getState: () => session,
   }),
 }));
+const ui = vi.hoisted(() => ({ discreetMode: false, salatCalendarFlowers: false }));
 vi.mock('../store/useUiStore.js', () => ({
-  useUiStore: (pick: (s: { discreetMode: boolean }) => unknown) => pick({ discreetMode: false }),
+  useUiStore: (pick: (s: typeof ui) => unknown) => pick(ui),
 }));
 vi.mock('react-i18next', async (original) => ({
   ...(await original<object>()),
@@ -29,6 +30,7 @@ vi.mock('react-i18next', async (original) => ({
 
 const { SalatPrayerCalendar } = await import('../components/salat/SalatPrayerCalendar.js');
 const { SalatAnalyticsSummary } = await import('../components/salat/SalatAnalyticsSummary.js');
+const { default: SalatWeekStrip } = await import('../components/salat/SalatWeekStrip.js');
 const { MissedDayChips } = await import('../components/salat/salatParts.js');
 const { useExcusedDates } = await import('../hooks/useExcusedDays.js');
 const { shouldPersistQuery } = await import('../utils/persistPolicy.js');
@@ -97,10 +99,23 @@ function Chips() {
 
 beforeEach(() => {
   session.user = { gender: 'female' };
+  Object.assign(ui, { discreetMode: false, salatCalendarFlowers: false });
 });
 
 describe('the heat map', () => {
-  it('marks every excused day, and explains the mark', () => {
+  it('shows excused days as full ones at first, with no mark or legend', () => {
+    const html = render(calendar());
+    for (const d of EXCUSED) expect(html).toContain(`aria-label="${d}: 5/5"`);
+    expect(html).not.toMatch(/excus|brand-pink/i);
+  });
+
+  it('never marks them in discreet mode, whatever she chose', () => {
+    Object.assign(ui, { discreetMode: true, salatCalendarFlowers: true });
+    expect(render(calendar())).not.toMatch(/excus|brand-pink/i);
+  });
+
+  it('marks every excused day when she asked for it, and explains the mark', () => {
+    ui.salatCalendarFlowers = true;
     const html = render(calendar());
     for (const d of EXCUSED) {
       expect(html).toContain(`aria-label="salatAnalytics.calendarTipExcused ${d}"`);
@@ -113,6 +128,35 @@ describe('the heat map', () => {
     const html = render(calendar(), []);
     expect(html).toContain(`aria-label="${EXCUSED[0]}: 0/5"`);
     expect(html).not.toMatch(/excused/i);
+  });
+});
+
+describe('the week strip', () => {
+  const strip = () =>
+    render(
+      createElement(SalatWeekStrip, {
+        calendarOpen: false,
+        selectedDate: back(0),
+        setCalMonth: () => {},
+        setCalendarOpen: () => {},
+        setExpandedPrayer: () => {},
+        setSelectedDate: () => {},
+        excusedDates: new Set(EXCUSED),
+        weekDays: cells.slice(-7),
+      })
+    );
+  // Every other day of the week was prayed in full, so all seven dots must look the same.
+  const dots = (html: string) => new Set(html.match(/w-2 h-2 rounded-full [^"]+/g));
+
+  it('has a flower-coloured dot on an excused day', () => {
+    expect(strip()).toContain('bg-brand-pink');
+    expect(dots(strip()).size).toBe(2);
+  });
+
+  it('shows an ordinary full day in discreet mode', () => {
+    ui.discreetMode = true;
+    expect(strip()).not.toMatch(/excus|brand-pink/i);
+    expect(dots(strip()).size).toBe(1);
   });
 });
 
@@ -138,6 +182,8 @@ describe('the summary', () => {
     render(createElement(SalatAnalyticsSummary, { data, days: 10, debt: undefined }), excused);
 
   it('says how many days are left out, and does not blame a fresh start for them', () => {
+    expect(summary(analytics())).not.toMatch(/excus|resetNote/i); // flowers off: no note
+    ui.salatCalendarFlowers = true;
     const html = summary(analytics());
     expect(html).toContain('salatAnalytics.excusedDaysNote 3');
     expect(html).not.toContain('salatAnalytics.resetNote');

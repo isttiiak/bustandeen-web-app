@@ -62,6 +62,8 @@ export const editCycleLogSchema = z.object({
       startDate: replayedClientToday.optional(),
       // null = REOPEN the episode ("I'm not done yet")
       endDate: replayedClientToday.nullable().optional(),
+      startMark: startMarkField.optional(),
+      endMark: endMarkField.optional(),
     })
     .refine((b) => b.startDate !== undefined || b.endDate !== undefined, {
       message: 'Nothing to change',

@@ -27,6 +27,7 @@ import {
   type AdhkarPeriod,
   type TimelineRow,
 } from '../../utils/todayTimeline.js';
+import { excusedShownAs, useDiscreet } from '../../hooks/useDiscreet.js';
 
 const KAZA_BTN =
   "relative min-h-0 min-w-0 text-[11px] font-bold px-2 py-0.5 rounded-full border border-brand-gold/60 bg-brand-gold/10 text-brand-gold hover:bg-brand-gold/20 motion-safe:animate-soft-glow before:absolute before:-inset-x-2 before:-inset-y-3 before:content-['']";
@@ -62,8 +63,14 @@ export default function TodayTimeline({
 }) {
   const { t } = useTranslation();
   const updatePrayer = useUpdatePrayer();
+  const discreet = useDiscreet();
   const statuses = Object.fromEntries(
-    TIMELINE_PRAYERS.map((id) => [id, log?.prayers[id]?.status])
+    TIMELINE_PRAYERS.map((id) => [
+      id,
+      discreet && excusedIds.includes(id)
+        ? excusedShownAs(id, salatToday(now), true, now)
+        : log?.prayers[id]?.status,
+    ])
   ) as Record<PrayerId, string | undefined>;
   const rows = buildTimeline(times, now, statuses);
   const name = (id: string) =>
@@ -112,7 +119,7 @@ export default function TodayTimeline({
   };
 
   const statusTag = (row: TimelineRow) => {
-    if (isExcused(row.id) && (excusedIds.includes(row.id) || row.status === 'pending'))
+    if (!discreet && isExcused(row.id) && (excusedIds.includes(row.id) || row.status === 'pending'))
       return t('home.excused');
     if (row.status === 'completed') return t('home.timelineDone', 'Done');
     if (row.status === 'kaza') return t('home.timelineKaza', 'Kaza');

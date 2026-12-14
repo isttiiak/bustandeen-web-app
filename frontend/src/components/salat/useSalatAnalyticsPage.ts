@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useCalendarFlowers } from '../../hooks/useDiscreet.js';
 import { useStatsResets } from '../../hooks/useStatsResets.js';
 import {
   useSalatAnalytics,
@@ -33,6 +34,7 @@ export interface MonthSel {
 /** The Salat analytics screen's state, its queries and the "how to read this" texts. */
 export function useSalatAnalyticsPage() {
   const { t } = useTranslation();
+  const flowers = useCalendarFlowers();
   const [days, setDays] = useState(30);
   // Defaults to the CURRENT calendar month, not a 30-day rolling window — a
   // fixed lookback can make someone who only recently started tracking (or
@@ -117,10 +119,11 @@ export function useSalatAnalyticsPage() {
     },
     prayerCalendar: {
       title: t('salatAnalytics.info.prayerCalendarTitle', 'Prayer Calendar'),
-      body: t(
-        'salatAnalytics.info.prayerCalendarBody',
-        "Every day in the window, coloured by how many of your 5 daily prayers were completed that day, from red (0) to full green (all 5). Today has a green ring. A faint cell means no data at all for that day (nothing logged, or it hasn't happened yet), which is different from a red cell (logged, but nothing done)."
-      ),
+      body:
+        t(
+          'salatAnalytics.info.prayerCalendarBody',
+          "Every day in the window, coloured by how many of your 5 daily prayers were completed that day, from red (0) to full green (all 5). Today has a green ring. A faint cell means no data at all for that day (nothing logged, or it hasn't happened yet), which is different from a red cell (logged, but nothing done)."
+        ) + (flowers ? ` ${t('salatAnalytics.info.prayerCalendarFlower')}` : ''),
     },
     journey: {
       title: t('salatAnalytics.info.journeyTitle', 'Journey'),

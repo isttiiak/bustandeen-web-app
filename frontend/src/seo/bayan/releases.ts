@@ -28,10 +28,13 @@ export const RELEASES: Release[] = [
         title: 'Rayhanah days no longer break a streak',
         added: [
           'Your excused days now keep a streak alive. They add nothing to it and take nothing from it, for salat, tahajjud, Monday and Thursday fasts, Quran and hifz.',
-          'In discreet mode, excused prayers and days now show as a plain dash on the prayer pages, with no flower and no mention of Rayhanah.',
+          'Forgot to log the end of a period? You can now choose today, yesterday, the day before yesterday or any other date.',
+          'In the prayer calendar, Rayhanah days now look like full days, so you can show or share it. If you want to see them as flowers, turn that on in Salat settings or Rayhanah settings.',
+          'Discreet mode now reveals nothing outside the Rayhanah page: Home has no row for it, and excused prayers look like prayers that are done. Nothing is recorded as prayed.',
         ],
         fixed: [
-          'After a period ended, its days looked empty on the Salat page and in the prayer calendar. They now show as excused.',
+          'After a period ended, its days looked empty on the Salat page and in the prayer calendar. They no longer do.',
+          'Changing the end date of a period now asks before or after which prayer it stopped. Before, the whole last day was excused, even the prayers you owed.',
           'Excused days are no longer offered as kaza. Nothing is owed for them.',
           'On the first day of a period you can still log the prayers that were due before it began.',
           'The current salat streak now shows its full length for everyone, whichever period you choose in the analytics.',
@@ -41,10 +44,13 @@ export const RELEASES: Release[] = [
         title: 'রায়হানাহর দিনগুলোতে আর ধারাবাহিকতা ভাঙে না',
         added: [
           'অব্যাহতির দিনগুলোতে এখন আপনার ধারাবাহিকতা বজায় থাকে। এতে কিছু যোগও হয় না, কমেও না। সালাত, তাহাজ্জুদ, সোম ও বৃহস্পতিবারের রোজা, কুরআন ও হিফজ, সবখানেই একই নিয়ম।',
-          'গোপন মোডে এখন সালাতের পাতায় অব্যাহতির নামাজ ও দিনগুলো শুধু একটি সাধারণ দাগ হিসেবে দেখা যায়। সেখানে ফুল বা রায়হানাহর উল্লেখ থাকে না।',
+          'রায়হানাহর দিন শেষ হওয়ার কথা লিখতে ভুলে গেছেন? এখন আজ, গতকাল, গত পরশু বা অন্য যেকোনো তারিখ বেছে নিতে পারবেন।',
+          'নামাজের ক্যালেন্ডারে রায়হানাহর দিনগুলো এখন পূর্ণ দিনের মতো দেখায়, তাই ক্যালেন্ডারটি অন্যকে দেখাতে বা শেয়ার করতে পারেন। দিনগুলো ফুল হিসেবে দেখতে চাইলে সালাত সেটিংস বা রায়হানাহ সেটিংস থেকে চালু করুন।',
+          'সংযত মোডে এখন রায়হানাহর পাতার বাইরে কিছুই প্রকাশ পায় না: হোমে এর কোনো সারি থাকে না, আর অব্যাহতির নামাজগুলো আদায় করা নামাজের মতোই দেখায়। কিছুই আদায় হিসেবে সংরক্ষণ হয় না।',
         ],
         fixed: [
-          'রায়হানাহর দিন শেষ হলে সালাতের পাতায় ও নামাজের ক্যালেন্ডারে সেই দিনগুলো খালি দেখাত। এখন সেগুলো অব্যাহতি হিসেবে দেখা যায়।',
+          'রায়হানাহর দিন শেষ হলে সালাতের পাতায় ও নামাজের ক্যালেন্ডারে সেই দিনগুলো খালি দেখাত। এখন আর তা হয় না।',
+          'শেষের তারিখ বদলালে এখন জিজ্ঞেস করা হয়, কোন নামাজের আগে বা পরে শেষ হয়েছে। আগে শেষ দিনের পুরোটাই অব্যাহতি ধরা হতো, এমনকি যে নামাজগুলো আপনার ওপর ফরজ ছিল সেগুলোও।',
           'অব্যাহতির দিনগুলো আর কাযা হিসেবে দেখানো হয় না। সেগুলোর জন্য কিছুই বাকি থাকে না।',
           'প্রথম দিনে, শুরু হওয়ার আগে যে নামাজ ফরজ হয়েছিল, তা এখনো লগ করা যায়।',
           'বিশ্লেষণে যে সময়ই বেছে নিন, চলতি সালাতের ধারাবাহিকতা এখন সবার জন্য পুরোটাই দেখায়।',

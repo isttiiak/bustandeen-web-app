@@ -147,6 +147,8 @@ export function CycleHistoryCard({
                     _id: l._id,
                     startDate: l.startDate,
                     endDate: l.endDate,
+                    startMark: l.startMark ?? null,
+                    endMark: l.endMark ?? null,
                   })
                 }
               >

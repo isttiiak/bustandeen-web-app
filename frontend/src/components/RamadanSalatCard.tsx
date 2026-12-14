@@ -22,6 +22,7 @@ import {
   wasDhikrCredited,
   setDhikrCredited,
 } from '../utils/salatPrefs.js';
+import { excusedShownAs, useDiscreet } from '../hooks/useDiscreet.js';
 import { celebrateSmall, celebrateAllPrayers } from '../utils/celebrate.js';
 import { formatLocaleNumber } from '../utils/localeDate.js';
 import {
@@ -92,6 +93,7 @@ export default function RamadanSalatCard({
 }) {
   const { t, i18n } = useTranslation();
   const { data: log } = useSalatLog(date);
+  const discreet = useDiscreet();
   const updatePrayer = useUpdatePrayer();
   const updateNafl = useUpdateNafl();
   const queryClient = useQueryClient();
@@ -107,9 +109,10 @@ export default function RamadanSalatCard({
     () =>
       PRAYERS.filter((p) => {
         const s = log?.prayers?.[p.id]?.status;
-        return excusedIds.includes(p.id) || s === 'completed' || s === 'kaza';
+        if (excusedIds.includes(p.id)) return excusedShownAs(p.id, date, discreet) !== 'pending';
+        return s === 'completed' || s === 'kaza';
       }).length,
-    [log, excusedIds]
+    [log, excusedIds, date, discreet]
   );
 
   const normalise = (raw?: string): PrayerStatus =>
@@ -230,7 +233,7 @@ export default function RamadanSalatCard({
         <span className="text-white/80 text-sm font-bold tabular-nums">{doneCount}/5</span>
       </div>
 
-      {excused ? (
+      {excused && !discreet ? (
         <p className="text-brand-pink text-sm leading-relaxed">
           {t('ramadanSalat.excusedMessage')}
         </p>
@@ -238,7 +241,8 @@ export default function RamadanSalatCard({
         <>
           <div className="space-y-1.5">
             {PRAYERS.map((p) => {
-              if (excusedIds.includes(p.id)) return <ExcusedPrayerRow key={p.id} {...p} />;
+              if (excusedIds.includes(p.id))
+                return <ExcusedPrayerRow key={p.id} {...p} date={date} />;
               const entry = log?.prayers?.[p.id];
               const status = normalise(entry?.status);
               const done = status === 'completed' || status === 'kaza';

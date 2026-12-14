@@ -23,6 +23,7 @@ import {
   type HeightUnit,
   type WeightUnit,
 } from '../utils/bodyStats.js';
+import CalendarFlowersToggle from './CalendarFlowersToggle.js';
 import Switch from './Switch.js';
 
 interface Props {
@@ -329,6 +330,8 @@ export default function RayhanahSettingsDrawer({ open, onClose }: Props) {
                     onChange={(e) => setDiscreetMode(e.target.checked)}
                   />
                 </label>
+
+                <CalendarFlowersToggle />
 
                 <label className="flex items-start justify-between gap-3 cursor-pointer">
                   <span>

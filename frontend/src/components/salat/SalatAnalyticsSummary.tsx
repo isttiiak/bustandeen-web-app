@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { useExcusedLook } from '../../hooks/useExcusedLook.js';
+import { useCalendarFlowers } from '../../hooks/useDiscreet.js';
+import { FlowerIcon } from '../icons/IslamicIcons.js';
 import { m as motion } from 'framer-motion';
 import { ArrowPathIcon, InformationCircleIcon } from '@heroicons/react/24/outline';
 import { CARD, SECTION_TITLE, TILE } from '../bustanStyles.js';
@@ -20,7 +21,7 @@ export function SalatAnalyticsSummary({
   debt: ReturnType<typeof useSalatDebt>['data'];
 }) {
   const { t } = useTranslation();
-  const look = useExcusedLook();
+  const flowers = useCalendarFlowers();
   const isSister = useAuthStore((s) => s.user?.gender === 'female');
   const { whole } = useExcusedDates();
   // Excused days of the window: the server leaves them out of every number. The window is the
@@ -30,9 +31,9 @@ export function SalatAnalyticsSummary({
     .filter((c) => whole.has(c.date)).length;
   return (
     <>
-      {excusedCount > 0 && (
-        <div className={`flex items-center gap-3 px-4 py-3 rounded-control ${look.panel}`}>
-          <look.Icon className={`w-5 h-5 shrink-0 ${look.text}`} aria-hidden="true" />
+      {flowers && excusedCount > 0 && (
+        <div className="flex items-center gap-3 px-4 py-3 rounded-control bg-brand-pink/[0.06] border border-brand-pink/30">
+          <FlowerIcon className="w-5 h-5 shrink-0 text-brand-pink" aria-hidden="true" />
           <p className="text-sm text-white/70">
             {t('salatAnalytics.excusedDaysNote', {
               days: formatLocaleNumber(excusedCount),

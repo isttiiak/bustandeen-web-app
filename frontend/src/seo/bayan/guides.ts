@@ -470,7 +470,7 @@ export const GUIDES: Guide[] = [
             heading: 'Private by design',
             paragraphs: [
               'Your entries are encrypted, never shared with friends and never sent to any AI. They need your own account; nothing is entered or kept for a guest.',
-              'Discreet mode hides the Rayhanah and cycle-day wording from the home screen and menu (it says Wellness instead), and shows excused prayers as a plain dash, for a shared phone.',
+              'Discreet mode hides the Rayhanah and cycle-day wording from the home screen and menu (it says Wellness instead) and shows excused prayers like prayers that are done, for a shared phone. Nothing is recorded as prayed.',
             ],
           },
         ],
@@ -490,7 +490,7 @@ export const GUIDES: Guide[] = [
             heading: 'গোপনীয়তাই এর ভিত্তি',
             paragraphs: [
               'আপনার তথ্য এনক্রিপ্ট করা থাকে, কখনো বন্ধুদের সাথে শেয়ার হয় না, আর কোনো AI-তে পাঠানো হয় না। এর জন্য আপনার নিজের অ্যাকাউন্ট লাগে; অতিথির জন্য কিছু লেখা বা রাখা হয় না।',
-              'গোপন মোড হোম স্ক্রিন ও মেনু থেকে রায়হানাহ ও চক্রের দিনের লেখা লুকিয়ে রাখে (সেখানে ওয়েলনেস লেখা থাকে), আর অব্যাহতির নামাজ শুধু একটি সাধারণ দাগ হিসেবে দেখায়, শেয়ার করা ফোনের জন্য।',
+              'সংযত মোড হোম স্ক্রিন ও মেনু থেকে রায়হানাহ ও চক্রের দিনের লেখা লুকিয়ে রাখে (সেখানে ওয়েলনেস লেখা থাকে), আর অব্যাহতির নামাজ আদায় করা নামাজের মতোই দেখায়, শেয়ার করা ফোনের জন্য। কিছুই আদায় হিসেবে সংরক্ষণ হয় না।',
             ],
           },
         ],

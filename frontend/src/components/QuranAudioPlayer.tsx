@@ -21,6 +21,7 @@ import { RECITERS } from './quran/audioReciters.js';
 import { ListenedToday } from './quran/ListenedToday.js';
 import { REWIND_SEC, useListenResume } from './quran/useListenResume.js';
 import { ListenResumePrompt } from './quran/ListenResumePrompt.js';
+import { useDiscreet } from '../hooks/useDiscreet.js';
 
 /** Āyāt are sent in small batches (and on every pause), not one request each. */
 const SEND_EVERY_AYAT = 5;
@@ -46,6 +47,7 @@ function fmtClock(sec: number): string {
 
 export default function QuranAudioPlayer() {
   const { t, i18n } = useTranslation();
+  const discreet = useDiscreet();
   const user = useAuthStore((s) => s.user);
   const isDemoMode = useAuthStore((s) => s.isDemoMode);
   const readAyat = useReadAyat();
@@ -487,15 +489,12 @@ export default function QuranAudioPlayer() {
                 'quranAudioPlayer.loggedTail',
                 ", counted from each surah's own length. Recitation streamed free from mp3quran.net and Islamic Network."
               )}
-              {user?.gender === 'female' && (
-                <>
-                  {' '}
-                  {t(
-                    'quranAudioPlayer.rayhanahNote',
-                    'During Rayhanah days, listening keeps your Quran connection, and your Noor, alive.'
-                  )}
-                </>
-              )}
+              {user?.gender === 'female' &&
+                !discreet &&
+                ` ${t(
+                  'quranAudioPlayer.rayhanahNote',
+                  'During Rayhanah days, listening keeps your Quran connection, and your Noor, alive.'
+                )}`}
             </p>
           </>
         )}

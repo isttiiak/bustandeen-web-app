@@ -3,9 +3,8 @@
 // (Done = sage, Kaza = gold, Miss = muted red outline, not logged = faint).
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { useExcusedLook } from '../../hooks/useExcusedLook.js';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
-import { LeafIcon, PrayerGlyph } from '../icons/IslamicIcons.js';
+import { FlowerIcon, LeafIcon, PrayerGlyph } from '../icons/IslamicIcons.js';
 import { getHijriDate, formatHijriDate } from '../../utils/islamicCalendar.js';
 import { formatLocaleDate, formatLocaleNumber } from '../../utils/localeDate.js';
 import { translateSalatName } from '@bustandeen/core';
@@ -43,7 +42,6 @@ export default function SalatHero({
   excused,
 }: SalatHeroProps) {
   const { t } = useTranslation();
-  const look = useExcusedLook();
   const day = new Date(selectedDate + 'T12:00:00');
   const hijri = getHijriDate(day);
   const statusLabel = (s: PrayerStatus | 'excused') =>
@@ -126,7 +124,7 @@ export default function SalatHero({
                   <PrayerGlyph id={m.id} className="w-4 h-4 text-white/50" />
                   {/* A prayer excused by Rayhanah is a flower, the same flower as on her page */}
                   {m.status === 'excused' ? (
-                    <look.Icon className={`w-6 h-6 ${look.text}`} />
+                    <FlowerIcon className="w-6 h-6 text-brand-pink" />
                   ) : (
                     <LeafIcon className={`w-6 h-6 ${LEAF_CLASS[m.status]}`} />
                   )}

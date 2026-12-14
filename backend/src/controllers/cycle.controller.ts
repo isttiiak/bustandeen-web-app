@@ -158,8 +158,15 @@ export const upsertDay = async (req: Request, res: Response, next: NextFunction)
 export const editLog = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const logId = typeof req.params.logId === 'string' ? req.params.logId : '';
-    const { startDate, endDate } = req.body as { startDate?: string; endDate?: string | null };
-    const result = await cycleService.editCycleLog(req.user.uid, logId, { startDate, endDate });
+    const { startDate, endDate, startMark, endMark } = req.body as Parameters<
+      typeof cycleService.editCycleLog
+    >[2];
+    const result = await cycleService.editCycleLog(req.user.uid, logId, {
+      startDate,
+      endDate,
+      startMark,
+      endMark,
+    });
     if (!result.ok) {
       res.status(400).json({ ok: false, error: result.error });
       return;

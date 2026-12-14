@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { useExcusedLook } from '../../hooks/useExcusedLook.js';
+import { useDiscreet, useShownDone } from '../../hooks/useDiscreet.js';
 import { m as motion } from 'framer-motion';
 import { CalendarDaysIcon } from '@heroicons/react/24/outline';
 import { formatLocaleDate, formatLocaleNumber } from '../../utils/localeDate.js';
@@ -14,7 +14,7 @@ export interface SalatWeekStripProps {
     React.SetStateAction<import('../../hooks/useSalatLog.js').PrayerId | null>
   >;
   setSelectedDate: React.Dispatch<React.SetStateAction<string>>;
-  /** Rayhanah days: a flower-coloured dot, never a missed one */
+  /** Rayhanah days: a flower-coloured dot, never a missed one (discreet mode: an ordinary full day) */
   excusedDates: ReadonlySet<string>;
   weekDays: { date: string; completed: number; total: number }[];
 }
@@ -30,7 +30,8 @@ export default function SalatWeekStrip({
   weekDays,
 }: SalatWeekStripProps) {
   const { t } = useTranslation();
-  const look = useExcusedLook();
+  const discreet = useDiscreet();
+  const shownDone = useShownDone();
   return (
     <>
       {weekDays.length > 0 && (
@@ -40,8 +41,13 @@ export default function SalatWeekStrip({
             const isTod = d.date === todayStr();
             const isFutureDay = d.date > todayStr();
             const hasData = !isFutureDay;
-            const isExcused = excusedDates.has(d.date);
-            const dot = isExcused ? look.dot : hasData ? dayDotClass(d.completed) : 'bg-white/15';
+            const isExcused = !discreet && excusedDates.has(d.date);
+            const completed = discreet ? shownDone(d.date, d.completed) : d.completed;
+            const dot = isExcused
+              ? 'bg-brand-pink'
+              : hasData
+                ? dayDotClass(completed)
+                : 'bg-white/15';
             // The visible text of the button (weekday letter + date number); the
             // accessible name must contain it, so voice control can say it.
             const shortLabel = `${formatLocaleDate(new Date(d.date + 'T12:00:00'), { weekday: 'narrow' })} ${formatLocaleNumber(parseInt(d.date.slice(8), 10))}`;
@@ -82,7 +88,7 @@ export default function SalatWeekStrip({
                       ? t('salatTracker.excusedPrayer', 'Excused')
                       : hasData
                         ? t('salatTracker.prayedOfFive', '{{done}} of {{total}} prayed', {
-                            done: formatLocaleNumber(d.completed),
+                            done: formatLocaleNumber(completed),
                             total: formatLocaleNumber(5),
                           })
                         : undefined

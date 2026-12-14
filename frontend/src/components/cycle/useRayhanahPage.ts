@@ -19,7 +19,6 @@ import {
 import { useFriendsList } from '../../hooks/useSocial.js';
 import { useFastingSummary, useUpdateFastingProfile } from '../../hooks/useFasting.js';
 import { salatToday } from '../../utils/salatDay.js';
-import { addDaysYmd } from '@bustandeen/core';
 import { getRamadanWindow } from '../../utils/ramadan.js';
 import { celebrateSmall } from '../../utils/celebrate.js';
 import { OfflineQueuedError } from '../../utils/syncOutbox.js';
@@ -54,7 +53,7 @@ export function useRayhanahPage() {
   const [startMark, setStartMark] = useState<StartMark | null>(null);
   // The end dialog: which day, and before or after which prayer it stopped
   const [endOpen, setEndOpen] = useState(false);
-  const [endOn, setEndOn] = useState<'today' | 'yesterday'>('today');
+  const [endOn, setEndOn] = useState(today);
   const [endMark, setEndMark] = useState<EndMark | null>(null);
   const [ghuslOpen, setGhuslOpen] = useState(false);
   const [ghuslChecked, setGhuslChecked] = useState<boolean[]>(GHUSL_STEPS.map(() => false));
@@ -148,14 +147,14 @@ export function useRayhanahPage() {
   }, [startOpen]);
 
   const openEnd = () => {
-    setEndOn('today');
+    setEndOn(today);
     setEndMark(null);
     setEndOpen(true);
   };
 
   const handleEndConfirmed = () => {
     const startedOn = active?.startDate;
-    const date = endOn === 'yesterday' ? addDaysYmd(today, -1) : today;
+    const date = endOn;
     // The ghusl guidance and the qaḍāʾ prompt follow the END of the period, so
     // they show for an end saved offline too (it syncs later, audit T2.3).
     const afterEnd = () => {

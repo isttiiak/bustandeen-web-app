@@ -23,6 +23,7 @@ export const SYNCED_PREF_KEYS: ReadonlySet<string> = new Set([
   'bustandeen_lang',
   // Rayhanah display
   'bustandeen_discreet_mode',
+  'bustandeen_salat_calendar_flowers',
   'bustandeen_cycle_height_unit',
   'bustandeen_cycle_weight_unit',
   'bustandeen_hide_bmi',

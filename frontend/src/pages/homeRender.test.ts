@@ -92,6 +92,13 @@ const seedSummary = (over: Record<string, unknown>) => (qc: QueryClient) =>
 const active = {
   active: { type: 'hayd', startDate: '2026-10-13', dayCount: 3, maxDays: 15, beyondMax: false },
 };
+/** The running period as the server sends it: all five prayers of the day are excused. */
+const activeToday = {
+  ...active,
+  excusedDays: [{ date: '2026-10-15', excused: ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'] }],
+};
+const seedSalat = (qc: QueryClient) =>
+  qc.setQueryData(['salat', 'log', '2026-10-15'], { date: '2026-10-15', prayers: {}, nafl: {} });
 const nextIn = (days: number) => ({
   prediction: {
     nextStart: addDays(getTrackingDay(), days),
@@ -149,7 +156,7 @@ const CASES: Array<[string, () => string]> = [
     'rayhanah-days-banner-discreet',
     () => {
       session.discreetMode = true;
-      return render(page(), [seedSummary(active)]);
+      return render(page(), [seedSummary(activeToday), seedSalat]);
     },
   ],
   ['period-may-begin-today', () => render(page(), [seedSummary(nextIn(0))])],
@@ -183,5 +190,28 @@ const CASES: Array<[string, () => string]> = [
 describe('Home renders the same HTML as before the split', () => {
   it.each(CASES)('%s', async (name, build) => {
     await expect(build()).toMatchFileSnapshot(`${DIR}/${name}.html`);
+  });
+});
+
+describe('Home in discreet mode, on a shared phone', () => {
+  const TELLS = /rayhanah|excus|period|cycle|paused|brand-pink|wellness/i;
+
+  it('says and hints nothing while she has her period', () => {
+    session.discreetMode = true;
+    const html = render(page(), [seedSummary(activeToday), seedSalat]);
+    expect(html).not.toMatch(TELLS);
+    // 14:00: Fajr and Dhuhr have begun. Five done at this hour would give it away too.
+    expect(html).toContain('2/5');
+    const row = html.slice(html.indexOf('arch-prayer-row'));
+    expect(row.slice(0, row.indexOf('</ol>')).match(/text-on-color/g)).toHaveLength(2);
+  });
+
+  it('has no heads-up before one either', () => {
+    session.discreetMode = true;
+    expect(render(page(), [seedSummary(nextIn(2)), seedSalat])).not.toMatch(TELLS);
+  });
+
+  it('names it as before when the mode is off', () => {
+    expect(render(page(), [seedSummary(activeToday), seedSalat])).toMatch(TELLS);
   });
 });

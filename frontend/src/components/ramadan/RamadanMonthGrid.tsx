@@ -12,9 +12,11 @@ import { formatLocaleNumber } from '../../utils/localeDate.js';
 import ExtLink from '../ExtLink.js';
 import { weekdayShort, gregorianShort, formatGregorian, type Icon } from './ramadanShared.js';
 import { type RamadanPage } from './useRamadanPage.js';
+import { useDiscreet } from '../../hooks/useDiscreet.js';
 
 export default function RamadanMonthGrid({ page }: { page: RamadanPage }) {
   const { t } = useTranslation();
+  const discreet = useDiscreet();
   const { window_, today, ASHRA, logsByDate, isExcused } = page;
 
   return (
@@ -63,7 +65,7 @@ export default function RamadanMonthGrid({ page }: { page: RamadanPage }) {
             <div className="grid grid-cols-5 gap-2">
               {groupDays.map((d) => {
                 const log = logsByDate.get(d.date);
-                const excused = isExcused(d.date);
+                const excused = !discreet && isExcused(d.date);
                 const isPast = d.date < today;
                 const isToday = d.date === today;
                 const oddNight = d.isLastTen && d.isOdd;
@@ -146,23 +148,30 @@ export default function RamadanMonthGrid({ page }: { page: RamadanPage }) {
             [MosqueIcon, 'text-brand-info', t('ramadan.legendTarawih', 'tarawih')],
             [Star8Icon, 'text-brand-info', t('ramadan.legendGlowing')],
           ] as const
-        ).map(([L, tone, label]) => (
-          <span key={label} className="inline-flex items-center gap-1">
-            <L className={`w-3.5 h-3.5 ${tone}`} aria-hidden="true" />
-            {label}
-          </span>
-        ))}
+        )
+          .filter(([L]) => !(discreet && L === FlowerIcon))
+          .map(([L, tone, label]) => (
+            <span key={label} className="inline-flex items-center gap-1">
+              <L className={`w-3.5 h-3.5 ${tone}`} aria-hidden="true" />
+              {label}
+            </span>
+          ))}
       </div>
-      <p className="text-white/65 text-[11px] mt-2 leading-relaxed">
-        <Trans
-          i18nKey="ramadan.rayhanahAutoQadaNote"
-          components={{
-            1: (
-              <ExtLink href="https://sunnah.com/muslim:335" className="underline text-brand-gold" />
-            ),
-          }}
-        />
-      </p>
+      {!discreet && (
+        <p className="text-white/65 text-[11px] mt-2 leading-relaxed">
+          <Trans
+            i18nKey="ramadan.rayhanahAutoQadaNote"
+            components={{
+              1: (
+                <ExtLink
+                  href="https://sunnah.com/muslim:335"
+                  className="underline text-brand-gold"
+                />
+              ),
+            }}
+          />
+        </p>
+      )}
     </section>
   );
 }

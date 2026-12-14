@@ -132,6 +132,57 @@ describe('salat streak', () => {
   });
 });
 
+describe('editing the dates of an episode', () => {
+  const START = day('3-01');
+  const excusedOn = async (u, d) =>
+    (await cycle.getSummary(u, TODAY_E)).excusedDays.find((x) => x.date === d)?.excused ?? [];
+  const TODAY_E = day('3-06');
+  const open = async (u) =>
+    cycle.startCycle(u, START, 'hayd', { slot: 'morning' }).then((r) => {
+      expect(r.ok).toBe(true);
+      return String(r.log._id);
+    });
+
+  test('the answer sent with a new end date decides that day, as in the end dialog', async () => {
+    const id = await open('edit-mark');
+    const edit = await cycle.editCycleLog('edit-mark', id, {
+      endDate: TODAY_E,
+      endMark: { slot: 'dhuhr', enough: true },
+    });
+    expect(edit.ok).toBe(true);
+    expect(await excusedOn('edit-mark', TODAY_E)).toEqual(['fajr']); // Dhuhr on is owed
+
+    // Another day needs its own answer; the old one does not move with the date
+    await cycle.editCycleLog('edit-mark', id, {
+      endDate: day('3-05'),
+      endMark: { slot: 'isha', enough: true },
+    });
+    expect((await CycleLog.findById(id)).endMark.slot).toBe('isha');
+    expect(await excusedOn('edit-mark', TODAY_E)).toEqual([]);
+    expect(await excusedOn('edit-mark', day('3-05'))).not.toContain('isha');
+  });
+
+  test('reopening keeps no end answer, even if one is sent', async () => {
+    const id = await open('edit-reopen');
+    await cycle.endCycle('edit-reopen', TODAY_E, { slot: 'dhuhr', enough: true });
+    await cycle.editCycleLog('edit-reopen', id, {
+      endDate: null,
+      endMark: { slot: 'dhuhr', enough: true },
+    });
+    expect((await CycleLog.findById(id)).endMark).toBeFalsy();
+  });
+
+  test('the end can be logged several days late', async () => {
+    const id = await open('late-end');
+    const r = await cycle.endCycle('late-end', day('3-03'), { slot: 'asr', enough: true });
+    expect(r.ok).toBe(true);
+    expect(String(r.log._id)).toBe(id);
+    expect(await excusedOn('late-end', day('3-02'))).toEqual(PRAYERS);
+    for (const d of [day('3-04'), day('3-05'), TODAY_E])
+      expect(await excusedOn('late-end', d)).toEqual([]);
+  });
+});
+
 describe('the cycle summary', () => {
   test('names every excused day of a finished episode, not only its start and end', async () => {
     const U = 'summary-finished';

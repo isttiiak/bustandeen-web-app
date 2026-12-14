@@ -315,7 +315,13 @@ export function useUpsertCycleDay() {
 export function useEditCycleLog() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async (vars: { logId: string; startDate?: string; endDate?: string | null }) => {
+    mutationFn: async (vars: {
+      logId: string;
+      startDate?: string;
+      endDate?: string | null;
+      startMark?: StartMark;
+      endMark?: EndMark;
+    }) => {
       const { logId, ...body } = vars;
       const { data } = await api.patch(`/api/cycle/logs/${logId}`, body);
       return data as { ok: boolean };

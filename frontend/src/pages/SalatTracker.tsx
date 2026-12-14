@@ -39,6 +39,7 @@ import { useSalatTrackerState } from '../components/salat/useSalatTrackerState.j
 import { useSalatNaflDebt } from '../components/salat/useSalatNaflDebt.js';
 import { useSalatDhikrCredit } from '../components/salat/useSalatDhikrCredit.js';
 import { useSalatPrayerHandlers } from '../components/salat/useSalatPrayerHandlers.js';
+import { excusedShownAs, useDiscreet } from '../hooks/useDiscreet.js';
 
 // ─── component ───────────────────────────────────────────────────────────────
 
@@ -115,9 +116,11 @@ export default function SalatTracker() {
   } = useSalatPrayerHandlers(state, creditDhikr);
   // What Rayhanah excuses on this date, long after the episode ended too. The running one
   // shows the rest card; a day that excuses only some prayers keeps the others open to log.
+  const discreet = useDiscreet();
   const excusedOn = useExcusedOn(selectedDate);
   const endDayExcused = excusedOn.prayers;
-  const restDay = excusedOn.whole && !!cycleActive && selectedDate >= cycleActive.startDate;
+  const restDay =
+    !discreet && excusedOn.whole && !!cycleActive && selectedDate >= cycleActive.startDate;
   const excusedDates = useExcusedDates();
 
   return (
@@ -181,9 +184,9 @@ export default function SalatTracker() {
               return {
                 id: p.id,
                 name: p.name,
-                // An excused prayer is a flower, and counts as settled
+                // An excused prayer is a flower, and counts as settled (discreet mode: done)
                 status: (endDayExcused.includes(p.id as PrayerId)
-                  ? 'excused'
+                  ? excusedShownAs(p.id, selectedDate, discreet)
                   : raw === 'pending' && readsMissed(p.id as PrayerId)
                     ? 'missed'
                     : raw) as PrayerStatus | 'excused',
@@ -273,7 +276,7 @@ export default function SalatTracker() {
                     const prayerId = prayer.id as PrayerId;
                     // Not owed: excused by a Rayhanah episode
                     if (endDayExcused.includes(prayerId))
-                      return <ExcusedPrayerRow key={prayer.id} {...prayer} />;
+                      return <ExcusedPrayerRow key={prayer.id} {...prayer} date={selectedDate} />;
                     const entry = log?.prayers[prayerId];
                     // Normalise legacy DB values (old model used 'prayed'/'mosque') to new schema
                     const rawStatus = (entry?.status ?? 'pending') as string;

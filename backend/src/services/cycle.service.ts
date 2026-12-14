@@ -405,7 +405,13 @@ export async function endCycle(
 export async function editCycleLog(
   userId: string,
   logId: string,
-  input: { startDate?: string; endDate?: string | null }
+  input: {
+    startDate?: string;
+    endDate?: string | null;
+    /** Her answers for the dates being saved; without them a changed day has none. */
+    startMark?: StartMark;
+    endMark?: EndMark;
+  }
 ): Promise<{ ok: boolean; error?: string; log?: ICycleLog }> {
   const log = await CycleLog.findOne({ userId, _id: logId });
   if (!log) return { ok: false, error: 'Cycle not found.' };
@@ -451,6 +457,8 @@ export async function editCycleLog(
   // Different dates no longer match the answers about when it began and ended.
   if (startDate !== log.startDate) log.startMark = null;
   if (endDate !== log.endDate) log.endMark = null;
+  if (input.startMark) log.startMark = input.startMark;
+  if (input.endMark && endDate !== null) log.endMark = input.endMark;
   log.startDate = startDate;
   log.endDate = endDate;
   try {

@@ -12,17 +12,23 @@ Owner, 2026-12-14: after a period ended its excused prayers showed empty, the he
 
 ### Fixed
 
-- **Days of a finished period** showed empty on the Salat page, the week strip, the month and the heat map: the app only knew the first and last day. They now show as excused everywhere (`excusedDays` in the cycle summary; `partialDays` stays for the native app and older clients).
+- **Days of a finished period** showed empty on the Salat page, the week strip, the month and the heat map: the app only knew the first and last day. They now show as excused on the Salat page, and as full days on the heat map (see below) (`excusedDays` in the cycle summary; `partialDays` stays for the native app and older clients).
 - **"Quick-mark kaza" offered excused days.** It never does now, and waits until the excused days are known.
 - **The first day of a period**: prayers owed from before it began can be logged; they were hidden, and could later be counted as kaza.
 - **The current salat streak was cut at the chosen window** ("30d"). It is now counted back to its real start, for everyone (`getRunningStreaks`).
+- **Changing the end date in "Edit this cycle" excused the whole end day**, so prayers she owed were hidden: the dialog did not ask before or after which prayer it stopped. It now asks for every date that changes, and cannot be saved without the answer (`startMark` / `endMark` on `PATCH /api/cycle/logs/:id`).
 - Adding, editing or deleting a period now refreshes salat, fasting, Quran and hifz at once.
 - Analytics shows no "0%" when no prayer was due in the window.
+
+### Added
+
+- **The end and the start of a period can be logged late**: Today, Yesterday, Day before yesterday, or any date (`CycleDayPicker`).
+- **"Rayhanah days on the prayer calendar"** (Rayhanah settings, and Salat settings for sisters; synced, off at first). Off: an excused day on the heat map reads as 5 done, with no flower, legend or note, so the calendar can be shown or shared. On: a flower. Display only: nothing is written as prayed, the cycle's dates stay the record, and the statistics still leave those days out.
 
 ### Privacy
 
 - Excused dates are only in the cycle summary, which is never saved on the device, and are joined to salat data on screen. Salat responses do not carry them. What friends see is unchanged.
-- Discreet mode covers the excused marks on the salat screens and in the Home prayer row, and the rest card on the salat and fasting pages: a plain dash, no pink, no mention of Rayhanah (`useExcusedLook`). The Ramadan month grid and the istihada reminder are unchanged.
+- **Discreet mode reveals nothing outside the Rayhanah pages** (`useDiscreet.ts`). Home has no row for it (neither the days nor the heads-up before them). An excused prayer looks like a prayer that is done once its time has begun (five done at noon would be a hint too), on Home, the Salat page, the week strip, the month, the heat map and the Ramadan page. A fast is never drawn as done, because Ramadan's are made up later: that day reads as not logged. The Ramadan flowers, legends and notes, the istihada reminder, her own "on her cycle" line, the Quran player note and the calendar setting in Salat settings are hidden.
 
 ### Notes
 
@@ -30,7 +36,7 @@ Owner, 2026-12-14: after a period ended its excused prayers showed empty, the he
 
 ### Tests
 
-- `rayhanahStreaks.e2e.test.js` (backend); `salatExcusedDays.test.ts`, `useExcusedLook.test.ts` and two new Salat page renders (frontend).
+- `rayhanahStreaks.e2e.test.js` (backend); `salatExcusedDays.test.ts`, `useDiscreet.test.ts`, a Home test that no word or colour tells in discreet mode and two new Salat page renders (frontend).
 
 ## v5.205.0 - Honest Quran tracking: khatam, reading and listening apart - 2026-12-14
 

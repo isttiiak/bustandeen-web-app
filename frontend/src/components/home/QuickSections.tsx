@@ -28,6 +28,7 @@ import { deviceYmd, ymdNoon, calcPrayerTimesForDay, formatTime, fastDate } from 
 import { celebrateSmall } from '../../utils/celebrate.js';
 import ZikrLogCountsModal from '../zikr/ZikrLogCountsModal.js';
 import ZikrQuickConfirm from '../zikr/ZikrQuickConfirm.js';
+import { useDiscreet } from '../../hooks/useDiscreet.js';
 
 /** Home's per-habit quick sections (T3.4 E): one compact card each, at most
  *  two rows of actions, in the user's habit order (utils/homeSections.ts). */
@@ -271,6 +272,7 @@ export function ZikrQuickCard({ today, goal }: { today: number; goal: number | n
 
 export function FastingQuickCard({ excused }: { excused: boolean }) {
   const { t } = useTranslation();
+  const discreet = useDiscreet();
   const navigate = useNavigate();
   // A fast is a fixed calendar date, not the prayer tracking day (CLAUDE.md).
   const date = fastDate();
@@ -343,7 +345,7 @@ export function FastingQuickCard({ excused }: { excused: boolean }) {
       icon={<CrescentIcon className="w-5 h-5 text-brand-info" aria-hidden="true" />}
       title={t('home.quick.fasting', 'Fasting')}
       sub={
-        excused
+        excused && !discreet
           ? t('home.excused')
           : t('home.quick.fastsThisMonth', '{{n}} fasts this month', {
               n: formatLocaleNumber(thisMonth),
@@ -398,7 +400,7 @@ export function FastingQuickCard({ excused }: { excused: boolean }) {
           )}
         </div>
       )}
-      {!excused && next && (
+      {(!excused || discreet) && next && (
         <p className="mt-2.5 flex items-start gap-1.5 text-[11px] text-white/70 leading-snug">
           <span
             className="mt-1 w-1.5 h-1.5 rounded-full bg-brand-gold shrink-0"

@@ -1,7 +1,9 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { CheckIcon, XMarkIcon } from '@heroicons/react/24/outline';
-import { useExcusedLook } from '../../hooks/useExcusedLook.js';
+import { excusedShownAs, useDiscreet } from '../../hooks/useDiscreet.js';
+import { FlowerIcon } from '../icons/IslamicIcons.js';
+import { salatToday } from '../../utils/salatDay.js';
 import type { SalatLog } from '../../hooks/useSalatLog.js';
 import { TIMELINE_PRAYERS, type TimelinePrayer } from '../../utils/todayTimeline.js';
 
@@ -40,14 +42,16 @@ export default function PrayerRow({
   log: SalatLog;
   current: string | null;
   excused: boolean;
-  /** The prayers Rayhanah excuses that day: a flower, counted as settled */
+  /** The prayers Rayhanah excuses that day: a flower, counted as settled (discreet mode: done) */
   excusedIds?: string[];
   name: (id: string) => string;
 }) {
   const { t } = useTranslation();
-  const look = useExcusedLook();
+  const discreet = useDiscreet();
   const statuses = TIMELINE_PRAYERS.map((id) =>
-    excusedIds.includes(id) ? 'excused' : normalise(log.prayers[id]?.status)
+    excusedIds.includes(id)
+      ? excusedShownAs(id, salatToday(), discreet)
+      : normalise(log.prayers[id]?.status)
   );
   const prayed = (s: RowStatus) => s === 'completed' || s === 'kaza' || s === 'excused';
   const label = (id: TimelinePrayer, s: RowStatus) =>
@@ -59,7 +63,7 @@ export default function PrayerRow({
           ? t('home.timelineKaza', 'Kaza')
           : s === 'missed'
             ? t('home.timelineMiss', 'Miss')
-            : excused
+            : excused && !discreet
               ? t('home.excused')
               : id === current
                 ? t('home.timelineNow', 'Now')
@@ -99,7 +103,7 @@ export default function PrayerRow({
                   className={`w-6 h-6 rounded-full border-[1.5px] flex items-center justify-center ${
                     isCurrent
                       ? 'bg-brand-deep border-brand-emerald ring-2 ring-brand-emerald/25'
-                      : st === 'excused' && !look.discreet
+                      : st === 'excused'
                         ? 'bg-brand-deep border-brand-pink/60'
                         : DOT[st]
                   }`}
@@ -107,7 +111,7 @@ export default function PrayerRow({
                   {prayed(st) && st !== 'excused' && (
                     <CheckIcon className="w-3.5 h-3.5 text-on-color" />
                   )}
-                  {st === 'excused' && <look.Icon className={`w-3.5 h-3.5 ${look.text}`} />}
+                  {st === 'excused' && <FlowerIcon className="w-3.5 h-3.5 text-brand-pink" />}
                   {st === 'missed' && <XMarkIcon className="w-3 h-3 text-red-300" />}
                 </span>
                 <span
