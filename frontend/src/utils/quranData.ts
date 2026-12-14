@@ -11,6 +11,7 @@
 
 import { SURAH_NAMES_BN } from './surahNamesBn.js';
 import { SURAH_MEANINGS_BN } from './surahMeaningsBn.js';
+import { mendTranslation } from './translationFixes.js';
 import { idbGet, idbRemove, idbSet } from './idbCache.js';
 
 export interface SurahMeta {
@@ -257,7 +258,10 @@ export async function loadSurahText(
     numberInSurah: i + 1,
     number: text.start + i,
     arabic,
-    translations: extras?.[i]?.translations ?? eds.map(() => ''),
+    // Mended here and not when saving, so copies already on a device are too.
+    translations: eds.map((id, e) =>
+      mendTranslation(id, surah, i + 1, extras?.[i]?.translations[e] ?? '')
+    ),
     ...(withTranslit ? { transliteration: extras?.[i]?.transliteration ?? '' } : {}),
   }));
 }

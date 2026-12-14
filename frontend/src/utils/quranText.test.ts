@@ -1,3 +1,4 @@
+import { TRANSLATION_FIXES, mendTranslation } from './translationFixes.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import xml from '../../data/tanzil/quran-uthmani.xml?raw';
 import buildScript from '../../scripts/build-quran-text.mjs?raw';
@@ -163,6 +164,31 @@ describe('loadSurahText', () => {
     await loadSurahText(1, ['en.sahih']);
     await loadSurahText(1, ['en.sahih']);
     expect(apiCalls).toHaveLength(1);
+  });
+
+  it('mends the damaged words of the Bangla translations, also in a saved copy', async () => {
+    // As tanzil.net and alquran.cloud still send them (2026-12-14)
+    const saved = Array.from({ length: 200 }, () => ({ translations: ['ঠিক আছে', 'fine'] }));
+    saved[96] = { translations: ['যে লোকের সামর্থ?2480;য়েছে এ পর্যন্ত পৌছার।', 'fine'] };
+    saved[124] = { translations: ['তোমাদের পালনকর্তা চিহি\u07e6#2468; ঘোড়ার উপর', 'fine'] };
+    const { idbSet } = await import('./idbCache.js');
+    await idbSet('bustandeen_surah_extras_3_bn.bengali+en.sahih_v1', saved);
+    const ayat = await loadSurahText(3, ['bn.bengali', 'en.sahih']);
+    expect(apiCalls).toEqual([]);
+    expect(ayat[96]?.translations).toEqual(['যে লোকের সামর্থ্য রয়েছে এ পর্যন্ত পৌছার।', 'fine']);
+    expect(ayat[124]?.translations[0]).toBe('তোমাদের পালনকর্তা চিহ্নিত ঘোড়ার উপর');
+    expect(ayat[0]?.translations).toEqual(['ঠিক আছে', 'fine']);
+  });
+
+  it('a repair leaves no stray code, and does nothing once the source is mended', () => {
+    for (const [edition, fixes] of Object.entries(TRANSLATION_FIXES)) {
+      for (const [key, [broken, whole]] of Object.entries(fixes)) {
+        const [s = 0, a = 0] = key.split(':').map(Number);
+        expect(whole).toMatch(/^[\u0980-\u09ff ?’।]+$/);
+        expect(mendTranslation(edition, s, a, `ক ${broken} খ`)).toBe(`ক ${whole} খ`);
+        expect(mendTranslation(edition, s, a, `ক ${whole} খ`)).toBe(`ক ${whole} খ`);
+      }
+    }
   });
 
   it('still shows the Arabic when the translations cannot be fetched', async () => {
