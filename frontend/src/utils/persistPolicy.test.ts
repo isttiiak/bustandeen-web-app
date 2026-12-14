@@ -14,6 +14,10 @@ describe('what the on-device query cache may keep', () => {
     expect(shouldPersistQuery(['cycle', 'bodyStats'], 'success', false)).toBe(false);
   });
 
+  it('never keeps personal notes on āyāt', () => {
+    expect(shouldPersistQuery(['quran-notes'], 'success', false)).toBe(false);
+  });
+
   it('never keeps demo answers or failed queries', () => {
     expect(shouldPersistQuery(['salat', 'log', '2026-10-15'], 'success', true)).toBe(false);
     expect(shouldPersistQuery(['salat', 'log', '2026-10-15'], 'error', false)).toBe(false);

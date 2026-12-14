@@ -1,42 +1,14 @@
 import { useTranslation } from 'react-i18next';
-import {
-  ArrowsPointingInIcon,
-  ArrowsPointingOutIcon,
-  BookmarkIcon as BookmarkOutline,
-  BookOpenIcon,
-  ShareIcon,
-} from '@heroicons/react/24/outline';
-import { BookmarkIcon as BookmarkSolid, PauseIcon, PlayIcon } from '@heroicons/react/24/solid';
-import type { useSignInGate } from '../SignInSheet.js';
+import { ArrowsPointingInIcon, ArrowsPointingOutIcon } from '@heroicons/react/24/outline';
 import type { QuranReaderState } from './useQuranReader.js';
 
 /**
- * Zoom, recite, bookmark, share, tafsir and fullscreen. In-flow row on phones
- * (they overlapped the āyah header), floating top-right from sm up.
+ * Zoom and fullscreen (what is done WITH the āyah sits under it, in
+ * AyahActions). In-flow row on phones, floating top-right from sm up.
  */
-export function ReaderCardControls({
-  reader,
-  gate,
-}: {
-  reader: QuranReaderState;
-  gate: ReturnType<typeof useSignInGate>;
-}) {
+export function ReaderCardControls({ reader }: { reader: QuranReaderState }) {
   const { t } = useTranslation();
-  const {
-    zoom,
-    changeZoom,
-    playing,
-    playAyah,
-    isBookmarked,
-    current,
-    toggleBookmark,
-    surahNo,
-    setShareOpen,
-    fullscreen,
-    splitTafsir,
-    setSplitTafsir,
-    toggleFullscreen,
-  } = reader;
+  const { zoom, changeZoom, fullscreen, toggleFullscreen } = reader;
   return (
     <div
       className={`flex items-center justify-end gap-2 z-20 ${fullscreen ? 'absolute top-3 right-3 sm:top-4 sm:right-4' : 'sm:absolute sm:top-4 sm:right-4 mb-2 sm:mb-0'}`}
@@ -68,63 +40,6 @@ export function ReaderCardControls({
           ＋
         </button>
       </div>
-      <button
-        aria-label={
-          playing
-            ? t('quranReader.stopRecitation', 'Stop recitation')
-            : t('quranReader.reciteAyah', 'Recite this ayah')
-        }
-        title={t('quranReader.reciteOnlyThis', 'Recite only this ayah')}
-        onClick={playAyah}
-        className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full grid place-items-center border transition-all ${playing ? 'bg-brand-emerald-dim text-on-color border-brand-emerald-dim' : 'bg-brand-deep text-brand-emerald border-brand-emerald/10 hover:border-brand-emerald/50'}`}
-      >
-        {playing ? <PauseIcon className="w-4 h-4" /> : <PlayIcon className="w-4 h-4 ml-0.5" />}
-      </button>
-      {/* A guest sees it too: the first save asks to sign in (U10). */}
-      <button
-        aria-label={
-          isBookmarked
-            ? t('quranReader.removeBookmark', 'Remove bookmark')
-            : t('quranReader.bookmarkAyah', 'Bookmark this ayah')
-        }
-        onClick={() =>
-          current &&
-          gate.canSave() &&
-          toggleBookmark.mutate({ surah: surahNo, ayah: current.numberInSurah })
-        }
-        className="w-9 h-9 sm:w-10 sm:h-10 rounded-full grid place-items-center border bg-brand-deep border-brand-border shadow-elev-1 text-brand-gold hover:border-brand-gold/50"
-      >
-        {isBookmarked ? (
-          <BookmarkSolid className="w-4 h-4" />
-        ) : (
-          <BookmarkOutline className="w-4 h-4" />
-        )}
-      </button>
-      {current && (
-        <button
-          aria-label={t('shareAyah.shareButton', 'Share as image')}
-          title={t('shareAyah.shareButton', 'Share as image')}
-          onClick={() => setShareOpen(true)}
-          className="w-9 h-9 sm:w-10 sm:h-10 rounded-full grid place-items-center border bg-brand-deep border-brand-border shadow-elev-1 text-white/50 hover:text-white hover:border-brand-emerald/50"
-        >
-          <ShareIcon className="w-4 h-4" />
-        </button>
-      )}
-      {/* fullscreen-only: open the tafsir (split on desktop, stacked below on mobile) */}
-      {fullscreen && (
-        <button
-          aria-label={
-            splitTafsir
-              ? t('quranReader.hideTafsir', 'Hide tafsir')
-              : t('quranReader.readTafsir', 'Read tafsir')
-          }
-          title={t('quranReader.tafsir', 'Tafsir')}
-          onClick={() => setSplitTafsir((v) => !v)}
-          className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full grid place-items-center border transition-all ${splitTafsir ? 'bg-brand-emerald/20 text-brand-emerald border-brand-emerald/50' : 'bg-brand-deep shadow-elev-1 text-white/60 border-brand-emerald/10 hover:text-white'}`}
-        >
-          <BookOpenIcon className="w-4 h-4" />
-        </button>
-      )}
       <button
         aria-label={
           fullscreen

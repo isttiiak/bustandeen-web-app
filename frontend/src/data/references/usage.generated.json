@@ -2014,6 +2014,7 @@
       "frontend/src/components/QuranSettings.tsx",
       "frontend/src/components/library/adhkarParts.tsx",
       "frontend/src/components/quran/ReaderAyahPane.tsx",
+      "frontend/src/components/quran/scroll/ReaderScrollView.tsx",
       "frontend/src/pages/About.tsx",
       "frontend/src/seo/bayan/pages.ts",
       "frontend/src/utils/translationFixes.ts"

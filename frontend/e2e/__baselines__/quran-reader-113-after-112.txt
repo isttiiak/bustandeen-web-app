@@ -78,11 +78,21 @@
    <main class="flex-1 focus:outline-none" id="id4" tabindex="-1">
     <div class="min-h-screen bg-brand-void pb-16">
      <div class="max-w-3xl mx-auto px-4 pt-4 space-y-4">
-      <div class="flex items-center justify-between text-xs">
-       <button class="text-white/60 hover:text-white">
+      <div class="flex items-center justify-between gap-3 text-xs">
+       <button class="shrink-0 text-white/60 hover:text-white">
         "← Back"
-       <div class="flex items-center gap-2 text-white/60">
-        <button aria-label="Quran settings" class="w-11 h-11 -my-2 -mr-2 grid place-items-center rounded-control text-white/70 hover:text-white hover:bg-brand-surface" title="Quran settings" type="button">
+       <div class="flex items-center gap-2 min-w-0 text-white/60">
+        <div aria-label="Reading view" class="flex gap-0.5 p-0.5 rounded-control border border-brand-border bg-brand-surface/60 shrink-0" role="group">
+         <button aria-label="One āyah" aria-pressed="true" class="min-h-[44px] rounded-[10px] transition-colors bg-brand-emerald-dim text-on-color w-11 grid place-items-center" title="One āyah" type="button">
+          <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+           <path d="<37:2872cb78>">
+         <button aria-label="List" aria-pressed="false" class="min-h-[44px] rounded-[10px] transition-colors text-white/70 hover:text-white hover:bg-brand-surface w-11 grid place-items-center" title="List" type="button">
+          <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+           <path d="<28:98e59837>">
+         <button aria-label="Page" aria-pressed="false" class="min-h-[44px] rounded-[10px] transition-colors text-white/70 hover:text-white hover:bg-brand-surface w-11 grid place-items-center" title="Page" type="button">
+          <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+           <path d="<42:d1402af1>">
+        <button aria-label="Quran settings" class="w-11 h-11 -mr-2 shrink-0 grid place-items-center rounded-control text-white/70 hover:text-white hover:bg-brand-surface" title="Quran settings" type="button">
          <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path d="<999:41ef0701>" stroke-linecap="round" stroke-linejoin="round">
           <path d="<35:449f351c>" stroke-linecap="round" stroke-linejoin="round">
@@ -113,12 +123,6 @@
           "%"
          <button aria-label="Zoom in" class="w-8 h-9 sm:h-10 grid place-items-center text-white/50 hover:text-white disabled:opacity-25 text-base font-black">
           "＋"
-        <button aria-label="Recite this ayah" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full grid place-items-center border transition-all bg-brand-deep text-brand-emerald border-brand-emerald/10 hover:border-brand-emerald/50" title="Recite only this ayah">
-         <svg aria-hidden="true" class="w-4 h-4 ml-0.5" data-slot="icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path clip-rule="evenodd" d="<134:209135f7>" fill-rule="evenodd">
-        <button aria-label="Bookmark this ayah" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full grid place-items-center border bg-brand-deep border-brand-border shadow-elev-1 text-brand-gold hover:border-brand-gold/50">
-         <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="<130:6944eb92>" stroke-linecap="round" stroke-linejoin="round">
         <button aria-label="Fullscreen" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full grid place-items-center border bg-brand-deep border-brand-border shadow-elev-1 text-white/50 hover:text-white">
          <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path d="<149:fc91cdc0>" stroke-linecap="round" stroke-linejoin="round">

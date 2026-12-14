@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import {
   BookOpenIcon,
+  PencilSquareIcon,
   ChatBubbleBottomCenterTextIcon,
   SpeakerWaveIcon,
 } from '@heroicons/react/24/outline';
@@ -14,7 +15,7 @@ const CHIP =
 
 /**
  * One session of the history: what it was, how long, which surahs and āyāt, and
- * the tafsir opened. So a quarter of an hour on two āyāt says why.
+ * the tafsir opened and the notes written. So a quarter of an hour on two āyāt says why.
  */
 export function QuranSessionCard({
   session: s,
@@ -30,6 +31,11 @@ export function QuranSessionCard({
   const tafsirSec = s.tafsirSec ?? 0;
   const parts = s.parts ?? [];
   const tafsir = s.tafsir ?? [];
+  const notesSec = s.notesSec ?? 0;
+  const notes = s.notes ?? [];
+  const readSec = Math.max(0, s.activeDurationSec - tafsirSec - notesSec);
+  // Written from the Saved tab: nothing was read, so it is not called reading.
+  const onlyNotes = !listen && notesSec > 0 && !s.ayahCount && readSec < 5 && !tafsirSec;
   const wallMin = Math.round((new Date(s.end).getTime() - new Date(s.start).getTime()) / 60_000);
   const activeMin = Math.max(1, Math.round(s.activeDurationSec / 60));
   // Open for much longer than it was read: say so rather than look wrong.
@@ -37,11 +43,13 @@ export function QuranSessionCard({
 
   const kind = listen
     ? t('quranAnalytics.sessions.sourceListen')
-    : s.mode === 'khatam'
-      ? t('quranAnalytics.sessions.modeKhatam')
-      : s.mode === 'bundle'
-        ? t('quranAnalytics.sessions.modeBundle')
-        : t('quranAnalytics.sessions.sourceRead');
+    : onlyNotes
+      ? t('quranAnalytics.sessions.sourceNotes')
+      : s.mode === 'khatam'
+        ? t('quranAnalytics.sessions.modeKhatam')
+        : s.mode === 'bundle'
+          ? t('quranAnalytics.sessions.modeBundle')
+          : t('quranAnalytics.sessions.sourceRead');
 
   const clock = (iso: string) =>
     formatLocaleTime(new Date(iso), { hour: 'numeric', minute: '2-digit' });
@@ -59,6 +67,8 @@ export function QuranSessionCard({
           <p className="text-white text-sm font-semibold flex items-center gap-1.5">
             {listen ? (
               <SpeakerWaveIcon className="w-4 h-4 text-brand-info shrink-0" aria-hidden="true" />
+            ) : onlyNotes ? (
+              <PencilSquareIcon className="w-4 h-4 text-brand-gold shrink-0" aria-hidden="true" />
             ) : (
               <BookOpenIcon className="w-4 h-4 text-brand-emerald shrink-0" aria-hidden="true" />
             )}
@@ -74,17 +84,20 @@ export function QuranSessionCard({
       </div>
 
       <div className="flex flex-wrap gap-1 mt-2">
+        {(tafsirSec > 0 || notesSec > 0) && !onlyNotes && (
+          <span className={CHIP}>
+            {t('quranAnalytics.sessions.readPart', { duration: formatDuration(readSec) })}
+          </span>
+        )}
         {tafsirSec > 0 && (
-          <>
-            <span className={CHIP}>
-              {t('quranAnalytics.sessions.readPart', {
-                duration: formatDuration(Math.max(0, s.activeDurationSec - tafsirSec)),
-              })}
-            </span>
-            <span className={CHIP}>
-              {t('quranAnalytics.sessions.tafsirPart', { duration: formatDuration(tafsirSec) })}
-            </span>
-          </>
+          <span className={CHIP}>
+            {t('quranAnalytics.sessions.tafsirPart', { duration: formatDuration(tafsirSec) })}
+          </span>
+        )}
+        {notesSec > 0 && !onlyNotes && (
+          <span className={CHIP}>
+            {t('quranAnalytics.sessions.notesPart', { duration: formatDuration(notesSec) })}
+          </span>
         )}
         {s.ayahCount > 0 && (
           <span className={CHIP}>
@@ -147,6 +160,31 @@ export function QuranSessionCard({
                   · {TAFSIRS.find((e) => e.id === v.edition)?.name ?? t('quranReader.tafsir')}
                 </span>
                 <span className="text-white/60 shrink-0">{formatDuration(v.sec)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {notes.length > 0 && (
+        <div className="mt-2 pt-2 border-t border-brand-border">
+          <p className="text-white/70 text-[11px] font-bold flex items-center gap-1">
+            <PencilSquareIcon className="w-3.5 h-3.5" aria-hidden="true" />
+            {t('quranAnalytics.sessions.notesWritten')}
+          </p>
+          <ul className="mt-1 space-y-1">
+            {notes.map((n) => (
+              <li
+                key={`${n.surah}:${n.ayah}`}
+                className="flex justify-between gap-3 text-xs text-white/75"
+              >
+                <span className="min-w-0">
+                  {nameOf(n.surah)}{' '}
+                  <span className="text-white/60 tabular-nums">
+                    {formatLocaleNumber(n.surah)}:{formatLocaleNumber(n.ayah)}
+                  </span>
+                </span>
+                <span className="text-white/60 shrink-0">{formatDuration(n.sec)}</span>
               </li>
             ))}
           </ul>

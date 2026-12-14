@@ -17,6 +17,11 @@ import AdhkarDay from '../models/AdhkarDay.js';
 import QuranLog from '../models/QuranLog.js';
 import QuranProfile from '../models/QuranProfile.js';
 import QuranReadingSession from '../models/QuranReadingSession.js';
+import QuranNote, {
+  QURAN_NOTE_MAX,
+  QURAN_NOTES_MAX,
+  type IQuranNoteContent,
+} from '../models/QuranNote.js';
 import HifzEntry from '../models/HifzEntry.js';
 import { ayahCountOf } from '../utils/surahAyahCounts.js';
 import HifzLog from '../models/HifzLog.js';
@@ -108,6 +113,7 @@ export async function exportBackup(uid: string): Promise<PlainDoc> {
     quranProfile,
     quranLogs,
     quranSessions,
+    quranNotes,
     hifzProfile,
     hifzEntries,
     hifzLogs,
@@ -138,6 +144,7 @@ export async function exportBackup(uid: string): Promise<PlainDoc> {
     QuranProfile.findOne({ userId: uid }).lean(),
     QuranLog.find({ userId: uid }).sort({ date: 1 }).lean(),
     QuranReadingSession.find({ userId: uid }).sort({ startedAt: 1 }).lean(),
+    QuranNote.find({ userId: uid }).sort({ surah: 1, ayah: 1 }).lean(),
     HifzProfile.findOne({ userId: uid }).lean(),
     HifzEntry.find({ userId: uid }).sort({ surah: 1, ayah: 1 }).lean(),
     HifzLog.find({ userId: uid }).sort({ date: 1 }).lean(),
@@ -218,6 +225,14 @@ export async function exportBackup(uid: string): Promise<PlainDoc> {
       profile: clean(quranProfile),
       logs: cleanAll(quranLogs),
       sessions: cleanAll(quranSessions),
+      notes: quranNotes.map((n) => ({
+        surah: n.surah,
+        ayah: n.ayah,
+        text:
+          decryptJson<IQuranNoteContent>(n.enc, fieldContexts.quranNote(uid, n.surah, n.ayah))
+            ?.text ?? '',
+        writtenAt: n.writtenAt,
+      })),
     },
     hifz: {
       profile: clean(hifzProfile),
@@ -351,7 +366,12 @@ export interface BackupFileV3 {
   };
   fasting?: { profile?: PlainDoc | null; logs?: PlainDoc[] };
   adhkar?: { days?: PlainDoc[] };
-  quran?: { profile?: PlainDoc | null; logs?: PlainDoc[]; sessions?: PlainDoc[] };
+  quran?: {
+    profile?: PlainDoc | null;
+    logs?: PlainDoc[];
+    sessions?: PlainDoc[];
+    notes?: PlainDoc[];
+  };
   hifz?: { profile?: PlainDoc | null; entries?: PlainDoc[]; logs?: PlainDoc[] };
   naseeh?: { plans?: PlainDoc[] };
   freshStarts?: Record<string, unknown> | null;
@@ -686,6 +706,13 @@ async function importRayhanah(
   return n;
 }
 
+/** Does a row of the file name an āyah that exists? */
+const isRealAyah = (d: PlainDoc): boolean =>
+  Number.isInteger(d.surah) &&
+  Number.isInteger(d.ayah) &&
+  (d.ayah as number) >= 1 &&
+  (d.ayah as number) <= ayahCountOf(d.surah as number);
+
 async function importV3(uid: string, data: BackupFileV3): Promise<ImportCounts> {
   const counts: ImportCounts = {
     zikrDays: 0,
@@ -800,6 +827,27 @@ async function importV3(uid: string, data: BackupFileV3): Promise<ImportCounts> 
       (d) => ({ clientSessionId: d.clientSessionId }),
       tally
     );
+    const inFile = list(q.notes, QURAN_NOTES_MAX);
+    const notes = inFile.filter(
+      (n) =>
+        isRealAyah(n) &&
+        typeof n.text === 'string' &&
+        n.text.trim() !== '' &&
+        n.text.length <= QURAN_NOTE_MAX
+    );
+    tally.skipped += inFile.length - notes.length;
+    await upsertBy(
+      QuranNote,
+      notes.map(({ surah, ayah, text, writtenAt }) => ({
+        surah,
+        ayah,
+        writtenAt,
+        enc: encryptJson({ text }, fieldContexts.quranNote(uid, surah as number, ayah as number)),
+      })),
+      uid,
+      (d) => ({ surah: d.surah, ayah: d.ayah }),
+      tally
+    );
   }
 
   const h = data.hifz;
@@ -807,13 +855,7 @@ async function importV3(uid: string, data: BackupFileV3): Promise<ImportCounts> 
     await replaceOneDoc(HifzProfile, h.profile, uid);
     // Only ayat that exist and a real due date: a file cannot put 1:99 or "abc" in the list.
     const realEntries = list(h.entries, MAX.units).filter(
-      (e) =>
-        Number.isInteger(e.surah) &&
-        Number.isInteger(e.ayah) &&
-        (e.ayah as number) >= 1 &&
-        (e.ayah as number) <= ayahCountOf(e.surah as number) &&
-        typeof e.dueDate === 'string' &&
-        DATE_RE.test(e.dueDate)
+      (e) => isRealAyah(e) && typeof e.dueDate === 'string' && DATE_RE.test(e.dueDate)
     );
     counts.hifzItems = await upsertBy(HifzEntry, realEntries, uid, (d) => ({
       surah: d.surah,

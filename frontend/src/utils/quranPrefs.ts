@@ -65,11 +65,34 @@ export function setFontPx(kind: FontKind, px: number): void {
 
 const TRANSLIT_KEY = 'bustandeen_quran_translit';
 
+/** On unless it was turned off (Istiak, 2026-12-15): the one-āyah and list
+ * views carry the pronunciation and the meaning. */
 export function translitEnabled(): boolean {
+  return localStorage.getItem(TRANSLIT_KEY) !== '0';
+}
+/** Share cards carry it only for someone who turned it on themselves. */
+export function translitChosen(): boolean {
   return localStorage.getItem(TRANSLIT_KEY) === '1';
 }
 export function setTranslitEnabled(on: boolean): void {
   localStorage.setItem(TRANSLIT_KEY, on ? '1' : '0');
+}
+
+// ── How the reader lays out the āyāt ─────────────────────────────────────────
+
+const VIEW_KEY = 'bustandeen_quran_view';
+
+/** one: an āyah at a time · list: a surah to scroll, an āyah per row ·
+ * page: Arabic only, flowing on from surah to surah. */
+export const READER_VIEWS = ['one', 'list', 'page'] as const;
+export type ReaderView = (typeof READER_VIEWS)[number];
+
+export function getReaderView(): ReaderView {
+  const v = localStorage.getItem(VIEW_KEY);
+  return READER_VIEWS.find((x) => x === v) ?? 'one';
+}
+export function setReaderView(view: ReaderView): void {
+  localStorage.setItem(VIEW_KEY, view);
 }
 
 // ── Listening → ayat counting toggle ────────────────────────────────────────
@@ -106,6 +129,30 @@ export function autoNextAyah(): boolean {
 }
 export function setAutoNextAyah(on: boolean): void {
   localStorage.setItem(AUTONEXT_KEY, on ? '1' : '0');
+}
+
+// ── Recitation speed (the reader and Listen) ────────────────────────────────
+
+const SPEED_KEY = 'bustandeen_quran_speed';
+/** Heard at once by a recitation that is playing. */
+export const SPEED_EVENT = 'bustandeen:quran-speed';
+
+export const RECITATION_SPEEDS = [0.5, 0.75, 1, 1.25, 1.5] as const;
+
+export function getRecitationSpeed(): number {
+  const v = Number(localStorage.getItem(SPEED_KEY));
+  return RECITATION_SPEEDS.find((s) => s === v) ?? 1;
+}
+export function setRecitationSpeed(speed: number): void {
+  localStorage.setItem(SPEED_KEY, String(speed));
+  window.dispatchEvent(new Event(SPEED_EVENT));
+}
+/** Sets both rates: loading another recording puts `playbackRate` back to the
+ * default one. The browser keeps the voice's pitch. */
+export function applyRecitationSpeed(audio: HTMLMediaElement): void {
+  const speed = getRecitationSpeed();
+  audio.defaultPlaybackRate = speed;
+  audio.playbackRate = speed;
 }
 
 // ── Reciter + translations (also read directly by quranData.ts) ────────────

@@ -4,10 +4,20 @@ import { m as motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
 import { surahDisplayName, surahMeaningDisplay } from '../../utils/quranData.js';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
+import type { useSignInGate } from '../SignInSheet.js';
+import { AyahActions } from './AyahActions.js';
+import { useAyahActions } from './useAyahActions.js';
 import type { QuranReaderState } from './useQuranReader.js';
 
-/** The āyah and its meaning (the left pane in fullscreen), with Previous and Next. */
-export function ReaderAyahPane({ reader }: { reader: QuranReaderState }) {
+/** The āyah and its meaning (the left pane in fullscreen), what can be done with
+ * it, and Previous and Next. */
+export function ReaderAyahPane({
+  reader,
+  gate,
+}: {
+  reader: QuranReaderState;
+  gate: ReturnType<typeof useSignInGate>;
+}) {
   const { t, i18n } = useTranslation();
   const {
     fullscreen,
@@ -32,6 +42,10 @@ export function ReaderAyahPane({ reader }: { reader: QuranReaderState }) {
     goPrev,
     goNext,
   } = reader;
+  const { act, isNoted } = useAyahActions(reader, gate);
+  const tafsirShown = fullscreen ? splitTafsir : reader.tafsirOpen;
+  // At the surah's end: on to the next one, or back to the one before.
+  const offerPrevSurah = idx >= lastIdx && reader.navigation.hasPrevSurah;
   return (
     <div
       className={
@@ -138,36 +152,65 @@ export function ReaderAyahPane({ reader }: { reader: QuranReaderState }) {
               behind a horizontal scroll. In-flow + min-w-0 + shrink can't
               overflow regardless of pane width. */}
       {!loading && current && (
-        <div
-          className={`flex items-center justify-between gap-3 w-full max-w-4xl mx-auto mt-8 ${fullscreen ? 'md:mt-6' : ''}`}
-        >
-          <button
-            aria-label={t('quranReader.previousAyah', 'Previous ayah')}
-            onClick={goPrev}
-            disabled={idx <= firstIdx}
-            className="flex items-center gap-1.5 min-w-0 px-4 py-2.5 rounded-control bg-brand-deep border border-brand-border shadow-elev-1 text-white/80 hover:text-white disabled:opacity-30 text-sm font-bold"
-          >
-            <ChevronLeftIcon className="w-4 h-4 shrink-0" />
-            <span className="truncate">{t('quranReader.previous', 'Previous')}</span>
-          </button>
-          <button
-            aria-label={t('quranReader.nextAyah', 'Next ayah')}
-            onClick={goNext}
-            className="flex items-center gap-1.5 min-w-0 px-5 py-2.5 rounded-control bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 text-on-color text-sm font-bold border-0"
-          >
-            <span className="truncate">
-              {idx >= lastIdx
-                ? mode === 'bundle'
-                  ? t('quranReader.finishDua', 'Finish')
-                  : mode === 'single'
-                    ? t('quranReader.finishLeaf', 'Finish')
-                    : surahNo < 114
-                      ? t('quranReader.nextSurah', 'Next surah')
-                      : t('quranReader.finish', 'Finish')
-                : t('quranReader.next', 'Next')}
-            </span>
-            <ChevronRightIcon className="w-4 h-4 shrink-0" />
-          </button>
+        <div className={`w-full max-w-4xl mx-auto mt-8 space-y-3 ${fullscreen ? 'md:mt-6' : ''}`}>
+          <div className="border-t border-brand-border/60 pt-2 max-w-2xl mx-auto">
+            <AyahActions
+              row
+              reciting={playing}
+              saved={reader.isBookmarked}
+              noted={isNoted(surahNo, current.numberInSurah)}
+              tafsirOpen={tafsirShown}
+              withTafsir={!!reader.user}
+              onAction={(action) => {
+                // A sheet cannot show over native fullscreen: leave it first.
+                const opensSheet =
+                  action === 'note' || action === 'share' || (action === 'save' && !reader.user);
+                if (fullscreen && opensSheet) reader.toggleFullscreen();
+                if (action === 'recite') reader.playAyah();
+                else if (action !== 'tafsir') act(action, surahNo, current);
+                else if (fullscreen) reader.setSplitTafsir((v) => !v);
+                else reader.setTafsirOpen((v) => !v);
+              }}
+            />
+          </div>
+          <div className="flex items-center justify-between gap-3">
+            <button
+              aria-label={t('quranReader.previousAyah', 'Previous ayah')}
+              onClick={goPrev}
+              disabled={idx <= firstIdx}
+              className="flex items-center gap-1.5 min-w-0 px-4 py-2.5 rounded-control bg-brand-deep border border-brand-border shadow-elev-1 text-white/80 hover:text-white disabled:opacity-30 text-sm font-bold"
+            >
+              <ChevronLeftIcon className="w-4 h-4 shrink-0" />
+              <span className="truncate">{t('quranReader.previous', 'Previous')}</span>
+            </button>
+            <button
+              aria-label={t('quranReader.nextAyah', 'Next ayah')}
+              onClick={goNext}
+              className="flex items-center gap-1.5 min-w-0 px-5 py-2.5 rounded-control bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 text-on-color text-sm font-bold border-0"
+            >
+              <span className="truncate">
+                {idx >= lastIdx
+                  ? mode === 'bundle'
+                    ? t('quranReader.finishDua', 'Finish')
+                    : mode === 'single'
+                      ? t('quranReader.finishLeaf', 'Finish')
+                      : surahNo < 114
+                        ? t('quranReader.nextSurah', 'Next surah')
+                        : t('quranReader.finish', 'Finish')
+                  : t('quranReader.next', 'Next')}
+              </span>
+              <ChevronRightIcon className="w-4 h-4 shrink-0" />
+            </button>
+          </div>
+          {offerPrevSurah && (
+            <button
+              type="button"
+              onClick={reader.navigation.goPrevSurah}
+              className="block mx-auto min-h-[44px] px-4 text-sm text-white/75 hover:text-white underline underline-offset-4"
+            >
+              {t('quranReader.prevSurah')}
+            </button>
+          )}
         </div>
       )}
     </div>

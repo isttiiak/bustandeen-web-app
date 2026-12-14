@@ -8,6 +8,7 @@ import type { ReadingReach } from '../utils/surahReading.js';
 import { surahStartIndex } from '../utils/surahAyahCounts.js';
 import type {
   QuranSessionMode,
+  QuranSessionNote,
   QuranSessionPart,
   QuranSessionTafsir,
 } from '../utils/quranSession.js';
@@ -327,6 +328,7 @@ export interface QuranRange {
     /** Reading time without the tafsir, which has its own total */
     readSec: number;
     tafsirSec?: number;
+    notesSec?: number;
     listenSec: number;
     readSessions: number;
     listenSessions: number;
@@ -371,6 +373,8 @@ export interface QuranSession {
   tafsirSec?: number;
   parts?: QuranSessionPart[];
   tafsir?: QuranSessionTafsir[];
+  notesSec?: number;
+  notes?: QuranSessionNote[];
 }
 
 /** Forget which surahs, āyāt and tafsir past sessions held; their times stay. */

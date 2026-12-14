@@ -778,6 +778,8 @@ function buildQuranSessions(date: string | null) {
         tafsirSec: 300,
         parts: [{ surah: 18, sec: 780, ayat: 7, from: 1, to: 7 }],
         tafsir: [{ surah: 18, ayah: 5, edition: 169, sec: 300 }],
+        notesSec: 120,
+        notes: [{ surah: 18, ayah: 10, sec: 120 }],
       },
       {
         start: atTime(day, 22, 0),
@@ -879,6 +881,26 @@ const demoTarawih = new Set<string>();
 const demoTahajjud = new Map<string, Record<string, unknown>>();
 const demoAdhkarDays = new Map<string, { date: string; morning: boolean; evening: boolean }>();
 const queryDate = (url: string) => new URL(url, 'http://demo.local').searchParams.get('date');
+
+// Personal notes written in the demo, kept for this page view.
+const demoNotes = new Map<
+  string,
+  { surah: number; ayah: number; text: string; writtenAt: string }
+>();
+function demoSaveNote(body: unknown) {
+  const b = (typeof body === 'string' ? JSON.parse(body) : (body ?? {})) as {
+    surah?: number;
+    ayah?: number;
+    text?: string;
+  };
+  if (typeof b.surah !== 'number' || typeof b.ayah !== 'number') return { ok: true, saved: false };
+  const key = `${b.surah}:${b.ayah}`;
+  const text = b.text?.trim() ?? '';
+  demoNotes.delete(key);
+  if (text)
+    demoNotes.set(key, { surah: b.surah, ayah: b.ayah, text, writtenAt: new Date().toISOString() });
+  return { ok: true, saved: !!text };
+}
 
 // Quran bookmarks set in the demo, kept for this page view and toggled the way
 // the server does (newest first, at most 100), so the bookmark icon fills.
@@ -1016,6 +1038,7 @@ export function getDemoResponse(
   }
   if (method === 'post' && /\/api\/quran\/bookmark(\?|$)/.test(url))
     return demoToggleBookmark(body);
+  if (method === 'put' && url.includes('/api/quran/notes')) return demoSaveNote(body);
   if (method !== 'get' && /\/api\/salat\/debt\/(set|adjust|reset|counting)(\?|$)/.test(url))
     return demoDebtWrite(url, body);
   if (method !== 'get') return { ok: true };
@@ -1064,6 +1087,8 @@ export function getDemoResponse(
     const d = queryDate(url);
     return { ok: true, log: (d && demoFastingLogs.get(d)) || null };
   }
+  if (url.includes('/api/quran/notes'))
+    return { ok: true, notes: [...demoNotes.values()].reverse() };
   if (url.includes('/api/quran/summary')) return buildQuranSummary();
   if (url.includes('/api/quran/history')) return buildQuranHistory();
   if (url.includes('/api/cycle/active')) return { ok: true, active: null };

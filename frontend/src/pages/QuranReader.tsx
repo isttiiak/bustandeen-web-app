@@ -5,19 +5,26 @@ import { ReaderChips } from '../components/quran/ReaderChips.js';
 import { ReaderResumePrompt } from '../components/quran/ReaderResumePrompt.js';
 import { ReaderSplitTafsir } from '../components/quran/ReaderSplitTafsir.js';
 import { ReaderTafsirSection } from '../components/quran/ReaderTafsirSection.js';
+import { NoteSheet } from '../components/quran/notes/NoteSheet.js';
+import { ReaderScrollView } from '../components/quran/scroll/ReaderScrollView.js';
 import { ReaderTopBar } from '../components/quran/ReaderTopBar.js';
 import { useQuranReader } from '../components/quran/useQuranReader.js';
+import { useTranslation } from 'react-i18next';
 import QuranSettings from '../components/QuranSettings.js';
 import ShareAyahModal from '../components/ShareAyahModal.js';
 import { useSignInGate } from '../components/SignInSheet.js';
+import { ayahWithoutBasmala, surahDisplayName } from '../utils/quranData.js';
+import { translitChosen } from '../utils/quranPrefs.js';
 
 /**
- * The ayah-by-ayah reading room (Istiak's design):
- * one big calm card — Arabic ayah + English meaning — prev/next at the bottom,
- * surah/juz/today-count chips around it, a top-right play button that recites
- * ONLY this ayah (words highlight as it plays; hover highlights without audio),
- * fullscreen for distraction-free reading. Keyboard: ← → navigate · F
- * fullscreen · Esc exit.
+ * The reading room, in three views (Istiak, 2026-12-15): an āyah at a time (the
+ * card here), a surah to scroll (List), and Arabic only, flowing on from surah
+ * to surah (Page); the last two are in scroll/. The place, the count, the timer
+ * and what is done with an āyah are the same in each.
+ *
+ * The card: Arabic, its pronunciation and meaning, the āyah's actions and
+ * prev/next at the bottom, surah/juz/today-count chips around it, fullscreen for
+ * distraction-free reading. Keyboard: ← → navigate · F fullscreen · Esc exit.
  *
  * Modes:
  *  - free    browse a full surah; finishing auto-advances to the NEXT surah.
@@ -38,61 +45,93 @@ export default function QuranReader() {
     mode,
     cardRef,
     fullscreen,
-    current,
+    view,
+    changeView,
+    focus,
+    surahs,
+    ayat,
+    arabicFont,
+    noteOpen,
+    setNoteOpen,
     shareOpen,
     setShareOpen,
     surahNo,
-    surahMeta,
     editions,
-    showTranslit,
     settingsOpen,
     openSettings,
     closeSettings,
   } = reader;
+  const { i18n } = useTranslation();
+  // What a sheet is about: the āyah on the card, or the one it was opened on
+  const focusMeta = surahs.find((s) => s.number === focus?.surah) ?? null;
+  const focusN = focus?.ayah.numberInSurah ?? 0;
 
   return (
     <div className="min-h-screen bg-brand-void pb-16">
-      <div className="max-w-3xl mx-auto px-4 pt-4 space-y-4">
-        <ReaderTopBar mode={mode} onOpenSettings={openSettings} />
+      {view === 'one' ? (
+        <div className="max-w-3xl mx-auto px-4 pt-4 space-y-4">
+          <ReaderTopBar
+            mode={mode}
+            view={view}
+            onChangeView={changeView}
+            onOpenSettings={openSettings}
+          />
 
-        {/* info chips */}
-        <ReaderChips reader={reader} />
+          {/* info chips */}
+          <ReaderChips reader={reader} />
 
-        {/* ── THE CARD ──
+          {/* ── THE CARD ──
             Fullscreen uses the `fullscreen` STATE (CSS fixed-inset) so it works
             on iOS too; native Fullscreen API is a progressive bonus. On mobile
             the split becomes a vertical stack — āyah first, tafsir below. */}
-        <div
-          ref={cardRef}
-          className={`relative rounded-card border border-brand-border shadow-elev-2 bg-gradient-to-br from-reader-from via-reader-via to-reader-to ${fullscreen ? 'fixed inset-0 z-[9999] rounded-none flex flex-col md:flex-row overflow-y-auto overflow-x-hidden md:overflow-hidden' : 'overflow-hidden p-4 sm:p-10'}`}
-        >
-          <ReaderCardControls reader={reader} gate={gate} />
+          <div
+            ref={cardRef}
+            className={`relative rounded-card border border-brand-border shadow-elev-2 bg-gradient-to-br from-reader-from via-reader-via to-reader-to ${fullscreen ? 'fixed inset-0 z-[9999] rounded-none flex flex-col md:flex-row overflow-y-auto overflow-x-hidden md:overflow-hidden' : 'overflow-hidden p-4 sm:p-10'}`}
+          >
+            <ReaderCardControls reader={reader} />
 
-          <ReaderAyahPane reader={reader} />
-          {/* end left pane */}
+            <ReaderAyahPane reader={reader} gate={gate} />
+            {/* end left pane */}
 
-          <ReaderSplitTafsir reader={reader} />
+            <ReaderSplitTafsir reader={reader} />
+          </div>
+
+          {/* bottom controls: jump (left) · volume (right) */}
+          <ReaderBottomControls reader={reader} />
+
+          {/* ── Tafsir (authentic, sourced — the Quran rooms carry NO AI) ── */}
+          <ReaderTafsirSection reader={reader} />
         </div>
-
-        {/* bottom controls: jump (left) · volume (right) */}
-        <ReaderBottomControls reader={reader} />
-
-        {/* ── Tafsir (authentic, sourced — the Quran rooms carry NO AI) ── */}
-        <ReaderTafsirSection reader={reader} />
-      </div>
+      ) : (
+        <ReaderScrollView reader={reader} gate={gate} view={view} />
+      )}
 
       {/* ── Continue where you left off? ── */}
       <ReaderResumePrompt reader={reader} />
 
-      {current && (
+      {focus && (
         <ShareAyahModal
           open={shareOpen}
           onClose={() => setShareOpen(false)}
-          surahNo={surahNo}
-          surahMeta={surahMeta}
-          ayahNumberInSurah={current.numberInSurah}
+          surahNo={focus.surah}
+          surahMeta={focusMeta}
+          ayahNumberInSurah={focusN}
           initialEditions={editions}
-          initialTranslit={showTranslit}
+          initialTranslit={translitChosen()}
+        />
+      )}
+      {noteOpen && focus && (
+        <NoteSheet
+          surah={focus.surah}
+          ayah={focusN}
+          surahName={focusMeta ? surahDisplayName(focusMeta, i18n.language) : ''}
+          arabic={ayahWithoutBasmala(focus.ayah)}
+          arabicStyle={{ fontFamily: arabicFont.stack }}
+          meaning={
+            focus.ayah.translations[0] ??
+            (focus.surah === surahNo ? ayat[focusN - 1]?.translations[0] : undefined)
+          }
+          onClose={() => setNoteOpen(false)}
         />
       )}
       {/* Translations, fonts and auto-play, without leaving the āyah */}

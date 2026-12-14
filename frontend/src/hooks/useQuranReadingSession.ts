@@ -77,6 +77,8 @@ export interface UseQuranReadingSessionOptions {
     tafsir: { edition: number; chars: number } | null;
     /** The āyah is being recited: the listener may sit still */
     reciting: boolean;
+    /** The person's own note on this āyah is open */
+    note?: boolean;
   } | null;
 }
 
@@ -97,7 +99,7 @@ export interface QuranReadingSessionHandle {
 
 /**
  * Records one visit to the Reader or the Listen page as a session: only ACTIVE
- * time, which surahs and āyāt, and the tafsir opened. It is saved every few
+ * time, which surahs and āyāt, the tafsir opened and the notes written. It is saved every few
  * seconds and on leaving, and kept for later when the network is down. A visit
  * is one session until a long break, a new day or a change of mode.
  */
@@ -198,7 +200,7 @@ export function useQuranReadingSession(
       lastInteractionRef.current = Date.now();
     };
     const opts = { passive: true, capture: true } as const;
-    const events = ['pointerdown', 'scroll', 'keydown', 'touchmove'] as const;
+    const events = ['pointerdown', 'scroll', 'keydown', 'input', 'touchmove'] as const;
     for (const e of events) window.addEventListener(e, markActive, opts);
     return () => {
       for (const e of events) window.removeEventListener(e, markActive, opts);
@@ -209,7 +211,7 @@ export function useQuranReadingSession(
   // its tafsir.
   useEffect(() => {
     lastInteractionRef.current = Date.now();
-  }, [screen?.surah, screen?.ayah, screen?.tafsir?.edition]);
+  }, [screen?.surah, screen?.ayah, screen?.tafsir?.edition, screen?.note]);
 
   // The reader's clock: advances while someone is reading, or a recitation plays.
   useEffect(() => {
@@ -223,7 +225,11 @@ export function useQuranReadingSession(
       let active = false;
       if (on && !paused) {
         const allowed = stillnessAllowedMs(
-          on.tafsir ? { tafsirChars: on.tafsir.chars } : { words: on.words }
+          on.note
+            ? { writing: true }
+            : on.tafsir
+              ? { tafsirChars: on.tafsir.chars }
+              : { words: on.words }
         );
         if (on.reciting) lastInteractionRef.current = now;
         active =
@@ -237,6 +243,7 @@ export function useQuranReadingSession(
         ayah: on.ayah,
         sec: Math.min(passed, on.reciting ? MAX_TICK_RECITING_SEC : MAX_TICK_SEC),
         until: now,
+        ...(on.note ? { note: true } : {}),
         ...(on.tafsir ? { tafsirEdition: on.tafsir.edition } : {}),
       });
     }, TICK_MS);

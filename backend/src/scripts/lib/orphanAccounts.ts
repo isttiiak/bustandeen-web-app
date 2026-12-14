@@ -17,6 +17,7 @@ import AdhkarDay from '../../models/AdhkarDay.js';
 import QuranLog from '../../models/QuranLog.js';
 import QuranProfile from '../../models/QuranProfile.js';
 import QuranReadingSession from '../../models/QuranReadingSession.js';
+import QuranNote from '../../models/QuranNote.js';
 import HifzEntry from '../../models/HifzEntry.js';
 import HifzProfile from '../../models/HifzProfile.js';
 import HifzLog from '../../models/HifzLog.js';
@@ -55,6 +56,7 @@ export const ORPHAN_SOURCES: { label: string; model: AnyModel; path: string }[] 
       QuranLog,
       QuranProfile,
       QuranReadingSession,
+      QuranNote,
       HifzEntry,
       HifzProfile,
       HifzLog,

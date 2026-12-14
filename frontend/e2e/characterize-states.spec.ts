@@ -1881,7 +1881,7 @@ test('quran reader: fullscreen with the tafsir beside the ayah', async ({ page }
 
 test('quran reader: the tafsir panel under the card', async ({ page }) => {
   await open(page, { as: 'brother' }, '/quran/read/1');
-  await press(page, 'Tafsir', 0);
+  await press(page, 'Read tafsir');
   await expectBaseline(page, 'quran-reader.tafsir-panel');
 });
 

@@ -9,7 +9,7 @@ import type { QuranReaderState } from './useQuranReader.js';
 /** "Continue where you left off?": pick up from the saved āyah or start over. */
 export function ReaderResumePrompt({ reader }: { reader: QuranReaderState }) {
   const { t, i18n } = useTranslation();
-  const { resumeAyah, setResumeAyah, surahMeta, surahNo, ayat, syncResume, reading, setIdx } =
+  const { resumeAyah, setResumeAyah, surahMeta, surahNo, ayat, syncResume, reading, moveTo } =
     reader;
   return (
     <AnimatePresence>
@@ -52,7 +52,7 @@ export function ReaderResumePrompt({ reader }: { reader: QuranReaderState }) {
                   clearResume(surahNo);
                   syncResume(0);
                   reading.restart();
-                  setIdx(0);
+                  moveTo(0);
                   setResumeAyah(null);
                 }}
               >
@@ -63,7 +63,7 @@ export function ReaderResumePrompt({ reader }: { reader: QuranReaderState }) {
                 onClick={() => {
                   const at = Math.min(ayat.length - 1, resumeAyah - 1);
                   reading.resume(at, getReach(surahNo));
-                  setIdx(at);
+                  moveTo(at);
                   setResumeAyah(null);
                 }}
               >

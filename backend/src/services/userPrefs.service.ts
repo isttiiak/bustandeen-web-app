@@ -61,6 +61,8 @@ export const SYNCED_PREF_KEYS: ReadonlySet<string> = new Set([
   'bustandeen_quran_listen_counts',
   'bustandeen_quran_autoplay',
   'bustandeen_quran_autonext',
+  'bustandeen_quran_speed',
+  'bustandeen_quran_view',
   'bustandeen_reciter',
   'bustandeen_ayah_reciter',
   'bustandeen_quran_translations',
@@ -101,7 +103,9 @@ async function quranProfileSeed(uid: string): Promise<Map<string, PrefEntry>> {
   put('bustandeen_qfs_translation', p.fontTranslationPx);
   put('bustandeen_qfs_translit', p.fontTranslitPx);
   put('bustandeen_qfs_tafsir', p.fontTafsirPx);
-  put('bustandeen_quran_translit', p.translitEnabled ? '1' : '0');
+  // Off is also what it says for someone who never chose: that is the app's
+  // default to decide (on since v5.208.0).
+  if (p.translitEnabled) put('bustandeen_quran_translit', '1');
   put('bustandeen_quran_listen_counts', p.listenCountsAsAyat ? '1' : '0');
   put('bustandeen_reciter', p.reciterId);
   if (Array.isArray(p.translations) && p.translations.length) {

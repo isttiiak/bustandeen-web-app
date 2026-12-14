@@ -14,7 +14,7 @@ import habit from '../pages/QuranHabit.tsx?raw';
 import khatam from '../pages/QuranKhatam.tsx?raw';
 import hifz from '../pages/QuranHifz.tsx?raw';
 import reader from '../pages/QuranReader.tsx?raw';
-import readerControls from './quran/ReaderCardControls.tsx?raw';
+import ayahActions from './quran/useAyahActions.ts?raw';
 import ramadanPage from '../pages/RamadanTracker.tsx?raw';
 import ramadanState from './ramadan/useRamadanPage.ts?raw';
 import ramadanSalat from './RamadanSalatCard.tsx?raw';
@@ -90,8 +90,11 @@ describe('U10 sign-in gate', () => {
     expect(habit.match(/gate\.canSave\(\) &&/g)).toHaveLength(2);
     expect(khatam).toMatch(/gate\.canSave\(\) &&\s*startKhatam\.mutate/);
     expect(hifz.match(/gate\.canSave\(\)/g)).toHaveLength(2);
-    // The bookmark button lives in the reader's card controls (audit P4-1 split).
-    expect(readerControls).toMatch(/gate\.canSave\(\) &&\s*toggleBookmark\.mutate/);
+    // Saving and noting an āyah, shared by the reader's three views.
+    expect(ayahActions).toMatch(/gate\.canSave\(\)\) toggleBookmark\.mutate/);
+    expect(ayahActions).toMatch(
+      /if \(!gate\.canSave\(\)\) return;\s*setTarget[^;]*;\s*setNoteOpen/
+    );
     // The page's state hook holds the gate and the two checks (audit P4-1 split).
     expect(ramadanState).toContain("useSignInGate('ramadan')");
     expect(ramadanPage).toContain('canSave={gate.canSave}');

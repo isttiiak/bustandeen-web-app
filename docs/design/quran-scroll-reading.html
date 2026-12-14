@@ -1,0 +1,1328 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quran scroll reading prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Amiri&family=Scheherazade+New&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Static sketch, not app code. Colours are the app's own tokens (styles/global.css).
+         Arabic: Tanzil Uthmani v1.1, verbatim (tanzil.net). Meanings load from alquran.cloud, as in the app. */
+      :root {
+        --void: 14 13 10;
+        --deep: 26 24 18;
+        --surface: 33 31 22;
+        --border: 58 52 37;
+        --sage: 122 158 110;
+        --sage-dim: 90 122 80;
+        --gold: 201 169 110;
+        --ink: 255 255 255;
+        --hero: 42 38 23;
+        --read: 10 20 18;
+        --arabic: 232 226 208;
+        --elev: 0 10px 30px rgb(0 0 0 / 0.35);
+      }
+      [data-theme='light'] {
+        --void: 237 239 226;
+        --deep: 248 248 239;
+        --surface: 226 231 211;
+        --border: 198 206 176;
+        --sage: 54 81 46;
+        --sage-dim: 58 86 50;
+        --gold: 95 74 24;
+        --ink: 31 36 24;
+        --hero: 217 227 198;
+        --read: 246 247 236;
+        --arabic: 31 36 24;
+        --elev: 0 10px 30px rgb(60 70 40 / 0.16);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: rgb(var(--void));
+        color: rgb(var(--ink));
+        font:
+          400 14px/1.55 'Plus Jakarta Sans',
+          system-ui,
+          sans-serif;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: 'El Messiri', serif;
+        font-weight: 700;
+        line-height: 1.25;
+        margin: 0;
+      }
+      p {
+        margin: 0;
+      }
+      button,
+      select {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 2px solid rgb(var(--gold));
+        outline-offset: 2px;
+      }
+      svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+      }
+      svg.solid {
+        fill: currentColor;
+        stroke: none;
+      }
+      .soft {
+        color: rgb(var(--ink) / 0.74);
+      }
+
+      .page {
+        display: grid;
+        grid-template-columns: minmax(0, 300px) minmax(0, 400px);
+        justify-content: center;
+        gap: 48px;
+        padding: 28px 20px;
+      }
+      .guide {
+        display: grid;
+        align-content: start;
+        gap: 20px;
+      }
+      .guide h1 {
+        font-size: 26px;
+      }
+      .guide ul {
+        margin: 0;
+        padding-left: 18px;
+        display: grid;
+        gap: 8px;
+      }
+      .field {
+        display: grid;
+        gap: 6px;
+      }
+      .field > span {
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .seg {
+        display: flex;
+        padding: 3px;
+        gap: 3px;
+        border-radius: 12px;
+        background: rgb(var(--surface));
+        border: 1px solid rgb(var(--border));
+      }
+      .seg button {
+        flex: 1;
+        min-height: 38px;
+        padding: 0 12px;
+        border: 0;
+        border-radius: 9px;
+        background: none;
+        font-weight: 600;
+        font-size: 13px;
+        color: rgb(var(--ink) / 0.74);
+      }
+      .seg button[aria-pressed='true'] {
+        background: rgb(var(--sage-dim));
+        color: #fff;
+      }
+
+      .phone {
+        position: relative;
+        height: min(800px, calc(100vh - 56px));
+        overflow: hidden;
+        border: 1px solid rgb(var(--border));
+        border-radius: 28px;
+        background: rgb(var(--read));
+        box-shadow: var(--elev);
+      }
+      .line {
+        position: absolute;
+        inset: 0 0 auto;
+        height: 2px;
+        z-index: 6;
+      }
+      .line i {
+        display: block;
+        height: 100%;
+        background: rgb(var(--gold));
+        transform-origin: 0 0;
+        transform: scaleX(0);
+      }
+      .bar {
+        position: absolute;
+        inset: 0 0 auto;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 10px 8px 8px;
+        background: rgb(var(--read) / 0.96);
+        border-bottom: 1px solid rgb(var(--border) / 0.7);
+        transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.3, 1);
+      }
+      .bar.away {
+        transform: translateY(-100%);
+      }
+      .bar .where {
+        flex: 1;
+        min-width: 0;
+      }
+      .bar .where b {
+        display: block;
+        font-family: 'El Messiri', serif;
+        font-size: 16px;
+        line-height: 1.2;
+      }
+      .bar .where span {
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+      }
+      .icon {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        border: 0;
+        border-radius: 12px;
+        background: none;
+        color: rgb(var(--ink) / 0.8);
+      }
+      .icon:hover {
+        background: rgb(var(--surface));
+      }
+      .icon.on {
+        color: rgb(var(--gold));
+      }
+      .mini {
+        padding: 2px;
+        border-radius: 12px;
+      }
+      .mini button {
+        min-height: 40px;
+        width: 40px;
+        padding: 0;
+        display: grid;
+        place-items: center;
+      }
+
+      .scroll {
+        height: 100%;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 64px 0 45vh;
+        overflow-anchor: auto;
+      }
+      .open {
+        margin: 12px 20px 8px;
+        padding: 34px 16px 18px;
+        text-align: center;
+        background: rgb(var(--hero));
+        border-radius: 999px 999px 20px 20px / 120px 120px 20px 20px;
+        border: 1px solid rgb(var(--border));
+      }
+      .open + .ayah,
+      .basmala + .ayah {
+        border-top: 0;
+      }
+      .open .ar {
+        font-family: 'Amiri', serif;
+        font-size: 34px;
+        line-height: 1.5;
+        color: rgb(var(--gold));
+      }
+      .open h2 {
+        font-size: 18px;
+      }
+      .basmala {
+        text-align: center;
+        padding: 18px 16px 6px;
+        color: rgb(var(--arabic));
+      }
+      .next {
+        margin-top: 56px;
+      }
+
+      .arabic {
+        font-family: var(--arf);
+        font-size: var(--ars);
+        line-height: 2.05;
+        color: rgb(var(--arabic));
+      }
+      .ayah {
+        padding: 18px 22px 8px;
+        border-top: 1px solid rgb(var(--border) / 0.55);
+        transition: background-color 0.25s;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .ayah .tr {
+        margin-top: 8px;
+        font-size: 15px;
+        line-height: 1.7;
+        color: rgb(var(--ink) / 0.72);
+      }
+      .end {
+        display: inline-grid;
+        place-items: center;
+        vertical-align: middle;
+        min-width: 28px;
+        height: 28px;
+        padding: 0 6px;
+        margin-inline: 6px 2px;
+        border-radius: 99px;
+        border: 1.5px solid rgb(var(--gold) / 0.6);
+        color: rgb(var(--gold));
+        font:
+          700 11px/1 'Plus Jakarta Sans',
+          sans-serif;
+        direction: ltr;
+        transition:
+          background-color 0.4s,
+          border-color 0.4s,
+          color 0.4s;
+      }
+      .scroll:not(.flow) .counted .end {
+        background: rgb(var(--sage) / 0.22);
+        border-color: rgb(var(--sage));
+        color: rgb(var(--sage));
+      }
+      .sel {
+        background: rgb(var(--gold) / 0.1);
+      }
+      .playing {
+        background: rgb(var(--sage) / 0.16);
+      }
+      .flow .ayat {
+        padding: 10px 22px;
+        text-align: justify;
+        text-align-last: center;
+      }
+      .flow .ayah {
+        display: inline;
+        padding: 4px 0;
+        border: 0;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .flow .more {
+        display: none;
+      }
+      .flow .ayah .arabic {
+        display: inline;
+      }
+
+      .say {
+        margin-top: 10px;
+        font-size: 14px;
+        line-height: 1.6;
+        font-style: italic;
+        color: rgb(var(--gold) / 0.9);
+      }
+      .no-say .say {
+        display: none;
+      }
+      /* The four actions, in the same order in every view */
+      .tools {
+        display: flex;
+        gap: 4px;
+        margin: 6px 0 0 -12px;
+      }
+      .tools button {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        border: 0;
+        border-radius: 12px;
+        background: none;
+        color: rgb(var(--ink) / 0.6);
+      }
+      .tools button:hover {
+        background: rgb(var(--surface));
+        color: rgb(var(--ink));
+      }
+      .tools .gold,
+      .tools .gold:hover {
+        color: rgb(var(--gold));
+      }
+      .tools .sage,
+      .tools .sage:hover {
+        color: rgb(var(--sage));
+      }
+      .gold svg {
+        fill: currentColor;
+      }
+
+      .dock {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 14px;
+        z-index: 7;
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        padding: 6px;
+        border-radius: 20px;
+        border: 1px solid rgb(var(--border));
+        background: rgb(var(--deep));
+        box-shadow: var(--elev);
+        transition:
+          transform 0.28s cubic-bezier(0.2, 0.7, 0.3, 1),
+          opacity 0.2s;
+      }
+      .dock.away {
+        transform: translateY(140%);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .act {
+        flex: 1;
+        min-height: 52px;
+        display: grid;
+        justify-items: center;
+        align-content: center;
+        gap: 3px;
+        border: 0;
+        border-radius: 14px;
+        background: none;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .act:hover {
+        background: rgb(var(--surface));
+      }
+      .act.gold {
+        color: rgb(var(--gold));
+      }
+      .round {
+        width: 48px;
+        height: 48px;
+        border: 0;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: rgb(var(--sage-dim));
+        color: #fff;
+      }
+      .dock .now {
+        flex: 1;
+        min-width: 0;
+        padding: 0 10px;
+        font-size: 13px;
+      }
+      .dock .now b {
+        display: block;
+      }
+      .speed {
+        min-width: 56px;
+        min-height: 44px;
+        border-radius: 12px;
+        border: 1px solid rgb(var(--border));
+        background: rgb(var(--surface));
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      .back {
+        position: absolute;
+        left: 50%;
+        bottom: 90px;
+        z-index: 7;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: 99px;
+        border: 0;
+        background: rgb(var(--sage-dim));
+        color: #fff;
+        font-weight: 700;
+        font-size: 13px;
+        box-shadow: var(--elev);
+        white-space: nowrap;
+      }
+
+      .card {
+        height: 100%;
+        padding: 84px 22px 150px;
+        display: grid;
+        align-content: center;
+        gap: 20px;
+        text-align: center;
+        overflow-y: auto;
+      }
+      .card .tr {
+        color: rgb(var(--ink) / 0.72);
+        font-size: 15px;
+        line-height: 1.7;
+      }
+      .foot {
+        position: absolute;
+        inset: auto 0 0;
+        padding: 6px 14px 14px;
+        display: grid;
+        gap: 8px;
+        background: rgb(var(--read));
+        border-top: 1px solid rgb(var(--border) / 0.7);
+      }
+      .foot > div {
+        display: flex;
+        gap: 8px;
+      }
+      .foot .btn {
+        flex: 1;
+      }
+      .btn {
+        min-height: 44px;
+        padding: 0 20px;
+        border-radius: 12px;
+        border: 1px solid rgb(var(--border));
+        background: rgb(var(--deep));
+        font-weight: 700;
+      }
+      .btn.main {
+        background: rgb(var(--sage-dim));
+        color: #fff;
+        border-color: transparent;
+      }
+
+      .shade {
+        position: absolute;
+        inset: 0;
+        z-index: 9;
+        background: rgb(0 0 0 / 0.55);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s;
+      }
+      .sheet {
+        position: absolute;
+        inset: auto 0 0;
+        z-index: 10;
+        max-height: 88%;
+        overflow-y: auto;
+        padding: 18px 18px 24px;
+        border-radius: 20px 20px 0 0;
+        border: 1px solid rgb(var(--border));
+        background: rgb(var(--deep));
+        transform: translateY(105%);
+        visibility: hidden;
+        transition:
+          transform 0.3s cubic-bezier(0.2, 0.7, 0.3, 1),
+          visibility 0.3s;
+        display: grid;
+        gap: 14px;
+      }
+      .sheet.in {
+        transform: none;
+        visibility: visible;
+      }
+      .shade.in {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 18px;
+      }
+      .set {
+        border: 1px solid rgb(var(--border));
+        border-radius: 20px;
+        background: rgb(var(--surface) / 0.5);
+        padding: 14px;
+        display: grid;
+        gap: 10px;
+      }
+      .set b {
+        font-size: 14px;
+      }
+      .set p {
+        font-size: 12px;
+      }
+      .views {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .views button {
+        padding: 12px 8px 10px;
+        border-radius: 12px;
+        border: 1px solid rgb(var(--border));
+        background: rgb(var(--deep));
+        font-weight: 600;
+        font-size: 13px;
+        display: grid;
+        justify-items: center;
+        gap: 8px;
+      }
+      .views button[aria-pressed='true'] {
+        border-color: rgb(var(--sage));
+        background: rgb(var(--sage) / 0.12);
+      }
+      .views svg {
+        width: 64px;
+        height: 56px;
+        stroke-width: 2;
+        color: rgb(var(--sage));
+      }
+      .sw {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        justify-content: space-between;
+        min-height: 44px;
+        border: 0;
+        background: none;
+        padding: 0;
+        text-align: left;
+        width: 100%;
+      }
+      .sw i {
+        width: 42px;
+        height: 24px;
+        border-radius: 99px;
+        background: rgb(var(--ink) / 0.25);
+        position: relative;
+        flex: none;
+        transition: background-color 0.2s;
+      }
+      .sw i::after {
+        content: '';
+        position: absolute;
+        inset: 3px auto 3px 3px;
+        width: 18px;
+        border-radius: 50%;
+        background: #fff;
+        transition: transform 0.2s;
+      }
+      .sw[aria-checked='true'] i {
+        background: rgb(var(--sage-dim));
+      }
+      .sw[aria-checked='true'] i::after {
+        transform: translateX(18px);
+      }
+
+      @media (max-width: 780px) {
+        .page {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 24px;
+          padding: 0 0 32px;
+        }
+        .phone {
+          height: 100svh;
+          border: 0;
+          border-radius: 0;
+          order: -1;
+        }
+        .guide {
+          padding: 0 20px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="guide">
+        <h1>Three reading views</h1>
+        <div class="field">
+          <span>Reading view</span>
+          <div class="seg" data-set="view">
+            <button data-v="one">One āyah</button><button data-v="list">List</button
+            ><button data-v="page">Page</button>
+          </div>
+        </div>
+        <div class="field">
+          <span>Pronunciation</span>
+          <div class="seg" data-set="say">
+            <button data-v="on">On</button><button data-v="off">Off</button>
+          </div>
+        </div>
+        <div class="field">
+          <span>Meaning</span>
+          <div class="seg" data-set="lang">
+            <button data-v="en.sahih">English</button><button data-v="bn.bengali">বাংলা</button
+            ><button data-v="both">Both</button>
+          </div>
+        </div>
+        <div class="field">
+          <span>Theme</span>
+          <div class="seg" data-set="theme">
+            <button data-v="dark">Dark</button><button data-v="light">Light</button>
+          </div>
+        </div>
+        <p class="soft" id="note"></p>
+      </section>
+
+      <section class="phone" aria-label="Reader">
+        <div class="line"><i id="line"></i></div>
+        <header class="bar" id="bar">
+          <button class="icon" aria-label="Back">
+            <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <div class="where"><b id="name">Al-Mulk</b><span class="soft" id="pos"></span></div>
+          <div class="seg mini" data-set="view">
+            <button data-v="one" aria-label="One āyah" title="One āyah">
+              <svg viewBox="0 0 24 24">
+                <rect x="4" y="5" width="16" height="10" rx="3" />
+                <path d="M8 10h8M5 20h4M15 20h4" />
+              </svg></button
+            ><button data-v="list" aria-label="List" title="List">
+              <svg viewBox="0 0 24 24"><path d="M8 4h12M4 8h9M8 14h12M4 18h9" /></svg></button
+            ><button data-v="page" aria-label="Page" title="Page">
+              <svg viewBox="0 0 24 24"><path d="M4 5h16M4 9h16M4 13h16M4 17h16M8 21h8" /></svg>
+            </button>
+          </div>
+          <button class="icon" id="gear" aria-label="Quran settings">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+              <circle cx="15" cy="7" r="2" />
+              <circle cx="9" cy="17" r="2" />
+            </svg>
+          </button>
+        </header>
+        <div class="scroll" id="scroll" tabindex="0" aria-label="Surah text"></div>
+        <div class="card" id="card" hidden></div>
+        <button class="back" id="back" hidden></button>
+        <div class="dock away" id="acts">
+          <button class="act" data-a="play">
+            <svg class="solid" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" /></svg>Recite
+          </button>
+          <button class="act" data-a="save">
+            <svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z" /></svg>Save
+          </button>
+          <button class="act" data-a="share">
+            <svg viewBox="0 0 24 24"><path d="M12 15V4m0 0L8 8m4-4l4 4M5 13v6h14v-6" /></svg>Share
+          </button>
+          <button class="act" data-a="tafsir">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 6c-2-1.5-5-2-8-1.5V18c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V4.500C17 4 14 4.500 12 6zm0 0v13.500"
+              /></svg
+            >Tafsir
+          </button>
+          <button class="icon" data-a="close" aria-label="Close">
+            <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+        <div class="dock away" id="player">
+          <button class="round" id="pause" aria-label="Pause"></button>
+          <div class="now"><b id="nowA"></b><span class="soft">Yasser Al-Dossari</span></div>
+          <button class="speed" id="speed" aria-label="Recitation speed"></button>
+          <button class="icon" id="stop" aria-label="Stop">
+            <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+        <div class="shade" id="shade"></div>
+        <div class="sheet" id="settings" role="dialog" aria-label="Quran settings">
+          <div class="top">
+            <h2>Quran settings</h2>
+            <button class="icon" data-close aria-label="Close">
+              <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+          </div>
+          <div class="set">
+            <b>Reading view</b>
+            <div class="views" data-set="view">
+              <button data-v="one">
+                <svg viewBox="0 0 64 56">
+                  <rect x="8" y="6" width="48" height="32" rx="6" />
+                  <path d="M20 17h24M25 26h14M10 48h14M40 48h14" /></svg
+                >One āyah
+              </button>
+              <button data-v="list">
+                <svg viewBox="0 0 64 56">
+                  <path d="M22 6h32M10 14h26M8 22h48M22 30h32M10 38h26M8 46h48" /></svg
+                >List
+              </button>
+              <button data-v="page">
+                <svg viewBox="0 0 64 56">
+                  <path d="M8 6h48M8 15h48M8 24h48M8 33h48M8 42h48M20 51h24" /></svg
+                >Page
+              </button>
+            </div>
+            <p class="soft">
+              One āyah: a Next button. List: scroll, one āyah per row. Page: the Arabic alone,
+              without a break.
+            </p>
+            <button class="sw" role="switch" id="saySw">
+              <span
+                ><b>Pronunciation</b>
+                <p class="soft">In One āyah and List.</p></span
+              ><i></i>
+            </button>
+          </div>
+          <div class="set">
+            <b>Recitation speed</b>
+            <div class="seg" data-set="speed">
+              <button data-v="0.5">0.5x</button><button data-v="0.75">0.75x</button
+              ><button data-v="1">1x</button><button data-v="1.25">1.25x</button
+              ><button data-v="1.5">1.5x</button>
+            </div>
+            <p class="soft">For the reader and the Listen page. The voice keeps its pitch.</p>
+          </div>
+          <div class="set">
+            <b>Arabic font</b>
+            <div class="seg" data-set="font">
+              <button data-v="clean">Clean</button><button data-v="naskh">Naskh</button
+              ><button data-v="uthmani">Uthmani</button>
+            </div>
+            <b>Arabic size</b>
+            <div class="seg" data-set="size">
+              <button data-v="26">26</button><button data-v="30">30</button
+              ><button data-v="36">36</button><button data-v="44">44</button>
+            </div>
+          </div>
+        </div>
+        <div class="sheet" id="tafsir" role="dialog" aria-label="Tafsir">
+          <div class="top">
+            <h2 id="tafsirT">Tafsir</h2>
+            <button class="icon" data-close aria-label="Close">
+              <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+          </div>
+          <p class="soft" style="min-height: 220px">
+            The chosen tafsir edition opens here, over the text, so the place in the surah is kept.
+            The sketch carries no tafsir text.
+          </p>
+        </div>
+      </section>
+    </main>
+    <script>
+      const SURAHS = [
+        {
+          n: 67,
+          name: 'الملك',
+          bismillah: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ',
+          ayahs: [
+            'تَبَٰرَكَ ٱلَّذِى بِيَدِهِ ٱلْمُلْكُ وَهُوَ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌ',
+            'ٱلَّذِى خَلَقَ ٱلْمَوْتَ وَٱلْحَيَوٰةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًۭا ۚ وَهُوَ ٱلْعَزِيزُ ٱلْغَفُورُ',
+            'ٱلَّذِى خَلَقَ سَبْعَ سَمَٰوَٰتٍۢ طِبَاقًۭا ۖ مَّا تَرَىٰ فِى خَلْقِ ٱلرَّحْمَٰنِ مِن تَفَٰوُتٍۢ ۖ فَٱرْجِعِ ٱلْبَصَرَ هَلْ تَرَىٰ مِن فُطُورٍۢ',
+            'ثُمَّ ٱرْجِعِ ٱلْبَصَرَ كَرَّتَيْنِ يَنقَلِبْ إِلَيْكَ ٱلْبَصَرُ خَاسِئًۭا وَهُوَ حَسِيرٌۭ',
+            'وَلَقَدْ زَيَّنَّا ٱلسَّمَآءَ ٱلدُّنْيَا بِمَصَٰبِيحَ وَجَعَلْنَٰهَا رُجُومًۭا لِّلشَّيَٰطِينِ ۖ وَأَعْتَدْنَا لَهُمْ عَذَابَ ٱلسَّعِيرِ',
+            'وَلِلَّذِينَ كَفَرُوا۟ بِرَبِّهِمْ عَذَابُ جَهَنَّمَ ۖ وَبِئْسَ ٱلْمَصِيرُ',
+            'إِذَآ أُلْقُوا۟ فِيهَا سَمِعُوا۟ لَهَا شَهِيقًۭا وَهِىَ تَفُورُ',
+            'تَكَادُ تَمَيَّزُ مِنَ ٱلْغَيْظِ ۖ كُلَّمَآ أُلْقِىَ فِيهَا فَوْجٌۭ سَأَلَهُمْ خَزَنَتُهَآ أَلَمْ يَأْتِكُمْ نَذِيرٌۭ',
+            'قَالُوا۟ بَلَىٰ قَدْ جَآءَنَا نَذِيرٌۭ فَكَذَّبْنَا وَقُلْنَا مَا نَزَّلَ ٱللَّهُ مِن شَىْءٍ إِنْ أَنتُمْ إِلَّا فِى ضَلَٰلٍۢ كَبِيرٍۢ',
+            'وَقَالُوا۟ لَوْ كُنَّا نَسْمَعُ أَوْ نَعْقِلُ مَا كُنَّا فِىٓ أَصْحَٰبِ ٱلسَّعِيرِ',
+            'فَٱعْتَرَفُوا۟ بِذَنۢبِهِمْ فَسُحْقًۭا لِّأَصْحَٰبِ ٱلسَّعِيرِ',
+            'إِنَّ ٱلَّذِينَ يَخْشَوْنَ رَبَّهُم بِٱلْغَيْبِ لَهُم مَّغْفِرَةٌۭ وَأَجْرٌۭ كَبِيرٌۭ',
+            'وَأَسِرُّوا۟ قَوْلَكُمْ أَوِ ٱجْهَرُوا۟ بِهِۦٓ ۖ إِنَّهُۥ عَلِيمٌۢ بِذَاتِ ٱلصُّدُورِ',
+            'أَلَا يَعْلَمُ مَنْ خَلَقَ وَهُوَ ٱللَّطِيفُ ٱلْخَبِيرُ',
+            'هُوَ ٱلَّذِى جَعَلَ لَكُمُ ٱلْأَرْضَ ذَلُولًۭا فَٱمْشُوا۟ فِى مَنَاكِبِهَا وَكُلُوا۟ مِن رِّزْقِهِۦ ۖ وَإِلَيْهِ ٱلنُّشُورُ',
+            'ءَأَمِنتُم مَّن فِى ٱلسَّمَآءِ أَن يَخْسِفَ بِكُمُ ٱلْأَرْضَ فَإِذَا هِىَ تَمُورُ',
+            'أَمْ أَمِنتُم مَّن فِى ٱلسَّمَآءِ أَن يُرْسِلَ عَلَيْكُمْ حَاصِبًۭا ۖ فَسَتَعْلَمُونَ كَيْفَ نَذِيرِ',
+            'وَلَقَدْ كَذَّبَ ٱلَّذِينَ مِن قَبْلِهِمْ فَكَيْفَ كَانَ نَكِيرِ',
+            'أَوَلَمْ يَرَوْا۟ إِلَى ٱلطَّيْرِ فَوْقَهُمْ صَٰٓفَّٰتٍۢ وَيَقْبِضْنَ ۚ مَا يُمْسِكُهُنَّ إِلَّا ٱلرَّحْمَٰنُ ۚ إِنَّهُۥ بِكُلِّ شَىْءٍۭ بَصِيرٌ',
+            'أَمَّنْ هَٰذَا ٱلَّذِى هُوَ جُندٌۭ لَّكُمْ يَنصُرُكُم مِّن دُونِ ٱلرَّحْمَٰنِ ۚ إِنِ ٱلْكَٰفِرُونَ إِلَّا فِى غُرُورٍ',
+            'أَمَّنْ هَٰذَا ٱلَّذِى يَرْزُقُكُمْ إِنْ أَمْسَكَ رِزْقَهُۥ ۚ بَل لَّجُّوا۟ فِى عُتُوٍّۢ وَنُفُورٍ',
+            'أَفَمَن يَمْشِى مُكِبًّا عَلَىٰ وَجْهِهِۦٓ أَهْدَىٰٓ أَمَّن يَمْشِى سَوِيًّا عَلَىٰ صِرَٰطٍۢ مُّسْتَقِيمٍۢ',
+            'قُلْ هُوَ ٱلَّذِىٓ أَنشَأَكُمْ وَجَعَلَ لَكُمُ ٱلسَّمْعَ وَٱلْأَبْصَٰرَ وَٱلْأَفْـِٔدَةَ ۖ قَلِيلًۭا مَّا تَشْكُرُونَ',
+            'قُلْ هُوَ ٱلَّذِى ذَرَأَكُمْ فِى ٱلْأَرْضِ وَإِلَيْهِ تُحْشَرُونَ',
+            'وَيَقُولُونَ مَتَىٰ هَٰذَا ٱلْوَعْدُ إِن كُنتُمْ صَٰدِقِينَ',
+            'قُلْ إِنَّمَا ٱلْعِلْمُ عِندَ ٱللَّهِ وَإِنَّمَآ أَنَا۠ نَذِيرٌۭ مُّبِينٌۭ',
+            'فَلَمَّا رَأَوْهُ زُلْفَةًۭ سِيٓـَٔتْ وُجُوهُ ٱلَّذِينَ كَفَرُوا۟ وَقِيلَ هَٰذَا ٱلَّذِى كُنتُم بِهِۦ تَدَّعُونَ',
+            'قُلْ أَرَءَيْتُمْ إِنْ أَهْلَكَنِىَ ٱللَّهُ وَمَن مَّعِىَ أَوْ رَحِمَنَا فَمَن يُجِيرُ ٱلْكَٰفِرِينَ مِنْ عَذَابٍ أَلِيمٍۢ',
+            'قُلْ هُوَ ٱلرَّحْمَٰنُ ءَامَنَّا بِهِۦ وَعَلَيْهِ تَوَكَّلْنَا ۖ فَسَتَعْلَمُونَ مَنْ هُوَ فِى ضَلَٰلٍۢ مُّبِينٍۢ',
+            'قُلْ أَرَءَيْتُمْ إِنْ أَصْبَحَ مَآؤُكُمْ غَوْرًۭا فَمَن يَأْتِيكُم بِمَآءٍۢ مَّعِينٍۭ',
+          ],
+        },
+        {
+          n: 68,
+          name: 'القلم',
+          bismillah: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ',
+          ayahs: [
+            'نٓ ۚ وَٱلْقَلَمِ وَمَا يَسْطُرُونَ',
+            'مَآ أَنتَ بِنِعْمَةِ رَبِّكَ بِمَجْنُونٍۢ',
+            'وَإِنَّ لَكَ لَأَجْرًا غَيْرَ مَمْنُونٍۢ',
+            'وَإِنَّكَ لَعَلَىٰ خُلُقٍ عَظِيمٍۢ',
+            'فَسَتُبْصِرُ وَيُبْصِرُونَ',
+            'بِأَييِّكُمُ ٱلْمَفْتُونُ',
+            'إِنَّ رَبَّكَ هُوَ أَعْلَمُ بِمَن ضَلَّ عَن سَبِيلِهِۦ وَهُوَ أَعْلَمُ بِٱلْمُهْتَدِينَ',
+            'فَلَا تُطِعِ ٱلْمُكَذِّبِينَ',
+            'وَدُّوا۟ لَوْ تُدْهِنُ فَيُدْهِنُونَ',
+            'وَلَا تُطِعْ كُلَّ حَلَّافٍۢ مَّهِينٍ',
+            'هَمَّازٍۢ مَّشَّآءٍۭ بِنَمِيمٍۢ',
+            'مَّنَّاعٍۢ لِّلْخَيْرِ مُعْتَدٍ أَثِيمٍ',
+            'عُتُلٍّۭ بَعْدَ ذَٰلِكَ زَنِيمٍ',
+            'أَن كَانَ ذَا مَالٍۢ وَبَنِينَ',
+            'إِذَا تُتْلَىٰ عَلَيْهِ ءَايَٰتُنَا قَالَ أَسَٰطِيرُ ٱلْأَوَّلِينَ',
+            'سَنَسِمُهُۥ عَلَى ٱلْخُرْطُومِ',
+            'إِنَّا بَلَوْنَٰهُمْ كَمَا بَلَوْنَآ أَصْحَٰبَ ٱلْجَنَّةِ إِذْ أَقْسَمُوا۟ لَيَصْرِمُنَّهَا مُصْبِحِينَ',
+            'وَلَا يَسْتَثْنُونَ',
+            'فَطَافَ عَلَيْهَا طَآئِفٌۭ مِّن رَّبِّكَ وَهُمْ نَآئِمُونَ',
+            'فَأَصْبَحَتْ كَٱلصَّرِيمِ',
+            'فَتَنَادَوْا۟ مُصْبِحِينَ',
+            'أَنِ ٱغْدُوا۟ عَلَىٰ حَرْثِكُمْ إِن كُنتُمْ صَٰرِمِينَ',
+            'فَٱنطَلَقُوا۟ وَهُمْ يَتَخَٰفَتُونَ',
+            'أَن لَّا يَدْخُلَنَّهَا ٱلْيَوْمَ عَلَيْكُم مِّسْكِينٌۭ',
+            'وَغَدَوْا۟ عَلَىٰ حَرْدٍۢ قَٰدِرِينَ',
+            'فَلَمَّا رَأَوْهَا قَالُوٓا۟ إِنَّا لَضَآلُّونَ',
+            'بَلْ نَحْنُ مَحْرُومُونَ',
+            'قَالَ أَوْسَطُهُمْ أَلَمْ أَقُل لَّكُمْ لَوْلَا تُسَبِّحُونَ',
+            'قَالُوا۟ سُبْحَٰنَ رَبِّنَآ إِنَّا كُنَّا ظَٰلِمِينَ',
+            'فَأَقْبَلَ بَعْضُهُمْ عَلَىٰ بَعْضٍۢ يَتَلَٰوَمُونَ',
+            'قَالُوا۟ يَٰوَيْلَنَآ إِنَّا كُنَّا طَٰغِينَ',
+            'عَسَىٰ رَبُّنَآ أَن يُبْدِلَنَا خَيْرًۭا مِّنْهَآ إِنَّآ إِلَىٰ رَبِّنَا رَٰغِبُونَ',
+            'كَذَٰلِكَ ٱلْعَذَابُ ۖ وَلَعَذَابُ ٱلْـَٔاخِرَةِ أَكْبَرُ ۚ لَوْ كَانُوا۟ يَعْلَمُونَ',
+            'إِنَّ لِلْمُتَّقِينَ عِندَ رَبِّهِمْ جَنَّٰتِ ٱلنَّعِيمِ',
+            'أَفَنَجْعَلُ ٱلْمُسْلِمِينَ كَٱلْمُجْرِمِينَ',
+            'مَا لَكُمْ كَيْفَ تَحْكُمُونَ',
+            'أَمْ لَكُمْ كِتَٰبٌۭ فِيهِ تَدْرُسُونَ',
+            'إِنَّ لَكُمْ فِيهِ لَمَا تَخَيَّرُونَ',
+            'أَمْ لَكُمْ أَيْمَٰنٌ عَلَيْنَا بَٰلِغَةٌ إِلَىٰ يَوْمِ ٱلْقِيَٰمَةِ ۙ إِنَّ لَكُمْ لَمَا تَحْكُمُونَ',
+            'سَلْهُمْ أَيُّهُم بِذَٰلِكَ زَعِيمٌ',
+            'أَمْ لَهُمْ شُرَكَآءُ فَلْيَأْتُوا۟ بِشُرَكَآئِهِمْ إِن كَانُوا۟ صَٰدِقِينَ',
+            'يَوْمَ يُكْشَفُ عَن سَاقٍۢ وَيُدْعَوْنَ إِلَى ٱلسُّجُودِ فَلَا يَسْتَطِيعُونَ',
+            'خَٰشِعَةً أَبْصَٰرُهُمْ تَرْهَقُهُمْ ذِلَّةٌۭ ۖ وَقَدْ كَانُوا۟ يُدْعَوْنَ إِلَى ٱلسُّجُودِ وَهُمْ سَٰلِمُونَ',
+            'فَذَرْنِى وَمَن يُكَذِّبُ بِهَٰذَا ٱلْحَدِيثِ ۖ سَنَسْتَدْرِجُهُم مِّنْ حَيْثُ لَا يَعْلَمُونَ',
+            'وَأُمْلِى لَهُمْ ۚ إِنَّ كَيْدِى مَتِينٌ',
+            'أَمْ تَسْـَٔلُهُمْ أَجْرًۭا فَهُم مِّن مَّغْرَمٍۢ مُّثْقَلُونَ',
+            'أَمْ عِندَهُمُ ٱلْغَيْبُ فَهُمْ يَكْتُبُونَ',
+            'فَٱصْبِرْ لِحُكْمِ رَبِّكَ وَلَا تَكُن كَصَاحِبِ ٱلْحُوتِ إِذْ نَادَىٰ وَهُوَ مَكْظُومٌۭ',
+            'لَّوْلَآ أَن تَدَٰرَكَهُۥ نِعْمَةٌۭ مِّن رَّبِّهِۦ لَنُبِذَ بِٱلْعَرَآءِ وَهُوَ مَذْمُومٌۭ',
+            'فَٱجْتَبَٰهُ رَبُّهُۥ فَجَعَلَهُۥ مِنَ ٱلصَّٰلِحِينَ',
+            'وَإِن يَكَادُ ٱلَّذِينَ كَفَرُوا۟ لَيُزْلِقُونَكَ بِأَبْصَٰرِهِمْ لَمَّا سَمِعُوا۟ ٱلذِّكْرَ وَيَقُولُونَ إِنَّهُۥ لَمَجْنُونٌۭ',
+            'وَمَا هُوَ إِلَّا ذِكْرٌۭ لِّلْعَٰلَمِينَ',
+          ],
+        },
+      ];
+      const META = { 67: ['Al-Mulk', 'The Sovereignty', 29], 68: ['Al-Qalam', 'The Pen', 29] };
+      const FONTS = {
+        clean: "Tahoma, 'Segoe UI', 'Noto Naskh Arabic', sans-serif",
+        naskh: "'Scheherazade New', serif",
+        uthmani: "'Amiri', serif",
+      };
+      const PLAY = '<svg class="solid" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>';
+      const PAUSE =
+        '<svg class="solid" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+      const $ = (id) => document.getElementById(id);
+      const st = {
+        view: 'list',
+        say: 'on',
+        lang: 'en.sahih',
+        theme: 'dark',
+        speed: '1',
+        font: 'clean',
+        size: '30',
+      };
+      const box = $('scroll');
+      const ayat = [];
+      let cur = 0,
+        selected = null,
+        playing = null,
+        follow = true,
+        lastTop = 0,
+        ownScroll = 0,
+        audio = null;
+
+      const ICON = {
+        play: PLAY,
+        save: '<svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></svg>',
+        share: '<svg viewBox="0 0 24 24"><path d="M12 15V4m0 0L8 8m4-4l4 4M5 13v6h14v-6"/></svg>',
+        tafsir:
+          '<svg viewBox="0 0 24 24"><path d="M12 6c-2-1.500-5-2-8-1.500V18c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V4.500c-3-.5-6 0-8 1.500zm0 0v13.500"/></svg>',
+      };
+      const LABEL = { play: 'Recite', save: 'Save', share: 'Share', tafsir: 'Tafsir' };
+      const tools = (i, cls) =>
+        `<div class="${cls}" data-i="${i}">${Object.keys(LABEL)
+          .map(
+            (k) =>
+              `<button class="${cls === 'tools' ? '' : 'act'}" data-a="${k}" aria-label="${LABEL[k]}">${ICON[k]}${cls === 'tools' ? '' : LABEL[k]}</button>`
+          )
+          .join('')}</div>`;
+
+      // Text
+      for (const s of SURAHS) {
+        const [name, meaning] = META[s.n];
+        const sec = document.createElement('section');
+        sec.innerHTML = `<div class="open${s.n === 67 ? '' : ' next'}"><div class="ar" lang="ar" dir="rtl">${s.name}</div><h2>${name}</h2><p class="soft">${meaning} · ${s.ayahs.length} āyāt</p></div><div class="basmala arabic" lang="ar" dir="rtl">${s.bismillah}</div><div class="ayat" dir="rtl"></div>`;
+        const list = sec.querySelector('.ayat');
+        s.ayahs.forEach((text, i) => {
+          const el = document.createElement('div');
+          el.className = 'ayah';
+          el.innerHTML = `<span class="arabic" lang="ar">${text}<span class="end">${i + 1}</span></span><div class="more" dir="ltr"><p class="say"></p><p class="tr"></p><p class="tr two" lang="bn"></p>${tools(ayat.length, 'tools')}</div>`;
+          const a = {
+            s: s.n,
+            n: i + 1,
+            total: s.ayahs.length,
+            el,
+            text,
+            words: text.split(' ').length,
+            seen: 0,
+            counted: false,
+            say: '',
+            tr: '',
+            two: '',
+            saved: false,
+          };
+          el.onclick = () => st.view === 'page' && pick(ayat.indexOf(a));
+          list.append(el, ' ');
+          ayat.push(a);
+        });
+        box.append(sec);
+      }
+      const load = async (n, edition) => {
+        try {
+          const r = await fetch(`https://api.alquran.cloud/v1/surah/${n}/${edition}`);
+          return (await r.json()).data.ayahs.map((x) => x.text);
+        } catch {
+          return []; // offline: Arabic only
+        }
+      };
+      async function meanings() {
+        const [first, second] = st.lang === 'both' ? ['bn.bengali', 'en.sahih'] : [st.lang];
+        for (const s of SURAHS) {
+          const [say, tr, two] = await Promise.all([
+            load(s.n, 'en.transliteration'),
+            load(s.n, first),
+            second ? load(s.n, second) : [],
+          ]);
+          ayat
+            .filter((a) => a.s === s.n)
+            .forEach((a, i) => {
+              Object.assign(a, { say: say[i] ?? '', tr: tr[i] ?? '', two: two[i] ?? '' });
+              const [x, y, z] = a.el.querySelectorAll('.more p');
+              x.textContent = a.say;
+              y.textContent = a.tr;
+              z.textContent = a.two;
+              z.hidden = !a.two;
+            });
+        }
+        goTo(cur, false);
+        drawCard();
+      }
+
+      // Settings
+      function paint() {
+        document.documentElement.dataset.theme = st.theme;
+        box.style.setProperty('--arf', FONTS[st.font]);
+        $('card').style.setProperty('--arf', FONTS[st.font]);
+        box.style.setProperty('--ars', st.size + 'px');
+        $('card').style.setProperty('--ars', st.size + 'px');
+        document
+          .querySelectorAll('[data-set]')
+          .forEach((g) =>
+            g
+              .querySelectorAll('button')
+              .forEach((b) =>
+                b.setAttribute('aria-pressed', String(b.dataset.v === st[g.dataset.set]))
+              )
+          );
+        $('saySw').setAttribute('aria-checked', String(st.say === 'on'));
+        document.body.classList.toggle('no-say', st.say === 'off');
+        box.classList.toggle('flow', st.view === 'page');
+        $('note').textContent = {
+          one: 'The four buttons sit above Previous and Next, always in the same place under the thumb.',
+          list: 'The four buttons are a quiet row under each meaning. The number turns green once an āyah is counted.',
+          page: 'No buttons at all. Tap an āyah and the same four appear below; tap it again and they go.',
+        }[st.view];
+        $('speed').textContent = st.speed + 'x';
+      }
+      function set(k, v) {
+        if (st[k] === v) return;
+        const at = cur;
+        st[k] = v;
+        if (k === 'view') {
+          box.hidden = v === 'one';
+          $('card').hidden = v !== 'one';
+          pick(null);
+          $('bar').classList.remove('away');
+        }
+        if (k === 'speed' && audio) audio.playbackRate = Number(v);
+        paint();
+        if (k === 'lang') meanings();
+        // The place never moves when the look changes.
+        if (['view', 'say', 'font', 'size'].includes(k)) {
+          drawCard();
+          if (st.view !== 'one') goTo(at, false);
+        }
+      }
+      document.querySelectorAll('[data-set]').forEach((g) =>
+        g.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-v]');
+          if (b) set(g.dataset.set, b.dataset.v);
+        })
+      );
+      $('saySw').onclick = () => set('say', st.say === 'on' ? 'off' : 'on');
+
+      // Place
+      const lineY = () => box.clientHeight * 0.35;
+      const yOf = (a) => a.el.getBoundingClientRect().top - box.getBoundingClientRect().top;
+      function goTo(i, smooth) {
+        cur = i;
+        ownScroll = Date.now() + (smooth ? 900 : 80);
+        const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const top = i === 0 ? 0 : box.scrollTop + yOf(ayat[i]) - 76;
+        box.scrollTo({ top, behavior: smooth && !still ? 'smooth' : 'instant' });
+        held = box.scrollTop;
+        where();
+      }
+      function where() {
+        const a = ayat[cur];
+        const read = ayat.filter((x) => x.counted).length;
+        $('name').textContent = META[a.s][0];
+        $('pos').textContent = `${a.n} of ${a.total} · Juz ${META[a.s][2]} · ${read} read`;
+        $('line').style.transform = `scaleX(${a.n / a.total})`;
+      }
+      let queued = false,
+        held = null;
+      box.addEventListener(
+        'scroll',
+        () => {
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(() => {
+            queued = false;
+            const top = box.scrollTop,
+              d = top - lastTop,
+              mine = Date.now() < ownScroll;
+            if (Math.abs(d) > 6) {
+              if (!mine) {
+                $('bar').classList.toggle('away', d > 0 && top > 80);
+                if (playing !== null) {
+                  const y = yOf(ayat[playing]);
+                  follow = y > 0 && y < box.clientHeight * 0.75;
+                  backBtn();
+                }
+              }
+              lastTop = top;
+            }
+            if (mine) {
+              held = top;
+              return;
+            } // our own move already knows its āyah
+            if (held !== null && Math.abs(top - held) < 24) return;
+            held = null;
+            const L = lineY();
+            let lo = 0,
+              hi = ayat.length - 1;
+            while (lo < hi) {
+              const m = (lo + hi + 1) >> 1;
+              if (yOf(ayat[m]) <= L) lo = m;
+              else hi = m - 1;
+            }
+            if (lo !== cur) {
+              cur = lo;
+              where();
+            }
+          });
+        },
+        { passive: true }
+      );
+      // An āyah counts once it was on screen long enough to be read and has passed the reading line.
+      setInterval(() => {
+        if (st.view === 'one' || document.hidden) return;
+        const H = box.clientHeight,
+          L = lineY();
+        let any = false;
+        for (const a of ayat) {
+          if (a.counted) continue;
+          const t = yOf(a),
+            b = t + a.el.offsetHeight;
+          if (b > 0 && t < H) a.seen += 0.2;
+          if (
+            b < L &&
+            a.seen >= Math.min(6, Math.max(0.6, a.words * (st.view === 'page' ? 0.1 : 0.15)))
+          ) {
+            a.counted = true;
+            a.el.classList.add('counted');
+            any = true;
+          }
+        }
+        if (any) where();
+      }, 200);
+
+      // Actions on an āyah
+      function pick(i) {
+        if (selected !== null) ayat[selected].el.classList.remove('sel');
+        selected = i === selected ? null : i;
+        if (selected !== null) ayat[selected].el.classList.add('sel');
+        docks();
+      }
+      function docks() {
+        $('acts').classList.toggle('away', selected === null);
+        $('player').classList.toggle(
+          'away',
+          playing === null || selected !== null || st.view === 'one'
+        );
+        backBtn();
+        marks();
+      }
+      // One handler for the four actions, wherever they stand.
+      $('acts').dataset.i = '';
+      document.querySelector('.phone').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-a]');
+        if (!b) return;
+        e.stopPropagation();
+        const own = b.closest('[data-i]').dataset.i;
+        const i = own === '' ? selected : Number(own);
+        const what = b.dataset.a;
+        if (what === 'play') {
+          pick(null);
+          follow = true;
+          if (playing === i) stop();
+          else play(i);
+        }
+        if (what === 'save') ayat[i].saved = !ayat[i].saved;
+        if (what === 'tafsir') {
+          $('tafsirT').textContent = `Tafsir, āyah ${ayat[i].n}`;
+          sheet('tafsir');
+        }
+        if (what === 'close') pick(null);
+        marks();
+      });
+      /** Saved and reciting, shown on every copy of the buttons. */
+      function marks() {
+        document.querySelectorAll('[data-i]').forEach((g) => {
+          const i = g.dataset.i === '' ? selected : Number(g.dataset.i);
+          if (i === null) return;
+          g.querySelector('[data-a=save]').classList.toggle('gold', ayat[i].saved);
+          const p = g.querySelector('[data-a=play]');
+          p.classList.toggle('sage', playing === i);
+          p.querySelector('svg').outerHTML = playing === i ? PAUSE : PLAY;
+        });
+      }
+
+      // Recitation, from the same source as the app
+      const pad = (n) => String(n).padStart(3, '0');
+      function play(i) {
+        halt();
+        playing = i;
+        const a = ayat[i];
+        a.el.classList.add('playing');
+        audio = new Audio(
+          `https://everyayah.com/data/Yasser_Ad-Dussary_128kbps/${pad(a.s)}${pad(a.n)}.mp3`
+        );
+        audio.playbackRate = Number(st.speed);
+        audio.volume = 0.4;
+        audio.onended = () => {
+          if (i + 1 < ayat.length) play(i + 1);
+          else stop();
+        };
+        audio.play().catch(() => {});
+        $('nowA').textContent = `${META[a.s][0]}, āyah ${a.n}`;
+        $('pause').innerHTML = PAUSE;
+        if (st.view === 'one') {
+          cur = i;
+          drawCard();
+          where();
+        } else if (follow) {
+          const y = yOf(a),
+            h = a.el.offsetHeight;
+          if (y < 70 || y + h > box.clientHeight - 100) {
+            $('bar').classList.add('away');
+            goTo(i, true);
+          }
+        }
+        docks();
+      }
+      function halt() {
+        if (audio) {
+          audio.onended = null;
+          audio.pause();
+          audio = null;
+        }
+        if (playing !== null) ayat[playing].el.classList.remove('playing');
+      }
+      function stop() {
+        halt();
+        playing = null;
+        docks();
+      }
+      $('pause').onclick = () => {
+        if (!audio) return;
+        if (audio.paused) audio.play();
+        else audio.pause();
+        $('pause').innerHTML = audio.paused ? PLAY : PAUSE;
+      };
+      $('stop').onclick = stop;
+      $('speed').onclick = () => {
+        const all = ['0.5', '0.75', '1', '1.25', '1.5'];
+        set('speed', all[(all.indexOf(st.speed) + 1) % all.length]);
+      };
+      function backBtn() {
+        const on = playing !== null && !follow && selected === null && st.view !== 'one';
+        $('back').hidden = !on;
+        if (on) $('back').textContent = `Back to āyah ${ayat[playing].n}`;
+      }
+      $('back').onclick = () => {
+        follow = true;
+        goTo(playing, true);
+        backBtn();
+      };
+
+      // One āyah at a time, as today
+      function drawCard() {
+        const a = ayat[cur];
+        $('card').innerHTML =
+          `<p class="arabic" lang="ar" dir="rtl">${a.text}</p><div><p class="say">${a.say}</p><p class="tr">${a.tr}</p><p class="tr two">${a.two}</p></div>` +
+          `<div class="foot">${tools(cur, 'four')}<div><button class="btn" id="prev">Previous</button><button class="btn main" id="nxt">Next</button></div></div>`;
+        marks();
+        $('prev').onclick = () => {
+          cur = Math.max(0, cur - 1);
+          drawCard();
+          where();
+        };
+        $('nxt').onclick = () => {
+          a.counted = true;
+          a.el.classList.add('counted');
+          cur = Math.min(ayat.length - 1, cur + 1);
+          drawCard();
+          where();
+        };
+      }
+
+      // Sheets
+      function sheet(id) {
+        $(id).classList.add('in');
+        $('shade').classList.add('in');
+      }
+      const close = () => document.querySelectorAll('.in').forEach((e) => e.classList.remove('in'));
+      $('gear').onclick = () => sheet('settings');
+      $('shade').onclick = close;
+      document.querySelectorAll('[data-close]').forEach((b) => (b.onclick = close));
+      addEventListener('keydown', (e) => e.key === 'Escape' && (close(), pick(null)));
+
+      paint();
+      drawCard();
+      where();
+      meanings();
+    </script>
+  </body>
+</html>

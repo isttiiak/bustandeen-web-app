@@ -118,7 +118,7 @@ export const DANGER_GROUPS: DangerGroup[] = [
       {
         id: 'quran-all',
         label: 'All Quran data',
-        detail: 'Reading logs, streak, bookmarks & khatm',
+        detail: 'Reading logs, streak, bookmarks, notes on āyāt & khatm',
         method: 'delete',
         endpoint: '/api/quran/all',
       },

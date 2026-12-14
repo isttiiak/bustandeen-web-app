@@ -139,6 +139,13 @@
   border-radius: 50% 50% 1.25rem 1.25rem / 4.5rem 4.5rem 1.25rem 1.25rem;
 }
 
+/* The Quran reader's bar comes up from below. */
+@keyframes dock-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
 /* Hex aliases for inline styles and SVG */
 :root {
   --brand-void: rgb(var(--c-void));

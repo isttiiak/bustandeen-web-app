@@ -5,7 +5,7 @@ import { juzOf, surahDisplayName } from '../../utils/quranData.js';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 import type { QuranReaderState } from './useQuranReader.js';
 
-function formatReadingTime(totalSec: number): string {
+export function formatReadingTime(totalSec: number): string {
   const h = Math.floor(totalSec / 3600);
   const m = Math.floor((totalSec % 3600) / 60);
   const s = totalSec % 60;

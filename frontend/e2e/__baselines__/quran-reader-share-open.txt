@@ -62,11 +62,21 @@
    <main class="flex-1 focus:outline-none" id="id4" tabindex="-1">
     <div class="min-h-screen bg-brand-void pb-16">
      <div class="max-w-3xl mx-auto px-4 pt-4 space-y-4">
-      <div class="flex items-center justify-between text-xs">
-       <button class="text-white/60 hover:text-white">
+      <div class="flex items-center justify-between gap-3 text-xs">
+       <button class="shrink-0 text-white/60 hover:text-white">
         "← Back"
-       <div class="flex items-center gap-2 text-white/60">
-        <button aria-label="Quran settings" class="w-11 h-11 -my-2 -mr-2 grid place-items-center rounded-control text-white/70 hover:text-white hover:bg-brand-surface" title="Quran settings" type="button">
+       <div class="flex items-center gap-2 min-w-0 text-white/60">
+        <div aria-label="Reading view" class="flex gap-0.5 p-0.5 rounded-control border border-brand-border bg-brand-surface/60 shrink-0" role="group">
+         <button aria-label="One āyah" aria-pressed="true" class="min-h-[44px] rounded-[10px] transition-colors bg-brand-emerald-dim text-on-color w-11 grid place-items-center" title="One āyah" type="button">
+          <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+           <path d="<37:2872cb78>">
+         <button aria-label="List" aria-pressed="false" class="min-h-[44px] rounded-[10px] transition-colors text-white/70 hover:text-white hover:bg-brand-surface w-11 grid place-items-center" title="List" type="button">
+          <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+           <path d="<28:98e59837>">
+         <button aria-label="Page" aria-pressed="false" class="min-h-[44px] rounded-[10px] transition-colors text-white/70 hover:text-white hover:bg-brand-surface w-11 grid place-items-center" title="Page" type="button">
+          <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+           <path d="<42:d1402af1>">
+        <button aria-label="Quran settings" class="w-11 h-11 -mr-2 shrink-0 grid place-items-center rounded-control text-white/70 hover:text-white hover:bg-brand-surface" title="Quran settings" type="button">
          <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path d="<999:41ef0701>" stroke-linecap="round" stroke-linejoin="round">
           <path d="<35:449f351c>" stroke-linecap="round" stroke-linejoin="round">
@@ -97,15 +107,6 @@
           "%"
          <button aria-label="Zoom in" class="w-8 h-9 sm:h-10 grid place-items-center text-white/50 hover:text-white disabled:opacity-25 text-base font-black">
           "＋"
-        <button aria-label="Recite this ayah" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full grid place-items-center border transition-all bg-brand-deep text-brand-emerald border-brand-emerald/10 hover:border-brand-emerald/50" title="Recite only this ayah">
-         <svg aria-hidden="true" class="w-4 h-4 ml-0.5" data-slot="icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path clip-rule="evenodd" d="<134:209135f7>" fill-rule="evenodd">
-        <button aria-label="Remove bookmark" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full grid place-items-center border bg-brand-deep border-brand-border shadow-elev-1 text-brand-gold hover:border-brand-gold/50">
-         <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path clip-rule="evenodd" d="<174:1bac0529>" fill-rule="evenodd">
-        <button aria-label="Share as image" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full grid place-items-center border bg-brand-deep border-brand-border shadow-elev-1 text-white/50 hover:text-white hover:border-brand-emerald/50" title="Share as image">
-         <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="<261:468cc947>" stroke-linecap="round" stroke-linejoin="round">
         <button aria-label="Fullscreen" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full grid place-items-center border bg-brand-deep border-brand-border shadow-elev-1 text-white/50 hover:text-white">
          <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path d="<149:fc91cdc0>" stroke-linecap="round" stroke-linejoin="round">
@@ -140,17 +141,45 @@
            "1"
            "/"
            "1"
-        <div class="flex items-center justify-between gap-3 w-full max-w-4xl mx-auto mt-8 ">
-         <button aria-label="Previous ayah" class="flex items-center gap-1.5 min-w-0 px-4 py-2.5 rounded-control bg-brand-deep border border-brand-border shadow-elev-1 text-white/80 hover:text-white disabled:opacity-30 text-sm font-bold" disabled="">
-          <svg aria-hidden="true" class="w-4 h-4 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-           <path d="<27:f0982344>" stroke-linecap="round" stroke-linejoin="round">
-          <span class="truncate">
-           "Previous"
-         <button aria-label="Next ayah" class="flex items-center gap-1.5 min-w-0 px-5 py-2.5 rounded-control bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 text-on-color text-sm font-bold border-0">
-          <span class="truncate">
-           "Next"
-          <svg aria-hidden="true" class="w-4 h-4 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-           <path d="<25:4a69be8b>" stroke-linecap="round" stroke-linejoin="round">
+        <div class="w-full max-w-4xl mx-auto mt-8 space-y-3 ">
+         <div class="border-t border-brand-border/60 pt-2 max-w-2xl mx-auto">
+          <div aria-label="What to do with this āyah" class="flex w-full gap-0.5" role="group">
+           <button aria-label="Recite this ayah" class="rounded-control transition-colors hover:bg-brand-surface [&>svg]:w-5 [&>svg]:h-5 flex-1 min-w-0 min-h-[52px] flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-white/80" title="Recite this ayah" type="button">
+            <svg aria-hidden="true" data-slot="icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+             <path clip-rule="evenodd" d="<134:209135f7>" fill-rule="evenodd">
+            <span aria-hidden="true" class="max-w-full truncate leading-none py-px">
+             "Recite"
+           <button aria-label="Remove bookmark" class="rounded-control transition-colors hover:bg-brand-surface [&>svg]:w-5 [&>svg]:h-5 flex-1 min-w-0 min-h-[52px] flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-brand-gold" title="Remove bookmark" type="button">
+            <svg aria-hidden="true" data-slot="icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+             <path clip-rule="evenodd" d="<174:1bac0529>" fill-rule="evenodd">
+            <span aria-hidden="true" class="max-w-full truncate leading-none py-px">
+             "Saved"
+           <button aria-label="Write a note on this ayah" class="rounded-control transition-colors hover:bg-brand-surface [&>svg]:w-5 [&>svg]:h-5 flex-1 min-w-0 min-h-[52px] flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-white/80" title="Write a note on this ayah" type="button">
+            <svg aria-hidden="true" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+             <path d="<256:398848a9>" stroke-linecap="round" stroke-linejoin="round">
+            <span aria-hidden="true" class="max-w-full truncate leading-none py-px">
+             "Notes"
+           <button aria-label="Share as image" class="rounded-control transition-colors hover:bg-brand-surface [&>svg]:w-5 [&>svg]:h-5 flex-1 min-w-0 min-h-[52px] flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-white/80" title="Share as image" type="button">
+            <svg aria-hidden="true" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+             <path d="<261:468cc947>" stroke-linecap="round" stroke-linejoin="round">
+            <span aria-hidden="true" class="max-w-full truncate leading-none py-px">
+             "Share"
+           <button aria-label="Read tafsir" class="rounded-control transition-colors hover:bg-brand-surface [&>svg]:w-5 [&>svg]:h-5 flex-1 min-w-0 min-h-[52px] flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-white/80" title="Read tafsir" type="button">
+            <svg aria-hidden="true" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+             <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">
+            <span aria-hidden="true" class="max-w-full truncate leading-none py-px">
+             "Tafsir"
+         <div class="flex items-center justify-between gap-3">
+          <button aria-label="Previous ayah" class="flex items-center gap-1.5 min-w-0 px-4 py-2.5 rounded-control bg-brand-deep border border-brand-border shadow-elev-1 text-white/80 hover:text-white disabled:opacity-30 text-sm font-bold" disabled="">
+           <svg aria-hidden="true" class="w-4 h-4 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="<27:f0982344>" stroke-linecap="round" stroke-linejoin="round">
+           <span class="truncate">
+            "Previous"
+          <button aria-label="Next ayah" class="flex items-center gap-1.5 min-w-0 px-5 py-2.5 rounded-control bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 text-on-color text-sm font-bold border-0">
+           <span class="truncate">
+            "Next"
+           <svg aria-hidden="true" class="w-4 h-4 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="<25:4a69be8b>" stroke-linecap="round" stroke-linejoin="round">
       <div class="flex items-center justify-between gap-3 text-xs text-white/60">
        <div class="flex items-center gap-2">
         <label class="font-bold" for="id5">
@@ -176,11 +205,6 @@
           <path d="<273:27a516e6>" stroke-linecap="round" stroke-linejoin="round">
         <input aria-label="Recitation volume" class="range range-xs w-24 [--range-shdw:theme(colors.brand.emerald-dim)]" max="100" min="0" type="range" value="40" value="40">
       <div class="space-y-3">
-       <div class="flex gap-2">
-        <button class="flex-1 flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold border shadow-elev-1 transition-colors bg-brand-deep border-brand-border text-white/80 hover:text-white">
-         <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">
-         "Tafsir"
  <div class="fixed inset-0 z-[80] bg-black/70 backdrop-blur-sm grid place-items-center p-4 overflow-y-auto" style="opacity: 1">
   <div aria-labelledby="id6" aria-modal="true" class="w-full max-w-sm rounded-card bg-brand-deep border border-brand-border shadow-elev-3 p-5 my-8" role="dialog" style="transform: none">
    <div class="flex items-center justify-between mb-3">

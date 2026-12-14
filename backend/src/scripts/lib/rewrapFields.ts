@@ -1,6 +1,7 @@
 import type { ScannableModel } from '../../utils/modelShapes.js';
 import CycleDay from '../../models/CycleDay.js';
 import CycleProfile from '../../models/CycleProfile.js';
+import QuranNote from '../../models/QuranNote.js';
 import AdminAccount from '../../models/AdminAccount.js';
 import {
   decryptJson,
@@ -54,6 +55,12 @@ const SPECS: FieldSpec[] = [
     model: CycleProfile,
     path: 'bodyStatsEncrypted',
     context: (d) => fieldContexts.bodyStats(str(d.userId)),
+  },
+  {
+    name: 'QuranNote.enc',
+    model: QuranNote,
+    path: 'enc',
+    context: (d) => fieldContexts.quranNote(str(d.userId), Number(d.surah), Number(d.ayah)),
   },
   {
     name: 'AdminAccount.totpSecretEnc',

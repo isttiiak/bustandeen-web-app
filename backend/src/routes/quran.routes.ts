@@ -8,6 +8,7 @@ import {
   quranProfileSchema,
   quranReadAyatSchema,
   quranBookmarkSchema,
+  quranNoteSchema,
   quranHistorySchema,
   quranTafsirSchema,
   quranResumeSchema,
@@ -40,6 +41,10 @@ router.post(
   validate(quranBookmarkSchema),
   quranController.toggleBookmark
 );
+
+// Personal notes on āyāt: the person's own, encrypted at rest
+router.get('/notes', requireAuth, quranController.getNotes);
+router.put('/notes', requireAuth, validate(quranNoteSchema), quranController.saveNote);
 
 // GET /api/quran/history?days=&today= — daily units for analytics
 router.get('/history', requireAuth, validate(quranHistorySchema), quranController.getHistory);

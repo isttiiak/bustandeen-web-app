@@ -25,6 +25,13 @@ export interface QuranSessionTafsir {
   sec: number;
 }
 
+/** One āyah's personal note, written during a session: the time, never the text. */
+export interface QuranSessionNote {
+  surah: number;
+  ayah: number;
+  sec: number;
+}
+
 /**
  * Only totals per surah and per tafsir are kept, never a trail of taps, and no
  * device, address or place. Nothing here is shown to friends or admins.
@@ -56,6 +63,9 @@ interface IQuranReadingSession extends Document {
   tafsirSec: number;
   parts: QuranSessionPart[];
   tafsir: QuranSessionTafsir[];
+  /** Seconds of activeDurationSec spent writing personal notes */
+  notesSec: number;
+  notes: QuranSessionNote[];
   createdAt: Date;
   updatedAt: Date;
 }
@@ -94,6 +104,18 @@ const quranReadingSessionSchema = new Schema<IQuranReadingSession>(
           surah: { type: Number, required: true, min: 1, max: 114 },
           ayah: { type: Number, required: true, min: 1, max: 286 },
           edition: { type: Number, required: true },
+          sec: { type: Number, default: 0, min: 0 },
+        },
+      ],
+      default: [],
+    },
+    notesSec: { type: Number, default: 0, min: 0, max: 6 * 3600 },
+    notes: {
+      type: [
+        {
+          _id: false,
+          surah: { type: Number, required: true, min: 1, max: 114 },
+          ayah: { type: Number, required: true, min: 1, max: 286 },
           sec: { type: Number, default: 0, min: 0 },
         },
       ],

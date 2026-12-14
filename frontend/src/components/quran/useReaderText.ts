@@ -20,6 +20,12 @@ export function readerMode(raw: string | null): ReaderMode {
   return READER_MODES.find((m) => m === raw) ?? 'free';
 }
 
+export interface CarriedSurah {
+  surah: number;
+  ayat: AyahText[];
+  idx: number;
+}
+
 /** The surah's text, the position in it, and the "continue where you left off?" offer. */
 export function useReaderText({
   surahNo,
@@ -33,6 +39,7 @@ export function useReaderText({
   summary,
   reading,
   suppressSaveRef,
+  carriedRef,
   t,
 }: {
   surahNo: number;
@@ -46,6 +53,8 @@ export function useReaderText({
   summary: ReturnType<typeof useQuranSummary>['data'];
   reading: SurahReading;
   suppressSaveRef: MutableRefObject<boolean>;
+  /** The surah the Page view has just scrolled into: its text is on screen. */
+  carriedRef: MutableRefObject<CarriedSurah | null>;
   t: TFunction;
 }) {
   const resumePromptDoneRef = useRef(false);
@@ -72,6 +81,19 @@ export function useReaderText({
 
   // ── data ──
   useEffect(() => {
+    const carried = carriedRef.current;
+    carriedRef.current = null;
+    if (carried?.surah === surahNo) {
+      setAyat(carried.ayat);
+      setIdx(carried.idx);
+      setLoading(false);
+      setResumeAyah(null);
+      resumePromptDoneRef.current = true;
+      suppressSaveRef.current = false;
+      // Arabic only so far: the effect below adds the translations.
+      loadedEditionsRef.current = '';
+      return;
+    }
     let alive = true;
     setLoading(true);
     // The surah before must not stand in for this one when it cannot be loaded.

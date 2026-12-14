@@ -26,6 +26,7 @@ import CycleProfile from '../models/CycleProfile.js';
 import SocialProfile from '../models/SocialProfile.js';
 import { removeNudgesOf } from './nudgeStore.service.js';
 import QuranReadingSession from '../models/QuranReadingSession.js';
+import QuranNote from '../models/QuranNote.js';
 import ZikrEvent from '../models/ZikrEvent.js';
 import NaseehPlan from '../models/NaseehPlan.js';
 import ClientOp from '../models/ClientOp.js';
@@ -234,6 +235,7 @@ export async function purgeAccountData(uid: string): Promise<void> {
   await Promise.all([
     // Personal data the user logged or that was derived from it.
     QuranReadingSession.deleteMany({ userId: uid }),
+    QuranNote.deleteMany({ userId: uid }),
     ZikrEvent.deleteMany({ userId: uid }),
     NaseehPlan.deleteMany({ userId: uid }),
     ClientOp.deleteMany({ uid }),

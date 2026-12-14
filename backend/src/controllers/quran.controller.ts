@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import * as quranService from '../services/quran.service.js';
+import * as quranNoteService from '../services/quranNote.service.js';
 import { runIdempotent } from '../middleware/idempotency.js';
 
 export const read = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
@@ -46,6 +47,25 @@ export const toggleBookmark = async (
     const { surah, ayah } = req.body as { surah: number; ayah: number };
     const bookmarks = await quranService.toggleBookmark(req.user.uid, surah, ayah);
     res.json({ ok: true, bookmarks });
+  } catch (err) {
+    next(err);
+  }
+};
+
+// GET /api/quran/notes: every personal note, newest first
+export const getNotes = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    res.json({ ok: true, notes: await quranNoteService.listNotes(req.user.uid) });
+  } catch (err) {
+    next(err);
+  }
+};
+
+// PUT /api/quran/notes: write (or, with empty text, remove) the note on an āyah
+export const saveNote = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    const { surah, ayah, text } = req.body as { surah: number; ayah: number; text: string };
+    res.json({ ok: true, ...(await quranNoteService.saveNote(req.user.uid, surah, ayah, text)) });
   } catch (err) {
     next(err);
   }

@@ -2,6 +2,39 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.208.0 - Three ways to read the Quran, notes on āyāt, recitation speed - 2026-12-15
+
+Owner, 2026-12-15: reading āyah by āyah with a button does not suit those who want to scroll, or who read fast. The reader gets three views of the same reading. Prototype: `docs/design/quran-scroll-reading.html`.
+
+### Added
+
+- **Reading views** (three icons in the reader's top bar, and in Quran settings; synced, "One āyah" until another is chosen). The place in the surah, today's count, the timer, the juz and the session history are the same in each.
+  - **One āyah**: the card as before. Recite, Save, Notes, Share and Tafsir are now a labelled row above Previous and Next; "Previous surah" is offered at the end.
+  - **List**: one surah to scroll, an āyah per row with its pronunciation, meaning and the same five buttons. The number turns green once the āyah is counted. Next and Previous surah are at the end.
+  - **Page**: Arabic only, the āyāt flow into each other and on from surah to surah, each opening with its arch. Tap an āyah for its buttons, tap again to hide them.
+- **Notes on an āyah**: up to 4,000 characters each, 1,000 notes. They are in the Saved tab between Ayat and Duas, work offline, and are in the JSON backup. The time spent writing is shown apart in the session history.
+- **Recitation speed** (0.5x to 1.5x, Quran settings and the player bar), for the reader and Listen.
+- **A player bar in List and Page**: pause, volume, speed, stop. The page follows the recitation; scroll away and "Back to āyah N" returns to it. Auto-play goes on down the surah in List; Page recites only the āyah that was tapped.
+
+### Changed
+
+- **The pronunciation (transliteration) is on unless it was turned off.** Share cards still carry it only for those who turned it on.
+- Share from fullscreen leaves fullscreen first: the dialog opened behind it.
+
+### Rules
+
+- **What counts as read while scrolling** (`utils/scrollCounter.ts`): the āyah was on screen long enough for its length and its end has passed the reading line. An āyah flung past is not counted, nothing counts while a sheet is open or the page is in the background, and each counts once per reading across all views. A khatam bookmark still moves only over āyāt in order.
+- A surah is credited as finished only when none of its āyāt was left out.
+
+### Privacy
+
+- Notes are encrypted (AES-256-GCM, bound to the person and the āyah) before they are stored, are never written to the on-device query cache, and are removed with "All Quran data" and with the account. `/privacy` says so.
+
+### Notes
+
+- New collection `qurannotes` with a unique index on `userId, surah, ayah` (**to be created on production with `sync-indexes` before release**). Quran sessions gain `notesSec` and `notes`. No migration; saved data does not change.
+- New: `/api/quran/notes` (GET, PUT).
+
 ## v5.207.0 - Auto-mark prayers - 2026-12-14
 
 Owner, 2026-12-14: for people who already pray all five, marking each prayer by hand is tedious. An opt-in mode marks them, with a check-in that keeps the record honest. Prototype: `docs/design/auto-mark-prayers.html`.

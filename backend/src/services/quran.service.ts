@@ -8,7 +8,9 @@ import QuranReadingSession, {
   type QuranSessionMode,
   type QuranSessionPart,
   type QuranSessionTafsir,
+  type QuranSessionNote,
 } from '../models/QuranReadingSession.js';
+import QuranNote from '../models/QuranNote.js';
 import User from '../models/User.js';
 import { getRestDayTest } from './cycle.service.js';
 import { resetAreas } from './statsReset.service.js';
@@ -259,6 +261,8 @@ export interface QuranRangeResult {
     /** Reading time without the tafsir, which has its own total */
     readSec: number;
     tafsirSec: number;
+    /** Part of the reading sessions spent on personal notes */
+    notesSec: number;
     listenSec: number;
     readSessions: number;
     listenSessions: number;
@@ -306,10 +310,17 @@ export async function getRange(
         _id: { $ifNull: ['$source', 'read'] },
         totalSec: { $sum: '$activeDurationSec' },
         tafsirSec: { $sum: { $ifNull: ['$tafsirSec', 0] } },
+        notesSec: { $sum: { $ifNull: ['$notesSec', 0] } },
         sessions: { $sum: 1 },
       },
     },
-  ])) as Array<{ _id: string; totalSec: number; tafsirSec: number; sessions: number }>;
+  ])) as Array<{
+    _id: string;
+    totalSec: number;
+    tafsirSec: number;
+    notesSec: number;
+    sessions: number;
+  }>;
   const bySource = (src: string) => rows.find((r) => r._id === src);
   const reading = bySource('read');
   const sumOf = (track: QuranTrack) =>
@@ -321,8 +332,11 @@ export async function getRange(
   return {
     history,
     stats: {
-      readSec: Math.round((reading?.totalSec ?? 0) - (reading?.tafsirSec ?? 0)),
+      readSec: Math.round(
+        (reading?.totalSec ?? 0) - (reading?.tafsirSec ?? 0) - (reading?.notesSec ?? 0)
+      ),
       tafsirSec: Math.round(reading?.tafsirSec ?? 0),
+      notesSec: Math.round(reading?.notesSec ?? 0),
       listenSec: Math.round(bySource('listen')?.totalSec ?? 0),
       readSessions: reading?.sessions ?? 0,
       listenSessions: bySource('listen')?.sessions ?? 0,
@@ -742,6 +756,7 @@ export async function deleteAllUserQuranData(userId: string): Promise<{ deletedC
   const result = await QuranLog.deleteMany({ userId });
   await QuranProfile.deleteOne({ userId });
   await QuranReadingSession.deleteMany({ userId });
+  await QuranNote.deleteMany({ userId });
   return { deletedCount: result.deletedCount ?? 0 };
 }
 
@@ -765,6 +780,8 @@ export interface QuranSessionSavePayload {
   tafsirSec?: number;
   parts?: QuranSessionPart[];
   tafsir?: QuranSessionTafsir[];
+  notesSec?: number;
+  notes?: QuranSessionNote[];
 }
 
 /**
@@ -777,7 +794,7 @@ export interface QuranSessionSavePayload {
  * offline can arrive after a newer one; it is older, so it changes nothing.
  *
  * With "Keep session details" off (the person's choice), which surahs, āyāt and
- * tafsir it held is dropped here, whatever the client sent.
+ * tafsir it held, and which āyāt were noted on, is dropped here, whatever the client sent.
  */
 export async function saveReadingSession(
   userId: string,
@@ -817,6 +834,8 @@ export async function saveReadingSession(
         surahs: details ? payload.surahs.slice(0, 50) : [],
         parts: details ? (payload.parts ?? []) : [],
         tafsir: details ? (payload.tafsir ?? []) : [],
+        notesSec: Math.min(payload.notesSec ?? 0, activeDurationSec),
+        notes: details ? (payload.notes ?? []) : [],
       },
     },
     { upsert: true, setDefaultsOnInsert: true }
@@ -840,7 +859,7 @@ export async function saveReadingSession(
 export async function clearSessionDetails(userId: string): Promise<{ sessions: number }> {
   const res = await QuranReadingSession.updateMany(
     { userId },
-    { $set: { surahs: [], parts: [], tafsir: [] } }
+    { $set: { surahs: [], parts: [], tafsir: [], notes: [] } }
   );
   return { sessions: res.modifiedCount };
 }
@@ -859,6 +878,8 @@ export interface QuranReadingSessionSummary {
   tafsirSec: number;
   parts: QuranSessionPart[];
   tafsir: QuranSessionTafsir[];
+  notesSec: number;
+  notes: QuranSessionNote[];
 }
 
 /** Sessions for a given tracking day — a date-picker driven history list,
@@ -872,7 +893,7 @@ export async function getReadingSessionsForDay(
   const sessions = await QuranReadingSession.find({ userId, date: dateStr })
     .sort({ startedAt: 1 })
     .select(
-      'clientSessionId startedAt endedAt activeDurationSec ayahCount pagesRead surahs source mode tafsirSec parts tafsir'
+      'clientSessionId startedAt endedAt activeDurationSec ayahCount pagesRead surahs source mode tafsirSec parts tafsir notesSec notes'
     )
     .lean();
 
@@ -891,6 +912,8 @@ export async function getReadingSessionsForDay(
       tafsirSec: s.tafsirSec ?? 0,
       parts: s.parts ?? [],
       tafsir: s.tafsir ?? [],
+      notesSec: s.notesSec ?? 0,
+      notes: s.notes ?? [],
     }));
 }
 

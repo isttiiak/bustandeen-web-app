@@ -27,20 +27,21 @@ export class ListenMeter {
     this.wall = now;
   }
 
-  /** The position now. Returns the seconds heard since the last look, and when
-   * the last of them was heard (the phone may wake up long after the end).
-   * `afresh`: these seconds begin a new listening, what was heard before is done. */
-  advance(pos: number, now: number, afresh = false): { sec: number; until: number } {
+  /** The position now. Returns the seconds spent listening since the last look,
+   * and when the last of them was (the phone may wake up long after the end).
+   * `afresh`: these seconds begin a new listening, what was heard before is done.
+   * `speed`: at 1.5x a minute of listening covers a minute and a half of the file. */
+  advance(pos: number, now: number, afresh = false, speed = 1): { sec: number; until: number } {
     // Nothing has started since the last reset: a surah that ended still has its
     // position at the end, and that is not two more seconds of listening.
     if (this.wall === null) return { sec: 0, until: now };
     const wall = this.wall;
     const moved = pos - this.pos;
     const passed = Math.max(0, (now - wall) / 1000);
-    const sec = moved > 0 ? Math.min(moved, passed + SLACK_SEC) : 0;
+    const sec = moved > 0 ? Math.min(moved / speed, passed + SLACK_SEC) : 0;
     this.markAt(pos, now);
     if (sec > 0 && afresh) this.heard = [];
-    if (sec > 0) this.addHeard(pos - sec, pos);
+    if (sec > 0) this.addHeard(pos - sec * speed, pos);
     return { sec, until: Math.min(now, wall + sec * 1000) };
   }
 
