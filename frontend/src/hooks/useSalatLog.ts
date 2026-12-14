@@ -19,11 +19,17 @@ import {
 } from '../utils/outboxStatus.js';
 import { outboxOpOwnership } from '../utils/outboxOwner.js';
 import { getUserTimezoneOffset } from '@bustandeen/core';
+import { refreshZikrCounts } from '../utils/refreshZikrCounts.js';
 import { salatDayQuery, salatOpenDay, salatToday, salatWindow } from '../utils/salatDay.js';
 import type { SalatDebt } from './useSalatDebt.js';
 
-// The debt read and "Count kaza debt" live in useSalatDebt.ts; imported from here as before.
-export { useSalatDebt, useSetSalatDebtCounting, type SalatDebt } from './useSalatDebt.js';
+// The debt read, its reset and "Count kaza debt" live in useSalatDebt.ts; imported from here as before.
+export {
+  useSalatDebt,
+  useSetSalatDebtCounting,
+  useResetSalatDebt,
+  type SalatDebt,
+} from './useSalatDebt.js';
 
 // Thrown from a mutationFn to tell onError/onSettled "this wasn't a real
 // failure — it's queued for replay, keep the optimistic UI as-is."
@@ -266,8 +272,10 @@ interface PrayerEntry {
   qasr?: boolean;
   /** Musafir mode: joined with its pair prayer. */
   jam?: JamKind;
-  /** Missed by the server's sweep, not the person (WEB-04); any mark of theirs clears it. */
+  /** Marked by the server: missed by the sweep (WEB-04) or done by "Auto-mark prayers". */
   auto?: boolean;
+  /** Zikr that "Auto-mark prayers" added; the server takes it back with the mark. */
+  credit?: { day: string };
 }
 
 type JamKind = 'taqdim' | 'takhir';
@@ -482,8 +490,9 @@ export function useUpdatePrayer() {
       }
       if (context?.previous !== undefined) qc.setQueryData(context.key, context.previous);
     },
-    onSettled: (_data, err, vars) => {
+    onSettled: (_data, err, vars, context) => {
       if (err instanceof OfflineQueuedError) return; // nothing changed server-side yet
+      if (context?.previous?.prayers[vars.prayer]?.credit) void refreshZikrCounts(qc);
       void qc.invalidateQueries({ queryKey: ['salat', 'log', vars.date] });
       void qc.invalidateQueries({ queryKey: ['salat', 'analytics'] });
       // A prayer moving into/out of 'missed' auto-adjusts the kaza debt server-side.
@@ -614,22 +623,6 @@ export interface SalatDebtHistoryWeek {
   weekEnd: string;
   accumulated: number;
   paidBack: number;
-}
-
-export function useResetSalatDebt() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: async (vars: { today?: string }) => {
-      const { data } = await api.post<SalatDebt & { ok: boolean }>('/api/salat/debt/reset', vars);
-      return data;
-    },
-    onSuccess: (data) => {
-      qc.setQueryData(['salat', 'debt'], data);
-      void qc.invalidateQueries({ queryKey: ['salat', 'debtHistory'] });
-      // The reset tracker (Journey) lists every Kaza debt reset.
-      void qc.invalidateQueries({ queryKey: ['statsResets'] });
-    },
-  });
 }
 
 /** `until`: the last day of a past window (a past month); omitted = today. The server

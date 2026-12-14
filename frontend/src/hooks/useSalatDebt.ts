@@ -4,7 +4,7 @@ import { useAuthStore } from '../store/useAuthStore.js';
 import { salatDayQuery } from '../utils/salatDay.js';
 import type { PrayerId } from './useSalatLog.js';
 
-// The kaza debt read and its "Count kaza debt" switch (WEB-04). The other debt writes stay in
+// The kaza debt read, its reset and its "Count kaza debt" switch (WEB-04). The other debt writes stay in
 // useSalatLog.ts, which re-exports these.
 
 export interface SalatDebt {
@@ -14,6 +14,8 @@ export interface SalatDebt {
   since: string | null;
   /** Dates to confirm after the switch to prayer dates (absent in some replies). */
   confirmDates?: string[];
+  /** Dates that waited for a check-in when auto-mark was turned off; part of them. */
+  autoHeld?: string[];
   firstDay?: { date: string; notCounted: PrayerId[] } | null;
   /** "Count kaza debt" (WEB-04). Absent from an older server: treat as on. */
   counting?: boolean;
@@ -54,6 +56,22 @@ export function useSetSalatDebtCounting() {
       void qc.invalidateQueries({ queryKey: ['salat', 'log'] });
       void qc.invalidateQueries({ queryKey: ['salat', 'debtHistory'] });
       void qc.invalidateQueries({ queryKey: ['salat', 'debtUnits'] });
+    },
+  });
+}
+
+export function useResetSalatDebt() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (vars: { today?: string }) => {
+      const { data } = await api.post<SalatDebt & { ok: boolean }>('/api/salat/debt/reset', vars);
+      return data;
+    },
+    onSuccess: (data) => {
+      qc.setQueryData(['salat', 'debt'], data);
+      void qc.invalidateQueries({ queryKey: ['salat', 'debtHistory'] });
+      // The reset tracker (Journey) lists every Kaza debt reset.
+      void qc.invalidateQueries({ queryKey: ['statsResets'] });
     },
   });
 }

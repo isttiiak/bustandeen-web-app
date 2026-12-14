@@ -1,4 +1,5 @@
 import mongoose, { Schema, Document } from 'mongoose';
+import type { DhikrCredit } from '../utils/postSalatDhikr.js';
 
 export type PrayerStatus = 'completed' | 'kaza' | 'missed' | 'pending';
 export type PrayerLocation = 'home' | 'mosque' | 'jamat';
@@ -52,9 +53,12 @@ export interface IPrayerEntry {
   qasr?: boolean;
   /** Musafir mode: combined with its pair prayer (jamʿ). */
   jam?: JamKind;
-  /** Marked `missed` by the automatic sweep (an unlogged prayer counted as owed), not by the
-   * person. Cleared by any mark of their own. Absent on rows swept before WEB-04. */
+  /** Marked by the app, not by the person: `missed` by the automatic sweep (an unlogged
+   * prayer counted as owed), or `completed` by "Auto-mark prayers". Cleared by any mark of
+   * their own. Absent on rows swept before WEB-04. */
   auto?: boolean;
+  /** The zikr counts "Auto-mark prayers" added for this prayer (salatAuto.service). */
+  credit?: DhikrCredit;
 }
 
 export interface INaflEntry {
@@ -83,6 +87,15 @@ export interface ISalatLog extends Document {
   updatedAt: Date;
 }
 
+const creditSchema = new Schema<DhikrCredit>(
+  {
+    day: { type: String, required: true },
+    tasbeeh: { type: String, enum: ['tahlil', 'takbir34'] },
+    ayatulKursi: { type: Boolean },
+  },
+  { _id: false }
+);
+
 const prayerEntrySchema = new Schema<IPrayerEntry>(
   {
     status: { type: String, enum: ['completed', 'kaza', 'missed', 'pending'], default: 'pending' },
@@ -96,6 +109,7 @@ const prayerEntrySchema = new Schema<IPrayerEntry>(
     qasr: { type: Boolean },
     jam: { type: String, enum: JAM_KINDS },
     auto: { type: Boolean },
+    credit: { type: creditSchema },
   },
   { _id: false }
 );

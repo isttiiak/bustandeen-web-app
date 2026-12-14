@@ -33,7 +33,8 @@ import {
   jamPartner,
 } from '../../utils/musafir.js';
 import { isRamadanNow, todayStr } from './salatParts.js';
-import { salatOpenDay } from '../../utils/salatDay.js';
+import { useSalatAuto } from '../../hooks/useSalatAuto.js';
+import { autoMarkAt, salatOpenDay } from '../../utils/salatDay.js';
 import { firstDayOpen } from '../../utils/firstDay.js';
 
 // Audit P4-1: the Salat tracker's state, queries and derived values, moved verbatim
@@ -228,9 +229,21 @@ export function useSalatTrackerState() {
   // Nor one that had begun before a new person started. Nor any, with "Count kaza debt" off
   // (owner, 2026-12-07): nothing is counted for the person, so an unmarked prayer stays
   // neutral, "Not logged", instead of reading as a Miss.
-  const isPastDay = selectedDate < salatOpenDay() && !debt?.confirmDates?.includes(selectedDate);
+  // Nor one that waits for an "Auto-mark prayers" check-in.
+  const autoMark = useSalatAuto().data?.autoMark;
+  const waits = !!autoMark?.due && autoMark.checkInDue && selectedDate >= autoMark.due;
+  const isPastDay =
+    selectedDate < salatOpenDay() && !waits && !debt?.confirmDates?.includes(selectedDate);
   const readsMissed = (prayer: PrayerId) =>
     isPastDay && debt?.counting !== false && !firstDayOpen(debt, selectedDate, prayer);
+  /** When "Auto-mark prayers" will mark an open prayer of today; null when it will not. */
+  const willMarkAt = (prayer: PrayerId): Date | null => {
+    if (!autoMark?.on || autoMark.checkInDue || !isToday) return null;
+    const { handled } = autoMark;
+    if (handled?.date === selectedDate && handled.ids.includes(prayer)) return null;
+    const at = autoMarkAt(prayer, minuteNow);
+    return at && at > minuteNow ? at : null;
+  };
   const setDebtExact = useSetSalatDebt();
   const [debtExpanded, setDebtExpanded] = useState(false);
   const [legendExpanded, setLegendExpanded] = useState(false);
@@ -252,6 +265,7 @@ export function useSalatTrackerState() {
     travelPrayer,
     canJoin,
     readsMissed,
+    willMarkAt,
     isAtStartDate,
     todayPrayerTimes,
     adhkarNow,

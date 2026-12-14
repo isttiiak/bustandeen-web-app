@@ -72,6 +72,8 @@ export default function SalatPrayerDetails({
   toggleJoined: (second: PrayerId) => void;
 }) {
   const { t } = useTranslation();
+  // An automatic mark without a place claims none; the person's own reads as home.
+  const place = entry?.location ?? (entry?.auto ? undefined : 'home');
   const navigate = useNavigate();
 
   return (
@@ -121,13 +123,9 @@ export default function SalatPrayerDetails({
                         key={tag.value}
                         whileTap={{ scale: 0.9 }}
                         onClick={() => handleSubTag(prayerId, 'location', tag.value)}
-                        aria-pressed={
-                          entry?.location === tag.value ||
-                          (!entry?.location && tag.value === 'home')
-                        }
+                        aria-pressed={tag.value === place}
                         className={`flex items-center gap-1 px-2 py-1 sm:px-2.5 rounded-control text-[11px] sm:text-xs font-semibold border transition-colors ${
-                          entry?.location === tag.value ||
-                          (!entry?.location && tag.value === 'home')
+                          tag.value === place
                             ? 'bg-brand-emerald/20 border-brand-emerald/60 text-brand-emerald'
                             : 'bg-brand-deep border-brand-border text-white/60 hover:text-white'
                         }`}

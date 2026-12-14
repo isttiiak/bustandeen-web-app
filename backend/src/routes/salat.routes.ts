@@ -14,6 +14,9 @@ import {
   adjustSalatDebtSchema,
   setSalatDebtSchema,
   resetSalatDebtSchema,
+  getAutoMarkSchema,
+  setAutoMarkSchema,
+  answerCheckInSchema,
   setSalatDebtCountingSchema,
   salatDebtHistorySchema,
   resetSalatSchema,
@@ -47,6 +50,16 @@ router.get(
   requireAuth,
   validate(salatBounceBackSchema),
   salatController.getBounceBack
+);
+
+// "Auto-mark prayers": the setting (with its waiting check-in), a change, and the answer
+router.get('/auto-mark', requireAuth, validate(getAutoMarkSchema), salatController.getAutoMark);
+router.put('/auto-mark', requireAuth, validate(setAutoMarkSchema), salatController.setAutoMark);
+router.post(
+  '/auto-mark/check-in',
+  requireAuth,
+  validate(answerCheckInSchema),
+  salatController.answerCheckIn
 );
 
 // GET /api/salat/debt — kaza (missed-prayer) debt per prayer

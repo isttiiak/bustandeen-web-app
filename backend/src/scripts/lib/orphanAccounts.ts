@@ -7,6 +7,7 @@ import ZikrGoal from '../../models/ZikrGoal.js';
 import ZikrStreak from '../../models/ZikrStreak.js';
 import ZikrEvent from '../../models/ZikrEvent.js';
 import SalatLog from '../../models/SalatLog.js';
+import SalatAutoMark from '../../models/SalatAutoMark.js';
 import SalatDebt from '../../models/SalatDebt.js';
 import SalatDebtEvent from '../../models/SalatDebtEvent.js';
 import KazaUnit from '../../models/KazaUnit.js';
@@ -45,6 +46,7 @@ export const ORPHAN_SOURCES: { label: string; model: AnyModel; path: string }[] 
       ZikrEvent,
       SalatLog,
       SalatDebt,
+      SalatAutoMark,
       SalatDebtEvent,
       KazaUnit,
       FastingLog,

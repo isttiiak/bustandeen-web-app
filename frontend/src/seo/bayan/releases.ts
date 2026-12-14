@@ -21,6 +21,30 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.207.0',
+    date: '2026-12-14',
+    text: {
+      en: {
+        title: 'Auto-mark prayers, for those who pray all five',
+        added: [
+          'New in Salat settings: Auto-mark prayers. Each prayer is marked Done when its time ends, and Isha at Fajr, so you no longer tap five times a day. It is off until you turn it on, and starts with your next prayer.',
+          'Optional extras: your usual place, Tasbīḥ and Ayatul Kursi. Tasbīḥ and Ayatul Kursi are added to your zikr counter, and taken back if you change the prayer to Miss.',
+          'Every 3, 5, 7 or your own number of days, the app asks if you prayed them all. You can correct any prayer to Kaza or Miss. Until you answer, new prayers wait and nothing is counted as missed.',
+          'Your own marks are always kept, and prayers marked for you say so.',
+        ],
+      },
+      bn: {
+        title: 'যারা পাঁচ ওয়াক্তই পড়েন, তাদের নামায নিজে থেকে চিহ্নিত হবে',
+        added: [
+          'নামাযের সেটিংসে নতুন: "নামায নিজে থেকে চিহ্নিত করা"। প্রতিটি নামাযের সময় শেষ হলে সেটি সম্পন্ন হিসেবে চিহ্নিত হয়, আর এশা চিহ্নিত হয় ফজরে, তাই দিনে পাঁচবার চাপ দিতে হয় না। আপনি চালু না করা পর্যন্ত এটি বন্ধ থাকে, আর শুরু হয় আপনার পরের নামায থেকে।',
+          'চাইলে আরও যোগ করতে পারেন: আপনার নামাযের স্থান, তাসবীহ ও আয়াতুল কুরসি। তাসবীহ ও আয়াতুল কুরসি আপনার যিকির কাউন্টারে যোগ হয়, আর নামাযটি ছুটে গেছে করলে আবার বাদ যায়।',
+          'প্রতি ৩, ৫, ৭ বা আপনার পছন্দমতো দিন পরপর অ্যাপ জিজ্ঞেস করে, সব নামায পড়েছেন কি না। যেকোনো নামায কাযা বা ছুটে গেছে করে দিতে পারেন। উত্তর না দেওয়া পর্যন্ত নতুন নামায অপেক্ষায় থাকে, কিছুই ছুটে যাওয়া হিসেবে গোনা হয় না।',
+          'আপনার নিজের দেওয়া চিহ্ন সবসময় থাকে, আর নিজে থেকে চিহ্নিত নামাযে তা লেখা থাকে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.206.0',
     date: '2026-12-14',
     text: {

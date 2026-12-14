@@ -2,6 +2,32 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.207.0 - Auto-mark prayers - 2026-12-14
+
+Owner, 2026-12-14: for people who already pray all five, marking each prayer by hand is tedious. An opt-in mode marks them, with a check-in that keeps the record honest. Prototype: `docs/design/auto-mark-prayers.html`.
+
+### Added
+
+- **"Auto-mark prayers"** (Salat settings, off at first, behind an "I understand" sheet). A prayer is marked Done when its time ends: Fajr at sunrise, Dhuhr at Asr, Asr at the real sunset, Maghrib at Isha, Isha at the next Fajr on its own prayer date. It starts with the next prayer and is never back-dated. Without a saved place a date is marked once it is over.
+- **Extras, each off at first**: place (home, mosque, jamaat), tasbeeh and Ayatul Kursi. The last two add to the zikr counter in the person's chosen style, unless "Auto-count dhikr" is off. On Friday a brother's Dhuhr is marked as Jumu'ah at the mosque, not on a journey.
+- **The check-in** every 3 (default), 5, 7 or 1 to 30 days covers the app until it is answered: all prayed, some were Kaza or Miss (a grid), or turn it off. From its date on prayers wait, neither done nor missed. Turned off while some wait, those dates are listed on the Salat page to mark, and never swept.
+- Prayers marked by the app have a dashed Done and say "Marked automatically"; an open one says when it will be marked.
+
+- **Bayan has feature guides**: a full page per feature, listed under its main guide and found by the search. The first is "Auto-mark prayers" under "Salat and kaza" (`featureGuides.ts`). Every new feature adds one.
+
+### Rules
+
+- The person's own mark always stands, and one they undo is not marked again.
+- A mark changed to Miss takes back exactly the zikr it added (`credit` on the prayer entry); Kaza keeps it.
+- Rayhanah: excused prayers are never marked. A period logged later takes the automatic marks and their zikr back; if it is removed they return. The check-in reply never says that a prayer is excused (salat answers may be kept on the device); the app joins that on screen, and discreet mode shows those as done.
+- On a journey where joining is followed, Dhuhr waits for the end of Asr's time and Maghrib for the end of Isha's. Qasr and joining are never claimed.
+- A mark without a place counts in no place statistic.
+
+### Notes
+
+- New collection `salatautomarks` with a unique index on `userId` (created on production 2026-12-14). No migration; nobody's saved data changes until they turn the mode on.
+- New: `/api/salat/auto-mark` (GET, PUT) and `/api/salat/auto-mark/check-in` (POST). Salat reads take `closed` and `travel`; the native app and older clients send neither and are unaffected.
+
 ## v5.206.0 - Rayhanah: excused days stay excused, and keep a streak alive - 2026-12-14
 
 Owner, 2026-12-14: after a period ended its excused prayers showed empty, the heat map had empty boxes, and the streak was lost for those days. One rule for the whole app, without hurting privacy or the fiqh.

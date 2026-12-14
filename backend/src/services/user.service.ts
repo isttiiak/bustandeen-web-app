@@ -8,6 +8,7 @@ import ZikrDaily from '../models/ZikrDaily.js';
 import ZikrGoal from '../models/ZikrGoal.js';
 import ZikrStreak from '../models/ZikrStreak.js';
 import SalatLog from '../models/SalatLog.js';
+import SalatAutoMark from '../models/SalatAutoMark.js';
 import SalatDebt from '../models/SalatDebt.js';
 import SalatDebtEvent from '../models/SalatDebtEvent.js';
 import KazaUnit from '../models/KazaUnit.js';
@@ -281,6 +282,7 @@ export async function purgeAccountData(uid: string): Promise<void> {
     ZikrStreak.deleteMany({ userId: uid }),
     SalatLog.deleteMany({ userId: uid }),
     SalatDebt.deleteMany({ userId: uid }),
+    SalatAutoMark.deleteMany({ userId: uid }),
     SalatDebtEvent.deleteMany({ userId: uid }),
     KazaUnit.deleteMany({ userId: uid }),
     FastingLog.deleteMany({ userId: uid }),

@@ -11,6 +11,7 @@ import SalatLog, {
   MissedReason,
   JamKind,
 } from '../models/SalatLog.js';
+import { openDayFor, takeBackCredit } from './salatAuto.service.js';
 import * as salatDebtService from './salatDebt.service.js';
 import { getExcusedDaySet, getExcusedPrayersByDay, getPartialExcusedMap } from './cycle.service.js';
 import { inTransaction, runInTransactionRetryingDuplicates } from '../utils/transaction.js';
@@ -207,6 +208,12 @@ export async function updatePrayerStatus(
       entry.qasr = undefined;
       entry.jam = undefined;
     }
+
+    // Counts that auto-mark added go with the tag they were added for.
+    await takeBackCredit(userId, entry, {
+      tasbeeh: entry.tasbeeh === true,
+      ayatulKursi: entry.ayatulKursi === true,
+    });
 
     await log.save();
 
@@ -543,8 +550,8 @@ export async function getSalatAnalytics(
         } else if (loc === 'jamat') {
           jamaatCount++;
           perPrayer[pid].jamat++;
-        } else {
-          homeCount++;
+        } else if (loc || !entry?.auto) {
+          homeCount++; // an automatic mark without a place claims none
         }
         if (entry?.tasbeeh) {
           tasbeehCount++;
@@ -832,7 +839,7 @@ const BOUNCE_WINDOW_DAYS = 90;
  * day with missed prayers, as everywhere in the analytics.
  */
 export async function getBounceBack(userId: string, today?: string): Promise<BounceBack> {
-  const end = today ?? todayDateString();
+  const end = await openDayFor(userId, today ?? todayDateString());
   const since = shiftDateStr(end, -BOUNCE_WINDOW_DAYS);
   const [logs, excused] = await Promise.all([
     SalatLog.find({ userId, date: { $gte: since, $lte: end } })

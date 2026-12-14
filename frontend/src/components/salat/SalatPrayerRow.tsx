@@ -16,6 +16,9 @@ import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { isQasrPrayer, FARD_RAKAT, travelRakat } from '../../utils/musafir.js';
 import { STATUS_STYLE } from './salatParts.js';
 
+/** A full-width line under the row. */
+const NOTE = 'flex items-center gap-1.5 px-3 pb-2.5 -mt-0.5 text-xs';
+
 /** One prayer's main row: its name and badges, its times, and the Done / Kaza / Miss buttons. */
 export default function SalatPrayerRow({
   prayer,
@@ -35,6 +38,7 @@ export default function SalatPrayerRow({
   prayerStartTime,
   prayerEndTime,
   ishaFinalEndTime,
+  willMarkAt,
   handleStatus,
 }: {
   prayer: (typeof PRAYER_META)[number];
@@ -54,12 +58,15 @@ export default function SalatPrayerRow({
   prayerStartTime: string | null;
   prayerEndTime: string | null;
   ishaFinalEndTime: string | null;
+  /** "Auto-mark prayers" marks it then; null when it will not. */
+  willMarkAt: string | null;
   handleStatus: (prayer: PrayerId, status: PrayerStatus) => void;
 }) {
   const { t } = useTranslation();
   // WEB-04: a Miss the app counted by itself reads as what it is, and a past prayer nobody
   // marked (kaza debt not counted, or a day still open) says it is not logged.
   const autoMissed = status === 'missed' && entry?.auto === true;
+  const autoDone = status === 'completed' && entry?.auto === true;
   const notLogged = status === 'pending' && !isToday && !isFuture;
 
   return (
@@ -212,7 +219,7 @@ export default function SalatPrayerRow({
                 aria-pressed={status === b.s}
                 className={`hit-44 flex items-center gap-1 px-1.5 py-1.5 sm:px-2.5 rounded-control text-[11px] sm:text-xs font-bold border transition-colors ${
                   status === b.s
-                    ? autoMissed
+                    ? autoMissed || autoDone
                       ? `${b.on} border-dashed`
                       : b.on
                     : `bg-brand-deep border-brand-border text-white/60 hover:text-white ${b.hover}`
@@ -225,6 +232,37 @@ export default function SalatPrayerRow({
           </div>
         )}
       </div>
+      {/* "Auto-mark prayers": its own line, the name column is too narrow on a phone. */}
+      {autoDone && (
+        <p className={`${NOTE} text-brand-emerald`}>
+          <CheckIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          <span>
+            {[
+              t('autoMark.marked'),
+              entry.location &&
+                t(
+                  {
+                    home: 'salatTracker.locHome',
+                    mosque: 'salatTracker.locMosque',
+                    jamat: 'salatTracker.locJamat',
+                  }[entry.location]
+                ),
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+          </span>
+        </p>
+      )}
+      {willMarkAt && status === 'pending' && !isFuture && (
+        <p className={`${NOTE} text-brand-gold`}>
+          <ClockIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          <span>
+            {prayerId === 'isha'
+              ? t('autoMark.willMarkFajr', { time: willMarkAt })
+              : t('autoMark.willMark', { time: willMarkAt })}
+          </span>
+        </p>
+      )}
     </>
   );
 }

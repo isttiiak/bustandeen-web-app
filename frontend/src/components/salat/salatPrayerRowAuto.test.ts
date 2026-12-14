@@ -12,10 +12,17 @@ import type { PrayerStatus } from '../../hooks/useSalatLog.js';
 
 vi.mock('react-i18next', async (importOriginal) => ({
   ...(await importOriginal<typeof import('react-i18next')>()),
-  useTranslation: () => ({ t: (_k: string, fallback: string) => fallback }),
+  useTranslation: () => ({
+    t: (k: string, fallback?: unknown) => (typeof fallback === 'string' ? fallback : k),
+  }),
 }));
 
-const row = (status: PrayerStatus, entry: Record<string, unknown>, isToday = false) =>
+const row = (
+  status: PrayerStatus,
+  entry: Record<string, unknown>,
+  isToday = false,
+  willMarkAt: string | null = null
+) =>
   render(
     createElement(SalatPrayerRow, {
       prayer: PRAYER_META[0]!,
@@ -35,6 +42,7 @@ const row = (status: PrayerStatus, entry: Record<string, unknown>, isToday = fal
       prayerStartTime: null,
       prayerEndTime: null,
       ishaFinalEndTime: null,
+      willMarkAt,
       handleStatus: () => {},
     })
   );
@@ -64,5 +72,24 @@ describe('a prayer row on a past day', () => {
   it('today, unmarked: no label (the day is not over)', () => {
     row('pending', {}, true);
     expect(screen.queryByText('Not logged')).toBeNull();
+  });
+});
+
+describe('"Auto-mark prayers" on a row', () => {
+  it('a prayer the app marked Done says so, with its place only when there is one', () => {
+    row('completed', { auto: true }, true);
+    expect(screen.getByText('autoMark.marked')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Done/ }).className).toContain('border-dashed');
+    cleanup();
+    row('completed', { auto: true, location: 'mosque' }, true);
+    expect(screen.getByText('autoMark.marked · salatTracker.locMosque')).toBeTruthy();
+    cleanup();
+    row('completed', { location: 'mosque' }, true);
+    expect(screen.queryByText(/autoMark/)).toBeNull();
+  });
+
+  it('an open prayer says when it will be marked', () => {
+    row('pending', {}, true, '6:31 AM');
+    expect(screen.getByText('autoMark.willMark')).toBeTruthy();
   });
 });

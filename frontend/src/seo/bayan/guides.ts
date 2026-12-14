@@ -3,12 +3,22 @@
 // rulings: where fiqh matters, the guide points to the screen that shows the
 // rule with its source. Update a guide in the same change that changes the
 // feature it describes.
+//
+// EVERY new feature gets its own full guide here (owner, 2026-12-14): what it is, how to turn
+// it on, each choice, what happens in special cases, and common questions. It names the main
+// guide it belongs under in `parent` (prayer features under salat-and-kaza, fasting features
+// under fasting, and so on). See featureGuides.ts.
+
+import { FEATURE_GUIDES } from './featureGuides.js';
 
 export type BayanLang = 'en' | 'bn';
 
 interface GuideSection {
   heading: string;
   paragraphs: string[];
+  /** Points under the paragraphs; `steps` are numbered. */
+  list?: string[];
+  steps?: string[];
 }
 
 interface GuideText {
@@ -22,6 +32,8 @@ interface GuideText {
 
 export interface Guide {
   slug: string;
+  /** A feature guide: the slug of the main guide it is listed under. */
+  parent?: string;
   icon: GuideIcon;
   /** Where "Open ..." goes in the app. */
   appPath: string;
@@ -31,7 +43,8 @@ export interface Guide {
 
 export type GuideIcon = 'start' | 'salat' | 'moon' | 'beads' | 'book' | 'road' | 'leaf' | 'people';
 
-export const GUIDES: Guide[] = [
+/** The main guides, one per part of the app. */
+const MAIN_GUIDES: Guide[] = [
   {
     slug: 'getting-started',
     icon: 'start',
@@ -110,7 +123,7 @@ export const GUIDES: Guide[] = [
     slug: 'salat-and-kaza',
     icon: 'salat',
     appPath: '/salat',
-    updated: '2026-10-14',
+    updated: '2026-12-14',
     text: {
       en: {
         title: 'Salat and kaza',
@@ -121,6 +134,13 @@ export const GUIDES: Guide[] = [
             paragraphs: [
               'Each prayer card has three choices. Done means you prayed it on time. Kaza means you prayed it late; it still counts as prayed. Miss means it was not prayed.',
               'After Done, Details lets you note where you prayed (at home, in jamat, at the mosque). Tapping Tasbīḥ or Ayatul Kursi adds those counts to your zikr counter; you can turn that off in Salat settings.',
+            ],
+          },
+          {
+            heading: 'Auto-mark prayers',
+            paragraphs: [
+              'If you already pray all five, you can turn on Auto-mark prayers in Salat settings. Each prayer is then marked Done when its time ends, and Isha at Fajr. It can also note your usual place, and add your Tasbīḥ and Ayatul Kursi to the zikr counter; these are off until you turn them on.',
+              'Every few days (3, 5, 7 or your own number) the app asks if the marks are right. Until you answer, new prayers wait: they are neither Done nor Miss. Your own marks are always kept.',
             ],
           },
           {
@@ -143,7 +163,7 @@ export const GUIDES: Guide[] = [
           },
         ],
         note: {
-          after: 1,
+          after: 2,
           bold: 'Your day starts at Fajr.',
           text: ' ʿIshāʾ prayed at 1 AM still belongs to the day before. You can change this in Settings.',
         },
@@ -158,6 +178,13 @@ export const GUIDES: Guide[] = [
             paragraphs: [
               'প্রতিটি নামাযের কার্ডে তিনটি বিকল্প আছে। সম্পন্ন মানে সময়মতো পড়েছেন। কাযা মানে দেরিতে পড়েছেন; এটিও পড়া হিসেবেই গোনা হয়। ছুটে গেছে মানে পড়া হয়নি।',
               'সম্পন্ন করার পর বিস্তারিত থেকে কোথায় পড়েছেন লিখে রাখতে পারেন (বাসায়, জামাতে, মসজিদে)। তাসবীহ বা আয়াতুল কুরসিতে চাপ দিলে সেই গণনা আপনার যিকির কাউন্টারে যোগ হয়; নামাযের সেটিংসে এটি বন্ধ করা যায়।',
+            ],
+          },
+          {
+            heading: 'নামায নিজে থেকে চিহ্নিত করা',
+            paragraphs: [
+              'নিয়মিত পাঁচ ওয়াক্তই পড়লে নামাযের সেটিংসে "নামায নিজে থেকে চিহ্নিত করা" চালু করতে পারেন। তখন প্রতিটি নামাযের সময় শেষ হলে সেটি সম্পন্ন হিসেবে চিহ্নিত হয়, আর এশা চিহ্নিত হয় ফজরে। চাইলে নামাযের স্থানও লেখা হবে, আর তাসবীহ ও আয়াতুল কুরসি যিকির কাউন্টারে যোগ হবে; এগুলো আপনি চালু না করা পর্যন্ত বন্ধ থাকে।',
+              'কয়েক দিন পরপর (৩, ৫, ৭ বা আপনার পছন্দমতো) অ্যাপ জিজ্ঞেস করে চিহ্নগুলো ঠিক আছে কি না। উত্তর না দেওয়া পর্যন্ত নতুন নামায অপেক্ষায় থাকে: সম্পন্নও নয়, ছুটে যাওয়াও নয়। আপনার নিজের দেওয়া চিহ্ন সবসময় থাকে।',
             ],
           },
           {
@@ -180,7 +207,7 @@ export const GUIDES: Guide[] = [
           },
         ],
         note: {
-          after: 1,
+          after: 2,
           bold: 'আপনার দিন শুরু হয় ফজরে।',
           text: ' রাত ১টায় পড়া এশা আগের দিনেরই থাকে। সেটিংসে এটি বদলাতে পারেন।',
         },
@@ -571,3 +598,6 @@ export const GUIDES: Guide[] = [
     },
   },
 ];
+
+/** Every guide: the main ones, then the features listed under them. */
+export const GUIDES: Guide[] = [...MAIN_GUIDES, ...FEATURE_GUIDES];
