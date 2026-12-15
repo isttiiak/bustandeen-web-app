@@ -2,6 +2,21 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.208.2 - The server refuses a fast on a ḥarām day - 2026-12-15
+
+Native app task P7-02. Owner, 2026-12-06: "ḥarām is ḥarām", a day that is ḥarām to fast is blocked, on the server too and not only in the page. Owner, 2026-12-15: only when the person's own Hijri date makes the day ḥarām, never because of a moon-sighting forecast.
+
+### Changed
+
+- **`PUT /api/fasting/log` takes `hijriDay`** (optional: `{ year, month, day, certain }`), the person's own Hijri date of the fast's day as their settings give it (core `resolveHijriDay`, with `certain` from core 0.12.0). On 1 Shawwāl, 10 Dhul Ḥijjah and 11 to 13 Dhul Ḥijjah with `certain: true` the server answers 400 with `code: 'fast_day_haram'` and saves nothing, whatever the status or category. A forecast day is accepted: with Ramaḍān 1448 announced a day late in Bangladesh and no Shawwāl record yet, 10 March 2027 is a forecast 1 Shawwāl but may be the 30th fast. A request without `hijriDay` (older website tabs and app builds) is not checked, and `PUT /api/fasting/tarawih` never is. The server never computes a Hijri date: it does not know the person's offset or country. `backend/src/utils/fastingDay.ts` copies core's `haramFast` (the backend cannot import core); a test replays core's golden vectors against it.
+- `validate()` copies any of the codes a client translates itself (`client_day_mismatch`, `fast_day_haram`) to the top of a 400.
+- **The website sends `hijriDay`** with every logged fast, worked out at the tap so a queued fast keeps the day the person saw (`utils/fastingHijriDay.ts`), and says why when the server refuses one ("Fasting is not allowed on this day", en + bn) instead of "Could not save".
+- **`/references`**: the entries for Bukhārī 1991 and Muslim 1141 say that Bustandeen declares those days ḥarām to fast and blocks logging a fast on them.
+
+### Tests
+
+- `fastingHaramGuard.e2e.test.js`: each ḥarām day refused when certain (every status), the forecast 10 March 2027 accepted as a Ramaḍān fast, no `hijriDay` not checked, 30 Shaʿbān, ʿArafah and 14 Dhul Ḥijjah accepted, a malformed date refused without the code, tarawih never refused. `fastingHaramDay.unit.test.js`: the server copy gives core's ḥarām id for every recorded Hijri day. `fastingHijriDay.test.ts`: the date sent in each 1448 case.
+
 ## v5.208.1 - Fasting rules move to the shared rules - 2026-12-15
 
 ### Changed (code only)

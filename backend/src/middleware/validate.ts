@@ -1,6 +1,10 @@
 import { Request, Response, NextFunction } from 'express';
 import { ZodSchema, ZodError } from 'zod';
 import { CLIENT_DAY_CODE } from '../validation/clientDay.js';
+import { FAST_DAY_HARAM_CODE } from '../validation/fasting.schemas.js';
+
+/** Refusals a client answers with its own translated message, by this code (not by English text). */
+const CLIENT_CODES: readonly string[] = [CLIENT_DAY_CODE, FAST_DAY_HARAM_CODE];
 
 export const validate =
   (schema: ZodSchema) =>
@@ -13,15 +17,15 @@ export const validate =
 
     if (!result.success) {
       const issues = (result.error as ZodError).issues;
-      // A wrong device clock is the one 400 the user can fix themselves; the
-      // app shows its own translated message for this code (audit P0-3).
-      const wrongDeviceDate = issues.some(
-        (e) => (e as { params?: { code?: string } }).params?.code === CLIENT_DAY_CODE
-      );
+      // A wrong device clock (audit P0-3) or a fast on a ḥarām day (P7-02): the
+      // app shows its own translated message for these codes.
+      const code = issues
+        .map((e) => (e as { params?: { code?: string } }).params?.code)
+        .find((c): c is string => !!c && CLIENT_CODES.includes(c));
       res.status(400).json({
         ok: false,
         error: 'Validation failed',
-        ...(wrongDeviceDate ? { code: CLIENT_DAY_CODE } : {}),
+        ...(code ? { code } : {}),
         details: issues.map((e) => ({
           path: e.path.join('.'),
           message: e.message,

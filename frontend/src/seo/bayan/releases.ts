@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.208.2',
+    date: '2026-12-15',
+    text: {
+      en: {
+        title: 'No fast on a day it is not allowed',
+        fixed: [
+          'A fast can no longer be saved for Eid al-Fiṭr, Eid al-Aḍḥā or the three days after it, even from an old page or an offline save. If your country has not yet announced the moon, the day is not blocked, so a 30th fast of Ramaḍān is never refused. The References page now says where Bustandeen blocks these days.',
+        ],
+      },
+      bn: {
+        title: 'যে দিনে রোজা রাখা নিষিদ্ধ, সেদিন রোজা নয়',
+        fixed: [
+          'ঈদুল ফিতর, ঈদুল আযহা ও তার পরের তিন দিনের জন্য এখন আর রোজা সংরক্ষণ করা যাবে না, পুরনো পাতা বা অফলাইন থেকেও না। আপনার দেশ এখনও চাঁদ দেখার ঘোষণা না দিলে দিনটি আটকানো হয় না, তাই রমজানের ৩০তম রোজা কখনও বাদ পড়বে না। রেফারেন্স পাতায় এখন লেখা আছে বুস্তানদীন কোথায় এই দিনগুলো আটকায়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.208.1',
     date: '2026-12-15',
     text: {
