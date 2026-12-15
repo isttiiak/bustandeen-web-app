@@ -2,6 +2,17 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.208.1 - Fasting rules move to the shared rules - 2026-12-15
+
+### Changed (code only)
+
+- Which fasting day a day is (ḥarām, Ramaḍān, recommended, disliked), the Ramadan window and the special-day rule moved from `frontend/src/utils/fastingRules.ts`, `ramadan.ts` and `specialDayRules.ts` to `packages/core` (0.12.0, `fasting.ts` and `specialDays.ts`), every answer unchanged. Core decides by ids; the Fasting page's titles, details and references stay in `fastingRules.ts`, and `getRamadanWindow` keeps its `?preview=live` dev flag. `specialDayRules.ts` re-exports core, so no import path changed. Native app task P7-01: the app and the coming server check read the same rule.
+- New in core: the Hijri date says whether it is `certain` (the person's own offset, or a day the country's announced records fix) or a forecast (Umm al-Qura alone, or a shift carried forward). With Ramaḍān 1448 announced a day late in Bangladesh and no Shawwāl record yet, 10 March 2027 is forecast as 1 Shawwāl though it may be the 30th fast; the server will refuse a fast as ḥarām only on a certain day (owner, 2026-12-15). Nothing on the website reads it yet.
+
+### Tests
+
+- Every answer of v5.208.0 is recorded from before the move as golden vectors in `packages/core/fixtures/fasting.json` (the native app replays them on Hermes): the fasting day and the special days for every Hijri month and day on every weekday and with no Hijri date, and the Ramadan window every day from 15 Dec 2026 to 15 Apr 2027 with Umm al-Qura alone, a late record carried forward, Ramaḍān announced late without and with a Shawwāl record, and the user's -1; plus `certain` for 1 Feb to 15 Mar 2027. The website (`fasting.recorded.test.ts`) and core both replay them; core adds the exact 1448 cases.
+
 ## v5.208.0 - Three ways to read the Quran, notes on āyāt, recitation speed - 2026-12-15
 
 Owner, 2026-12-15: reading āyah by āyah with a button does not suit those who want to scroll, or who read fast. The reader gets three views of the same reading. Prototype: `docs/design/quran-scroll-reading.html`.

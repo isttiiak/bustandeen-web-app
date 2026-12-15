@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getDayRuling } from './fastingRules.js';
+import { resolveHijriDay } from '@bustandeen/core';
 import { getRamadanWindow } from './ramadan.js';
 import { specialDayIds } from './specialDayRules.js';
 import {
@@ -20,6 +21,8 @@ import { MemoryStorage } from '../test/memoryStorage.js';
 //   ramadan: getRamadanWindow at noon on every day from 15 Dec 2026 to 15 Apr 2027 (no saved place, a phone in
 //     Asia/Dhaka), for each Hijri setting. [fast date, active, today's number, first date, days, days until, year]
 //     The window's days are consecutive dates numbered from 1, odd when the number is odd, last ten from 21.
+//   certain (new in core 0.12.0, not on the website before): resolveHijriDay for every day from 1 Feb to 15 Mar 2027
+//     in each case, with whether the day is known or forecast. [day, hijriYear, hijriMonth, hijriDay, certain]
 // Records are fixtures, not real committee decisions (the first has the shape of Bangladesh's Jumada al-Ula 1448).
 const FILE = new URL('../../../packages/core/fixtures/fasting.json', import.meta.url);
 
@@ -143,6 +146,15 @@ function record() {
     return { ...c, rows };
   });
 
+  const certain = CASES.map((c) => {
+    const rows: unknown[] = [];
+    for (let day = '2027-02-01'; day <= '2027-03-15'; day = nextDay(day)) {
+      const s = resolveHijriDay({ ...c, day });
+      rows.push([day, s.hijri.year, s.hijri.month, s.hijri.day, s.certain]);
+    }
+    return { name: c.name, rows };
+  });
+
   return {
     about:
       'Golden vectors for the fasting day, the special days and the Ramadan window (@bustandeen/core fasting.ts and ' +
@@ -150,11 +162,13 @@ function record() {
       '(0 = Sunday), level, haram id, recommended ids, caution ids] from fastingDay; null Hijri = unknown. special: ' +
       '[hijriMonth, hijriDay, weekday, ids] from specialDayIds. ramadan: rows = [fast date, active, day number, first ' +
       "date, number of days, days until, Hijri year] from ramadanWindow with each case's Hijri inputs. Records are " +
-      'fixtures, not real committee decisions.',
+      'fixtures, not real committee decisions. certain (core 0.12.0): rows = [day, hijriYear, hijriMonth, hijriDay, ' +
+      "certain] from resolveHijriDay with each ramadan case's inputs (same order).",
     zone: 'Asia/Dhaka',
     day,
     special,
     ramadan,
+    certain,
   };
 }
 

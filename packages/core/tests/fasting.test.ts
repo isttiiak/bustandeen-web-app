@@ -22,6 +22,7 @@ interface Fixture {
   day: DayRow[];
   special: SpecialRow[];
   ramadan: (Inputs & { rows: RamadanRow[] })[];
+  certain: { name: string; rows: [string, number, number, number, boolean][] }[];
 }
 const fixture = JSON.parse(
   readFileSync(new URL('../fixtures/fasting.json', import.meta.url), 'utf8')
@@ -72,6 +73,28 @@ describe('the fasting day, special days and Ramadan window, as recorded on the w
         ).toEqual(recorded);
       }
     }
+  });
+});
+
+describe('known or forecast (core 0.12.0)', () => {
+  it('gives every recorded answer', () => {
+    expect(fixture.certain.map((c) => c.name)).toEqual(fixture.ramadan.map((c) => c.name));
+    fixture.certain.forEach((c, i) => {
+      const inputs = fixture.ramadan[i]!;
+      for (const [day, ...recorded] of c.rows) {
+        const s = resolveHijriDay({ ...inputs, day });
+        expect([s.hijri.year, s.hijri.month, s.hijri.day, s.certain], `${c.name} ${day}`).toEqual(
+          recorded
+        );
+      }
+    });
+  });
+
+  it('the own offset is known; Umm al-Qura alone and a carried shift are forecasts', () => {
+    const base = { userOffset: 0, country: 'BD', records: [], day: '2027-03-10' };
+    expect(resolveHijriDay({ ...base, manual: true, userOffset: -1 }).certain).toBe(true);
+    expect(resolveHijriDay({ ...base, manual: false }).certain).toBe(false);
+    expect(resolveHijriDay({ ...base, manual: false, country: null }).certain).toBe(false);
   });
 });
 
@@ -130,8 +153,16 @@ describe('the fasting day: exact cases', () => {
       resolveHijriDay({ manual: false, userOffset: 0, country: 'BD', records, day }).hijri;
     // Umm al-Qura's Ramaḍān 1448 has 29 days: 1 Ramaḍān 8 Feb, 1 Shawwāl 9 Mar.
     expect(fastingDay(at([], '2027-03-09'), 2).haram).toBe('eid_fitr');
-    // Ramaḍān began a day late: with no Shawwāl record yet, 10 Mar is forecast as Eid.
+    // Ramaḍān began a day late: with no Shawwāl record yet, 10 Mar is forecast as Eid, so it is not certain.
     expect(fastingDay(at([late], '2027-03-10'), 3).haram).toBe('eid_fitr');
+    const forecast = resolveHijriDay({
+      manual: false,
+      userOffset: 0,
+      country: 'BD',
+      records: [late],
+      day: '2027-03-10',
+    });
+    expect(forecast.certain).toBe(false);
     // Announced: 10 Mar is the 30th fast.
     expect(at([late, shawwal], '2027-03-10')).toEqual({ year: 1448, month: 9, day: 30 });
     expect(fastingDay(at([late, shawwal], '2027-03-10'), 3).level).toBe('ramadan');
