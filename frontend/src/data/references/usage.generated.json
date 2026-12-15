@@ -851,7 +851,8 @@
       }
     ],
     "files": [
-      "frontend/src/utils/fastingRules.ts"
+      "frontend/src/utils/fastingRules.ts",
+      "packages/core/src/fasting.ts"
     ]
   },
   "bukhari:1991": {
@@ -873,7 +874,8 @@
     ],
     "files": [
       "frontend/src/utils/fastingRules.ts",
-      "frontend/src/utils/specialDayRules.ts"
+      "packages/core/src/fasting.ts",
+      "packages/core/src/specialDays.ts"
     ]
   },
   "bukhari:2017": {
@@ -2383,7 +2385,8 @@
     ],
     "files": [
       "frontend/src/utils/fastingRules.ts",
-      "frontend/src/utils/specialDayRules.ts"
+      "packages/core/src/fasting.ts",
+      "packages/core/src/specialDays.ts"
     ]
   },
   "muslim:1159": {
@@ -4571,7 +4574,8 @@
       }
     ],
     "files": [
-      "frontend/src/utils/fastingRules.ts"
+      "frontend/src/utils/fastingRules.ts",
+      "packages/core/src/fasting.ts"
     ]
   },
   "tirmidhi:744": {
@@ -4586,7 +4590,8 @@
     ],
     "files": [
       "frontend/src/pages/FastingTracker.tsx",
-      "frontend/src/utils/fastingRules.ts"
+      "frontend/src/utils/fastingRules.ts",
+      "packages/core/src/fasting.ts"
     ]
   },
   "tirmidhi:747": {

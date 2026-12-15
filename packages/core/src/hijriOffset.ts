@@ -41,6 +41,13 @@ export interface HijriDaySource {
   offset: number;
   source: 'manual' | 'country' | 'none';
   record?: MoonSightingRecord;
+  /**
+   * Known rather than forecast (core 0.12.0): true for the person's own offset, and for a day the country's
+   * announced records fix (inside an announced month, or the days an announced record moves before it). False for
+   * Umm al-Qura alone and for a shift carried forward from an older record, which the next announcement can still
+   * change: a 30th of Ramaḍān can then show as 1 Shawwāl. A fast is refused as ḥarām only on a certain day.
+   */
+  certain: boolean;
 }
 
 /** Everything the Hijri date depends on besides the day: the user's choice
@@ -183,9 +190,9 @@ export function resolveHijriDay(input: HijriInputs & { day: string }): HijriDayS
   const { day } = input;
   if (input.manual) {
     const offset = clampOffset(input.userOffset);
-    return { hijri: ummAlQura(addDays(day, offset)), offset, source: 'manual' };
+    return { hijri: ummAlQura(addDays(day, offset)), offset, source: 'manual', certain: true };
   }
-  const none: HijriDaySource = { hijri: ummAlQura(day), offset: 0, source: 'none' };
+  const none: HijriDaySource = { hijri: ummAlQura(day), offset: 0, source: 'none', certain: false };
   if (!input.country) return none;
 
   const mine = input.records
@@ -211,6 +218,7 @@ export function resolveHijriDay(input: HijriInputs & { day: string }): HijriDayS
         offset,
         source: 'country',
         record: prev,
+        certain: true,
       };
     }
   }
@@ -225,6 +233,7 @@ export function resolveHijriDay(input: HijriInputs & { day: string }): HijriDayS
         offset: step.shift,
         source: 'country',
         record: next,
+        certain: true,
       };
     }
     const offset = recordShift(next)!;
@@ -234,6 +243,7 @@ export function resolveHijriDay(input: HijriInputs & { day: string }): HijriDayS
         offset,
         source: 'country',
         record: next,
+        certain: false,
       };
     }
   }
@@ -244,6 +254,7 @@ export function resolveHijriDay(input: HijriInputs & { day: string }): HijriDayS
       offset,
       source: 'country',
       record: prev,
+      certain: false,
     };
   }
   return none;

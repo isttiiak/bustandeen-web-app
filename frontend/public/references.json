@@ -3143,7 +3143,8 @@
       ],
       "codeNotes": 0,
       "files": [
-        "frontend/src/utils/fastingRules.ts"
+        "frontend/src/utils/fastingRules.ts",
+        "packages/core/src/fasting.ts"
       ],
       "apiCheck": "2026-12-02"
     },
@@ -3176,7 +3177,8 @@
       "codeNotes": 0,
       "files": [
         "frontend/src/utils/fastingRules.ts",
-        "frontend/src/utils/specialDayRules.ts"
+        "packages/core/src/fasting.ts",
+        "packages/core/src/specialDays.ts"
       ],
       "apiCheck": "2026-12-02"
     },
@@ -5253,7 +5255,8 @@
       "codeNotes": 0,
       "files": [
         "frontend/src/utils/fastingRules.ts",
-        "frontend/src/utils/specialDayRules.ts"
+        "packages/core/src/fasting.ts",
+        "packages/core/src/specialDays.ts"
       ],
       "apiCheck": "2026-12-02"
     },
@@ -6141,7 +6144,8 @@
       ],
       "codeNotes": 0,
       "files": [
-        "frontend/src/utils/fastingRules.ts"
+        "frontend/src/utils/fastingRules.ts",
+        "packages/core/src/fasting.ts"
       ],
       "apiCheck": "2026-12-02"
     },
@@ -6165,7 +6169,8 @@
       "codeNotes": 0,
       "files": [
         "frontend/src/pages/FastingTracker.tsx",
-        "frontend/src/utils/fastingRules.ts"
+        "frontend/src/utils/fastingRules.ts",
+        "packages/core/src/fasting.ts"
       ],
       "apiCheck": "2026-12-02"
     },

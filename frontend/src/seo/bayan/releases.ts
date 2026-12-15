@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.208.1',
+    date: '2026-12-15',
+    text: {
+      en: {
+        title: 'The fasting rules join the shared rules',
+        added: [
+          'Which days are forbidden, recommended or disliked to fast, and when Ramadan begins and ends, now sit in the shared home for the website and the coming phone app, so both will show the same. Everything on the Fasting and Ramadan pages is the same as before.',
+        ],
+      },
+      bn: {
+        title: 'রোজার নিয়ম এক জায়গায়',
+        added: [
+          'কোন দিন রোজা রাখা নিষিদ্ধ, উত্তম বা অপছন্দনীয়, আর রমজান কবে শুরু ও শেষ হয়, এই নিয়মগুলো এখন ওয়েবসাইট ও আসন্ন মোবাইল অ্যাপের জন্য একই জায়গায় রাখা হয়েছে, তাই দুটোতেই একই দেখাবে। রোজা ও রমজানের পাতায় সবকিছু আগের মতোই আছে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.208.0',
     date: '2026-12-15',
     text: {
