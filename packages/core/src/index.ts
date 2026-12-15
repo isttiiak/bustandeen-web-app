@@ -110,6 +110,17 @@ export type {
   DayTimelinePrayerId,
 } from './dayTimeline.js';
 export { calcQiblaBearing } from './qibla.js';
+export { fastingDay, haramFast, ramadanWindow } from './fasting.js';
+export type {
+  FastCautionId,
+  FastingDay,
+  HaramFastId,
+  RamadanDay,
+  RamadanWindow,
+  RecommendedFastId,
+} from './fasting.js';
+export { NIGHT_SPECIAL_DAYS, RECURRING_SPECIAL_DAYS, specialDayIds } from './specialDays.js';
+export type { SpecialDayId } from './specialDays.js';
 export {
   addDaysYmd,
   deviceYmd,

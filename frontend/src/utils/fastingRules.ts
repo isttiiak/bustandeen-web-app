@@ -3,6 +3,7 @@
 // The hijri date used everywhere is the ADJUSTED one (user's ±1 day moon-sighting
 // setting from Settings) via getHijriDate().
 
+import { fastingDay, type HaramFastId } from '@bustandeen/core';
 import { getHijriDate, formatHijriDate } from './islamicCalendar.js';
 import i18n from '../i18n.js';
 
@@ -436,96 +437,60 @@ export interface DayRuling {
 
 const dislikedById = Object.fromEntries(DISLIKED_INFO.map((d) => [d.id, d]));
 
+/** The page text of a ḥarām day: title by the day, detail and sources from PROHIBITED_INFO. */
+function haramRuling(id: HaramFastId, day: number): HaramRuling {
+  if (id === 'eid_fitr') {
+    return {
+      id,
+      title: i18n.t('fastingRules.haram.eidFitrTitle', 'Today is Eid al-Fiṭr — fasting is ḥarām'),
+      detail: PROHIBITED_INFO[0]!.detail,
+      refs: PROHIBITED_INFO[0]!.refs,
+    };
+  }
+  if (id === 'eid_adha') {
+    return {
+      id,
+      title: i18n.t('fastingRules.haram.eidAdhaTitle', 'Today is Eid al-Aḍḥā — fasting is ḥarām'),
+      detail: PROHIBITED_INFO[1]!.detail,
+      refs: PROHIBITED_INFO[1]!.refs,
+    };
+  }
+  return {
+    id,
+    title: i18n.t('fastingRules.haram.tashriqTitle', {
+      day,
+      defaultValue: `Today is a day of Tashrīq (${day} Dhul Ḥijjah) — fasting is prohibited`,
+    }),
+    detail: PROHIBITED_INFO[2]!.detail,
+    refs: PROHIBITED_INFO[2]!.refs,
+  };
+}
+
+/** Which fasting day `date` is, with the Fasting page's text. The decision is core's `fastingDay`
+ *  (@bustandeen/core fasting.ts, shared with the native app and the server check); the titles, details and
+ *  references are the website's own. */
 export function getDayRuling(
   date: Date,
   hijriOverride?: import('./islamicCalendar.js').HijriDate | null
 ): DayRuling {
   const h = hijriOverride !== undefined ? hijriOverride : getHijriDate(date);
-  const weekday = date.getDay(); // 0=Sun … 5=Fri, 6=Sat
-  const recommended: VoluntaryMeta[] = [];
-  const cautions: DayCaution[] = [];
   const hijriLabel = h ? formatHijriDate(h) : null;
-
-  if (h) {
-    // ── Ramadan: dedicated tracker (future) — no ordinary logging ──────────
-    if (h.month === 9) {
-      return { level: 'ramadan', recommended: [], cautions: [], hijriLabel };
-    }
-
-    // ── Prohibited days ─────────────────────────────────────────────────────
-    if (h.month === 10 && h.day === 1) {
-      return {
-        level: 'haram',
-        recommended: [],
-        cautions: [],
-        hijriLabel,
-        haram: {
-          id: 'eid_fitr',
-          title: i18n.t(
-            'fastingRules.haram.eidFitrTitle',
-            'Today is Eid al-Fiṭr — fasting is ḥarām'
-          ),
-          detail: PROHIBITED_INFO[0]!.detail,
-          refs: PROHIBITED_INFO[0]!.refs,
-        },
-      };
-    }
-    if (h.month === 12 && h.day === 10) {
-      return {
-        level: 'haram',
-        recommended: [],
-        cautions: [],
-        hijriLabel,
-        haram: {
-          id: 'eid_adha',
-          title: i18n.t(
-            'fastingRules.haram.eidAdhaTitle',
-            'Today is Eid al-Aḍḥā — fasting is ḥarām'
-          ),
-          detail: PROHIBITED_INFO[1]!.detail,
-          refs: PROHIBITED_INFO[1]!.refs,
-        },
-      };
-    }
-    if (h.month === 12 && h.day >= 11 && h.day <= 13) {
-      return {
-        level: 'haram',
-        recommended: [],
-        cautions: [],
-        hijriLabel,
-        haram: {
-          id: 'tashriq',
-          title: i18n.t('fastingRules.haram.tashriqTitle', {
-            day: h.day,
-            defaultValue: `Today is a day of Tashrīq (${h.day} Dhul Ḥijjah) — fasting is prohibited`,
-          }),
-          detail: PROHIBITED_INFO[2]!.detail,
-          refs: PROHIBITED_INFO[2]!.refs,
-        },
-      };
-    }
-
-    // ── Recommended days (most specific first) ──────────────────────────────
-    if (h.month === 12 && h.day === 9) recommended.push(VOLUNTARY_BY_ID['arafah']!);
-    if (h.month === 1 && (h.day === 9 || h.day === 10))
-      recommended.push(VOLUNTARY_BY_ID['ashura']!);
-    if (h.day >= 13 && h.day <= 15) recommended.push(VOLUNTARY_BY_ID['ayyam_bid']!);
-    if (h.month === 12 && h.day >= 1 && h.day <= 8)
-      recommended.push(VOLUNTARY_BY_ID['dhul_hijjah']!);
-    if (h.month === 10 && h.day >= 2) recommended.push(VOLUNTARY_BY_ID['shawwal_six']!);
-    if (h.month === 1 && h.day !== 9 && h.day !== 10)
-      recommended.push(VOLUNTARY_BY_ID['muharram']!);
-    if (h.month === 8 && h.day <= 15) recommended.push(VOLUNTARY_BY_ID['shaban']!);
-
-    // ── Day of doubt: 30 Sha'bān ────────────────────────────────────────────
-    if (h.month === 8 && h.day === 30) {
-      cautions.push({ id: 'day_of_doubt', info: dislikedById['day_of_doubt']! });
-    }
+  const day = fastingDay(h, date.getDay());
+  if (day.level === 'ramadan')
+    return { level: 'ramadan', recommended: [], cautions: [], hijriLabel };
+  if (day.level === 'haram' && day.haram && h) {
+    return {
+      level: 'haram',
+      recommended: [],
+      cautions: [],
+      hijriLabel,
+      haram: haramRuling(day.haram, h.day),
+    };
   }
-
-  if (weekday === 1 || weekday === 4) recommended.push(VOLUNTARY_BY_ID['mon_thu']!);
-  if (weekday === 5) cautions.push({ id: 'friday_alone', info: dislikedById['friday_alone']! });
-  if (weekday === 6) cautions.push({ id: 'saturday_alone', info: dislikedById['saturday_alone']! });
-
-  return { level: 'normal', recommended, cautions, hijriLabel };
+  return {
+    level: 'normal',
+    recommended: day.recommended.map((id) => VOLUNTARY_BY_ID[id]!),
+    cautions: day.cautions.map((id) => ({ id, info: dislikedById[id]! })),
+    hijriLabel,
+  };
 }
