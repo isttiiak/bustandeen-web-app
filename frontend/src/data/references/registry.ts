@@ -1139,7 +1139,8 @@ export const REFERENCES: ReferenceEntry[] = [
     citation: 'Ṣaḥīḥ al-Bukhārī 1991',
     url: 'https://sunnah.com/bukhari:1991',
     grade: 'Ṣaḥīḥ',
-    purpose: 'Fasting & calendar: fasting on the two Eids is forbidden.',
+    purpose:
+      'Fasting & calendar: fasting on the two Eids is forbidden. Bustandeen declares 1 Shawwāl and 10 Dhul Ḥijjah ḥarām to fast and blocks logging a fast on them (the server refuses it when your own Hijri date for the day is certain).',
     desk: 'verified',
     deskNote:
       'sunnah.com API check: the API keeps this under a merged or lettered number; read there, it matches.',
@@ -1871,7 +1872,8 @@ export const REFERENCES: ReferenceEntry[] = [
     citation: 'Ṣaḥīḥ Muslim 1141',
     url: 'https://sunnah.com/muslim:1141',
     grade: 'Ṣaḥīḥ',
-    purpose: 'Fasting & calendar: the days of Tashrīq are for eating, drinking and remembrance.',
+    purpose:
+      'Fasting & calendar: the days of Tashrīq are for eating, drinking and remembrance. Bustandeen declares 11 to 13 Dhul Ḥijjah ḥarām to fast and blocks logging a fast on them (the server refuses it when your own Hijri date for the day is certain).',
     desk: 'corrected',
     deskNote:
       'sunnah.com API check: the fasting page linked 1141a; "remembrance of Allah" is in 1141b, which it now links.',

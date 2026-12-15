@@ -650,6 +650,7 @@
     "toast": {
       "offline": "You're offline. Your fast is saved here and will sync when you're back online.",
       "saveFail": "Could not save your fast. Check your connection and try again.",
+      "haramDay": "Fasting is not allowed on this day (Eid or the days of Tashrīq), so it was not saved.",
       "tarawihFail": "Could not save tarawih. Please try again.",
       "clearFail": "Could not remove the log. Please try again.",
       "profileFail": "Could not update settings. Please try again.",

@@ -6,6 +6,7 @@ import { OfflineQueuedError, sendOrQueue } from '../utils/syncOutbox.js';
 import { useAuthStore } from '../store/useAuthStore.js';
 import type { FastingCategory, FastingStatus, VoluntaryKind } from '../utils/fastingRules.js';
 import { fastDate } from '@bustandeen/core';
+import { hijriDayOf, isHaramDayRefusal } from '../utils/fastingHijriDay.js';
 
 export interface FastingLog {
   _id: string;
@@ -116,7 +117,7 @@ export function useUpsertFastingLog() {
         tracker: 'fasting',
         method: 'put',
         url: '/api/fasting/log',
-        body: { ...vars },
+        body: { ...vars, hijriDay: hijriDayOf(vars.date) },
         key: `fasting:log:${vars.date}`,
         coalesce: 'replace',
       });
@@ -144,10 +145,15 @@ export function useUpsertFastingLog() {
       // Roll back AND tell the user — a silent revert looks like a broken button
       if (ctx) qc.setQueryData(ctx.key, ctx.previous);
       toast.error(
-        i18n.t(
-          'fasting.toast.saveFail',
-          'Could not save your fast. Check your connection and try again.'
-        ),
+        isHaramDayRefusal(e)
+          ? i18n.t(
+              'fasting.toast.haramDay',
+              'Fasting is not allowed on this day (Eid or the days of Tashrīq), so it was not saved.'
+            )
+          : i18n.t(
+              'fasting.toast.saveFail',
+              'Could not save your fast. Check your connection and try again.'
+            ),
         { id: 'fasting-save' }
       );
     },

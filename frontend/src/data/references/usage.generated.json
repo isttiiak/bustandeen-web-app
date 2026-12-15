@@ -873,6 +873,7 @@
       }
     ],
     "files": [
+      "backend/src/utils/fastingDay.ts",
       "frontend/src/utils/fastingRules.ts",
       "packages/core/src/fasting.ts",
       "packages/core/src/specialDays.ts"
@@ -2384,6 +2385,7 @@
       }
     ],
     "files": [
+      "backend/src/utils/fastingDay.ts",
       "frontend/src/utils/fastingRules.ts",
       "packages/core/src/fasting.ts",
       "packages/core/src/specialDays.ts"
