@@ -16,6 +16,7 @@ Owner, 2026-12-23 (D42): the person's own Hijri adjustment goes up to two days e
 ### Fixed
 
 - Restoring a backup with an adjustment of two days passed the import's own check but not the model's limit.
+- The backend's `domutils` is held at 4.1.2 or later (`overrides`), for six high advisories that fail CI's audit. It comes through `mailparser`, whose newest release still pulls in 3.x. The Admin mailbox never calls the affected functions, and a mail parses the same before and after.
 
 ### Tests
 
