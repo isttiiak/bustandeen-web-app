@@ -4,13 +4,17 @@ import { useTranslation } from 'react-i18next';
 import { KeyIcon } from '@heroicons/react/24/outline';
 import { PasswordField } from '../auth/authParts.js';
 import { BTN_PRIMARY, BTN_SECONDARY } from '../bustanStyles.js';
-import { useChangeAdminPassword } from '../../hooks/useAdminAuth.js';
+import { useChangeAdminPassword, useEndOtherAdminSessions } from '../../hooks/useAdminAuth.js';
+import { ADMIN_AUTH_MESSAGES, adminAuthProblem } from '../../utils/adminAuthProblem.js';
 import { ADMIN_PASSWORD_MIN, passwordProblem } from '../../utils/adminPassword.js';
 
 /** Change your own admin password (any admin). Other sign-ins end. */
 export default function AdminPasswordDialog({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation();
   const change = useChangeAdminPassword();
+  const endOthers = useEndOtherAdminSessions();
+  const othersEnded = change.data?.othersEnded || endOthers.isSuccess;
+  const failure = change.isError ? adminAuthProblem(change.error) : null;
   const [current, setCurrent] = useState('');
   const [next, setNext] = useState('');
   const [repeat, setRepeat] = useState('');
@@ -50,12 +54,38 @@ export default function AdminPasswordDialog({ onClose }: { onClose: () => void }
         </div>
         {change.isSuccess ? (
           <>
-            <p role="status" className="text-brand-emerald text-sm">
-              {t(
-                'adminPassword.done',
-                'Password changed. Any other device signed in to the panel with this account has to sign in again.'
-              )}
-            </p>
+            {othersEnded ? (
+              <p role="status" className="text-brand-emerald text-sm">
+                {t(
+                  'adminPassword.done',
+                  'Password changed. Any other device signed in to the panel with this account has to sign in again.'
+                )}
+              </p>
+            ) : (
+              <>
+                <p role="alert" className="text-white/80 text-sm">
+                  {t(
+                    'adminPassword.othersNotEnded',
+                    'Password changed, and the new one works now. Your other sign-ins could not be ended, so another device may still be signed in.'
+                  )}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => endOthers.mutate()}
+                  disabled={endOthers.isPending}
+                  className={`${BTN_SECONDARY} w-full justify-center`}
+                >
+                  {endOthers.isPending
+                    ? '…'
+                    : t('adminPassword.endOthers', 'Try again to end them')}
+                </button>
+                {endOthers.isError && (
+                  <p role="alert" className="text-red-400 text-xs">
+                    {t('adminPassword.endOthersFailed', 'That did not work. Please try again.')}
+                  </p>
+                )}
+              </>
+            )}
             <button
               type="button"
               onClick={onClose}
@@ -92,12 +122,14 @@ export default function AdminPasswordDialog({ onClose }: { onClose: () => void }
                 {messages[problem]}
               </p>
             )}
-            {change.isError && (
+            {failure && (
               <p role="alert" className="text-red-400 text-xs">
-                {t(
-                  'adminPassword.failed',
-                  'That did not work. Check your current password and try again.'
-                )}
+                {failure === 'wrong'
+                  ? t(
+                      'adminPassword.failed',
+                      'Your current password is not right. Your password was not changed.'
+                    )
+                  : ADMIN_AUTH_MESSAGES[failure]}
               </p>
             )}
             <div className="flex gap-2">

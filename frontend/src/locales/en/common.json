@@ -91,7 +91,7 @@
     }
   },
   "adminNotices": {
-    "sessionEnded": "Your admin session ended. Please sign in again."
+    "unavailable": "The server could not be reached. You are still signed in, so please try again in a moment."
   },
   "adminSadaqah": {
     "seoTitle": "Sadaqah Admin",

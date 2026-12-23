@@ -7,6 +7,7 @@ import { adminAuth } from '../../adminFirebase.js';
 import { useAdminReauthStore } from '../../store/useAdminReauthStore.js';
 import { PasswordField } from '../auth/authParts.js';
 import { BTN_PRIMARY, BTN_SECONDARY } from '../bustanStyles.js';
+import { ADMIN_AUTH_MESSAGES, adminAuthProblem } from '../../utils/adminAuthProblem.js';
 
 /**
  * Password prompt for an irreversible admin action (see useAdminReauthStore).
@@ -39,8 +40,13 @@ export default function AdminReauthDialog() {
       await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, password));
       await user.getIdToken(true);
       close(true);
-    } catch {
-      setError(t('adminReauth.wrong', 'That password did not work. Try again.'));
+    } catch (err) {
+      const problem = adminAuthProblem(err);
+      setError(
+        problem === 'wrong'
+          ? t('adminReauth.wrong', 'That password did not work. Try again.')
+          : ADMIN_AUTH_MESSAGES[problem]
+      );
     } finally {
       setBusy(false);
     }

@@ -1,8 +1,8 @@
 import { useState, useEffect, FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { onAuthStateChanged, signOut } from 'firebase/auth';
-import axios from 'axios';
-import { ShieldCheckIcon } from '@heroicons/react/24/outline';
+import { onAuthStateChanged } from 'firebase/auth';
+import { useQueryClient } from '@tanstack/react-query';
+import { ExclamationTriangleIcon, ShieldCheckIcon } from '@heroicons/react/24/outline';
 import AnimatedBackground from './AnimatedBackground.js';
 import {
   AuthCard,
@@ -12,13 +12,16 @@ import {
   INPUT,
   LABEL,
   PasswordField,
+  TEXT_ACTION,
 } from './auth/authParts.js';
 import { BTN_PRIMARY } from './bustanStyles.js';
 import { adminAuth } from '../adminFirebase.js';
-import { API_BASE } from '../lib/api.js';
-import { useAdminStore, AdminRole, AnsarDomain } from '../store/useAdminStore.js';
-import { useAdminLogin } from '../hooks/useAdminAuth.js';
-import { clearAdminMfaProof, getAdminMfaProof } from '../lib/adminMfa.js';
+import { confirmAdminSession } from '../lib/adminSession.js';
+import { forgetAdminOnSignOut } from '../lib/adminForget.js';
+import { useAdminStore } from '../store/useAdminStore.js';
+import { useAdminLogin, useAdminLogout } from '../hooks/useAdminAuth.js';
+import { clearAdminMfaProof } from '../lib/adminMfa.js';
+import { ADMIN_AUTH_MESSAGES, adminAuthProblem } from '../utils/adminAuthProblem.js';
 import AdminMfaStep from './admin/AdminMfaStep.js';
 
 /**
@@ -34,54 +37,33 @@ export default function AdminGate({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation();
   const status = useAdminStore((s) => s.status);
   const mfaStep = useAdminStore((s) => s.mfaStep);
-  const setSession = useAdminStore((s) => s.setSession);
-  const setSignedOut = useAdminStore((s) => s.setSignedOut);
+  const signOutReason = useAdminStore((s) => s.signOutReason);
+  const queryClient = useQueryClient();
   const [form, setForm] = useState({ email: '', password: '' });
-  const [rejectedError, setRejectedError] = useState<string | null>(null);
   const login = useAdminLogin();
 
-  useEffect(() => {
-    const unsub = onAuthStateChanged(adminAuth, async (user) => {
-      if (!user) {
-        clearAdminMfaProof();
-        setSignedOut();
-        return;
-      }
-      try {
-        const idToken = await user.getIdToken();
-        const proof = getAdminMfaProof();
-        const res = await axios.get<{
-          email: string;
-          role: AdminRole;
-          ansarDomain: AnsarDomain | null;
-          mfa?: 'ok' | 'verify' | 'enroll';
-        }>(`${API_BASE}/api/admin/auth/session`, {
-          headers: { 'X-Admin-Token': idToken, ...(proof ? { 'X-Admin-MFA': proof } : {}) },
-        });
-        setRejectedError(null);
-        // The second factor (T1.4): 'verify' / 'enroll' show AdminMfaStep.
-        const mfa = res.data.mfa ?? 'ok';
-        if (mfa !== 'ok') clearAdminMfaProof();
-        setSession(res.data.email, res.data.role, res.data.ansarDomain ?? null, mfa);
-      } catch (err) {
-        const code = axios.isAxiosError(err)
-          ? (err.response?.data as { error?: string } | undefined)?.error
-          : undefined;
-        setRejectedError(
-          code === 'admin_session_expired'
-            ? t(
-                'adminGate.sessionExpired',
-                'Your admin session ended (12 hours after sign-in). Please sign in again.'
-              )
-            : t('adminGate.notRegistered', 'This account is not registered as a Bustandeen admin.')
-        );
-        clearAdminMfaProof();
-        await signOut(adminAuth);
-      }
-    });
-    return unsub;
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- subscribe once on mount only; t/setSession/setSignedOut are stable
-  }, []);
+  // Before the auth listener below, so it already watches the first change.
+  useEffect(() => forgetAdminOnSignOut(queryClient), [queryClient]);
+
+  useEffect(
+    () =>
+      onAuthStateChanged(adminAuth, (user) => {
+        const store = useAdminStore.getState();
+        if (!user) {
+          clearAdminMfaProof();
+          // Already signed out: keep the reason the form shows.
+          if (store.status !== 'signedOut') store.setSignedOut();
+          return;
+        }
+        // Another admin signed in from another tab: hide this one's page.
+        if (store.email && store.email.toLowerCase() !== user.email?.toLowerCase()) {
+          clearAdminMfaProof();
+          store.setChecking();
+        }
+        void confirmAdminSession(user);
+      }),
+    []
+  );
 
   if (status === 'checking') {
     return (
@@ -92,6 +74,8 @@ export default function AdminGate({ children }: { children: React.ReactNode }) {
       </AnimatedBackground>
     );
   }
+
+  if (status === 'unavailable') return <AdminUnavailable />;
 
   if (status === 'mfa' && mfaStep) {
     return <AdminMfaStep step={mfaStep} />;
@@ -107,9 +91,32 @@ export default function AdminGate({ children }: { children: React.ReactNode }) {
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (!form.email || !form.password) return;
-    setRejectedError(null);
-    login.mutate(form, { onError: () => setForm((f) => ({ ...f, password: '' })) });
+    login.mutate(form, {
+      onSuccess: () => setForm({ email: '', password: '' }),
+      // Offline or a rate limit: what was typed may well be right, so keep it.
+      onError: (err) => {
+        if (adminAuthProblem(err) === 'wrong') setForm((f) => ({ ...f, password: '' }));
+      },
+    });
   };
+
+  const errorText = (): string | null => {
+    if (login.isPending) return null;
+    if (login.isError) {
+      const problem = adminAuthProblem(login.error);
+      return problem === 'wrong'
+        ? t('adminGate.incorrect', 'Incorrect email or password. Try again.')
+        : ADMIN_AUTH_MESSAGES[problem];
+    }
+    if (signOutReason === 'ended') {
+      return t('adminGate.sessionExpired', 'Your admin session ended. Please sign in again.');
+    }
+    if (signOutReason === 'notRegistered') {
+      return t('adminGate.notRegistered', 'This account is not registered as a Bustandeen admin.');
+    }
+    return null;
+  };
+  const error = errorText();
 
   return (
     <AuthShell>
@@ -144,11 +151,7 @@ export default function AdminGate({ children }: { children: React.ReactNode }) {
               onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))}
             />
           </div>
-          {(login.isError || rejectedError) && (
-            <ErrorNote>
-              {rejectedError ?? t('adminGate.incorrect', 'Incorrect email or password. Try again.')}
-            </ErrorNote>
-          )}
+          {error && <ErrorNote>{error}</ErrorNote>}
           <button
             type="submit"
             disabled={login.isPending || !form.email || !form.password}
@@ -161,6 +164,68 @@ export default function AdminGate({ children }: { children: React.ReactNode }) {
             )}
           </button>
         </form>
+      </AuthCard>
+    </AuthShell>
+  );
+}
+
+/** Signed in to Firebase, but the server could not say whether this is an
+ *  admin. The sign-in is kept: Retry asks again without the password. */
+function AdminUnavailable() {
+  const { t } = useTranslation();
+  const reason = useAdminStore((s) => s.unavailableReason);
+  const logout = useAdminLogout();
+  const [busy, setBusy] = useState(false);
+
+  const retry = async () => {
+    const user = adminAuth.currentUser;
+    if (!user) {
+      useAdminStore.getState().setSignedOut('ended');
+      return;
+    }
+    setBusy(true);
+    await confirmAdminSession(user);
+    setBusy(false);
+  };
+
+  return (
+    <AuthShell>
+      <AuthHero
+        icon={<ExclamationTriangleIcon className="w-7 h-7" aria-hidden="true" />}
+        title={
+          reason === 'tooMany'
+            ? t('adminGate.tooManyTitle', 'Too many tries')
+            : t('adminGate.unavailableTitle', 'Could not reach the server')
+        }
+        subtitle={
+          <span role="status">
+            {reason === 'tooMany'
+              ? t(
+                  'adminGate.tooManyBody',
+                  'You are still signed in. Please wait a few minutes, then try again.'
+                )
+              : t(
+                  'adminGate.unavailableBody',
+                  'You are still signed in. Check your connection and try again in a moment.'
+                )}
+          </span>
+        }
+      />
+      <AuthCard>
+        <button type="button" onClick={retry} disabled={busy} className={`${BTN_PRIMARY} w-full`}>
+          {busy ? (
+            <span className="loading loading-spinner loading-sm" aria-label="Checking" />
+          ) : (
+            t('adminGate.retry', 'Try again')
+          )}
+        </button>
+        <button
+          type="button"
+          onClick={() => logout.mutate()}
+          className={`${TEXT_ACTION} mt-2 w-full min-h-[44px]`}
+        >
+          {t('adminGate.signOut', 'Sign out')}
+        </button>
       </AuthCard>
     </AuthShell>
   );
