@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.209.2',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Behind the scenes: a steadier team sign-in',
+        fixed: [
+          'Signing in to the tools our team uses to answer your messages and requests is now more reliable. Nothing changes for you in the app, and your data is not affected.',
+        ],
+      },
+      bn: {
+        title: 'পর্দার আড়ালে: দলের সাইন ইন আরও নির্ভরযোগ্য',
+        fixed: [
+          'আপনার বার্তা ও অনুরোধের উত্তর দিতে আমাদের দল যে টুল ব্যবহার করে, তাতে সাইন ইন করা এখন আরও নির্ভরযোগ্য। অ্যাপে আপনার জন্য কিছুই বদলায়নি, আপনার তথ্যেও কোনো প্রভাব পড়ে না।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.209.1',
     date: '2026-12-23',
     text: {

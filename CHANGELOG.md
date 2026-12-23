@@ -2,6 +2,28 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.209.2 - Signing in to the admin panel works every time - 2026-12-24
+
+First part of the admin panel audit of 2026-12-24 (items B1 to B4 and B10 to B13).
+
+### Fixed
+
+- **Signing in again after a refused session** did nothing until the page was reloaded. The panel kept the old Firebase sign-in, and Firebase does not announce the same admin twice. It now signs out of Firebase too, and checks the session right after the password.
+- **An outage no longer signs an admin out.** The server answered 401 for any error; when the database or Firebase cannot be reached it now answers 503 `admin_unavailable`. The panel says "Could not reach the server", or "Too many tries" for a rate limit, and offers another try without the password. "Not registered as a Bustandeen admin" is only said when that is the reason. A request whose token cannot be refreshed offline fails instead of ending the session.
+- **The sign-in limit** (20 in 15 minutes per IP) counted every page load. It now counts refused checks only. Confirmed sessions and "password changed" have their own limits per admin.
+- **The sign-in form, the password prompt and the password dialog** name the problem (wrong password, no connection, too many attempts, account switched off) instead of always blaming the password. What was typed is kept unless it was wrong.
+- **Changing the password**: when only ending the other sign-ins fails, the dialog says the password was changed and offers to try that step again.
+- **The next admin in the same tab** saw the previous admin's loaded data, and could have confirmed their waiting delete. Both are dropped the moment an admin leaves, also when another admin signs in from another tab.
+
+### Changed
+
+- A sign-in ended by a password reset is now reported as ended, not as an account that is not an admin.
+
+### Tests
+
+- `adminSessionOutage.e2e.test.js`: a failing database, Firebase's error codes, and what the limit counts. `adminSession.test.ts` and `api.adminReauth.test.ts`: each answer, trying again, late answers, and forgetting the previous admin.
+- `e2e/admin-sign-in.spec.ts`: the signed-in panel in a browser for the first time, with Firebase and the API answered by `e2e/adminMock.ts`.
+
 ## v5.209.1 - An intended fast on a Rayhanah day is not counted on its own - 2026-12-23
 
 Found while building the native app's Fasting page (P7-07). Owner, 2026-12-23: fix it on the website too.
