@@ -2,6 +2,19 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.208.3 - "1 day" until Ramadan, not "1 days" - 2026-12-23
+
+Found while building the native app's Fasting page (P7-05). Owner, 2026-12-23: fix it in both places.
+
+### Fixed
+
+- The make-up reminder on the Fasting page and on Rayhanah, and the Ramadan countdown, said "1 days" on the last day before Ramadan. The day count is now a plural key (`fasting.untilRamadan`), and the countdown has `ramadan.dayAway`.
+- The two Bangla reminders now spell the month রমজান, as most of the site does.
+
+### Tests
+
+- `untilRamadan.test.ts`: both reminders for 1 and 2 days, in English and Bangla.
+
 ## v5.208.2 - The server refuses a fast on a ḥarām day - 2026-12-15
 
 Native app task P7-02. Owner, 2026-12-06: "ḥarām is ḥarām", a day that is ḥarām to fast is blocked, on the server too and not only in the page. Owner, 2026-12-15: only when the person's own Hijri date makes the day ḥarām, never because of a moon-sighting forecast.
