@@ -1,4 +1,4 @@
-import Donation from '../models/Donation.js';
+import Donation, { donorEmailIs } from '../models/Donation.js';
 import User from '../models/User.js';
 import { sendMail } from './email.service.js';
 import { toSimpleHtml } from './sadaqahEmail.templates.js';
@@ -92,17 +92,16 @@ const APPRECIATION_SUBJECT = 'JazakAllahu khayran from Bustandeen';
 export const getDonorEmailDraft = async (
   email: string
 ): Promise<{ subject: string; body: string }> => {
-  const normalized = email.trim().toLowerCase();
-  const donations = await Donation.find({ email: normalized, status: 'verified' }).sort({
+  const donations = await Donation.find({ ...donorEmailIs(email), status: 'verified' }).sort({
     transactionDate: -1,
   });
   if (donations.length === 0) throw httpError(404, 'No verified donations found for this email');
 
   const totalAmount = donations.reduce((sum, d) => sum + d.amount, 0);
   const named = donations.find((d) => !d.isAnonymous && d.donorName);
-  const name = named?.donorName ?? 'there';
+  const greeting = named ? `Assalamu Alaikum ${named.donorName},` : 'Assalamu Alaikum,';
 
-  const body = `Assalamu Alaikum ${name},
+  const body = `${greeting}
 
 JazakAllahu khayran for your generous support of Bustandeen. Your contributions so far total ${totalAmount.toLocaleString()} BDT across ${donations.length} donation${donations.length > 1 ? 's' : ''}, and we are truly grateful. May Allah accept it from you and make it a continuous source of reward, long after the day you gave it.
 
@@ -113,17 +112,22 @@ ${SIGN_OFF}`;
   return { subject: APPRECIATION_SUBJECT, body };
 };
 
+/** Throws when the email did not go out: sending is all this action does, so the
+ *  admin must not be told it worked (same rule as sendComposedEmail). */
 export const sendDonorEmail = async (
   email: string,
   subject: string,
   body: string
 ): Promise<void> => {
   if (!subject?.trim() || !body?.trim()) throw httpError(400, 'Subject and body are required');
-  await sendMail({
+  const messageId = await sendMail({
     to: email.trim(),
     subject,
     text: body,
     html: toSimpleHtml(body),
     from: 'sadaqah',
   });
+  if (!messageId) {
+    throw httpError(502, 'Send failed. Check System & ops health for the logged error.');
+  }
 };

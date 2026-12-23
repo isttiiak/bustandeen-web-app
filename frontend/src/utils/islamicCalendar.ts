@@ -368,9 +368,10 @@ export const SPECIAL_DAYS: SpecialDayInfo[] = [
     arabicName: 'يَوْم عَرَفَة',
     color: '#c9a96e',
     type: 'annual',
-    shortDesc: '9th Dhul Ḥijjah: the best day of the year. Fasting expiates two years of sins.',
+    shortDesc:
+      '9th Dhul Ḥijjah: the day Allah frees the most servants from the Fire. Fasting expiates two years of sins.',
     significance:
-      'The Day of Arafah is the best day in the whole year. On this day, millions of pilgrims stand on the plain of Arafah in the greatest act of worship. For those not on Ḥajj, the Prophet ﷺ strongly recommended fasting: it expiates the sins of the previous year and the coming year. Allah descends and boasts to His angels about the people of Arafah. This is also the day Islam was perfected.',
+      'There is no day on which Allah frees more servants from the Fire than the Day of Arafah. On this day, millions of pilgrims stand on the plain of Arafah in the greatest act of worship. For those not on Ḥajj, the Prophet ﷺ strongly recommended fasting: it expiates the sins of the previous year and the coming year. Allah descends and boasts to His angels about the people of Arafah. This is also the day Islam was perfected.',
     todos: [
       {
         action: 'Fast the Day of Arafah (9th Dhul Ḥijjah)',
@@ -398,6 +399,11 @@ export const SPECIAL_DAYS: SpecialDayInfo[] = [
         text: '"Today I have perfected your religion for you..." · Quran 5:3',
         url: 'https://quran.com/5/3',
         grade: 'Quran',
+      },
+      {
+        text: 'On no day does Allah free more servants from the Fire than on the Day of Arafah · Ṣaḥīḥ Muslim 1348',
+        url: 'https://sunnah.com/muslim:1348',
+        grade: 'Ṣaḥīḥ',
       },
     ],
   },

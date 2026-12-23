@@ -36,6 +36,7 @@ const PRIVATE_PREFIXES = [
   '/cycle',
   '/connect',
   '/sadaqah/donate',
+  '/sadaqah/history',
   '/sadaqah/thank-you',
   '/sadaqah/verify',
   '/admin',

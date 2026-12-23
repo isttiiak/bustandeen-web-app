@@ -56,56 +56,61 @@ export const isUnverifiedPasswordAccount = (decoded: {
   decoded.email_verified !== true &&
   decoded.firebase?.sign_in_provider === 'password';
 
+type AuthResult = { user: Request['user'] } | { status: number; error: string };
+
+/** Who a request's Bearer token belongs to, or why it cannot be accepted. */
+const authenticate = async (req: Request, allowUnverified: boolean): Promise<AuthResult> => {
+  try {
+    const authHeader = req.headers.authorization ?? '';
+    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : null;
+    if (!token) return { status: 401, error: 'Missing Bearer token' };
+
+    if (isFirebaseInitialized()) {
+      const decoded = await verifyFirebaseToken(token);
+      if (!allowUnverified && isUnverifiedPasswordAccount(decoded)) {
+        return { status: 403, error: 'email_not_verified' };
+      }
+      if (await isUserDisabled(decoded.uid)) return { status: 403, error: 'account_disabled' };
+      return { user: { ...(decoded as Record<string, unknown>), uid: decoded.uid } };
+    }
+
+    // Dev bypass: only in non-production environments
+    if (devAuthBypassAllowed()) {
+      const payload = decodeUnverifiedJwt(token);
+      // The unverified token is the request's own text: its uid must be a plain,
+      // non-empty string. An object such as {"$ne": null} would otherwise reach every
+      // query as a MongoDB operator (CodeQL js/sql-injection, triage 2026-11-28).
+      const uid = payload?.['uid'];
+      if (typeof uid !== 'string' || !uid) return { status: 401, error: 'Invalid token' };
+      if (await isUserDisabled(uid)) return { status: 403, error: 'account_disabled' };
+      // uid last, so nothing else in the token can replace it.
+      return { user: { ...payload, uid } };
+    }
+
+    return { status: 500, error: 'Auth not configured' };
+  } catch {
+    return { status: 401, error: 'Unauthorized' };
+  }
+};
+
 const makeRequireAuth =
   (allowUnverified: boolean) =>
   async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-    try {
-      const authHeader = req.headers.authorization ?? '';
-      const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : null;
-      if (!token) {
-        res.status(401).json({ ok: false, error: 'Missing Bearer token' });
-        return;
-      }
-
-      if (isFirebaseInitialized()) {
-        const decoded = await verifyFirebaseToken(token);
-        if (!allowUnverified && isUnverifiedPasswordAccount(decoded)) {
-          res.status(403).json({ ok: false, error: 'email_not_verified' });
-          return;
-        }
-        if (await isUserDisabled(decoded.uid)) {
-          res.status(403).json({ ok: false, error: 'account_disabled' });
-          return;
-        }
-        req.user = { ...(decoded as Record<string, unknown>), uid: decoded.uid };
-        return next();
-      }
-
-      // Dev bypass: only in non-production environments
-      if (devAuthBypassAllowed()) {
-        const payload = decodeUnverifiedJwt(token);
-        // The unverified token is the request's own text: its uid must be a plain,
-        // non-empty string. An object such as {"$ne": null} would otherwise reach every
-        // query as a MongoDB operator (CodeQL js/sql-injection, triage 2026-11-28).
-        const uid = payload?.['uid'];
-        if (typeof uid !== 'string' || !uid) {
-          res.status(401).json({ ok: false, error: 'Invalid token' });
-          return;
-        }
-        if (await isUserDisabled(uid)) {
-          res.status(403).json({ ok: false, error: 'account_disabled' });
-          return;
-        }
-        // uid last, so nothing else in the token can replace it.
-        req.user = { ...payload, uid };
-        return next();
-      }
-
-      res.status(500).json({ ok: false, error: 'Auth not configured' });
-    } catch {
-      res.status(401).json({ ok: false, error: 'Unauthorized' });
+    const result = await authenticate(req, allowUnverified);
+    if ('error' in result) {
+      res.status(result.status).json({ ok: false, error: result.error });
+      return;
     }
+    req.user = result.user;
+    next();
   };
+
+/** For a public route that offers a signed-in person something extra: the uid,
+ *  or null. It never refuses the request, so it must never guard anything. */
+export const signedInUid = async (req: Request): Promise<string | null> => {
+  const result = await authenticate(req, false);
+  return 'user' in result ? result.user.uid : null;
+};
 
 /** Every protected route: a signed-in user with a confirmed email. */
 export const requireAuth = makeRequireAuth(false);

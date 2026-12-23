@@ -54,6 +54,7 @@ const QuranBookmarks = lazy(() => import('./pages/QuranBookmarks.js'));
 const QuranHifz = lazy(() => import('./pages/QuranHifz.js'));
 const Sadaqah = lazy(() => import('./pages/Sadaqah.js'));
 const SadaqahDonate = lazy(() => import('./pages/SadaqahDonate.js'));
+const SadaqahHistory = lazy(() => import('./pages/SadaqahHistory.js'));
 const SadaqahThankYou = lazy(() => import('./pages/SadaqahThankYou.js'));
 const SadaqahVerify = lazy(() => import('./pages/SadaqahVerify.js'));
 
@@ -290,6 +291,14 @@ export default function AppRoutes({ revision }: { revision: number }) {
       <Route path="/sadaqah" element={<Sadaqah />} />
       <Route path="/sadaqah/donate" element={<SadaqahDonate />} />
       <Route path="/sadaqah/thank-you" element={<SadaqahThankYou />} />
+      <Route
+        path="/sadaqah/history"
+        element={
+          <Protected>
+            <SadaqahHistory />
+          </Protected>
+        }
+      />
       <Route path="/sadaqah/verify/:id" element={<SadaqahVerify />} />
       {/* The admin panel is its own site (admin.html, admin.bustandeen.com). */}
       <Route path="/admin/*" element={<AdminRedirect />} />

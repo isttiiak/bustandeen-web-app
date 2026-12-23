@@ -52,7 +52,13 @@ export function QuarterlyPublisher() {
       return;
     publish.mutate(
       { quarter, notes: notes.trim() || undefined },
-      { onSuccess: () => setPreviewData(null) }
+      {
+        onSuccess: () => {
+          setPreviewData(null);
+          // These notes belong to the quarter just published, not to the next one.
+          setNotes('');
+        },
+      }
     );
   };
 

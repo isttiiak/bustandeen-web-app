@@ -165,6 +165,14 @@ export const sadaqahVerifyLimiter = makeLimit(
   'shared'
 );
 
+/** A donor's own receipts: 30 per hour per UID - each one draws a PDF. */
+export const ownReceiptLimiter = makeUidLimit(
+  60 * 60 * 1000,
+  30,
+  { ok: false, error: 'Too many receipts. Try again in an hour.' },
+  'ownReceipt'
+);
+
 /** Feedback/contact submissions: own limiter, same shape as
  *  sadaqahSubmitLimiter — a shared instance would conflate two unrelated
  *  quotas (a donor rate-limited on donations shouldn't also be blocked from

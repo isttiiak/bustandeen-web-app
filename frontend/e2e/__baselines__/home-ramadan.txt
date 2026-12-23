@@ -179,9 +179,9 @@
            <path d="<97:b115fe97>">
           <div class="min-w-0 flex-1">
            <h2 class="font-display text-brand-gold font-semibold text-base">
-            "It's Ramadan: the most generous month"
+            "It's Ramadan: a month of giving"
            <p class="text-white/70 text-xs mt-1.5 leading-relaxed">
-            "The Prophet ﷺ was already the most generous of people, and became even more generous every night of Ramadan."
+            "The Prophet ﷺ was the most generous of people, and he was at his most generous in Ramadan."
            <p class="text-[11px] text-white/60 mt-2">
             ""Allah's Messenger ﷺ was the most generous of all the people, and he used to reach the peak in generosity in the month of Ramaḍān." · Ṣaḥīḥ al-Bukhārī 6"
             "·"
