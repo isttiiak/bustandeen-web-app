@@ -106,12 +106,16 @@ export default function AdminComposeEmail() {
   const [mode, setMode] = useState<Mode>('inbox');
   const [selected, setSelected] = useState<AdminFeedbackMessage | null>(null);
   const [customForm, setCustomForm] = useState({ to: '', subject: '', body: '' });
-  const [threadBody, setThreadBody] = useState('');
+  // One draft per message, so a reply written for one person can never be
+  // sitting in the box when another is opened.
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const threadBody = selected ? (drafts[selected._id] ?? '') : '';
   const [reviewing, setReviewing] = useState(false);
   const [sentOk, setSentOk] = useState(false);
 
   const switchMode = (m: Mode) => {
     setMode(m);
+    send.reset();
     setSelected(null);
     setReviewing(false);
     setSentOk(false);
@@ -147,7 +151,7 @@ export default function AdminComposeEmail() {
           setReviewing(false);
           setSentOk(true);
           setSelected(null);
-          setThreadBody('');
+          setDrafts(({ [selected._id]: _sent, ...rest }) => rest);
         },
       }
     );
@@ -213,6 +217,7 @@ export default function AdminComposeEmail() {
           <InboxPicker
             onPick={(m) => {
               setSelected(m);
+              send.reset();
               setSentOk(false);
             }}
           />
@@ -250,7 +255,7 @@ export default function AdminComposeEmail() {
               </label>
               <textarea
                 value={threadBody}
-                onChange={(e) => setThreadBody(e.target.value)}
+                onChange={(e) => setDrafts((d) => ({ ...d, [selected._id]: e.target.value }))}
                 rows={8}
                 placeholder={t('adminFeedback.replyPlaceholder', 'Your reply…')}
                 aria-label={t('adminFeedback.replyPlaceholder', 'Your reply…')}

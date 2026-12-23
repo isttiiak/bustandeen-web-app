@@ -73,7 +73,7 @@ export const welcomeBackfillSendHandler = async (
       action: 'user.welcomeBackfill',
       targetType: 'User',
       targetId: 'batch',
-      metadata: { sent: result.sent, remaining: result.remaining },
+      metadata: { sent: result.sent, failed: result.failed, remaining: result.remaining },
     });
     res.json({ ok: true, ...result });
   } catch (err) {

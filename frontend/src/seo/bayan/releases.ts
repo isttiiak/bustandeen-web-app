@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.209.3',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Behind the scenes: more reliable emails from our team',
+        fixed: [
+          'When an email from our team could not be sent, we were not always told. Now we see it at once and can send it again. An update email that stops halfway can also be finished.',
+        ],
+      },
+      bn: {
+        title: 'পর্দার আড়ালে: আমাদের দলের ইমেইল আরও নির্ভরযোগ্য',
+        fixed: [
+          'আমাদের দলের কোনো ইমেইল পাঠানো না গেলে আগে তা সবসময় জানা যেত না। এখন সঙ্গে সঙ্গে জানা যায় এবং আবার পাঠানো যায়। আপডেটের ইমেইল মাঝপথে থেমে গেলে বাকিদেরও পাঠানো যায়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.209.2',
     date: '2026-12-24',
     text: {

@@ -3,6 +3,7 @@ import UpdateEmailCampaign, {
   IUpdateEmailCampaign,
   IUpdateEmailRecipient,
   NotSetMode,
+  UPDATE_EMAIL_MAX,
   UpdateEmailAudience,
 } from '../models/UpdateEmailCampaign.js';
 import { sendMail } from './email.service.js';
@@ -59,6 +60,8 @@ export interface AudienceSummary {
   notSetUsers: Array<{ uid: string; email: string; name: string }>;
   notSetListTruncated: boolean;
   trailer: string;
+  /** The longest message that can be sent, closing lines included. */
+  maxLength: number;
   sender: string;
 }
 
@@ -76,6 +79,7 @@ export async function getAudienceSummary(): Promise<AudienceSummary> {
       .map((u) => ({ uid: u.uid, email: u.email, name: u.name })),
     notSetListTruncated: unset.length > NOT_SET_LIST_CAP,
     trailer: SIGN_OFF,
+    maxLength: UPDATE_EMAIL_MAX,
     sender: 'ansar@bustandeen.com',
   };
 }
@@ -123,6 +127,13 @@ export async function createCampaign(
   input: CampaignInput,
   createdBy: string
 ): Promise<IUpdateEmailCampaign> {
+  const body = withTrailer(input.body);
+  if (body.length > UPDATE_EMAIL_MAX) {
+    throw httpError(
+      400,
+      `The message is ${body.length - UPDATE_EMAIL_MAX} characters too long (the closing lines count too).`
+    );
+  }
   const users = await loadAudienceUsers();
   const custom = normaliseEmails(input.customEmails ?? []);
   if (custom.length > 0) {
@@ -131,7 +142,7 @@ export async function createCampaign(
     const byEmail = new Map(users.map((u) => [u.email.toLowerCase(), u]));
     return UpdateEmailCampaign.create({
       subject: input.subject,
-      body: withTrailer(input.body),
+      body,
       audience: 'custom',
       createdBy,
       recipients: custom.map((email) => ({
@@ -153,7 +164,7 @@ export async function createCampaign(
   }
   return UpdateEmailCampaign.create({
     subject: input.subject,
-    body: withTrailer(input.body),
+    body,
     audience: input.audience,
     notSetMode: input.notSetMode,
     createdBy,
@@ -221,9 +232,11 @@ export async function sendNextChunk(
 
     for (let i = 0; i < batch.length; i += SEND_CONCURRENCY) {
       await Promise.all(batch.slice(i, i + SEND_CONCURRENCY).map(sendOne));
+      // Saved after every group: if this request dies, resuming can repeat at
+      // most the group in progress, not the whole chunk.
+      await campaign.save();
     }
   } finally {
-    campaign.markModified('recipients');
     campaign.sendingUntil = null;
     await campaign.save();
   }

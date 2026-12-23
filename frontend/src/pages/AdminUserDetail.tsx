@@ -1,3 +1,4 @@
+import axios from 'axios';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
@@ -34,6 +35,19 @@ function Field({ label, value }: { label: string; value: React.ReactNode }) {
       <p className="text-white/80 text-[11px] uppercase tracking-wide">{label}</p>
       <p className="text-white text-sm font-bold mt-0.5">{value}</p>
     </div>
+  );
+}
+
+/** Under a Send button: the email did not go out. The text stays in the form. */
+function SendError({ error }: { error: unknown }) {
+  if (!error) return null;
+  const message = axios.isAxiosError(error)
+    ? (error.response?.data as { error?: string } | undefined)?.error
+    : undefined;
+  return (
+    <p role="alert" className="text-red-400 text-xs">
+      {message ?? 'The email was not sent. Please try again.'}
+    </p>
   );
 }
 
@@ -274,6 +288,7 @@ export default function AdminUserDetail() {
                     </div>
                   </div>
                 )}
+                <SendError error={sendWelcome.error} />
                 {sendWelcome.isSuccess && (
                   <p className="text-brand-emerald text-xs">
                     {t('adminUserDetail.resendSent', 'Sent.')}
@@ -356,6 +371,7 @@ export default function AdminUserDetail() {
                     </div>
                   </div>
                 )}
+                <SendError error={sendReengagement.error} />
                 {sendReengagement.isSuccess && (
                   <p className="text-brand-emerald text-xs">
                     {t('adminUserDetail.resendSent', 'Sent.')}
@@ -412,6 +428,7 @@ export default function AdminUserDetail() {
                     </div>
                   </div>
                 )}
+                <SendError error={sendCustomEmail.error} />
                 {sendCustomEmail.isSuccess && (
                   <p className="text-brand-emerald text-xs">
                     {t('adminUserDetail.resendSent', 'Sent.')}

@@ -3,7 +3,7 @@ import { sendWelcomeEmail } from './welcomeEmail.service.js';
 import { welcomeEmail } from './welcomeEmail.templates.js';
 import { deleteAccount } from './user.service.js';
 import { WELCOME_BACKFILL_MAX } from '../validation/adminUsers.schemas.js';
-import { sendMail } from './email.service.js';
+import { sendMail, type SendMailOptions } from './email.service.js';
 import {
   excludeAdminUids,
   getAdminTagsByUid,
@@ -173,6 +173,14 @@ export const getWelcomeDraft = async (uid: string): Promise<{ subject: string; b
   return { subject, body: text };
 };
 
+/** sendMail never throws and answers null when nothing went out. The admin
+ *  pressed Send, so a failure must reach them, before anything is stamped or
+ *  logged as sent. */
+const sendOrThrow = async (opts: SendMailOptions): Promise<void> => {
+  if (await sendMail(opts)) return;
+  throw httpError(502, 'The email was not sent. Check System & ops health, then try again.');
+};
+
 export const sendWelcomeEmailEdited = async (
   uid: string,
   subject: string,
@@ -182,7 +190,7 @@ export const sendWelcomeEmailEdited = async (
   const user = await User.findOne({ uid }).select('uid email');
   if (!user) throw httpError(404, 'User not found');
   if (!user.email) throw httpError(400, 'User has no email on file');
-  await sendMail({
+  await sendOrThrow({
     to: user.email,
     subject,
     text: body,
@@ -205,7 +213,7 @@ export const sendCustomEmail = async (
   const user = await User.findOne({ uid }).select('uid email');
   if (!user) throw httpError(404, 'User not found');
   if (!user.email) throw httpError(400, 'User has no email on file');
-  await sendMail({
+  await sendOrThrow({
     to: user.email,
     subject,
     text: body,
@@ -280,7 +288,13 @@ export const sendReengagementEmail = async (
   const user = await User.findOne({ uid }).select('uid email');
   if (!user) throw httpError(404, 'User not found');
   if (!user.email) throw httpError(400, 'User has no email on file');
-  await sendMail({ to: user.email, subject, text: body, html: toSimpleHtml(body), from: 'ansar' });
+  await sendOrThrow({
+    to: user.email,
+    subject,
+    text: body,
+    html: toSimpleHtml(body),
+    from: 'ansar',
+  });
   await User.updateOne(
     { uid },
     { $set: { reengagementEmailSentAt: new Date() }, $inc: { reengagementEmailCount: 1 } }
@@ -309,18 +323,19 @@ export const deleteUserByAdmin = async (uid: string): Promise<void> => {
  */
 export const sendWelcomeBackfill = async (
   limit = WELCOME_BACKFILL_MAX
-): Promise<{ sent: number; remaining: number }> => {
+): Promise<{ sent: number; failed: number; remaining: number }> => {
   const users = await User.find({ ...MISSING_WELCOME_FILTER, ...(await excludeAdminUids()) })
     .select('uid email displayName')
     .limit(limit);
 
   let sent = 0;
+  let failed = 0;
   for (const u of users) {
     if (!u.email) continue;
-    await sendWelcomeEmail(u.uid, u.email, u.displayName || undefined);
-    sent++;
+    if (await sendWelcomeEmail(u.uid, u.email, u.displayName || undefined)) sent++;
+    else failed++;
   }
 
   const remaining = await countMissingWelcomeEmail();
-  return { sent, remaining };
+  return { sent, failed, remaining };
 };
