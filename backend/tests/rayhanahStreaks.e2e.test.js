@@ -274,3 +274,44 @@ describe('the other streaks', () => {
     expect(JSON.stringify(circle)).not.toMatch(/excus|hayd|rayhanah|onCycle/i);
   });
 });
+
+describe('an intended fast whose day has passed', () => {
+  const U = 'fast-intention';
+  const TODAY = day('3-12');
+  const intend = (userId, dates) =>
+    FastingLog.insertMany(
+      dates.map((date) => ({ userId, date, category: 'qada', status: 'intended' }))
+    );
+  const statuses = async (userId) =>
+    Object.fromEntries(
+      (await FastingLog.find({ userId }).sort({ date: 1 }).lean()).map((l) => [l.date, l.status])
+    );
+
+  test('is counted, but never on her days, their first and last day included', async () => {
+    await CycleLog.create({ userId: U, startDate: day('3-03'), endDate: day('3-07') });
+    await CycleLog.create({ userId: U, startDate: day('3-10'), endDate: null });
+    const days = ['3-02', '3-03', '3-05', '3-07', '3-08', '3-10', '3-11', '3-12'].map(day);
+    await intend(U, days);
+    const s = await fasting.getSummary(U, TODAY);
+    expect(await statuses(U)).toEqual({
+      [day('3-02')]: 'completed',
+      [day('3-03')]: 'intended',
+      [day('3-05')]: 'intended',
+      [day('3-07')]: 'intended',
+      [day('3-08')]: 'completed',
+      [day('3-10')]: 'intended',
+      [day('3-11')]: 'intended',
+      [day('3-12')]: 'intended', // today: the client counts it after Maghrib
+    });
+    expect(s.qadaCompleted).toBe(2); // no make-up fast is taken off for a day she did not fast
+  });
+
+  test('without an episode every past intention is counted, and one she completed herself stays', async () => {
+    const M = 'fast-intention-none';
+    await intend(M, [day('3-05'), day('3-07')]);
+    await fasting.getSummary(M, TODAY);
+    expect(await statuses(M)).toEqual({ [day('3-05')]: 'completed', [day('3-07')]: 'completed' });
+    await fasting.upsertLog(U, { date: day('3-07'), category: 'qada', status: 'completed' });
+    expect((await fasting.getSummary(U, TODAY)).qadaCompleted).toBe(3);
+  });
+});

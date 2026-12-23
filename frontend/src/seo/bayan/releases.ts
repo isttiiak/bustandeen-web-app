@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.209.1',
+    date: '2026-12-23',
+    text: {
+      en: {
+        title: 'Intended fasts on Rayhanah days',
+        fixed: [
+          'If you intended a fast and your days began, that fast is no longer counted as completed on its own. If a fast on the first or last day did stand, you can mark it completed yourself.',
+        ],
+      },
+      bn: {
+        title: 'রায়হানাহর দিনে নিয়ত করা রোজা',
+        fixed: [
+          'রোজার নিয়ত করার পর আপনার দিনগুলো শুরু হলে সেই রোজা আর নিজে থেকে সম্পন্ন হিসেবে গণনা হয় না। প্রথম বা শেষ দিনের রোজাটি হয়ে থাকলে আপনি নিজেই সেটি সম্পন্ন হিসেবে চিহ্নিত করতে পারবেন।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.209.0',
     date: '2026-12-23',
     text: {

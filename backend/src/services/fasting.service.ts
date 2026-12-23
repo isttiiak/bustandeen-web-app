@@ -270,13 +270,23 @@ export async function getSummary(userId: string, today?: string): Promise<Fastin
   // Auto-complete past intentions: once the day has fully passed, an
   // 'intended' fast counts as completed (the user corrects exceptions from
   // the analytics history). Today's intention is finalised client-side after
-  // the local iftar time.
-  await FastingLog.updateMany(
-    { userId, status: 'intended', date: { $lt: end } },
-    { $set: { status: 'completed' } }
-  );
+  // the local iftar time. Never on a day of her Rayhanah, its first and last day
+  // included: that intention stays as it is, and whether the fast stood is hers to say.
+  const [isExcused, intended] = await Promise.all([
+    getRestDayTest(userId),
+    FastingLog.find({ userId, status: 'intended', date: { $lt: end } })
+      .select('date')
+      .lean(),
+  ]);
+  const passed = intended.map((l) => l.date).filter((d) => !isExcused(d));
+  if (passed.length > 0) {
+    await FastingLog.updateMany(
+      { userId, status: 'intended', date: { $in: passed } },
+      { $set: { status: 'completed' } }
+    );
+  }
 
-  const [profile, completedLogs, monThuLogs, recentLogs, since, isExcused] = await Promise.all([
+  const [profile, completedLogs, monThuLogs, recentLogs, since] = await Promise.all([
     getOrCreateProfile(userId),
     // Plain objects with only the fields used: this reads every completed fast
     // the person ever logged (audit P1-14), so each row should be cheap.
@@ -294,7 +304,6 @@ export async function getSummary(userId: string, today?: string): Promise<Fastin
       .lean(),
     getHistory(userId, 60, end),
     resetDateFor(userId, 'fasting'),
-    getRestDayTest(userId),
   ]);
   // A fresh start (U7) bounds the running stats only. Qaḍāʾ made up,
   // kaffārah and vows are obligations and always count every fast.

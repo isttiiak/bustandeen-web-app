@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
 import { m as motion, AnimatePresence } from 'framer-motion';
@@ -8,6 +8,7 @@ import TabNav from '../components/TabNav.js';
 import { useAuthStore } from '../store/useAuthStore.js';
 import { celebrateFast } from '../utils/celebrate.js';
 import { useCycleActive } from '../hooks/useCycle.js';
+import { useCountIntention } from '../hooks/useCountIntention.js';
 import { getRamadanWindow } from '../utils/ramadan.js';
 import ExcusedCard from '../components/ExcusedCard.js';
 import ConfirmDialog from '../components/ConfirmDialog.js';
@@ -175,25 +176,13 @@ export default function FastingTracker() {
     return map;
   }, [summary?.recentLogs, historyLogs]);
 
-  // ── Auto-complete today's intention once iftar (maghrib) has passed ────────
-  // Past days are converted server-side when the summary loads; today's needs
-  // the local maghrib time, which only the client knows.
-  const autoCompletedRef = useRef(false);
-  useEffect(() => {
-    if (autoCompletedRef.current) return;
-    if (!log || log.status !== 'intended' || log.date !== today) return;
-    if (!dayTimes || selectedDate !== today) return;
-    if (new Date() <= dayTimes.maghrib) return;
-    autoCompletedRef.current = true;
-    upsertFast({
-      date: log.date,
-      category: log.category as FastingCategory,
-      voluntaryKind: log.voluntaryKind,
-      vowId: log.vowId,
-      status: 'completed',
-      hijri: log.hijri,
-    });
-  }, [log, dayTimes, selectedDate, today, upsertFast]);
+  // ── Count today's intention once iftar (maghrib) has passed ────────────────
+  useCountIntention(
+    selectedDate === today ? log : null,
+    today,
+    dayTimes?.maghrib ?? null,
+    upsertFast
+  );
 
   // ── Active obligation countdowns (hero capsules) ───────────────────────────
   const debtCapsules = useMemo(() => {
