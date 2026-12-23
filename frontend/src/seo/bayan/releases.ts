@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.208.3',
+    date: '2026-12-23',
+    text: {
+      en: {
+        title: 'One day until Ramadan',
+        fixed: [
+          'On the last day before Ramadan, the countdown and the make-up fast reminders now say "1 day" instead of "1 days".',
+        ],
+      },
+      bn: {
+        title: 'রমজানের আগের দিনের লেখা',
+        fixed: [
+          'রমজানের আগের দিন ইংরেজি পাতায় দিনের সংখ্যাটি এখন ঠিকভাবে লেখা হয়। বাংলা রিমাইন্ডারে রমজান বানানও এক করা হয়েছে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.208.2',
     date: '2026-12-15',
     text: {
