@@ -15,8 +15,6 @@ const walk = (dir: string): string[] =>
 
 // Deliberate exceptions, each with a reason.
 const ALLOWED: Record<string, string> = {
-  // The admin gate asks the server who the visitor is before any admin token exists.
-  'components/AdminGate.tsx': 'pre-auth admin session check (axios.get)',
   // Fetches the app's own static share image to build a file for the share sheet.
   'components/ShareAppSheet.tsx': 'static OG image fetch',
 };

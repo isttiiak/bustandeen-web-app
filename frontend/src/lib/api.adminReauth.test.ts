@@ -13,7 +13,11 @@ vi.hoisted(() => {
   });
 });
 
+const { signOut } = vi.hoisted(() => ({ signOut: vi.fn(async () => {}) }));
+vi.mock('firebase/auth', () => ({ signOut }));
+
 const { default: api } = await import('./api.js');
+const { markAdminAuthLoaded } = await import('../authClient.js');
 const { useAdminReauthStore } = await import('../store/useAdminReauthStore.js');
 const { useAdminStore } = await import('../store/useAdminStore.js');
 const { getAdminMfaProof, setAdminMfaProof } = await import('./adminMfa.js');
@@ -73,11 +77,36 @@ describe('admin re-auth in the API client (U8.4)', () => {
     expect(useAdminReauthStore.getState().open).toBe(false);
   });
 
-  it('an expired admin session signs the panel out', async () => {
+  it.each([
+    ['admin_session_expired', 'ended'],
+    ['admin_session_required', 'notRegistered'],
+  ])('%s signs out of Firebase too, and says why (B1)', async (error, reason) => {
+    signOut.mockClear();
+    const auth = { currentUser: { getIdToken: async () => 'token' } };
+    markAdminAuthLoaded(auth as never);
     useAdminStore.getState().setSession('a@test.dev', 'servant', null);
-    answer({ status: 401, data: { ok: false, error: 'admin_session_expired' } });
+    answer({ status: 401, data: { ok: false, error } });
     await expect(api.get('/api/admin/users')).rejects.toBeInstanceOf(AxiosError);
-    expect(useAdminStore.getState().status).toBe('signedOut');
+    expect(useAdminStore.getState()).toMatchObject({ status: 'signedOut', signOutReason: reason });
+    await vi.waitFor(() => expect(signOut).toHaveBeenCalledWith(auth));
+  });
+
+  it('an outage (503) keeps the panel open', async () => {
+    useAdminStore.getState().setSession('a@test.dev', 'servant', null);
+    answer({ status: 503, data: { ok: false, error: 'admin_unavailable' } });
+    await expect(api.get('/api/admin/users')).rejects.toBeInstanceOf(AxiosError);
+    expect(useAdminStore.getState().status).toBe('ready');
+  });
+
+  it('a token that cannot be refreshed offline fails the request without sending it', async () => {
+    const failing = { getIdToken: () => Promise.reject({ code: 'auth/network-request-failed' }) };
+    markAdminAuthLoaded({ currentUser: failing } as never);
+    useAdminStore.getState().setSession('a@test.dev', 'servant', null);
+    const adapter = answer();
+    await expect(api.get('/api/admin/users')).rejects.toMatchObject({ code: 'ERR_NETWORK' });
+    expect(adapter).not.toHaveBeenCalled();
+    expect(useAdminStore.getState().status).toBe('ready');
+    markAdminAuthLoaded(null as never);
   });
 });
 

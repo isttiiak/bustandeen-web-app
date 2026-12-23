@@ -7,6 +7,7 @@ import {
 import AdminAccount from '../models/AdminAccount.js';
 import { checkMfaProof } from '../utils/adminMfaProof.js';
 import { isAdminMfaRequired } from '../services/adminSetting.service.js';
+import { logServerError } from '../lib/logger.js';
 
 type AdminMfaState = 'ok' | 'verify' | 'enroll';
 
@@ -164,6 +165,28 @@ export const isAdminEmail = (email: string | null | undefined): boolean => {
  * existing controller code that reads req.user.email for reviewedBy/
  * verifiedBy needs no changes).
  */
+/**
+ * Why Firebase refused an admin token. 'ended': a real sign-in that is over (revoked by a
+ * password reset, or expired). 'invalid': not a usable admin sign-in. 'unavailable': the token
+ * could not be checked at all, which says nothing about the admin and must never sign them out.
+ */
+export const adminTokenProblem = (err: unknown): 'ended' | 'invalid' | 'unavailable' => {
+  const { code, message } = (err ?? {}) as { code?: string; message?: string };
+  if (code === 'auth/id-token-revoked' || code === 'auth/id-token-expired') return 'ended';
+  if (code === 'auth/user-disabled' || code === 'auth/user-not-found') return 'invalid';
+  // Firebase Admin reports a failed download of Google's public keys as a bad argument too.
+  if (code === 'auth/argument-error' && !/fetching public keys/i.test(message ?? '')) {
+    return 'invalid';
+  }
+  return 'unavailable';
+};
+
+/** The database or Firebase did not answer: 503, so the panel keeps the admin signed in. */
+const adminUnavailable = (err: unknown, req: Request, res: Response): void => {
+  logServerError(err instanceof Error ? err : new Error(String(err)), req, 503);
+  res.status(503).json({ ok: false, error: 'admin_unavailable' });
+};
+
 const makeRequireAdminAuth =
   (requireMfa: boolean) =>
   async (req: Request, res: Response, next: NextFunction): Promise<void> => {
@@ -179,7 +202,21 @@ const makeRequireAdminAuth =
       let authTime: number | undefined;
       if (isFirebaseInitialized()) {
         // The admin panel is small and powerful: a revoked admin sign-in stops at once.
-        const decoded = await verifyFirebaseToken(token, true);
+        let decoded;
+        try {
+          decoded = await verifyFirebaseToken(token, true);
+        } catch (err) {
+          const problem = adminTokenProblem(err);
+          if (problem === 'unavailable') {
+            adminUnavailable(err, req, res);
+            return;
+          }
+          res.status(401).json({
+            ok: false,
+            error: problem === 'ended' ? 'admin_session_expired' : 'admin_session_required',
+          });
+          return;
+        }
         uid = decoded.uid;
         authTime = decoded.auth_time;
         if (decoded.email && decoded.email_verified) verifiedEmail = decoded.email.toLowerCase();
@@ -262,10 +299,11 @@ const makeRequireAdminAuth =
         mfaEnrolled: !!account.totpSecretEnc,
       };
       req.user = { uid, email: account.email, isOwner: account.role === 'servant' };
-      next();
-    } catch {
-      res.status(401).json({ ok: false, error: 'admin_session_required' });
+    } catch (err) {
+      adminUnavailable(err, req, res);
+      return;
     }
+    next();
   };
 
 export const requireAdminAuth = makeRequireAdminAuth(true);

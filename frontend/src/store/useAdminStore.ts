@@ -4,20 +4,27 @@ export type AdminRole = 'servant' | 'ansar';
 export type AnsarDomain = 'sadaqah' | 'general';
 /** Second factor (T1.4): 'verify' = enter a code, 'enroll' = set one up. */
 export type AdminMfaStep = 'verify' | 'enroll';
+/** Why the panel went back to the sign-in form. */
+type AdminSignOutReason = 'ended' | 'notRegistered';
+/** Why the session could not be checked. Says nothing about the admin. */
+type AdminUnavailableReason = 'server' | 'tooMany';
 
 interface AdminState {
   /** 'checking' — Firebase is restoring/verifying the admin-app session on
    *  mount (see AdminGate's onAuthStateChanged listener). 'signedOut' — no
    *  admin Firebase session, show the sign-in form (also the state right
-   *  after a Firebase identity was rejected — AdminGate signs it back out of
-   *  the admin Firebase app rather than leaving a "logged in but not
-   *  authorized" session hanging around, and shows its own local error
-   *  banner alongside the form instead of storing that here). 'mfa' — the
+   *  after a Firebase identity was rejected: it is signed back out of the
+   *  admin Firebase app rather than leaving a "logged in but not authorized"
+   *  session hanging around, and signOutReason says why). 'unavailable' —
+   *  still signed in to Firebase, but the server could not confirm it (an
+   *  outage, no network, a rate limit): the gate offers Retry. 'mfa' — the
    *  password sign-in is a registered admin, but the second factor is still
    *  missing (mfaStep says which screen). 'ready' — a Firebase session exists
    *  AND the backend confirmed it's an active AdminAccount with a passed
    *  second factor; email/role/ansarDomain are populated. */
-  status: 'checking' | 'signedOut' | 'mfa' | 'ready';
+  status: 'checking' | 'signedOut' | 'unavailable' | 'mfa' | 'ready';
+  signOutReason: AdminSignOutReason | null;
+  unavailableReason: AdminUnavailableReason | null;
   email: string | null;
   role: AdminRole | null;
   ansarDomain: AnsarDomain | null;
@@ -25,7 +32,10 @@ interface AdminState {
   /** The setup was opened on purpose while two-step sign-in is off, so the
    *  admin may leave it ("Not now"). */
   mfaVoluntary: boolean;
-  setSignedOut: () => void;
+  /** Forgets the admin and checks again: another admin signed in elsewhere. */
+  setChecking: () => void;
+  setSignedOut: (reason?: AdminSignOutReason) => void;
+  setUnavailable: (reason: AdminUnavailableReason) => void;
   setSession: (
     email: string,
     role: AdminRole,
@@ -41,22 +51,22 @@ interface AdminState {
   setMfaPassed: () => void;
 }
 
-export const useAdminStore = create<AdminState>((set) => ({
-  status: 'checking',
+const NOBODY = {
   email: null,
   role: null,
   ansarDomain: null,
   mfaStep: null,
   mfaVoluntary: false,
-  setSignedOut: () =>
-    set({
-      status: 'signedOut',
-      email: null,
-      role: null,
-      ansarDomain: null,
-      mfaStep: null,
-      mfaVoluntary: false,
-    }),
+  signOutReason: null,
+  unavailableReason: null,
+};
+
+export const useAdminStore = create<AdminState>((set) => ({
+  status: 'checking',
+  ...NOBODY,
+  setChecking: () => set({ status: 'checking', ...NOBODY }),
+  setSignedOut: (reason) => set({ status: 'signedOut', ...NOBODY, signOutReason: reason ?? null }),
+  setUnavailable: (reason) => set({ status: 'unavailable', ...NOBODY, unavailableReason: reason }),
   setSession: (email, role, ansarDomain, mfa = 'ok') =>
     set({
       status: mfa === 'ok' ? 'ready' : 'mfa',
@@ -65,6 +75,8 @@ export const useAdminStore = create<AdminState>((set) => ({
       ansarDomain,
       mfaStep: mfa === 'ok' ? null : mfa,
       mfaVoluntary: false,
+      signOutReason: null,
+      unavailableReason: null,
     }),
   setMfaRequired: (step) =>
     set((s) =>

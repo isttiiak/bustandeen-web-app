@@ -123,7 +123,7 @@
     }
   },
   "adminNotices": {
-    "sessionEnded": "Your admin session ended. Please sign in again."
+    "unavailable": "The server could not be reached. You are still signed in, so please try again in a moment."
   },
   "adminSadaqah": {
     "actionFailed": "That did not go through. Please try again.",

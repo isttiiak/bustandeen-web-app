@@ -238,16 +238,44 @@ export const verificationEmailLimiter = makeUidLimit(
   'verificationEmail'
 );
 
-/** Admin session confirm: 20 per 15 min per IP — the first admin-panel call
- *  after a Firebase sign-in (adminAccount.controller.ts's sessionHandler).
- *  Firebase itself throttles password guesses; this just stops someone with
- *  an unrelated Firebase ID token from hammering the AdminAccount lookup. */
-export const adminSessionLimiter = makeLimit(
+const ADMIN_SESSION_MESSAGE = {
+  ok: false,
+  error: 'Too many attempts. Please try again later.',
+};
+
+/** Admin session confirm, refused ones only: 20 per 15 min per IP. The panel
+ *  asks on every page load and new tab, and admins may share one connection,
+ *  so a confirmed session is not counted, nor is an outage (5xx). Firebase
+ *  itself throttles password guesses; this just stops someone with an
+ *  unrelated Firebase ID token from hammering the AdminAccount lookup. */
+export const adminSessionLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: isDev ? 100_000 : 20,
+  ...storeFor('shared', 'adminSession'),
+  skipSuccessfulRequests: true,
+  requestWasSuccessful: (_req: Request, res: Response) =>
+    res.statusCode < 400 || res.statusCode >= 500,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: ADMIN_SESSION_MESSAGE,
+  handler: makeThrottledHandler('adminSession', ADMIN_SESSION_MESSAGE),
+});
+
+/** Confirmed admin sessions: 200 per 15 min per admin, a flood guard only. */
+export const adminSessionUidLimiter = makeUidLimit(
   15 * 60 * 1000,
-  20,
-  { ok: false, error: 'Too many attempts. Please try again later.' },
-  'adminSession',
-  'shared'
+  200,
+  ADMIN_SESSION_MESSAGE,
+  'adminSessionUid',
+  'memory'
+);
+
+/** "My password changed, end my other sign-ins": 10 per 15 min per admin. */
+export const adminPasswordChangedLimiter = makeUidLimit(
+  15 * 60 * 1000,
+  10,
+  ADMIN_SESSION_MESSAGE,
+  'adminPasswordChanged'
 );
 
 /** Admin second-factor codes: 10 per 15 min per admin (uid, set by
