@@ -2,6 +2,20 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.209.1 - An intended fast on a Rayhanah day is not counted on its own - 2026-12-23
+
+Found while building the native app's Fasting page (P7-07). Owner, 2026-12-23: fix it on the website too.
+
+### Fixed
+
+- **Server** (`getSummary`): once a day has passed, an intended fast becomes completed. It no longer does on a day inside a Rayhanah episode, first and last day included. Before, such a day could take one off the make-up fasts owed, or count towards a kaffārah or a vow. The intention stays as it is.
+- **Fasting page**: the same after Maghrib today (`useCountIntention`), and nothing is counted before her days have arrived. She can still mark the fast completed herself.
+- Fasts already counted this way are not changed: they cannot be told apart from fasts she completed herself.
+
+### Tests
+
+- `rayhanahStreaks.e2e.test.js`: days before, inside, at both ends of and after an episode, a running episode, and no episode. `useCountIntention.test.ts`: before and after Maghrib, a running episode, its last day, and days not yet known.
+
 ## v5.209.0 - Hijri date adjustment up to two days - 2026-12-23
 
 Owner, 2026-12-23 (D42): the person's own Hijri adjustment goes up to two days either way. Automatic, which follows the country's moon-sighting announcements, stays the default, and the person's own choice still wins over it.
