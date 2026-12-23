@@ -137,13 +137,17 @@
             "বাংলাদেশ-এর জন্য এখনো চাঁদ দেখার কোনো ঘোষণা নেই, তাই উম্মুল কুরা ক্যালেন্ডার ব্যবহৃত হচ্ছে।"
          <p class="text-white/70 text-xs mt-3 mb-1.5">
           "অথবা নিজে ঠিক করুন (আপনার বাছাই সবসময় অগ্রাধিকার পায়):"
-         <div class="flex items-center gap-2">
-          <button aria-pressed="false" class="flex-1 min-h-[44px] whitespace-nowrap rounded-control border px-2 py-2 text-xs sm:text-sm font-bold transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
-           "−১ দিন"
-          <button aria-pressed="false" class="flex-1 min-h-[44px] whitespace-nowrap rounded-control border px-2 py-2 text-xs sm:text-sm font-bold transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
+         <div class="grid grid-cols-4 gap-2">
+          <button aria-pressed="false" class="col-span-4 min-h-[44px] whitespace-nowrap rounded-control border px-1 py-2 text-xs sm:text-sm font-bold transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
            "উম্মুল কুরা"
-          <button aria-pressed="false" class="flex-1 min-h-[44px] whitespace-nowrap rounded-control border px-2 py-2 text-xs sm:text-sm font-bold transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
+          <button aria-pressed="false" class=" min-h-[44px] whitespace-nowrap rounded-control border px-1 py-2 text-xs sm:text-sm font-bold transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
+           "−২ দিন"
+          <button aria-pressed="false" class=" min-h-[44px] whitespace-nowrap rounded-control border px-1 py-2 text-xs sm:text-sm font-bold transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
+           "−১ দিন"
+          <button aria-pressed="false" class=" min-h-[44px] whitespace-nowrap rounded-control border px-1 py-2 text-xs sm:text-sm font-bold transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
            "+১ দিন"
+          <button aria-pressed="false" class=" min-h-[44px] whitespace-nowrap rounded-control border px-1 py-2 text-xs sm:text-sm font-bold transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
+           "+২ দিন"
          <p class="text-brand-gold text-xs mt-3 font-semibold">
           "আজ:"
           "৪ জুমাদাল উলা ১৪৪৮ হিজরি"

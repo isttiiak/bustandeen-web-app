@@ -2,6 +2,25 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.209.0 - Hijri date adjustment up to two days - 2026-12-23
+
+Owner, 2026-12-23 (D42): the person's own Hijri adjustment goes up to two days either way. Automatic, which follows the country's moon-sighting announcements, stays the default, and the person's own choice still wins over it.
+
+### Changed
+
+- **Settings and the calendar's settings drawer** offer -2, -1, Umm al-Qura, +1 and +2. Umm al-Qura has its own row, so the four shifts fit a small phone. The public Hijri converter, which shares the choice on the same device, offers the same five.
+- **`PATCH /api/user/me`** accepts `hijriOffset` from -2 to 2 (was -1 to 1), and the `User` model stores it. `null` is still Automatic.
+- **Core 0.13.0**: `clampOffset` keeps -2 to +2 (was -1 to +1).
+- An older website tab or app build shows a stored 2 as plain Umm al-Qura until it updates. It never saves that over the choice: only a tap on the setting writes it.
+
+### Fixed
+
+- Restoring a backup with an adjustment of two days passed the import's own check but not the model's limit.
+
+### Tests
+
+- Golden vectors for -2 and +2 (`packages/core/fixtures/hijri.json`, 1 Nov 2026 to 30 Apr 2027); core: 1 Ramadan and Eid 1448 at both ends. Server: -2 and 2 saved, 3 refused, reading and other saves leave the choice alone, a backup with -2 restored. Website: -2 and 2 kept from Settings and from the server.
+
 ## v5.208.2 - The server refuses a fast on a ḥarām day - 2026-12-15
 
 Native app task P7-02. Owner, 2026-12-06: "ḥarām is ḥarām", a day that is ḥarām to fast is blocked, on the server too and not only in the page. Owner, 2026-12-15: only when the person's own Hijri date makes the day ḥarām, never because of a moon-sighting forecast.

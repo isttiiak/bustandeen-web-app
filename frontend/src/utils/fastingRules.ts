@@ -1,6 +1,6 @@
 // Fasting fiqh rules engine — day rulings, categories, and education content.
 // Every reference below was verified against sunnah.com / quran.com on 2026-07-02.
-// The hijri date used everywhere is the ADJUSTED one (user's ±1 day moon-sighting
+// The hijri date used everywhere is the ADJUSTED one (user's ±2 day moon-sighting
 // setting from Settings) via getHijriDate().
 
 import { fastingDay, type HaramFastId } from '@bustandeen/core';

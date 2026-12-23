@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.209.0',
+    date: '2026-12-23',
+    text: {
+      en: {
+        title: 'Move the Hijri date by up to two days',
+        added: [
+          'You can now set the Hijri date up to two days before or after the Umm al-Qura calendar, in Settings, in the calendar and in the Hijri date converter. Before, it was one day. Automatic still follows the moon sighting announced in your country, and your own choice always comes first.',
+        ],
+      },
+      bn: {
+        title: 'হিজরি তারিখ দুই দিন পর্যন্ত সমন্বয় করুন',
+        added: [
+          'এখন সেটিংস, ক্যালেন্ডার ও হিজরি তারিখ রূপান্তরের পাতায় হিজরি তারিখ উম্মুল কুরা ক্যালেন্ডারের দুই দিন আগে বা পরে পর্যন্ত ঠিক করা যায়। আগে এক দিন পর্যন্ত করা যেত। স্বয়ংক্রিয় থাকলে আগের মতোই আপনার দেশের চাঁদ দেখার ঘোষণা অনুসরণ করে, আর আপনার নিজের বাছাই সবসময় অগ্রাধিকার পায়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.208.2',
     date: '2026-12-15',
     text: {

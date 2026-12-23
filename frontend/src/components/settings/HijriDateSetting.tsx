@@ -20,7 +20,7 @@ import {
 } from '../../utils/islamicCalendar.js';
 
 // The Hijri date choice (T4.1): Automatic (the country's moon-sighting
-// records) or the user's own -1 / 0 / +1. One setting with two doors:
+// records) or the user's own -2 to +2. One setting with two doors:
 // Settings and the Islamic calendar's settings drawer render this same part.
 
 /** Today's Hijri date under the current choice; re-renders with the list. */
@@ -105,7 +105,16 @@ function HijriAutoOption({ active, onSelect }: { active: boolean; onSelect: () =
   );
 }
 
-/** Automatic or -1 / 0 / +1, saved on the device and (signed in) on the profile. */
+/** The user's own choices: no shift on its own row, then two days either way. */
+const OWN_OFFSETS = [
+  [0, 'settings.hijriDefault'],
+  [-2, 'settings.hijriMinus2'],
+  [-1, 'settings.hijriMinus'],
+  [1, 'settings.hijriPlus'],
+  [2, 'settings.hijriPlus2'],
+] as const;
+
+/** Automatic or -2 to +2, saved on the device and (signed in) on the profile. */
 export default function HijriDateSetting({ onChange }: { onChange?: () => void }) {
   const { t } = useTranslation();
   const user = useAuthStore((s) => s.user);
@@ -132,24 +141,20 @@ export default function HijriDateSetting({ onChange }: { onChange?: () => void }
     <>
       <HijriAutoOption active={hijriAdj === null} onSelect={applyHijriAuto} />
       <p className="text-white/70 text-xs mt-3 mb-1.5">{t('settings.hijriManualLabel')}</p>
-      <div className="flex items-center gap-2">
-        {[-1, 0, 1].map((d) => (
+      <div className="grid grid-cols-4 gap-2">
+        {OWN_OFFSETS.map(([d, label]) => (
           <button
             type="button"
             key={d}
             onClick={() => applyHijriAdj(d)}
             aria-pressed={hijriAdj === d}
-            className={`flex-1 min-h-[44px] whitespace-nowrap rounded-control border px-2 py-2 text-xs sm:text-sm font-bold transition-colors ${
+            className={`${d === 0 ? 'col-span-4' : ''} min-h-[44px] whitespace-nowrap rounded-control border px-1 py-2 text-xs sm:text-sm font-bold transition-colors ${
               hijriAdj === d
                 ? 'bg-brand-emerald-dim text-on-color border-brand-emerald-dim shadow-elev-1'
                 : OPTION_OFF
             }`}
           >
-            {d === 0
-              ? t('settings.hijriDefault')
-              : d > 0
-                ? t('settings.hijriPlus')
-                : t('settings.hijriMinus')}
+            {t(label)}
           </button>
         ))}
       </div>
