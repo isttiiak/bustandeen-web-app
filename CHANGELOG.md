@@ -10,6 +10,7 @@ Found while building the native app's Fasting page (P7-05). Owner, 2026-12-23: f
 
 - The make-up reminder on the Fasting page and on Rayhanah, and the Ramadan countdown, said "1 days" on the last day before Ramadan. The day count is now a plural key (`fasting.untilRamadan`), and the countdown has `ramadan.dayAway`.
 - The two Bangla reminders now spell the month রমজান, as most of the site does.
+- The backend's `domutils` is held at 4.1.2 or later (`overrides`), for six high advisories that fail CI's audit. It comes through `mailparser`, whose newest release still pulls in 3.x. The Admin mailbox never calls the affected functions, and a mail parses the same before and after.
 
 ### Tests
 
