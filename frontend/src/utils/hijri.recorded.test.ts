@@ -16,7 +16,7 @@ import { MemoryStorage } from '../test/memoryStorage.js';
 // native app replays on Hermes. RECORD=1 writes the file (then run prettier on it; the test compares parsed JSON).
 //   resolve: resolveHijriDay for every day from 1 Nov 2026 to 30 Apr 2027 (Umm al-Qura 1448: 1 Sha'ban = 9 Jan,
 //     1 Ramadan = 8 Feb, 1 Shawwal = 9 Mar, Ramadan 29 days) with no record, a record on time, a late, two days late
-//     and early record, a 30th day, the user's -1 and +1, records that contradict each other, a record too far from
+//     and early record, a 30th day, the user's -2 to +2 (±2 since core 0.13.0), records that contradict each other, a record too far from
 //     Umm al-Qura, and another country's record. The records are fixtures, not real committee decisions.
 //   country: autoHijriCountry for profile country names, with no saved place. Rerecorded with core 0.11.0 (v5.202.3),
 //     whose static name table replaced Intl.DisplayNames: "United Kingdom" is GB (was UK), and new names were added.
@@ -87,7 +87,9 @@ const CASES: Case[] = [
   ]),
   manual('user -1 (wins over the record)', -1, [RAMADAN_LATE]),
   manual('user +1 (wins over the record)', 1, [RAMADAN_LATE]),
-  manual('user offset out of range', 2, [RAMADAN_LATE]),
+  manual('user -2 (wins over the record)', -2, [RAMADAN_LATE]),
+  manual('user +2 (wins over the record)', 2, [RAMADAN_LATE]),
+  manual('user offset out of range', 3, [RAMADAN_LATE]),
   auto('contradiction: two starts for one month', [
     rec(1448, 9, '2027-02-08', 'BD', 'BD-1448-9-a'),
     rec(1448, 9, '2027-02-09', 'BD', 'BD-1448-9-b'),
@@ -206,7 +208,7 @@ async function record() {
   return {
     about:
       'Golden vectors for the Hijri date (@bustandeen/core hijriOffset.ts and hijriCountry.ts), recorded from the ' +
-      'website v5.202.1 on Node in Asia/Dhaka (country: v5.202.3, core 0.11.0). resolve: days = [day, hijriYear, hijriMonth, hijriDay, offset, ' +
+      'website v5.202.1 on Node in Asia/Dhaka (country: v5.202.3, core 0.11.0; the user -2 and +2: v5.209.0, core 0.13.0). resolve: days = [day, hijriYear, hijriMonth, hijriDay, offset, ' +
       'source, record id] from resolveHijriDay({manual, userOffset, country, records, day}). country: [profile ' +
       'country, autoHijriCountry] with no saved place on a phone in Asia/Dhaka. today: rows = [instant ms, Islamic ' +
       'day, hijriYear, hijriMonth, hijriDay, offset, source, record id] for the place saved (or none) at that ' +

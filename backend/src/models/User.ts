@@ -175,7 +175,7 @@ const userSchema = new Schema(
       default: undefined,
     },
     birthDate: { type: Date },
-    hijriOffset: { type: Number, default: 0, min: -1, max: 1 },
+    hijriOffset: { type: Number, default: 0, min: -2, max: 2 },
     hijriOffsetSet: { type: Boolean },
     dayStartMode: {
       type: String,

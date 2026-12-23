@@ -656,7 +656,7 @@ const HIJRI_MONTH_NAMES = [
 // Umm al-Qura follows Saudi sighting; a country's committee often starts a
 // month a day earlier or later (Bangladesh is frequently a day behind).
 // T4.1: in this order, the first that applies wins (all on-device):
-//   1. the user's own offset (Settings: -1, 0, +1 days);
+//   1. the user's own offset (Settings: -2 to +2 days);
 //   2. "Automatic": their country's month-start records ("Ramadan 1448 began
 //      on 9 Feb in BD"), entered by the admin from the national committee's
 //      announcement (rule in hijriOffset.ts resolveHijriDay);

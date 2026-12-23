@@ -7271,6 +7271,13 @@
           "page": "bayan",
           "section": "What's new (release notes)",
           "sectionBn": "নতুন কী (রিলিজ নোট)",
+          "item": "Move the Hijri date by up to two days",
+          "text": "Umm al-Qura calendar"
+        },
+        {
+          "page": "bayan",
+          "section": "What's new (release notes)",
+          "sectionBn": "নতুন কী (রিলিজ নোট)",
           "item": "The Hijri date no longer repeats a day",
           "text": "Umm al-Qura calendar"
         },
