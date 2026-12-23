@@ -79,7 +79,9 @@ export default function RamadanCountdown({
             {formatLocaleNumber(window_.daysUntil)}
           </h2>
           <p className="text-white/80 text-sm font-semibold">
-            {t('ramadan.daysAway', 'days away')}
+            {window_.daysUntil === 1
+              ? t('ramadan.dayAway', 'day away')
+              : t('ramadan.daysAway', 'days away')}
           </p>
           {startStr && (
             <p className="text-white/70 text-xs">
