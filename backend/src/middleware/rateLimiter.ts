@@ -301,6 +301,16 @@ export const clientErrorLimiter = makeLimit(
   'clientError'
 );
 
+/** Unsubscribe links: 1000 per 15 min per IP. High on purpose: a mail company
+ *  sends its users' one-click requests from a few addresses, and the signed
+ *  token cannot be guessed. */
+export const emailUpdatesLimiter = makeLimit(
+  15 * 60 * 1000,
+  1000,
+  { ok: false, error: 'Too many requests, please try again later.' },
+  'emailUpdates'
+);
+
 export const cspReportLimiter = makeLimit(
   15 * 60 * 1000,
   60,

@@ -79,7 +79,7 @@ export const fastingSummarySchema = z.object({
     today: clientToday.optional(),
     /**
      * The ḥarām days the person's country has announced (core `announcedHaramDays`), comma-separated: a fast logged
-     * there is left out of the counts. Optional: clients from before v5.210.10 do not send it and count as before.
+     * there is left out of the counts. Optional: clients from before v5.211.2 do not send it and count as before.
      */
     haram: z
       .string()

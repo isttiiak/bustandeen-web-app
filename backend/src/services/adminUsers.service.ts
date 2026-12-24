@@ -11,6 +11,7 @@ import {
   type AdminTag,
 } from './adminAccount.service.js';
 import { REENGAGEMENT_SUBJECT, reengagementDraft, toSimpleHtml } from './userEmail.templates.js';
+import { withUnsubscribe } from './emailUpdates.service.js';
 import { httpError } from '../utils/httpError.js';
 
 // Welcome email became fully manual/admin-triggered on this date (see
@@ -23,6 +24,7 @@ import { httpError } from '../utils/httpError.js';
 const WELCOME_MANUAL_SINCE = new Date('2026-09-18T00:00:00.000Z');
 const MISSING_WELCOME_FILTER = {
   welcomeEmailSentAt: { $exists: false },
+  emailOptOutAt: null,
   // Genuinely old accounts predate `timestamps: true` too and may have no
   // createdAt at all — treat "missing createdAt" the same as "old enough".
   $or: [{ createdAt: { $exists: false } }, { createdAt: { $lt: WELCOME_MANUAL_SINCE } }],
@@ -115,7 +117,7 @@ export const countMissingWelcomeEmail = async (): Promise<number> =>
   User.countDocuments({ ...MISSING_WELCOME_FILTER, ...(await excludeAdminUids()) });
 
 const USER_DETAIL_FIELDS =
-  'uid email displayName firstName lastName gender country city createdAt lastActiveAt welcomeEmailSentAt reengagementEmailSentAt reengagementEmailCount totalCount salatResetDate disabled disabledAt disabledReason';
+  'uid email displayName firstName lastName gender country city createdAt lastActiveAt welcomeEmailSentAt reengagementEmailSentAt reengagementEmailCount emailOptOutAt totalCount salatResetDate disabled disabledAt disabledReason';
 
 export type UserDetail = Pick<
   IUser,
@@ -132,6 +134,7 @@ export type UserDetail = Pick<
   | 'welcomeEmailSentAt'
   | 'reengagementEmailSentAt'
   | 'reengagementEmailCount'
+  | 'emailOptOutAt'
   | 'totalCount'
   | 'salatResetDate'
   | 'disabled'
@@ -278,14 +281,14 @@ export const sendReengagementEmail = async (
   body: string
 ): Promise<void> => {
   if (!subject?.trim() || !body?.trim()) throw httpError(400, 'Subject and body are required');
-  const user = await User.findOne({ uid }).select('uid email');
+  const user = await User.findOne({ uid }).select('uid email emailOptOutAt');
   if (!user) throw httpError(404, 'User not found');
   if (!user.email) throw httpError(400, 'User has no email on file');
+  if (user.emailOptOutAt) throw httpError(409, 'This person has turned these emails off.');
   await sendOrThrow({
     to: user.email,
     subject,
-    text: body,
-    html: toSimpleHtml(body),
+    ...withUnsubscribe(body, uid),
     from: 'ansar',
   });
   await User.updateOne(

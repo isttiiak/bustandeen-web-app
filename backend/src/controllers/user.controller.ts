@@ -57,6 +57,7 @@ export const updateUserHandler = async (
       dayStartMode,
       prayerDatesFrom,
       aiEnabled,
+      emailUpdates,
       onboarded,
     } = req.body as {
       displayName?: string;
@@ -74,6 +75,7 @@ export const updateUserHandler = async (
       dayStartMode?: 'fajr' | 'midnight' | 'maghrib';
       prayerDatesFrom?: string;
       aiEnabled?: boolean;
+      emailUpdates?: boolean;
       onboarded?: true;
     };
 
@@ -93,6 +95,7 @@ export const updateUserHandler = async (
       dayStartMode,
       prayerDatesFrom,
       aiEnabled,
+      emailUpdates,
       onboarded,
     });
 

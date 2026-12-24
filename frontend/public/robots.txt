@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /auth/
+Disallow: /unsubscribe
 Disallow: /settings
 Disallow: /profile
 Disallow: /quran

@@ -65,6 +65,8 @@ export interface AdminUserDetail extends AdminUserListItem {
   disabledReason?: string | null;
   reengagementEmailSentAt?: string | null;
   reengagementEmailCount: number;
+  /** Set when the person turned update and re-engagement emails off. */
+  emailOptOutAt?: string | null;
 }
 
 /** Servant-only single-user profile summary — not a full data editor. */
