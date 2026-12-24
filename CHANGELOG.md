@@ -2,7 +2,7 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
-## v5.210.4 - The admin panel shows and saves correct data - 2026-12-24
+## v5.210.5 - The admin panel shows and saves correct data - 2026-12-24
 
 Fourth part of the admin panel audit of 2026-12-24 (items B9, B15, B17 to B21, B23 to B26, Q7).
 
@@ -23,6 +23,22 @@ Fourth part of the admin panel audit of 2026-12-24 (items B9, B15, B17 to B21, B
 ### Tests
 
 - `adminCorrectData.e2e.test.js`, `e2e/admin-data.spec.ts`, `zikrEntry.test.ts`, and a check that payments and costs on the first and last day count in their quarter (Q7).
+
+## v5.210.4 - The calendar says "expected" until a month is announced - 2026-12-24
+
+### Fixed
+
+- The Islamic calendar's arch said "Announced in Bangladesh" for every month once the country had any announcement, also for a later month that only follows it. It now says "Expected in Bangladesh" until that month itself is announced, like the month's status and the sentence under a day already did. The dates do not change. The native app says the same (task P7-12).
+
+## v5.210.3 - The calendar's rules move to the shared rules - 2026-12-24
+
+### Changed (code only)
+
+- The Islamic calendar's months, the Bengali date and which events fall on a day moved from `frontend/src/utils/calendarMonth.ts`, `bengaliCalendar.ts` and `calendarEvents.ts` to `packages/core` (0.14.0), every answer unchanged. The three files keep their exports, so no import path changed. Month names, Bangla digits, the holiday lists and the national days stay on the website; core takes the lists as input. Native app task P7-11: the app shows the same dates from the same rule.
+
+### Tests
+
+- Every answer of v5.210.0 is recorded from before the move as golden vectors in `packages/core/fixtures/calendar.json`. The website (`calendar.recorded.test.ts`) and core both replay them; the native app will on Hermes.
 
 ## v5.210.2 - The admin panel says when something failed - 2026-12-24
 

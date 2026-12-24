@@ -21,7 +21,7 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
-    version: '5.210.4',
+    version: '5.210.5',
     date: '2026-12-24',
     text: {
       en: {
@@ -42,6 +42,42 @@ export const RELEASES: Release[] = [
         fixed: [
           'আপনাদের পাঠানো প্রতিটি বার্তা এখন আমাদের দল দেখতে পায়, যেটি সবচেয়ে বেশি সময় অপেক্ষায় আছে সেটি আগে।',
           'সাইটের ওপরের নতুন কোনো ঘোষণা সংরক্ষণ না হলে আগেরটি আর মুছে যায় না।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.210.4',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'The calendar says "expected" until a month is announced',
+        fixed: [
+          'At the top of the Islamic calendar, a month that has not been announced in your country yet now says "Expected". Before, it said "Announced" too early. The dates are the same.',
+        ],
+      },
+      bn: {
+        title: 'ঘোষণার আগে ক্যালেন্ডারে এখন "সম্ভাব্য" লেখা থাকে',
+        fixed: [
+          'আপনার দেশে যে মাসের ঘোষণা এখনো আসেনি, ইসলামি ক্যালেন্ডারের উপরে সেটির পাশে এখন "সম্ভাব্য" লেখা থাকে। আগে সেখানেও "ঘোষিত" লেখা থাকত। তারিখ আগের মতোই আছে।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.210.3',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'The calendar joins the shared rules',
+        added: [
+          "The Islamic calendar's months, the Bengali date and the days marked on it now sit in the shared home for the website and the coming phone app, so both will show the same. Everything on the calendar is the same as before.",
+        ],
+      },
+      bn: {
+        title: 'ক্যালেন্ডারের নিয়ম এক জায়গায়',
+        added: [
+          'ইসলামি ক্যালেন্ডারের মাস, বাংলা তারিখ আর ক্যালেন্ডারে চিহ্নিত দিনগুলোর নিয়ম এখন ওয়েবসাইট ও আসন্ন মোবাইল অ্যাপের জন্য একই জায়গায় রাখা হয়েছে, তাই দুটোতেই একই দেখাবে। ক্যালেন্ডারে সবকিছু আগের মতোই আছে।',
         ],
       },
     },
