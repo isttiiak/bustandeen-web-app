@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.210.2',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'The calendar joins the shared rules',
+        added: [
+          "The Islamic calendar's months, the Bengali date and the days marked on it now sit in the shared home for the website and the coming phone app, so both will show the same. Everything on the calendar is the same as before.",
+        ],
+      },
+      bn: {
+        title: 'ক্যালেন্ডারের নিয়ম এক জায়গায়',
+        added: [
+          'ইসলামি ক্যালেন্ডারের মাস, বাংলা তারিখ আর ক্যালেন্ডারে চিহ্নিত দিনগুলোর নিয়ম এখন ওয়েবসাইট ও আসন্ন মোবাইল অ্যাপের জন্য একই জায়গায় রাখা হয়েছে, তাই দুটোতেই একই দেখাবে। ক্যালেন্ডারে সবকিছু আগের মতোই আছে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.210.1',
     date: '2026-12-24',
     text: {
