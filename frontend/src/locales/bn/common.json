@@ -4821,6 +4821,7 @@
     },
     "moonDependent": "চাঁদ দেখার ওপর নির্ভর করে",
     "heroAnnounced": "{{country}}-এ ঘোষিত",
+    "heroExpected": "{{country}}-এ সম্ভাব্য",
     "heroUq": "উম্মুল কুরা ক্যালেন্ডার",
     "heroManual": "আপনার সমন্বয়",
     "changesLabel": "তারিখ বদলাবে",

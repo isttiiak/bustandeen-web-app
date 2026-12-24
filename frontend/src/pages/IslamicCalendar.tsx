@@ -216,7 +216,11 @@ export default function IslamicCalendar() {
       ? t('calendar.heroManual')
       : nowDay.hijriSource === 'none'
         ? t('calendar.heroUq')
-        : t('calendar.heroAnnounced', { country: countryLabel });
+        : // Announced only for the announced month itself; a later one is expected.
+          nowDay.record?.hijriYear === nowDay.hijri.year &&
+            nowDay.record.hijriMonth === nowDay.hijri.month
+          ? t('calendar.heroAnnounced', { country: countryLabel })
+          : t('calendar.heroExpected', { country: countryLabel });
 
   // Status of each Hijri month on screen: announced, expected or Umm al-Qura.
   const records = readHijriInputs().records;

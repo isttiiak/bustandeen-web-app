@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.210.4',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'The calendar says "expected" until a month is announced',
+        fixed: [
+          'At the top of the Islamic calendar, a month that has not been announced in your country yet now says "Expected". Before, it said "Announced" too early. The dates are the same.',
+        ],
+      },
+      bn: {
+        title: 'ঘোষণার আগে ক্যালেন্ডারে এখন "সম্ভাব্য" লেখা থাকে',
+        fixed: [
+          'আপনার দেশে যে মাসের ঘোষণা এখনো আসেনি, ইসলামি ক্যালেন্ডারের উপরে সেটির পাশে এখন "সম্ভাব্য" লেখা থাকে। আগে সেখানেও "ঘোষিত" লেখা থাকত। তারিখ আগের মতোই আছে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.210.3',
     date: '2026-12-24',
     text: {
