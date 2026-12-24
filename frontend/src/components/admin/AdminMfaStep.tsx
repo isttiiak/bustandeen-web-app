@@ -1,5 +1,4 @@
 import { useState, FormEvent } from 'react';
-import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 import toast from 'react-hot-toast';
 import { DevicePhoneMobileIcon, KeyIcon } from '@heroicons/react/24/outline';
@@ -12,7 +11,9 @@ import {
   LABEL,
   TEXT_ACTION,
 } from '../auth/authParts.js';
-import { BTN_PRIMARY, BTN_SECONDARY } from '../bustanStyles.js';
+import { BTN_PRIMARY } from '../bustanStyles.js';
+import { BackupCodes } from './BackupCodes.js';
+import { mfaErrorText } from './mfaErrorText.js';
 import { qrPath } from '../../seo/utils/qr.js';
 import {
   useAdminLogout,
@@ -28,25 +29,6 @@ import { useAdminStore, type AdminMfaStep as Step } from '../../store/useAdminSt
  * authenticator sets one up here first (QR code, first code, backup codes).
  * Shown by AdminGate between the password sign-in and the panel.
  */
-
-const errorText = (err: unknown, t: ReturnType<typeof useTranslation>['t']): string => {
-  if (axios.isAxiosError(err)) {
-    if (err.response?.status === 429) {
-      return t('adminMfa.tooMany', 'Too many attempts. Please wait 15 minutes and try again.');
-    }
-    const code = (err.response?.data as { error?: string } | undefined)?.error;
-    if (code === 'mfa_code_invalid') {
-      return t(
-        'adminMfa.invalid',
-        'That code did not work. Check that the time on your phone is set automatically, then try the next code.'
-      );
-    }
-    if (code === 'mfa_enrolment_expired') {
-      return t('adminMfa.expired', 'This setup took longer than 10 minutes. Please start again.');
-    }
-  }
-  return t('adminMfa.failed', 'Something went wrong. Please try again.');
-};
 
 function QrCode({ text }: { text: string }) {
   const { size, d } = qrPath(text);
@@ -134,7 +116,7 @@ function VerifyStep() {
         </label>
         <CodeField id="admin-mfa-code" backup={backup} value={code} onChange={setCode} />
       </div>
-      {verify.isError && <ErrorNote>{errorText(verify.error, t)}</ErrorNote>}
+      {verify.isError && <ErrorNote>{mfaErrorText(verify.error, t)}</ErrorNote>}
       <button
         type="submit"
         disabled={verify.isPending || !ready}
@@ -174,18 +156,6 @@ function EnrolStep() {
   // 3. Backup codes, shown once.
   if (confirm.data) {
     const codes = confirm.data.backupCodes;
-    const download = () => {
-      const blob = new Blob(
-        [`Bustandeen admin backup codes\nEach code works once.\n\n${codes.join('\n')}\n`],
-        { type: 'text/plain' }
-      );
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'bustandeen-admin-backup-codes.txt';
-      a.click();
-      URL.revokeObjectURL(url);
-    };
     return (
       <div className="space-y-4">
         <p className="text-sm text-white/80">
@@ -194,29 +164,7 @@ function EnrolStep() {
             'Your authenticator is set up. Save these backup codes somewhere safe, away from your phone. Each one signs you in once if the phone is lost. They are not shown again.'
           )}
         </p>
-        <ul className="grid grid-cols-2 gap-2 rounded-control bg-shade/20 p-3 font-mono text-sm text-white">
-          {codes.map((c) => (
-            <li key={c} className="text-center">
-              {c}
-            </li>
-          ))}
-        </ul>
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              void navigator.clipboard
-                ?.writeText(codes.join('\n'))
-                .then(() => toast.success(t('adminMfa.copied', 'Copied')));
-            }}
-            className={`${BTN_SECONDARY} flex-1`}
-          >
-            {t('adminMfa.copy', 'Copy')}
-          </button>
-          <button type="button" onClick={download} className={`${BTN_SECONDARY} flex-1`}>
-            {t('adminMfa.download', 'Download')}
-          </button>
-        </div>
+        <BackupCodes codes={codes} />
         <label className="flex items-center gap-3 min-h-[44px] text-sm text-white/80 cursor-pointer">
           <input
             type="checkbox"
@@ -280,7 +228,7 @@ function EnrolStep() {
           </label>
           <CodeField id="admin-mfa-first" backup={false} value={code} onChange={setCode} />
         </div>
-        {confirm.isError && <ErrorNote>{errorText(confirm.error, t)}</ErrorNote>}
+        {confirm.isError && <ErrorNote>{mfaErrorText(confirm.error, t)}</ErrorNote>}
         <button
           type="submit"
           disabled={confirm.isPending || code.length !== 6}
@@ -305,7 +253,7 @@ function EnrolStep() {
           'Admin accounts now need a second step at sign-in: a 6-digit code from an authenticator app on your phone. A stolen password alone can no longer open the panel. Setup takes about a minute.'
         )}
       </p>
-      {start.isError && <ErrorNote>{errorText(start.error, t)}</ErrorNote>}
+      {start.isError && <ErrorNote>{mfaErrorText(start.error, t)}</ErrorNote>}
       <button
         type="button"
         onClick={() => start.mutate()}

@@ -1,8 +1,8 @@
-import { useState, FormEvent } from 'react';
+import { useState } from 'react';
 import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 import AnimatedBackground from '../components/AnimatedBackground.js';
-import { PlusIcon, ShieldCheckIcon } from '@heroicons/react/24/outline';
+import { ShieldCheckIcon } from '@heroicons/react/24/outline';
 import Seo from '../components/Seo.js';
 import { askAdmin } from '../store/useAdminConfirmStore.js';
 import {
@@ -10,23 +10,16 @@ import {
   AdminTitle,
   BTN_DANGER,
   BTN_SMALL,
-  OPTION_CHIP,
   PILL_EMERALD,
   PILL_GOLD,
   PILL_MUTED,
 } from '../components/admin/adminParts.js';
 import { AdminTable } from '../components/admin/AdminTable.js';
-import {
-  BTN_PRIMARY,
-  BTN_SECONDARY,
-  CARD,
-  OPTION_OFF,
-  OPTION_ON,
-} from '../components/bustanStyles.js';
+import { CARD } from '../components/bustanStyles.js';
 import { useAdminStore } from '../store/useAdminStore.js';
 import {
   useAdminAccounts,
-  useCreateAdminAccount,
+  useRenameAdminAccount,
   useSetAdminAccountActive,
   useSetAdminAccountDomain,
   useSendAdminPasswordReset,
@@ -34,151 +27,11 @@ import {
   useAdminMfaPolicy,
   useSetAdminMfaPolicy,
   AdminAccountListItem,
-  type AdminFirebaseLink,
 } from '../hooks/useAdminAccounts.js';
 import type { AnsarDomain } from '../store/useAdminStore.js';
+import { InviteAnsar } from '../components/admin/InviteAnsar.js';
+import { NameForm } from '../components/admin/NameForm.js';
 import { QueryState } from '../components/admin/QueryState.js';
-
-function AddAnsarForm() {
-  const { t } = useTranslation();
-  const create = useCreateAdminAccount();
-  const [form, setForm] = useState({ email: '', password: '', displayName: '' });
-  const [ansarDomain, setAnsarDomain] = useState<'sadaqah' | 'general'>('general');
-  const [open, setOpen] = useState(false);
-  const [linkNotice, setLinkNotice] = useState<{ email: string; link: AdminFirebaseLink } | null>(
-    null
-  );
-
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!form.email || form.password.length < 8) return;
-    const email = form.email.trim().toLowerCase();
-    create.mutate(
-      { ...form, role: 'ansar', ansarDomain },
-      {
-        onSuccess: (data) => {
-          setLinkNotice(
-            data.firebase === 'linked' || data.firebase === 'reclaimed'
-              ? { email, link: data.firebase }
-              : null
-          );
-          setForm({ email: '', password: '', displayName: '' });
-          setAnsarDomain('general');
-          setOpen(false);
-        },
-      }
-    );
-  };
-
-  if (!open) {
-    return (
-      <div className="space-y-2">
-        {linkNotice && (
-          <p role="status" className="text-xs text-white/80 max-w-sm">
-            {linkNotice.link === 'linked'
-              ? t(
-                  'adminAccounts.linkedExisting',
-                  '{{email}} already had a verified Bustandeen account. It is now an Ansar and signs in to the panel with that account’s own password, not the one typed here.',
-                  { email: linkNotice.email }
-                )
-              : t(
-                  'adminAccounts.reclaimedExisting',
-                  '{{email}} had an unverified Bustandeen account. Its password is now the one typed here and any old sign-ins were ended.',
-                  { email: linkNotice.email }
-                )}
-          </p>
-        )}
-        <button
-          onClick={() => {
-            setLinkNotice(null);
-            setOpen(true);
-          }}
-          className={BTN_PRIMARY}
-        >
-          <PlusIcon className="w-4 h-4" aria-hidden="true" />
-          {t('adminAccounts.addAnsar', 'Add Ansar')}
-        </button>
-      </div>
-    );
-  }
-
-  return (
-    <form
-      onSubmit={submit}
-      className="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4 space-y-3 max-w-sm"
-    >
-      <input
-        type="email"
-        required
-        value={form.email}
-        onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-        placeholder={t('adminAccounts.emailPlaceholder', 'Ansar email')}
-        aria-label={t('adminAccounts.emailPlaceholder', 'Ansar email')}
-        className={`${ADMIN_INPUT_SM} w-full`}
-      />
-      <input
-        value={form.displayName}
-        onChange={(e) => setForm((f) => ({ ...f, displayName: e.target.value }))}
-        placeholder={t('adminAccounts.namePlaceholder', 'Display name (optional)')}
-        aria-label={t('adminAccounts.namePlaceholder', 'Display name (optional)')}
-        className={`${ADMIN_INPUT_SM} w-full`}
-      />
-      <input
-        type="password"
-        required
-        minLength={8}
-        value={form.password}
-        onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))}
-        placeholder={t('adminAccounts.passwordPlaceholder', 'Temporary password (min 8 chars)')}
-        aria-label={t('adminAccounts.passwordPlaceholder', 'Temporary password (min 8 chars)')}
-        className={`${ADMIN_INPUT_SM} w-full`}
-      />
-      <div>
-        <p className="text-xs text-white/70 mb-1">
-          {t('adminAccounts.domainLabel', 'Which area does this Ansar manage?')}
-        </p>
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={() => setAnsarDomain('general')}
-            aria-pressed={ansarDomain === 'general'}
-            className={`${OPTION_CHIP} flex-1 justify-center ${ansarDomain === 'general' ? OPTION_ON : OPTION_OFF}`}
-          >
-            {t('adminAccounts.domainGeneral', 'General (zikr review, etc.)')}
-          </button>
-          <button
-            type="button"
-            onClick={() => setAnsarDomain('sadaqah')}
-            aria-pressed={ansarDomain === 'sadaqah'}
-            className={`${OPTION_CHIP} flex-1 justify-center ${ansarDomain === 'sadaqah' ? OPTION_ON : OPTION_OFF}`}
-          >
-            {t('adminAccounts.domainSadaqah', 'Sadaqah only')}
-          </button>
-        </div>
-      </div>
-      {create.isError && (
-        <p className="text-red-400 text-xs">
-          {t(
-            'adminAccounts.createError',
-            'Could not create this account. The email may already exist.'
-          )}
-        </p>
-      )}
-      <div className="flex gap-2">
-        <button type="submit" disabled={create.isPending} className={BTN_PRIMARY}>
-          {create.isPending ? (
-            <span className="loading loading-spinner loading-xs" aria-label="Creating" />
-          ) : (
-            t('adminAccounts.create', 'Create')
-          )}
-        </button>
-        <button type="button" onClick={() => setOpen(false)} className={BTN_SECONDARY}>
-          {t('adminAccounts.cancel', 'Cancel')}
-        </button>
-      </div>
-    </form>
-  );
-}
 
 /**
  * T1.4: one switch for every admin. Off (the launch default) = password only,
@@ -286,6 +139,8 @@ function AccountRow({ account }: { account: AdminAccountListItem }) {
   const setDomain = useSetAdminAccountDomain();
   const sendReset = useSendAdminPasswordReset();
   const resetMfa = useResetAdminMfa();
+  const rename = useRenameAdminAccount();
+  const [naming, setNaming] = useState(false);
   const isSelf = account.email === myEmail;
   const who = account.displayName ? `${account.displayName} (${account.email})` : account.email;
 
@@ -332,7 +187,27 @@ function AccountRow({ account }: { account: AdminAccountListItem }) {
 
   return (
     <tr className="border-b border-brand-border/60 last:border-0">
-      <td className="px-3 py-2 text-white/80">{account.email}</td>
+      <td className="px-3 py-2 text-white/80">
+        {account.displayName && !naming && (
+          <span className="block font-bold text-white">{account.displayName}</span>
+        )}
+        <span className="break-all">{account.email}</span>
+        {naming && (
+          <div className="mt-2">
+            <NameForm
+              label={`Name of ${account.email}`}
+              start={account.displayName ?? ''}
+              busy={rename.isPending}
+              onSave={(displayName) =>
+                rename.mutate(
+                  { id: account.id, displayName },
+                  { onSuccess: () => setNaming(false) }
+                )
+              }
+            />
+          </div>
+        )}
+      </td>
       <td data-label="Role" className="px-3 py-2">
         <span
           className={`${account.role === 'servant' ? PILL_GOLD : PILL_EMERALD} uppercase tracking-wide`}
@@ -376,6 +251,14 @@ function AccountRow({ account }: { account: AdminAccountListItem }) {
       <td className="px-3 py-2">
         {!isSelf && (
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setNaming((on) => !on)}
+              aria-expanded={naming}
+              className={BTN_SMALL}
+            >
+              {naming ? 'Close name' : 'Edit name'}
+            </button>
             <button
               onClick={changeActive}
               disabled={setActive.isPending}
@@ -460,13 +343,13 @@ export default function AdminAccounts() {
           title={t('adminAccounts.title', 'Ansars')}
           subtitle={t(
             'adminAccounts.subtitle',
-            'Servant-only. Add a new Ansar, change which area they manage, or revoke an existing one. Every change takes effect immediately.'
+            'Servant-only. Invite an Ansar, change what they manage, or end their access. Every change takes effect immediately.'
           )}
         />
 
         <TwoStepCard accounts={accounts} />
 
-        <AddAnsarForm />
+        <InviteAnsar />
 
         <div className="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 overflow-hidden">
           <AdminTable label="Admin accounts" columns={COLUMNS}>

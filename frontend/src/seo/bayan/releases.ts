@@ -21,7 +21,7 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
-    version: '5.218.0',
+    version: '5.219.0',
     date: '2026-12-25',
     text: {
       en: {
@@ -34,6 +34,24 @@ export const RELEASES: Release[] = [
         title: 'অ্যান্ড্রয়েড অ্যাপের প্রস্তুতি',
         added: [
           'আমরা অ্যান্ড্রয়েডের জন্য Bustandeen অ্যাপ তৈরি করছি। অ্যাপটি কখন আপডেট করা দরকার, আমাদের সার্ভার এখন তা জানাতে পারে। ওয়েবসাইটে আপনার জন্য কিছুই বদলায়নি।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.218.0',
+    date: '2026-12-25',
+    text: {
+      en: {
+        title: 'Safer accounts for the team that helps you',
+        added: [
+          'The people who answer your messages and check donations now choose their own password from the start, and can sign out of every device at once.',
+        ],
+      },
+      bn: {
+        title: 'যাঁরা আপনাকে সাহায্য করেন, তাঁদের অ্যাকাউন্ট এখন আরও নিরাপদ',
+        added: [
+          'যাঁরা আপনার বার্তার উত্তর দেন ও দান যাচাই করেন, তাঁরা এখন শুরু থেকেই নিজের পাসওয়ার্ড নিজে ঠিক করেন, আর একবারেই সব ডিভাইস থেকে সাইন আউট করতে পারেন।',
         ],
       },
     },

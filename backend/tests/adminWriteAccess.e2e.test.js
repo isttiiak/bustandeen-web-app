@@ -33,7 +33,9 @@ const MOUNTS = {
 const RECENT = true;
 const WRITES = [
   ['PUT /accounts/mfa-policy', 'servant', RECENT],
-  ['POST /accounts', 'servant', RECENT],
+  ['POST /accounts/invites', 'servant', RECENT],
+  ['DELETE /accounts/invites/:id', 'servant'],
+  ['PATCH /accounts/:id/name', 'servant'],
   ['PATCH /accounts/:id/active', 'servant', RECENT],
   ['PATCH /accounts/:id/domain', 'servant', RECENT],
   ['POST /accounts/:id/password-reset', 'servant', RECENT],
@@ -97,9 +99,15 @@ const OWN_SESSION = [
   'POST /auth/password-changed',
   // Their own emails about the panel: tested in adminAlerts.
   'PATCH /auth/email-choices',
+  // My account: tested in adminOwnAccount.
+  'POST /auth/mfa/backup-codes',
+  'POST /auth/mfa/remove',
+  'PATCH /auth/account',
+  'POST /auth/sign-out-everywhere',
 ];
 // Without a sign-in, so it must answer everyone the same: tested in adminPassword.
-const PUBLIC = ['POST /auth/forgot-password'];
+// The invitation's token stands for the sign-in: tested in adminInvite.
+const PUBLIC = ['POST /auth/forgot-password', 'POST /auth/invite/open', 'POST /auth/invite/accept'];
 
 const part = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
 // Signed in an hour ago: a valid session, but not a recent password.

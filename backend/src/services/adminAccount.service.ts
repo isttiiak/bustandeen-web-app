@@ -1,17 +1,20 @@
 import admin from 'firebase-admin';
 import { brandedActionLink } from '../utils/authActionLink.js';
+import AdminAuditLog from '../models/AdminAuditLog.js';
 import AdminAccount, { AdminRole, AnsarDomain, IAdminAccount } from '../models/AdminAccount.js';
 import { isFirebaseInitialized } from '../config/firebaseAdmin.js';
 import { sendMail } from './email.service.js';
 import { escapeHtml } from './sadaqahEmail.templates.js';
 
-class AdminAccountError extends Error {
+export class AdminAccountError extends Error {
   status: number;
   constructor(message: string, status = 400) {
     super(message);
     this.status = status;
   }
 }
+
+const SIGN_INS_SHOWN = 20;
 
 let bootstrapAttempted = false;
 
@@ -209,41 +212,40 @@ export const backfillAnsarDomains = async (): Promise<void> => {
 export const listAdminAccounts = async (): Promise<IAdminAccount[]> =>
   AdminAccount.find().sort({ createdAt: 1 });
 
-/**
- * Servant-only: registers a new admin (normally an Ansar, though a Servant
- * could add another Servant too). The Firebase side goes through
- * linkFirebaseUser, so an unverified account someone registered under the
- * email first is reclaimed, never linked as is.
- */
-export const createAdminAccount = async (input: {
-  email: string;
-  password: string;
-  displayName?: string;
-  role: AdminRole;
-  ansarDomain?: AnsarDomain | null;
-  createdBy: string;
-}): Promise<{ account: IAdminAccount; link: FirebaseLink }> => {
-  const email = input.email.trim().toLowerCase();
-  const existing = await AdminAccount.findOne({ email });
-  if (existing) throw new AdminAccountError('An admin account with this email already exists', 409);
+/** The name shown to the other admins. */
+const rename = async (account: IAdminAccount | null, name: string): Promise<IAdminAccount> => {
+  if (!account) throw new AdminAccountError('Admin account not found', 404);
+  account.displayName = name;
+  await account.save();
+  return account;
+};
+/** Servant-only: any admin's name. */
+export const renameAdminAccount = async (id: string, name: string): Promise<IAdminAccount> =>
+  rename(await AdminAccount.findById(id), name);
+/** An admin's own name. */
+export const renameSelf = async (firebaseUid: string, name: string): Promise<IAdminAccount> =>
+  rename(await AdminAccount.findOne({ firebaseUid }), name);
 
-  const { uid, link } = await linkFirebaseUser(admin.auth(), {
-    email,
-    password: input.password,
-    displayName: input.displayName,
-  });
-
-  const account = await AdminAccount.create({
-    firebaseUid: uid,
-    email,
-    displayName: input.displayName,
-    role: input.role,
-    ansarDomain: input.role === 'ansar' ? (input.ansarDomain ?? null) : null,
-    active: true,
-    createdBy: input.createdBy,
-    sessionsValidAfter: new Date(),
-  });
-  return { account, link };
+/** "My account": what an admin may know about their own sign-in. */
+export const getOwnAccount = async (firebaseUid: string) => {
+  const account = await AdminAccount.findOne({ firebaseUid });
+  if (!account) throw new AdminAccountError('Admin account not found', 404);
+  const signIns = await AdminAuditLog.find({ actorEmail: account.email, action: 'account.signIn' })
+    .sort({ createdAt: -1 })
+    .limit(SIGN_INS_SHOWN)
+    .select('createdAt metadata')
+    .lean();
+  return {
+    displayName: account.displayName ?? null,
+    createdAt: account.createdAt,
+    mfaEnabled: !!account.totpSecretEnc,
+    backupCodesLeft: account.backupCodeHashes?.length ?? 0,
+    signIns: signIns.map((s) => ({
+      at: s.createdAt,
+      browser: String(s.metadata?.browser ?? 'Unknown'),
+      system: String(s.metadata?.system ?? 'Unknown'),
+    })),
+  };
 };
 
 /**
@@ -290,7 +292,8 @@ export const setAdminAccountActive = async (
 };
 
 /**
- * After an admin changed their own password in the panel: sign-ins from
+ * After an admin changed their own password in the panel, or signed out
+ * everywhere (then without `authTimeSeconds`): sign-ins from
  * before this one stop working (Firebase ends the other devices' refresh
  * tokens, this also covers ID tokens they still hold for up to an hour).
  * `authTimeSeconds` is the current token's sign-in, so this session stays.

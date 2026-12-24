@@ -79,7 +79,11 @@ export default function AdminGate({ children }: { children: React.ReactNode }) {
           </div>
         </PanelHidden.Provider>
       )}
-      {!open && <GateScreen />}
+      {!open && (
+        <main>
+          <GateScreen />
+        </main>
+      )}
       {/* Here and not in AdminLayout: enrolling a second factor wants it too. */}
       <AdminReauthDialog />
     </>

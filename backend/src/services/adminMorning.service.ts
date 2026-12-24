@@ -54,7 +54,7 @@ const digestLines = (queue: AdminQueue, now: Date): { subject: string; lines: st
     );
   }
   if (!lines.length) return null;
-  lines.push("You can turn this email off at the bottom of the panel's Home page.");
+  lines.push('You can turn this email off under My account in the panel.');
   return {
     subject: waiting.length ? `Waiting for you: ${waiting.join(', ')}` : 'Moon sighting is due',
     lines,

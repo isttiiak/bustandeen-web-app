@@ -29,28 +29,13 @@ export function useAdminAccounts() {
   });
 }
 
-/** How the server set up the Firebase side of a new admin: a new account, an
- *  existing verified one linked as is (keeps its own password), or an
- *  unverified one reclaimed onto the password typed in the form. */
-export type AdminFirebaseLink = 'created' | 'linked' | 'reclaimed';
-
-/** Servant-only — registers a new admin, creating its Firebase account if
- *  one doesn't already exist for the email. This is the ONLY way to add an
- *  Ansar after the initial deploy-time bootstrap. */
-export function useCreateAdminAccount() {
+/** Servant-only: another admin's display name. */
+export function useRenameAdminAccount() {
   const queryClient = useQueryClient();
   return useMutation({
-    meta: { showsError: true },
-    mutationFn: (input: {
-      email: string;
-      password: string;
-      displayName?: string;
-      role: AdminRole;
-      ansarDomain?: AnsarDomain;
-    }) =>
-      api
-        .post<{ ok: boolean; firebase?: AdminFirebaseLink }>('/api/admin/accounts', input)
-        .then((r) => r.data),
+    meta: { success: 'Name saved.' },
+    mutationFn: ({ id, displayName }: { id: string; displayName: string }) =>
+      api.patch(`/api/admin/accounts/${id}/name`, { displayName }),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['admin', 'accounts'] });
     },

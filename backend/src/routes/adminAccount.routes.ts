@@ -2,12 +2,15 @@ import { Router } from 'express';
 import { requireAdminAuth, requireAdminRecentAuth, requireServant } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 import {
-  createAdminAccountSchema,
+  adminInviteIdSchema,
+  inviteAnsarSchema,
+  renameAdminSchema,
   setAdminAccountActiveSchema,
   setAdminAccountDomainSchema,
   adminAccountIdSchema,
   adminMfaPolicySchema,
 } from '../validation/adminAccount.schemas.js';
+import * as adminInviteController from '../controllers/adminInvite.controller.js';
 import * as adminAccountController from '../controllers/adminAccount.controller.js';
 import {
   getPolicyHandler,
@@ -29,12 +32,18 @@ router.get('/', adminAccountController.listHandler);
 // every route here).
 router.get('/mfa-policy', getPolicyHandler);
 router.put('/mfa-policy', requireAdminRecentAuth, validate(adminMfaPolicySchema), setPolicyHandler);
+
+// The way to add an Ansar: a link by email, for 48 hours (N15).
+router.get('/invites', adminInviteController.listHandler);
 router.post(
-  '/',
+  '/invites',
   requireAdminRecentAuth,
-  validate(createAdminAccountSchema),
-  adminAccountController.createHandler
+  validate(inviteAnsarSchema),
+  adminInviteController.inviteHandler
 );
+router.delete('/invites/:id', validate(adminInviteIdSchema), adminInviteController.cancelHandler);
+
+router.patch('/:id/name', validate(renameAdminSchema), adminAccountController.renameHandler);
 router.patch(
   '/:id/active',
   requireAdminRecentAuth,

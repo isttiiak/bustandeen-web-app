@@ -1,19 +1,36 @@
 import { z } from 'zod';
 
-export const createAdminAccountSchema = z.object({
-  body: z
-    .object({
-      email: z.string().trim().email().max(200),
-      password: z.string().min(8).max(200),
-      displayName: z.string().trim().max(100).optional(),
-      role: z.enum(['servant', 'ansar']),
-      ansarDomain: z.enum(['sadaqah', 'general']).optional(),
-    })
-    .refine((data) => data.role !== 'ansar' || !!data.ansarDomain, {
-      message: 'ansarDomain is required when role is ansar',
-      path: ['ansarDomain'],
-    }),
+const displayName = z.string().trim().min(1).max(100);
+const inviteToken = z.string().regex(/^[\w-]{43}$/);
+
+export const inviteAnsarSchema = z.object({
+  body: z.object({
+    email: z.string().trim().toLowerCase().email().max(200),
+    displayName: z.string().trim().max(100).optional(),
+    ansarDomain: z.enum(['sadaqah', 'general']),
+  }),
 });
+
+export const adminInviteIdSchema = z.object({
+  params: z.object({ id: z.string().regex(/^[a-f0-9]{64}$/) }),
+});
+
+export const openInviteSchema = z.object({ body: z.object({ token: inviteToken }) });
+
+export const acceptInviteSchema = z.object({
+  body: z.object({
+    token: inviteToken,
+    displayName,
+    password: z.string().min(8).max(200).optional(),
+  }),
+});
+
+export const renameAdminSchema = z.object({
+  params: z.object({ id: z.string().regex(/^[a-f0-9]{24}$/) }),
+  body: z.object({ displayName }),
+});
+
+export const renameSelfSchema = z.object({ body: z.object({ displayName }) });
 
 export const setAdminAccountActiveSchema = z.object({
   params: z.object({

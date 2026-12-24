@@ -72,47 +72,23 @@ export const listHandler = async (
   }
 };
 
-export const createHandler = async (
+/** Servant-only: another admin's display name. */
+export const renameHandler = async (
   req: Request,
   res: Response,
   next: NextFunction
 ): Promise<void> => {
   try {
-    const { email, password, displayName, role, ansarDomain } = req.body as {
-      email: string;
-      password: string;
-      displayName?: string;
-      role: 'servant' | 'ansar';
-      ansarDomain?: 'sadaqah' | 'general';
-    };
-    const { account, link } = await adminAccountService.createAdminAccount({
-      email,
-      password,
-      displayName,
-      role,
-      ansarDomain,
-      createdBy: req.admin!.email,
-    });
-    await audit(req, 'account.create', 'AdminAccount', String(account._id), {
+    const { displayName } = req.body as { displayName: string };
+    const account = await adminAccountService.renameAdminAccount(
+      req.params.id as string,
+      displayName
+    );
+    await audit(req, 'account.rename', 'AdminAccount', String(account._id), {
       email: account.email,
-      role: account.role,
-      ansarDomain: account.ansarDomain,
-      firebase: link,
+      name: account.displayName,
     });
-    res.status(201).json({
-      ok: true,
-      account: {
-        id: account._id,
-        email: account.email,
-        displayName: account.displayName,
-        role: account.role,
-        ansarDomain: account.ansarDomain,
-        active: account.active,
-      },
-      // 'linked': an existing, verified account that keeps its own password.
-      // 'reclaimed': an unverified one, now on the password typed here.
-      firebase: link,
-    });
+    res.json({ ok: true });
   } catch (err) {
     handleServiceError(err, res, next);
   }
@@ -250,6 +226,51 @@ export const setEmailChoicesHandler = async (
     const choices = await setEmailChoices(req.admin!.uid, change);
     await audit(req, 'account.emailChoices', 'AdminAccount', req.admin!.email, { ...change });
     res.json({ ok: true, choices });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const ownAccountHandler = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    res.json({ ok: true, account: await adminAccountService.getOwnAccount(req.admin!.uid) });
+  } catch (err) {
+    handleServiceError(err, res, next);
+  }
+};
+
+export const renameSelfHandler = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const { displayName } = req.body as { displayName: string };
+    const account = await adminAccountService.renameSelf(req.admin!.uid, displayName);
+    await audit(req, 'account.rename', 'AdminAccount', String(account._id), {
+      name: account.displayName,
+    });
+    res.json({ ok: true, displayName: account.displayName });
+  } catch (err) {
+    handleServiceError(err, res, next);
+  }
+};
+
+/** Every sign-in of this admin ends, this one too. Their sign-in to the app
+ *  itself, if they have one, is left alone. */
+export const signOutEverywhereHandler = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    await adminAccountService.endOtherSessions(req.admin!.uid, undefined);
+    await audit(req, 'account.signOutEverywhere', 'AdminAccount', req.admin!.email);
+    res.json({ ok: true });
   } catch (err) {
     next(err);
   }
