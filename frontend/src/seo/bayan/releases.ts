@@ -21,6 +21,28 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.211.0',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'You choose whether we send you news',
+        added: [
+          'Update emails now end with a link to stop them. One tap on the page it opens is enough, without signing in.',
+          'Settings has a new Emails part with a switch for update emails. Receipts, replies and sign-in emails always reach you.',
+          'A guide to the emails we send: Emails from Bustandeen.',
+        ],
+      },
+      bn: {
+        title: 'আমাদের খবর পাবেন কি না, আপনিই ঠিক করুন',
+        added: [
+          'খবরাখবরের ইমেইলের শেষে এখন তা বন্ধ করার লিঙ্ক থাকে। যে পাতা খোলে সেখানে একবার চাপলেই হয়, সাইন ইন করতে হয় না।',
+          'সেটিংসে নতুন ইমেইল অংশে খবরাখবরের ইমেইলের একটি সুইচ আছে। রসিদ, উত্তর ও সাইন-ইনের ইমেইল সব সময়ই পাবেন।',
+          'আমাদের পাঠানো ইমেইল নিয়ে একটি গাইড: Bustandeen-এর ইমেইল।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.210.8',
     date: '2026-12-24',
     text: {

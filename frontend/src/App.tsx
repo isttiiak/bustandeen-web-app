@@ -473,9 +473,13 @@ export default function App() {
   const prefsRevision = useUiStore((s) => s.prefsRevision);
   // A new moon-sighting record or country redraws every Hijri date (no remount)
   useHijriInputsVersion();
-  const isAuthPage = ['/login', '/signup', '/signup/complete', '/auth/action'].includes(
-    location.pathname
-  );
+  const isAuthPage = [
+    '/login',
+    '/signup',
+    '/signup/complete',
+    '/auth/action',
+    '/unsubscribe',
+  ].includes(location.pathname);
   // Programmatic-SEO static pages (src/seo/) ship their own self-contained
   // header/breadcrumb/footer (see src/seo/components/Layout.tsx) — the app
   // shell's Navbar/Footer would otherwise double up on top of it once

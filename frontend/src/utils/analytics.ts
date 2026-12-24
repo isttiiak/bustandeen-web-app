@@ -46,6 +46,7 @@ const PRIVATE_PREFIXES = [
   '/profile',
   '/settings',
   '/friends',
+  '/unsubscribe',
 ];
 
 /** Dynamic app segments collapsed to their route pattern. */

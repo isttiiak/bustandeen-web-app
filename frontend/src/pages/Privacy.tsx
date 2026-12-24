@@ -33,7 +33,7 @@ const SECTION_KEYS: { Icon: HeroIcon; key: string; bodyCount: number }[] = [
   { Icon: GlobeAsiaAustraliaIcon, key: 'whereData', bodyCount: 2 },
   { Icon: BookOpenIcon, key: 'sources', bodyCount: 6 },
   { Icon: NoSymbolIcon, key: 'neverDo', bodyCount: 5 },
-  { Icon: TrashIcon, key: 'yourControl', bodyCount: 4 },
+  { Icon: TrashIcon, key: 'yourControl', bodyCount: 5 },
   { Icon: ScaleIcon, key: 'rights', bodyCount: 2 },
   { Icon: ShieldCheckIcon, key: 'protected', bodyCount: 5 },
   { Icon: UserIcon, key: 'children', bodyCount: 1 },

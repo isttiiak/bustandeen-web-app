@@ -49,6 +49,7 @@ const ROUTES = [
   '/library/calendar',
   '/login',
   '/signup',
+  '/unsubscribe?token=x',
   // Prerendered SEO routes, taken over by the client router
   '/prayer-times/dhaka-bangladesh',
   '/bn/prayer-times/dhaka-bangladesh',
