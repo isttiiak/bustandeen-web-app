@@ -3,18 +3,10 @@ import * as mailboxService from '../services/mailbox.service.js';
 import { getSyncStatus, syncMailbox } from '../services/mailboxSync.service.js';
 import { MailboxStatus } from '../models/MailboxMessage.js';
 import { logAdminAction } from '../services/adminAudit.service.js';
+import { handleServiceError } from '../utils/httpError.js';
 
 const paramString = (v: string | string[] | undefined): string =>
   (Array.isArray(v) ? v[0] : v) ?? '';
-
-const handleServiceError = (err: unknown, res: Response, next: NextFunction): void => {
-  const status = (err as { status?: number }).status;
-  if (status === 404 || status === 502) {
-    res.status(status).json({ ok: false, error: (err as Error).message });
-    return;
-  }
-  next(err);
-};
 
 const audit = (req: Request, action: string, id: string) =>
   logAdminAction({

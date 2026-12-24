@@ -2,21 +2,13 @@ import { Request, Response, NextFunction } from 'express';
 import * as sadaqahService from '../services/sadaqah.service.js';
 import * as adminDonorAnalyticsService from '../services/adminDonorAnalytics.service.js';
 import { logAdminAction } from '../services/adminAudit.service.js';
+import { handleServiceError } from '../utils/httpError.js';
 
 // req.params values are typed string | string[] (Express 5) — none of these
 // routes use repeated-param patterns, so just take the first value, matching
 // the same normalization zikr.controller.ts's removeTypeHandler already does.
 const paramString = (v: string | string[] | undefined): string =>
   (Array.isArray(v) ? v[0] : v) ?? '';
-
-const handleServiceError = (err: unknown, res: Response, next: NextFunction): void => {
-  const status = (err as { status?: number }).status;
-  if (status === 404 || status === 409 || status === 502) {
-    res.status(status).json({ ok: false, error: (err as Error).message });
-    return;
-  }
-  next(err);
-};
 
 export const listPendingHandler = async (
   _req: Request,

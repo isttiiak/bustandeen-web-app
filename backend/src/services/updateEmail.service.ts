@@ -9,12 +9,7 @@ import UpdateEmailCampaign, {
 import { sendMail } from './email.service.js';
 import { toSimpleHtml } from './sadaqahEmail.templates.js';
 import { EMAIL_TAGLINE, SIGN_OFF } from './emailBrand.js';
-
-const httpError = (status: number, message: string): Error & { status: number } => {
-  const err = new Error(message) as Error & { status: number };
-  err.status = status;
-  return err;
-};
+import { httpError } from '../utils/httpError.js';
 
 /** Emails per request. Small on purpose: each is a real SMTP round trip, and a
  * serverless request has a hard time limit, so the admin page loops. */

@@ -3,6 +3,7 @@ import api from '../lib/api.js';
 
 type FeedbackKind = 'feedback' | 'contact';
 export type FeedbackStatus = 'open' | 'replied' | 'archived';
+export type FeedbackSort = 'newest' | 'oldest';
 
 export interface AdminFeedbackMessage {
   _id: string;
@@ -28,12 +29,21 @@ interface FeedbackListResult {
 
 const KEY = ['admin', 'feedback'] as const;
 
-export function useAdminFeedback(status: FeedbackStatus | 'all', page: number, limit = 25) {
+/** What waits is read oldest first, so nobody is forgotten behind newer messages. */
+export const defaultFeedbackSort = (status: FeedbackStatus | 'all'): FeedbackSort =>
+  status === 'open' ? 'oldest' : 'newest';
+
+export function useAdminFeedback(
+  status: FeedbackStatus | 'all',
+  page: number,
+  limit: number,
+  sort: FeedbackSort = defaultFeedbackSort(status)
+) {
   return useQuery<FeedbackListResult>({
-    queryKey: [...KEY, 'list', status, page, limit],
+    queryKey: [...KEY, 'list', status, page, limit, sort],
     queryFn: async () => {
       const res = await api.get<FeedbackListResult>('/api/admin/feedback', {
-        params: { status: status === 'all' ? undefined : status, page, limit },
+        params: { status: status === 'all' ? undefined : status, page, limit, sort },
       });
       return res.data;
     },

@@ -2,13 +2,41 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
-## v5.210.5 - Fasting: safer counting, removal on Eid, and an expected 30th - 2026-12-24
+## v5.210.8 - Fasting: safer counting, removal on Eid, and an expected 30th - 2026-12-24
 
 ### Fixed
 
 - **Today's intended fast is counted only from a log the server gave after Maghrib.** The Fasting page counted whatever copy it had: one read before Maghrib could miss that the fast was broken or removed on another device, and the save wrote over that. An older copy is now read again first; offline nothing is counted and "I completed it!" is there. A tap, and the roll-back of a save that failed, no longer pass for a fresh read, and nothing is counted while an offline change to the day is waiting. Never on a ḥarām day.
 - **A fast on a day that turned out to be ḥarām can be removed on the Fasting page.** When Eid was announced after the fast was logged, the page showed only the ruling. It now has "Remove this fast log" under it (`FastingHaramDay.tsx`).
 - **The calendar says "Expected" for a 30th that no announcement has fixed.** Until the next month is announced, an announced month may still end on the 29th. Core 0.15.0 adds `CalendarDay.certain` for it. The dates do not change.
+
+## v5.210.7 - The admin panel shows and saves correct data - 2026-12-24
+
+Fourth part of the admin panel audit of 2026-12-24 (items B9, B15, B17 to B21, B23 to B26, Q7).
+
+### Fixed
+
+- **Reference checks could name the wrong person on the public page** (B9). There is no default name any more: "Checked by" is required and starts with the admin's own name, and "Confirmed by a scholar" asks for that scholar's name. Changing a note keeps the original name and date. Admins also see which account last saved each check; visitors do not. Existing checks are unchanged.
+- **Feedback beyond the newest 50 could not be reached** (B15). The inbox and the Compose picker have pages, and open messages start with the longest waiting. A page that becomes empty steps back by itself.
+- **Zikr requests:** "Add to library & notify" did nothing when a required field was empty; every missing field now says so (B18). Approving or reopening refreshes "Manage library" (B17), and Edit starts from the current text, not an old copy (B24).
+- **The user list** stayed out of date after disabling, enabling, deleting or emailing someone (B19).
+- **Banners:** a failed publish could leave the site with no banner; the new one is now saved before the old one is switched off (B20). A banner can have an end, which must be in the future (B21).
+- **Refused actions keep their reason:** one shared handler (`utils/httpError.ts`) replaces ten copies with different lists of statuses, so a refusal is no longer reported as a crash (B23).
+- **Labels:** the fields of a new email have names, and the menu says "Compose email" (B25).
+
+### Removed
+
+- The retired `aiEnabled` from the admin user list and detail (B26).
+
+### Tests
+
+- `adminCorrectData.e2e.test.js`, `e2e/admin-data.spec.ts`, `zikrEntry.test.ts`, and a check that payments and costs on the first and last day count in their quarter (Q7).
+
+## v5.210.6 - Home says when a suggested Friday should not be fasted alone - 2026-12-24
+
+### Fixed
+
+- Home's "Next sunnah fast" could suggest a Friday in the first days of Dhul Ḥijjah without the note the Fasting page gives. It now shows the same note, unless today's fast is the Thursday before it. A Friday with its own virtue (ʿArafah, ʿĀshūrāʾ, the white days) needs none, as on the Fasting page. The native app says the same.
 
 ## v5.210.4 - The calendar says "expected" until a month is announced - 2026-12-24
 

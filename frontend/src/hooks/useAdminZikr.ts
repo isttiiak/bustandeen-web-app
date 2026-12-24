@@ -74,6 +74,7 @@ export function useApproveZikrRequest() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['admin', 'zikr-requests'] });
       void queryClient.invalidateQueries({ queryKey: ['zikr', 'library', 'global'] });
+      void queryClient.invalidateQueries({ queryKey: ['admin', 'zikr-library'] });
     },
   });
 }
@@ -87,6 +88,7 @@ export function useReopenZikrRequest() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['admin', 'zikr-requests'] });
       void queryClient.invalidateQueries({ queryKey: ['zikr', 'library', 'global'] });
+      void queryClient.invalidateQueries({ queryKey: ['admin', 'zikr-library'] });
     },
   });
 }

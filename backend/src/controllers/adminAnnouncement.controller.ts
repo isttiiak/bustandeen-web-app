@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import * as announcementService from '../services/announcement.service.js';
 import { logAdminAction } from '../services/adminAudit.service.js';
+import { handleServiceError } from '../utils/httpError.js';
 
 const paramString = (v: string | string[] | undefined): string =>
   (Array.isArray(v) ? v[0] : v) ?? '';
@@ -66,11 +67,6 @@ export const deactivateHandler = async (
     });
     res.json({ ok: true, announcement });
   } catch (err) {
-    const status = (err as { status?: number }).status;
-    if (status === 404) {
-      res.status(404).json({ ok: false, error: (err as Error).message });
-      return;
-    }
-    next(err);
+    handleServiceError(err, res, next);
   }
 };

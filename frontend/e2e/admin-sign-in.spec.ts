@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { adminRead } from './adminData.js';
 import { mockAdmin, servant, signIn } from './adminMock.js';
 
 // Admin audit 2026-12-24, PR 1: signing in to the panel, with Firebase and the
@@ -18,12 +19,14 @@ test('a refused session goes back to the form, and signing in again works', asyn
     api: (path) =>
       refuse && !path.endsWith('/auth/session')
         ? [401, { ok: false, error: 'admin_session_required' }]
-        : undefined,
+        : adminRead(path),
   });
   await page.goto('/admin');
   await signIn(page);
   await expect(panel(page)).toBeVisible();
 
+  // Home's own requests must be answered first, or they are the refused ones.
+  await page.waitForLoadState('networkidle');
   refuse = true;
   await page.locator(`a[href="${REQUESTS}"]`).first().click();
   await expect(page.locator(form)).toBeVisible();

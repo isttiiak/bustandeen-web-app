@@ -11,12 +11,7 @@ import {
   type AdminTag,
 } from './adminAccount.service.js';
 import { REENGAGEMENT_SUBJECT, reengagementDraft, toSimpleHtml } from './userEmail.templates.js';
-
-const httpError = (status: number, message: string): Error & { status: number } => {
-  const err = new Error(message) as Error & { status: number };
-  err.status = status;
-  return err;
-};
+import { httpError } from '../utils/httpError.js';
 
 // Welcome email became fully manual/admin-triggered on this date (see
 // auth.controller.ts — no more auto-send on first sign-in). The bulk
@@ -34,7 +29,7 @@ const MISSING_WELCOME_FILTER = {
 };
 
 const USER_LIST_FIELDS =
-  'uid email displayName firstName lastName gender country city createdAt lastActiveAt aiEnabled welcomeEmailSentAt disabled';
+  'uid email displayName firstName lastName gender country city createdAt lastActiveAt welcomeEmailSentAt disabled';
 
 export interface UserListResult {
   users: (Pick<
@@ -49,7 +44,6 @@ export interface UserListResult {
     | 'city'
     | 'createdAt'
     | 'lastActiveAt'
-    | 'aiEnabled'
     | 'welcomeEmailSentAt'
     | 'disabled'
   > & { admin: AdminTag | null })[];
@@ -121,7 +115,7 @@ export const countMissingWelcomeEmail = async (): Promise<number> =>
   User.countDocuments({ ...MISSING_WELCOME_FILTER, ...(await excludeAdminUids()) });
 
 const USER_DETAIL_FIELDS =
-  'uid email displayName firstName lastName gender country city createdAt lastActiveAt aiEnabled welcomeEmailSentAt reengagementEmailSentAt reengagementEmailCount totalCount salatResetDate disabled disabledAt disabledReason';
+  'uid email displayName firstName lastName gender country city createdAt lastActiveAt welcomeEmailSentAt reengagementEmailSentAt reengagementEmailCount totalCount salatResetDate disabled disabledAt disabledReason';
 
 export type UserDetail = Pick<
   IUser,
@@ -135,7 +129,6 @@ export type UserDetail = Pick<
   | 'city'
   | 'createdAt'
   | 'lastActiveAt'
-  | 'aiEnabled'
   | 'welcomeEmailSentAt'
   | 'reengagementEmailSentAt'
   | 'reengagementEmailCount'

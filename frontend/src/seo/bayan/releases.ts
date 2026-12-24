@@ -21,7 +21,7 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
-    version: '5.210.5',
+    version: '5.210.8',
     date: '2026-12-24',
     text: {
       en: {
@@ -38,6 +38,50 @@ export const RELEASES: Release[] = [
           'আজকের নিয়ত করা রোজা এখন মাগরিবের পর আপনার সর্বশেষ তথ্য আসার পরই সম্পন্ন হিসেবে গণনা হয়। তাই অন্য ডিভাইসে ভাঙা বা মুছে ফেলা রোজা তেমনই থাকে। ইন্টারনেট না থাকলে নিজে সম্পন্ন হিসেবে চিহ্নিত করুন।',
           'কোনো দিনের রোজা লগ করার পর সেদিন ঈদ ঘোষণা হলে, এখন রোজার পাতা থেকেই সেটি মুছে ফেলা যায়।',
           'পরের মাসের ঘোষণা না আসা পর্যন্ত ইসলামি ক্যালেন্ডারে মাসের ৩০ তারিখের পাশে "সম্ভাব্য" লেখা থাকে।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.210.7',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Clearer credit for checked references',
+        added: [
+          'When our team marks a reference as checked, it now always carries the name of the person or scholar who checked it.',
+        ],
+        fixed: [
+          'Our team now sees every message you send, with the longest waiting first.',
+          'A new notice at the top of the site can no longer remove the old one if it fails to save.',
+        ],
+      },
+      bn: {
+        title: 'যাচাই করা রেফারেন্সে যাচাইকারীর নাম আরও স্পষ্ট',
+        added: [
+          'আমাদের দল কোনো রেফারেন্স যাচাই করা হয়েছে বলে চিহ্নিত করলে এখন সব সময় যিনি যাচাই করেছেন, তাঁর বা সেই আলেমের নাম থাকে।',
+        ],
+        fixed: [
+          'আপনাদের পাঠানো প্রতিটি বার্তা এখন আমাদের দল দেখতে পায়, যেটি সবচেয়ে বেশি সময় অপেক্ষায় আছে সেটি আগে।',
+          'সাইটের ওপরের নতুন কোনো ঘোষণা সংরক্ষণ না হলে আগেরটি আর মুছে যায় না।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.210.6',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Home reminds you not to fast a Friday by itself',
+        fixed: [
+          'When Home suggests a Friday for your next sunnah fast, it now shows the same note as the Fasting page: join it with Thursday or Saturday.',
+        ],
+      },
+      bn: {
+        title: 'শুধু শুক্রবার রোজা রাখার বিষয়ে হোমে এখন মনে করিয়ে দেওয়া হয়',
+        fixed: [
+          'পরবর্তী সুন্নাহ রোজা হিসেবে হোম শুক্রবার দেখালে এখন রোজার পাতার মতোই লেখা থাকে: এর সাথে বৃহস্পতি বা শনিবার যোগ করুন।',
         ],
       },
     },

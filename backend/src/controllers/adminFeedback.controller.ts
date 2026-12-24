@@ -2,18 +2,10 @@ import { Request, Response, NextFunction } from 'express';
 import * as feedbackService from '../services/feedback.service.js';
 import { FeedbackStatus } from '../models/FeedbackMessage.js';
 import { logAdminAction } from '../services/adminAudit.service.js';
+import { handleServiceError } from '../utils/httpError.js';
 
 const paramString = (v: string | string[] | undefined): string =>
   (Array.isArray(v) ? v[0] : v) ?? '';
-
-const handleServiceError = (err: unknown, res: Response, next: NextFunction): void => {
-  const status = (err as { status?: number }).status;
-  if (status === 400 || status === 404 || status === 502) {
-    res.status(status).json({ ok: false, error: (err as Error).message });
-    return;
-  }
-  next(err);
-};
 
 export const listHandler = async (
   req: Request,
@@ -24,7 +16,8 @@ export const listHandler = async (
     const status = req.query.status as FeedbackStatus | undefined;
     const page = Math.max(1, Number(req.query.page) || 1);
     const limit = Math.min(100, Math.max(1, Number(req.query.limit) || 25));
-    const result = await feedbackService.listFeedback(status, page, limit);
+    const sort = req.query.sort === 'oldest' ? 'oldest' : 'newest';
+    const result = await feedbackService.listFeedback(status, page, limit, sort);
     res.json({ ok: true, ...result });
   } catch (err) {
     next(err);

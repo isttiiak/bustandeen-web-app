@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CARD } from '../../bustanStyles.js';
 import { ADMIN_INPUT_SM, TableScroll } from '../adminParts.js';
@@ -36,11 +36,6 @@ export function SubmissionsTab({ isServant }: { isServant: boolean }) {
   const [page, setPage] = useState(1);
   const allQuery = useAllDonations(filterStatus === 'all' ? undefined : filterStatus, page);
   const allResult = allQuery.data;
-  // Deleting or deciding the last row of the last page must not leave an empty page.
-  const lastPage = allResult ? Math.max(1, Math.ceil(allResult.total / allResult.limit)) : page;
-  useEffect(() => {
-    if (page > lastPage) setPage(lastPage);
-  }, [page, lastPage]);
   const deleteDonation = useDeleteDonation();
   const reopenDonation = useReopenDonation();
   const [confirmReopenId, setConfirmReopenId] = useState<string | null>(null);

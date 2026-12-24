@@ -3650,12 +3650,6 @@
           "text": "Ṣaḥīḥ al-Bukhārī 6306"
         },
         {
-          "page": "admin",
-          "section": "Zikr requests: example reference",
-          "sectionBn": "যিকিরের অনুরোধ: উদাহরণ রেফারেন্স",
-          "text": "Bukhari 6306"
-        },
-        {
           "page": "duas",
           "section": "Duʿā by situation",
           "sectionBn": "পরিস্থিতি অনুযায়ী দুআ",
@@ -3680,7 +3674,6 @@
       "codeNotes": 0,
       "files": [
         "frontend/src/components/cycle/rayhanahShared.ts",
-        "frontend/src/pages/AdminZikrRequests.tsx",
         "frontend/src/seo/content/adhkar.ts",
         "frontend/src/seo/content/duas.ts",
         "frontend/src/utils/zikrLibrary.ts"
