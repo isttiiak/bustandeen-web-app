@@ -6,7 +6,7 @@ import nodemailer from 'nodemailer';
  * result to a function of the address to make those sends fail.
  */
 export function stubMail() {
-  const mail = { sent: [], fails: () => false };
+  const mail = { sent: [], messages: [], fails: () => false };
   process.env.ZOHO_SMTP_HOST = 'smtp.test.invalid';
   process.env.ZOHO_SMTP_PORT = '465';
   for (const box of ['SADAQAH', 'ANSAR', 'ISTIAK']) {
@@ -17,6 +17,7 @@ export function stubMail() {
     sendMail: async (message) => {
       if (mail.fails(message.to)) throw new Error('535 refused');
       mail.sent.push(message.to);
+      mail.messages.push(message);
       return { messageId: `<${mail.sent.length}@test.invalid>` };
     },
   });

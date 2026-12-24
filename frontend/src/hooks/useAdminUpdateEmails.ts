@@ -10,6 +10,8 @@ export interface UpdateEmailAudience {
   notSet: number;
   notSetUsers: Array<{ uid: string; email: string; name: string }>;
   notSetListTruncated: boolean;
+  /** Turned update emails off: never sent to, and in none of the counts above. */
+  optedOut: number;
   trailer: string;
   /** The longest message that can be sent, closing lines included. */
   maxLength: number;
@@ -27,6 +29,8 @@ export interface UpdateEmailCampaignSummary {
   sent: number;
   failed: number;
   pending: number;
+  /** Turned update emails off (or the account is gone) before their turn. */
+  skipped: number;
 }
 
 export interface UpdateEmailRecipient {
@@ -34,7 +38,7 @@ export interface UpdateEmailRecipient {
   email: string;
   name: string;
   group: 'male' | 'female' | 'unset' | 'custom';
-  status: 'pending' | 'sent' | 'failed';
+  status: 'pending' | 'sent' | 'failed' | 'skipped';
   sentAt?: string;
   error?: string;
 }

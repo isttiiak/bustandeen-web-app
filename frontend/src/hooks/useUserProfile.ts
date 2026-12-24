@@ -22,6 +22,8 @@ export interface DBUserProfile {
   hijriManual?: boolean;
   dayStartMode?: 'fajr' | 'midnight' | 'maghrib';
   totalCount?: number;
+  /** false = no update or re-engagement emails (Settings, or the email's own link) */
+  emailUpdates?: boolean;
   /** T3.3 onboarding (utils/onboarding.ts onboardingMode). */
   onboardingRequired?: boolean;
   onboardedAt?: string | null;
@@ -123,6 +125,15 @@ export function useSetGender() {
   return useUserMutation(
     (gender: 'male' | 'female') =>
       api.patch<UserReply>('/api/user/me', { gender }).then((r) => r.data),
+    { networkMode: 'always' }
+  );
+}
+
+/** Turns update emails on or off. Fails at once when offline, so Settings can say so. */
+export function useSetEmailUpdates() {
+  return useUserMutation(
+    (emailUpdates: boolean) =>
+      api.patch<UserReply>('/api/user/me', { emailUpdates }).then((r) => r.data),
     { networkMode: 'always' }
   );
 }

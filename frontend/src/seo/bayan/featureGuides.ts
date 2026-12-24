@@ -619,4 +619,117 @@ export const FEATURE_GUIDES: Guide[] = [
       },
     },
   },
+  {
+    slug: 'emails-from-bustandeen',
+    parent: 'getting-started',
+    icon: 'start',
+    appPath: '/settings',
+    updated: '2026-12-24',
+    text: {
+      en: {
+        title: 'Emails from Bustandeen',
+        summary: 'Which emails we send, and how to stop the ones you do not want.',
+        sections: [
+          {
+            heading: 'Emails you can turn off',
+            paragraphs: ['We call these update emails. We send them rarely.'],
+            list: [
+              'News about Bustandeen, such as a new feature.',
+              'A gentle note when you have been away for a long time.',
+            ],
+          },
+          {
+            heading: 'Emails that always reach you',
+            paragraphs: ['These answer something you did, so the switch does not change them.'],
+            list: [
+              'Links to sign up, confirm your email or reset your password.',
+              'Replies to feedback, zikr requests and other messages you send us.',
+              'The status and the receipt of your sadaqah.',
+            ],
+          },
+          {
+            heading: 'Turning them off from an email',
+            paragraphs: ['You do not need to sign in.'],
+            steps: [
+              'Open any update email and go to its last line.',
+              'Tap "Stop update emails".',
+              'On the page that opens, tap Stop update emails to confirm.',
+            ],
+          },
+          {
+            heading: 'Turning them off in the app',
+            paragraphs: ['You need to be signed in.'],
+            steps: ['Open Settings.', 'Find Emails.', 'Switch Update emails off.'],
+          },
+          {
+            heading: 'Changing your mind',
+            paragraphs: [
+              'Switch Update emails on again in Settings, or tap "Turn them back on" on the page the link opens. The link in an old email keeps working.',
+            ],
+          },
+          {
+            heading: 'Common questions',
+            paragraphs: [
+              'Some mail apps show their own Unsubscribe button beside our name. It does the same thing.',
+              'An email that was already on its way may still arrive after you turn them off.',
+              'If you forward an update email, the person who gets it can use your link too. It can only turn these emails off or on, nothing else.',
+            ],
+          },
+        ],
+        cta: 'Open Settings',
+      },
+      bn: {
+        title: 'Bustandeen-এর ইমেইল',
+        summary: 'আমরা কোন ইমেইল পাঠাই, আর যেগুলো চান না সেগুলো কীভাবে বন্ধ করবেন।',
+        sections: [
+          {
+            heading: 'যে ইমেইল বন্ধ করা যায়',
+            paragraphs: ['এগুলোকে আমরা খবরাখবরের ইমেইল বলি। এমন ইমেইল আমরা কমই পাঠাই।'],
+            list: [
+              'Bustandeen-এর খবর, যেমন নতুন কোনো ফিচার।',
+              'অনেক দিন অ্যাপে না এলে একটি কোমল বার্তা।',
+            ],
+          },
+          {
+            heading: 'যে ইমেইল সব সময় পাবেন',
+            paragraphs: ['এগুলো আপনার কোনো কাজের জবাবে যায়, তাই সুইচটি এগুলো বদলায় না।'],
+            list: [
+              'সাইন আপ, ইমেইল নিশ্চিত করা বা পাসওয়ার্ড রিসেটের লিঙ্ক।',
+              'মতামত, যিকিরের অনুরোধ ও আপনার অন্য বার্তার উত্তর।',
+              'আপনার সদকার অবস্থা ও রসিদ।',
+            ],
+          },
+          {
+            heading: 'ইমেইল থেকে বন্ধ করা',
+            paragraphs: ['সাইন ইন করতে হবে না।'],
+            steps: [
+              'যেকোনো খবরাখবরের ইমেইল খুলে শেষ লাইনে যান।',
+              '"Stop update emails" চাপুন।',
+              'যে পাতা খুলবে সেখানে খবরাখবরের ইমেইল বন্ধ করুন চেপে নিশ্চিত করুন।',
+            ],
+          },
+          {
+            heading: 'অ্যাপ থেকে বন্ধ করা',
+            paragraphs: ['সাইন ইন করা থাকতে হবে।'],
+            steps: ['সেটিংস খুলুন।', 'ইমেইল অংশে যান।', 'খবরাখবরের ইমেইল সুইচটি বন্ধ করুন।'],
+          },
+          {
+            heading: 'মত বদলালে',
+            paragraphs: [
+              'সেটিংসে খবরাখবরের ইমেইল আবার চালু করুন, অথবা লিঙ্কের পাতায় "আবার চালু করুন" চাপুন। পুরোনো ইমেইলের লিঙ্কও কাজ করে।',
+            ],
+          },
+          {
+            heading: 'সাধারণ প্রশ্ন',
+            paragraphs: [
+              'কিছু ইমেইল অ্যাপ আমাদের নামের পাশে নিজেদের Unsubscribe বোতাম দেখায়। সেটিও একই কাজ করে।',
+              'বন্ধ করার আগেই পাঠানো হয়ে গেছে এমন ইমেইল পরে এসে পৌঁছাতে পারে।',
+              'খবরাখবরের ইমেইল কাউকে ফরোয়ার্ড করলে তিনিও আপনার লিঙ্কটি ব্যবহার করতে পারবেন। লিঙ্কটি দিয়ে শুধু এই ইমেইল বন্ধ বা চালু করা যায়, আর কিছু নয়।',
+            ],
+          },
+        ],
+        cta: 'সেটিংস খুলুন',
+      },
+    },
+  },
 ];

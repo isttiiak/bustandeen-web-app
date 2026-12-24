@@ -7,7 +7,7 @@ import UpdateEmailCampaign, {
   UpdateEmailAudience,
 } from '../models/UpdateEmailCampaign.js';
 import { sendMail } from './email.service.js';
-import { toSimpleHtml } from './sadaqahEmail.templates.js';
+import { withUnsubscribe } from './emailUpdates.service.js';
 import { EMAIL_TAGLINE, SIGN_OFF } from './emailBrand.js';
 import { httpError } from '../utils/httpError.js';
 
@@ -32,8 +32,11 @@ const groupOf = (gender?: string | null): Group =>
 const firstNameOf = (u: { firstName?: string | null; displayName?: string | null }): string =>
   (u.firstName?.trim() || u.displayName?.trim() || '').split(/\s+/)[0] ?? '';
 
+const REACHABLE = { disabled: { $ne: true }, email: { $exists: true, $ne: '' } };
+
+/** Accounts a group send may reach: open, and not opted out. */
 async function loadAudienceUsers(): Promise<AudienceUser[]> {
-  const rows = await User.find({ disabled: { $ne: true }, email: { $exists: true, $ne: '' } })
+  const rows = await User.find({ ...REACHABLE, emailOptOutAt: null })
     .select('uid email firstName displayName gender')
     .lean();
   return rows
@@ -54,6 +57,8 @@ export interface AudienceSummary {
    * to say"), listed so they can be picked one by one. Capped for the page. */
   notSetUsers: Array<{ uid: string; email: string; name: string }>;
   notSetListTruncated: boolean;
+  /** Turned update emails off, so in none of the counts above. */
+  optedOut: number;
   trailer: string;
   /** The longest message that can be sent, closing lines included. */
   maxLength: number;
@@ -63,7 +68,10 @@ export interface AudienceSummary {
 const NOT_SET_LIST_CAP = 300;
 
 export async function getAudienceSummary(): Promise<AudienceSummary> {
-  const users = await loadAudienceUsers();
+  const [users, optedOut] = await Promise.all([
+    loadAudienceUsers(),
+    User.countDocuments({ ...REACHABLE, emailOptOutAt: { $ne: null } }),
+  ]);
   const unset = users.filter((u) => u.group === 'unset');
   return {
     brothers: users.filter((u) => u.group === 'male').length,
@@ -73,6 +81,7 @@ export async function getAudienceSummary(): Promise<AudienceSummary> {
       .slice(0, NOT_SET_LIST_CAP)
       .map((u) => ({ uid: u.uid, email: u.email, name: u.name })),
     notSetListTruncated: unset.length > NOT_SET_LIST_CAP,
+    optedOut,
     trailer: SIGN_OFF,
     maxLength: UPDATE_EMAIL_MAX,
     sender: 'ansar@bustandeen.com',
@@ -118,6 +127,28 @@ function normaliseEmails(emails: string[]): string[] {
   return [...new Set(emails.map((e) => e.trim().toLowerCase()).filter(Boolean))];
 }
 
+/** `uid` of a typed address that belongs to no account. */
+const NO_ACCOUNT = 'custom:';
+const OPTED_OUT = 'Turned update emails off';
+
+/** The accounts behind typed addresses, whatever the letter case. */
+async function accountsByEmail(
+  emails: string[]
+): Promise<Map<string, { uid: string; name: string; optedOut: boolean }>> {
+  const rows = await User.find({ email: { $in: emails } })
+    .collation({ locale: 'en', strength: 2 })
+    .select('uid email firstName displayName emailOptOutAt')
+    // Two accounts can share an address: the one that opted out comes last and wins.
+    .sort({ emailOptOutAt: 1 })
+    .lean();
+  return new Map(
+    rows.map((u) => [
+      u.email.toLowerCase(),
+      { uid: u.uid, name: firstNameOf(u), optedOut: !!u.emailOptOutAt },
+    ])
+  );
+}
+
 export async function createCampaign(
   input: CampaignInput,
   createdBy: string
@@ -129,29 +160,39 @@ export async function createCampaign(
       `The message is ${body.length - UPDATE_EMAIL_MAX} characters too long (the closing lines count too).`
     );
   }
-  const users = await loadAudienceUsers();
   const custom = normaliseEmails(input.customEmails ?? []);
   if (custom.length > 0) {
-    // Special or test send: exactly these addresses. When one belongs to an
-    // account, its first name is kept only so the history reads well.
-    const byEmail = new Map(users.map((u) => [u.email.toLowerCase(), u]));
+    // Special or test send: exactly these addresses, except people who turned
+    // update emails off. When one belongs to an account, its first name is
+    // kept so the history reads well.
+    const byEmail = await accountsByEmail(custom);
+    const recipients = custom.map((email) => {
+      const account = byEmail.get(email);
+      return {
+        uid: account?.uid ?? `${NO_ACCOUNT}${email}`,
+        email,
+        name: account?.name ?? '',
+        group: 'custom' as const,
+        ...(account?.optedOut
+          ? { status: 'skipped' as const, error: OPTED_OUT }
+          : { status: 'pending' as const }),
+      };
+    });
+    if (!recipients.some((r) => r.status === 'pending')) {
+      throw httpError(400, 'Everyone on this list has turned update emails off.');
+    }
     return UpdateEmailCampaign.create({
       subject: input.subject,
       body,
       audience: 'custom',
       createdBy,
-      recipients: custom.map((email) => ({
-        uid: byEmail.get(email)?.uid ?? `custom:${email}`,
-        email,
-        name: byEmail.get(email)?.name ?? '',
-        group: 'custom',
-        status: 'pending',
-      })),
+      recipients,
     });
   }
   if (!input.audience || !input.notSetMode) {
     throw httpError(400, 'Choose a group or enter custom recipients.');
   }
+  const users = await loadAudienceUsers();
   const recipients = selectRecipients(users, input.audience, input.notSetMode, input.selectedUids);
   if (recipients.length === 0) throw httpError(400, 'No recipients match this selection.');
   if (recipients.length > MAX_RECIPIENTS) {
@@ -192,6 +233,23 @@ async function current(id: string): Promise<IUpdateEmailCampaign> {
   return campaign;
 }
 
+/** Asks again right before sending: a send can be finished days after it began.
+ *  Anyone who opted out, was blocked or deleted their account since is skipped. */
+async function skipUnwilling(batch: IUpdateEmailRecipient[]): Promise<IUpdateEmailRecipient[]> {
+  const accounts = batch.filter((r) => !r.uid.startsWith(NO_ACCOUNT));
+  const rows = await User.find({ uid: { $in: accounts.map((r) => r.uid) } })
+    .select('uid disabled emailOptOutAt')
+    .lean();
+  const byUid = new Map(rows.map((u) => [u.uid, u]));
+  for (const r of accounts) {
+    const user = byUid.get(r.uid);
+    if (user && !user.disabled && !user.emailOptOutAt) continue;
+    r.status = 'skipped';
+    r.error = user?.emailOptOutAt ? OPTED_OUT : 'Account blocked or deleted';
+  }
+  return batch.filter((r) => r.status === 'pending');
+}
+
 /**
  * Sends the next CHUNK_SIZE pending recipients. Safe to call repeatedly and
  * from two tabs at once: only the request holding the lease sends; any other
@@ -204,15 +262,15 @@ export async function sendNextChunk(
   if (!campaign) return { campaign: await current(id), busy: true };
 
   try {
-    const batch = campaign.recipients.filter((r) => r.status === 'pending').slice(0, CHUNK_SIZE);
+    const batch = await skipUnwilling(
+      campaign.recipients.filter((r) => r.status === 'pending').slice(0, CHUNK_SIZE)
+    );
     const sendOne = async (r: IUpdateEmailRecipient): Promise<void> => {
-      // One shared message for everyone: bulk updates address the whole community.
-      const text = campaign.body;
+      // One shared message for everyone; only the unsubscribe link is personal.
       const messageId = await sendMail({
         to: r.email,
         subject: campaign.subject,
-        text,
-        html: toSimpleHtml(text),
+        ...withUnsubscribe(campaign.body, r.uid.startsWith(NO_ACCOUNT) ? null : r.uid),
         from: 'ansar',
       });
       if (messageId) {
@@ -261,6 +319,7 @@ export interface CampaignSummary {
   sent: number;
   failed: number;
   pending: number;
+  skipped: number;
 }
 
 export const summarise = (c: IUpdateEmailCampaign): CampaignSummary => ({
@@ -274,6 +333,7 @@ export const summarise = (c: IUpdateEmailCampaign): CampaignSummary => ({
   sent: c.recipients.filter((r) => r.status === 'sent').length,
   failed: c.recipients.filter((r) => r.status === 'failed').length,
   pending: c.recipients.filter((r) => r.status === 'pending').length,
+  skipped: c.recipients.filter((r) => r.status === 'skipped').length,
 });
 
 export async function listCampaigns(): Promise<CampaignSummary[]> {

@@ -59,6 +59,9 @@ export default function UpdateEmailRow({ c }: { c: UpdateEmailCampaignSummary })
           {shown.pending > 0 && (
             <p className="text-[11px] text-brand-gold">{shown.pending} not sent yet</p>
           )}
+          {shown.skipped > 0 && (
+            <p className="text-[11px] text-white/70">{shown.skipped} skipped</p>
+          )}
           {shown.failed > 0 && <p className="text-[11px] text-red-300">{shown.failed} failed</p>}
         </div>
       </div>
@@ -121,7 +124,7 @@ export default function UpdateEmailRow({ c }: { c: UpdateEmailCampaignSummary })
                             : 'text-white/70'
                       }
                     >
-                      {r.status}
+                      {r.status === 'skipped' && r.error ? `skipped: ${r.error}` : r.status}
                     </span>
                   </li>
                 ))}
