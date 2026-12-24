@@ -2,6 +2,33 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.216.0 - The admin panel's queues and content tools do more of the work - 2026-12-25
+
+Tenth part of the admin panel audit of 2026-12-24 (items E16 to E24, N4, N10).
+
+### Added
+
+- **Search donations** (E16) by transaction ID, email, phone number (in any spelling) or name.
+- **Feedback as a work queue** (E19): search, a type filter and a team note. A reply is looked at once more before it is sent, and its text, sender and time are kept and shown (`FeedbackMessage.replies`). Older answers were never saved. Deleting an account removes the note and the replies; a person's own backup has the replies, without the admin's address.
+- **Saved replies** (N4): the team's own texts in English and Bangla, with the person's name filled in, for feedback and Compose. `/api/admin/reply-templates`; only the Servant deletes one.
+- **Preview and test** (N10) for update, welcome, re-engagement and custom emails, made by the same code that sends them and shown in a sealed frame. A test goes only to the admin's own address. `/api/admin/email-preview`.
+- **Correct a live banner in place** (E21): `PATCH /api/admin/announcements/:id`, with character counts and a preview made of the site's own banner, at phone and desktop width.
+- **Audit log** (E23): filter by action and dates, open the person, donation, message or request an entry names, and details in plain words.
+
+### Changed
+
+- **Checking a donation** (E17): copy buttons for the transaction ID and phone number, when it was submitted and how long it waits. The longest waiting comes first.
+- **Quarterly report** (E18): quarters are chosen from a list that starts with the last finished one. Publishing one that has not ended warns first.
+- **Library** (E20): search, category in the edit form, and Arabic large enough to check, marked as Arabic.
+- **Reference checks** (E22): 25 at a time, a filter for every status, larger links, and a question before "Confirmed by a scholar" is public.
+- **Ops health** (E24): one overall status at the top, "Checked at", Refresh, and a new look every minute. A check that cannot be loaded never looks fine.
+- What an admin types to find a person is sent in the `X-Admin-Search` header, not in the request address, so names and email addresses stay out of server logs.
+- The banner's second line on the site has more contrast.
+
+### Tests
+
+- `adminQueueTools.e2e.test.js`, `adminQueueTools.test.ts`, `e2e/admin-queues.spec.ts`.
+
 ## v5.215.0 - The admin panel finds people faster, and its lists stay as you left them - 2026-12-24
 
 Ninth part of the admin panel audit of 2026-12-24 (items E10 to E15, Q5).

@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import * as sadaqahService from '../services/sadaqah.service.js';
 import * as adminDonorAnalyticsService from '../services/adminDonorAnalytics.service.js';
+import { adminSearch, queryId } from '../utils/adminSearch.js';
 import { audit, isoDate } from '../utils/audit.js';
 import { handleServiceError } from '../utils/httpError.js';
 
@@ -35,7 +36,11 @@ export const listAllHandler = async (
     // the same for its own zod-coerced query params.
     const page = req.query.page ? Number(req.query.page) : 1;
     const limit = req.query.limit ? Number(req.query.limit) : 20;
-    const result = await sadaqahService.listAll(status, page, limit);
+    const result = await sadaqahService.listAll(
+      { status, search: adminSearch(req), id: queryId(req.query.id) },
+      page,
+      limit
+    );
     res.json({ ok: true, ...result });
   } catch (err) {
     next(err);

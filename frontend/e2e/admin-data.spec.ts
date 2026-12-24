@@ -51,7 +51,17 @@ test('a reference check needs a name, and a scholar needs their own', async ({ p
   await expect(page.getByText("Enter the scholar's name. Nothing was saved.")).toBeVisible();
   expect(calls.filter((c) => c.startsWith('PUT'))).toHaveLength(1);
   await scholar.fill('Example Scholar');
-  expect(await sent(page, CHECKS, () => button(page, 'Save').click())).toMatchObject({
+  // Public at once in the scholar's name, so it is read back first.
+  await button(page, 'Save').click();
+  const ask = page.getByRole('alertdialog');
+  await expect(ask).toContainText('Example Scholar confirmed');
+  await ask.getByRole('button', { name: 'Cancel' }).click();
+  await expect(scholar).toHaveValue('Example Scholar');
+  expect(calls.filter((c) => c.startsWith('PUT'))).toHaveLength(1);
+  await button(page, 'Save').click();
+  expect(
+    await sent(page, CHECKS, () => ask.getByRole('button', { name: 'Confirmed by them' }).click())
+  ).toMatchObject({
     status: 'scholar-confirmed',
     by: 'Example Scholar',
   });
@@ -80,7 +90,7 @@ test("the admin's name is filled in, and a note keeps who checked and when", asy
     },
   };
   await page.reload();
-  await page.getByRole('checkbox', { name: 'Only unchecked' }).uncheck();
+  await page.getByRole('combobox', { name: 'Show', exact: true }).selectOption('source-verified');
   await expect(page.getByText(/last saved by other@example\.test/)).toBeVisible();
   const note = page.getByRole('textbox', { name: /^Note for/ });
   await note.fill('Second edition');

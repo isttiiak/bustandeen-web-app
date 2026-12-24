@@ -8,7 +8,7 @@ import {
   XMarkIcon,
 } from '@heroicons/react/24/outline';
 import Seo from '../components/Seo.js';
-import { AdminTitle } from '../components/admin/adminParts.js';
+import { AdminTitle, BTN_SMALL } from '../components/admin/adminParts.js';
 import {
   useOpsHealth,
   useRateLimitHits,
@@ -21,6 +21,7 @@ import {
   type SenderDiagnostics,
   type StorageUsage,
 } from '../hooks/useAdminOps.js';
+import { opsProblems } from '../utils/opsProblems.js';
 import { QueryState } from '../components/admin/QueryState.js';
 
 function StatusPill({ ok, label }: { ok: boolean; label: string }) {
@@ -342,6 +343,66 @@ function CronSection({ runs }: { runs: CronRunSummary[] }) {
   );
 }
 
+/** One answer at the top, how old it is, and a way to look again. */
+function Overall({
+  checks,
+  problems,
+}: {
+  checks: {
+    isPending: boolean;
+    isError: boolean;
+    isFetching: boolean;
+    dataUpdatedAt: number;
+    refetch: () => Promise<unknown>;
+  }[];
+  problems: string[];
+}) {
+  const failed = checks.filter((c) => c.isError).length;
+  // A check that did not come through is no good news.
+  const all = failed
+    ? [`${failed} of ${checks.length} checks could not be loaded.`, ...problems]
+    : problems;
+  const loading = checks.some((c) => c.isPending);
+  const oldest = Math.min(...checks.map((c) => c.dataUpdatedAt));
+  const busy = checks.some((c) => c.isFetching);
+  const bad = all.length > 0;
+  return (
+    <section
+      aria-label="Overall status"
+      className={`rounded-card border p-4 shadow-elev-2 flex flex-wrap items-start justify-between gap-3 ${
+        bad ? 'border-red-400/40 bg-red-400/5' : 'border-brand-border bg-brand-deep'
+      }`}
+    >
+      <div role="status" className="min-w-0 space-y-1">
+        <p className={`font-bold ${bad ? 'text-red-400' : 'text-white'}`}>
+          {bad ? 'Needs a look' : loading ? 'Checking…' : 'Everything works'}
+        </p>
+        {bad && (
+          <ul className="list-disc pl-5 text-sm text-white/80">
+            {all.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+      <div className="flex items-center gap-3">
+        <p className="text-xs text-white/70">
+          {oldest > 0 && `Checked at ${new Date(oldest).toLocaleTimeString()}. `}
+          Looks again every minute.
+        </p>
+        <button
+          type="button"
+          onClick={() => checks.forEach((c) => void c.refetch())}
+          disabled={busy}
+          className={BTN_SMALL}
+        >
+          Refresh
+        </button>
+      </div>
+    </section>
+  );
+}
+
 export default function AdminOpsHealth() {
   const { t } = useTranslation();
   // Each part loads and fails on its own: this page is opened when something
@@ -356,6 +417,7 @@ export default function AdminOpsHealth() {
   const storage = storageQuery.data;
   const csp = cspQuery.data;
   const appErrors = errorsQuery.data;
+  const checks = [healthQuery, hitsQuery, storageQuery, cspQuery, errorsQuery];
 
   // Defensive against a stale cached frontend bundle briefly calling into an
   // API response shape it wasn't built against (this page's response shape
@@ -379,6 +441,8 @@ export default function AdminOpsHealth() {
           title={t('adminOpsHealth.title', 'Ops health')}
           subtitle={t('adminOpsHealth.subtitle', 'Email, database and sign-in status.')}
         />
+
+        <Overall checks={checks} problems={opsProblems({ health, storage, errors: appErrors })} />
 
         <QueryState query={healthQuery} what="the system status and email senders" />
 

@@ -10,6 +10,7 @@ import {
   type UpdateEmailCampaignSummary,
 } from '../hooks/useAdminUpdateEmails.js';
 import { ADMIN_INPUT_SM } from './admin/adminParts.js';
+import { EmailPreview } from './admin/EmailPreview.js';
 import UpdateEmailRow, { errorText } from './admin/UpdateEmailRow.js';
 import { BTN_PRIMARY, CARD } from './bustanStyles.js';
 import { QueryState } from './admin/QueryState.js';
@@ -345,6 +346,7 @@ export default function AdminUpdateEmails() {
                 `. ${audience.optedOut} turned update emails off and will not get it.`}
             </p>
           )}
+          <EmailPreview kind="update" subject={subject} body={body} />
           <button onClick={askToSend} disabled={!canSend} className={BTN_PRIMARY}>
             {send.isPending ? 'Sending…' : 'Send update'}
           </button>

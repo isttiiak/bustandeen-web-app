@@ -64,3 +64,7 @@ export function AdminHero({ title, subtitle }: { title: ReactNode; subtitle?: Re
     </section>
   );
 }
+
+/** Arabic large enough to check every vowel mark. */
+export const ARABIC_FONT = "text-xl leading-loose font-['Amiri','Scheherazade_New',serif]";
+export const ARABIC_TEXT = `${ARABIC_FONT} text-brand-emerald`;

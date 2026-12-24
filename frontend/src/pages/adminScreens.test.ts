@@ -26,6 +26,14 @@ import updateEmails from '../components/AdminUpdateEmails.tsx?raw';
 import fieldError from '../components/admin/FieldError.tsx?raw';
 import queryState from '../components/admin/QueryState.tsx?raw';
 import adminPager from '../components/admin/AdminPager.tsx?raw';
+import bannerPreview from '../components/admin/BannerPreview.tsx?raw';
+import categorySelect from '../components/admin/CategorySelect.tsx?raw';
+import choice from '../components/admin/Choice.tsx?raw';
+import copyButton from '../components/admin/CopyButton.tsx?raw';
+import emailPreview from '../components/admin/EmailPreview.tsx?raw';
+import feedbackCard from '../components/admin/FeedbackCard.tsx?raw';
+import oneEntryNote from '../components/admin/OneEntryNote.tsx?raw';
+import replyTemplates from '../components/admin/ReplyTemplates.tsx?raw';
 import libraryItemRow from '../components/admin/LibraryItemRow.tsx?raw';
 import zikrEntryFields from '../components/admin/ZikrEntryFields.tsx?raw';
 import updateEmailRow from '../components/admin/UpdateEmailRow.tsx?raw';
@@ -78,6 +86,14 @@ const FILES: Record<string, string> = {
   DeleteUserDialog: deleteUserDialog,
   UserEmailHistory: userEmailHistory,
   LibraryItemRow: libraryItemRow,
+  BannerPreview: bannerPreview,
+  CategorySelect: categorySelect,
+  Choice: choice,
+  CopyButton: copyButton,
+  EmailPreview: emailPreview,
+  FeedbackCard: feedbackCard,
+  OneEntryNote: oneEntryNote,
+  ReplyTemplates: replyTemplates,
   ZikrEntryFields: zikrEntryFields,
   AdminSadaqah: sadaqah,
   // The Sadaqah admin tabs, cut out of the page (audit P4-1).

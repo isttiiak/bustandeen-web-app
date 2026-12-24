@@ -12,6 +12,7 @@ import {
   CALENDAR_REQUEST_CATEGORY,
   LANGUAGE_REQUEST_CATEGORY,
 } from '../validation/feedback.schemas.js';
+import { wordsIn } from '../utils/adminSearch.js';
 import { httpError } from '../utils/httpError.js';
 
 const REVIEW_INBOX = process.env.FEEDBACK_REVIEW_EMAIL ?? 'ansar@bustandeen.com';
@@ -135,14 +136,49 @@ export interface FeedbackListResult {
   limit: number;
 }
 
+/** Two kinds arrive without a person behind them: a language and a calendar
+ *  request, stored as feedback under their own category. */
+export type FeedbackType = 'feedback' | 'contact' | 'language' | 'calendar';
+
+const TYPE_FILTERS = new Map<FeedbackType, Record<string, unknown>>([
+  [
+    'feedback',
+    {
+      kind: 'feedback',
+      category: { $nin: [LANGUAGE_REQUEST_CATEGORY, CALENDAR_REQUEST_CATEGORY] },
+    },
+  ],
+  ['contact', { kind: 'contact' }],
+  ['language', { category: LANGUAGE_REQUEST_CATEGORY }],
+  ['calendar', { category: CALENDAR_REQUEST_CATEGORY }],
+]);
+
+export const isFeedbackType = (v: unknown): v is FeedbackType =>
+  TYPE_FILTERS.has(v as FeedbackType);
+
+export interface FeedbackListFilter {
+  status?: FeedbackStatus;
+  type?: FeedbackType;
+  /** Words in the name, the email, the message, our answers or the note. */
+  search?: string;
+  id?: string;
+}
+
+const SEARCH_FIELDS = ['name', 'email', 'message', 'replies.body', 'adminNote'];
+
 export const listFeedback = async (
-  status: FeedbackStatus | undefined,
+  { status, type, search, id }: FeedbackListFilter,
   page: number,
   limit: number,
   sort: 'newest' | 'oldest' = 'newest'
 ): Promise<FeedbackListResult> => {
   const order = sort === 'oldest' ? 1 : -1;
-  const filter = status ? { status } : {};
+  const filter = {
+    ...(status && { status: { $eq: status } }),
+    ...(type && TYPE_FILTERS.get(type)),
+    ...(id && { _id: { $eq: id } }),
+    ...(search && wordsIn(search, SEARCH_FIELDS)),
+  };
   const [messages, total] = await Promise.all([
     FeedbackMessage.find(filter)
       .sort({ createdAt: order, _id: order })
@@ -181,9 +217,11 @@ export const replyToFeedback = async (
     throw httpError(502, 'Send failed — check System & ops health for the logged error.');
   }
 
+  const sentAt = new Date();
   doc.status = 'replied';
-  doc.repliedAt = new Date();
+  doc.repliedAt = sentAt;
   doc.repliedBy = repliedBy;
+  doc.replies.push({ body, sentAt, sentBy: repliedBy });
   await doc.save();
   return doc;
 };
@@ -204,6 +242,17 @@ export const markRepliedExternally = async (
   doc.repliedAt = new Date();
   doc.repliedBy = repliedBy;
   await doc.save();
+  return doc;
+};
+
+/** The team's own note on a message. Empty removes it. */
+export const setFeedbackNote = async (id: string, note: string): Promise<IFeedbackMessage> => {
+  const doc = await FeedbackMessage.findByIdAndUpdate(
+    id,
+    { $set: { adminNote: note || null } },
+    { returnDocument: 'after', runValidators: true }
+  );
+  if (!doc) throw httpError(404, 'Feedback message not found');
   return doc;
 };
 

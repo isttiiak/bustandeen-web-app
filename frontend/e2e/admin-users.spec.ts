@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page, type Request } from '@playwright/test';
 import { adminRead } from './adminData.js';
 import { mockAdmin, openMenu, openPanel } from './adminMock.js';
 
@@ -8,12 +8,18 @@ import { mockAdmin, openMenu, openPanel } from './adminMock.js';
 test.use({ serviceWorkers: 'block' });
 test.describe.configure({ mode: 'parallel' });
 
+/** What was typed to find someone: a header, so no address is in a server log. */
+const typed = (r: Request) => decodeURIComponent(r.headers()['x-admin-search'] ?? '');
+
 /** The questions one list was asked, as they left the browser. */
 function asked(page: Page, list: string): URLSearchParams[] {
   const questions: URLSearchParams[] = [];
   page.on('request', (r) => {
     const url = new URL(r.url());
-    if (r.method() === 'GET' && url.pathname.endsWith(list)) questions.push(url.searchParams);
+    if (r.method() === 'GET' && url.pathname.endsWith(list)) {
+      if (typed(r)) url.searchParams.set('typed', typed(r));
+      questions.push(url.searchParams);
+    }
   });
   return questions;
 }
@@ -24,7 +30,7 @@ test('typing a name asks once, and the old rows stay until the answer', async ({
   const hold = new Promise<void>((done) => (answer = done));
   await mockAdmin(page, { api: adminRead });
   await page.route('**/api/admin/users?*', async (route) => {
-    if (new URL(route.request().url()).searchParams.has('search')) await hold;
+    if (typed(route.request())) await hold;
     await route.fallback();
   });
   await openPanel(page);
@@ -38,7 +44,7 @@ test('typing a name asks once, and the old rows stay until the answer', async ({
   await expect(row).toBeVisible();
   answer();
   await expect(page.getByText('812 people')).toBeVisible();
-  expect(questions.map((q) => q.get('search'))).toEqual(['amina r']);
+  expect(questions.map((q) => q.get('typed'))).toEqual(['amina r']);
 });
 
 test('filters reach the server and survive a person, Back and a reload', async ({ page }) => {
@@ -59,7 +65,7 @@ test('filters reach the server and survive a person, Back and a reload', async (
 
   // A name or an email address never goes into the address bar.
   await box(page, 'Search name, email or uid…').fill('person1@example.test');
-  await expect.poll(() => questions.at(-1)?.get('search')).toBe('person1@example.test');
+  await expect.poll(() => questions.at(-1)?.get('typed')).toBe('person1@example.test');
   expect(page.url()).not.toContain('person1');
 
   const restored = async () => {
@@ -113,10 +119,10 @@ test('the other lists keep theirs too', async ({ page }) => {
   await expect(page.getByText('owner@example.test')).toBeVisible();
   const questions = asked(page, '/admin/audit-log');
   await page.getByLabel('Filter by admin email…').pressSequentially('ansar', { delay: 30 });
-  await expect.poll(() => questions.map((q) => q.get('actor'))).toEqual(['ansar']);
-  await page.getByLabel('Filter by area').selectOption('users');
+  await expect.poll(() => questions.map((q) => q.get('typed'))).toEqual(['ansar']);
+  await page.getByLabel('Area').selectOption('users');
   await page.reload();
-  await expect(page.getByLabel('Filter by area')).toHaveValue('users');
+  await expect(page.getByLabel('Area')).toHaveValue('users');
   expect(page.url()).not.toContain('ansar');
 });
 
@@ -160,10 +166,16 @@ test('a filter shows its new value at once, also on a slow device', async ({ pag
   await openPanel(page);
   await page.goto('/admin/references');
   // Read in the same breath as the click: the address follows a moment later.
-  const box = page.getByRole('checkbox', { name: 'Only unchecked' });
-  expect(await box.evaluate((el: HTMLInputElement) => (el.click(), el.checked))).toBe(false);
+  const show = page.getByRole('combobox', { name: 'Show', exact: true });
+  const choose = (value: string) =>
+    show.evaluate((el: HTMLSelectElement, to) => {
+      el.value = to;
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+      return el.value;
+    }, value);
+  expect(await choose('all')).toBe('all');
   await expect(page).toHaveURL(/show=all/);
-  expect(await box.evaluate((el: HTMLInputElement) => (el.click(), el.checked))).toBe(true);
+  expect(await choose('unchecked')).toBe('unchecked');
   await expect(page).toHaveURL(/references$/);
 
   // The menu opens the list afresh: nothing of the last choice is left.

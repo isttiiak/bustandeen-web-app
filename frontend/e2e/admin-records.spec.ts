@@ -101,7 +101,8 @@ test('the audit log names sign-ins, re-linked logins and opened people', async (
   await openPanel(page);
   await page.goto('/admin/audit-log');
   const signIn = page.getByRole('row', { name: /Entered their password/ });
-  await expect(signIn).toContainText('browser: Chrome · system: Windows');
+  await expect(signIn).toContainText('Browser: Chrome');
+  await expect(signIn).toContainText('System: Windows');
   await expect(page.getByRole('row', { name: /Connected to a new Firebase login/ })).toBeVisible();
   await expect(page.getByRole('row', { name: /Opened a person's details/ })).toBeVisible();
   await expect(page.getByText(/Sign-ins are kept for 90 days/)).toBeVisible();

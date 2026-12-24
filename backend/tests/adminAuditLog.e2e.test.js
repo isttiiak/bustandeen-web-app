@@ -56,8 +56,12 @@ describe('Audit log filters (U8.6)', () => {
     if (mongo) await mongo.stop();
   });
 
-  const list = (query) =>
-    request(app).get('/api/admin/audit-log').query(query).set('X-Admin-Token', servant);
+  const list = ({ actor = '', ...query }) =>
+    request(app)
+      .get('/api/admin/audit-log')
+      .query(query)
+      .set('X-Admin-Token', servant)
+      .set('X-Admin-Search', encodeURIComponent(actor));
 
   test('only the Servant can read it', async () => {
     const res = await request(app).get('/api/admin/audit-log').set('X-Admin-Token', ansar);

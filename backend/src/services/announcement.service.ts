@@ -29,6 +29,30 @@ export const createAnnouncement = async (
 export const listAnnouncements = async (): Promise<IAnnouncement[]> =>
   Announcement.find().sort({ createdAt: -1 }).limit(50);
 
+/** Not switched off and not ended: what visitors can be shown. */
+const live = () => ({
+  active: true,
+  $or: [{ expiresAt: null }, { expiresAt: { $gt: new Date() } }],
+});
+
+/** Corrects the banner visitors see now. It keeps its id, so whoever closed it
+ *  for good is not shown it again. An earlier banner is history: "Reopen as
+ *  new" publishes it again. */
+export const updateAnnouncement = async (
+  id: string,
+  change: { title: string; body: string; expiresAt: Date | null }
+): Promise<IAnnouncement> => {
+  const doc = await Announcement.findOneAndUpdate(
+    { _id: { $eq: id }, ...live() },
+    { $set: change },
+    { returnDocument: 'after', runValidators: true }
+  );
+  if (doc) return doc;
+  if (!(await Announcement.exists({ _id: { $eq: id } })))
+    throw httpError(404, 'Announcement not found');
+  throw httpError(409, 'This banner is no longer shown, so it cannot be edited. Reopen it as new.');
+};
+
 export const deactivateAnnouncement = async (id: string): Promise<IAnnouncement> => {
   const doc = await Announcement.findByIdAndUpdate(
     id,
@@ -41,7 +65,4 @@ export const deactivateAnnouncement = async (id: string): Promise<IAnnouncement>
 
 /** Public — no auth. Never returns a deactivated or expired announcement. */
 export const getActiveAnnouncement = async (): Promise<IAnnouncement | null> =>
-  Announcement.findOne({
-    active: true,
-    $or: [{ expiresAt: null }, { expiresAt: { $gt: new Date() } }],
-  }).sort({ createdAt: -1, _id: -1 });
+  Announcement.findOne(live()).sort({ createdAt: -1, _id: -1 });

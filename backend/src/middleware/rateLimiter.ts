@@ -303,6 +303,14 @@ export const adminMfaLimiter = makeUidLimit(
   'adminMfa'
 );
 
+/** "Send a test to me": 20 per hour per admin. Each one is a real email. */
+export const adminTestEmailLimiter = makeUidLimit(
+  60 * 60 * 1000,
+  20,
+  { ok: false, error: 'Too many test emails. Please wait an hour and try again.' },
+  'adminTestEmail'
+);
+
 /** CSP violation reports: 60 per 15 min per IP. Browsers send one report per
  *  violation, so a single misconfigured page can burst; anything beyond this
  *  is noise or abuse. Throttled requests still get a 429 (browsers ignore it). */

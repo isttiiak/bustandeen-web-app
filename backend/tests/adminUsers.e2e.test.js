@@ -148,7 +148,7 @@ describe('Admin users — directory + welcome-email backfill (servant only)', ()
   test('servant search filters by email', async () => {
     const res = await request(app)
       .get('/api/admin/users')
-      .query({ search: 'already@test.dev' })
+      .set('X-Admin-Search', encodeURIComponent('already@test.dev'))
       .set('X-Admin-Token', ownerToken);
     expect(res.status).toBe(200);
     expect(res.body.total).toBe(1);

@@ -23,8 +23,8 @@ let mongo;
 
 const get = (path, query = {}, token = servant) =>
   request(app).get(`/api/admin/users${path}`).query(query).set('X-Admin-Token', token);
-const uids = async (query) => {
-  const res = await get('', query);
+const uids = async ({ search = '', ...query }) => {
+  const res = await get('', query).set('X-Admin-Search', encodeURIComponent(search));
   expect(res.status).toBe(200);
   expect(res.body.total).toBe(res.body.users.length);
   return res.body.users.map((u) => u.uid).sort();
@@ -107,7 +107,7 @@ describe('search', () => {
     expect(await uids({ search: '(dev)' })).toEqual(['Uid-Bilal']);
     expect(await uids({ search: '.*' })).toEqual([]);
     const res = await request(app)
-      .get('/api/admin/users?search[$ne]=x&country[$ne]=x')
+      .get('/api/admin/users?country[$ne]=x')
       .set('X-Admin-Token', servant);
     expect(res.status).toBe(200);
     expect(res.body.total).toBe(4);

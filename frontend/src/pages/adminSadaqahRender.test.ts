@@ -106,13 +106,13 @@ const ALL = [
 
 function seedSubmissions(qc: QueryClient) {
   qc.setQueryData(['admin', 'sadaqah', 'pending'], PENDING);
-  qc.setQueryData(['admin', 'sadaqah', 'all', 'verified', 1, 100], {
+  qc.setQueryData(['admin', 'sadaqah', 'all', 'verified', '', '', 1, 100], {
     donations: [ALL[2]],
     total: 1,
     page: 1,
     limit: 100,
   });
-  qc.setQueryData(['admin', 'sadaqah', 'all', 'any', 1, 20], {
+  qc.setQueryData(['admin', 'sadaqah', 'all', 'any', '', '', 1, 20], {
     donations: ALL,
     total: 45,
     page: 1,

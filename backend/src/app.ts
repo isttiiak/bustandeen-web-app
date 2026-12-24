@@ -28,6 +28,8 @@ import adminAccountRoutes from './routes/adminAccount.routes.js';
 import adminAuditRoutes from './routes/adminAudit.routes.js';
 import adminFeedbackRoutes from './routes/adminFeedback.routes.js';
 import adminMailboxRoutes from './routes/adminMailbox.routes.js';
+import replyTemplateRoutes from './routes/replyTemplate.routes.js';
+import emailPreviewRoutes from './routes/emailPreview.routes.js';
 import adminStatsRoutes from './routes/adminStats.routes.js';
 import adminOpsRoutes from './routes/adminOps.routes.js';
 import adminAnnouncementRoutes from './routes/adminAnnouncement.routes.js';
@@ -123,6 +125,7 @@ app.use((req, res, next) =>
       'Authorization',
       'X-Admin-Token',
       'X-Admin-MFA',
+      'X-Admin-Search',
       'X-Client-Op-Id',
     ],
     optionsSuccessStatus: 204,
@@ -220,6 +223,8 @@ app.use('/api/admin/moon-sighting', adminMoonSightingRoutes);
 app.use('/api/admin/references', adminReferenceCheckRoutes);
 app.use('/api/admin/compose-email', composeEmailRoutes);
 app.use('/api/admin/update-emails', updateEmailRoutes);
+app.use('/api/admin/reply-templates', replyTemplateRoutes);
+app.use('/api/admin/email-preview', emailPreviewRoutes);
 
 // 404 handler
 app.use((_req: Request, res: Response) => {

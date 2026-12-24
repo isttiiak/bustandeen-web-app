@@ -66,6 +66,7 @@ export const adminListQuerySchema = z.object({
     status: z.enum(['pending', 'verified', 'rejected']).optional(),
     page: z.coerce.number().int().min(1).optional().default(1),
     limit: z.coerce.number().int().min(1).max(100).optional().default(20),
+    id: z.string().max(24).optional(),
   }),
 });
 

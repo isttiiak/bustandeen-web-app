@@ -196,6 +196,18 @@ const READS: [RegExp, object][] = [
       sync: { enabled: false, configured: false, lastSyncAt: null, lastError: null },
     },
   ],
+  [
+    /\/reply-templates$/,
+    {
+      templates: [
+        { _id: 't1', title: 'Thanks', en: 'Salam {{name}},\nThank you.', bn: 'সালাম {{name}}' },
+      ],
+    },
+  ],
+  [
+    /\/email-preview$/,
+    { from: 'ansar@example.test', to: 'servant@example.test', html: '<p>The email itself</p>' },
+  ],
   [/\/feedback$/, { messages: [1, 2, 3].map(message), total: 3, page: 1, limit: 50 }],
   [/\/mfa-policy$/, { mfaRequired: false, updatedBy: null, updatedAt: null }],
   [

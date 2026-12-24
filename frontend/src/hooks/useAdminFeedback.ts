@@ -1,8 +1,11 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import api from '../lib/api.js';
+import { searchHeader } from '../utils/adminSearch.js';
 
 type FeedbackKind = 'feedback' | 'contact';
 export type FeedbackStatus = 'open' | 'replied' | 'archived';
+/** A language and a calendar request come from a button, without a person. */
+type FeedbackType = 'feedback' | 'contact' | 'language' | 'calendar';
 export type FeedbackSort = 'newest' | 'oldest';
 
 export interface AdminFeedbackMessage {
@@ -14,7 +17,10 @@ export interface AdminFeedbackMessage {
   kind: FeedbackKind;
   userId: string | null;
   status: FeedbackStatus;
+  /** For the team only, never sent. */
   adminNote?: string | null;
+  /** What was answered from the panel. Answers before v5.216.0 were not kept. */
+  replies?: { body: string; sentAt: string; sentBy: string }[];
   repliedAt?: string | null;
   repliedBy?: string | null;
   createdAt: string;
@@ -33,20 +39,38 @@ const KEY = ['admin', 'feedback'] as const;
 export const defaultFeedbackSort = (status: FeedbackStatus | 'all'): FeedbackSort =>
   status === 'open' ? 'oldest' : 'newest';
 
+export interface FeedbackQuery {
+  status: FeedbackStatus | 'all';
+  sort?: FeedbackSort;
+  type?: FeedbackType | '';
+  /** Words in the name, email, message, answers or note. */
+  search?: string;
+  /** One message, from a link in the audit log. */
+  id?: string;
+}
+
 export function useAdminFeedback(
-  status: FeedbackStatus | 'all',
+  { status, sort = defaultFeedbackSort(status), type = '', search = '', id = '' }: FeedbackQuery,
   page: number,
-  limit: number,
-  sort: FeedbackSort = defaultFeedbackSort(status)
+  limit: number
 ) {
   return useQuery<FeedbackListResult>({
-    queryKey: [...KEY, 'list', status, page, limit, sort],
+    queryKey: [...KEY, 'list', status, type, search, id, page, limit, sort],
     queryFn: async () => {
       const res = await api.get<FeedbackListResult>('/api/admin/feedback', {
-        params: { status: status === 'all' ? undefined : status, page, limit, sort },
+        params: {
+          status: status === 'all' ? undefined : status,
+          type: type || undefined,
+          id: id || undefined,
+          page,
+          limit,
+          sort,
+        },
+        headers: searchHeader(search),
       });
       return res.data;
     },
+    placeholderData: keepPreviousData,
     staleTime: 10_000,
   });
 }
@@ -62,6 +86,17 @@ export function useReplyFeedback() {
       );
       return res.data.message;
     },
+    onSuccess: () => void queryClient.invalidateQueries({ queryKey: KEY }),
+  });
+}
+
+/** The team's own note. Empty removes it. */
+export function useFeedbackNote() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    meta: { success: 'Note saved.' },
+    mutationFn: ({ id, note }: { id: string; note: string }) =>
+      api.patch(`/api/admin/feedback/${id}/note`, { note }),
     onSuccess: () => void queryClient.invalidateQueries({ queryKey: KEY }),
   });
 }

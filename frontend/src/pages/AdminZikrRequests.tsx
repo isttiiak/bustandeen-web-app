@@ -26,6 +26,11 @@ import {
 import type { GlobalZikrCategory, ZikrRequest } from '../hooks/useZikrRequests.js';
 import { safeHttpsUrl } from '../utils/safeHttpsUrl.js';
 import { QueryState } from '../components/admin/QueryState.js';
+import { CategorySelect } from '../components/admin/CategorySelect.js';
+import { OneEntryNote } from '../components/admin/OneEntryNote.js';
+import { useAdminDraft } from '../store/useAdminDraftStore.js';
+import { ARABIC_TEXT } from '../components/admin/adminParts.js';
+import { searchLibrary } from '../utils/librarySearch.js';
 import { FieldError } from '../components/admin/FieldError.js';
 import { LibraryItemRow } from '../components/admin/LibraryItemRow.js';
 import { ZikrEntryFields } from '../components/admin/ZikrEntryFields.js';
@@ -34,19 +39,13 @@ import { zikrEntryErrors } from '../utils/zikrEntry.js';
 import { useListFilters } from '../hooks/useListFilters.js';
 import { AdminPager } from '../components/admin/AdminPager.js';
 
-const FILTERS = { status: ['pending', 'approved', 'rejected', 'all'] } as const;
+const FILTERS = {
+  status: ['pending', 'approved', 'rejected', 'all'],
+  // One request, from a link in the audit log.
+  id: /^[a-f0-9]{24}$/,
+} as const;
 
 type ReviewMode = 'idle' | 'approving' | 'rejecting';
-
-const CATEGORY_OPTIONS: { value: GlobalZikrCategory; label: string }[] = [
-  { value: 'uncategorized', label: 'Uncategorized' },
-  { value: 'tasbih', label: 'Tasbīḥ & praise' },
-  { value: 'istighfar', label: 'Istighfār: seeking forgiveness' },
-  { value: 'salawat', label: 'Ṣalawāt upon the Prophet ﷺ' },
-  { value: 'kalimat', label: 'The weighty words' },
-  { value: 'asma', label: 'Calling on His Names' },
-  { value: 'protection', label: 'Morning · evening · protection' },
-];
 
 function RequestCard({ request }: { request: ZikrRequest }) {
   const { t } = useTranslation();
@@ -175,7 +174,7 @@ function RequestCard({ request }: { request: ZikrRequest }) {
       </div>
 
       {request.arabic && (
-        <p dir="rtl" lang="ar" className="text-brand-emerald/80 font-serif text-base leading-loose">
+        <p dir="rtl" lang="ar" className={ARABIC_TEXT}>
           {request.arabic}
         </p>
       )}
@@ -278,18 +277,7 @@ function RequestCard({ request }: { request: ZikrRequest }) {
             errors={errors}
             onChange={(patch) => setForm((f) => ({ ...f, ...patch }))}
           />
-          <select
-            aria-label="Category"
-            className={`${ADMIN_INPUT_SM} w-full`}
-            value={category}
-            onChange={(e) => setCategory(e.target.value as GlobalZikrCategory)}
-          >
-            {CATEGORY_OPTIONS.map((c) => (
-              <option key={c.value} value={c.value}>
-                {c.label}
-              </option>
-            ))}
-          </select>
+          <CategorySelect value={category} onChange={setCategory} />
           <label className="flex items-start gap-2 text-white/70 text-xs pt-1">
             <input
               type="checkbox"
@@ -399,6 +387,8 @@ function RequestCard({ request }: { request: ZikrRequest }) {
 function ManageLibrarySection() {
   const { t } = useTranslation();
   const query = useAdminZikrLibrary();
+  const [search, setSearch] = useAdminDraft('library-search', '');
+  const shown = searchLibrary(query.data ?? [], search);
 
   return (
     <section className="space-y-3">
@@ -414,7 +404,22 @@ function ManageLibrarySection() {
             t('adminZikrLibrary.empty', 'No published library entries yet.')
           }
         />
-        {query.data?.map((item) => (
+        {!!query.data?.length && (
+          <div className="flex flex-wrap items-center gap-3">
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Name, meaning or Arabic…"
+              aria-label="Search the library"
+              className={`${ADMIN_INPUT_SM} w-full max-w-xs`}
+            />
+            <p role="status" className="text-xs text-white/70">
+              {shown.length} of {query.data.length}
+            </p>
+          </div>
+        )}
+        {shown.map((item) => (
           <LibraryItemRow key={item._id} item={item} />
         ))}
       </div>
@@ -426,8 +431,9 @@ export default function AdminZikrRequests() {
   const { t } = useTranslation();
   const isServant = useAdminStore((s) => s.role) === 'servant';
   const { filters, page, setFilters, setPage } = useListFilters(FILTERS);
-  const filter = filters.status;
-  const query = useAdminZikrRequests(filter === 'all' ? undefined : filter, page);
+  const { id } = filters;
+  const filter = id ? 'all' : filters.status;
+  const query = useAdminZikrRequests(filter === 'all' ? undefined : filter, page, id);
   const data = query.data;
 
   return (
@@ -445,18 +451,22 @@ export default function AdminZikrRequests() {
           subtitle={t('adminZikr.subtitle', 'Approve or reject what people suggest.')}
         />
 
-        <div className="flex gap-2">
-          {FILTERS.status.map((s) => (
-            <button
-              key={s}
-              onClick={() => setFilters({ status: s })}
-              aria-pressed={filter === s}
-              className={`${OPTION_CHIP} ${filter === s ? OPTION_ON : OPTION_OFF}`}
-            >
-              {s}
-            </button>
-          ))}
-        </div>
+        {id ? (
+          <OneEntryNote what="request" onShowAll={() => setFilters({ id: '' })} />
+        ) : (
+          <div className="flex flex-wrap gap-2">
+            {FILTERS.status.map((s) => (
+              <button
+                key={s}
+                onClick={() => setFilters({ status: s })}
+                aria-pressed={filter === s}
+                className={`${OPTION_CHIP} ${filter === s ? OPTION_ON : OPTION_OFF}`}
+              >
+                {s}
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className="space-y-3">
           <QueryState

@@ -9,7 +9,9 @@ import { askAdmin } from '../../store/useAdminConfirmStore.js';
 import { focusField } from '../../utils/focusField.js';
 import { entryOf, zikrEntryErrors } from '../../utils/zikrEntry.js';
 import { BTN_PRIMARY } from '../bustanStyles.js';
-import { BTN_DANGER, BTN_SMALL } from './adminParts.js';
+import { categoryLabel } from '../../utils/zikrCategories.js';
+import { ARABIC_TEXT, BTN_DANGER, BTN_SMALL } from './adminParts.js';
+import { CategorySelect } from './CategorySelect.js';
 import { ZikrEntryFields } from './ZikrEntryFields.js';
 
 /** Mounted when Edit is pressed, so it always starts from the entry as it is now. */
@@ -17,6 +19,7 @@ function LibraryItemForm({ item, onClose }: { item: GlobalLibraryItem; onClose: 
   const { t } = useTranslation();
   const update = useUpdateLibraryItem();
   const [form, setForm] = useState(() => entryOf(item));
+  const [category, setCategory] = useState(item.category);
   const [tried, setTried] = useState(false);
   const id = `library-${item._id}`;
 
@@ -24,7 +27,7 @@ function LibraryItemForm({ item, onClose }: { item: GlobalLibraryItem; onClose: 
     setTried(true);
     const [first] = Object.keys(zikrEntryErrors(form));
     if (first) return focusField(document.getElementById(`${id}-${first}`));
-    update.mutate({ id: item._id, ...form }, { onSuccess: onClose });
+    update.mutate({ id: item._id, ...form, category }, { onSuccess: onClose });
   };
 
   return (
@@ -35,6 +38,7 @@ function LibraryItemForm({ item, onClose }: { item: GlobalLibraryItem; onClose: 
         errors={tried ? zikrEntryErrors(form) : {}}
         onChange={(patch) => setForm((f) => ({ ...f, ...patch }))}
       />
+      <CategorySelect value={category} onChange={setCategory} />
       <div className="flex gap-2">
         <button onClick={save} disabled={update.isPending} className={BTN_PRIMARY}>
           {update.isPending ? '…' : t('adminSadaqah.save', 'Save')}
@@ -56,8 +60,11 @@ export function LibraryItemRow({ item }: { item: GlobalLibraryItem }) {
     <div className="flex items-start justify-between gap-3 border-b border-brand-border/60 pb-3 last:border-0 last:pb-0">
       <div className="min-w-0">
         <p className="text-white font-bold text-sm">{item.name}</p>
-        <p className="text-white/70 text-xs truncate">{item.meaning}</p>
-        <p className="text-white/70 text-[10px] mt-0.5">{item.category}</p>
+        <p dir="rtl" lang="ar" className={`${ARABIC_TEXT} text-start`}>
+          {item.arabic}
+        </p>
+        <p className="text-white/70 text-xs">{item.meaning}</p>
+        <p className="text-white/70 text-xs mt-0.5">{categoryLabel(item.category)}</p>
       </div>
       <div className="flex gap-2 shrink-0">
         <button onClick={() => setEditing(true)} className={BTN_SMALL}>

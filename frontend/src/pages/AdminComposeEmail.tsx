@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import axios from 'axios';
 import { m as motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
@@ -18,12 +18,18 @@ import { useAdminDraft } from '../store/useAdminDraftStore.js';
 import { useSendComposedEmail } from '../hooks/useComposeEmail.js';
 import { useAdminFeedback, type AdminFeedbackMessage } from '../hooks/useAdminFeedback.js';
 import { AdminPager } from '../components/admin/AdminPager.js';
+import { EmailPreview } from '../components/admin/EmailPreview.js';
+import { ReplyTemplates } from '../components/admin/ReplyTemplates.js';
+import { useDebouncedValue } from '../hooks/useDebouncedValue.js';
+import { addToDraft } from '../utils/replyTemplate.js';
 import { useListFilters } from '../hooks/useListFilters.js';
 import { QueryState } from '../components/admin/QueryState.js';
 
 const MODES = { mode: ['inbox', 'custom', 'mailbox'] } as const;
 type Mode = (typeof MODES.mode)[number];
 const INBOX = { status: ['open', 'replied', 'archived', 'all'] } as const;
+
+const INBOX_PAGE = 50;
 
 const EMPTY_EMAIL = { to: '', subject: '', body: '' };
 const NO_REPLIES: Record<string, string> = {};
@@ -33,19 +39,12 @@ function InboxPicker({ onPick }: { onPick: (message: AdminFeedbackMessage) => vo
   const { filters, page, setFilters, setPage } = useListFilters(INBOX);
   const filter = filters.status;
   const [search, setSearch] = useAdminDraft('compose-search', '');
-  const query = useAdminFeedback(filter, page, 100);
+  const query = useAdminFeedback(
+    { status: filter, search: useDebouncedValue(search.trim()) },
+    page,
+    INBOX_PAGE
+  );
   const data = query.data;
-
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    if (!q) return data?.messages ?? [];
-    return (data?.messages ?? []).filter(
-      (m) =>
-        m.name.toLowerCase().includes(q) ||
-        m.email.toLowerCase().includes(q) ||
-        m.message.toLowerCase().includes(q)
-    );
-  }, [data?.messages, search]);
 
   return (
     <div className="space-y-3">
@@ -62,7 +61,10 @@ function InboxPicker({ onPick }: { onPick: (message: AdminFeedbackMessage) => vo
         ))}
         <input
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) => {
+            setSearch(e.target.value);
+            if (page > 1) setPage(1);
+          }}
           placeholder={t('adminCompose.searchPlaceholder', 'Search name, email, message…')}
           aria-label={t('adminCompose.searchPlaceholder', 'Search name, email, message…')}
           className={`${ADMIN_INPUT_SM} ml-auto w-56`}
@@ -73,9 +75,9 @@ function InboxPicker({ onPick }: { onPick: (message: AdminFeedbackMessage) => vo
         <QueryState
           query={query}
           what="the messages"
-          empty={filtered.length === 0 && t('adminZikr.empty', 'Nothing here.')}
+          empty={data?.messages.length === 0 && t('adminZikr.empty', 'Nothing here.')}
         />
-        {filtered.map((m) => (
+        {data?.messages.map((m) => (
           <motion.button
             key={m._id}
             initial={{ opacity: 0, y: 4 }}
@@ -104,7 +106,7 @@ function InboxPicker({ onPick }: { onPick: (message: AdminFeedbackMessage) => vo
           </motion.button>
         ))}
       </div>
-      <AdminPager page={page} total={data?.total} limit={100} onPage={setPage} />
+      <AdminPager page={page} total={data?.total} limit={INBOX_PAGE} onPage={setPage} />
     </div>
   );
 }
@@ -263,6 +265,17 @@ export default function AdminComposeEmail() {
               <label className="text-white/70 text-xs uppercase tracking-wide font-bold">
                 {t('adminCompose.body', 'Message')}
               </label>
+              <div className="my-2">
+                <ReplyTemplates
+                  name={selected.name}
+                  onInsert={(text) =>
+                    setDrafts((d) => ({
+                      ...d,
+                      [selected._id]: addToDraft(d[selected._id] ?? '', text),
+                    }))
+                  }
+                />
+              </div>
               <textarea
                 value={threadBody}
                 onChange={(e) => setDrafts((d) => ({ ...d, [selected._id]: e.target.value }))}
@@ -337,13 +350,16 @@ export default function AdminComposeEmail() {
                 className={`${ADMIN_INPUT_SM} w-full mt-1`}
               />
             </div>
-            <button
-              onClick={() => setReviewing(true)}
-              disabled={!canReviewCustom}
-              className={BTN_PRIMARY}
-            >
-              {t('adminCompose.review', 'Review & send')}
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                onClick={() => setReviewing(true)}
+                disabled={!canReviewCustom}
+                className={BTN_PRIMARY}
+              >
+                {t('adminCompose.review', 'Review & send')}
+              </button>
+              <EmailPreview kind="founder" subject={customForm.subject} body={customForm.body} />
+            </div>
           </div>
         )}
 

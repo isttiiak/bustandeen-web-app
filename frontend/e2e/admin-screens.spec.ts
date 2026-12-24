@@ -167,6 +167,7 @@ const ACTIONS: [name: string, path: string, act: (page: Page) => Promise<unknown
     async (p) => {
       await press(p, 'Reply');
       await p.getByRole('textbox', { name: 'Your reply…' }).fill('Hello');
+      await press(p, 'Review reply');
       await press(p, 'Send reply');
     },
   ],
