@@ -65,6 +65,13 @@ test('today and the month follow the Bangladesh record', async ({ page }) => {
   await expect(page.getByTestId('calendar-today-events')).toHaveCount(0);
 });
 
+test('a month not announced yet says expected, not announced', async ({ page }) => {
+  // The last announcement is Jumādā al-Ūlā's; this is a later month that follows it.
+  await openCalendar(page, '2026-11-20T10:00:00+06:00');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Jumādā al-Ākhirah');
+  await expect(page.getByTestId('calendar-source')).toHaveText(/Expected in Bangladesh/);
+});
+
 test('a holiday shows in the strip, in red, and in the lists', async ({ page }) => {
   await openCalendar(page, '2026-10-21T10:00:00+06:00');
   await expect(page.getByTestId('calendar-today-events')).toContainText(

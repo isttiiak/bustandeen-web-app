@@ -4871,6 +4871,7 @@
     },
     "moonDependent": "depends on the moon",
     "heroAnnounced": "Announced in {{country}}",
+    "heroExpected": "Expected in {{country}}",
     "heroUq": "Umm al-Qura calendar",
     "heroManual": "Your adjustment",
     "changesLabel": "Date changes",

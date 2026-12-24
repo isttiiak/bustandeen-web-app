@@ -2,6 +2,12 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.210.4 - The calendar says "expected" until a month is announced - 2026-12-24
+
+### Fixed
+
+- The Islamic calendar's arch said "Announced in Bangladesh" for every month once the country had any announcement, also for a later month that only follows it. It now says "Expected in Bangladesh" until that month itself is announced, like the month's status and the sentence under a day already did. The dates do not change. The native app says the same (task P7-12).
+
 ## v5.210.3 - The calendar's rules move to the shared rules - 2026-12-24
 
 ### Changed (code only)
