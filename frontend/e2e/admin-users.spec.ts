@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { adminRead } from './adminData.js';
-import { mockAdmin, openPanel } from './adminMock.js';
+import { mockAdmin, openMenu, openPanel } from './adminMock.js';
 
 // Admin audit 2026-12-24, PR 9: finding people (E10, E12), lists that keep
 // their filters (E11), tables on a phone (E13), a person's emails (E15).
@@ -153,4 +153,25 @@ test('a person has the emails they were sent', async ({ page }) => {
   await expect(list.first()).toContainText('Custom email');
   await expect(list.first()).toContainText('owner@example.test');
   await expect(list.last()).toContainText('sender not recorded');
+});
+
+test('a filter shows its new value at once, also on a slow device', async ({ page }) => {
+  await mockAdmin(page, { api: adminRead });
+  await openPanel(page);
+  await page.goto('/admin/references');
+  // Read in the same breath as the click: the address follows a moment later.
+  const box = page.getByRole('checkbox', { name: 'Only unchecked' });
+  expect(await box.evaluate((el: HTMLInputElement) => (el.click(), el.checked))).toBe(false);
+  await expect(page).toHaveURL(/show=all/);
+  expect(await box.evaluate((el: HTMLInputElement) => (el.click(), el.checked))).toBe(true);
+  await expect(page).toHaveURL(/references$/);
+
+  // The menu opens the list afresh: nothing of the last choice is left.
+  await page.goto('/admin/users');
+  await page.getByLabel('Country').selectOption('Malaysia');
+  await expect(page).toHaveURL(/country=Malaysia/);
+  await openMenu(page);
+  await page.getByRole('link', { name: 'Users', exact: true }).click();
+  await expect(page).toHaveURL(/\/admin\/users$/);
+  await expect(page.getByLabel('Country')).toHaveValue('');
 });

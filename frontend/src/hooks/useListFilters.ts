@@ -1,4 +1,5 @@
-import { useSearchParams } from 'react-router';
+import { useState } from 'react';
+import { useLocation, useSearchParams } from 'react-router';
 import {
   readFilters,
   writeFilters,
@@ -9,9 +10,18 @@ import {
 /** A list's filters and page, kept in the address (see utils/listAddress).
  *  Changing a filter goes back to page 1. */
 export function useListFilters<const R extends FilterRules>(rules: R) {
-  const [params, setParams] = useSearchParams();
+  const [address, setAddress] = useSearchParams();
+  const { key } = useLocation();
+  // The router moves to a new address at low priority. Until it is there, the
+  // new choice is shown from here, or a box or select would first jump back.
+  // Every address has its own key, so this never outlives the move.
+  const [chosen, setChosen] = useState<{ at: string; params: URLSearchParams } | null>(null);
+  const params = chosen?.at === key ? chosen.params : address;
   const { filters, page } = readFilters(params, rules);
-  const go = (next: URLSearchParams) => setParams(next, { replace: true });
+  const go = (next: URLSearchParams) => {
+    setChosen({ at: key, params: next });
+    setAddress(next, { replace: true });
+  };
   return {
     filters,
     page,
