@@ -17,10 +17,12 @@ import {
   useCreateAnnouncement,
   useDeactivateAnnouncement,
 } from '../hooks/useAdminAnnouncements.js';
+import { QueryState } from '../components/admin/QueryState.js';
 
 export default function AdminBroadcast() {
   const { t } = useTranslation();
-  const { data: announcements, isLoading } = useAdminAnnouncements();
+  const historyQuery = useAdminAnnouncements();
+  const announcements = historyQuery.data;
   const create = useCreateAnnouncement();
   const deactivate = useDeactivateAnnouncement();
   const [form, setForm] = useState({ title: '', body: '' });
@@ -176,14 +178,14 @@ export default function AdminBroadcast() {
                 {t('adminBroadcast.history', 'History')}
               </h2>
               <div className={`${CARD} p-4 space-y-2`}>
-                {isLoading && (
-                  <p className="text-white/70 text-sm">{t('common.loading', 'Loading…')}</p>
-                )}
-                {!isLoading && announcements?.length === 0 && (
-                  <p className="text-white/70 text-sm">
-                    {t('adminBroadcast.empty', 'Nothing published yet.')}
-                  </p>
-                )}
+                <QueryState
+                  query={historyQuery}
+                  what="the banners"
+                  empty={
+                    announcements?.length === 0 &&
+                    t('adminBroadcast.empty', 'Nothing published yet.')
+                  }
+                />
                 {announcements?.map((a) => (
                   <div
                     key={a._id}

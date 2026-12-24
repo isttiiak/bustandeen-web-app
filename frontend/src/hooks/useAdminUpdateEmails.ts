@@ -129,6 +129,7 @@ async function sendRemaining(
 export function useSendUpdateEmail(onProgress?: (c: UpdateEmailCampaignSummary) => void) {
   const qc = useQueryClient();
   return useMutation({
+    meta: { showsError: true },
     mutationFn: (input: SendUpdateInput) =>
       warnBeforeLeaving(async () => {
         const { campaign } = (await api.post<CampaignResponse>('/api/admin/update-emails', input))
@@ -143,6 +144,7 @@ export function useSendUpdateEmail(onProgress?: (c: UpdateEmailCampaignSummary) 
 export function useRetryFailedUpdateEmail(onProgress?: (c: UpdateEmailCampaignSummary) => void) {
   const qc = useQueryClient();
   return useMutation({
+    meta: { showsError: true },
     mutationFn: (id: string) =>
       warnBeforeLeaving(async () => {
         const { campaign } = (
@@ -159,6 +161,7 @@ export function useRetryFailedUpdateEmail(onProgress?: (c: UpdateEmailCampaignSu
 export function useResumeUpdateEmail(onProgress?: (c: UpdateEmailCampaignSummary) => void) {
   const qc = useQueryClient();
   return useMutation({
+    meta: { showsError: true },
     mutationFn: (campaign: UpdateEmailCampaignSummary) =>
       warnBeforeLeaving(() => sendRemaining(campaign, onProgress)),
     onSettled: () => void qc.invalidateQueries({ queryKey: ['admin', 'update-emails'] }),

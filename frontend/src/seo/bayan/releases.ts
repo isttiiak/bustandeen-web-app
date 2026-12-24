@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.210.2',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Behind the scenes: our team sees problems sooner',
+        fixed: [
+          'When something did not load or save in the tools our team uses, they were often not told. Now they see it at once, so your messages and requests are less likely to be missed.',
+        ],
+      },
+      bn: {
+        title: 'পর্দার আড়ালে: সমস্যা এখন আরও আগে চোখে পড়ে',
+        fixed: [
+          'আমাদের দলের কাজের পাতায় কিছু লোড বা সংরক্ষণ না হলে আগে অনেক সময় তা বোঝা যেত না। এখন সঙ্গে সঙ্গে জানা যায়, তাই আপনার বার্তা বা অনুরোধ চোখ এড়িয়ে যাওয়ার আশঙ্কা কম।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.210.1',
     date: '2026-12-24',
     text: {

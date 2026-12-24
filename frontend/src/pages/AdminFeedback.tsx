@@ -25,6 +25,7 @@ import {
   type AdminFeedbackMessage,
   type FeedbackStatus,
 } from '../hooks/useAdminFeedback.js';
+import { QueryState } from '../components/admin/QueryState.js';
 
 function FeedbackCard({ message }: { message: AdminFeedbackMessage }) {
   const { t } = useTranslation();
@@ -151,7 +152,8 @@ function FeedbackCard({ message }: { message: AdminFeedbackMessage }) {
 export default function AdminFeedback() {
   const { t } = useTranslation();
   const [filter, setFilter] = useState<FeedbackStatus | 'all'>('open');
-  const { data, isLoading } = useAdminFeedback(filter, 1, 50);
+  const query = useAdminFeedback(filter, 1, 50);
+  const data = query.data;
 
   return (
     <AnimatedBackground variant="dark">
@@ -181,12 +183,11 @@ export default function AdminFeedback() {
         </div>
 
         <div className="space-y-3">
-          {isLoading && (
-            <p className="text-white/70 text-sm">{t('adminZikr.loading', 'Loading…')}</p>
-          )}
-          {!isLoading && data?.messages.length === 0 && (
-            <p className="text-white/70 text-sm">{t('adminZikr.empty', 'Nothing here.')}</p>
-          )}
+          <QueryState
+            query={query}
+            what="the messages"
+            empty={data?.messages.length === 0 && t('adminZikr.empty', 'Nothing here.')}
+          />
           {data?.messages.map((m) => (
             <FeedbackCard key={m._id} message={m} />
           ))}

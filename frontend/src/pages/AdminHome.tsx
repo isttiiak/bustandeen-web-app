@@ -23,6 +23,7 @@ import {
 } from '../hooks/useAdminStats.js';
 import DailyActivityPanel from '../components/admin/DailyActivityPanel.js';
 import { cameBackPercent, weekLabel } from '../utils/adminActivity.js';
+import { QueryState } from '../components/admin/QueryState.js';
 
 function AdminCard({
   to,
@@ -142,13 +143,15 @@ export default function AdminHome() {
   const { t } = useTranslation();
   const { role, ansarDomain } = useAdminStore();
   const isServant = role === 'servant';
-  const { data: daily } = useDailyActivity(isServant);
+  const dailyQuery = useDailyActivity(isServant);
+  const daily = dailyQuery.data;
   // Same domain-visibility rule AdminLayout.tsx's top nav uses — this card
   // grid must match it exactly, otherwise a domain-scoped Ansar sees a card
   // for a section the API will 403 them out of the moment they click it.
   const canSeeSadaqah = isServant || ansarDomain === 'sadaqah';
   const canSeeZikrRequests = isServant || ansarDomain === 'general';
-  const { data: stats } = useAdminStats();
+  const statsQuery = useAdminStats();
+  const stats = statsQuery.data;
 
   return (
     <div className="max-w-[1600px] mx-auto px-6 py-8 space-y-6">
@@ -175,6 +178,7 @@ export default function AdminHome() {
           General Ansar: pending zikr requests + open feedback hero. Never
           renders a number from outside the caller's own domain — the
           endpoint itself only computes what the caller's role can see. */}
+      <QueryState query={statsQuery} what="the numbers" />
       {isServant && stats?.servant && (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           <StatTile
@@ -203,6 +207,7 @@ export default function AdminHome() {
       )}
 
       {isServant && stats?.servant?.activity && <ActivityPanel activity={stats.servant.activity} />}
+      {isServant && <QueryState query={dailyQuery} what="the daily activity" />}
       {isServant && daily?.days?.length ? <DailyActivityPanel series={daily} /> : null}
 
       {!isServant && ansarDomain === 'sadaqah' && (
@@ -211,7 +216,7 @@ export default function AdminHome() {
           className="block rounded-card border border-brand-gold/40 bg-brand-gold/10 shadow-elev-2 p-5 hover:bg-brand-gold/15 transition-colors"
         >
           <div className="text-3xl font-display font-bold text-brand-gold">
-            {stats?.pendingSadaqah ?? 0}
+            {stats?.pendingSadaqah ?? '–'}
           </div>
           <div className="text-sm text-white/80 mt-1">
             {t('adminHome.pendingSadaqahCta', 'Donations waiting for review. Tap to review now.')}
@@ -226,7 +231,7 @@ export default function AdminHome() {
             className="block rounded-card border border-brand-gold/40 bg-brand-gold/10 shadow-elev-2 p-5 hover:bg-brand-gold/15 transition-colors"
           >
             <div className="text-3xl font-display font-bold text-brand-gold">
-              {stats?.pendingZikrRequests ?? 0}
+              {stats?.pendingZikrRequests ?? '–'}
             </div>
             <div className="text-sm text-white/80 mt-1">
               {t('adminHome.pendingZikrCta', 'Zikr requests waiting for review')}
@@ -237,7 +242,7 @@ export default function AdminHome() {
             className="block rounded-card border border-brand-emerald/30 bg-brand-emerald/10 shadow-elev-2 p-5 hover:bg-brand-emerald/15 transition-colors"
           >
             <div className="text-3xl font-display font-bold text-brand-emerald">
-              {stats?.openFeedback ?? 0}
+              {stats?.openFeedback ?? '–'}
             </div>
             <div className="text-sm text-white/80 mt-1">
               {t('adminHome.openFeedbackCta', 'Open feedback and contact messages')}

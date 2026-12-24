@@ -44,6 +44,7 @@ export function useAdminFeedback(status: FeedbackStatus | 'all', page: number, l
 export function useReplyFeedback() {
   const queryClient = useQueryClient();
   return useMutation({
+    meta: { success: 'Reply sent.' },
     mutationFn: async ({ id, body }: { id: string; body: string }) => {
       const res = await api.post<{ message: AdminFeedbackMessage }>(
         `/api/admin/feedback/${id}/reply`,
@@ -58,6 +59,7 @@ export function useReplyFeedback() {
 export function useMarkRepliedExternal() {
   const queryClient = useQueryClient();
   return useMutation({
+    meta: { success: 'Marked as replied.' },
     mutationFn: async (id: string) => {
       const res = await api.patch<{ message: AdminFeedbackMessage }>(
         `/api/admin/feedback/${id}/mark-replied-external`
@@ -71,6 +73,7 @@ export function useMarkRepliedExternal() {
 export function useArchiveFeedback() {
   const queryClient = useQueryClient();
   return useMutation({
+    meta: { success: 'Archived.' },
     mutationFn: async (id: string) => {
       const res = await api.patch<{ message: AdminFeedbackMessage }>(
         `/api/admin/feedback/${id}/archive`
@@ -84,6 +87,7 @@ export function useArchiveFeedback() {
 export function useDeleteFeedback() {
   const queryClient = useQueryClient();
   return useMutation({
+    meta: { success: 'Message deleted.' },
     mutationFn: async (id: string) => {
       await api.delete(`/api/admin/feedback/${id}`);
     },

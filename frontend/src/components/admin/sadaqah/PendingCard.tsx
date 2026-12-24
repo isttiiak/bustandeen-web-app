@@ -38,8 +38,10 @@ export function PendingCard({ donation }: { donation: Donation }) {
     // The status change always goes through regardless of the email — this
     // only warns the admin that the donor was never actually notified, so
     // they know to follow up (see sadaqah.service.ts's DonationActionResult).
-    const warnIfEmailFailed = (res: { emailSent: boolean }) => {
-      if (!res.emailSent) {
+    const afterDecision = (res: { emailSent: boolean }) => {
+      if (res.emailSent) {
+        toast.success(t('adminSadaqah.saved', 'Saved.'));
+      } else {
         toast.error(
           t(
             'adminSadaqah.emailFailedWarning',
@@ -49,9 +51,9 @@ export function PendingCard({ donation }: { donation: Donation }) {
       }
     };
     if (mode === 'verified')
-      verify.mutate({ id: donation._id, emailBody }, { onSuccess: warnIfEmailFailed });
+      verify.mutate({ id: donation._id, emailBody }, { onSuccess: afterDecision });
     if (mode === 'rejected')
-      reject.mutate({ id: donation._id, emailBody }, { onSuccess: warnIfEmailFailed });
+      reject.mutate({ id: donation._id, emailBody }, { onSuccess: afterDecision });
   };
   const sending = verify.isPending || reject.isPending;
 

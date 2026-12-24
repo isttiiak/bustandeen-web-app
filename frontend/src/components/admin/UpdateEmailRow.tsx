@@ -9,6 +9,7 @@ import {
   type UpdateEmailCampaignSummary,
 } from '../../hooks/useAdminUpdateEmails.js';
 import { BTN_SMALL } from './adminParts.js';
+import { QueryState } from './QueryState.js';
 
 const AUDIENCE_LABEL: Record<UpdateAudience, string> = {
   brother: 'Brothers',
@@ -99,7 +100,7 @@ export default function UpdateEmailRow({ c }: { c: UpdateEmailCampaignSummary })
       )}
       {open && (
         <div className="mt-2 rounded-control bg-shade/20 p-3 space-y-2">
-          {detail.isLoading && <p className="text-white/70 text-xs">Loading…</p>}
+          <QueryState query={detail} what="the recipients" />
           {detail.data && (
             <>
               <pre className="whitespace-pre-wrap text-white/70 text-[11px] leading-relaxed font-sans max-h-40 overflow-y-auto">

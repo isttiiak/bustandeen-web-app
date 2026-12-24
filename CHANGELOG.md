@@ -2,6 +2,28 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.210.2 - The admin panel says when something failed - 2026-12-24
+
+Third part of the admin panel audit of 2026-12-24 (items B8, B16, Q1, Q2 and most of Q3).
+
+### Fixed
+
+- **A failed load looked like an empty list** on 12 of 13 admin screens. Every list and panel now says what could not be loaded and has a Retry button (`QueryState.tsx`). A refresh that fails keeps the old data and says it may be out of date.
+- **A failed action said nothing**: replies, archiving, zikr decisions, library edits, banners, switching accounts off, area changes. The panel's query client (`adminQueryClient.ts`) now reports every failed action, so a new button is covered too. Actions with a message beside their form keep it. Actions that make a row disappear say that they worked.
+- **Without a connection** an action waited silently and went out by itself later. It now fails at once and says so.
+- **Home** showed 0 when the numbers had not loaded; it shows a dash. **System health** loads each part on its own, so one failing check no longer hides the rest.
+- **Wrong statements after a failed load**: Accounts showed two-step sign-in as Off, Moon sighting said that every country uses Umm al-Qura, Update emails said 0 recipients, and Reference checks listed every reference as unchecked, where marking one would have replaced the real check.
+- **Accessibility**: wide tables can be scrolled with the keyboard, and the donation filter, the cost date and the zikr category have names.
+
+### Changed
+
+- One pager (`AdminPager.tsx`) instead of four, and the shared input style where it was copied.
+
+### Tests
+
+- `e2e/admin-screens.spec.ts`: all 13 signed-in screens with data (phone width, axe, both themes), with a failing server, and every main action refused or offline; both Ansar areas.
+- `adminWriteAccess.e2e.test.js`: who may use each of the 48 admin writes and which need a recent password. A new write fails the test until its rule is added.
+
 ## v5.210.1 - The admin panel says "sent" only when an email went out - 2026-12-24
 
 Second part of the admin panel audit of 2026-12-24 (items B5, B6, B7 and B14).

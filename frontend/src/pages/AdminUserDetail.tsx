@@ -24,6 +24,7 @@ import {
   useDisableUser,
   useEnableUser,
 } from '../hooks/useAdminUsers.js';
+import { QueryState } from '../components/admin/QueryState.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const daysInactive = (lastActiveAt: string | null | undefined, createdAt: string): number =>
@@ -55,7 +56,8 @@ export default function AdminUserDetail() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { uid = '' } = useParams<{ uid: string }>();
-  const { data: user, isLoading } = useAdminUserDetail(uid);
+  const query = useAdminUserDetail(uid);
+  const user = query.data;
   const welcomeDraft = useWelcomeDraft();
   const sendWelcome = useSendWelcomeEmail();
   const deleteUser = useDeleteUser();
@@ -144,7 +146,7 @@ export default function AdminUserDetail() {
           {t('adminUserDetail.back', 'Back to users')}
         </button>
 
-        {isLoading && <p className="text-white/70 text-sm">{t('common.loading', 'Loading…')}</p>}
+        <QueryState query={query} what="this person" />
 
         {user && (
           <>
