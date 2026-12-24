@@ -45,6 +45,24 @@ export const RELEASES: Release[] = [
     },
   },
   {
+    version: '5.213.0',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Your messages and requests are easier for us to see',
+        added: [
+          'Our team now sees every open message, zikr request and donation in one list, the one that has waited longest first.',
+        ],
+      },
+      bn: {
+        title: 'আপনার বার্তা ও অনুরোধ এখন আমাদের চোখে সহজে পড়ে',
+        added: [
+          'আমাদের দল এখন সব নতুন বার্তা, যিকিরের অনুরোধ ও সদাকা একটি তালিকায় দেখে। যেটি সবচেয়ে বেশি দিন অপেক্ষায় আছে, সেটি সবার আগে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.212.2',
     date: '2026-12-24',
     text: {

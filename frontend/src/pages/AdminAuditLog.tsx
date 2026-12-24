@@ -3,70 +3,12 @@ import { useTranslation } from 'react-i18next';
 import AnimatedBackground from '../components/AnimatedBackground.js';
 import { ClipboardDocumentListIcon } from '@heroicons/react/24/outline';
 import Seo from '../components/Seo.js';
-import { ADMIN_INPUT_SM, AdminHero, TableScroll } from '../components/admin/adminParts.js';
+import { ADMIN_INPUT_SM, AdminTitle, TableScroll } from '../components/admin/adminParts.js';
 import { useAdminAuditLog, type AuditArea } from '../hooks/useAdminAudit.js';
+import { auditActionLabel } from '../utils/adminAuditLabels.js';
 import { auditDetails } from '../utils/adminAuditDetails.js';
 import { QueryState } from '../components/admin/QueryState.js';
 import { AdminPager } from '../components/admin/AdminPager.js';
-
-const ACTION_LABELS: Record<string, string> = {
-  'donation.verify': 'Verified donation',
-  'donation.reject': 'Rejected donation',
-  'donation.delete': 'Deleted donation',
-  'expense.add': 'Added expense',
-  'expense.delete': 'Deleted expense',
-  'quarterly.publish': 'Published quarterly stats',
-  'quarterly.unpublish': 'Unpublished quarterly stats',
-  'quarterly.delete': 'Deleted quarterly stats',
-  'donor.email': 'Sent donor appreciation email',
-  'zikrRequest.approve': 'Approved zikr request',
-  'zikrRequest.reject': 'Rejected zikr request',
-  'library.updateCategory': 'Re-categorized library item',
-  'library.update': 'Edited library item',
-  'library.delete': 'Deleted library item',
-  'account.create': 'Created admin account',
-  'account.activate': 'Activated admin account',
-  'account.deactivate': 'Deactivated admin account',
-  'account.setDomain': "Changed an Ansar's domain",
-  'user.disable': 'Disabled user account',
-  'user.view': "Opened a person's details",
-  'user.enable': 'Re-enabled user account',
-  'user.reengagementEmail': 'Sent re-engagement email',
-  'feedback.reply': 'Replied to feedback',
-  'feedback.markRepliedExternal': 'Marked feedback replied (sent via Zoho)',
-  'feedback.archive': 'Archived feedback',
-  'feedback.delete': 'Deleted feedback',
-  'email.compose.send': 'Sent a composed email',
-  'user.delete': 'Deleted user account',
-  'user.resendWelcome': 'Sent welcome email',
-  'user.customEmail': 'Sent custom email to user',
-  'announcement.create': 'Published announcement',
-  'announcement.deactivate': 'Deactivated announcement',
-  'user.welcomeBackfill': 'Sent welcome emails to older accounts',
-  'email.compose.reply': 'Replied to feedback (composed email)',
-  'email.update.send': 'Sent an update email',
-  'email.update.retry': 'Retried a failed update email',
-  'mailbox.reply': 'Replied in the founder mailbox',
-  'mailbox.markRepliedExternal': 'Marked mailbox message replied (sent via Zoho)',
-  'mailbox.archive': 'Archived mailbox message',
-  'mailbox.delete': 'Deleted mailbox message',
-  'moonSighting.create': 'Added a moon sighting',
-  'moonSighting.deactivate': 'Withdrew a moon sighting',
-  'donation.reopen': 'Reopened a decided donation',
-  'zikrRequest.reopen': 'Reopened a decided zikr request',
-  'account.signIn': 'Entered their password (sign-in)',
-  'account.relinked': 'Connected to a new Firebase login',
-  'account.passwordChanged': 'Changed their own admin password',
-  'account.sendPasswordReset': 'Sent an admin a password reset link',
-  'account.forgotPassword': 'Asked for a password reset link (sign-in page)',
-  'account.mfaEnrolled': 'Set up their authenticator',
-  'account.mfaBackupCodeUsed': 'Signed in with a backup code',
-  'account.mfaReset': "Reset an admin's authenticator",
-  'account.mfaPolicyOn': 'Turned two-step sign-in on',
-  'account.mfaPolicyOff': 'Turned two-step sign-in off',
-  'reference.check': 'Marked a reference as checked',
-  'reference.clear': 'Cleared a reference check',
-};
 
 const AREAS: { value: AuditArea; label: string }[] = [
   { value: '', label: 'All areas' },
@@ -96,8 +38,8 @@ export default function AdminAuditLog() {
         path="/admin/audit-log"
         index={false}
       />
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
-        <AdminHero
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+        <AdminTitle
           icon={ClipboardDocumentListIcon}
           title={t('adminAuditLog.title', 'Audit log')}
           subtitle={t(
@@ -173,9 +115,7 @@ export default function AdminAuditLog() {
                         {e.actorRole}
                       </span>
                     </td>
-                    <td className="px-3 py-2 text-white/70">
-                      {ACTION_LABELS[e.action] ?? e.action}
-                    </td>
+                    <td className="px-3 py-2 text-white/70">{auditActionLabel(e.action)}</td>
                     <td
                       className="px-3 py-2 text-white/70 font-mono text-xs"
                       title={`${e.targetType}#${e.targetId}`}

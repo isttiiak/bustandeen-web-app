@@ -8,7 +8,7 @@ import {
   XMarkIcon,
 } from '@heroicons/react/24/outline';
 import Seo from '../components/Seo.js';
-import { AdminHero } from '../components/admin/adminParts.js';
+import { AdminTitle } from '../components/admin/adminParts.js';
 import {
   useOpsHealth,
   useRateLimitHits,
@@ -373,8 +373,12 @@ export default function AdminOpsHealth() {
         path="/admin/ops-health"
         index={false}
       />
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
-        <AdminHero icon={HeartIcon} title={t('adminOpsHealth.title', 'System & ops health')} />
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+        <AdminTitle
+          icon={HeartIcon}
+          title={t('adminOpsHealth.title', 'Ops health')}
+          subtitle={t('adminOpsHealth.subtitle', 'Email, database and sign-in status.')}
+        />
 
         <QueryState query={healthQuery} what="the system status and email senders" />
 

@@ -11,6 +11,9 @@ router.use(requireAdminAuth);
 
 router.get('/overview', adminStatsController.overviewHandler);
 
+// What waits for this admin (menu counts and the list on Home), by role too.
+router.get('/queue', adminStatsController.queueHandler);
+
 // Daily activity (T4.6): people who opened the app and who logged each
 // worship area per day, last 90 days. Counts only; Servant only, like the
 // activity panel.

@@ -2,9 +2,6 @@ import { useQuery } from '@tanstack/react-query';
 import api from '../lib/api.js';
 
 export interface AdminOverviewStats {
-  pendingSadaqah?: number;
-  pendingZikrRequests?: number;
-  openFeedback?: number;
   servant?: {
     totalVerifiedAmount: number;
     newUsersThisWeek: number;
@@ -21,13 +18,48 @@ export interface AdminOverviewStats {
   };
 }
 
-export function useAdminStats() {
+export type AdminQueueKind = 'sadaqah' | 'zikr' | 'feedback';
+
+interface AdminQueueItem {
+  id: string;
+  kind: AdminQueueKind;
+  title: string;
+  detail: string;
+  createdAt: string;
+}
+
+interface AdminQueue {
+  /** An area this admin cannot open is absent. */
+  counts: Partial<Record<AdminQueueKind, number>>;
+  /** The 10 oldest of each area, all together oldest first. */
+  items: AdminQueueItem[];
+}
+
+export const ADMIN_QUEUE_KEY = ['admin', 'stats', 'queue'];
+
+/** What waits for this admin: the menu's counts and the list on Home. Asked
+ *  again every minute, and after every action (adminQueryClient.ts). */
+export function useAdminQueue() {
+  return useQuery<AdminQueue>({
+    queryKey: ADMIN_QUEUE_KEY,
+    queryFn: async () => {
+      const res = await api.get<{ ok: boolean } & AdminQueue>('/api/admin/stats/queue');
+      return res.data;
+    },
+    staleTime: 15_000,
+    refetchInterval: 60_000,
+  });
+}
+
+/** The Servant's numbers. An Ansar has none. */
+export function useAdminStats(enabled: boolean) {
   return useQuery<AdminOverviewStats>({
     queryKey: ['admin', 'stats', 'overview'],
     queryFn: async () => {
       const res = await api.get<{ ok: boolean } & AdminOverviewStats>('/api/admin/stats/overview');
       return res.data;
     },
+    enabled,
     staleTime: 15_000,
     refetchInterval: 60_000,
   });

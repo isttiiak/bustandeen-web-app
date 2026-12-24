@@ -28,6 +28,27 @@ Native app task P7-06. Owner, 2026-12-23: nafl must "strictly follow the hijri t
 - Server: the split on both sides of Maghrib, 400 random runs of taps (each day reads back as set, parts fit the total, a repeat changes nothing), the first night and the evening after the last fast, replays, two taps at once, older clients, a backup. Website: the day of a tap in the afternoon, evening and night, the offline queue, both pages offline, and that the Hijri day is always the prayer date or the next in six places across a year.
 - `route-error.spec.ts` no longer races the app's one automatic reload, which its crashing Salat page set off when that page was fetched ahead. It failed about one run in five on main.
 
+## v5.213.0 - The admin panel shows what waits, and where everything is - 2026-12-24
+
+Eighth part of the admin panel audit of 2026-12-24 (items E3, E4, E6, E7, E8, N1; decision D3). Sketch: `docs/design/admin-navigation.html`.
+
+### Added
+
+- **"Waiting for you" on Home** (N1): donations, zikr requests and open feedback in one list, oldest first, with how long each has waited (gold after a day, red after three). `GET /api/admin/stats/queue` sends each admin only their own area, and no name or email.
+- **Counts in the menu** (E4): what waits stands beside Sadaqah, Zikr requests and Feedback. It is asked for again every minute and after every action.
+- **Recent admin activity on Home** (E8): the last 5 actions, without sign-ins, with a link to the audit log. Servant only.
+
+### Changed
+
+- **A sidebar instead of the top bar and the Tools menu** (E3): every page an admin can open, grouped as Review, People, Messages, Site and System. On a phone, one line with a Menu button. The menu is one list (`adminNav.ts`), and a test compares it with the route guards.
+- **Small page titles** (E6): the arch stays on Home only. Titles say the same as the menu.
+- **The numbers on Home open their page** (E7). The cards that repeated the menu are gone.
+- An Ansar's Home no longer asks for the Servant's numbers.
+
+### Tests
+
+- `adminQueue.e2e.test.js`, `adminNav.test.ts`, `adminWaiting.test.ts`, `e2e/admin-home.spec.ts`.
+
 ## v5.212.2 - A fast on an announced Eid counts towards nothing - 2026-12-24
 
 ### Changed

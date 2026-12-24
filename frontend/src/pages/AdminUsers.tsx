@@ -6,7 +6,7 @@ import { CheckIcon, UsersIcon } from '@heroicons/react/24/outline';
 import Seo from '../components/Seo.js';
 import {
   ADMIN_INPUT_SM,
-  AdminHero,
+  AdminTitle,
   OPTION_CHIP,
   TableScroll,
 } from '../components/admin/adminParts.js';
@@ -38,8 +38,12 @@ export default function AdminUsers() {
         path="/admin/users"
         index={false}
       />
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
-        <AdminHero icon={UsersIcon} title={t('adminUsers.title', 'User management')} />
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+        <AdminTitle
+          icon={UsersIcon}
+          title={t('adminUsers.title', 'Users')}
+          subtitle={t('adminUsers.subtitle', 'Find a person and see their account.')}
+        />
 
         <div className="flex items-center gap-2 flex-wrap">
           <input

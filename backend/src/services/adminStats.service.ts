@@ -1,6 +1,7 @@
 import Donation from '../models/Donation.js';
 import DonationStats from '../models/DonationStats.js';
 import ZikrRequest from '../models/ZikrRequest.js';
+import FeedbackMessage from '../models/FeedbackMessage.js';
 import User from '../models/User.js';
 import AdminAuditLog from '../models/AdminAuditLog.js';
 import { countOpenFeedback } from './feedback.service.js';
@@ -8,6 +9,8 @@ import { excludeAdminUids } from './adminAccount.service.js';
 import type { AdminRole, AnsarDomain } from '../models/AdminAccount.js';
 
 export interface AdminOverviewStats {
+  // Home reads the counts from getQueue since v5.213.0. They stay for a tab
+  // still open on the version before, which would show 0 without them.
   pendingSadaqah?: number;
   pendingZikrRequests?: number;
   openFeedback?: number;
@@ -63,6 +66,102 @@ const getUserActivity = async (now = new Date()): Promise<UserActivity> => {
   return { today, week, month, signupsByWeek, cameBack: { cohort, returned } };
 };
 
+type QueueKind = 'sadaqah' | 'zikr' | 'feedback';
+
+/** One thing waiting for an admin. No name or email of the person: the page
+ *  it opens shows those. */
+interface QueueItem {
+  id: string;
+  kind: QueueKind;
+  title: string;
+  detail: string;
+  createdAt: Date;
+}
+
+export interface AdminQueue {
+  /** Everything waiting, per area. An area this admin cannot open is absent. */
+  counts: Partial<Record<QueueKind, number>>;
+  /** The oldest of each area, all together oldest first. */
+  items: QueueItem[];
+}
+
+const QUEUE_OLDEST = 10;
+const EXCERPT = 120;
+
+const pendingDonations = async (): Promise<QueueItem[]> => {
+  const rows = await Donation.find({ status: 'pending' })
+    .sort({ createdAt: 1 })
+    .limit(QUEUE_OLDEST)
+    .select('amount createdAt')
+    .lean();
+  return rows.map((d) => ({
+    id: String(d._id),
+    kind: 'sadaqah',
+    title: `Donation of ৳${d.amount.toLocaleString('en-US')}`,
+    detail: 'Check the bKash transaction',
+    createdAt: d.createdAt,
+  }));
+};
+
+const pendingZikr = async (): Promise<QueueItem[]> => {
+  const rows = await ZikrRequest.find({ status: 'pending' })
+    .sort({ createdAt: 1 })
+    .limit(QUEUE_OLDEST)
+    .select('name possibleDuplicateOf createdAt')
+    .lean();
+  return rows.map((z) => ({
+    id: String(z._id),
+    kind: 'zikr',
+    title: `Zikr request: ${z.name}`,
+    detail: z.possibleDuplicateOf ? 'Looks like one that already exists' : 'Approve or reject',
+    createdAt: z.createdAt,
+  }));
+};
+
+const openFeedback = async (): Promise<QueueItem[]> => {
+  const rows = await FeedbackMessage.find({ status: 'open' })
+    .sort({ createdAt: 1 })
+    .limit(QUEUE_OLDEST)
+    .select('kind category message createdAt')
+    .lean();
+  return rows.map((f) => ({
+    id: String(f._id),
+    kind: 'feedback',
+    title:
+      f.kind === 'contact' ? 'Contact message' : ['Feedback', ...f.category.slice(0, 1)].join(': '),
+    detail: f.message.replace(/\s+/g, ' ').trim().slice(0, EXCERPT),
+    createdAt: f.createdAt,
+  }));
+};
+
+/** What waits for this admin, for the menu's counts and the list on Home.
+ *  Kept apart from getOverview: every page asks for it, so it stays cheap. */
+export const getQueue = async (
+  role: AdminRole,
+  ansarDomain: AnsarDomain | null
+): Promise<AdminQueue> => {
+  const isServant = role === 'servant';
+  const counts: AdminQueue['counts'] = {};
+  const lists: Promise<QueueItem[]>[] = [];
+  const counting: Promise<void>[] = [];
+  const area = (kind: QueueKind, count: Promise<number>, list: Promise<QueueItem[]>) => {
+    counting.push(count.then((n) => void Object.assign(counts, { [kind]: n })));
+    lists.push(list);
+  };
+  if (isServant || ansarDomain === 'sadaqah') {
+    area('sadaqah', Donation.countDocuments({ status: 'pending' }).exec(), pendingDonations());
+  }
+  if (isServant || ansarDomain === 'general') {
+    area('zikr', ZikrRequest.countDocuments({ status: 'pending' }).exec(), pendingZikr());
+    area('feedback', countOpenFeedback(), openFeedback());
+  }
+  const [items] = await Promise.all([Promise.all(lists), Promise.all(counting)]);
+  return {
+    counts,
+    items: items.flat().sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime()),
+  };
+};
+
 /**
  * Returns a DIFFERENT shape per caller's role/domain — the only gate on this
  * endpoint is requireAdminAuth (any active admin), so the service itself must
@@ -109,7 +208,11 @@ export const getOverview = async (
         DonationStats.findById('current'),
         User.countDocuments({ ...notAdmin, createdAt: { $gte: weekAgo } }),
         User.countDocuments(notAdmin),
-        AdminAuditLog.find().sort({ createdAt: -1 }).limit(5).select('actorEmail action createdAt'),
+        // Sign-ins have their place in the audit log; here they would hide the work.
+        AdminAuditLog.find({ action: { $ne: 'account.signIn' } })
+          .sort({ createdAt: -1 })
+          .limit(5)
+          .select('actorEmail action createdAt'),
         getUserActivity(),
       ]).then(([donationStats, newUsersThisWeek, totalUsers, recentAuditLog, activity]) => {
         stats.servant = {

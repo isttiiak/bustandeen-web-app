@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { adminRead, SCREENS } from './adminData.js';
-import { mockAdmin, openPanel, servant, signIn, type Reply } from './adminMock.js';
+import { mockAdmin, openMenu, openPanel, servant, signIn, type Reply } from './adminMock.js';
 
 // Admin audit 2026-12-24, PR 3 (B8, B16, Q1): every screen of the signed-in
 // panel, with data, with a failing server, and with every action refused.
@@ -97,34 +97,43 @@ test('System health shows the parts that did load', async ({ page }) => {
   await expect(page.getByText('Nothing throttled in the last 24 hours.')).toBeVisible();
 });
 
-test("an Ansar's numbers: 0 only when the server says 0", async ({ page }) => {
+test('what waits: nothing is said until the server says it', async ({ page }) => {
   let broken = true;
   await mockAdmin(page, {
-    api: (path) => (isSession(path) ? ansar('general') : broken ? BROKEN : adminRead(path)),
+    api: (path) => (isSession(path) ? ansar('general') : broken ? BROKEN : undefined),
   });
   await openPanel(page);
-  const requests = page.getByRole('link', { name: /Zikr requests waiting for review/ });
-  await expect(page.getByText('Could not load the numbers.')).toBeVisible();
-  await expect(requests).toContainText('–');
+  await expect(page.getByText('Could not load what is waiting.')).toBeVisible();
+  await expect(page.getByText(/Nothing is waiting/)).toHaveCount(0);
   broken = false;
-  await page.getByRole('button', { name: 'Retry loading the numbers' }).click();
-  await expect(requests).toContainText('0');
+  await page.getByRole('button', { name: 'Retry loading what is waiting' }).click();
+  await expect(page.getByText('Nothing is waiting. All caught up.')).toBeVisible();
 });
 
 test('each Ansar sees only their own area', async ({ page }) => {
   let domain = 'general';
-  await mockAdmin(page, { api: (path) => (isSession(path) ? ansar(domain) : adminRead(path)) });
+  const calls = await mockAdmin(page, {
+    api: (path) => (isSession(path) ? ansar(domain) : undefined),
+  });
   await openPanel(page);
-  const links = page.getByRole('main').getByRole('link');
-  await expect(links.filter({ hasText: 'Feedback & contact' })).toBeVisible();
-  await expect(links.filter({ hasText: 'Sadaqah management' })).toHaveCount(0);
-  await expect(links.filter({ hasText: 'User management' })).toHaveCount(0);
+  const menu = page.getByRole('navigation', { name: 'Admin pages' }).getByRole('link');
+  await openMenu(page);
+  await expect(menu).toHaveText([
+    'Home',
+    'Zikr requests',
+    'Feedback',
+    'Reference checks',
+    'Broadcast',
+    'Moon sighting',
+  ]);
+  // The numbers are the Servant's: an Ansar's page does not even ask.
+  expect(calls.filter((c) => /overview|daily/.test(c))).toEqual([]);
   await page.goto('/admin/users');
   await expect(page.getByText('Servant-only page.')).toBeVisible();
   domain = 'sadaqah';
   await page.goto('/admin');
-  await expect(links.filter({ hasText: 'Sadaqah management' })).toBeVisible();
-  await expect(links.filter({ hasText: 'Feedback & contact' })).toHaveCount(0);
+  await openMenu(page);
+  await expect(menu).toHaveText(['Home', 'Sadaqah']);
 });
 
 // Reads work and every write fails. Each action must reach the server and
