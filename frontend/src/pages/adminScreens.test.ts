@@ -32,6 +32,9 @@ import updateEmailRow from '../components/admin/UpdateEmailRow.tsx?raw';
 import reauthDialog from '../components/admin/AdminReauthDialog.tsx?raw';
 import passwordDialog from '../components/admin/AdminPasswordDialog.tsx?raw';
 import dailyActivity from '../components/admin/DailyActivityPanel.tsx?raw';
+import adminTable from '../components/admin/AdminTable.tsx?raw';
+import deleteUserDialog from '../components/admin/DeleteUserDialog.tsx?raw';
+import userEmailHistory from '../components/admin/UserEmailHistory.tsx?raw';
 import adminDialog from '../components/admin/AdminDialog.tsx?raw';
 import adminConfirm from '../components/admin/AdminConfirm.tsx?raw';
 import forgotPassword from '../components/admin/AdminForgotPassword.tsx?raw';
@@ -71,6 +74,9 @@ const FILES: Record<string, string> = {
   FieldError: fieldError,
   QueryState: queryState,
   AdminPager: adminPager,
+  AdminTable: adminTable,
+  DeleteUserDialog: deleteUserDialog,
+  UserEmailHistory: userEmailHistory,
   LibraryItemRow: libraryItemRow,
   ZikrEntryFields: zikrEntryFields,
   AdminSadaqah: sadaqah,

@@ -1,7 +1,8 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CARD } from '../../bustanStyles.js';
-import { ADMIN_INPUT_SM, TableScroll } from '../adminParts.js';
+import { ADMIN_INPUT_SM } from '../adminParts.js';
+import { AdminTable } from '../AdminTable.js';
+import { useListFilters } from '../../../hooks/useListFilters.js';
 import { askAdmin } from '../../../store/useAdminConfirmStore.js';
 import DonationStatusBadge from '../../DonationStatusBadge.js';
 import { useSadaqahStats } from '../../../hooks/useSadaqah.js';
@@ -18,6 +19,8 @@ import { donorLabel } from './adminSadaqahUtils.js';
 import { QueryState } from '../QueryState.js';
 import { AdminPager } from '../AdminPager.js';
 
+const FILTERS = { status: ['all', 'pending', 'verified', 'rejected'] } as const;
+
 function isThisMonth(iso: string | null): boolean {
   if (!iso) return false;
   const d = new Date(iso);
@@ -33,8 +36,8 @@ export function SubmissionsTab({ isServant }: { isServant: boolean }) {
   const pending = pendingQuery.data;
   const recentQuery = useAllDonations('verified', 1, 100);
 
-  const [filterStatus, setFilterStatus] = useState<DonationStatus | 'all'>('all');
-  const [page, setPage] = useState(1);
+  const { filters, page, setFilters, setPage } = useListFilters(FILTERS);
+  const filterStatus = filters.status;
   const allQuery = useAllDonations(filterStatus === 'all' ? undefined : filterStatus, page);
   const allResult = allQuery.data;
   const deleteDonation = useDeleteDonation();
@@ -119,8 +122,7 @@ export function SubmissionsTab({ isServant }: { isServant: boolean }) {
             value={filterStatus}
             aria-label="Filter by status"
             onChange={(e) => {
-              setFilterStatus(e.target.value as DonationStatus | 'all');
-              setPage(1);
+              setFilters({ status: e.target.value as DonationStatus | 'all' });
             }}
             className={ADMIN_INPUT_SM}
           >
@@ -132,89 +134,88 @@ export function SubmissionsTab({ isServant }: { isServant: boolean }) {
         </div>
 
         <div className={`${CARD} overflow-hidden`}>
-          <TableScroll label="Submissions">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-white/70 text-xs border-b border-brand-border">
-                  <th className="text-left px-3 py-2">{t('adminSadaqah.colDate', 'Date')}</th>
-                  <th className="text-left px-3 py-2">{t('adminSadaqah.colDonor', 'Donor')}</th>
-                  <th className="text-right px-3 py-2">{t('adminSadaqah.colAmount', 'Amount')}</th>
-                  <th className="text-left px-3 py-2">{t('adminSadaqah.colTrxId', 'Trx ID')}</th>
-                  <th className="text-left px-3 py-2">{t('adminSadaqah.colStatus', 'Status')}</th>
-                  <th className="text-left px-3 py-2">
-                    {t('adminSadaqah.colHandledBy', 'Handled by')}
-                  </th>
-                  {isServant && <th className="px-3 py-2" />}
-                </tr>
-              </thead>
-              <tbody>
-                <QueryState
-                  query={allQuery}
-                  what="the submissions"
-                  colSpan={isServant ? 7 : 6}
-                  empty={allResult?.donations.length === 0 && 'Nothing here.'}
-                />
-                {allResult?.donations.map((d) => (
-                  <tr key={d._id} className="border-b border-brand-border/60 last:border-0">
-                    <td className="px-3 py-2 text-white/70 whitespace-nowrap">
-                      {d.createdAt.slice(0, 10)}
-                    </td>
-                    <td className="px-3 py-2 text-white/80 truncate max-w-[160px]">
-                      {donorLabel(d)}
-                    </td>
-                    <td className="px-3 py-2 text-white text-right font-bold whitespace-nowrap">
-                      {d.amount.toLocaleString()}
-                    </td>
-                    <td className="px-3 py-2 text-white/70 font-mono text-xs">{d.transactionId}</td>
-                    <td className="px-3 py-2">
-                      <DonationStatusBadge status={d.status} />
-                    </td>
-                    <td className="px-3 py-2 text-white/70 text-xs max-w-[220px]">
-                      <span className="truncate">{d.verifiedBy ?? '-'}</span>
-                      {d.status === 'verified' && (
-                        <button
-                          onClick={() => downloadReceipt.mutate(d._id)}
-                          disabled={downloadReceipt.isPending}
-                          title={t(
-                            'adminSadaqah.downloadReceipt',
-                            'Download the signed receipt PDF'
-                          )}
-                          className="ml-2 text-brand-emerald hover:underline disabled:opacity-40"
-                        >
-                          {t('adminSadaqah.receiptPdf', 'Receipt PDF')}
-                        </button>
-                      )}
-                    </td>
-                    {isServant && (
-                      <td className="px-3 py-2 text-right whitespace-nowrap">
-                        {d.status !== 'pending' && (
-                          <button
-                            onClick={() => askToReopen(d)}
-                            disabled={reopenDonation.isPending}
-                            title={t(
-                              'adminSadaqah.reopenHint',
-                              'Back to pending, for a decision taken by mistake. No email is sent.'
-                            )}
-                            className="mr-3 text-white/70 hover:text-white text-xs"
-                          >
-                            {t('adminSadaqah.reopen', 'Reopen')}
-                          </button>
+          <AdminTable
+            label="Submissions"
+            columns={[
+              { label: 'Date' },
+              { label: 'Donor' },
+              { label: 'Amount', right: true },
+              { label: 'Trx ID' },
+              { label: 'Status' },
+              { label: 'Handled by' },
+              ...(isServant ? [{}] : []),
+            ]}
+          >
+            <QueryState
+              query={allQuery}
+              what="the submissions"
+              colSpan={isServant ? 7 : 6}
+              empty={allResult?.donations.length === 0 && 'Nothing here.'}
+            />
+            {allResult?.donations.map((d) => (
+              <tr key={d._id} className="border-b border-brand-border/60 last:border-0">
+                <td className="px-3 py-2 text-white/70 whitespace-nowrap">
+                  {d.createdAt.slice(0, 10)}
+                </td>
+                <td data-label="Donor" className="px-3 py-2 text-white/80 truncate max-w-[160px]">
+                  {donorLabel(d)}
+                </td>
+                <td
+                  data-label="Amount"
+                  className="px-3 py-2 text-white text-right font-bold whitespace-nowrap"
+                >
+                  {d.amount.toLocaleString()}
+                </td>
+                <td data-label="Trx ID" className="px-3 py-2 text-white/70 font-mono text-xs">
+                  {d.transactionId}
+                </td>
+                <td data-label="Status" className="px-3 py-2">
+                  <DonationStatusBadge status={d.status} />
+                </td>
+                <td
+                  data-label="Handled by"
+                  className="px-3 py-2 text-white/70 text-xs max-w-[220px]"
+                >
+                  <span className="truncate">{d.verifiedBy ?? '-'}</span>
+                  {d.status === 'verified' && (
+                    <button
+                      onClick={() => downloadReceipt.mutate(d._id)}
+                      disabled={downloadReceipt.isPending}
+                      title={t('adminSadaqah.downloadReceipt', 'Download the signed receipt PDF')}
+                      className="ml-2 text-brand-emerald hover:underline disabled:opacity-40"
+                    >
+                      {t('adminSadaqah.receiptPdf', 'Receipt PDF')}
+                    </button>
+                  )}
+                </td>
+                {isServant && (
+                  <td className="px-3 py-2 text-right whitespace-nowrap">
+                    {d.status !== 'pending' && (
+                      <button
+                        onClick={() => askToReopen(d)}
+                        disabled={reopenDonation.isPending}
+                        title={t(
+                          'adminSadaqah.reopenHint',
+                          'Back to pending, for a decision taken by mistake. No email is sent.'
                         )}
-                        <button
-                          onClick={() => askToDelete(d)}
-                          disabled={deleteDonation.isPending}
-                          title={t('adminSadaqah.deleteEntry', 'Permanently delete this entry')}
-                          className="text-white/70 hover:text-red-400 text-xs"
-                        >
-                          {t('adminSadaqah.delete', 'Delete')}
-                        </button>
-                      </td>
+                        className="mr-3 text-white/70 hover:text-white text-xs"
+                      >
+                        {t('adminSadaqah.reopen', 'Reopen')}
+                      </button>
                     )}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </TableScroll>
+                    <button
+                      onClick={() => askToDelete(d)}
+                      disabled={deleteDonation.isPending}
+                      title={t('adminSadaqah.deleteEntry', 'Permanently delete this entry')}
+                      className="text-white/70 hover:text-red-400 text-xs"
+                    >
+                      {t('adminSadaqah.delete', 'Delete')}
+                    </button>
+                  </td>
+                )}
+              </tr>
+            ))}
+          </AdminTable>
         </div>
 
         {allResult && (

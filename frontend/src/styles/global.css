@@ -452,6 +452,47 @@ body {
    ("Download PDF", audit T4.4): the browser's print window saves it as a
    PDF. Black on white, no site chrome, the whole table on one page. The
    tokens are pointed at paper, so both page looks print the same. */
+/* Admin tables (components/admin/AdminTable): one card per row on a phone. */
+@media (max-width: 639.98px) {
+  .admin-table,
+  .admin-table tbody,
+  .admin-table tbody tr,
+  .admin-table td {
+    display: block;
+  }
+  .admin-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .admin-table tbody tr {
+    padding: 0.75rem;
+  }
+  .admin-table td {
+    max-width: none;
+    padding: 0.125rem 0;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .admin-table td[data-label] {
+    position: relative;
+    min-height: 1.5rem;
+    padding-left: 7rem;
+  }
+  .admin-table td[data-label]::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.25rem;
+    color: theme('colors.white / 0.7');
+  }
+}
+
 @media print {
   @page {
     size: A4;

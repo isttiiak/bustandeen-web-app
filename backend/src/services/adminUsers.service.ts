@@ -1,3 +1,4 @@
+import AdminAuditLog from '../models/AdminAuditLog.js';
 import User, { IUser } from '../models/User.js';
 import { sendWelcomeEmail } from './welcomeEmail.service.js';
 import { welcomeEmail } from './welcomeEmail.templates.js';
@@ -13,6 +14,7 @@ import {
 import { REENGAGEMENT_SUBJECT, reengagementDraft, toSimpleHtml } from './userEmail.templates.js';
 import { withUnsubscribe } from './emailUpdates.service.js';
 import { httpError } from '../utils/httpError.js';
+import { escapeRegex } from '../utils/escapeRegex.js';
 
 // Welcome email became fully manual/admin-triggered on this date (see
 // auth.controller.ts — no more auto-send on first sign-in). The bulk
@@ -54,53 +56,100 @@ export interface UserListResult {
   limit: number;
 }
 
-/**
- * Servant-only user directory — a simple paginated list with an optional
- * email/name search, not a full analytics view (that's future work, see
- * TODO-v3.md). Never returns anything encrypted or
- * otherwise sensitive beyond what's already shown in this field list.
- */
-const escapeRegex = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
 export type UserListSort = 'newest' | 'inactive';
 
 /** Narrows the directory: blocked accounts, staff logins, or accounts that
  *  have never been sent the welcome email. */
 export type UserListShow = 'all' | 'disabled' | 'staff' | 'neverWelcomed';
 
+/** As on the profile: brother, sister, or neither answered. */
+export type UserListGender = 'brother' | 'sister' | 'notSet';
+
+export interface UserListFilter {
+  /** Words in the email or a name, or one exact uid. */
+  search?: string;
+  show?: UserListShow;
+  gender?: UserListGender;
+  country?: string;
+  /** Joined at or after this moment. */
+  joinedFrom?: Date;
+  /** Joined before this moment. */
+  joinedBefore?: Date;
+  /** Not seen for at least this many days. */
+  inactiveDays?: number;
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const SEARCH_FIELDS = ['email', 'displayName', 'firstName', 'lastName'];
+const SEARCH_WORDS_MAX = 5;
+
+/** Every word must be somewhere in the email or the names, in any order. */
+const searchFilter = (search: string): Record<string, unknown> => ({
+  $or: [
+    { uid: { $eq: search } },
+    {
+      $and: search
+        .split(/\s+/)
+        .slice(0, SEARCH_WORDS_MAX)
+        .map((word) => ({
+          $or: SEARCH_FIELDS.map((f) => ({ [f]: { $regex: escapeRegex(word), $options: 'i' } })),
+        })),
+    },
+  ],
+});
+
+const userListQuery = async (filter: UserListFilter): Promise<Record<string, unknown>> => {
+  const { search, show, gender, country, joinedFrom, joinedBefore, inactiveDays } = filter;
+  const and: Record<string, unknown>[] = [];
+  if (search) and.push(searchFilter(search));
+  if (show === 'disabled') and.push({ disabled: true });
+  if (show === 'neverWelcomed') and.push({ welcomeEmailSentAt: null });
+  if (show === 'staff') and.push({ uid: { $in: [...(await getAdminTagsByUid()).keys()] } });
+  if (gender === 'brother') and.push({ gender: 'male' });
+  if (gender === 'sister') and.push({ gender: 'female' });
+  if (gender === 'notSet') and.push({ gender: { $nin: ['male', 'female'] } });
+  if (country) and.push({ country: { $eq: country } });
+  if (joinedFrom) and.push({ createdAt: { $gte: joinedFrom } });
+  if (joinedBefore) and.push({ createdAt: { $lt: joinedBefore } });
+  if (inactiveDays) {
+    // Someone never seen since they joined counts from the day they joined,
+    // as in the list's "Last active" column.
+    const since = new Date(Date.now() - inactiveDays * DAY_MS);
+    and.push({
+      $or: [{ lastActiveAt: { $lte: since } }, { lastActiveAt: null, createdAt: { $lte: since } }],
+    });
+  }
+  return and.length ? { $and: and } : {};
+};
+
+/**
+ * Servant-only user directory: a paginated list with search and filters, not
+ * a full analytics view. Never returns anything encrypted or otherwise
+ * sensitive beyond what's already shown in this field list.
+ */
 export const listUsers = async (
-  search: string | undefined,
+  filter: UserListFilter,
   page: number,
   limit: number,
-  sortBy: UserListSort = 'newest',
-  show: UserListShow = 'all'
+  sortBy: UserListSort = 'newest'
 ): Promise<UserListResult> => {
-  const filter: Record<string, unknown> = search
-    ? {
-        $or: [
-          { email: { $regex: escapeRegex(search), $options: 'i' } },
-          { displayName: { $regex: escapeRegex(search), $options: 'i' } },
-        ],
-      }
-    : {};
-  if (show === 'disabled') filter.disabled = true;
-  if (show === 'neverWelcomed') filter.welcomeEmailSentAt = null;
-  if (show === 'staff') filter.uid = { $in: [...(await getAdminTagsByUid()).keys()] };
+  const query = await userListQuery(filter);
   // 'inactive' sorts oldest-lastActiveAt-first — the least-recently-active
   // users surface at the top. Accounts with no lastActiveAt yet (never had a
   // real activity event since the field shipped) sort as missing/null, which
   // Mongo places first in ascending order — a reasonable default since
-  // "never recorded" is at least as stale as any recorded date.
+  // "never recorded" is at least as stale as any recorded date. _id settles
+  // ties, so nobody is on two pages or on none.
   const sort: Record<string, 1 | -1> =
-    sortBy === 'inactive' ? { lastActiveAt: 1 } : { createdAt: -1 };
+    sortBy === 'inactive' ? { lastActiveAt: 1, _id: 1 } : { createdAt: -1, _id: -1 };
 
   const [users, total, adminTags] = await Promise.all([
-    User.find(filter)
+    User.find(query)
       .select(USER_LIST_FIELDS)
       .sort(sort)
       .skip((page - 1) * limit)
       .limit(limit),
-    User.countDocuments(filter),
+    User.countDocuments(query),
     getAdminTagsByUid(),
   ]);
 
@@ -111,6 +160,12 @@ export const listUsers = async (
     page,
     limit,
   };
+};
+
+/** The countries people have on their profile, for the directory's filter. */
+export const listUserCountries = async (): Promise<string[]> => {
+  const countries = (await User.distinct('country')) as (string | null)[];
+  return countries.filter((c): c is string => !!c).sort((a, b) => a.localeCompare(b));
 };
 
 export const countMissingWelcomeEmail = async (): Promise<number> =>
@@ -154,6 +209,46 @@ export const getUserDetail = async (uid: string): Promise<UserDetail> => {
   ]);
   if (!user) throw httpError(404, 'User not found');
   return { ...user.toJSON(), admin: adminTags.get(uid) ?? null };
+};
+
+const EMAIL_ACTIONS = {
+  'user.resendWelcome': 'welcome',
+  'user.reengagementEmail': 'reengagement',
+  'user.customEmail': 'custom',
+} as const;
+
+export interface UserEmailEntry {
+  kind: (typeof EMAIL_ACTIONS)[keyof typeof EMAIL_ACTIONS];
+  sentAt: Date;
+  /** Null: sent by the system, or before the audit log had it. */
+  sentBy: string | null;
+}
+
+const EMAIL_HISTORY_MAX = 50;
+
+/** The welcome, re-engagement and custom emails one person was sent, newest
+ *  first, from the audit log. */
+export const getUserEmails = async (uid: string): Promise<UserEmailEntry[]> => {
+  const [user, log] = await Promise.all([
+    User.findOne({ uid: { $eq: uid } }).select('welcomeEmailSentAt'),
+    AdminAuditLog.find({ targetId: { $eq: uid }, action: { $in: Object.keys(EMAIL_ACTIONS) } })
+      .sort({ createdAt: -1 })
+      .limit(EMAIL_HISTORY_MAX)
+      .lean(),
+  ]);
+  if (!user) throw httpError(404, 'User not found');
+  const emails: UserEmailEntry[] = log.map((e) => ({
+    kind: EMAIL_ACTIONS[e.action as keyof typeof EMAIL_ACTIONS],
+    sentAt: e.createdAt,
+    sentBy: e.actorEmail,
+  }));
+  // The batch for older accounts is one audit entry for everyone, and the
+  // first welcome emails went out by themselves: only the stamp knows them.
+  if (user.welcomeEmailSentAt && !emails.some((e) => e.kind === 'welcome')) {
+    emails.push({ kind: 'welcome', sentAt: user.welcomeEmailSentAt, sentBy: null });
+    emails.sort((a, b) => b.sentAt.getTime() - a.sentAt.getTime());
+  }
+  return emails;
 };
 
 /** Drafts the (editable) welcome email for a specific user — welcome email is
@@ -245,8 +340,6 @@ export const enableUser = async (uid: string): Promise<void> => {
   );
   if (result.matchedCount === 0) throw httpError(404, 'User not found');
 };
-
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** `lastActiveAt` (falling back to `createdAt` for accounts with no recorded
  * activity yet) is the "last active" proxy — see User.lastActiveAt's comment

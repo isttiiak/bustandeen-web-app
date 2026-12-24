@@ -14,8 +14,8 @@ import {
   PILL_EMERALD,
   PILL_GOLD,
   PILL_MUTED,
-  TableScroll,
 } from '../components/admin/adminParts.js';
+import { AdminTable } from '../components/admin/AdminTable.js';
 import {
   BTN_PRIMARY,
   BTN_SECONDARY,
@@ -333,7 +333,7 @@ function AccountRow({ account }: { account: AdminAccountListItem }) {
   return (
     <tr className="border-b border-brand-border/60 last:border-0">
       <td className="px-3 py-2 text-white/80">{account.email}</td>
-      <td className="px-3 py-2">
+      <td data-label="Role" className="px-3 py-2">
         <span
           className={`${account.role === 'servant' ? PILL_GOLD : PILL_EMERALD} uppercase tracking-wide`}
         >
@@ -342,7 +342,7 @@ function AccountRow({ account }: { account: AdminAccountListItem }) {
             : t('adminGate.ansar', 'Ansar')}
         </span>
       </td>
-      <td className="px-3 py-2">
+      <td data-label="Domain" className="px-3 py-2">
         {account.role === 'ansar' ? (
           <select
             value={account.ansarDomain ?? 'general'}
@@ -360,17 +360,17 @@ function AccountRow({ account }: { account: AdminAccountListItem }) {
           </span>
         )}
       </td>
-      <td className="px-3 py-2 text-white/70">
+      <td data-label="Status" className="px-3 py-2 text-white/70">
         {account.active
           ? t('adminAccounts.active', 'Active')
           : t('adminAccounts.inactive', 'Deactivated')}
       </td>
-      <td className="px-3 py-2 text-white/70">
+      <td data-label="Authenticator" className="px-3 py-2 text-white/70">
         {account.mfaEnabled
           ? t('adminAccounts.mfaOn', 'On')
           : t('adminAccounts.mfaOff', 'Not set up')}
       </td>
-      <td className="px-3 py-2 text-white/70">
+      <td data-label="Last active" className="px-3 py-2 text-white/70">
         {account.lastActiveAt ? new Date(account.lastActiveAt).toLocaleString() : '-'}
       </td>
       <td className="px-3 py-2">
@@ -431,6 +431,16 @@ function AccountRow({ account }: { account: AdminAccountListItem }) {
   );
 }
 
+const COLUMNS = [
+  { label: 'Email' },
+  { label: 'Role' },
+  { label: 'Domain' },
+  { label: 'Status' },
+  { label: 'Authenticator' },
+  { label: 'Last active' },
+  {},
+];
+
 export default function AdminAccounts() {
   const { t } = useTranslation();
   const query = useAdminAccounts();
@@ -459,27 +469,12 @@ export default function AdminAccounts() {
         <AddAnsarForm />
 
         <div className="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 overflow-hidden">
-          <TableScroll label="Admin accounts">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-left text-white/70 text-xs uppercase tracking-wide border-b border-brand-border">
-                  <th className="px-3 py-2">{t('adminAccounts.colEmail', 'Email')}</th>
-                  <th className="px-3 py-2">{t('adminAccounts.colRole', 'Role')}</th>
-                  <th className="px-3 py-2">{t('adminAccounts.colDomain', 'Domain')}</th>
-                  <th className="px-3 py-2">{t('adminAccounts.colStatus', 'Status')}</th>
-                  <th className="px-3 py-2">{t('adminAccounts.colMfa', 'Authenticator')}</th>
-                  <th className="px-3 py-2">{t('adminAccounts.colLastActive', 'Last active')}</th>
-                  <th className="px-3 py-2" />
-                </tr>
-              </thead>
-              <tbody>
-                <QueryState query={query} what="the accounts" colSpan={7} />
-                {accounts?.map((a) => (
-                  <AccountRow key={a.id} account={a} />
-                ))}
-              </tbody>
-            </table>
-          </TableScroll>
+          <AdminTable label="Admin accounts" columns={COLUMNS}>
+            <QueryState query={query} what="the accounts" colSpan={7} />
+            {accounts?.map((a) => (
+              <AccountRow key={a.id} account={a} />
+            ))}
+          </AdminTable>
         </div>
       </div>
     </AnimatedBackground>

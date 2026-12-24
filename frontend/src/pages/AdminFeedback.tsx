@@ -26,13 +26,17 @@ import {
   useArchiveFeedback,
   useDeleteFeedback,
   type AdminFeedbackMessage,
-  type FeedbackSort,
-  type FeedbackStatus,
 } from '../hooks/useAdminFeedback.js';
+import { useListFilters } from '../hooks/useListFilters.js';
 import { AdminPager } from '../components/admin/AdminPager.js';
 import { QueryState } from '../components/admin/QueryState.js';
 
 const PAGE_SIZE = 50;
+const FILTERS = {
+  status: ['open', 'replied', 'archived', 'all'],
+  // Left out: the order that suits the status.
+  sort: ['', 'newest', 'oldest'],
+} as const;
 
 function FeedbackCard({ message }: { message: AdminFeedbackMessage }) {
   const { t } = useTranslation();
@@ -169,9 +173,9 @@ function FeedbackCard({ message }: { message: AdminFeedbackMessage }) {
 
 export default function AdminFeedback() {
   const { t } = useTranslation();
-  const [filter, setFilter] = useState<FeedbackStatus | 'all'>('open');
-  const [sort, setSort] = useState<FeedbackSort>(defaultFeedbackSort('open'));
-  const [page, setPage] = useState(1);
+  const { filters, page, setFilters, setPage } = useListFilters(FILTERS);
+  const filter = filters.status;
+  const sort = filters.sort || defaultFeedbackSort(filter);
   const query = useAdminFeedback(filter, page, PAGE_SIZE, sort);
   const data = query.data;
 
@@ -191,14 +195,10 @@ export default function AdminFeedback() {
         />
 
         <div className="flex flex-wrap gap-2">
-          {(['open', 'replied', 'archived', 'all'] as const).map((s) => (
+          {FILTERS.status.map((s) => (
             <button
               key={s}
-              onClick={() => {
-                setFilter(s);
-                setSort(defaultFeedbackSort(s));
-                setPage(1);
-              }}
+              onClick={() => setFilters({ status: s, sort: '' })}
               aria-pressed={filter === s}
               className={`${OPTION_CHIP} capitalize ${filter === s ? OPTION_ON : OPTION_OFF}`}
             >
@@ -211,10 +211,7 @@ export default function AdminFeedback() {
             {data && `${data.total} message${data.total === 1 ? '' : 's'}`}
           </p>
           <button
-            onClick={() => {
-              setSort(sort === 'oldest' ? 'newest' : 'oldest');
-              setPage(1);
-            }}
+            onClick={() => setFilters({ sort: sort === 'oldest' ? 'newest' : 'oldest' })}
             aria-pressed={sort === 'oldest'}
             className={`${OPTION_CHIP} ${sort === 'oldest' ? OPTION_ON : OPTION_OFF}`}
           >

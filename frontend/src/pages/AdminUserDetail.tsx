@@ -1,11 +1,12 @@
 import axios from 'axios';
 import { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import AnimatedBackground from '../components/AnimatedBackground.js';
 import { ArrowLeftIcon, UserCircleIcon } from '@heroicons/react/24/outline';
 import Seo from '../components/Seo.js';
-import { askAdmin } from '../store/useAdminConfirmStore.js';
+import { DeleteUserDialog } from '../components/admin/DeleteUserDialog.js';
+import { UserEmailHistory } from '../components/admin/UserEmailHistory.js';
 import { useAdminDraft } from '../store/useAdminDraftStore.js';
 import {
   ADMIN_INPUT_SM,
@@ -58,6 +59,9 @@ export default function AdminUserDetail() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { uid = '' } = useParams<{ uid: string }>();
+  // The list as it was left, with its filters.
+  const { state } = useLocation() as { state: { list?: string } | null };
+  const listAddress = `/admin/users${state?.list ?? ''}`;
   const query = useAdminUserDetail(uid);
   const user = query.data;
   const welcomeDraft = useWelcomeDraft();
@@ -68,7 +72,7 @@ export default function AdminUserDetail() {
   const reengagementDraft = useReengagementDraft();
   const sendReengagement = useSendReengagementEmail();
   const sendCustomEmail = useSendCustomEmail();
-  const [deleteReason, setDeleteReason] = useState('');
+  const [deleting, setDeleting] = useState(false);
   const [disableReason, setDisableReason] = useState('');
   const [showDisableForm, setShowDisableForm] = useState(false);
   const [welcomeForm, setWelcomeForm] = useState<{ subject: string; body: string } | null>(null);
@@ -122,17 +126,11 @@ export default function AdminUserDetail() {
     );
   };
 
-  const clickDelete = async () => {
-    const yes = await askAdmin({
-      title: 'Delete this account for good?',
-      message: `${user?.email || user?.displayName || 'This person'} and all of their data are deleted. This cannot be undone.`,
-      confirmLabel: 'Delete for good',
-      danger: true,
-    });
-    if (!yes) return;
+  const confirmDelete = (reason: string) => {
+    setDeleting(false);
     deleteUser.mutate(
-      { uid, reason: deleteReason.trim() || undefined },
-      { onSuccess: () => navigate('/admin/users') }
+      { uid, reason: reason || undefined },
+      { onSuccess: () => navigate(listAddress) }
     );
   };
 
@@ -146,7 +144,7 @@ export default function AdminUserDetail() {
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
         <Link
-          to="/admin/users"
+          to={listAddress}
           className="inline-flex items-center gap-1.5 text-white/80 text-sm hover:text-white"
         >
           <ArrowLeftIcon className="w-4 h-4" aria-hidden="true" />
@@ -238,6 +236,8 @@ export default function AdminUserDetail() {
                 value={<span className="font-mono text-xs break-all">{user.uid}</span>}
               />
             </div>
+
+            <UserEmailHistory uid={uid} />
 
             <section className="space-y-3">
               <h2 className="font-bold text-sm uppercase tracking-widest text-white/80">
@@ -551,25 +551,8 @@ export default function AdminUserDetail() {
                         'Permanently deletes this account and all of its data across every feature (zikr, salat, fasting, Quran, Rayhanah, etc.) and revokes their Firebase sign-in. Cannot be undone.'
                       )}
                     </p>
-                    <div className="space-y-1">
-                      <input
-                        value={deleteReason}
-                        aria-label={t('adminUserDetail.deleteReason', 'Reason for deleting')}
-                        aria-describedby="delete-reason-note"
-                        onChange={(e) => setDeleteReason(e.target.value)}
-                        maxLength={500}
-                        placeholder={t('adminUserDetail.deleteReasonHint', 'Reason (optional)')}
-                        className={`${ADMIN_INPUT_SM} w-full`}
-                      />
-                      <p id="delete-reason-note" className="text-white/70 text-xs">
-                        {t(
-                          'adminUserDetail.deleteReasonNote',
-                          'It stays in the audit log, so leave out names and emails.'
-                        )}
-                      </p>
-                    </div>
                     <button
-                      onClick={clickDelete}
+                      onClick={() => setDeleting(true)}
                       disabled={deleteUser.isPending}
                       className={`${BTN_DANGER} !text-sm !px-4 !py-2.5 shrink-0`}
                     >
@@ -581,6 +564,15 @@ export default function AdminUserDetail() {
                 </>
               )}
             </section>
+
+            {deleting && (
+              <DeleteUserDialog
+                email={user.email}
+                uid={uid}
+                onCancel={() => setDeleting(false)}
+                onDelete={confirmDelete}
+              />
+            )}
           </>
         )}
       </div>

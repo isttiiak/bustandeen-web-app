@@ -103,6 +103,7 @@ test('an email that did not go out says so and keeps the text', async ({ page })
       if (path.endsWith('/custom-email')) {
         return [502, { ok: false, error: 'The email was not sent.' }];
       }
+      if (path.endsWith('/emails')) return [200, { ok: true, emails: [] }];
       if (path === '/api/admin/users/u9') {
         const user = {
           uid: 'u9',

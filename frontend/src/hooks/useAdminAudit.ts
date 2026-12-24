@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import api from '../lib/api.js';
 
 interface AdminAuditLogEntry {
@@ -33,6 +33,7 @@ export function useAdminAuditLog(actor: string, page: number, limit = 50, area: 
       });
       return res.data;
     },
+    placeholderData: keepPreviousData,
     staleTime: 10_000,
   });
 }

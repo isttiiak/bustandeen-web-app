@@ -23,11 +23,7 @@ import {
   useReopenZikrRequest,
   useAdminZikrLibrary,
 } from '../hooks/useAdminZikr.js';
-import type {
-  GlobalZikrCategory,
-  ZikrRequest,
-  ZikrRequestStatus,
-} from '../hooks/useZikrRequests.js';
+import type { GlobalZikrCategory, ZikrRequest } from '../hooks/useZikrRequests.js';
 import { safeHttpsUrl } from '../utils/safeHttpsUrl.js';
 import { QueryState } from '../components/admin/QueryState.js';
 import { FieldError } from '../components/admin/FieldError.js';
@@ -35,7 +31,10 @@ import { LibraryItemRow } from '../components/admin/LibraryItemRow.js';
 import { ZikrEntryFields } from '../components/admin/ZikrEntryFields.js';
 import { focusField } from '../utils/focusField.js';
 import { zikrEntryErrors } from '../utils/zikrEntry.js';
+import { useListFilters } from '../hooks/useListFilters.js';
 import { AdminPager } from '../components/admin/AdminPager.js';
+
+const FILTERS = { status: ['pending', 'approved', 'rejected', 'all'] } as const;
 
 type ReviewMode = 'idle' | 'approving' | 'rejecting';
 
@@ -426,8 +425,8 @@ function ManageLibrarySection() {
 export default function AdminZikrRequests() {
   const { t } = useTranslation();
   const isServant = useAdminStore((s) => s.role) === 'servant';
-  const [filter, setFilter] = useState<ZikrRequestStatus | 'all'>('pending');
-  const [page, setPage] = useState(1);
+  const { filters, page, setFilters, setPage } = useListFilters(FILTERS);
+  const filter = filters.status;
   const query = useAdminZikrRequests(filter === 'all' ? undefined : filter, page);
   const data = query.data;
 
@@ -447,13 +446,10 @@ export default function AdminZikrRequests() {
         />
 
         <div className="flex gap-2">
-          {(['pending', 'approved', 'rejected', 'all'] as const).map((s) => (
+          {FILTERS.status.map((s) => (
             <button
               key={s}
-              onClick={() => {
-                setFilter(s);
-                setPage(1);
-              }}
+              onClick={() => setFilters({ status: s })}
               aria-pressed={filter === s}
               className={`${OPTION_CHIP} ${filter === s ? OPTION_ON : OPTION_OFF}`}
             >
