@@ -41,6 +41,7 @@ describe('core package', () => {
       'acceptPrayerDefaultsSuggestion',
       'addDays',
       'addDaysYmd',
+      'announcedHaramDays',
       'applyTimeAdjustments',
       'asrBySchool',
       'autoHijriCountry',

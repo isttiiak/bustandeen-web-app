@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.210.7',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'A fast on an announced Eid is not counted',
+        fixed: [
+          'If your country announces Eid for a day you had already logged a fast on, that fast is no longer counted in your totals, make-up fasts or vows. It stays in your history until you remove it.',
+        ],
+      },
+      bn: {
+        title: 'ঘোষিত ঈদের দিনের রোজা আর গণনায় আসে না',
+        fixed: [
+          'রোজা লগ করার পর আপনার দেশে সেদিন ঈদ ঘোষণা হলে, সেই রোজা আর মোট সংখ্যা, কাজা বা মানতের হিসাবে ধরা হয় না। আপনি না মোছা পর্যন্ত সেটি ইতিহাসে থেকে যায়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.210.5',
     date: '2026-12-24',
     text: {

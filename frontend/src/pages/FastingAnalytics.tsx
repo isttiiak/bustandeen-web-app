@@ -22,7 +22,8 @@ import {
 import { FastingCategory, FastingStatus, VOLUNTARY_BY_ID } from '../utils/fastingRules.js';
 import { useWorshipCorrelation } from '../hooks/useInsights.js';
 import { formatLocaleNumber } from '../utils/localeDate.js';
-import { fastDate } from '@bustandeen/core';
+import { fastDate, announcedHaramDays } from '@bustandeen/core';
+import { readHijriInputs } from '../utils/islamicCalendar.js';
 
 // Chart palette: identity per category, fixed order, never cycled. The
 // `--c-data-*` tokens equal the brand colours on dark (unchanged) and are
@@ -66,7 +67,11 @@ export default function FastingAnalytics() {
 
   // ── Derived analytics (12-month window) ─────────────────────────────────────
   const derived = useMemo(() => {
-    const completed = (logs ?? []).filter((l) => l.status === 'completed');
+    // As in the summary: a fast on an announced Eid counts towards nothing. The list still shows it.
+    const haram = announcedHaramDays(readHijriInputs());
+    const completed = (logs ?? []).filter(
+      (l) => l.status === 'completed' && !haram.includes(l.date)
+    );
     const broken = (logs ?? []).filter((l) => l.status === 'broken');
 
     const byCategory: Record<string, number> = {};

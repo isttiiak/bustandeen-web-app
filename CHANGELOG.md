@@ -2,6 +2,14 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.210.7 - A fast on an announced Eid counts towards nothing - 2026-12-24
+
+### Changed
+
+- A fast logged on a day that the country then announced as Eid or Tashrīq is left out of every number on the fasting summary and the analytics charts: totals, qaḍāʾ, kaffārah, vows, and the Monday and Thursday streak, which steps over the day. An intention there is no longer completed by itself. The log is kept and shown until the person removes it.
+- The website sends the announced days with the summary (`haram`, optional; core 0.16.0 `announcedHaramDays`). Older apps do not send it and count as before. Only a country's announcements count, never a forecast or the person's own date adjustment.
+- A kaffārah run treats such a day as it always treated an Eid with nothing logged. No rule about that was added.
+
 ## v5.210.5 - Fasting: safer counting, removal on Eid, and an expected 30th - 2026-12-24
 
 ### Fixed

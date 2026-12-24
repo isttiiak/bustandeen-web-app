@@ -110,7 +110,7 @@ export type {
   DayTimelinePrayerId,
 } from './dayTimeline.js';
 export { calcQiblaBearing } from './qibla.js';
-export { fastingDay, haramFast, ramadanWindow } from './fasting.js';
+export { announcedHaramDays, fastingDay, haramFast, ramadanWindow } from './fasting.js';
 export type {
   FastCautionId,
   FastingDay,
@@ -167,4 +167,4 @@ export type { SavedPlace } from './placeClock.js';
 export { getUserTimezoneOffset } from './timezone.js';
 
 /** Core's own version (package.json), not the website's. */
-export const CORE_VERSION = '0.15.0';
+export const CORE_VERSION = '0.16.0';
