@@ -36,6 +36,7 @@ const ROUTES = [
   '/sadaqah',
   '/sadaqah/donate',
   '/sadaqah/thank-you',
+  '/sadaqah/history',
   '/about',
   '/privacy',
   '/delete-account',

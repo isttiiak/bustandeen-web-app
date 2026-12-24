@@ -2,12 +2,18 @@ import { describe, it, expect } from 'vitest';
 import en from '../locales/en/common.json';
 import bn from '../locales/bn/common.json';
 
-// T3.2 Sadaqah: the four public sadaqah pages draw SVG icons only, their copy
+// T3.2 Sadaqah: the sadaqah pages draw SVG icons only, their copy
 // (and every locale string they use) has no emoji or em dashes, every key
 // they use exists in both languages, each page has at most one arch hero, and
 // nothing hard-codes a colour, glows or animates forever (the old blur orb).
 const files = import.meta.glob<string>(
-  ['./Sadaqah.tsx', './SadaqahDonate.tsx', './SadaqahThankYou.tsx', './SadaqahVerify.tsx'],
+  [
+    './Sadaqah.tsx',
+    './SadaqahDonate.tsx',
+    './SadaqahHistory.tsx',
+    './SadaqahThankYou.tsx',
+    './SadaqahVerify.tsx',
+  ],
   { query: '?raw', import: 'default', eager: true }
 );
 const DASH_OR_EMOJI = /—|\p{Extended_Pictographic}/u;
@@ -28,7 +34,7 @@ const usedKeys = [
 
 describe('Sadaqah screens', () => {
   it('finds the Sadaqah files', () => {
-    expect(Object.keys(files)).toHaveLength(4);
+    expect(Object.keys(files)).toHaveLength(5);
     expect(usedKeys.length).toBeGreaterThan(40);
   });
 

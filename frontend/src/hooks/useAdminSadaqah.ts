@@ -1,11 +1,29 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import axios from 'axios';
+import toast from 'react-hot-toast';
+import i18n from '../i18n.js';
 import api from '../lib/api.js';
+import { downloadBlob } from '../utils/pdfFile.js';
 import type {
   Donation,
   DonationStatsResponse,
   DonationStatus,
   SadaqahExpense,
 } from '../types/api.js';
+
+/** Says why an action did not go through, instead of leaving a button that seems
+ *  to do nothing. Sign-in, second-factor and rate-limit refusals already have
+ *  their own message or screen (lib/api.ts). */
+const showActionError = (err: unknown): void => {
+  const res = axios.isAxiosError(err) ? err.response : undefined;
+  if (res && [401, 403, 429].includes(res.status)) return;
+  const reason = (res?.data as { error?: unknown } | undefined)?.error;
+  toast.error(
+    typeof reason === 'string'
+      ? reason
+      : i18n.t('adminSadaqah.actionFailed', 'That did not go through. Please try again.')
+  );
+};
 
 export function usePendingDonations() {
   return useQuery<Donation[]>({
@@ -42,6 +60,7 @@ export function useAllDonations(status: DonationStatus | undefined, page: number
  *  triggered imperatively by a button click, not rendered from cache. */
 export function useEmailDraft() {
   return useMutation({
+    onError: showActionError,
     mutationFn: async ({ id, type }: { id: string; type: 'verified' | 'rejected' }) => {
       const res = await api.get<{ subject: string; body: string }>(
         `/api/admin/sadaqah/${id}/email-draft`,
@@ -63,6 +82,7 @@ export interface DonationActionResult {
 export function useVerifyDonation() {
   const queryClient = useQueryClient();
   return useMutation({
+    onError: showActionError,
     mutationFn: async ({ id, emailBody }: { id: string; emailBody: string }) => {
       const res = await api.patch<DonationActionResult>(`/api/admin/sadaqah/${id}/verify`, {
         emailBody,
@@ -79,6 +99,7 @@ export function useVerifyDonation() {
 export function useRejectDonation() {
   const queryClient = useQueryClient();
   return useMutation({
+    onError: showActionError,
     mutationFn: async ({ id, emailBody }: { id: string; emailBody: string }) => {
       const res = await api.patch<DonationActionResult>(`/api/admin/sadaqah/${id}/reject`, {
         emailBody,
@@ -98,6 +119,7 @@ export function useRejectDonation() {
 export function useReopenDonation() {
   const queryClient = useQueryClient();
   return useMutation({
+    onError: showActionError,
     mutationFn: (id: string) => api.patch(`/api/admin/sadaqah/${id}/reopen`),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['admin', 'sadaqah'] });
@@ -109,6 +131,7 @@ export function useReopenDonation() {
 export function useDeleteDonation() {
   const queryClient = useQueryClient();
   return useMutation({
+    onError: showActionError,
     mutationFn: (id: string) => api.delete(`/api/admin/sadaqah/${id}`),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['admin', 'sadaqah'] });
@@ -121,16 +144,12 @@ export function useDeleteDonation() {
  *  can't carry it) and hands it to the browser as a download. */
 export function useDownloadReceipt() {
   return useMutation({
+    onError: showActionError,
     mutationFn: async (id: string) => {
       const res = await api.get<Blob>(`/api/admin/sadaqah/${id}/receipt`, {
         responseType: 'blob',
       });
-      const url = URL.createObjectURL(res.data);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `Bustandeen-Sadaqah-Receipt-${id.slice(-6).toUpperCase()}.pdf`;
-      a.click();
-      URL.revokeObjectURL(url);
+      downloadBlob(res.data, `Bustandeen-Sadaqah-Receipt-${id.slice(-6).toUpperCase()}.pdf`);
     },
   });
 }
@@ -148,6 +167,7 @@ export function useExpenses() {
 export function useAddExpense() {
   const queryClient = useQueryClient();
   return useMutation({
+    onError: showActionError,
     mutationFn: (expense: { date: string; amount: number; description: string }) =>
       api.post('/api/admin/sadaqah/expenses', expense),
     onSuccess: () => {
@@ -159,6 +179,7 @@ export function useAddExpense() {
 export function useDeleteExpense() {
   const queryClient = useQueryClient();
   return useMutation({
+    onError: showActionError,
     mutationFn: (id: string) => api.delete(`/api/admin/sadaqah/expenses/${id}`),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['admin', 'sadaqah', 'expenses'] });
@@ -193,6 +214,7 @@ export function useAdminQuarterlyList() {
  *  WOULD publish as (computed fresh from verified donations + expenses). */
 export function useQuarterlyPreview() {
   return useMutation({
+    onError: showActionError,
     mutationFn: async (quarter: string) => {
       const res = await api.get<{ received: number; spent: number }>(
         `/api/admin/sadaqah/quarterly/${quarter}/preview`
@@ -208,6 +230,7 @@ export function useQuarterlyPreview() {
 export function usePublishQuarterly() {
   const queryClient = useQueryClient();
   return useMutation({
+    onError: showActionError,
     mutationFn: ({ quarter, notes }: { quarter: string; notes?: string }) =>
       api.post<{ stats: DonationStatsResponse }>(
         `/api/admin/sadaqah/quarterly/${quarter}/publish`,
@@ -225,6 +248,7 @@ export function usePublishQuarterly() {
 export function useUnpublishQuarterly() {
   const queryClient = useQueryClient();
   return useMutation({
+    onError: showActionError,
     mutationFn: (quarter: string) => api.patch(`/api/admin/sadaqah/quarterly/${quarter}/unpublish`),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['admin', 'sadaqah', 'quarterly'] });
@@ -236,6 +260,7 @@ export function useUnpublishQuarterly() {
 export function useDeleteQuarterly() {
   const queryClient = useQueryClient();
   return useMutation({
+    onError: showActionError,
     mutationFn: (quarter: string) => api.delete(`/api/admin/sadaqah/quarterly/${quarter}`),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['admin', 'sadaqah', 'quarterly'] });
@@ -271,6 +296,7 @@ export function useDonorAnalytics(enabled = true) {
 /** Draft-then-confirm, same pattern as the donation verify/reject emails. */
 export function useDonorEmailDraft() {
   return useMutation({
+    onError: showActionError,
     mutationFn: async (email: string) => {
       const res = await api.get<{ subject: string; body: string }>(
         '/api/admin/sadaqah/donor-email-draft',
@@ -283,6 +309,7 @@ export function useDonorEmailDraft() {
 
 export function useSendDonorEmail() {
   return useMutation({
+    onError: showActionError,
     mutationFn: (input: { email: string; subject: string; body: string }) =>
       api.post('/api/admin/sadaqah/donor-email-send', input),
   });

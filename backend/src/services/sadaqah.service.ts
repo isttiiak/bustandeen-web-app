@@ -69,7 +69,6 @@ export interface SubmitDonationInput {
   amount: number;
   transactionDate: Date;
   message?: string;
-  showNamePublicly?: boolean;
   isAnonymous?: boolean;
 }
 
@@ -79,10 +78,8 @@ export const submitDonation = async (
   userId: string | null
 ): Promise<IDonation> => {
   const isAnonymous = input.isAnonymous ?? false;
-  // Anonymous donors are never named, even privately, and a name that isn't
-  // stored obviously can't also be shown publicly.
+  // Anonymous donors are never named, even privately.
   const donorName = isAnonymous ? null : (input.donorName ?? '').trim();
-  const showNamePublicly = isAnonymous ? false : (input.showNamePublicly ?? false);
 
   // Pre-generated so the thread's Message-ID is known before the first email
   // even sends — verify/reject can reference it regardless of whether this
@@ -99,7 +96,6 @@ export const submitDonation = async (
     amount: input.amount,
     transactionDate: input.transactionDate,
     message: input.message?.trim() || null,
-    showNamePublicly,
     isAnonymous,
     userId,
     ipAddress,
@@ -127,17 +123,21 @@ export const getPublicStats = async (): Promise<{
   lastUpdated: Date;
   quarterlyBreakdown: IQuarterlyEntry[];
 }> => {
-  const [stats, contributorEmails] = await Promise.all([
+  const [stats, contributors] = await Promise.all([
     getOrCreateStats(),
     // Distinct people, not distinct donations — someone giving twice still
-    // counts once. Donation counts are small enough that a live distinct()
-    // is simpler than maintaining another incremental counter.
-    Donation.distinct('email', { status: 'verified' }),
+    // counts once, however they typed their email. Donation counts are small
+    // enough that a live count is simpler than another incremental counter.
+    Donation.aggregate<{ n: number }>([
+      { $match: { status: 'verified' } },
+      { $group: { _id: { $toLower: '$email' } } },
+      { $count: 'n' },
+    ]),
   ]);
   return {
     totalVerifiedAmount: stats.totalVerifiedAmount,
     totalVerifiedCount: stats.totalVerifiedCount,
-    totalContributors: contributorEmails.length,
+    totalContributors: contributors[0]?.n ?? 0,
     lastUpdated: stats.lastUpdated,
     // Never leak a draft/unpublished quarter to the public endpoint. Checked
     // as `!== false` rather than a truthy check: a quarter entry saved
@@ -146,7 +146,10 @@ export const getPublicStats = async (): Promise<{
     // on every read path for array subdocuments — treating "missing" as
     // published (only an explicit `false` from unpublishQuarterly hides it)
     // is what actually preserves every pre-existing entry's visibility.
-    quarterlyBreakdown: stats.quarterlyBreakdown.filter((q) => q.published !== false),
+    // Newest quarter first: they are stored in the order they were published.
+    quarterlyBreakdown: stats.quarterlyBreakdown
+      .filter((q) => q.published !== false)
+      .sort((a, b) => b.quarter.localeCompare(a.quarter)),
   };
 };
 
@@ -314,6 +317,62 @@ export const getReceiptById = async (
   return { pdf: await generateReceipt(donation), filename: receiptFilename(id) };
 };
 
+// ── A donor's own history ───────────────────────────────────────────────────
+// Only donations the donor chose to link when giving, and only ever read by the
+// account they are linked to.
+
+export interface OwnDonation {
+  id: string;
+  receiptNo: string;
+  amount: number;
+  status: IDonation['status'];
+  paymentMethod: IDonation['paymentMethod'];
+  transactionId: string;
+  transactionDate: Date;
+  onBehalfOf: string | null;
+  verifiedAt: Date | null;
+}
+
+export const listOwnDonations = async (
+  uid: string
+): Promise<{ donations: OwnDonation[]; totalVerified: number }> => {
+  const rows = await Donation.find({ userId: uid }).sort({ transactionDate: -1, createdAt: -1 });
+  return {
+    donations: rows.map((d) => ({
+      id: d._id.toString(),
+      receiptNo: sadaqahRef(d._id.toString()),
+      amount: d.amount,
+      status: d.status,
+      paymentMethod: d.paymentMethod,
+      transactionId: d.transactionId,
+      transactionDate: d.transactionDate,
+      onBehalfOf: d.onBehalfOf,
+      // A rejected donation has a decision date too; to the donor it is not "verified".
+      verifiedAt: d.status === 'verified' ? d.verifiedAt : null,
+    })),
+    totalVerified: rows.reduce((sum, d) => sum + (d.status === 'verified' ? d.amount : 0), 0),
+  };
+};
+
+export const getOwnReceipt = async (
+  uid: string,
+  id: string
+): Promise<{ pdf: Uint8Array; filename: string }> => {
+  const donation = await Donation.findOne({ _id: id, userId: uid });
+  if (!donation) throw httpError(404, 'Donation not found');
+  return { pdf: await generateReceipt(donation), filename: receiptFilename(id) };
+};
+
+/** Unlinks a donation from the donor's account. The donation itself stays: it is
+ *  a financial record, and the public totals count it. */
+export const removeFromHistory = async (uid: string, id: string): Promise<void> => {
+  const { matchedCount } = await Donation.updateOne(
+    { _id: id, userId: uid },
+    { $set: { userId: null } }
+  );
+  if (matchedCount === 0) throw httpError(404, 'Donation not found');
+};
+
 export interface ReceiptCheck {
   valid: boolean;
   receiptNo?: string;
@@ -388,7 +447,16 @@ export const reopenDonation = async (
       { _id: id, status: { $in: ['verified', 'rejected'] } },
       { $set: { status: 'pending', verifiedAt: null, verifiedBy: null, rejectionReason: null } },
       { returnDocument: 'before' }
-    );
+    ).catch((err: { code?: number }) => {
+      // A rejected transaction ID may be submitted again; two live donations can't share it.
+      if (err.code === 11000) {
+        throw httpError(
+          409,
+          'This transaction ID was submitted again. Decide that donation instead.'
+        );
+      }
+      throw err;
+    });
     if (!before) {
       if (!(await Donation.exists({ _id: id }))) throw httpError(404, 'Donation not found');
       throw httpError(409, 'Donation is already pending');

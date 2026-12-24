@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { deviceYmd } from '@bustandeen/core';
 import { BTN_PRIMARY, CARD } from '../../bustanStyles.js';
 import { ADMIN_INPUT_SM, BTN_DANGER } from '../adminParts.js';
 import { useAddExpense, useDeleteExpense, useExpenses } from '../../../hooks/useAdminSadaqah.js';
@@ -8,7 +9,7 @@ export function ExpensesTab({ isServant }: { isServant: boolean }) {
   const { t } = useTranslation();
   const { data: expenses } = useExpenses();
   const [expForm, setExpForm] = useState({
-    date: new Date().toISOString().slice(0, 10),
+    date: deviceYmd(),
     amount: '',
     description: '',
   });
@@ -16,14 +17,15 @@ export function ExpensesTab({ isServant }: { isServant: boolean }) {
   const deleteExpense = useDeleteExpense();
   const totalExpenses = expenses?.reduce((sum, e) => sum + e.amount, 0) ?? 0;
 
+  // Number('') is 0, so an empty amount must be refused before it is read as a cost of 0.
+  const amount = expForm.amount.trim() === '' ? NaN : Number(expForm.amount);
+  const canSave = !!expForm.date && !!expForm.description.trim() && amount > 0;
   const saveExpense = () => {
-    const amount = Number(expForm.amount);
-    if (!expForm.date || !expForm.description.trim() || !(amount >= 0)) return;
+    if (!canSave) return;
     addExpense.mutate(
       { date: expForm.date, amount, description: expForm.description.trim() },
       {
-        onSuccess: () =>
-          setExpForm({ date: new Date().toISOString().slice(0, 10), amount: '', description: '' }),
+        onSuccess: () => setExpForm({ date: deviceYmd(), amount: '', description: '' }),
       }
     );
   };
@@ -122,12 +124,7 @@ export function ExpensesTab({ isServant }: { isServant: boolean }) {
           />
           <button
             onClick={saveExpense}
-            disabled={
-              !expForm.date ||
-              !expForm.description.trim() ||
-              !(Number(expForm.amount) >= 0) ||
-              addExpense.isPending
-            }
+            disabled={!canSave || addExpense.isPending}
             className={BTN_PRIMARY}
           >
             {t('adminSadaqah.save', 'Save')}

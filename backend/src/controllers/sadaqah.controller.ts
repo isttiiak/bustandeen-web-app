@@ -1,4 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
+import { signedInUid } from '../middleware/auth.js';
 import * as sadaqahService from '../services/sadaqah.service.js';
 
 export const submitHandler = async (
@@ -7,11 +8,20 @@ export const submitHandler = async (
   next: NextFunction
 ): Promise<void> => {
   try {
-    // No requireAuth on this route — guests can donate — so req.user may be
-    // genuinely undefined at runtime despite its non-optional declared type.
-    const userId = req.user?.uid ?? null;
-    const donation = await sadaqahService.submitDonation(req.body, req.ip ?? 'unknown', userId);
-    res.json({ ok: true, id: donation._id, status: donation.status });
+    // Guests can donate, so there is no requireAuth here. The account is looked at
+    // only when the donor asked to keep a history. An expired sign-in must not lose
+    // a donation already paid for: it is saved unlinked, and the answer says so.
+    const { saveToHistory, ...input } = req.body as sadaqahService.SubmitDonationInput & {
+      saveToHistory: boolean;
+    };
+    const userId = saveToHistory ? await signedInUid(req) : null;
+    const donation = await sadaqahService.submitDonation(input, req.ip ?? 'unknown', userId);
+    res.json({
+      ok: true,
+      id: donation._id,
+      status: donation.status,
+      savedToHistory: userId !== null,
+    });
   } catch (err) {
     // The only unique index on this collection is the partial one on
     // transactionId, so any E11000 here means that — worth a message more
@@ -21,6 +31,58 @@ export const submitHandler = async (
       return;
     }
     next(err);
+  }
+};
+
+const ownDonationError = (err: unknown, res: Response, next: NextFunction): void => {
+  const status = (err as { status?: number }).status;
+  if (status === 404 || status === 409) {
+    res.status(status).json({ ok: false, error: (err as Error).message });
+    return;
+  }
+  next(err);
+};
+
+export const listMineHandler = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    res.json({ ok: true, ...(await sadaqahService.listOwnDonations(req.user.uid)) });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const myReceiptHandler = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const { pdf, filename } = await sadaqahService.getOwnReceipt(
+      req.user.uid,
+      String(req.params.id)
+    );
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+    res.send(Buffer.from(pdf));
+  } catch (err) {
+    ownDonationError(err, res, next);
+  }
+};
+
+export const removeMineHandler = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    await sadaqahService.removeFromHistory(req.user.uid, String(req.params.id));
+    res.json({ ok: true });
+  } catch (err) {
+    ownDonationError(err, res, next);
   }
 };
 

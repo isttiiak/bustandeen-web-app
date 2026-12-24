@@ -21,6 +21,40 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.210.0',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'My sadaqah, and a better receipt',
+        added: [
+          'If you are signed in, you can choose to keep a donation in your own sadaqah history: see where it stands, download its receipt again, or remove it. It is off unless you tick the box.',
+          'The sadaqah receipt now carries the Bustandeen logo.',
+        ],
+        fixed: [
+          'The donate form tells you which detail needs fixing, and accepts a bKash number with +880 or spaces.',
+          'Just after midnight, the donate form no longer starts with the date of the day before.',
+          'The sadaqah cards on Home now say only what their sources say. On the odd nights of late Ramadan, the card no longer says that tonight is Laylat al-Qadr, but to seek it.',
+          'The Day of Arafah page now gives its virtue from Sahih Muslim, instead of calling it the best day of the year.',
+        ],
+        removed: ['The "Show my name publicly" box. Donor names were never shown anywhere.'],
+      },
+      bn: {
+        title: 'আমার সদকা, আর আরও ভালো রসিদ',
+        added: [
+          'সাইন ইন করা থাকলে চাইলে দানটি নিজের সদকার তালিকায় রাখতে পারেন: কী অবস্থায় আছে দেখা, রসিদ আবার ডাউনলোড করা, বা সরিয়ে দেওয়া যায়। টিক না দিলে এটি বন্ধ থাকে।',
+          'সদকার রসিদে এখন Bustandeen-এর লোগো আছে।',
+        ],
+        fixed: [
+          'কোন তথ্যটি ঠিক করতে হবে, দানের ফর্ম এখন তা বলে দেয়। বিকাশ নম্বরে +880 বা ফাঁকা জায়গা থাকলেও চলে।',
+          'মধ্যরাতের ঠিক পরে দানের ফর্মে আর আগের দিনের তারিখ বসানো থাকে না।',
+          'হোমের সদকার কার্ডগুলো এখন শুধু সূত্রে যা আছে তাই বলে। রমাদানের শেষ দশকের বেজোড় রাতে কার্ডটি আর বলে না যে আজই লাইলাতুল কদর, বরং তা তালাশ করতে বলে।',
+          'আরাফাহর দিনের পাতায় এখন "বছরের সর্বশ্রেষ্ঠ দিন" না বলে সহীহ মুসলিমে বর্ণিত ফযীলতটি দেওয়া আছে।',
+        ],
+        removed: ['"আমার নাম প্রকাশ্যে দেখান" ঘরটি। দাতাদের নাম কখনোই কোথাও দেখানো হতো না।'],
+      },
+    },
+  },
+  {
     version: '5.209.2',
     date: '2026-12-24',
     text: {

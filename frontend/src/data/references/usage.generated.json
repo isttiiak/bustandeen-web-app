@@ -920,6 +920,13 @@
         "section": "Printable Ramadan sheet notes",
         "sectionBn": "প্রিন্টযোগ্য রমজান শিটের নোট",
         "text": "Bukhari 2017"
+      },
+      {
+        "page": "sadaqah",
+        "section": "Blessed days to give",
+        "sectionBn": "দানের বরকতময় দিন",
+        "item": "An odd night of the last ten: seek Laylat al-Qadr",
+        "text": "Ṣaḥīḥ al-Bukhārī 2017"
       }
     ],
     "files": [
@@ -929,7 +936,8 @@
       "frontend/src/locales/en/common.json",
       "frontend/src/seo/locales/ramadanSheet.ts",
       "frontend/src/utils/islamicCalendar.ts",
-      "frontend/src/utils/ramadan.ts"
+      "frontend/src/utils/ramadan.ts",
+      "frontend/src/utils/sadaqahVirtueDays.ts"
     ]
   },
   "bukhari:2024": {
@@ -1358,7 +1366,7 @@
         "page": "sadaqah",
         "section": "Blessed days to give",
         "sectionBn": "দানের বরকতময় দিন",
-        "item": "It's Ramadan: the most generous month",
+        "item": "It's Ramadan: a month of giving",
         "text": "Ṣaḥīḥ al-Bukhārī 6"
       }
     ],
@@ -2561,6 +2569,22 @@
     "files": [
       "frontend/src/seo/content/duas.ts",
       "frontend/src/utils/musafir.ts"
+    ]
+  },
+  "muslim:1348": {
+    "places": [
+      {
+        "page": "calendar",
+        "path": "/special-day/arafah",
+        "section": "References",
+        "sectionBn": "রেফারেন্স",
+        "item": "Day of Arafah",
+        "text": "Ṣaḥīḥ Muslim 1348"
+      }
+    ],
+    "files": [
+      "frontend/src/locales/en/common.json",
+      "frontend/src/utils/islamicCalendar.ts"
     ]
   },
   "muslim:1966": {
@@ -4062,7 +4086,7 @@
         "page": "sadaqah",
         "section": "Blessed days to give",
         "sectionBn": "দানের বরকতময় দিন",
-        "item": "Laylat al-Qadr: a night better than 1,000 months",
+        "item": "An odd night of the last ten: seek Laylat al-Qadr",
         "text": "Quran 97:3"
       }
     ],
@@ -4648,14 +4672,14 @@
         "page": "sadaqah",
         "section": "Blessed days to give",
         "sectionBn": "দানের বরকতময় দিন",
-        "item": "Day of Arafah: the best day of the year",
+        "item": "The Day of Arafah: a blessed day to give",
         "text": "Jāmiʿ al-Tirmidhī 757"
       },
       {
         "page": "sadaqah",
         "section": "Blessed days to give",
         "sectionBn": "দানের বরকতময় দিন",
-        "item": "The first 10 days of Dhul Ḥijjah: give generously",
+        "item": "The first 10 days of Dhul Ḥijjah: a time to give",
         "text": "Jāmiʿ al-Tirmidhī 757"
       }
     ],
