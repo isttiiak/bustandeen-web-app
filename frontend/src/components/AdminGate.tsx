@@ -22,7 +22,10 @@ import { useAdminStore } from '../store/useAdminStore.js';
 import { useAdminLogin, useAdminLogout } from '../hooks/useAdminAuth.js';
 import { clearAdminMfaProof } from '../lib/adminMfa.js';
 import { ADMIN_AUTH_MESSAGES, adminAuthProblem } from '../utils/adminAuthProblem.js';
+import AdminForgotPassword from './admin/AdminForgotPassword.js';
 import AdminMfaStep from './admin/AdminMfaStep.js';
+import AdminReauthDialog from './admin/AdminReauthDialog.js';
+import { PanelHidden } from './admin/panelHidden.js';
 
 /**
  * The ENTIRE gate on every admin page — real Firebase sign-in against a
@@ -34,13 +37,11 @@ import AdminMfaStep from './admin/AdminMfaStep.js';
  * authorized" session hanging around.
  */
 export default function AdminGate({ children }: { children: React.ReactNode }) {
-  const { t } = useTranslation();
   const status = useAdminStore((s) => s.status);
-  const mfaStep = useAdminStore((s) => s.mfaStep);
-  const signOutReason = useAdminStore((s) => s.signOutReason);
+  const held = useAdminStore((s) => s.held);
+  const email = useAdminStore((s) => s.email);
   const queryClient = useQueryClient();
-  const [form, setForm] = useState({ email: '', password: '' });
-  const login = useAdminLogin();
+  const open = status === 'ready';
 
   // Before the auth listener below, so it already watches the first change.
   useEffect(() => forgetAdminOnSignOut(queryClient), [queryClient]);
@@ -65,6 +66,31 @@ export default function AdminGate({ children }: { children: React.ReactNode }) {
     []
   );
 
+  return (
+    <>
+      {/* AdminLayout (rendered by AdminProtected) owns the actual chrome. The
+          page stays mounted while the same admin signs in again, so nothing
+          they were writing is lost; `hidden` keeps it off the screen, and the
+          key drops it for anyone else. */}
+      {held && (
+        <PanelHidden.Provider value={!open}>
+          <div key={email} hidden={!open}>
+            {children}
+          </div>
+        </PanelHidden.Provider>
+      )}
+      {!open && <GateScreen />}
+      {/* Here and not in AdminLayout: enrolling a second factor wants it too. */}
+      <AdminReauthDialog />
+    </>
+  );
+}
+
+/** What stands between the admin and the panel right now. */
+function GateScreen() {
+  const status = useAdminStore((s) => s.status);
+  const mfaStep = useAdminStore((s) => s.mfaStep);
+  const held = useAdminStore((s) => s.held);
   if (status === 'checking') {
     return (
       <AnimatedBackground variant="dark">
@@ -74,25 +100,28 @@ export default function AdminGate({ children }: { children: React.ReactNode }) {
       </AnimatedBackground>
     );
   }
-
   if (status === 'unavailable') return <AdminUnavailable />;
+  if (status === 'mfa' && mfaStep) return <AdminMfaStep step={mfaStep} />;
+  // The key empties the form once the page underneath is closed.
+  return <SignIn key={String(held)} />;
+}
 
-  if (status === 'mfa' && mfaStep) {
-    return <AdminMfaStep step={mfaStep} />;
-  }
+function SignIn() {
+  const { t } = useTranslation();
+  const signOutReason = useAdminStore((s) => s.signOutReason);
+  /** The admin whose page is waiting underneath, if there is one. */
+  const waiting = useAdminStore((s) => (s.held ? s.email : null));
+  const [form, setForm] = useState({ email: waiting ?? '', password: '' });
+  const [forgot, setForgot] = useState(false);
+  const login = useAdminLogin();
+  const logout = useAdminLogout();
 
-  if (status === 'ready') {
-    // AdminLayout (rendered by AdminProtected, App.tsx) owns the actual
-    // chrome — role badge, nav, logout — this gate's only job past this
-    // point is to have proven the session, not to render anything itself.
-    return <>{children}</>;
-  }
+  if (forgot) return <AdminForgotPassword startWith={form.email} onBack={() => setForgot(false)} />;
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (!form.email || !form.password) return;
     login.mutate(form, {
-      onSuccess: () => setForm({ email: '', password: '' }),
       // Offline or a rate limit: what was typed may well be right, so keep it.
       onError: (err) => {
         if (adminAuthProblem(err) === 'wrong') setForm((f) => ({ ...f, password: '' }));
@@ -123,7 +152,11 @@ export default function AdminGate({ children }: { children: React.ReactNode }) {
       <AuthHero
         icon={<ShieldCheckIcon className="w-7 h-7" aria-hidden="true" />}
         title={t('adminGate.title', 'Admin sign-in')}
-        subtitle={t('adminGate.subtitle', 'Servant and Ansar accounts only.')}
+        subtitle={
+          waiting
+            ? 'Your page is still open. Sign in to carry on where you were.'
+            : t('adminGate.subtitle', 'Servant and Ansar accounts only.')
+        }
       />
       <AuthCard>
         <form onSubmit={submit} className="space-y-4">
@@ -164,6 +197,22 @@ export default function AdminGate({ children }: { children: React.ReactNode }) {
             )}
           </button>
         </form>
+        <button
+          type="button"
+          onClick={() => setForgot(true)}
+          className={`${TEXT_ACTION} mt-2 w-full min-h-[44px]`}
+        >
+          Forgot password?
+        </button>
+        {waiting && (
+          <button
+            type="button"
+            onClick={() => logout.mutate()}
+            className={`${TEXT_ACTION} w-full min-h-[44px]`}
+          >
+            Close my page and sign out
+          </button>
+        )}
       </AuthCard>
     </AuthShell>
   );

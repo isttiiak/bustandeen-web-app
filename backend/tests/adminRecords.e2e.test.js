@@ -111,6 +111,8 @@ describe('sign-ins (S4)', () => {
   });
 
   test('MongoDB removes sign-ins by itself, and only entries with an end', async () => {
+    // Mongoose builds the indexes in the background.
+    await models.AdminAuditLog.init();
     const indexes = await models.AdminAuditLog.collection.indexes();
     expect(indexes.find((i) => i.key.expiresAt)).toMatchObject({ expireAfterSeconds: 0 });
     await as(api('patch', '/announcements/5f0000000000000000000001/deactivate'), 'ansar');

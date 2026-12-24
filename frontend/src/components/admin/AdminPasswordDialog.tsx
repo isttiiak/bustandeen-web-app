@@ -1,12 +1,15 @@
 import { useState, FormEvent } from 'react';
-import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { KeyIcon } from '@heroicons/react/24/outline';
 import { PasswordField } from '../auth/authParts.js';
 import { BTN_PRIMARY, BTN_SECONDARY } from '../bustanStyles.js';
+import AdminDialog from './AdminDialog.js';
 import { useChangeAdminPassword, useEndOtherAdminSessions } from '../../hooks/useAdminAuth.js';
 import { ADMIN_AUTH_MESSAGES, adminAuthProblem } from '../../utils/adminAuthProblem.js';
 import { ADMIN_PASSWORD_MIN, passwordProblem } from '../../utils/adminPassword.js';
+
+/** The buttons change when it worked; without this the focus would be lost. */
+const focusNow = (el: HTMLElement | null) => el?.focus();
 
 /** Change your own admin password (any admin). Other sign-ins end. */
 export default function AdminPasswordDialog({ onClose }: { onClose: () => void }) {
@@ -37,21 +40,13 @@ export default function AdminPasswordDialog({ onClose }: { onClose: () => void }
     change.mutate({ current, next });
   };
 
-  return createPortal(
-    <div className="fixed inset-0 z-[80] bg-black/60 grid place-items-center p-4">
-      <form
-        onSubmit={submit}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="admin-password-title"
-        className="w-full max-w-sm rounded-card bg-brand-deep border border-brand-border shadow-elev-3 p-5 space-y-3"
-      >
-        <div className="flex items-center gap-2">
-          <KeyIcon className="w-5 h-5 text-brand-gold" aria-hidden="true" />
-          <h3 id="admin-password-title" className="text-white font-bold text-base">
-            {t('adminPassword.title', 'Change your admin password')}
-          </h3>
-        </div>
+  return (
+    <AdminDialog
+      title={t('adminPassword.title', 'Change your admin password')}
+      icon={<KeyIcon className="w-5 h-5 text-brand-gold" aria-hidden="true" />}
+      onClose={onClose}
+    >
+      <form onSubmit={submit} className="space-y-3">
         {change.isSuccess ? (
           <>
             {othersEnded ? (
@@ -87,6 +82,7 @@ export default function AdminPasswordDialog({ onClose }: { onClose: () => void }
               </>
             )}
             <button
+              ref={focusNow}
               type="button"
               onClick={onClose}
               className={`${BTN_PRIMARY} w-full justify-center`}
@@ -151,7 +147,6 @@ export default function AdminPasswordDialog({ onClose }: { onClose: () => void }
           </>
         )}
       </form>
-    </div>,
-    document.body
+    </AdminDialog>
   );
 }

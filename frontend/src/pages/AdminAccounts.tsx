@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import AnimatedBackground from '../components/AnimatedBackground.js';
 import { PlusIcon, ShieldCheckIcon } from '@heroicons/react/24/outline';
 import Seo from '../components/Seo.js';
-import ConfirmDialog from '../components/ConfirmDialog.js';
+import { askAdmin } from '../store/useAdminConfirmStore.js';
 import {
   ADMIN_INPUT_SM,
   AdminHero,
@@ -196,24 +196,24 @@ function TwoStepCard({ accounts }: { accounts: AdminAccountListItem[] | undefine
   const me = accounts?.find((a) => a.email === myEmail);
   const notSetUp = accounts?.filter((a) => a.active && !a.mfaEnabled).map((a) => a.email) ?? [];
 
-  const toggle = () => {
-    const ok = window.confirm(
+  const toggle = async () => {
+    const yes = await askAdmin(
       on
-        ? t(
-            'adminAccounts.twoStepOffConfirm',
-            'Turn two-step sign-in off for every admin? A password alone will open the panel until you turn it back on.'
-          )
-        : me?.mfaEnabled
-          ? t(
-              'adminAccounts.twoStepOnConfirm',
-              'Turn two-step sign-in on for every admin? Each one needs their authenticator code at the next sign-in, and anyone without one sets it up first.'
-            )
-          : t(
-              'adminAccounts.twoStepOnSetupConfirm',
-              'Turn two-step sign-in on for every admin? You have no authenticator yet, so you set one up straight after this.'
-            )
+        ? {
+            title: 'Turn two-step sign-in off for every admin?',
+            message: 'A password alone will open the panel until you turn it back on.',
+            confirmLabel: 'Turn off',
+            danger: true,
+          }
+        : {
+            title: 'Turn two-step sign-in on for every admin?',
+            message: me?.mfaEnabled
+              ? 'Each one needs their authenticator code at the next sign-in, and anyone without one sets it up first.'
+              : 'You have no authenticator yet, so you set one up straight after this.',
+            confirmLabel: 'Turn on',
+          }
     );
-    if (ok) setPolicy.mutate(!on);
+    if (yes) setPolicy.mutate(!on);
   };
 
   return (
@@ -287,11 +287,48 @@ function AccountRow({ account }: { account: AdminAccountListItem }) {
   const sendReset = useSendAdminPasswordReset();
   const resetMfa = useResetAdminMfa();
   const isSelf = account.email === myEmail;
-  // Both wait for a yes: the select keeps showing the current area until then.
-  const [newDomain, setNewDomain] = useState<AnsarDomain>('general');
-  const [confirmDomain, setConfirmDomain] = useState(false);
-  const [confirmActive, setConfirmActive] = useState(false);
   const who = account.displayName ? `${account.displayName} (${account.email})` : account.email;
+
+  const changeActive = async () => {
+    const yes = await askAdmin(
+      account.active
+        ? {
+            title: 'Deactivate this admin?',
+            message: `${who} loses access to the panel at once, on every device. You can reactivate them later.`,
+            confirmLabel: 'Deactivate',
+            danger: true,
+          }
+        : {
+            title: 'Reactivate this admin?',
+            message: `${who} can use the panel again after signing in.`,
+            confirmLabel: 'Reactivate',
+          }
+    );
+    if (yes) setActive.mutate({ id: account.id, active: !account.active });
+  };
+
+  // The select keeps showing the current area until the answer is yes.
+  const changeArea = async (ansarDomain: AnsarDomain) => {
+    const yes = await askAdmin({
+      title: 'Change what they manage?',
+      message:
+        ansarDomain === 'sadaqah'
+          ? `${who} will review donations and expenses, and no longer see zikr requests, feedback and announcements.`
+          : `${who} will handle zikr requests, feedback and announcements, and no longer see donations and expenses.`,
+      confirmLabel: 'Change area',
+    });
+    if (yes) setDomain.mutate({ id: account.id, ansarDomain });
+  };
+
+  const removeAuthenticator = async () => {
+    const yes = await askAdmin({
+      title: 'Turn off their authenticator?',
+      message: `${who} sets up a new one at their next sign-in. Do this only if they lost their phone.`,
+      confirmLabel: 'Turn off',
+      danger: true,
+    });
+    if (yes) resetMfa.mutate(account.id);
+  };
 
   return (
     <tr className="border-b border-brand-border/60 last:border-0">
@@ -309,10 +346,7 @@ function AccountRow({ account }: { account: AdminAccountListItem }) {
         {account.role === 'ansar' ? (
           <select
             value={account.ansarDomain ?? 'general'}
-            onChange={(e) => {
-              setNewDomain(e.target.value as AnsarDomain);
-              setConfirmDomain(true);
-            }}
+            onChange={(e) => void changeArea(e.target.value as AnsarDomain)}
             disabled={setDomain.isPending}
             aria-label={t('adminAccounts.colDomain', 'Domain')}
             className={`${ADMIN_INPUT_SM} !py-1 text-xs disabled:opacity-50`}
@@ -343,7 +377,7 @@ function AccountRow({ account }: { account: AdminAccountListItem }) {
         {!isSelf && (
           <div className="flex flex-wrap items-center gap-2">
             <button
-              onClick={() => setConfirmActive(true)}
+              onClick={changeActive}
               disabled={setActive.isPending}
               className={account.active ? BTN_DANGER : BTN_SMALL}
             >
@@ -367,18 +401,7 @@ function AccountRow({ account }: { account: AdminAccountListItem }) {
             )}
             {account.mfaEnabled && (
               <button
-                onClick={() => {
-                  if (
-                    window.confirm(
-                      t(
-                        'adminAccounts.resetMfaConfirm',
-                        'Turn off their authenticator? They set up a new one at their next sign-in. Do this only if they lost their phone.'
-                      )
-                    )
-                  ) {
-                    resetMfa.mutate(account.id);
-                  }
-                }}
+                onClick={removeAuthenticator}
                 disabled={resetMfa.isPending}
                 className={BTN_SMALL}
                 title={t(
@@ -403,62 +426,6 @@ function AccountRow({ account }: { account: AdminAccountListItem }) {
             )}
           </div>
         )}
-        <ConfirmDialog
-          open={confirmActive}
-          icon={<ShieldCheckIcon className="w-6 h-6" aria-hidden="true" />}
-          title={
-            account.active
-              ? t('adminAccounts.deactivateTitle', 'Deactivate this admin?')
-              : t('adminAccounts.reactivateTitle', 'Reactivate this admin?')
-          }
-          message={
-            account.active
-              ? t(
-                  'adminAccounts.deactivateBody',
-                  '{{who}} loses access to the panel at once, on every device. You can reactivate them later.',
-                  { who }
-                )
-              : t(
-                  'adminAccounts.reactivateBody',
-                  '{{who}} can use the panel again after signing in.',
-                  { who }
-                )
-          }
-          confirmLabel={
-            account.active
-              ? t('adminAccounts.deactivate', 'Deactivate')
-              : t('adminAccounts.reactivate', 'Reactivate')
-          }
-          onConfirm={() => {
-            setConfirmActive(false);
-            setActive.mutate({ id: account.id, active: !account.active });
-          }}
-          onCancel={() => setConfirmActive(false)}
-        />
-        <ConfirmDialog
-          open={confirmDomain}
-          icon={<ShieldCheckIcon className="w-6 h-6" aria-hidden="true" />}
-          title={t('adminAccounts.areaTitle', 'Change what they manage?')}
-          message={
-            newDomain === 'sadaqah'
-              ? t(
-                  'adminAccounts.areaToSadaqah',
-                  '{{who}} will review donations and expenses, and no longer see zikr requests, feedback and announcements.',
-                  { who }
-                )
-              : t(
-                  'adminAccounts.areaToGeneral',
-                  '{{who}} will handle zikr requests, feedback and announcements, and no longer see donations and expenses.',
-                  { who }
-                )
-          }
-          confirmLabel={t('adminAccounts.areaConfirm', 'Change area')}
-          onConfirm={() => {
-            setConfirmDomain(false);
-            setDomain.mutate({ id: account.id, ansarDomain: newDomain });
-          }}
-          onCancel={() => setConfirmDomain(false)}
-        />
       </td>
     </tr>
   );

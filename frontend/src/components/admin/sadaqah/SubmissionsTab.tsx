@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CARD } from '../../bustanStyles.js';
 import { ADMIN_INPUT_SM, TableScroll } from '../adminParts.js';
+import { askAdmin } from '../../../store/useAdminConfirmStore.js';
 import DonationStatusBadge from '../../DonationStatusBadge.js';
 import { useSadaqahStats } from '../../../hooks/useSadaqah.js';
 import {
@@ -11,7 +12,7 @@ import {
   usePendingDonations,
   useReopenDonation,
 } from '../../../hooks/useAdminSadaqah.js';
-import type { DonationStatus } from '../../../types/api.js';
+import type { Donation, DonationStatus } from '../../../types/api.js';
 import { PendingCard } from './PendingCard.js';
 import { donorLabel } from './adminSadaqahUtils.js';
 import { QueryState } from '../QueryState.js';
@@ -38,26 +39,24 @@ export function SubmissionsTab({ isServant }: { isServant: boolean }) {
   const allResult = allQuery.data;
   const deleteDonation = useDeleteDonation();
   const reopenDonation = useReopenDonation();
-  const [confirmReopenId, setConfirmReopenId] = useState<string | null>(null);
-  const clickReopen = (id: string) => {
-    if (confirmReopenId !== id) {
-      setConfirmReopenId(id);
-      setTimeout(() => setConfirmReopenId((cur) => (cur === id ? null : cur)), 6000);
-      return;
-    }
-    setConfirmReopenId(null);
-    reopenDonation.mutate(id);
-  };
   const downloadReceipt = useDownloadReceipt();
-  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
-  const clickDelete = (id: string) => {
-    if (confirmDeleteId !== id) {
-      setConfirmDeleteId(id);
-      setTimeout(() => setConfirmDeleteId((cur) => (cur === id ? null : cur)), 6000);
-      return;
-    }
-    setConfirmDeleteId(null);
-    deleteDonation.mutate(id);
+  const what = (d: Donation) => `${d.amount.toLocaleString()} BDT from ${donorLabel(d)}`;
+  const askToReopen = async (d: Donation) => {
+    const yes = await askAdmin({
+      title: 'Reopen this donation?',
+      message: `${what(d)} goes back to pending. No email is sent.`,
+      confirmLabel: 'Reopen',
+    });
+    if (yes) reopenDonation.mutate(d._id);
+  };
+  const askToDelete = async (d: Donation) => {
+    const yes = await askAdmin({
+      title: 'Delete this donation?',
+      message: `${what(d)} (${d.transactionId}) is deleted for good. This cannot be undone.`,
+      confirmLabel: 'Delete',
+      danger: true,
+    });
+    if (yes) deleteDonation.mutate(d._id);
   };
 
   const verifiedThisMonth = recentQuery.data?.donations.filter((d) =>
@@ -190,35 +189,24 @@ export function SubmissionsTab({ isServant }: { isServant: boolean }) {
                       <td className="px-3 py-2 text-right whitespace-nowrap">
                         {d.status !== 'pending' && (
                           <button
-                            onClick={() => clickReopen(d._id)}
+                            onClick={() => askToReopen(d)}
                             disabled={reopenDonation.isPending}
                             title={t(
                               'adminSadaqah.reopenHint',
                               'Back to pending, for a decision taken by mistake. No email is sent.'
                             )}
-                            className={`mr-3 ${
-                              confirmReopenId === d._id
-                                ? 'text-brand-gold text-xs font-bold'
-                                : 'text-white/70 hover:text-white text-xs'
-                            }`}
+                            className="mr-3 text-white/70 hover:text-white text-xs"
                           >
-                            {confirmReopenId === d._id
-                              ? t('adminSadaqah.confirmReopen', 'Reopen?')
-                              : t('adminSadaqah.reopen', 'Reopen')}
+                            {t('adminSadaqah.reopen', 'Reopen')}
                           </button>
                         )}
                         <button
-                          onClick={() => clickDelete(d._id)}
+                          onClick={() => askToDelete(d)}
+                          disabled={deleteDonation.isPending}
                           title={t('adminSadaqah.deleteEntry', 'Permanently delete this entry')}
-                          className={
-                            confirmDeleteId === d._id
-                              ? 'text-red-400 text-xs font-bold'
-                              : 'text-white/70 hover:text-red-400 text-xs'
-                          }
+                          className="text-white/70 hover:text-red-400 text-xs"
                         >
-                          {confirmDeleteId === d._id
-                            ? t('adminSadaqah.confirmDelete', 'Confirm?')
-                            : '✕'}
+                          {t('adminSadaqah.delete', 'Delete')}
                         </button>
                       </td>
                     )}

@@ -16,6 +16,8 @@ import {
 } from '../components/admin/adminParts.js';
 import Seo from '../components/Seo.js';
 import { useAdminStore } from '../store/useAdminStore.js';
+import { askAdmin } from '../store/useAdminConfirmStore.js';
+import { useAdminDraft } from '../store/useAdminDraftStore.js';
 import {
   defaultFeedbackSort,
   useAdminFeedback,
@@ -39,12 +41,20 @@ function FeedbackCard({ message }: { message: AdminFeedbackMessage }) {
   const markRepliedExternal = useMarkRepliedExternal();
   const archive = useArchiveFeedback();
   const del = useDeleteFeedback();
-  const [replying, setReplying] = useState(false);
-  const [body, setBody] = useState('');
+  const [body, setBody] = useAdminDraft(`feedback:${message._id}`, '');
+  const [replying, setReplying] = useState(body !== '');
 
   const sendReply = () => {
     if (!body.trim()) return;
-    reply.mutate({ id: message._id, body: body.trim() }, { onSuccess: () => setReplying(false) });
+    reply.mutate(
+      { id: message._id, body: body.trim() },
+      {
+        onSuccess: () => {
+          setReplying(false);
+          setBody('');
+        },
+      }
+    );
   };
 
   return (
@@ -91,16 +101,14 @@ function FeedbackCard({ message }: { message: AdminFeedbackMessage }) {
           )}
           {message.status === 'open' && (
             <button
-              onClick={() => {
-                if (
-                  confirm(
-                    t(
-                      'adminFeedback.confirmMarkReplied',
-                      'Mark as replied? Only do this if you already sent a reply yourself (e.g. via the Zoho mail app). This does not send anything.'
-                    )
-                  )
-                )
-                  markRepliedExternal.mutate(message._id);
+              onClick={async () => {
+                const yes = await askAdmin({
+                  title: 'Mark as replied?',
+                  message:
+                    'Only if you already answered them yourself, for example from the Zoho mail app. This does not send anything.',
+                  confirmLabel: 'Mark replied',
+                });
+                if (yes) markRepliedExternal.mutate(message._id);
               }}
               className={BTN_SMALL}
               title={t(
@@ -118,9 +126,14 @@ function FeedbackCard({ message }: { message: AdminFeedbackMessage }) {
           )}
           {isServant && (
             <button
-              onClick={() => {
-                if (confirm(t('adminFeedback.confirmDelete', 'Delete this message permanently?')))
-                  del.mutate(message._id);
+              onClick={async () => {
+                const yes = await askAdmin({
+                  title: 'Delete this message?',
+                  message: `The message from ${message.name} is deleted for good. This cannot be undone.`,
+                  confirmLabel: 'Delete',
+                  danger: true,
+                });
+                if (yes) del.mutate(message._id);
               }}
               className={BTN_DANGER}
             >

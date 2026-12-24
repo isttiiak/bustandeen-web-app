@@ -4,6 +4,7 @@ import { deviceYmd } from '@bustandeen/core';
 import { BTN_PRIMARY, CARD } from '../../bustanStyles.js';
 import { ADMIN_INPUT_SM, BTN_DANGER } from '../adminParts.js';
 import { useAddExpense, useDeleteExpense, useExpenses } from '../../../hooks/useAdminSadaqah.js';
+import { askAdmin } from '../../../store/useAdminConfirmStore.js';
 import { QueryState } from '../QueryState.js';
 
 export function ExpensesTab({ isServant }: { isServant: boolean }) {
@@ -31,15 +32,14 @@ export function ExpensesTab({ isServant }: { isServant: boolean }) {
       }
     );
   };
-  const [confirmDeleteExpenseId, setConfirmDeleteExpenseId] = useState<string | null>(null);
-  const clickDeleteExpense = (id: string) => {
-    if (confirmDeleteExpenseId !== id) {
-      setConfirmDeleteExpenseId(id);
-      setTimeout(() => setConfirmDeleteExpenseId((cur) => (cur === id ? null : cur)), 6000);
-      return;
-    }
-    setConfirmDeleteExpenseId(null);
-    deleteExpense.mutate(id);
+  const askToDelete = async (e: { _id: string; amount: number; description: string }) => {
+    const yes = await askAdmin({
+      title: 'Delete this cost?',
+      message: `${e.amount.toLocaleString()} BDT, ${e.description}. This cannot be undone.`,
+      confirmLabel: 'Delete',
+      danger: true,
+    });
+    if (yes) deleteExpense.mutate(e._id);
   };
 
   return (
@@ -78,12 +78,11 @@ export function ExpensesTab({ isServant }: { isServant: boolean }) {
               </div>
               {isServant && (
                 <button
-                  onClick={() => clickDeleteExpense(e._id)}
+                  onClick={() => askToDelete(e)}
+                  disabled={deleteExpense.isPending}
                   className={`${BTN_DANGER} shrink-0`}
                 >
-                  {confirmDeleteExpenseId === e._id
-                    ? t('adminSadaqah.confirmDelete', 'Confirm?')
-                    : t('adminSadaqah.delete', 'Delete')}
+                  {t('adminSadaqah.delete', 'Delete')}
                 </button>
               )}
             </div>

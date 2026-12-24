@@ -2,6 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import AdminAccount from '../models/AdminAccount.js';
 import * as adminAccountService from '../services/adminAccount.service.js';
 import * as adminMfaService from '../services/adminMfa.service.js';
+import { logAdminAction } from '../services/adminAudit.service.js';
 import { audit } from '../utils/audit.js';
 import { handleServiceError } from '../utils/httpError.js';
 
@@ -188,5 +189,38 @@ export const sendPasswordResetHandler = async (
     res.json({ ok: true });
   } catch (err) {
     handleServiceError(err, res, next);
+  }
+};
+
+/** Looking an address up is quick and sending an email is not, so every answer
+ *  takes at least this long: the time does not tell who is an admin. */
+const FORGOT_PASSWORD_MS = process.env.NODE_ENV === 'test' ? 0 : 3000;
+
+/** POST /auth/forgot-password (public): the same answer for every address. */
+export const forgotPasswordHandler = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const { email } = req.body as { email: string };
+    const ask = async () => {
+      const outcome = await adminAccountService.requestAdminPasswordReset(email);
+      if (!outcome) return;
+      const { account, problem } = outcome;
+      await logAdminAction({
+        actorEmail: account.email,
+        actorUid: account.firebaseUid,
+        actorRole: account.role,
+        action: 'account.forgotPassword',
+        targetType: 'AdminAccount',
+        targetId: String(account._id),
+        metadata: { sent: !problem, ...(problem ? { problem } : {}) },
+      });
+    };
+    await Promise.all([ask(), new Promise((done) => setTimeout(done, FORGOT_PASSWORD_MS))]);
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
   }
 };

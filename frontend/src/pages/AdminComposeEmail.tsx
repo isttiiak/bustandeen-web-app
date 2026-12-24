@@ -14,6 +14,7 @@ import { ADMIN_INPUT_SM, AdminHero, OPTION_CHIP } from '../components/admin/admi
 import { ArrowLeftIcon, PaperAirplaneIcon } from '@heroicons/react/24/outline';
 import Seo from '../components/Seo.js';
 import FounderMailbox from '../components/FounderMailbox.js';
+import { useAdminDraft } from '../store/useAdminDraftStore.js';
 import { useSendComposedEmail } from '../hooks/useComposeEmail.js';
 import {
   useAdminFeedback,
@@ -24,6 +25,9 @@ import { AdminPager } from '../components/admin/AdminPager.js';
 import { QueryState } from '../components/admin/QueryState.js';
 
 type Mode = 'inbox' | 'custom' | 'mailbox';
+
+const EMPTY_EMAIL = { to: '', subject: '', body: '' };
+const NO_REPLIES: Record<string, string> = {};
 
 function InboxPicker({ onPick }: { onPick: (message: AdminFeedbackMessage) => void }) {
   const { t } = useTranslation();
@@ -114,10 +118,10 @@ export default function AdminComposeEmail() {
   const send = useSendComposedEmail();
   const [mode, setMode] = useState<Mode>('inbox');
   const [selected, setSelected] = useState<AdminFeedbackMessage | null>(null);
-  const [customForm, setCustomForm] = useState({ to: '', subject: '', body: '' });
+  const [customForm, setCustomForm] = useAdminDraft('compose', EMPTY_EMAIL);
   // One draft per message, so a reply written for one person can never be
   // sitting in the box when another is opened.
-  const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const [drafts, setDrafts] = useAdminDraft('compose-replies', NO_REPLIES);
   const threadBody = selected ? (drafts[selected._id] ?? '') : '';
   const [reviewing, setReviewing] = useState(false);
   const [sentOk, setSentOk] = useState(false);
@@ -145,7 +149,7 @@ export default function AdminComposeEmail() {
         onSuccess: () => {
           setReviewing(false);
           setSentOk(true);
-          setCustomForm({ to: '', subject: '', body: '' });
+          setCustomForm(EMPTY_EMAIL);
         },
       }
     );
