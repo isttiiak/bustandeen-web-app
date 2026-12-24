@@ -27,12 +27,13 @@ export const updateTemplate = async (
   input: ReplyTemplateInput,
   updatedBy: string
 ): Promise<IReplyTemplate> => {
-  const doc = await ReplyTemplate.findByIdAndUpdate(
-    id,
-    { $set: { ...input, updatedBy } },
-    { returnDocument: 'after', runValidators: true }
-  );
+  const doc = await ReplyTemplate.findById(id);
   if (!doc) throw httpError(404, MISSING);
+  doc.title = input.title;
+  doc.en = input.en;
+  doc.bn = input.bn;
+  doc.updatedBy = updatedBy;
+  await doc.save();
   return doc;
 };
 
