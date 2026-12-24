@@ -131,10 +131,27 @@ test('each Ansar sees only their own area', async ({ page }) => {
 // leave a visible message.
 const press = (page: Page, name: string) =>
   page.getByRole('button', { name, exact: true }).first().click();
+/** The panel's own "are you sure?". */
+const yes = (page: Page, name: string) =>
+  page.getByRole('alertdialog').getByRole('button', { name, exact: true }).click();
 const ACTIONS: [name: string, path: string, act: (page: Page) => Promise<unknown>][] = [
   ['archive a message', '/admin/feedback', (p) => press(p, 'Archive')],
-  ['mark as replied', '/admin/feedback', (p) => press(p, 'Mark replied (sent via Zoho)')],
-  ['delete a message', '/admin/feedback', (p) => press(p, 'Delete')],
+  [
+    'mark as replied',
+    '/admin/feedback',
+    async (p) => {
+      await press(p, 'Mark replied (sent via Zoho)');
+      await yes(p, 'Mark replied');
+    },
+  ],
+  [
+    'delete a message',
+    '/admin/feedback',
+    async (p) => {
+      await press(p, 'Delete');
+      await yes(p, 'Delete');
+    },
+  ],
   [
     'reply to a message',
     '/admin/feedback',
@@ -160,7 +177,14 @@ const ACTIONS: [name: string, path: string, act: (page: Page) => Promise<unknown
       await press(p, 'Reject without email');
     },
   ],
-  ['delete a library item', '/admin/zikr-requests', (p) => press(p, 'Delete')],
+  [
+    'delete a library item',
+    '/admin/zikr-requests',
+    async (p) => {
+      await press(p, 'Delete');
+      await yes(p, 'Delete');
+    },
+  ],
   [
     'edit a library item',
     '/admin/zikr-requests',
@@ -185,7 +209,14 @@ const ACTIONS: [name: string, path: string, act: (page: Page) => Promise<unknown
       await press(p, 'Confirm disable');
     },
   ],
-  ['deactivate a banner', '/admin/broadcast', (p) => press(p, 'Deactivate')],
+  [
+    'deactivate a banner',
+    '/admin/broadcast',
+    async (p) => {
+      await press(p, 'Deactivate');
+      await yes(p, 'Deactivate');
+    },
+  ],
   [
     'publish a banner',
     '/admin/broadcast',
@@ -200,7 +231,7 @@ const ACTIONS: [name: string, path: string, act: (page: Page) => Promise<unknown
     '/admin/accounts',
     async (p) => {
       await press(p, 'Deactivate');
-      await p.getByRole('alertdialog').getByRole('button', { name: 'Deactivate' }).click();
+      await yes(p, 'Deactivate');
     },
   ],
   [
@@ -226,7 +257,6 @@ for (const [failure, reply, words] of [
       api: (path, method) =>
         isSession(path) ? servant : method === 'GET' ? adminRead(path) : reply,
     });
-    page.on('dialog', (dialog) => void dialog.accept());
     await openPanel(page);
     for (const [name, path, act] of ACTIONS) {
       await test.step(name, async () => {

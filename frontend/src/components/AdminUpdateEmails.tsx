@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import ConfirmDialog from './ConfirmDialog.js';
+import { askAdmin } from '../store/useAdminConfirmStore.js';
+import { useAdminDraft } from '../store/useAdminDraftStore.js';
 import {
   useUpdateEmailAudience,
   useUpdateEmailCampaigns,
@@ -13,6 +14,9 @@ import UpdateEmailRow, { errorText } from './admin/UpdateEmailRow.js';
 import { BTN_PRIMARY, CARD } from './bustanStyles.js';
 import { QueryState } from './admin/QueryState.js';
 
+/** Every message starts from the greeting and the closing lines. */
+const blank = (trailer: string) => `Assalamu alaikum, Bustandeen family,\n\n\n\n${trailer}`;
+
 export default function AdminUpdateEmails() {
   const audienceQuery = useUpdateEmailAudience();
   const audience = audienceQuery.data;
@@ -24,10 +28,9 @@ export default function AdminUpdateEmails() {
   const [aud, setAud] = useState<Exclude<UpdateAudience, 'custom'>>('all');
   const [notSetMode, setNotSetMode] = useState<NotSetMode>('skip');
   const [selected, setSelected] = useState<Set<string>>(new Set());
-  const [customText, setCustomText] = useState('');
-  const [subject, setSubject] = useState('');
-  const [body, setBody] = useState('');
-  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [customText, setCustomText] = useAdminDraft('update-to', '');
+  const [subject, setSubject] = useAdminDraft('update-subject', '');
+  const [body, setBody] = useAdminDraft('update-body', '');
   const [progress, setProgress] = useState<UpdateEmailCampaignSummary | null>(null);
   const [error, setError] = useState('');
   const send = useSendUpdateEmail(setProgress);
@@ -36,12 +39,7 @@ export default function AdminUpdateEmails() {
 
   // Start every message from the standard greeting and closing lines.
   useEffect(() => {
-    if (trailer && !body)
-      setBody(`Assalamu alaikum, Bustandeen family,
-
-
-
-${trailer}`);
+    if (trailer && !body) setBody(blank(trailer));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only seed the empty form once the trailer has loaded
   }, [trailer]);
 
@@ -92,8 +90,16 @@ ${trailer}`);
     !(mode === 'custom' && invalidEmails.length > 0) &&
     !send.isPending;
 
+  const askToSend = async () => {
+    const yes = await askAdmin({
+      title: 'Send this update?',
+      message: `It will be emailed from ${audience?.sender ?? 'ansar@bustandeen.com'} to ${recipientCount} account${recipientCount === 1 ? '' : 's'}. This cannot be undone.`,
+      confirmLabel: 'Send',
+    });
+    if (yes) doSend();
+  };
+
   const doSend = () => {
-    setConfirmOpen(false);
     setError('');
     setProgress(null);
     send.mutate(
@@ -109,6 +115,12 @@ ${trailer}`);
             }),
       },
       {
+        onSuccess: () => {
+          // The group has it. A custom list is often a test before that, so its text stays.
+          if (mode === 'custom') return;
+          setSubject('');
+          setBody(blank(trailer));
+        },
         onError: (err) => {
           setError(
             errorText(
@@ -333,7 +345,7 @@ ${trailer}`);
                 `. ${audience.optedOut} turned update emails off and will not get it.`}
             </p>
           )}
-          <button onClick={() => setConfirmOpen(true)} disabled={!canSend} className={BTN_PRIMARY}>
+          <button onClick={askToSend} disabled={!canSend} className={BTN_PRIMARY}>
             {send.isPending ? 'Sending…' : 'Send update'}
           </button>
         </div>
@@ -371,15 +383,6 @@ ${trailer}`);
           ))}
         </div>
       </section>
-
-      <ConfirmDialog
-        open={confirmOpen}
-        title="Send this update?"
-        message={`It will be emailed from ${audience?.sender ?? 'ansar@bustandeen.com'} to ${recipientCount} account${recipientCount === 1 ? '' : 's'}. This cannot be undone.`}
-        confirmLabel="Send"
-        onConfirm={doSend}
-        onCancel={() => setConfirmOpen(false)}
-      />
     </div>
   );
 }

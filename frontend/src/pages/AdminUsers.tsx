@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import AnimatedBackground from '../components/AnimatedBackground.js';
 import { CheckIcon, UsersIcon } from '@heroicons/react/24/outline';
@@ -126,7 +126,14 @@ export default function AdminUsers() {
                       className="border-b border-brand-border/60 last:border-0 hover:bg-brand-surface/50 cursor-pointer"
                     >
                       <td className="px-3 py-2 text-white/80">
-                        {u.email}
+                        {/* The row is only a bigger target for the mouse. */}
+                        <Link
+                          to={`/admin/users/${u.uid}`}
+                          onClick={(e) => e.stopPropagation()}
+                          className="hover:text-white underline underline-offset-2 decoration-brand-border hover:decoration-current"
+                        >
+                          {u.email || t('adminUsers.noEmail', '(no email)')}
+                        </Link>
                         {u.admin && (
                           <span
                             title={`${u.admin.role}${u.admin.active ? '' : ', inactive'}`}

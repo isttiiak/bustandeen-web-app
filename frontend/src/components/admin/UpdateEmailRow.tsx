@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import ConfirmDialog from '../ConfirmDialog.js';
+import { askAdmin } from '../../store/useAdminConfirmStore.js';
 import {
   useUpdateEmailCampaign,
   useRetryFailedUpdateEmail,
@@ -31,13 +31,21 @@ export const errorText = (err: unknown, fallback: string): string =>
 /** One update in the history: who got it, and Resume / Retry for the rest. */
 export default function UpdateEmailRow({ c }: { c: UpdateEmailCampaignSummary }) {
   const [open, setOpen] = useState(false);
-  const [confirmResume, setConfirmResume] = useState(false);
   const detail = useUpdateEmailCampaign(open ? c._id : null);
   const [progress, setProgress] = useState<UpdateEmailCampaignSummary | null>(null);
   const retry = useRetryFailedUpdateEmail(setProgress);
   const resume = useResumeUpdateEmail(setProgress);
   const busy = retry.isPending || resume.isPending;
   const shown = progress ?? c;
+
+  const askToResume = async () => {
+    const yes = await askAdmin({
+      title: 'Finish sending this update?',
+      message: `"${c.subject}" was started on ${new Date(c.createdAt).toLocaleDateString()}. It will be emailed to the ${shown.pending} account${shown.pending === 1 ? '' : 's'} still waiting. This cannot be undone.`,
+      confirmLabel: 'Resume sending',
+    });
+    if (yes) resume.mutate(shown);
+  };
 
   return (
     <div className="border-b border-brand-border/60 pb-3 last:border-0 last:pb-0">
@@ -70,7 +78,7 @@ export default function UpdateEmailRow({ c }: { c: UpdateEmailCampaignSummary })
           {open ? 'Hide recipients' : 'See recipients'}
         </button>
         {(resume.isPending || (shown.pending > 0 && !retry.isPending)) && (
-          <button onClick={() => setConfirmResume(true)} disabled={busy} className={BTN_SMALL}>
+          <button onClick={askToResume} disabled={busy} className={BTN_SMALL}>
             {resume.isPending ? 'Sending…' : `Resume (${shown.pending} left)`}
           </button>
         )}
@@ -80,17 +88,6 @@ export default function UpdateEmailRow({ c }: { c: UpdateEmailCampaignSummary })
           </button>
         )}
       </div>
-      <ConfirmDialog
-        open={confirmResume}
-        title="Finish sending this update?"
-        message={`"${c.subject}" was started on ${new Date(c.createdAt).toLocaleDateString()}. It will be emailed to the ${shown.pending} account${shown.pending === 1 ? '' : 's'} still waiting. This cannot be undone.`}
-        confirmLabel="Resume sending"
-        onConfirm={() => {
-          setConfirmResume(false);
-          resume.mutate(shown);
-        }}
-        onCancel={() => setConfirmResume(false)}
-      />
       {retry.isError && (
         <p role="alert" className="mt-1 text-[11px] text-red-300">
           {errorText(retry.error, 'Retry did not finish. Try again in a minute.')}

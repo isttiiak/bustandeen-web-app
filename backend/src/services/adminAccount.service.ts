@@ -314,8 +314,18 @@ export const brandedAdminResetLink = (firebaseLink: string): string =>
   brandedActionLink(firebaseLink, 'resetPassword', 'admin');
 
 /** Firebase's default reset-link lifetime (Authentication > Templates). */
-const ADMIN_RESET_LINK_NOTE =
-  'The link works once and expires within 1 hour. If it has expired, ask Istiak to send a new one.';
+const LINK_LIFETIME = 'The link works once and expires within 1 hour.';
+const RESET_NOTES = {
+  servant: {
+    expired: `${LINK_LIFETIME} If it has expired, ask Istiak to send a new one.`,
+    ignore: 'If you did not expect this, just ignore it and tell Istiak.',
+  },
+  self: {
+    expired: `${LINK_LIFETIME} If it has expired, use "Forgot password?" on the admin sign-in page again.`,
+    ignore:
+      'If you did not ask for this, ignore it and tell Istiak. Your password has not been changed.',
+  },
+};
 
 /**
  * Servant-only: emails an admin a Firebase password-reset link, for an Ansar
@@ -324,13 +334,53 @@ const ADMIN_RESET_LINK_NOTE =
  */
 export const sendAdminPasswordReset = async (
   id: string,
-  linker: PasswordResetLinker | null = isFirebaseInitialized() ? admin.auth() : null
+  linker: PasswordResetLinker | null = defaultResetLinker()
 ): Promise<IAdminAccount> => {
   const account = await AdminAccount.findById(id);
   if (!account) throw new AdminAccountError('Admin account not found', 404);
   if (!account.active) {
     throw new AdminAccountError('Reactivate this account before resetting its password', 400);
   }
+  await mailResetLink(account, RESET_NOTES.servant, linker);
+  return account;
+};
+
+export interface ForgotPasswordOutcome {
+  account: IAdminAccount;
+  /** Why no email went out, for the audit log; null when it did. */
+  problem: string | null;
+}
+
+/**
+ * "Forgot password?" on the admin sign-in page: emails the link when the
+ * address belongs to an active admin. It never throws for one address and not
+ * for another, so the caller can answer everyone the same. Null: no such admin.
+ */
+export const requestAdminPasswordReset = async (
+  email: string,
+  linker: PasswordResetLinker | null = defaultResetLinker()
+): Promise<ForgotPasswordOutcome | null> => {
+  // $eq: this comes from someone who is not signed in, so it can only ever be a value.
+  const account = await AdminAccount.findOne({ email: { $eq: email }, active: true });
+  if (!account) return null;
+  try {
+    await mailResetLink(account, RESET_NOTES.self, linker);
+    return { account, problem: null };
+  } catch (err) {
+    if (err instanceof AdminAccountError) return { account, problem: err.message };
+    console.error('Admin password reset link failed:', err);
+    return { account, problem: 'The link could not be created' };
+  }
+};
+
+const defaultResetLinker = (): PasswordResetLinker | null =>
+  isFirebaseInitialized() ? admin.auth() : null;
+
+async function mailResetLink(
+  account: IAdminAccount,
+  notes: { expired: string; ignore: string },
+  linker: PasswordResetLinker | null
+): Promise<void> {
   if (!linker) throw new AdminAccountError('Password reset is not configured here', 503);
 
   // A login switched off in the Firebase console still gets a link, but
@@ -350,16 +400,16 @@ export const sendAdminPasswordReset = async (
     `Assalamu Alaikum ${name},`,
     'Here is a link to set a new password for your Bustandeen admin account:',
     link,
-    ADMIN_RESET_LINK_NOTE,
-    'If you did not expect this, just ignore it and tell Istiak.',
+    notes.expired,
+    notes.ignore,
     'Istiak',
   ].join('\n\n');
   const html = [
     `<p>Assalamu Alaikum ${escapeHtml(name)},</p>`,
     '<p>Here is a link to set a new password for your Bustandeen admin account:</p>',
     `<p><a href="${escapeHtml(link)}">Set a new password</a></p>`,
-    `<p>${ADMIN_RESET_LINK_NOTE}</p>`,
-    '<p>If you did not expect this, just ignore it and tell Istiak.</p>',
+    `<p>${escapeHtml(notes.expired)}</p>`,
+    `<p>${escapeHtml(notes.ignore)}</p>`,
     '<p>Istiak</p>',
   ].join('');
   const messageId = await sendMail({
@@ -375,8 +425,7 @@ export const sendAdminPasswordReset = async (
       502
     );
   }
-  return account;
-};
+}
 
 export interface AdminTag {
   role: AdminRole;

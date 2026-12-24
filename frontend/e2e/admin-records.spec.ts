@@ -49,7 +49,7 @@ test('deleting an account sends the reason along', async ({ page }) => {
   await page.getByRole('textbox', { name: 'Reason for deleting' }).fill('Asked us to');
   const sent = page.waitForRequest((r) => r.method() === 'DELETE');
   await page.getByRole('button', { name: 'Delete this account' }).click();
-  await page.getByRole('button', { name: /Click again to confirm/ }).click();
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Delete for good' }).click();
   expect((await sent).postDataJSON()).toEqual({ reason: 'Asked us to' });
 });
 
