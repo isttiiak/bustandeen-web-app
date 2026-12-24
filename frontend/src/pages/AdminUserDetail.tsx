@@ -67,6 +67,7 @@ export default function AdminUserDetail() {
   const sendReengagement = useSendReengagementEmail();
   const sendCustomEmail = useSendCustomEmail();
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleteReason, setDeleteReason] = useState('');
   const [disableReason, setDisableReason] = useState('');
   const [showDisableForm, setShowDisableForm] = useState(false);
   const [welcomeForm, setWelcomeForm] = useState<{ subject: string; body: string } | null>(null);
@@ -126,7 +127,10 @@ export default function AdminUserDetail() {
       setTimeout(() => setConfirmDelete(false), 6000);
       return;
     }
-    deleteUser.mutate(uid, { onSuccess: () => navigate('/admin/users') });
+    deleteUser.mutate(
+      { uid, reason: deleteReason.trim() || undefined },
+      { onSuccess: () => navigate('/admin/users') }
+    );
   };
 
   return (
@@ -531,6 +535,23 @@ export default function AdminUserDetail() {
                         'Permanently deletes this account and all of its data across every feature (zikr, salat, fasting, Quran, Rayhanah, etc.) and revokes their Firebase sign-in. Cannot be undone.'
                       )}
                     </p>
+                    <div className="space-y-1">
+                      <input
+                        value={deleteReason}
+                        aria-label={t('adminUserDetail.deleteReason', 'Reason for deleting')}
+                        aria-describedby="delete-reason-note"
+                        onChange={(e) => setDeleteReason(e.target.value)}
+                        maxLength={500}
+                        placeholder={t('adminUserDetail.deleteReasonHint', 'Reason (optional)')}
+                        className={`${ADMIN_INPUT_SM} w-full`}
+                      />
+                      <p id="delete-reason-note" className="text-white/70 text-xs">
+                        {t(
+                          'adminUserDetail.deleteReasonNote',
+                          'It stays in the audit log, so leave out names and emails.'
+                        )}
+                      </p>
+                    </div>
                     <button
                       onClick={clickDelete}
                       disabled={deleteUser.isPending}

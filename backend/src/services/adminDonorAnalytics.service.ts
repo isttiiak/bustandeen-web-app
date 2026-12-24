@@ -4,6 +4,7 @@ import { sendMail } from './email.service.js';
 import { toSimpleHtml } from './sadaqahEmail.templates.js';
 import { SIGN_OFF } from './emailBrand.js';
 import { httpError } from '../utils/httpError.js';
+import { maskEmail } from '../utils/maskEmail.js';
 
 export interface DonorAnalytics {
   /** Verified donations grouped by normalized donor email — repeat donors
@@ -105,6 +106,15 @@ JazakAllahu khayran for your generous support of Bustandeen. Your contributions 
 ${SIGN_OFF}`;
 
   return { subject: APPRECIATION_SUBJECT, body };
+};
+
+/** What the audit log says a donor's email was about: their latest verified
+ *  donation, or a masked address without one. Never the address itself. */
+export const donorAuditTarget = async (email: string): Promise<string> => {
+  const latest = await Donation.findOne({ ...donorEmailIs(email), status: 'verified' })
+    .sort({ transactionDate: -1 })
+    .select('_id');
+  return latest ? String(latest._id) : maskEmail(email.trim());
 };
 
 /** Throws when the email did not go out: sending is all this action does, so the

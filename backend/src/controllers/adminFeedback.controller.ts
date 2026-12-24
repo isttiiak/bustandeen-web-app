@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import * as feedbackService from '../services/feedback.service.js';
 import { FeedbackStatus } from '../models/FeedbackMessage.js';
-import { logAdminAction } from '../services/adminAudit.service.js';
+import { audit } from '../utils/audit.js';
 import { handleServiceError } from '../utils/httpError.js';
 
 const paramString = (v: string | string[] | undefined): string =>
@@ -33,13 +33,7 @@ export const replyHandler = async (
     const { body } = req.body as { body: string };
     const id = paramString(req.params.id);
     const message = await feedbackService.replyToFeedback(id, body, req.admin!.email);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'feedback.reply',
-      targetType: 'FeedbackMessage',
-      targetId: id,
-    });
+    await audit(req, 'feedback.reply', 'FeedbackMessage', id);
     res.json({ ok: true, message });
   } catch (err) {
     handleServiceError(err, res, next);
@@ -54,13 +48,7 @@ export const markRepliedExternalHandler = async (
   try {
     const id = paramString(req.params.id);
     const message = await feedbackService.markRepliedExternally(id, req.admin!.email);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'feedback.markRepliedExternal',
-      targetType: 'FeedbackMessage',
-      targetId: id,
-    });
+    await audit(req, 'feedback.markRepliedExternal', 'FeedbackMessage', id);
     res.json({ ok: true, message });
   } catch (err) {
     handleServiceError(err, res, next);
@@ -75,13 +63,7 @@ export const archiveHandler = async (
   try {
     const id = paramString(req.params.id);
     const message = await feedbackService.archiveFeedback(id);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'feedback.archive',
-      targetType: 'FeedbackMessage',
-      targetId: id,
-    });
+    await audit(req, 'feedback.archive', 'FeedbackMessage', id);
     res.json({ ok: true, message });
   } catch (err) {
     handleServiceError(err, res, next);
@@ -96,13 +78,7 @@ export const deleteHandler = async (
   try {
     const id = paramString(req.params.id);
     await feedbackService.deleteFeedback(id);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'feedback.delete',
-      targetType: 'FeedbackMessage',
-      targetId: id,
-    });
+    await audit(req, 'feedback.delete', 'FeedbackMessage', id);
     res.json({ ok: true });
   } catch (err) {
     handleServiceError(err, res, next);

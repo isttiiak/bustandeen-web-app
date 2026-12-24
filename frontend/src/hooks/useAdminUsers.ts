@@ -133,8 +133,9 @@ export function useDeleteUser() {
   const refresh = useRefreshUser();
   return useMutation({
     meta: { success: 'Account deleted.' },
-    mutationFn: (uid: string) => api.delete(`/api/admin/users/${uid}`),
-    onSuccess: (_data, uid) => refresh(uid, true),
+    mutationFn: ({ uid, reason }: { uid: string; reason?: string }) =>
+      api.delete(`/api/admin/users/${uid}`, { data: { reason } }),
+    onSuccess: (_data, { uid }) => refresh(uid, true),
   });
 }
 

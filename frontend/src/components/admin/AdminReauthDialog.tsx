@@ -10,7 +10,7 @@ import { BTN_PRIMARY, BTN_SECONDARY } from '../bustanStyles.js';
 import { ADMIN_AUTH_MESSAGES, adminAuthProblem } from '../../utils/adminAuthProblem.js';
 
 /**
- * Password prompt for an irreversible admin action (see useAdminReauthStore).
+ * Password prompt for a protected admin action (see useAdminReauthStore).
  * A successful re-auth refreshes the admin token, so the repeated request
  * carries a fresh auth_time.
  */
@@ -70,7 +70,7 @@ export default function AdminReauthDialog() {
         <p className="text-white/80 text-xs text-center leading-relaxed">
           {t(
             'adminReauth.body',
-            'This cannot be undone, so enter your admin password again. It is asked again after 5 minutes.'
+            'This action is protected, so enter your admin password again. It is asked again after 5 minutes.'
           )}
         </p>
         <PasswordField

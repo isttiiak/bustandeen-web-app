@@ -481,8 +481,8 @@ export const reopenDonation = async (
  * so a mistaken entry cannot lock out the donor's real one. A verified donation
  * comes off the cached public total, in the same transaction.
  */
-export const deleteDonation = async (id: string, deletedBy = 'unknown'): Promise<void> => {
-  await inTx(async () => {
+export const deleteDonation = async (id: string, deletedBy = 'unknown'): Promise<IDonation> =>
+  inTx(async () => {
     // Only the request that actually marked it deleted reverses the stats, so
     // two deletes can't subtract it twice (the second finds it hidden: 404).
     const donation = await Donation.findOneAndUpdate(
@@ -511,8 +511,8 @@ export const deleteDonation = async (id: string, deletedBy = 'unknown'): Promise
         }
       );
     }
+    return donation;
   });
-};
 
 /** Servant-only, admin view — every quarter including unpublished drafts,
  *  unlike getPublicStats which excludes published:false ones. Normalizes a
@@ -635,8 +635,9 @@ export const addExpense = async (
   createdBy: string
 ): Promise<ISadaqahExpense> => SadaqahExpense.create({ date, amount, description, createdBy });
 
-export const deleteExpense = async (id: string): Promise<void> => {
+export const deleteExpense = async (id: string): Promise<ISadaqahExpense> => {
   const expense = await SadaqahExpense.findById(id);
   if (!expense) throw httpError(404, 'Expense not found');
   await expense.deleteOne();
+  return expense;
 };
