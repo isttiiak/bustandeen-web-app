@@ -204,7 +204,8 @@ export async function setPrimaryEmail(uid: string, email: string): Promise<IUser
  * donations stay as money records without the account link, broadcast
  * recipient lists lose the uid, name and email. RateLimitHit keeps the uid
  * until its 30-day TTL (abuse checks); AdminAuditLog keeps the bare uid as the
- * target of past admin actions.
+ * target of past admin actions and, when an admin deleted the account, its join
+ * date and the admin's reason.
  */
 export async function deleteAccount(uid: string): Promise<void> {
   await purgeAccountData(uid);

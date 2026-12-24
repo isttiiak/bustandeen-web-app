@@ -6,7 +6,10 @@ import { defineConfig, devices } from '@playwright/test';
 //
 // Locally the installed Google Chrome is used (no browser download); CI
 // installs Playwright's Chromium.
-const PORT = 4173;
+// A server already on the port is reused locally, also one that serves another
+// worktree's build: set E2E_PORT when two checkouts are tested at once (only the
+// friends-invite baseline then differs: it holds the port).
+const PORT = Number(process.env.E2E_PORT) || 4173;
 const isCI = !!process.env.CI;
 
 export default defineConfig({

@@ -195,15 +195,24 @@ const ACTIONS: [name: string, path: string, act: (page: Page) => Promise<unknown
       await press(p, 'Publish');
     },
   ],
-  ['deactivate an Ansar', '/admin/accounts', (p) => press(p, 'Deactivate')],
+  [
+    'deactivate an Ansar',
+    '/admin/accounts',
+    async (p) => {
+      await press(p, 'Deactivate');
+      await p.getByRole('alertdialog').getByRole('button', { name: 'Deactivate' }).click();
+    },
+  ],
   [
     'change an area',
     '/admin/accounts',
-    (p) =>
-      p
+    async (p) => {
+      await p
         .getByRole('row', { name: /ansar@/ })
         .getByRole('combobox')
-        .selectOption('sadaqah'),
+        .selectOption('sadaqah');
+      await press(p, 'Change area');
+    },
   ],
 ];
 

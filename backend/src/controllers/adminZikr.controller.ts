@@ -2,7 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import * as zikrRequestService from '../services/zikrRequest.service.js';
 import { ZikrRequestStatus } from '../models/ZikrRequest.js';
 import { GlobalZikrCategory } from '../models/GlobalZikrLibraryItem.js';
-import { logAdminAction } from '../services/adminAudit.service.js';
+import { audit } from '../utils/audit.js';
 import { handleServiceError } from '../utils/httpError.js';
 
 const paramString = (v: string | string[] | undefined): string =>
@@ -54,14 +54,13 @@ export const approveHandler = async (
       req.body,
       'ansar'
     );
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'zikrRequest.approve',
-      targetType: 'ZikrRequest',
-      targetId: id,
-      metadata: emailSent ? undefined : { emailFailed: true },
-    });
+    await audit(
+      req,
+      'zikrRequest.approve',
+      'ZikrRequest',
+      id,
+      emailSent ? undefined : { emailFailed: true }
+    );
     res.json({ ok: true, request, emailSent });
   } catch (err) {
     handleServiceError(err, res, next);
@@ -83,14 +82,13 @@ export const rejectHandler = async (
       emailBody,
       'ansar'
     );
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'zikrRequest.reject',
-      targetType: 'ZikrRequest',
-      targetId: id,
-      metadata: emailSent ? undefined : { emailFailed: true },
-    });
+    await audit(
+      req,
+      'zikrRequest.reject',
+      'ZikrRequest',
+      id,
+      emailSent ? undefined : { emailFailed: true }
+    );
     res.json({ ok: true, request, emailSent });
   } catch (err) {
     handleServiceError(err, res, next);
@@ -108,14 +106,7 @@ export const updateLibraryCategoryHandler = async (
     const { category } = req.body as { category: GlobalZikrCategory };
     const id = paramString(req.params.id);
     const item = await zikrRequestService.updateLibraryItemCategory(id, category);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'library.updateCategory',
-      targetType: 'GlobalZikrLibraryItem',
-      targetId: id,
-      metadata: { category },
-    });
+    await audit(req, 'library.updateCategory', 'GlobalZikrLibraryItem', id, { category });
     res.json({ ok: true, item });
   } catch (err) {
     handleServiceError(err, res, next);
@@ -144,13 +135,7 @@ export const updateLibraryItemHandler = async (
   try {
     const id = paramString(req.params.id);
     const item = await zikrRequestService.updateLibraryItem(id, req.body);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'library.update',
-      targetType: 'GlobalZikrLibraryItem',
-      targetId: id,
-    });
+    await audit(req, 'library.update', 'GlobalZikrLibraryItem', id);
     res.json({ ok: true, item });
   } catch (err) {
     handleServiceError(err, res, next);
@@ -165,14 +150,8 @@ export const deleteLibraryItemHandler = async (
 ): Promise<void> => {
   try {
     const id = paramString(req.params.id);
-    await zikrRequestService.deleteLibraryItem(id);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'library.delete',
-      targetType: 'GlobalZikrLibraryItem',
-      targetId: id,
-    });
+    const name = await zikrRequestService.deleteLibraryItem(id);
+    await audit(req, 'library.delete', 'GlobalZikrLibraryItem', id, { name });
     res.json({ ok: true });
   } catch (err) {
     handleServiceError(err, res, next);
@@ -188,14 +167,7 @@ export const reopenHandler = async (
   try {
     const id = paramString(req.params.id);
     const { request, from } = await zikrRequestService.reopenRequest(id);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'zikrRequest.reopen',
-      targetType: 'ZikrRequest',
-      targetId: id,
-      metadata: { from, name: request.name },
-    });
+    await audit(req, 'zikrRequest.reopen', 'ZikrRequest', id, { from, name: request.name });
     res.json({ ok: true, request });
   } catch (err) {
     handleServiceError(err, res, next);
