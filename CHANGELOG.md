@@ -2,7 +2,7 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
-## v5.210.7 - A fast on an announced Eid counts towards nothing - 2026-12-24
+## v5.210.9 - A fast on an announced Eid counts towards nothing - 2026-12-24
 
 ### Changed
 

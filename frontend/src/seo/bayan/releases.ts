@@ -21,7 +21,7 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
-    version: '5.210.7',
+    version: '5.210.9',
     date: '2026-12-24',
     text: {
       en: {
