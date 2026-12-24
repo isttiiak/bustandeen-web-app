@@ -360,7 +360,8 @@ export const requestAdminPasswordReset = async (
   email: string,
   linker: PasswordResetLinker | null = defaultResetLinker()
 ): Promise<ForgotPasswordOutcome | null> => {
-  const account = await AdminAccount.findOne({ email, active: true });
+  // $eq: this comes from someone who is not signed in, so it can only ever be a value.
+  const account = await AdminAccount.findOne({ email: { $eq: email }, active: true });
   if (!account) return null;
   try {
     await mailResetLink(account, RESET_NOTES.self, linker);

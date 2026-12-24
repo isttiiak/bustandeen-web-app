@@ -175,6 +175,7 @@ describe('Admin passwords (U8.7)', () => {
       }
       expect(answers).toEqual(Array(3).fill([200, { ok: true }]));
       expect((await forgot('not an email')).status).toBe(400);
+      expect((await forgot({ $ne: null })).status).toBe(400);
     });
 
     test('is recorded for the admin it was asked for, and for nobody else', async () => {
