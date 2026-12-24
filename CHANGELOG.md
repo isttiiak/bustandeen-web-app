@@ -2,6 +2,22 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.210.1 - The admin panel says "sent" only when an email went out - 2026-12-24
+
+Second part of the admin panel audit of 2026-12-24 (items B5, B6, B7 and B14).
+
+### Fixed
+
+- **Welcome, re-engagement and custom emails** were reported as sent, stamped and logged even when sending failed. A failed send now answers 502, changes nothing, and the panel says so and keeps the text. The welcome backfill stamps only people who got the email and also returns `failed`; whoever repeats it must stop when a batch sends nothing.
+- **An update email that stopped halfway** (tab closed, connection lost) could not be finished. The history now shows how many are waiting and a Resume button, which asks first. The browser warns before the page is closed while sending.
+- **A crash during sending** could email up to 20 people again on resuming. Progress is now saved after every 4. The send is written to the audit log before the first email, not after.
+- **Compose email** kept the reply written for one person in the box when another was opened. Every message now has its own draft.
+- **A long update email** passed the form's check and then failed with a server error, because the closing lines were added afterwards. The limit now counts them, the server says how much is too long, and the form shows a counter.
+
+### Tests
+
+- `adminEmailTruth.e2e.test.js`, with `support/stubMail.js` standing in for the mail server; `e2e/admin-emails.spec.ts` for the panel.
+
 ## v5.210.0 - My sadaqah, the new logo on the receipt, and an audit - 2026-12-24
 
 Owner, 2026-12-24: audit the sadaqah feature, fix what is wrong, and put the current logo on the receipt. Signed-in donors may keep a history of their sadaqah, or not. The receipt stays in English.

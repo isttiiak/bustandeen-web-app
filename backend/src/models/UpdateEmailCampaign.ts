@@ -1,5 +1,8 @@
 import mongoose, { Document, Schema } from 'mongoose';
 
+/** The whole message, closing lines included (updateEmail.service withTrailer). */
+export const UPDATE_EMAIL_MAX = 10_000;
+
 export type UpdateEmailAudience = 'brother' | 'sister' | 'all' | 'custom';
 export type NotSetMode = 'include' | 'skip' | 'selected';
 
@@ -50,7 +53,7 @@ const recipientSchema = new Schema<IUpdateEmailRecipient>(
 
 const campaignSchema = new Schema<IUpdateEmailCampaign>({
   subject: { type: String, required: true, maxlength: 200 },
-  body: { type: String, required: true, maxlength: 10000 },
+  body: { type: String, required: true, maxlength: UPDATE_EMAIL_MAX },
   audience: { type: String, enum: ['brother', 'sister', 'all', 'custom'], required: true },
   notSetMode: { type: String, enum: ['include', 'skip', 'selected'] },
   createdBy: { type: String, required: true },

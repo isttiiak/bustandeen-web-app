@@ -42,7 +42,7 @@ export const createHandler = handle(async (req, res) => {
     req.body as CampaignInput,
     req.admin!.email
   );
-  const { campaign: sent } = await updateEmailService.sendNextChunk(campaign._id.toString());
+  // Before the first email, so a send that breaks off is still in the audit log.
   await logAdminAction({
     actorEmail: req.admin!.email,
     actorRole: req.admin!.role,
@@ -51,6 +51,7 @@ export const createHandler = handle(async (req, res) => {
     targetId: campaign._id.toString(),
     metadata: { subject: campaign.subject, recipients: campaign.recipients.length },
   });
+  const { campaign: sent } = await updateEmailService.sendNextChunk(campaign._id.toString());
   res.json({ ok: true, campaign: updateEmailService.summarise(sent) });
 });
 

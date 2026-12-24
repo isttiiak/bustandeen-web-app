@@ -21,6 +21,7 @@ import sadaqahAnalytics from '../components/admin/sadaqah/AnalyticsTab.tsx?raw';
 import sadaqahUtils from '../components/admin/sadaqah/adminSadaqahUtils.ts?raw';
 import opsHealth from './AdminOpsHealth.tsx?raw';
 import updateEmails from '../components/AdminUpdateEmails.tsx?raw';
+import updateEmailRow from '../components/admin/UpdateEmailRow.tsx?raw';
 import reauthDialog from '../components/admin/AdminReauthDialog.tsx?raw';
 import passwordDialog from '../components/admin/AdminPasswordDialog.tsx?raw';
 import dailyActivity from '../components/admin/DailyActivityPanel.tsx?raw';
@@ -48,6 +49,7 @@ const FILES: Record<string, string> = {
   AdminComposeEmail: compose,
   AdminZikrRequests: zikrRequests,
   AdminUpdateEmails: updateEmails,
+  UpdateEmailRow: updateEmailRow,
   AdminSadaqah: sadaqah,
   // The Sadaqah admin tabs, cut out of the page (audit P4-1).
   AdminSadaqahPendingCard: sadaqahPending,
