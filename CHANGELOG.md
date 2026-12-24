@@ -2,13 +2,44 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
-## v5.210.8 - Fasting: safer counting, removal on Eid, and an expected 30th - 2026-12-24
+## v5.210.9 - Fasting: safer counting, removal on Eid, and an expected 30th - 2026-12-24
 
 ### Fixed
 
 - **Today's intended fast is counted only from a log the server gave after Maghrib.** The Fasting page counted whatever copy it had: one read before Maghrib could miss that the fast was broken or removed on another device, and the save wrote over that. An older copy is now read again first; offline nothing is counted and "I completed it!" is there. A tap, and the roll-back of a save that failed, no longer pass for a fresh read, and nothing is counted while an offline change to the day is waiting. Never on a ḥarām day.
 - **A fast on a day that turned out to be ḥarām can be removed on the Fasting page.** When Eid was announced after the fast was logged, the page showed only the ruling. It now has "Remove this fast log" under it (`FastingHaramDay.tsx`).
 - **The calendar says "Expected" for a 30th that no announcement has fixed.** Until the next month is announced, an announced month may still end on the 29th. Core 0.15.0 adds `CalendarDay.certain` for it. The dates do not change.
+
+## v5.210.8 - The admin panel records more, and asks before it changes access - 2026-12-24
+
+Fifth part of the admin panel audit of 2026-12-24 (items S1 to S8).
+
+### Added
+
+- **Sign-in history** (S4). The audit log records each time an admin enters their password: when, which browser and which system. Never the network address or the full browser text. These entries leave by themselves after 90 days. "Last login" was really the last time the panel was opened, so it is now called "Last active".
+- **Opening a person's details is recorded** (S6), once per admin, person and day.
+- **A reason when deleting an account** (S5), optional, kept in the audit log.
+
+### Changed
+
+- **A recent password is needed** (S1) to change an Ansar's area, disable a user, or start an update email. Not to continue one, or a long send would stop halfway.
+- **Deactivating or reactivating an admin and changing their area ask first** (S2), naming the person and what changes.
+- **An admin whose Firebase login was made again** (same email) is still let in, but it is now recorded, ends every older sign-in and is emailed to the Servant (S3).
+- **Deletes keep what matters** (S5): the amount, date and description of an expense; the amount, status and date of a donation; the name of a library item; the join date of a person, never their email.
+- **Every audit entry has the admin's uid** (S8): one helper (`utils/audit.ts`) replaces 46 hand-written copies.
+
+### Fixed
+
+- The audit log stored the full address of a donor or of the person a composed email went to (S7). It now stores the donation's id or a masked address. Older entries are unchanged.
+- The app's shared confirm dialog had no name for screen readers.
+
+### Deploy
+
+- One new index removes old sign-ins (`AdminAuditLog.expiresAt`). Run `npm run sync-indexes --prefix backend`; until then nothing breaks, but no sign-in is removed.
+
+### Tests
+
+- `adminRecords.e2e.test.js`, `deviceName.unit.test.js`, `e2e/admin-records.spec.ts`.
 
 ## v5.210.7 - The admin panel shows and saves correct data - 2026-12-24
 

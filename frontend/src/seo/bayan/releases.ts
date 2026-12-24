@@ -21,7 +21,7 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
-    version: '5.210.8',
+    version: '5.210.9',
     date: '2026-12-24',
     text: {
       en: {
@@ -38,6 +38,32 @@ export const RELEASES: Release[] = [
           'আজকের নিয়ত করা রোজা এখন মাগরিবের পর আপনার সর্বশেষ তথ্য আসার পরই সম্পন্ন হিসেবে গণনা হয়। তাই অন্য ডিভাইসে ভাঙা বা মুছে ফেলা রোজা তেমনই থাকে। ইন্টারনেট না থাকলে নিজে সম্পন্ন হিসেবে চিহ্নিত করুন।',
           'কোনো দিনের রোজা লগ করার পর সেদিন ঈদ ঘোষণা হলে, এখন রোজার পাতা থেকেই সেটি মুছে ফেলা যায়।',
           'পরের মাসের ঘোষণা না আসা পর্যন্ত ইসলামি ক্যালেন্ডারে মাসের ৩০ তারিখের পাশে "সম্ভাব্য" লেখা থাকে।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.210.8',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Better care of your details behind the scenes',
+        added: [
+          "When someone on our team opens a person's account details, that is now recorded, so it is always clear who looked and when.",
+        ],
+        fixed: [
+          'Our own records no longer keep the full email address of a donor we write to.',
+          'Screen readers now say what an "are you sure?" question is about.',
+        ],
+      },
+      bn: {
+        title: 'আড়ালে আপনার তথ্যের আরও যত্ন',
+        added: [
+          'আমাদের দলের কেউ কারও অ্যাকাউন্টের তথ্য খুললে এখন তা লিখে রাখা হয়, তাই কে কখন দেখেছেন তা সব সময় পরিষ্কার থাকে।',
+        ],
+        fixed: [
+          'আমরা যে দাতাকে ইমেইল লিখি, তাঁর পুরো ইমেইল ঠিকানা আর আমাদের নিজস্ব রেকর্ডে রাখা হয় না।',
+          '"আপনি কি নিশ্চিত?" ধরনের প্রশ্ন কী নিয়ে, স্ক্রিন রিডার এখন তা বলে দেয়।',
         ],
       },
     },

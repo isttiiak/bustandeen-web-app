@@ -16,11 +16,48 @@ export const logAdminAction = async (params: {
   targetType: string;
   targetId: string;
   metadata?: Record<string, unknown>;
+  createdAt?: Date;
+  expiresAt?: Date;
 }): Promise<void> => {
   try {
     await AdminAuditLog.create(params);
   } catch (err) {
     console.error('Failed to write admin audit log:', err);
+  }
+};
+
+/**
+ * Records that an admin opened a person's details, once per admin, person and
+ * day (UTC): the page asks again whenever it is refreshed. Like the rest of
+ * the log, a failure to write never fails the request.
+ */
+export const logUserView = async (
+  actor: { email: string; uid: string; role: AdminRole },
+  targetUid: string
+): Promise<void> => {
+  const now = new Date();
+  const dayStart = new Date(now);
+  dayStart.setUTCHours(0, 0, 0, 0);
+  try {
+    await AdminAuditLog.updateOne(
+      {
+        actorEmail: actor.email,
+        action: 'user.view',
+        targetId: targetUid,
+        createdAt: { $gte: dayStart },
+      },
+      {
+        $setOnInsert: {
+          actorUid: actor.uid,
+          actorRole: actor.role,
+          targetType: 'User',
+          createdAt: now,
+        },
+      },
+      { upsert: true }
+    );
+  } catch (err) {
+    console.error('Failed to record a user view:', err);
   }
 };
 

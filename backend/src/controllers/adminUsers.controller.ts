@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import * as adminUsersService from '../services/adminUsers.service.js';
-import { logAdminAction } from '../services/adminAudit.service.js';
+import { logUserView } from '../services/adminAudit.service.js';
+import { audit, isoDate } from '../utils/audit.js';
 import { handleServiceError } from '../utils/httpError.js';
 
 const USER_LIST_SHOWS: adminUsersService.UserListShow[] = [
@@ -59,13 +60,10 @@ export const welcomeBackfillSendHandler = async (
     // welcomeBackfillSchema already capped it at WELCOME_BACKFILL_MAX.
     const limit = (req.body as { limit?: number } | undefined)?.limit;
     const result = await adminUsersService.sendWelcomeBackfill(limit);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'user.welcomeBackfill',
-      targetType: 'User',
-      targetId: 'batch',
-      metadata: { sent: result.sent, failed: result.failed, remaining: result.remaining },
+    await audit(req, 'user.welcomeBackfill', 'User', 'batch', {
+      sent: result.sent,
+      failed: result.failed,
+      remaining: result.remaining,
     });
     res.json({ ok: true, ...result });
   } catch (err) {
@@ -80,6 +78,7 @@ export const detailHandler = async (
 ): Promise<void> => {
   try {
     const user = await adminUsersService.getUserDetail(paramString(req.params.uid));
+    await logUserView(req.admin!, user.uid);
     res.json({ ok: true, user });
   } catch (err) {
     handleServiceError(err, res, next);
@@ -108,13 +107,7 @@ export const welcomeSendHandler = async (
     const uid = paramString(req.params.uid);
     const { subject, body } = req.body as { subject: string; body: string };
     await adminUsersService.sendWelcomeEmailEdited(uid, subject, body);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'user.resendWelcome',
-      targetType: 'User',
-      targetId: uid,
-    });
+    await audit(req, 'user.resendWelcome', 'User', uid);
     res.json({ ok: true });
   } catch (err) {
     handleServiceError(err, res, next);
@@ -130,13 +123,7 @@ export const customEmailSendHandler = async (
     const uid = paramString(req.params.uid);
     const { subject, body } = req.body as { subject: string; body: string };
     await adminUsersService.sendCustomEmail(uid, subject, body);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'user.customEmail',
-      targetType: 'User',
-      targetId: uid,
-    });
+    await audit(req, 'user.customEmail', 'User', uid);
     res.json({ ok: true });
   } catch (err) {
     handleServiceError(err, res, next);
@@ -165,13 +152,7 @@ export const reengagementSendHandler = async (
     const uid = paramString(req.params.uid);
     const { subject, body } = req.body as { subject: string; body: string };
     await adminUsersService.sendReengagementEmail(uid, subject, body);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'user.reengagementEmail',
-      targetType: 'User',
-      targetId: uid,
-    });
+    await audit(req, 'user.reengagementEmail', 'User', uid);
     res.json({ ok: true });
   } catch (err) {
     handleServiceError(err, res, next);
@@ -187,14 +168,7 @@ export const disableHandler = async (
     const uid = paramString(req.params.uid);
     const { reason } = req.body as { reason?: string };
     await adminUsersService.disableUser(uid, reason);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'user.disable',
-      targetType: 'User',
-      targetId: uid,
-      metadata: reason ? { reason } : undefined,
-    });
+    await audit(req, 'user.disable', 'User', uid, reason ? { reason } : undefined);
     res.json({ ok: true });
   } catch (err) {
     handleServiceError(err, res, next);
@@ -209,13 +183,7 @@ export const enableHandler = async (
   try {
     const uid = paramString(req.params.uid);
     await adminUsersService.enableUser(uid);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'user.enable',
-      targetType: 'User',
-      targetId: uid,
-    });
+    await audit(req, 'user.enable', 'User', uid);
     res.json({ ok: true });
   } catch (err) {
     handleServiceError(err, res, next);
@@ -229,13 +197,12 @@ export const deleteUserHandler = async (
 ): Promise<void> => {
   try {
     const uid = paramString(req.params.uid);
-    await adminUsersService.deleteUserByAdmin(uid);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'user.delete',
-      targetType: 'User',
-      targetId: uid,
+    const { reason } = (req.body ?? {}) as { reason?: string };
+    const { joined } = await adminUsersService.deleteUserByAdmin(uid);
+    // Not the email: what the person asked to have deleted stays deleted.
+    await audit(req, 'user.delete', 'User', uid, {
+      joined: isoDate(joined),
+      ...(reason ? { reason } : {}),
     });
     res.json({ ok: true });
   } catch (err) {

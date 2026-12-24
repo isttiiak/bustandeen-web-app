@@ -11,7 +11,8 @@ export interface AdminAccountListItem {
   active: boolean;
   createdBy: string;
   createdAt: string;
-  lastLoginAt?: string | null;
+  /** When this admin last opened the panel. */
+  lastActiveAt?: string | null;
   /** Authenticator (second factor) set up. */
   mfaEnabled?: boolean;
 }

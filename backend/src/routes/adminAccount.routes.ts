@@ -43,6 +43,7 @@ router.patch(
 );
 router.patch(
   '/:id/domain',
+  requireAdminRecentAuth,
   validate(setAdminAccountDomainSchema),
   adminAccountController.setDomainHandler
 );

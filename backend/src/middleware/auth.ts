@@ -4,9 +4,10 @@ import {
   isFirebaseInitialized,
   decodeUnverifiedJwt,
 } from '../config/firebaseAdmin.js';
-import AdminAccount from '../models/AdminAccount.js';
+import AdminAccount, { type IAdminAccount } from '../models/AdminAccount.js';
 import { checkMfaProof } from '../utils/adminMfaProof.js';
 import { isAdminMfaRequired } from '../services/adminSetting.service.js';
+import { recordSignIn, relinkAdmin } from '../services/adminSignIn.service.js';
 import { logServerError } from '../lib/logger.js';
 
 type AdminMfaState = 'ok' | 'verify' | 'enroll';
@@ -233,23 +234,15 @@ const makeRequireAdminAuth =
         return;
       }
 
-      let account = await AdminAccount.findOne({ firebaseUid: uid, active: true });
+      let account: IAdminAccount | null = await AdminAccount.findOne({
+        firebaseUid: uid,
+        active: true,
+      });
 
-      // Self-heal a stale link: someone deleted and recreated an admin's
-      // Firebase account (same email, new uid under the hood — Firebase never
-      // reuses uids). The OLD uid then matches nothing here even though the
-      // email is still a legitimate, verified admin identity. Re-point the
-      // existing (still-active) row at the new uid instead of locking the
-      // Servant/Ansar out until someone manually fixes the database — this is
-      // safe because `verifiedEmail` only comes from a Firebase-verified,
-      // email_verified token, never from the unverified dev-bypass path.
+      // Self-heal a stale link (see relinkAdmin). `verifiedEmail` only comes from
+      // a Firebase-verified, email_verified token, never from the dev bypass.
       if (!account && verifiedEmail) {
-        const staleMatch = await AdminAccount.findOne({ email: verifiedEmail, active: true });
-        if (staleMatch) {
-          staleMatch.firebaseUid = uid;
-          await staleMatch.save();
-          account = staleMatch;
-        }
+        account = await relinkAdmin(verifiedEmail, uid, authTime, req.headers['user-agent']);
       }
 
       if (!account) {
@@ -284,6 +277,11 @@ const makeRequireAdminAuth =
               })
             ? 'ok'
             : 'verify';
+      await recordSignIn(account, {
+        authTime,
+        userAgent: req.headers['user-agent'],
+        codeNeeded: mfa !== 'ok',
+      });
       if (requireMfa && mfa !== 'ok') {
         res.status(403).json({ ok: false, error: 'mfa_required', mfa });
         return;
@@ -351,10 +349,11 @@ export const requireDomain =
   };
 
 /**
- * Admin-panel twin of requireRecentAuth below, for the irreversible Servant
- * actions (delete a user, a donation, an expense, a quarter or a library
- * item; add an admin; activate or deactivate one): the admin must have
- * entered their password in the last few minutes. The panel answers
+ * Admin-panel twin of requireRecentAuth below, for actions that cannot be
+ * taken back or that reach far (delete anything, disable a user, add or change
+ * an admin, start an email to many people; the full list is in
+ * tests/adminWriteAccess.e2e.test.js): the admin must have entered their
+ * password in the last few minutes. The panel answers
  * `admin_reauth_required` with a password prompt and repeats the request.
  * A token without auth_time (dev bypass) passes, like requireRecentAuth.
  * Must run after requireAdminAuth.

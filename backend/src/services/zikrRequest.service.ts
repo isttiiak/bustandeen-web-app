@@ -390,7 +390,9 @@ export const updateLibraryItem = async (
 /** Servant-only — retires a duplicate/bad entry. Permanent; the request that
  * originally created it (if any) is left alone, only the published library
  * entry is removed. */
-export const deleteLibraryItem = async (id: string): Promise<void> => {
+/** Returns the name of what was deleted, for the audit log. */
+export const deleteLibraryItem = async (id: string): Promise<string> => {
   const result = await GlobalZikrLibraryItem.findByIdAndDelete(id);
   if (!result) throw httpError(404, 'Library item not found');
+  return result.name;
 };

@@ -29,7 +29,10 @@ export interface IAdminAccount extends Document {
   active: boolean;
   createdBy: string; // email of the servant who created this row, or 'bootstrap'
   createdAt: Date;
+  /** When the panel was last opened ("Last active"), not a sign-in. */
   lastLoginAt?: Date | null;
+  /** Password entries already in the audit log (adminSignIn.service). */
+  recentSignIns?: Date[];
   /** Admin tokens from a sign-in before this moment are refused
    *  (requireAdminAuth). Set when the row is created or linked to a Firebase
    *  account, so a session that existed before the account became an admin
@@ -60,6 +63,7 @@ const AdminAccountSchema = new Schema<IAdminAccount>({
   createdBy: { type: String, required: true },
   createdAt: { type: Date, default: Date.now },
   lastLoginAt: { type: Date, default: null },
+  recentSignIns: { type: [Date], default: [] },
   sessionsValidAfter: { type: Date, default: null },
   totpSecretEnc: { type: String, default: null },
   totpPendingSecretEnc: { type: String, default: null },

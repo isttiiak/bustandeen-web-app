@@ -298,11 +298,12 @@ export const sendReengagementEmail = async (
  * that a user's own account-deletion flow already uses (user.service.ts) —
  * no separate deletion logic to keep in sync. Single-UID only, no bulk
  * variant, per TODO-v3.md's explicit note. */
-export const deleteUserByAdmin = async (uid: string): Promise<void> => {
-  const user = await User.findOne({ uid }).select('uid');
+export const deleteUserByAdmin = async (uid: string): Promise<{ joined: Date }> => {
+  const user = await User.findOne({ uid }).select('uid createdAt');
   if (!user) throw httpError(404, 'User not found');
   await refuseActiveAdmin(uid);
   await deleteAccount(uid);
+  return { joined: user.createdAt };
 };
 
 /**

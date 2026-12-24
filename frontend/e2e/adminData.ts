@@ -171,7 +171,7 @@ const READS: [RegExp, object][] = [
       accounts: [
         { id: '1', email: 'servant@example.test', role: 'servant', ansarDomain: null },
         { id: '2', email: 'ansar@example.test', role: 'ansar', ansarDomain: 'general' },
-      ].map((a) => ({ ...a, active: true, createdBy: 'seed', createdAt: d, lastLoginAt: d })),
+      ].map((a) => ({ ...a, active: true, createdBy: 'seed', createdAt: d, lastActiveAt: d })),
     },
   ],
   [

@@ -29,6 +29,7 @@ const ACTION_LABELS: Record<string, string> = {
   'account.deactivate': 'Deactivated admin account',
   'account.setDomain': "Changed an Ansar's domain",
   'user.disable': 'Disabled user account',
+  'user.view': "Opened a person's details",
   'user.enable': 'Re-enabled user account',
   'user.reengagementEmail': 'Sent re-engagement email',
   'feedback.reply': 'Replied to feedback',
@@ -53,6 +54,8 @@ const ACTION_LABELS: Record<string, string> = {
   'moonSighting.deactivate': 'Withdrew a moon sighting',
   'donation.reopen': 'Reopened a decided donation',
   'zikrRequest.reopen': 'Reopened a decided zikr request',
+  'account.signIn': 'Entered their password (sign-in)',
+  'account.relinked': 'Connected to a new Firebase login',
   'account.passwordChanged': 'Changed their own admin password',
   'account.sendPasswordReset': 'Sent an admin a password reset link',
   'account.mfaEnrolled': 'Set up their authenticator',
@@ -98,7 +101,7 @@ export default function AdminAuditLog() {
           title={t('adminAuditLog.title', 'Audit log')}
           subtitle={t(
             'adminAuditLog.subtitle',
-            'Every mutating admin action: who did what, and when.'
+            'What every admin did, and when. Sign-ins are kept for 90 days.'
           )}
         />
 
