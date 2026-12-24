@@ -35,10 +35,18 @@ beforeAll(async () => {
     ansar('q-general', 'general'),
     ansar('q-sadaqah', 'sadaqah'),
   ]);
+  // The unique index first, so the inserts never race it.
+  await Donation.init();
   // Raw inserts, so createdAt is exactly what the test says.
   await Donation.collection.insertMany([
-    { amount: 1500, name: 'Private', status: 'pending', createdAt: hoursAgo(50) },
-    { amount: 20, status: 'verified', createdAt: hoursAgo(500) },
+    {
+      transactionId: 'TRX1',
+      amount: 1500,
+      name: 'Private',
+      status: 'pending',
+      createdAt: hoursAgo(50),
+    },
+    { transactionId: 'TRX2', amount: 20, status: 'verified', createdAt: hoursAgo(500) },
   ]);
   await ZikrRequest.collection.insertMany([
     {
