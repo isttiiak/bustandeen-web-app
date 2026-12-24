@@ -1,13 +1,14 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ClipboardDocumentCheckIcon } from '@heroicons/react/24/outline';
 import AnimatedBackground from '../components/AnimatedBackground.js';
 import ConfirmDialog from '../components/ConfirmDialog.js';
 import Seo from '../components/Seo.js';
-import { AdminHero } from '../components/admin/adminParts.js';
-import { CARD } from '../components/bustanStyles.js';
+import { AdminHero, BTN_SMALL } from '../components/admin/adminParts.js';
+import { BTN_PRIMARY, CARD } from '../components/bustanStyles.js';
 import {
   mappedReferences,
+  type ManualCheck,
   type ManualStatus,
   type MappedReference,
 } from '../data/references/referenceExport.js';
@@ -18,6 +19,9 @@ import {
 } from '../hooks/useReferenceChecks.js';
 import { publicSiteUrl } from '../utils/siteLinks.js';
 import { serverReason } from '../utils/adminErrors.js';
+import { focusField } from '../utils/focusField.js';
+import { useAdminStore } from '../store/useAdminStore.js';
+import { FieldError } from '../components/admin/FieldError.js';
 import { QueryState } from '../components/admin/QueryState.js';
 
 // Manual checks on the reference map (/references), the Servant and the
@@ -26,7 +30,8 @@ import { QueryState } from '../components/admin/QueryState.js';
 // before and after) and shows on the public page within a minute. The
 // reference list itself ships with the code (data/references/registry.ts).
 
-const BY_KEY = 'bustandeen_admin_reference_by';
+// Kept per account: two admins may share a browser, and the name is public.
+const byKey = (email: string | null) => `bustandeen_admin_reference_by:${email ?? ''}`;
 const FIELD =
   'min-h-[44px] px-3 py-2 rounded-control bg-brand-surface border border-brand-border text-white text-sm placeholder:text-white/70 focus:outline-none focus:border-brand-emerald focus:ring-2 focus:ring-brand-emerald/30';
 const STATUSES: { value: ManualStatus; label: string }[] = [
@@ -41,13 +46,74 @@ const today = () => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 
+/** "Confirmed by a scholar" is saved only with that scholar's own name. */
+function ScholarName({
+  onSave,
+  onCancel,
+}: {
+  onSave: (name: string) => void;
+  onCancel: () => void;
+}) {
+  const [name, setName] = useState('');
+  const [missing, setMissing] = useState(false);
+  const ref = useRef<HTMLInputElement>(null);
+  useEffect(() => ref.current?.focus(), []);
+  return (
+    <form
+      noValidate
+      className="space-y-2"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (name.trim()) return onSave(name.trim());
+        setMissing(true);
+        ref.current?.focus();
+      }}
+    >
+      <label htmlFor="scholar-name" className="block text-xs text-white/80">
+        Name of the scholar who confirmed it (shown on the public page)
+      </label>
+      <input
+        id="scholar-name"
+        ref={ref}
+        value={name}
+        maxLength={80}
+        onChange={(e) => {
+          setName(e.target.value);
+          setMissing(false);
+        }}
+        aria-required
+        aria-invalid={missing}
+        aria-describedby={missing ? 'scholar-name-error' : undefined}
+        className={`${FIELD} w-full ${missing ? '!border-red-400' : ''}`}
+      />
+      <FieldError id="scholar-name-error">
+        {missing ? "Enter the scholar's name. Nothing was saved." : undefined}
+      </FieldError>
+      <div className="flex gap-2">
+        <button type="submit" className={BTN_PRIMARY}>
+          Save
+        </button>
+        <button type="button" onClick={onCancel} className={BTN_SMALL}>
+          Cancel
+        </button>
+      </div>
+    </form>
+  );
+}
+
 export default function AdminReferences() {
   const { t } = useTranslation();
   const checksQuery = useAdminReferenceChecks();
   const checks = checksQuery.data;
   const save = useSaveReferenceCheck();
   const clear = useClearReferenceCheck();
-  const [by, setBy] = useState(() => localStorage.getItem(BY_KEY) ?? '');
+  const email = useAdminStore((s) => s.email);
+  const displayName = useAdminStore((s) => s.displayName);
+  const [by, setBy] = useState(() => localStorage.getItem(byKey(email)) || displayName || '');
+  const [nameMissing, setNameMissing] = useState(false);
+  const nameRef = useRef<HTMLInputElement>(null);
+  /** The reference waiting for its scholar's name. */
+  const [scholarFor, setScholarFor] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [onlyOpen, setOnlyOpen] = useState(true);
   const [toClear, setToClear] = useState<MappedReference | null>(null);
@@ -63,16 +129,25 @@ export default function AdminReferences() {
       (!q || `${r.citation} ${r.purpose} ${r.id}`.toLowerCase().includes(q))
   );
 
-  const mark = (r: MappedReference, status: ManualStatus, note?: string) => {
-    const who = by.trim() || r.manual?.by || 'Istiak';
-    const text = (note ?? r.manual?.note ?? '').trim();
-    save.mutate({
-      refId: r.id,
-      status,
-      by: who,
-      date: today(),
-      ...(text ? { note: text } : {}),
-    });
+  // A new check, made today by the person named. Nobody is named by default.
+  const mark = (r: MappedReference, status: ManualStatus, who: string) => {
+    const note = r.manual?.note;
+    save.mutate({ refId: r.id, status, by: who, date: today(), ...(note ? { note } : {}) });
+  };
+
+  const choose = (r: MappedReference, status: ManualStatus) => {
+    setScholarFor(null);
+    if (status === 'scholar-confirmed') return setScholarFor(r.id);
+    if (by.trim()) return mark(r, status, by.trim());
+    setNameMissing(true);
+    focusField(nameRef.current);
+  };
+
+  // A note adds to the check that was made: its name and date stay.
+  const saveNote = (r: MappedReference, check: ManualCheck, text: string) => {
+    const note = text.trim();
+    const { status, by: who, date } = check;
+    save.mutate({ refId: r.id, status, by: who, date, ...(note ? { note } : {}) });
   };
 
   const error = save.error ?? clear.error;
@@ -96,16 +171,29 @@ export default function AdminReferences() {
         />
 
         <section className={`${CARD} p-4 space-y-3 text-sm text-white/80`}>
-          <input
-            value={by}
-            onChange={(e) => {
-              setBy(e.target.value);
-              localStorage.setItem(BY_KEY, e.target.value);
-            }}
-            placeholder="Checked by (your name, or the scholar's)"
-            aria-label="Checked by"
-            className={`${FIELD} w-full`}
-          />
+          <div>
+            <label htmlFor="reference-by" className="block text-xs mb-1">
+              Checked by (your name, shown on the public page)
+            </label>
+            <input
+              id="reference-by"
+              ref={nameRef}
+              value={by}
+              maxLength={80}
+              onChange={(e) => {
+                setBy(e.target.value);
+                setNameMissing(false);
+                localStorage.setItem(byKey(email), e.target.value);
+              }}
+              aria-required
+              aria-invalid={nameMissing}
+              aria-describedby={nameMissing ? 'reference-by-error' : undefined}
+              className={`${FIELD} w-full ${nameMissing ? '!border-red-400' : ''}`}
+            />
+            <FieldError id="reference-by-error">
+              {nameMissing ? 'Enter your name first. Nothing was saved.' : undefined}
+            </FieldError>
+          </div>
           <p className="text-xs text-white/70">
             {checks && `${marked} of ${all.length} references checked by hand. `}
             <a href={`${publicSiteUrl().replace(/\/$/, '')}/references`} className="underline">
@@ -167,12 +255,15 @@ export default function AdminReferences() {
                     </p>
                   </div>
                   <select
-                    value={m?.status ?? ''}
+                    value={scholarFor === r.id ? 'scholar-confirmed' : (m?.status ?? '')}
                     disabled={busy}
                     onChange={(e) => {
                       const v = e.target.value as ManualStatus | '';
-                      if (v) mark(r, v);
-                      else if (m) setToClear(r);
+                      if (v) choose(r, v);
+                      else {
+                        setScholarFor(null);
+                        if (m) setToClear(r);
+                      }
                     }}
                     aria-label={`Manual check for ${r.citation}`}
                     className={FIELD}
@@ -185,6 +276,15 @@ export default function AdminReferences() {
                     ))}
                   </select>
                 </div>
+                {scholarFor === r.id && (
+                  <ScholarName
+                    onCancel={() => setScholarFor(null)}
+                    onSave={(name) => {
+                      setScholarFor(null);
+                      mark(r, 'scholar-confirmed', name);
+                    }}
+                  />
+                )}
                 <p className="text-white/80 text-xs leading-relaxed">{r.purpose}</p>
                 {r.deskNote && <p className="text-white/70 text-xs">{r.deskNote}</p>}
                 {r.places.length > 0 && (
@@ -202,7 +302,7 @@ export default function AdminReferences() {
                       defaultValue={m.note ?? ''}
                       onBlur={(e) => {
                         if (e.target.value.trim() !== (m.note ?? '')) {
-                          mark(r, m.status, e.target.value);
+                          saveNote(r, m, e.target.value);
                         }
                       }}
                       placeholder="Note: what you checked, which edition, the scholar's words"
@@ -211,6 +311,7 @@ export default function AdminReferences() {
                     />
                     <p className="text-[11px] text-white/70">
                       {m.by} · {m.date}
+                      {checks?.[r.id]?.savedBy && ` · last saved by ${checks[r.id]?.savedBy}`}
                     </p>
                   </>
                 )}

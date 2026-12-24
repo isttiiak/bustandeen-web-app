@@ -3,18 +3,10 @@ import * as zikrRequestService from '../services/zikrRequest.service.js';
 import { ZikrRequestStatus } from '../models/ZikrRequest.js';
 import { GlobalZikrCategory } from '../models/GlobalZikrLibraryItem.js';
 import { logAdminAction } from '../services/adminAudit.service.js';
+import { handleServiceError } from '../utils/httpError.js';
 
 const paramString = (v: string | string[] | undefined): string =>
   (Array.isArray(v) ? v[0] : v) ?? '';
-
-const handleServiceError = (err: unknown, res: Response, next: NextFunction): void => {
-  const status = (err as { status?: number }).status;
-  if (status === 404 || status === 409) {
-    res.status(status).json({ ok: false, error: (err as Error).message });
-    return;
-  }
-  next(err);
-};
 
 export const listHandler = async (
   req: Request,

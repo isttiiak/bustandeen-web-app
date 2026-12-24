@@ -148,7 +148,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     {
       to: '/admin/compose-email',
       icon: PaperAirplaneIcon,
-      label: t('adminLayout.composeEmail', 'Email Istiak'),
+      label: t('adminLayout.composeEmail', 'Compose email'),
     },
     {
       to: '/admin/references',

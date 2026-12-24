@@ -2,6 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import * as updateEmailService from '../services/updateEmail.service.js';
 import type { CampaignInput } from '../services/updateEmail.service.js';
 import { logAdminAction } from '../services/adminAudit.service.js';
+import { handleServiceError } from '../utils/httpError.js';
 
 const idParam = (req: Request): string => {
   const v = req.params['id'];
@@ -14,12 +15,7 @@ const handle =
     try {
       await fn(req, res);
     } catch (err) {
-      const status = (err as { status?: number }).status;
-      if (status === 400 || status === 404 || status === 409) {
-        res.status(status).json({ ok: false, error: (err as Error).message });
-        return;
-      }
-      next(err);
+      handleServiceError(err, res, next);
     }
   };
 

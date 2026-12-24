@@ -5,6 +5,9 @@ import type { ManualCheck, ManualStatus } from '../data/references/referenceExpo
 /** Manual checks on the reference map, keyed by reference id. */
 export type ReferenceChecks = Record<string, ManualCheck>;
 
+/** For admins, with the account that last saved it (never public). */
+export type AdminReferenceChecks = Record<string, ManualCheck & { savedBy?: string }>;
+
 const PUBLIC_KEY = ['references', 'checks'] as const;
 const ADMIN_KEY = ['admin', 'references', 'checks'] as const;
 
@@ -24,8 +27,8 @@ export function useAdminReferenceChecks() {
   return useQuery({
     queryKey: ADMIN_KEY,
     queryFn: async () =>
-      (await api.get<{ ok: boolean; checks: ReferenceChecks }>('/api/admin/references/checks')).data
-        .checks ?? {},
+      (await api.get<{ ok: boolean; checks: AdminReferenceChecks }>('/api/admin/references/checks'))
+        .data.checks ?? {},
     staleTime: 15_000,
   });
 }

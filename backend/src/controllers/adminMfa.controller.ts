@@ -2,15 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import * as adminMfaService from '../services/adminMfa.service.js';
 import { logAdminAction } from '../services/adminAudit.service.js';
 import * as adminSettingService from '../services/adminSetting.service.js';
-
-const handleServiceError = (err: unknown, res: Response, next: NextFunction): void => {
-  const status = (err as { status?: number }).status;
-  if (status) {
-    res.status(status).json({ ok: false, error: (err as Error).message });
-    return;
-  }
-  next(err);
-};
+import { handleServiceError } from '../utils/httpError.js';
 
 export const startEnrolmentHandler = async (
   req: Request,

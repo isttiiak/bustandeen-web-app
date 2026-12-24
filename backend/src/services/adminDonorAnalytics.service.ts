@@ -3,12 +3,7 @@ import User from '../models/User.js';
 import { sendMail } from './email.service.js';
 import { toSimpleHtml } from './sadaqahEmail.templates.js';
 import { SIGN_OFF } from './emailBrand.js';
-
-const httpError = (status: number, message: string): Error & { status: number } => {
-  const err = new Error(message) as Error & { status: number };
-  err.status = status;
-  return err;
-};
+import { httpError } from '../utils/httpError.js';
 
 export interface DonorAnalytics {
   /** Verified donations grouped by normalized donor email — repeat donors
