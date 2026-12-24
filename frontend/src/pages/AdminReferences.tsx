@@ -23,6 +23,8 @@ import { focusField } from '../utils/focusField.js';
 import { useAdminStore } from '../store/useAdminStore.js';
 import { useAdminDraft } from '../store/useAdminDraftStore.js';
 import { useListFilters } from '../hooks/useListFilters.js';
+import { AdminPager } from '../components/admin/AdminPager.js';
+import { Choice } from '../components/admin/Choice.js';
 import { FieldError } from '../components/admin/FieldError.js';
 import { QueryState } from '../components/admin/QueryState.js';
 
@@ -42,7 +44,17 @@ const STATUSES: { value: ManualStatus; label: string }[] = [
   { value: 'needs-correction', label: 'Needs correction' },
 ];
 
-const FILTERS = { show: ['unchecked', 'all'] } as const;
+const PAGE_SIZE = 25;
+const FILTERS = {
+  show: ['unchecked', 'source-verified', 'scholar-confirmed', 'needs-correction', 'all'],
+} as const;
+const SHOWS = [
+  ['unchecked', 'Not checked yet'],
+  ['source-verified', 'Checked at the source'],
+  ['scholar-confirmed', 'Confirmed by a scholar'],
+  ['needs-correction', 'Needs correction'],
+  ['all', 'All references'],
+] as const;
 
 /** Today in the admin's own calendar (the day the check was made). */
 const today = () => {
@@ -119,8 +131,8 @@ export default function AdminReferences() {
   /** The reference waiting for its scholar's name. */
   const [scholarFor, setScholarFor] = useState<string | null>(null);
   const [query, setQuery] = useAdminDraft('reference-search', '');
-  const { filters, setFilters } = useListFilters(FILTERS);
-  const onlyOpen = filters.show === 'unchecked';
+  const { filters, page, setFilters, setPage } = useListFilters(FILTERS);
+  const { show } = filters;
 
   // No list until the saved checks are known: without them every reference
   // looks unchecked, and marking one would overwrite the real check.
@@ -129,7 +141,7 @@ export default function AdminReferences() {
   const q = query.trim().toLowerCase();
   const shown = all.filter(
     (r) =>
-      !(onlyOpen && r.manual) &&
+      (show === 'all' || (r.manual?.status ?? 'unchecked') === show) &&
       (!q || `${r.citation} ${r.purpose} ${r.id}`.toLowerCase().includes(q))
   );
 
@@ -145,6 +157,18 @@ export default function AdminReferences() {
     if (by.trim()) return mark(r, status, by.trim());
     setNameMissing(true);
     focusField(nameRef.current);
+  };
+
+  // Public at once, in a scholar's name: read back before it is saved.
+  const askToConfirm = async (r: MappedReference, scholar: string) => {
+    const yes = await askAdmin({
+      title: 'Show this as confirmed by a scholar?',
+      message: `The public page will say that ${scholar} confirmed ${r.citation}. Only if they told you so.`,
+      confirmLabel: 'Confirmed by them',
+    });
+    if (!yes) return;
+    setScholarFor(null);
+    mark(r, 'scholar-confirmed', scholar);
   };
 
   const askToClear = async (r: MappedReference) => {
@@ -164,6 +188,7 @@ export default function AdminReferences() {
     save.mutate({ refId: r.id, status, by: who, date, ...(note ? { note } : {}) });
   };
 
+  const onPage = shown.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   const error = save.error ?? clear.error;
 
   return (
@@ -210,7 +235,10 @@ export default function AdminReferences() {
           </div>
           <p className="text-xs text-white/70">
             {checks && `${marked} of ${all.length} references checked by hand. `}
-            <a href={`${publicSiteUrl().replace(/\/$/, '')}/references`} className="underline">
+            <a
+              href={`${publicSiteUrl().replace(/\/$/, '')}/references`}
+              className="inline-flex items-center min-h-[44px] underline"
+            >
               Open the public page
             </a>
           </p>
@@ -222,27 +250,34 @@ export default function AdminReferences() {
           )}
         </section>
 
-        <div className="flex flex-wrap gap-2 items-center">
+        <div className="flex flex-wrap gap-2 items-end">
           <input
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              if (page > 1) setPage(1);
+            }}
             placeholder="Search citation, purpose or id"
             aria-label="Search references"
             className={`${FIELD} flex-1 min-w-[220px]`}
           />
-          <label className="min-h-[44px] inline-flex items-center gap-2 text-sm text-white/80">
-            <input
-              type="checkbox"
-              checked={onlyOpen}
-              onChange={(e) => setFilters({ show: e.target.checked ? 'unchecked' : 'all' })}
-              className="checkbox checkbox-sm"
-            />
-            Only unchecked
-          </label>
+          <Choice
+            label="Show"
+            value={show}
+            options={SHOWS}
+            onChange={(next) => setFilters({ show: next })}
+          />
         </div>
 
+        {checks && (
+          <p role="status" className="text-xs text-white/70">
+            {shown.length === 0
+              ? 'Nothing here.'
+              : `${shown.length} reference${shown.length === 1 ? '' : 's'}`}
+          </p>
+        )}
         <ul className="space-y-2">
-          {shown.map((r) => {
+          {onPage.map((r) => {
             const m = r.manual;
             const busy =
               (save.isPending && save.variables?.refId === r.id) ||
@@ -256,7 +291,7 @@ export default function AdminReferences() {
                         href={r.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-white font-bold text-sm underline underline-offset-2"
+                        className="inline-flex items-center min-h-[44px] text-white font-bold text-base underline underline-offset-2"
                       >
                         {r.citation}
                       </a>
@@ -293,10 +328,7 @@ export default function AdminReferences() {
                 {scholarFor === r.id && (
                   <ScholarName
                     onCancel={() => setScholarFor(null)}
-                    onSave={(name) => {
-                      setScholarFor(null);
-                      mark(r, 'scholar-confirmed', name);
-                    }}
+                    onSave={(name) => void askToConfirm(r, name)}
                   />
                 )}
                 <p className="text-white/80 text-xs leading-relaxed">{r.purpose}</p>
@@ -345,6 +377,12 @@ export default function AdminReferences() {
             );
           })}
         </ul>
+        <AdminPager
+          page={page}
+          total={checks ? shown.length : undefined}
+          limit={PAGE_SIZE}
+          onPage={setPage}
+        />
       </div>
     </AnimatedBackground>
   );

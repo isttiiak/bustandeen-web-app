@@ -10,15 +10,16 @@ import {
   useUnpublishQuarterly,
 } from '../../../hooks/useAdminSadaqah.js';
 import { askAdmin } from '../../../store/useAdminConfirmStore.js';
+import {
+  lastFinishedQuarter,
+  quarterHasEnded,
+  quarterMonths,
+  recentQuarters,
+} from '../../../utils/quarters.js';
 import { QueryState } from '../QueryState.js';
 
-/** Current quarter as 'YYYY-Qn' — the default starting point for the
- *  publish flow, since publishing last quarter's final numbers is the most
- *  common action but any quarter string can be typed in. */
-function currentQuarter(): string {
-  const now = new Date();
-  return `${now.getFullYear()}-Q${Math.floor(now.getMonth() / 3) + 1}`;
-}
+/** Quarters to choose from: two years, the running one first. */
+const QUARTERS_SHOWN = 9;
 
 export function QuarterlyPublisher() {
   const { t } = useTranslation();
@@ -29,12 +30,11 @@ export function QuarterlyPublisher() {
   const unpublish = useUnpublishQuarterly();
   const deleteQuarterly = useDeleteQuarterly();
 
-  const [quarter, setQuarter] = useState(currentQuarter());
+  const [quarter, setQuarter] = useState(() => lastFinishedQuarter());
   const [notes, setNotes] = useState('');
   const [previewData, setPreviewData] = useState<{ received: number; spent: number } | null>(null);
 
   const runPreview = () => {
-    if (!/^\d{4}-Q[1-4]$/.test(quarter)) return;
     setPreviewData(null);
     preview.mutate(quarter, { onSuccess: (d) => setPreviewData(d) });
   };
@@ -44,7 +44,10 @@ export function QuarterlyPublisher() {
   const askToPublish = (q: string) =>
     askAdmin({
       title: `Publish ${q}?`,
-      message: 'Its received and spent figures become visible on the public sadaqah page.',
+      message: quarterHasEnded(q)
+        ? 'Its received and spent figures become visible on the public sadaqah page.'
+        : 'This quarter has not ended yet, so its figures will still change. They become visible on the public sadaqah page.',
+      danger: !quarterHasEnded(q),
       confirmLabel: 'Publish',
     });
 
@@ -154,21 +157,28 @@ export function QuarterlyPublisher() {
           <p className="text-white/70 text-xs font-bold">
             {t('adminSadaqah.previewPublish', 'Preview & publish a quarter')}
           </p>
-          <input
+          <select
             value={quarter}
             onChange={(e) => {
               setQuarter(e.target.value);
               setPreviewData(null);
             }}
-            placeholder="2026-Q3"
-            aria-label="2026-Q3"
+            aria-label="Quarter"
             className={`${ADMIN_INPUT_SM} w-full`}
-          />
-          <button
-            onClick={runPreview}
-            disabled={!/^\d{4}-Q[1-4]$/.test(quarter) || preview.isPending}
-            className={BTN_SMALL}
           >
+            {recentQuarters(QUARTERS_SHOWN).map((q) => (
+              <option key={q} value={q}>
+                {q}, {quarterMonths(q)}
+                {!quarterHasEnded(q) && ' (not ended)'}
+              </option>
+            ))}
+          </select>
+          {!quarterHasEnded(quarter) && (
+            <p className="text-xs text-brand-gold">
+              This quarter has not ended yet: its figures will still change.
+            </p>
+          )}
+          <button onClick={runPreview} disabled={preview.isPending} className={BTN_SMALL}>
             {preview.isPending ? '…' : t('adminSadaqah.calculate', 'Calculate')}
           </button>
 

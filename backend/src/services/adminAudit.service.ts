@@ -75,7 +75,7 @@ const AUDIT_AREAS = {
   zikr: ['zikrRequest', 'library'],
   users: ['user'],
   accounts: ['account'],
-  messages: ['feedback', 'mailbox', 'email'],
+  messages: ['feedback', 'mailbox', 'email', 'replyTemplate'],
   broadcast: ['announcement', 'moonSighting'],
   references: ['reference'],
 } as const;
@@ -85,8 +85,19 @@ export type AuditArea = keyof typeof AUDIT_AREAS;
 export const isAuditArea = (v: unknown): v is AuditArea =>
   typeof v === 'string' && Object.hasOwn(AUDIT_AREAS, v);
 
+export interface AuditLogFilter {
+  actorEmail?: string;
+  area?: AuditArea;
+  /** One exact action, e.g. "donation.verify". */
+  action?: string;
+  /** At or after this moment. */
+  from?: Date;
+  /** Before this moment. */
+  before?: Date;
+}
+
 export const listAuditLog = async (
-  filter: { actorEmail?: string; area?: AuditArea },
+  filter: AuditLogFilter,
   page: number,
   limit: number
 ): Promise<AuditLogListResult> => {
@@ -96,6 +107,13 @@ export const listAuditLog = async (
     query.actorEmail = { $regex: escapeRegex(filter.actorEmail.toLowerCase()) };
   // Built only from the fixed AUDIT_AREAS list, never from request text.
   if (filter.area) query.action = { $regex: `^(${AUDIT_AREAS[filter.area].join('|')})\\.` };
+  if (filter.action) query.action = { $eq: filter.action };
+  if (filter.from || filter.before) {
+    query.createdAt = {
+      ...(filter.from && { $gte: filter.from }),
+      ...(filter.before && { $lt: filter.before }),
+    };
+  }
   const [entries, total] = await Promise.all([
     AdminAuditLog.find(query)
       .sort({ createdAt: -1 })

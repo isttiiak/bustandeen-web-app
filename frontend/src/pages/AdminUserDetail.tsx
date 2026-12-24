@@ -6,6 +6,7 @@ import AnimatedBackground from '../components/AnimatedBackground.js';
 import { ArrowLeftIcon, UserCircleIcon } from '@heroicons/react/24/outline';
 import Seo from '../components/Seo.js';
 import { DeleteUserDialog } from '../components/admin/DeleteUserDialog.js';
+import { EmailPreview } from '../components/admin/EmailPreview.js';
 import { UserEmailHistory } from '../components/admin/UserEmailHistory.js';
 import { useAdminDraft } from '../store/useAdminDraftStore.js';
 import {
@@ -289,7 +290,7 @@ export default function AdminUserDetail() {
                       rows={9}
                       className={`${ADMIN_INPUT_SM} w-full font-mono`}
                     />
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <button
                         onClick={confirmSendWelcome}
                         disabled={sendWelcome.isPending}
@@ -302,6 +303,11 @@ export default function AdminUserDetail() {
                       <button onClick={() => setWelcomeForm(null)} className={BTN_SECONDARY}>
                         {t('adminZikr.cancel', 'Cancel')}
                       </button>
+                      <EmailPreview
+                        kind="founder"
+                        subject={welcomeForm.subject}
+                        body={welcomeForm.body}
+                      />
                     </div>
                   </div>
                 )}
@@ -377,7 +383,7 @@ export default function AdminUserDetail() {
                       rows={7}
                       className={`${ADMIN_INPUT_SM} w-full font-mono`}
                     />
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <button
                         onClick={confirmSendReengagement}
                         disabled={sendReengagement.isPending}
@@ -390,6 +396,11 @@ export default function AdminUserDetail() {
                       <button onClick={() => setReengagementForm(null)} className={BTN_SECONDARY}>
                         {t('adminZikr.cancel', 'Cancel')}
                       </button>
+                      <EmailPreview
+                        kind="reengagement"
+                        subject={reengagementForm.subject}
+                        body={reengagementForm.body}
+                      />
                     </div>
                   </div>
                 )}
@@ -434,7 +445,7 @@ export default function AdminUserDetail() {
                       rows={9}
                       className={`${ADMIN_INPUT_SM} w-full font-mono`}
                     />
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <button
                         onClick={confirmSendCustomEmail}
                         disabled={sendCustomEmail.isPending}
@@ -447,6 +458,11 @@ export default function AdminUserDetail() {
                       <button onClick={() => setCustomEmailForm(null)} className={BTN_SECONDARY}>
                         {t('adminZikr.cancel', 'Cancel')}
                       </button>
+                      <EmailPreview
+                        kind="founder"
+                        subject={customEmailForm.subject}
+                        body={customEmailForm.body}
+                      />
                     </div>
                   </div>
                 )}

@@ -1,6 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { CARD } from '../../bustanStyles.js';
-import { ADMIN_INPUT_SM } from '../adminParts.js';
+import { ADMIN_INPUT_SM, BTN_SMALL } from '../adminParts.js';
+import { OneEntryNote } from '../OneEntryNote.js';
+import { useAdminDraft } from '../../../store/useAdminDraftStore.js';
+import { useDebouncedValue } from '../../../hooks/useDebouncedValue.js';
+import { focusField } from '../../../utils/focusField.js';
 import { AdminTable } from '../AdminTable.js';
 import { useListFilters } from '../../../hooks/useListFilters.js';
 import { askAdmin } from '../../../store/useAdminConfirmStore.js';
@@ -15,11 +19,15 @@ import {
 } from '../../../hooks/useAdminSadaqah.js';
 import type { Donation, DonationStatus } from '../../../types/api.js';
 import { PendingCard } from './PendingCard.js';
-import { donorLabel } from './adminSadaqahUtils.js';
+import { donorLabel, pendingCardId } from './adminSadaqahUtils.js';
 import { QueryState } from '../QueryState.js';
 import { AdminPager } from '../AdminPager.js';
 
-const FILTERS = { status: ['all', 'pending', 'verified', 'rejected'] } as const;
+const FILTERS = {
+  status: ['all', 'pending', 'verified', 'rejected'],
+  // One donation, from a link in the audit log.
+  id: /^[a-f0-9]{24}$/,
+} as const;
 
 function isThisMonth(iso: string | null): boolean {
   if (!iso) return false;
@@ -34,11 +42,18 @@ export function SubmissionsTab({ isServant }: { isServant: boolean }) {
   const stats = statsQuery.data;
   const pendingQuery = usePendingDonations();
   const pending = pendingQuery.data;
-  const recentQuery = useAllDonations('verified', 1, 100);
+  const recentQuery = useAllDonations({ status: 'verified' }, 1, 100);
 
   const { filters, page, setFilters, setPage } = useListFilters(FILTERS);
   const filterStatus = filters.status;
-  const allQuery = useAllDonations(filterStatus === 'all' ? undefined : filterStatus, page);
+  const { id } = filters;
+  // Names, addresses and phone numbers, so what is typed stays in memory.
+  const [search, setSearch] = useAdminDraft('donation-search', '');
+  const settled = useDebouncedValue(search.trim());
+  const allQuery = useAllDonations(
+    id ? { id } : { ...(filterStatus === 'all' ? {} : { status: filterStatus }), search: settled },
+    page
+  );
   const allResult = allQuery.data;
   const deleteDonation = useDeleteDonation();
   const reopenDonation = useReopenDonation();
@@ -70,17 +85,17 @@ export function SubmissionsTab({ isServant }: { isServant: boolean }) {
     <div className="space-y-6">
       <div className="grid grid-cols-3 gap-3">
         <div className={`${CARD} p-4 text-center`}>
-          <p className="text-white text-2xl font-bold">{pending?.length ?? '-'}</p>
+          <p className="text-white text-lg sm:text-2xl font-bold">{pending?.length ?? '-'}</p>
           <p className="text-white/70 text-xs mt-1">{t('adminSadaqah.statPending', 'Pending')}</p>
         </div>
         <div className={`${CARD} p-4 text-center`}>
-          <p className="text-white text-2xl font-bold">{verifiedThisMonth ?? '-'}</p>
+          <p className="text-white text-lg sm:text-2xl font-bold">{verifiedThisMonth ?? '-'}</p>
           <p className="text-white/70 text-xs mt-1">
             {t('adminSadaqah.statThisMonth', 'Verified this month')}
           </p>
         </div>
         <div className={`${CARD} p-4 text-center`}>
-          <p className="text-white text-2xl font-bold">
+          <p className="text-white text-lg sm:text-2xl font-bold">
             {stats?.totalVerifiedAmount.toLocaleString() ?? '-'}
           </p>
           <p className="text-white/70 text-xs mt-1">
@@ -114,24 +129,46 @@ export function SubmissionsTab({ isServant }: { isServant: boolean }) {
       </section>
 
       <section className="space-y-3">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-white font-bold text-sm uppercase tracking-widest text-white/70">
             {t('adminSadaqah.allSubmissions', 'All submissions')}
           </h2>
-          <select
-            value={filterStatus}
-            aria-label="Filter by status"
-            onChange={(e) => {
-              setFilters({ status: e.target.value as DonationStatus | 'all' });
-            }}
-            className={ADMIN_INPUT_SM}
-          >
-            <option value="all">{t('adminSadaqah.filterAll', 'All')}</option>
-            <option value="pending">{t('adminSadaqah.statusPending', 'Pending')}</option>
-            <option value="verified">{t('adminSadaqah.statusVerified', 'Verified')}</option>
-            <option value="rejected">{t('adminSadaqah.statusRejected', 'Rejected')}</option>
-          </select>
+          {id ? (
+            <OneEntryNote what="donation" onShowAll={() => setFilters({ id: '' })} />
+          ) : (
+            <div className="flex flex-wrap gap-2">
+              <input
+                type="search"
+                value={search}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  if (page > 1) setPage(1);
+                }}
+                placeholder="Trx ID, name, email or phone…"
+                aria-label="Search the submissions"
+                className={`${ADMIN_INPUT_SM} w-64 max-w-full`}
+              />
+              <select
+                value={filterStatus}
+                aria-label="Filter by status"
+                onChange={(e) => {
+                  setFilters({ status: e.target.value as DonationStatus | 'all' });
+                }}
+                className={ADMIN_INPUT_SM}
+              >
+                <option value="all">{t('adminSadaqah.filterAll', 'All')}</option>
+                <option value="pending">{t('adminSadaqah.statusPending', 'Pending')}</option>
+                <option value="verified">{t('adminSadaqah.statusVerified', 'Verified')}</option>
+                <option value="rejected">{t('adminSadaqah.statusRejected', 'Rejected')}</option>
+              </select>
+            </div>
+          )}
         </div>
+        <p role="status" className="text-xs text-white/70">
+          {allQuery.isPlaceholderData
+            ? 'Searching…'
+            : allResult && `${allResult.total} submission${allResult.total === 1 ? '' : 's'}`}
+        </p>
 
         <div className={`${CARD} overflow-hidden`}>
           <AdminTable
@@ -171,6 +208,14 @@ export function SubmissionsTab({ isServant }: { isServant: boolean }) {
                 </td>
                 <td data-label="Status" className="px-3 py-2">
                   <DonationStatusBadge status={d.status} />
+                  {pending?.some((p) => p._id === d._id) && (
+                    <button
+                      onClick={() => focusField(document.getElementById(pendingCardId(d._id)))}
+                      className={`${BTN_SMALL} ml-2`}
+                    >
+                      Review
+                    </button>
+                  )}
                 </td>
                 <td
                   data-label="Handled by"

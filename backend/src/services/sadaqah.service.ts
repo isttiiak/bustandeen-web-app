@@ -17,6 +17,7 @@ import {
   receiptFilename,
   verifyReceiptSignature,
 } from './sadaqahReceipt.service.js';
+import { wordsIn } from '../utils/adminSearch.js';
 import { httpError } from '../utils/httpError.js';
 
 export const STATS_ID = 'current';
@@ -151,14 +152,41 @@ export const getPublicStats = async (): Promise<{
 /** Bounded — manual verification within 24-48h keeps this queue small in
  *  practice, but a bound protects response size against a pathological backlog. */
 export const listPending = async (): Promise<IDonation[]> =>
-  Donation.find({ status: 'pending' }).sort({ createdAt: -1 }).limit(200);
+  Donation.find({ status: 'pending' }).sort({ createdAt: 1 }).limit(200);
+
+export interface DonationListFilter {
+  status?: 'pending' | 'verified' | 'rejected';
+  /** Transaction ID, email, phone or name. */
+  search?: string;
+  id?: string;
+}
+
+const DONATION_SEARCH_FIELDS = ['transactionId', 'email', 'phone', 'donorName', 'onBehalfOf'];
+
+/** A phone number as a bKash message may write it (+880 1712-345678): stored
+ *  as 01712345678. */
+const phoneDigits = (text: string): string | null => {
+  if (!/^[\d\s+()-]+$/.test(text)) return null;
+  const digits = text.replace(/\D/g, '').replace(/^88(?=0)/, '');
+  return digits.length >= 4 ? digits : null;
+};
+
+const donationSearch = (search: string): Record<string, unknown> => {
+  const phone = phoneDigits(search);
+  const words = wordsIn(search, DONATION_SEARCH_FIELDS);
+  return phone ? { $or: [words, { phone: { $regex: phone } }] } : words;
+};
 
 export const listAll = async (
-  status: 'pending' | 'verified' | 'rejected' | undefined,
+  { status, search, id }: DonationListFilter,
   page: number,
   limit: number
 ): Promise<{ donations: IDonation[]; total: number; page: number; limit: number }> => {
-  const filter = status ? { status } : {};
+  const filter = {
+    ...(status && { status }),
+    ...(id && { _id: { $eq: id } }),
+    ...(search && donationSearch(search)),
+  };
   const [donations, total] = await Promise.all([
     Donation.find(filter)
       .sort({ createdAt: -1 })

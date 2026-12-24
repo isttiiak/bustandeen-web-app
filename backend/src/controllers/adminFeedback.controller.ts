@@ -1,11 +1,14 @@
 import { Request, Response, NextFunction } from 'express';
 import * as feedbackService from '../services/feedback.service.js';
 import { FeedbackStatus } from '../models/FeedbackMessage.js';
+import { adminSearch, queryId } from '../utils/adminSearch.js';
 import { audit } from '../utils/audit.js';
 import { handleServiceError } from '../utils/httpError.js';
 
 const paramString = (v: string | string[] | undefined): string =>
   (Array.isArray(v) ? v[0] : v) ?? '';
+
+const STATUSES: FeedbackStatus[] = ['open', 'replied', 'archived'];
 
 export const listHandler = async (
   req: Request,
@@ -13,11 +16,17 @@ export const listHandler = async (
   next: NextFunction
 ): Promise<void> => {
   try {
-    const status = req.query.status as FeedbackStatus | undefined;
+    const status = STATUSES.find((s) => s === req.query.status);
+    const type = feedbackService.isFeedbackType(req.query.type) ? req.query.type : undefined;
     const page = Math.max(1, Number(req.query.page) || 1);
     const limit = Math.min(100, Math.max(1, Number(req.query.limit) || 25));
     const sort = req.query.sort === 'oldest' ? 'oldest' : 'newest';
-    const result = await feedbackService.listFeedback(status, page, limit, sort);
+    const result = await feedbackService.listFeedback(
+      { status, type, search: adminSearch(req), id: queryId(req.query.id) },
+      page,
+      limit,
+      sort
+    );
     res.json({ ok: true, ...result });
   } catch (err) {
     next(err);
@@ -49,6 +58,22 @@ export const markRepliedExternalHandler = async (
     const id = paramString(req.params.id);
     const message = await feedbackService.markRepliedExternally(id, req.admin!.email);
     await audit(req, 'feedback.markRepliedExternal', 'FeedbackMessage', id);
+    res.json({ ok: true, message });
+  } catch (err) {
+    handleServiceError(err, res, next);
+  }
+};
+
+export const noteHandler = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const { note } = req.body as { note: string };
+    const id = paramString(req.params.id);
+    const message = await feedbackService.setFeedbackNote(id, note);
+    await audit(req, note ? 'feedback.note' : 'feedback.noteRemoved', 'FeedbackMessage', id);
     res.json({ ok: true, message });
   } catch (err) {
     handleServiceError(err, res, next);

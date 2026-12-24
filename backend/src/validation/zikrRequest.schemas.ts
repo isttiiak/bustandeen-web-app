@@ -28,6 +28,7 @@ export const adminListZikrRequestsQuerySchema = z.object({
   query: z.object({
     status: z.enum(['pending', 'approved', 'rejected']).optional(),
     page: z.coerce.number().int().min(1).max(10_000).optional(),
+    id: z.string().max(24).optional(),
   }),
 });
 
@@ -82,6 +83,7 @@ export const updateLibraryItemSchema = z.object({
     sourceUrl: httpsUrl(500).optional(),
     grade: z.string().trim().max(200).optional(),
     virtue: z.string().trim().max(1000).optional(),
+    category: zikrCategorySchema.optional(),
   }),
 });
 

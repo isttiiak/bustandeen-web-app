@@ -32,7 +32,7 @@ export function AdminTable({
                 key={c.label ?? i}
                 className={`px-3 py-2 ${c.right ? 'text-right' : 'text-left'}`}
               >
-                {c.label}
+                {c.label ?? <span className="sr-only">Actions</span>}
               </th>
             ))}
           </tr>

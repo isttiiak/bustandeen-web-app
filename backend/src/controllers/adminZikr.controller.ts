@@ -2,6 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import * as zikrRequestService from '../services/zikrRequest.service.js';
 import { ZikrRequestStatus } from '../models/ZikrRequest.js';
 import { GlobalZikrCategory } from '../models/GlobalZikrLibraryItem.js';
+import { queryId } from '../utils/adminSearch.js';
 import { audit } from '../utils/audit.js';
 import { handleServiceError } from '../utils/httpError.js';
 
@@ -16,7 +17,12 @@ export const listHandler = async (
   try {
     const status = req.query.status as ZikrRequestStatus | undefined;
     const page = Math.max(1, Number(req.query.page) || 1);
-    const result = await zikrRequestService.listRequests(status, page);
+    const result = await zikrRequestService.listRequests(
+      status,
+      page,
+      undefined,
+      queryId(req.query.id)
+    );
     res.json({ ok: true, ...result });
   } catch (err) {
     next(err);

@@ -268,6 +268,8 @@ async function seedEverything(uid, email) {
     kind: 'feedback',
     userId: uid,
     adminNote: 'INTERNAL NOTE',
+    repliedBy: 'ansar@staff.dev',
+    replies: [{ body: 'our answer', sentAt: new Date(), sentBy: 'ansar@staff.dev' }],
   });
   await Donation.create({
     donorName: 'Backup A',
@@ -340,6 +342,9 @@ describe('Backup v3: export, wipe, import restores exactly', () => {
     expect(f.friends).toMatchObject({ visibility: 'streaks', secret: { zikr: true } });
     expect(f.records.friendCounts.friends).toBe(1);
     expect(f.records.messagesToUs).toHaveLength(1);
+    // Our answer is theirs to keep; which admin wrote it is not.
+    expect(f.records.messagesToUs[0].replies).toMatchObject([{ body: 'our answer' }]);
+    expect(JSON.stringify(f)).not.toContain('ansar@staff.dev');
     expect(f.records.sadaqahSubmissions[0].transactionId).toBe('BKPTX1');
   });
 

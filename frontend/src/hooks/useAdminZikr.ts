@@ -10,12 +10,12 @@ export interface AdminZikrRequestPage {
 }
 
 /** Newest first, 50 per page (the server's page size). */
-export function useAdminZikrRequests(status?: ZikrRequestStatus, page = 1) {
+export function useAdminZikrRequests(status?: ZikrRequestStatus, page = 1, id = '') {
   return useQuery<AdminZikrRequestPage>({
-    queryKey: ['admin', 'zikr-requests', status ?? 'all', page],
+    queryKey: ['admin', 'zikr-requests', status ?? 'all', page, id],
     queryFn: async () => {
       const res = await api.get<AdminZikrRequestPage>('/api/admin/zikr-requests', {
-        params: { status, page },
+        params: { status, page, id: id || undefined },
       });
       return res.data;
     },
@@ -152,6 +152,7 @@ export interface LibraryItemEditInput {
   sourceUrl?: string;
   grade?: string;
   virtue?: string;
+  category?: GlobalZikrCategory;
 }
 
 /** Servant-only — full-field edit of an already-published library item. */

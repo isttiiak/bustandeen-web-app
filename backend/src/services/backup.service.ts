@@ -275,8 +275,10 @@ export async function exportBackup(uid: string): Promise<PlainDoc> {
         : null,
       zikrLibraryRequests: cleanAll(zikrRequests),
       messagesToUs: cleanAll(feedback).map((f) => {
-        const { adminNote, ipAddress, ...rest } = f;
-        return rest;
+        // Our answers are theirs to keep; which admin wrote them is not.
+        const { adminNote, ipAddress, repliedBy, replies, ...rest } = f;
+        const ours = (replies ?? []) as { body: string; sentAt: Date }[];
+        return { ...rest, replies: ours.map(({ body, sentAt }) => ({ body, sentAt })) };
       }),
       sadaqahSubmissions: cleanAll(donations).map((d) => {
         // The reviewer's notes and the mail-threading id stay internal.

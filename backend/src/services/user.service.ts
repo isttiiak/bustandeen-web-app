@@ -264,7 +264,17 @@ export async function purgeAccountData(uid: string): Promise<void> {
     // Admin records that are kept, unlinked from the person.
     FeedbackMessage.updateMany(
       { userId: uid },
-      { $set: { userId: null, name: DELETED_ACCOUNT_NAME, email: '', ipAddress: null } }
+      {
+        $set: {
+          userId: null,
+          name: DELETED_ACCOUNT_NAME,
+          email: '',
+          ipAddress: null,
+          // The team's own words about the person, and answers that name them.
+          adminNote: null,
+          replies: [],
+        },
+      }
     ),
     ZikrRequest.updateMany(
       { userId: uid },

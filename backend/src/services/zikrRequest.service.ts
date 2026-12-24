@@ -119,9 +119,10 @@ const ZIKR_REQUESTS_PAGE_SIZE = 50;
 export const listRequests = async (
   status: ZikrRequestStatus | undefined,
   page = 1,
-  limit = ZIKR_REQUESTS_PAGE_SIZE
+  limit = ZIKR_REQUESTS_PAGE_SIZE,
+  id?: string
 ): Promise<{ requests: IZikrRequest[]; total: number; page: number; limit: number }> => {
-  const filter = status ? { status } : {};
+  const filter = { ...(status && { status }), ...(id && { _id: { $eq: id } }) };
   const [requests, total] = await Promise.all([
     ZikrRequest.find(filter)
       .sort({ createdAt: -1 })
@@ -371,6 +372,7 @@ export interface LibraryItemEditInput {
   sourceUrl?: string;
   grade?: string;
   virtue?: string;
+  category?: GlobalZikrCategory;
 }
 
 /** Servant-only full-field edit — fixing a typo in a translation, correcting

@@ -14,7 +14,7 @@ import {
 import { REENGAGEMENT_SUBJECT, reengagementDraft, toSimpleHtml } from './userEmail.templates.js';
 import { withUnsubscribe } from './emailUpdates.service.js';
 import { httpError } from '../utils/httpError.js';
-import { escapeRegex } from '../utils/escapeRegex.js';
+import { wordsIn } from '../utils/adminSearch.js';
 
 // Welcome email became fully manual/admin-triggered on this date (see
 // auth.controller.ts — no more auto-send on first sign-in). The bulk
@@ -81,21 +81,9 @@ export interface UserListFilter {
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const SEARCH_FIELDS = ['email', 'displayName', 'firstName', 'lastName'];
-const SEARCH_WORDS_MAX = 5;
 
-/** Every word must be somewhere in the email or the names, in any order. */
 const searchFilter = (search: string): Record<string, unknown> => ({
-  $or: [
-    { uid: { $eq: search } },
-    {
-      $and: search
-        .split(/\s+/)
-        .slice(0, SEARCH_WORDS_MAX)
-        .map((word) => ({
-          $or: SEARCH_FIELDS.map((f) => ({ [f]: { $regex: escapeRegex(word), $options: 'i' } })),
-        })),
-    },
-  ],
+  $or: [{ uid: { $eq: search } }, wordsIn(search, SEARCH_FIELDS)],
 });
 
 const userListQuery = async (filter: UserListFilter): Promise<Record<string, unknown>> => {

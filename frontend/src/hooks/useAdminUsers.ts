@@ -1,5 +1,6 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import api from '../lib/api.js';
+import { searchHeader } from '../utils/adminSearch.js';
 
 interface AdminUserListItem {
   uid: string;
@@ -47,12 +48,14 @@ interface UserListQuery {
  *  across everyone, not only the page on screen. The old rows stay while the
  *  next ones load. */
 export function useAdminUserList(list: UserListQuery, page: number, limit = 25) {
-  const params = Object.fromEntries(Object.entries(list).filter(([, v]) => v));
+  const { search, ...filters } = list;
+  const params = Object.fromEntries(Object.entries(filters).filter(([, v]) => v));
   return useQuery<AdminUserListResult>({
-    queryKey: ['admin', 'users', 'list', params, page, limit],
+    queryKey: ['admin', 'users', 'list', search, params, page, limit],
     queryFn: async () => {
       const res = await api.get<AdminUserListResult>('/api/admin/users', {
         params: { ...params, page, limit },
+        headers: searchHeader(search),
       });
       return res.data;
     },

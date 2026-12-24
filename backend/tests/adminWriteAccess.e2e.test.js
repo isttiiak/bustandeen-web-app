@@ -24,6 +24,8 @@ const MOUNTS = {
   adminUsers: '/users',
   adminZikr: '/zikr-requests',
   composeEmail: '/compose-email',
+  emailPreview: '/email-preview',
+  replyTemplate: '/reply-templates',
   updateEmail: '/update-emails',
 };
 
@@ -37,8 +39,10 @@ const WRITES = [
   ['POST /accounts/:id/password-reset', 'servant', RECENT],
   ['POST /accounts/:id/mfa-reset', 'servant', RECENT],
   ['POST /announcements', 'general'],
+  ['PATCH /announcements/:id', 'general'],
   ['PATCH /announcements/:id/deactivate', 'general'],
   ['POST /feedback/:id/reply', 'general'],
+  ['PATCH /feedback/:id/note', 'general'],
   ['PATCH /feedback/:id/archive', 'general'],
   ['PATCH /feedback/:id/mark-replied-external', 'general'],
   ['DELETE /feedback/:id', 'servant', RECENT],
@@ -75,6 +79,12 @@ const WRITES = [
   ['DELETE /zikr-requests/library/:id', 'servant', RECENT],
   ['PATCH /zikr-requests/library/:id/category', 'servant'],
   ['POST /compose-email/send', 'servant'],
+  // The text alone, or an email to the admin's own address.
+  ['POST /email-preview', 'general'],
+  ['POST /email-preview/test', 'general'],
+  ['POST /reply-templates', 'general'],
+  ['PUT /reply-templates/:id', 'general'],
+  ['DELETE /reply-templates/:id', 'servant'],
   ['POST /update-emails', 'general', RECENT],
   ['POST /update-emails/:id/continue', 'general'],
   ['POST /update-emails/:id/retry-failed', 'general'],

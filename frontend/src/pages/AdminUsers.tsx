@@ -10,6 +10,7 @@ import {
   OPTION_CHIP,
 } from '../components/admin/adminParts.js';
 import { OPTION_OFF, OPTION_ON } from '../components/bustanStyles.js';
+import { Choice, FILTER_LABEL } from '../components/admin/Choice.js';
 import { AdminTable } from '../components/admin/AdminTable.js';
 import { useAdminUserCountries, useAdminUserList } from '../hooks/useAdminUsers.js';
 import { useDebouncedValue } from '../hooks/useDebouncedValue.js';
@@ -22,8 +23,6 @@ import { AdminPager } from '../components/admin/AdminPager.js';
 const DAY_MS = 24 * 60 * 60 * 1000;
 const daysAgo = (iso: string): number =>
   Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / DAY_MS));
-
-type Option = readonly [value: string, label: string];
 
 const SORTS = [
   ['newest', 'Recently joined'],
@@ -61,37 +60,6 @@ const FILTERS = {
 const COLUMNS = ['Email', 'Name', 'Location', 'Joined', 'Last active', 'Welcomed'].map((label) => ({
   label,
 }));
-const FILTER_LABEL = 'block min-w-0 space-y-1 text-xs text-white/70';
-
-function Choice<const O extends readonly Option[]>({
-  label,
-  value,
-  options,
-  onChange,
-}: {
-  label: string;
-  value: string;
-  options: O;
-  onChange: (value: O[number][0]) => void;
-}) {
-  return (
-    <label className={FILTER_LABEL}>
-      {label}
-      <select
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className={`${ADMIN_INPUT_SM} w-full`}
-      >
-        {options.map(([v, text]) => (
-          <option key={v} value={v}>
-            {text}
-          </option>
-        ))}
-      </select>
-    </label>
-  );
-}
-
 export default function AdminUsers() {
   const { t } = useTranslation();
   const navigate = useNavigate();

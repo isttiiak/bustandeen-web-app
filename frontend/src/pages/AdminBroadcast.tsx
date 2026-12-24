@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MegaphoneIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import { MegaphoneIcon } from '@heroicons/react/24/outline';
 import AnimatedBackground from '../components/AnimatedBackground.js';
 import { BTN_PRIMARY, CARD, OPTION_OFF, OPTION_ON } from '../components/bustanStyles.js';
 import {
@@ -16,14 +16,25 @@ import {
   useAdminAnnouncements,
   useCreateAnnouncement,
   useDeactivateAnnouncement,
+  useUpdateAnnouncement,
 } from '../hooks/useAdminAnnouncements.js';
 import { askAdmin } from '../store/useAdminConfirmStore.js';
 import { useAdminDraft } from '../store/useAdminDraftStore.js';
 import { focusField } from '../utils/focusField.js';
+import { BannerPreview } from '../components/admin/BannerPreview.js';
 import { FieldError } from '../components/admin/FieldError.js';
 import { QueryState } from '../components/admin/QueryState.js';
 
 const EMPTY_BANNER = { title: '', body: '' };
+/** As the server has them (announcement.schemas.ts). */
+const TITLE_MAX = 200;
+const BODY_MAX = 2000;
+
+/** A saved date as the browser's local date and time field wants it. */
+const localInput = (iso: string): string => {
+  const at = new Date(iso);
+  return new Date(at.getTime() - at.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
+};
 
 /** Visitors see it: switched on, and its end has not passed. */
 const isLive = (a: AdminAnnouncement) =>
@@ -34,6 +45,7 @@ export default function AdminBroadcast() {
   const historyQuery = useAdminAnnouncements();
   const announcements = historyQuery.data;
   const create = useCreateAnnouncement();
+  const update = useUpdateAnnouncement();
   const deactivate = useDeactivateAnnouncement();
   const [form, setForm] = useAdminDraft('banner', EMPTY_BANNER);
   const [tab, setTab] = useState<'banner' | 'email'>('banner');
@@ -43,14 +55,37 @@ export default function AdminBroadcast() {
   const [ends, setEnds] = useAdminDraft('banner-ends', '');
   const [endsPast, setEndsPast] = useState(false);
   const [reopened, setReopened] = useState(false);
+  /** The live banner being corrected; null while a new one is written. */
+  const [editing, setEditing] = useAdminDraft<string | null>('banner-editing', null);
+
+  const clearForm = () => {
+    setForm(EMPTY_BANNER);
+    setEnds('');
+    setEndsPast(false);
+    setReopened(false);
+    setEditing(null);
+  };
+  const showForm = () => {
+    titleRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    titleRef.current?.focus();
+  };
+
+  const edit = (a: AdminAnnouncement) => {
+    setForm({ title: a.title, body: a.body });
+    setEnds(a.expiresAt ? localInput(a.expiresAt) : '');
+    setEndsPast(false);
+    setReopened(false);
+    setEditing(a._id);
+    showForm();
+  };
 
   // "Reopen as new": copy an earlier banner into the form so it can be edited and published again.
   // The old row stays as it is; publishing creates a new banner and switches the active one off.
   const reopen = (a: AdminAnnouncement) => {
     setForm({ title: a.title, body: a.body });
+    setEditing(null);
     setReopened(true);
-    titleRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    titleRef.current?.focus();
+    showForm();
   };
 
   const stop = async (a: AdminAnnouncement) => {
@@ -70,20 +105,13 @@ export default function AdminBroadcast() {
       focusField(endsRef.current);
       return;
     }
-    create.mutate(
-      {
-        title: form.title.trim(),
-        body: form.body.trim(),
-        ...(ends ? { expiresAt: new Date(ends).toISOString() } : {}),
-      },
-      {
-        onSuccess: () => {
-          setForm(EMPTY_BANNER);
-          setEnds('');
-          setReopened(false);
-        },
-      }
-    );
+    const text = { title: form.title.trim(), body: form.body.trim() };
+    const expiresAt = ends ? new Date(ends).toISOString() : null;
+    if (editing) {
+      update.mutate({ id: editing, ...text, expiresAt }, { onSuccess: clearForm });
+    } else {
+      create.mutate({ ...text, ...(expiresAt ? { expiresAt } : {}) }, { onSuccess: clearForm });
+    }
   };
 
   return (
@@ -138,6 +166,12 @@ export default function AdminBroadcast() {
             </div>
 
             <div className={`${CARD} p-4 space-y-3`}>
+              {editing && (
+                <p className="text-white/80 text-xs">
+                  You are correcting the banner that is on the site now. People who closed it will
+                  not see it again; for that, publish a new one.
+                </p>
+              )}
               {reopened && (
                 <p className="text-white/80 text-xs">
                   {t(
@@ -152,8 +186,13 @@ export default function AdminBroadcast() {
                 onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
                 placeholder={t('adminBroadcast.titlePlaceholder', 'e.g. Ramadan hours changed')}
                 aria-label={t('adminBroadcast.titleLabel', 'Banner title')}
+                maxLength={TITLE_MAX}
+                aria-describedby="banner-title-count"
                 className={`${ADMIN_INPUT_SM} w-full`}
               />
+              <p id="banner-title-count" className="!mt-1 text-xs text-white/70 text-right">
+                {form.title.length} of {TITLE_MAX}
+              </p>
               <textarea
                 value={form.body}
                 onChange={(e) => setForm((f) => ({ ...f, body: e.target.value }))}
@@ -163,8 +202,13 @@ export default function AdminBroadcast() {
                   'adminBroadcast.bodyPlaceholder',
                   'Details shown next to the title…'
                 )}
+                maxLength={BODY_MAX}
+                aria-describedby="banner-body-count"
                 className={`${ADMIN_INPUT_SM} w-full`}
               />
+              <p id="banner-body-count" className="!mt-1 text-xs text-white/70 text-right">
+                {form.body.length} of {BODY_MAX}
+              </p>
 
               <div>
                 <label htmlFor="banner-ends" className="block text-white/80 text-xs mb-1">
@@ -189,31 +233,33 @@ export default function AdminBroadcast() {
               </div>
 
               {(form.title.trim() || form.body.trim()) && (
-                <div>
-                  <p className="text-white/70 text-[10px] uppercase tracking-wide font-bold mb-1.5">
-                    {t(
-                      'adminBroadcast.previewLabel',
-                      'Live preview: how it appears on the public site'
-                    )}
-                  </p>
-                  <div className="flex items-center justify-center gap-3 px-4 py-2 bg-brand-emerald/15 border border-brand-emerald/20 rounded-control text-sm">
-                    <span className="text-white/90 font-semibold truncate">
-                      {form.title.trim() ||
-                        t('adminBroadcast.titlePlaceholder', 'e.g. Ramadan hours changed')}
-                    </span>
-                    <span className="text-white/70 truncate">{form.body.trim()}</span>
-                    <XMarkIcon className="w-4 h-4 text-white/70 shrink-0" />
-                  </div>
-                </div>
+                <BannerPreview
+                  title={
+                    form.title.trim() ||
+                    t('adminBroadcast.titlePlaceholder', 'e.g. Ramadan hours changed')
+                  }
+                  body={form.body.trim()}
+                />
               )}
 
               <button
                 onClick={publish}
-                disabled={!form.title.trim() || !form.body.trim() || create.isPending}
+                disabled={
+                  !form.title.trim() || !form.body.trim() || create.isPending || update.isPending
+                }
                 className={BTN_PRIMARY}
               >
-                {create.isPending ? '…' : t('adminBroadcast.publish', 'Publish')}
+                {create.isPending || update.isPending
+                  ? '…'
+                  : editing
+                    ? 'Save the correction'
+                    : t('adminBroadcast.publish', 'Publish')}
               </button>
+              {editing && (
+                <button onClick={clearForm} className={`${BTN_SMALL} ml-2`}>
+                  Cancel
+                </button>
+              )}
             </div>
 
             <section className="space-y-3">
@@ -249,10 +295,15 @@ export default function AdminBroadcast() {
                         {a.expiresAt && `, ends ${new Date(a.expiresAt).toLocaleString()}`}
                       </p>
                     </div>
-                    <div className="flex gap-2 shrink-0">
+                    <div className="flex flex-wrap justify-end gap-2 shrink-0 max-w-[50%]">
                       <button onClick={() => reopen(a)} className={BTN_SMALL}>
                         {t('adminBroadcast.reopen', 'Reopen as new')}
                       </button>
+                      {isLive(a) && (
+                        <button onClick={() => edit(a)} className={BTN_SMALL}>
+                          Edit
+                        </button>
+                      )}
                       {isLive(a) && (
                         <button onClick={() => stop(a)} className={BTN_SMALL}>
                           {t('adminBroadcast.deactivate', 'Deactivate')}

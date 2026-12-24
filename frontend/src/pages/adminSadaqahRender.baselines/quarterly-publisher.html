@@ -31,7 +31,17 @@
 </div>
 <div class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4 space-y-2 h-fit">
 <p class="text-white/70 text-xs font-bold">Preview &amp; publish a quarter</p>
-<input placeholder="2026-Q3" aria-label="2026-Q3" class="px-3 py-2 rounded-control bg-brand-surface border border-brand-border text-white text-sm placeholder:text-white/70 focus:outline-none focus:border-brand-emerald focus:ring-2 focus:ring-brand-emerald/30 transition-colors w-full" value="2026-Q4"/>
+<select aria-label="Quarter" class="px-3 py-2 rounded-control bg-brand-surface border border-brand-border text-white text-sm placeholder:text-white/70 focus:outline-none focus:border-brand-emerald focus:ring-2 focus:ring-brand-emerald/30 transition-colors w-full">
+<option value="2026-Q4">2026-Q4<!-- -->, <!-- -->Oct to Dec 2026<!-- --> (not ended)</option>
+<option value="2026-Q3" selected="">2026-Q3<!-- -->, <!-- -->Jul to Sep 2026</option>
+<option value="2026-Q2">2026-Q2<!-- -->, <!-- -->Apr to Jun 2026</option>
+<option value="2026-Q1">2026-Q1<!-- -->, <!-- -->Jan to Mar 2026</option>
+<option value="2025-Q4">2025-Q4<!-- -->, <!-- -->Oct to Dec 2025</option>
+<option value="2025-Q3">2025-Q3<!-- -->, <!-- -->Jul to Sep 2025</option>
+<option value="2025-Q2">2025-Q2<!-- -->, <!-- -->Apr to Jun 2025</option>
+<option value="2025-Q1">2025-Q1<!-- -->, <!-- -->Jan to Mar 2025</option>
+<option value="2024-Q4">2024-Q4<!-- -->, <!-- -->Oct to Dec 2024</option>
+</select>
 <button class="inline-flex items-center justify-center gap-1.5 rounded-control px-3 py-1.5 text-xs font-bold text-white/80 hover:text-white bg-brand-surface border border-brand-border hover:border-brand-emerald/40 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Calculate</button>
 <input placeholder="Notes (e.g. server costs, qari recording)" aria-label="Notes (e.g. server costs, qari recording)" class="px-3 py-2 rounded-control bg-brand-surface border border-brand-border text-white text-sm placeholder:text-white/70 focus:outline-none focus:border-brand-emerald focus:ring-2 focus:ring-brand-emerald/30 transition-colors w-full" value=""/>
 <button disabled="" class="btn-solid inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-on-color bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 transition disabled:opacity-50 disabled:cursor-not-allowed">Publish</button>

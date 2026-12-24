@@ -33,6 +33,24 @@ export function useCreateAnnouncement() {
   });
 }
 
+/** Corrects the banner on the site. `expiresAt: null` means it has no end. */
+export function useUpdateAnnouncement() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    meta: { success: 'Banner corrected.' },
+    mutationFn: ({
+      id,
+      ...change
+    }: {
+      id: string;
+      title: string;
+      body: string;
+      expiresAt: string | null;
+    }) => api.patch(`/api/admin/announcements/${id}`, change),
+    onSuccess: () => void queryClient.invalidateQueries({ queryKey: KEY }),
+  });
+}
+
 export function useDeactivateAnnouncement() {
   const queryClient = useQueryClient();
   return useMutation({

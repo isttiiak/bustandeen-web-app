@@ -6,7 +6,7 @@ import {
   requireServant,
 } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
-import { replyFeedbackSchema } from '../validation/feedback.schemas.js';
+import { feedbackNoteSchema, replyFeedbackSchema } from '../validation/feedback.schemas.js';
 import * as adminFeedbackController from '../controllers/adminFeedback.controller.js';
 
 const router = Router();
@@ -17,6 +17,7 @@ router.use(requireAdminAuth, requireDomain('general'));
 
 router.get('/', adminFeedbackController.listHandler);
 router.post('/:id/reply', validate(replyFeedbackSchema), adminFeedbackController.replyHandler);
+router.patch('/:id/note', validate(feedbackNoteSchema), adminFeedbackController.noteHandler);
 router.patch('/:id/archive', adminFeedbackController.archiveHandler);
 router.patch('/:id/mark-replied-external', adminFeedbackController.markRepliedExternalHandler);
 

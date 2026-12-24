@@ -43,6 +43,30 @@ export const createHandler = async (
   }
 };
 
+export const updateHandler = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const { title, body, expiresAt } = req.body as {
+      title: string;
+      body: string;
+      expiresAt: Date | null;
+    };
+    const id = paramString(req.params.id);
+    const announcement = await announcementService.updateAnnouncement(id, {
+      title,
+      body,
+      expiresAt,
+    });
+    await audit(req, 'announcement.update', 'Announcement', id, { title });
+    res.json({ ok: true, announcement });
+  } catch (err) {
+    handleServiceError(err, res, next);
+  }
+};
+
 export const deactivateHandler = async (
   req: Request,
   res: Response,

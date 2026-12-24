@@ -76,7 +76,7 @@ describe('admin library edit cannot set fields outside the schema', () => {
     if (mongo) await mongo.stop();
   });
 
-  test('PATCH /library/:id applies the named fields and ignores addedBy, requestId and category', async () => {
+  test('PATCH /library/:id applies the named fields and ignores addedBy and requestId', async () => {
     const item = await GlobalZikrLibraryItem.create({
       name: 'Original',
       arabic: 'سُبْحَانَ اللَّهِ',
@@ -100,7 +100,7 @@ describe('admin library edit cannot set fields outside the schema', () => {
     const stored = await GlobalZikrLibraryItem.findById(item._id).lean();
     expect(stored.name).toBe('Edited');
     expect(stored.addedBy).toBe('first-admin@test.dev'); // before the fix: attacker@test.dev
-    expect(stored.category).toBe('tasbih'); // before the fix: asma
+    expect(stored.category).toBe('asma'); // a field of the form since v5.216.0
     expect(stored.requestId).toBeUndefined();
   });
 });

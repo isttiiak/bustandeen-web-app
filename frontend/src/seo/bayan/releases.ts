@@ -21,6 +21,28 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.216.0',
+    date: '2026-12-25',
+    text: {
+      en: {
+        title: 'Clearer answers when you write to us',
+        added: [
+          'When you write to us, our team now sees what we already answered, so you do not have to explain it twice.',
+          'The backup of your data now also has our answers to your messages.',
+          'Announcements at the top of the page are easier to read, and we can correct a mistake in one right away.',
+        ],
+      },
+      bn: {
+        title: 'আমাদের লিখলে উত্তর এখন আরও গোছানো',
+        added: [
+          'আপনি আমাদের লিখলে আমাদের দল এখন আগের উত্তরগুলোও দেখতে পায়, তাই একই কথা দুবার বুঝিয়ে বলতে হয় না।',
+          'আপনার তথ্যের ব্যাকআপে এখন আপনার বার্তার জবাবে আমাদের উত্তরও থাকে।',
+          'পেজের উপরের ঘোষণা এখন পড়তে আরও সহজ, আর তাতে কোনো ভুল থাকলে আমরা সঙ্গে সঙ্গে ঠিক করতে পারি।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.215.0',
     date: '2026-12-24',
     text: {

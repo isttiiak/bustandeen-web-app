@@ -1,5 +1,5 @@
 import type { ZikrEntry, ZikrEntryErrors } from '../../utils/zikrEntry.js';
-import { ADMIN_INPUT_SM } from './adminParts.js';
+import { ADMIN_INPUT_SM, ARABIC_FONT } from './adminParts.js';
 import { FieldError } from './FieldError.js';
 
 const FIELDS: {
@@ -55,7 +55,14 @@ export function ZikrEntryFields({
             {key === 'meaning' ? (
               <textarea rows={2} {...props} />
             ) : (
-              <input dir={key === 'arabic' ? 'rtl' : undefined} {...props} />
+              <input
+                {...props}
+                {...(key === 'arabic' && {
+                  dir: 'rtl',
+                  lang: 'ar',
+                  className: `${props.className} ${ARABIC_FONT}`,
+                })}
+              />
             )}
             <FieldError id={`${inputId}-error`}>{errors[key]}</FieldError>
           </div>

@@ -53,8 +53,71 @@ const ACTION_LABELS: Record<string, string> = {
   'account.mfaReset': "Reset an admin's authenticator",
   'account.mfaPolicyOn': 'Turned two-step sign-in on',
   'account.mfaPolicyOff': 'Turned two-step sign-in off',
+  'feedback.note': 'Wrote an internal note on feedback',
+  'feedback.noteRemoved': 'Removed an internal note on feedback',
+  'replyTemplate.create': 'Added a saved reply',
+  'replyTemplate.update': 'Changed a saved reply',
+  'replyTemplate.delete': 'Deleted a saved reply',
+  'email.test': 'Sent a test email to themselves',
+  'announcement.update': 'Corrected the banner',
   'reference.check': 'Marked a reference as checked',
   'reference.clear': 'Cleared a reference check',
+};
+
+/** The areas of the audit log and the first word of their actions, as the
+ *  server filters them (adminAudit.service AUDIT_AREAS). */
+export const AUDIT_AREAS = {
+  sadaqah: ['donation', 'expense', 'quarterly', 'donor'],
+  zikr: ['zikrRequest', 'library'],
+  users: ['user'],
+  accounts: ['account'],
+  messages: ['feedback', 'mailbox', 'email', 'replyTemplate'],
+  broadcast: ['announcement', 'moonSighting'],
+  references: ['reference'],
+} as const;
+
+/** Every action of one area ('' is all of them) and its words, for the filter. */
+export function auditActions(
+  area: keyof typeof AUDIT_AREAS | ''
+): [action: string, label: string][] {
+  const kinds: readonly string[] = area ? AUDIT_AREAS[area] : [];
+  return Object.entries(ACTION_LABELS)
+    .filter(([action]) => !area || kinds.includes(action.split('.')[0] ?? ''))
+    .sort(([, a], [, b]) => a.localeCompare(b));
+}
+
+const ENTRY_ID = /^[a-f0-9]{24}$/;
+const PAGES: Record<string, string> = {
+  Donation: '/admin/sadaqah',
+  FeedbackMessage: '/admin/feedback',
+  ZikrRequest: '/admin/zikr-requests',
+};
+
+/** Where an entry's person, donation, message or request can be opened, if it
+ *  still can be. */
+export function auditTargetLink(entry: {
+  action: string;
+  targetType: string;
+  targetId: string;
+}): string | null {
+  const { action, targetType, targetId } = entry;
+  if (action.endsWith('.delete')) return null;
+  if (targetType === 'User')
+    return targetId === 'batch' ? null : `/admin/users/${encodeURIComponent(targetId)}`;
+  const page = Object.prototype.hasOwnProperty.call(PAGES, targetType)
+    ? PAGES[targetType]
+    : undefined;
+  return page && ENTRY_ID.test(targetId) ? `${page}?id=${targetId}` : null;
+}
+
+export const DOMAIN_LABELS: Record<string, string> = {
+  general: 'Zikr, feedback and broadcast',
+  sadaqah: 'Sadaqah',
+};
+export const STATUS_LABELS: Record<string, string> = {
+  'source-verified': 'checked at the source',
+  'scholar-confirmed': 'confirmed by a scholar',
+  'needs-correction': 'needs correction',
 };
 
 /** An audit log action in words. */

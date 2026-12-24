@@ -51,3 +51,7 @@ export const replyFeedbackSchema = z.object({
   query: z.object({}).optional(),
   params: z.object({}).optional(),
 });
+
+export const feedbackNoteSchema = z.object({
+  body: z.object({ note: z.string().trim().max(2000) }),
+});
