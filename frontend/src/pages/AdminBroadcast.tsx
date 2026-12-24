@@ -5,7 +5,7 @@ import AnimatedBackground from '../components/AnimatedBackground.js';
 import { BTN_PRIMARY, CARD, OPTION_OFF, OPTION_ON } from '../components/bustanStyles.js';
 import {
   ADMIN_INPUT_SM,
-  AdminHero,
+  AdminTitle,
   BTN_SMALL,
   OPTION_CHIP,
 } from '../components/admin/adminParts.js';
@@ -94,8 +94,8 @@ export default function AdminBroadcast() {
         path="/admin/broadcast"
         index={false}
       />
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
-        <AdminHero
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+        <AdminTitle
           icon={MegaphoneIcon}
           title={t('adminBroadcast.pageTitle', 'Broadcast')}
           subtitle={t(

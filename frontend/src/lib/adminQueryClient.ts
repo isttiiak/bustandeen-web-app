@@ -1,5 +1,6 @@
 import { MutationCache, QueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
+import { ADMIN_QUEUE_KEY } from '../hooks/useAdminStats.js';
 import { actionErrorText } from '../utils/adminErrors.js';
 
 declare module '@tanstack/react-query' {
@@ -17,8 +18,8 @@ declare module '@tanstack/react-query' {
  * The admin panel's query client. Every action that fails is reported here,
  * so a new button cannot fail silently because its screen forgot to.
  */
-export const createAdminQueryClient = (): QueryClient =>
-  new QueryClient({
+export const createAdminQueryClient = (): QueryClient => {
+  const client: QueryClient = new QueryClient({
     mutationCache: new MutationCache({
       onError: (err, _variables, _context, mutation) => {
         if (mutation.meta?.showsError) return;
@@ -28,6 +29,8 @@ export const createAdminQueryClient = (): QueryClient =>
       },
       onSuccess: (_data, _variables, _context, mutation) => {
         if (mutation.meta?.success) toast.success(mutation.meta.success);
+        // Most actions take something off a queue, so the menu's counts follow.
+        void client.invalidateQueries({ queryKey: ADMIN_QUEUE_KEY });
       },
     }),
     defaultOptions: {
@@ -44,3 +47,5 @@ export const createAdminQueryClient = (): QueryClient =>
       mutations: { networkMode: 'always' },
     },
   });
+  return client;
+};

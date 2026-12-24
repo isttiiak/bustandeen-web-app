@@ -62,18 +62,40 @@ const message = (n: number) => ({
 const list = (n: number) => Array.from({ length: n }, (_, i) => i);
 const report = { sinceDay: '2026-12-17', daily: [], top: [] };
 
+const hoursAgo = (h: number) => new Date(Date.now() - h * 3_600_000).toISOString();
+const waiting = (n: number, kind: string, title: string, hours: number) => ({
+  id: id('9', n),
+  kind,
+  title,
+  detail: 'A line that says a little more about it, long enough to be cut on a phone',
+  createdAt: hoursAgo(hours),
+});
+
 const READS: [RegExp, object][] = [
+  [
+    /\/stats\/queue$/,
+    {
+      counts: { sadaqah: 1, zikr: 2, feedback: 12 },
+      items: [
+        waiting(1, 'feedback', 'Feedback: Bug', 101),
+        waiting(2, 'sadaqah', 'Donation of ৳1,500', 50),
+        waiting(3, 'zikr', 'Zikr request: Ya Latif', 30),
+        waiting(4, 'zikr', 'Zikr request: Ya Karim', 5),
+        ...list(9).map((i) => waiting(5 + i, 'feedback', 'Contact message', 4)),
+      ],
+    },
+  ],
   [
     /\/stats\/overview$/,
     {
-      pendingSadaqah: 3,
-      pendingZikrRequests: 0,
-      openFeedback: 4,
       servant: {
         totalVerifiedAmount: 125000,
         newUsersThisWeek: 9,
         totalUsers: 812,
-        recentAuditLog: [],
+        recentAuditLog: [
+          { actorEmail: 'owner@example.test', action: 'donation.verify', createdAt: hoursAgo(3) },
+          { actorEmail: 'ansar@example.test', action: 'feedback.reply', createdAt: hoursAgo(30) },
+        ],
         activity: {
           today: 40,
           week: 160,

@@ -54,7 +54,10 @@ export async function mockAdmin(page: Page, mock: AdminMock = {}): Promise<strin
       calls.push(`${request.method()} ${url.pathname}`);
       const own = mock.api?.(url.pathname, request.method());
       if (own) return send(route, own);
-      return send(route, url.pathname.endsWith('/auth/session') ? servant : [200, { ok: true }]);
+      if (url.pathname.endsWith('/auth/session')) return send(route, servant);
+      if (url.pathname.endsWith('/stats/queue'))
+        return send(route, [200, { ok: true, counts: {}, items: [] }]);
+      return send(route, [200, { ok: true }]);
     }
     if (url.hostname.startsWith('securetoken.')) {
       const t = token(mock.passwordAge?.());
@@ -91,6 +94,10 @@ export async function signIn(page: Page): Promise<void> {
   await page.locator('#admin-password').fill('mock-only-value');
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
 }
+
+/** The menu of a phone, which is what the tests run on. */
+export const openMenu = (page: Page): Promise<void> =>
+  page.getByRole('button', { name: /Menu$/ }).click();
 
 /** Signs in and waits until the panel is open, so the next page.goto finds
  *  the sign-in already stored. */

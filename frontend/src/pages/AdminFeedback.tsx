@@ -6,7 +6,7 @@ import AnimatedBackground from '../components/AnimatedBackground.js';
 import { BTN_PRIMARY, CARD, OPTION_OFF, OPTION_ON } from '../components/bustanStyles.js';
 import {
   ADMIN_INPUT_SM,
-  AdminHero,
+  AdminTitle,
   BTN_DANGER,
   BTN_SMALL,
   OPTION_CHIP,
@@ -183,10 +183,11 @@ export default function AdminFeedback() {
         path="/admin/feedback"
         index={false}
       />
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
-        <AdminHero
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+        <AdminTitle
           icon={EnvelopeIcon}
-          title={t('adminFeedback.title', 'Feedback & contact inbox')}
+          title={t('adminFeedback.title', 'Feedback')}
+          subtitle={t('adminFeedback.subtitle', 'Read and answer messages.')}
         />
 
         <div className="flex flex-wrap gap-2">

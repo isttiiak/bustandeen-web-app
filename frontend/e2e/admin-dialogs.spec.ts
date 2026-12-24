@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { adminRead } from './adminData.js';
-import { mockAdmin, openPanel, servant, signIn } from './adminMock.js';
+import { mockAdmin, openMenu, openPanel, servant, signIn } from './adminMock.js';
 
 // Admin audit 2026-12-24, PR 7: forgot password (E1), work kept when the
 // session ends (E2), dialogs and menus by keyboard (E5, E9).
@@ -101,11 +101,16 @@ test('a draft is still there after a look at another page, and never in storage'
 }) => {
   await mockAdmin(page, { api: (path) => adminRead(path) });
   await openPanel(page);
-  await page.locator('a[href="/admin/broadcast"]').first().click();
+  const go = async (name: string) => {
+    await openMenu(page);
+    const menu = page.getByRole('navigation', { name: 'Admin pages' });
+    await menu.getByRole('link', { name: new RegExp(`^${name}`) }).click();
+  };
+  await go('Broadcast');
   await page.getByRole('textbox', { name: 'Banner title' }).fill('Half a title');
-  await page.locator('a[href="/admin/feedback"]').first().click();
-  await expect(page.getByRole('heading', { name: /inbox/i })).toBeVisible();
-  await page.locator('a[href="/admin/broadcast"]').first().click();
+  await go('Feedback');
+  await expect(page.getByRole('heading', { name: 'Feedback', exact: true })).toBeVisible();
+  await go('Broadcast');
   await expect(page.getByRole('textbox', { name: 'Banner title' })).toHaveValue('Half a title');
   const stored = await page.evaluate(() => JSON.stringify([localStorage, sessionStorage]));
   expect(stored).not.toContain('Half a title');
@@ -127,17 +132,22 @@ test('10 minutes before the end it says so, and the password starts it again', a
   await expect(page.getByText(/Your session ends at/)).toHaveCount(0);
 });
 
-test('Tools and the password dialog close on Escape and give the focus back', async ({ page }) => {
+test('the menu and the password dialog close on Escape and give the focus back', async ({
+  page,
+}) => {
   await mockAdmin(page, { api: (path) => adminRead(path) });
   await openPanel(page);
-  const tools = page.getByRole('button', { name: 'Tools' });
-  const users = page.locator('#admin-tools').getByRole('link', { name: 'Users' });
-  await tools.press('Enter');
+  const menu = page.getByRole('button', { name: /^(Something is waiting\. ?)?Menu$/ });
+  const home = page.getByRole('navigation', { name: 'Admin pages' }).getByRole('link').first();
+  await menu.press('Enter');
   await page.keyboard.press('Tab');
-  await expect(users).toBeFocused();
+  await expect(home).toBeFocused();
+  // The page under the open menu is out of reach.
+  await expect(page.getByRole('heading', { name: 'Admin overview' })).toBeHidden();
   await page.keyboard.press('Escape');
-  await expect(users).toHaveCount(0);
-  await expect(tools).toBeFocused();
+  await expect(home).toHaveCount(0);
+  await expect(menu).toBeFocused();
+  await menu.press('Enter');
 
   const password = page.getByRole('button', { name: 'Change password' });
   await password.press('Enter');

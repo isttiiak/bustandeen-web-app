@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import layout from '../components/AdminLayout.tsx?raw';
+import adminMenu from '../components/admin/AdminMenu.tsx?raw';
+import adminNav from '../components/admin/adminNav.ts?raw';
 import gate from '../components/AdminGate.tsx?raw';
 import home from './AdminHome.tsx?raw';
 import users from './AdminUsers.tsx?raw';
@@ -38,8 +40,8 @@ import moonSighting from './AdminMoonSighting.tsx?raw';
 import mfaStep from '../components/admin/AdminMfaStep.tsx?raw';
 import founderMailbox from '../components/FounderMailbox.tsx?raw';
 
-// T3.2 Admin pages (staff only, English only): one arch hero per screen via
-// AdminHero, shared card/button classes, SVG icons, readable ink (no ink
+// T3.2 Admin pages (staff only, English only): the arch hero on Home, a compact
+// AdminTitle elsewhere (E6), shared card/button classes, SVG icons, readable ink (no ink
 // below /70), theme tokens and no em dashes in the visible copy. Every
 // admin page and shared admin component is listed here.
 const DASH_OR_EMOJI = /—|\p{Extended_Pictographic}|[✓✔←→↗]/u;
@@ -47,6 +49,8 @@ const stripComments = (src: string) => src.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm,
 
 const FILES: Record<string, string> = {
   AdminLayout: layout,
+  AdminMenu: adminMenu,
+  adminNav,
   AdminDialog: adminDialog,
   AdminConfirm: adminConfirm,
   AdminForgotPassword: forgotPassword,
@@ -98,6 +102,7 @@ const SCREENS: Record<string, string> = {
   AdminZikrRequests: zikrRequests,
   AdminSadaqah: sadaqah,
   AdminOpsHealth: opsHealth,
+  AdminMoonSighting: moonSighting,
 };
 
 describe('admin screens', () => {
@@ -110,8 +115,10 @@ describe('admin screens', () => {
     expect(src).not.toMatch(/className="(card|btn)\b|\bbtn btn-/);
   });
 
-  it.each(Object.entries(SCREENS))('%s: one AdminHero', (_n, code) => {
-    expect(code.match(/<AdminHero\b/g)).toHaveLength(1);
+  it.each(Object.entries(SCREENS))('%s: one title', (name, code) => {
+    expect(code.match(/<Admin(Hero|Title)\b/g)).toEqual([
+      name === 'AdminHome' ? '<AdminHero' : '<AdminTitle',
+    ]);
   });
 });
 

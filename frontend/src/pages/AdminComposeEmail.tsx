@@ -10,7 +10,7 @@ import {
   OPTION_OFF,
   OPTION_ON,
 } from '../components/bustanStyles.js';
-import { ADMIN_INPUT_SM, AdminHero, OPTION_CHIP } from '../components/admin/adminParts.js';
+import { ADMIN_INPUT_SM, AdminTitle, OPTION_CHIP } from '../components/admin/adminParts.js';
 import { ArrowLeftIcon, PaperAirplaneIcon } from '@heroicons/react/24/outline';
 import Seo from '../components/Seo.js';
 import FounderMailbox from '../components/FounderMailbox.js';
@@ -184,8 +184,8 @@ export default function AdminComposeEmail() {
         path="/admin/compose-email"
         index={false}
       />
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
-        <AdminHero
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+        <AdminTitle
           icon={PaperAirplaneIcon}
           title={t('adminCompose.title', 'Compose email')}
           subtitle={t(
