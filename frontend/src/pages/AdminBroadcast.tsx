@@ -17,7 +17,13 @@ import {
   useCreateAnnouncement,
   useDeactivateAnnouncement,
 } from '../hooks/useAdminAnnouncements.js';
+import { focusField } from '../utils/focusField.js';
+import { FieldError } from '../components/admin/FieldError.js';
 import { QueryState } from '../components/admin/QueryState.js';
+
+/** Visitors see it: switched on, and its end has not passed. */
+const isLive = (a: AdminAnnouncement) =>
+  a.active && !(a.expiresAt && new Date(a.expiresAt).getTime() <= Date.now());
 
 export default function AdminBroadcast() {
   const { t } = useTranslation();
@@ -28,6 +34,10 @@ export default function AdminBroadcast() {
   const [form, setForm] = useState({ title: '', body: '' });
   const [tab, setTab] = useState<'banner' | 'email'>('banner');
   const titleRef = useRef<HTMLInputElement>(null);
+  const endsRef = useRef<HTMLInputElement>(null);
+  /** Local date and time, as the browser's field gives it. Empty: no end. */
+  const [ends, setEnds] = useState('');
+  const [endsPast, setEndsPast] = useState(false);
   const [reopened, setReopened] = useState(false);
 
   // "Reopen as new": copy an earlier banner into the form so it can be edited and published again.
@@ -54,11 +64,21 @@ export default function AdminBroadcast() {
 
   const publish = () => {
     if (!form.title.trim() || !form.body.trim()) return;
+    if (ends && new Date(ends).getTime() <= Date.now()) {
+      setEndsPast(true);
+      focusField(endsRef.current);
+      return;
+    }
     create.mutate(
-      { title: form.title.trim(), body: form.body.trim() },
+      {
+        title: form.title.trim(),
+        body: form.body.trim(),
+        ...(ends ? { expiresAt: new Date(ends).toISOString() } : {}),
+      },
       {
         onSuccess: () => {
           setForm({ title: '', body: '' });
+          setEnds('');
           setReopened(false);
         },
       }
@@ -145,6 +165,28 @@ export default function AdminBroadcast() {
                 className={`${ADMIN_INPUT_SM} w-full`}
               />
 
+              <div>
+                <label htmlFor="banner-ends" className="block text-white/80 text-xs mb-1">
+                  {t('adminBroadcast.endsLabel', 'Ends (optional, in your local time)')}
+                </label>
+                <input
+                  id="banner-ends"
+                  ref={endsRef}
+                  type="datetime-local"
+                  value={ends}
+                  onChange={(e) => {
+                    setEnds(e.target.value);
+                    setEndsPast(false);
+                  }}
+                  aria-invalid={endsPast}
+                  aria-describedby={endsPast ? 'banner-ends-error' : undefined}
+                  className={`${ADMIN_INPUT_SM} ${endsPast ? '!border-red-400' : ''}`}
+                />
+                <FieldError id="banner-ends-error">
+                  {endsPast ? 'The end must be in the future.' : undefined}
+                </FieldError>
+              </div>
+
               {(form.title.trim() || form.body.trim()) && (
                 <div>
                   <p className="text-white/70 text-[10px] uppercase tracking-wide font-bold mb-1.5">
@@ -194,7 +236,7 @@ export default function AdminBroadcast() {
                     <div className="min-w-0">
                       <p className="text-white font-bold text-sm">
                         {a.title}{' '}
-                        {a.active && (
+                        {isLive(a) && (
                           <span className="text-brand-emerald text-[10px] font-bold uppercase tracking-wide ml-1">
                             {t('adminBroadcast.active', 'active')}
                           </span>
@@ -203,13 +245,14 @@ export default function AdminBroadcast() {
                       <p className="text-white/70 text-xs truncate">{a.body}</p>
                       <p className="text-white/70 text-[10px] mt-0.5">
                         {new Date(a.createdAt).toLocaleString()}, {a.createdBy}
+                        {a.expiresAt && `, ends ${new Date(a.expiresAt).toLocaleString()}`}
                       </p>
                     </div>
                     <div className="flex gap-2 shrink-0">
                       <button onClick={() => reopen(a)} className={BTN_SMALL}>
                         {t('adminBroadcast.reopen', 'Reopen as new')}
                       </button>
-                      {a.active && (
+                      {isLive(a) && (
                         <button onClick={() => stop(a)} className={BTN_SMALL}>
                           {t('adminBroadcast.deactivate', 'Deactivate')}
                         </button>

@@ -24,7 +24,7 @@ export const listAdminHandler = async (
   next: NextFunction
 ): Promise<void> => {
   try {
-    res.json({ ok: true, checks: await referenceCheckService.listChecks() });
+    res.json({ ok: true, checks: await referenceCheckService.listChecksForAdmin() });
   } catch (err) {
     next(err);
   }

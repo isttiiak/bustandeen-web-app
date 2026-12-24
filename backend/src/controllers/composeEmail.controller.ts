@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import * as composeEmailService from '../services/composeEmail.service.js';
 import { logAdminAction } from '../services/adminAudit.service.js';
+import { handleServiceError } from '../utils/httpError.js';
 
 export const sendHandler = async (
   req: Request,
@@ -28,11 +29,6 @@ export const sendHandler = async (
     });
     res.json({ ok: true });
   } catch (err) {
-    const status = (err as { status?: number }).status;
-    if (status === 502 || status === 404) {
-      res.status(status).json({ ok: false, error: (err as Error).message });
-      return;
-    }
-    next(err);
+    handleServiceError(err, res, next);
   }
 };

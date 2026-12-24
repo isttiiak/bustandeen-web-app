@@ -26,6 +26,8 @@ interface AdminState {
   signOutReason: AdminSignOutReason | null;
   unavailableReason: AdminUnavailableReason | null;
   email: string | null;
+  /** The admin's own name, when their account has one. */
+  displayName: string | null;
   role: AdminRole | null;
   ansarDomain: AnsarDomain | null;
   mfaStep: AdminMfaStep | null;
@@ -40,7 +42,8 @@ interface AdminState {
     email: string,
     role: AdminRole,
     ansarDomain: AnsarDomain | null,
-    mfa?: 'ok' | AdminMfaStep
+    mfa?: 'ok' | AdminMfaStep,
+    displayName?: string | null
   ) => void;
   /** A request came back 403 mfa_required: ask for the second factor again. */
   setMfaRequired: (step: AdminMfaStep) => void;
@@ -53,6 +56,7 @@ interface AdminState {
 
 const NOBODY = {
   email: null,
+  displayName: null,
   role: null,
   ansarDomain: null,
   mfaStep: null,
@@ -67,10 +71,11 @@ export const useAdminStore = create<AdminState>((set) => ({
   setChecking: () => set({ status: 'checking', ...NOBODY }),
   setSignedOut: (reason) => set({ status: 'signedOut', ...NOBODY, signOutReason: reason ?? null }),
   setUnavailable: (reason) => set({ status: 'unavailable', ...NOBODY, unavailableReason: reason }),
-  setSession: (email, role, ansarDomain, mfa = 'ok') =>
+  setSession: (email, role, ansarDomain, mfa = 'ok', displayName = null) =>
     set({
       status: mfa === 'ok' ? 'ready' : 'mfa',
       email,
+      displayName,
       role,
       ansarDomain,
       mfaStep: mfa === 'ok' ? null : mfa,

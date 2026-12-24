@@ -20,6 +20,7 @@ import {
   type AdminFeedbackMessage,
   type FeedbackStatus,
 } from '../hooks/useAdminFeedback.js';
+import { AdminPager } from '../components/admin/AdminPager.js';
 import { QueryState } from '../components/admin/QueryState.js';
 
 type Mode = 'inbox' | 'custom' | 'mailbox';
@@ -28,7 +29,8 @@ function InboxPicker({ onPick }: { onPick: (message: AdminFeedbackMessage) => vo
   const { t } = useTranslation();
   const [filter, setFilter] = useState<FeedbackStatus | 'all'>('open');
   const [search, setSearch] = useState('');
-  const query = useAdminFeedback(filter, 1, 100);
+  const [page, setPage] = useState(1);
+  const query = useAdminFeedback(filter, page, 100);
   const data = query.data;
 
   const filtered = useMemo(() => {
@@ -48,7 +50,10 @@ function InboxPicker({ onPick }: { onPick: (message: AdminFeedbackMessage) => vo
         {(['open', 'replied', 'archived', 'all'] as const).map((s) => (
           <button
             key={s}
-            onClick={() => setFilter(s)}
+            onClick={() => {
+              setFilter(s);
+              setPage(1);
+            }}
             aria-pressed={filter === s}
             className={`${OPTION_CHIP} ${filter === s ? OPTION_ON : OPTION_OFF}`}
           >
@@ -99,6 +104,7 @@ function InboxPicker({ onPick }: { onPick: (message: AdminFeedbackMessage) => vo
           </motion.button>
         ))}
       </div>
+      <AdminPager page={page} total={data?.total} limit={100} onPage={setPage} />
     </div>
   );
 }
@@ -278,25 +284,32 @@ export default function AdminComposeEmail() {
         {mode === 'custom' && !reviewing && (
           <div className={`${CARD} p-4 space-y-3`}>
             <div>
-              <label className="text-white/70 text-xs uppercase tracking-wide font-bold">
+              <label
+                htmlFor="compose-to"
+                className="text-white/70 text-xs uppercase tracking-wide font-bold"
+              >
                 {t('adminCompose.to', 'To')}
               </label>
               <input
+                id="compose-to"
                 value={customForm.to}
                 onChange={(e) => {
                   setCustomForm((f) => ({ ...f, to: e.target.value }));
                   setSentOk(false);
                 }}
                 placeholder="someone@example.com"
-                aria-label="someone@example.com"
                 className={`${ADMIN_INPUT_SM} w-full mt-1`}
               />
             </div>
             <div>
-              <label className="text-white/70 text-xs uppercase tracking-wide font-bold">
+              <label
+                htmlFor="compose-subject"
+                className="text-white/70 text-xs uppercase tracking-wide font-bold"
+              >
                 {t('adminCompose.subject', 'Subject')}
               </label>
               <input
+                id="compose-subject"
                 value={customForm.subject}
                 onChange={(e) => {
                   setCustomForm((f) => ({ ...f, subject: e.target.value }));
@@ -306,10 +319,14 @@ export default function AdminComposeEmail() {
               />
             </div>
             <div>
-              <label className="text-white/70 text-xs uppercase tracking-wide font-bold">
+              <label
+                htmlFor="compose-body"
+                className="text-white/70 text-xs uppercase tracking-wide font-bold"
+              >
                 {t('adminCompose.body', 'Message')}
               </label>
               <textarea
+                id="compose-body"
                 value={customForm.body}
                 onChange={(e) => {
                   setCustomForm((f) => ({ ...f, body: e.target.value }));

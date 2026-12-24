@@ -12,12 +12,7 @@ import {
   CALENDAR_REQUEST_CATEGORY,
   LANGUAGE_REQUEST_CATEGORY,
 } from '../validation/feedback.schemas.js';
-
-const httpError = (status: number, message: string): Error & { status: number } => {
-  const err = new Error(message) as Error & { status: number };
-  err.status = status;
-  return err;
-};
+import { httpError } from '../utils/httpError.js';
 
 const REVIEW_INBOX = process.env.FEEDBACK_REVIEW_EMAIL ?? 'ansar@bustandeen.com';
 const feedbackMessageId = (id: string): string => `<feedback-${id}@bustandeen.com>`;
@@ -143,12 +138,14 @@ export interface FeedbackListResult {
 export const listFeedback = async (
   status: FeedbackStatus | undefined,
   page: number,
-  limit: number
+  limit: number,
+  sort: 'newest' | 'oldest' = 'newest'
 ): Promise<FeedbackListResult> => {
+  const order = sort === 'oldest' ? 1 : -1;
   const filter = status ? { status } : {};
   const [messages, total] = await Promise.all([
     FeedbackMessage.find(filter)
-      .sort({ createdAt: -1 })
+      .sort({ createdAt: order, _id: order })
       .skip((page - 1) * limit)
       .limit(limit),
     FeedbackMessage.countDocuments(filter),

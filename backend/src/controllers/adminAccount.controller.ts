@@ -3,15 +3,7 @@ import AdminAccount from '../models/AdminAccount.js';
 import * as adminAccountService from '../services/adminAccount.service.js';
 import * as adminMfaService from '../services/adminMfa.service.js';
 import { logAdminAction } from '../services/adminAudit.service.js';
-
-const handleServiceError = (err: unknown, res: Response, next: NextFunction): void => {
-  const status = (err as { status?: number }).status;
-  if (status) {
-    res.status(status).json({ ok: false, error: (err as Error).message });
-    return;
-  }
-  next(err);
-};
+import { handleServiceError } from '../utils/httpError.js';
 
 /**
  * Confirms an admin's Firebase sign-in actually maps to an active
@@ -29,13 +21,14 @@ export const sessionHandler = async (
       res.status(401).json({ ok: false, error: 'admin_session_required' });
       return;
     }
-    await AdminAccount.updateOne(
+    const account = await AdminAccount.findOneAndUpdate(
       { firebaseUid: req.admin.uid },
       { $set: { lastLoginAt: new Date() } }
     );
     res.json({
       ok: true,
       email: req.admin.email,
+      displayName: account?.displayName ?? null,
       role: req.admin.role,
       ansarDomain: req.admin.ansarDomain,
       // 'ok' | 'verify' (enter a code) | 'enroll' (set up the authenticator)

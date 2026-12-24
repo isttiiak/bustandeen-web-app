@@ -17,6 +17,7 @@ import {
   receiptFilename,
   verifyReceiptSignature,
 } from './sadaqahReceipt.service.js';
+import { httpError } from '../utils/httpError.js';
 
 export const STATS_ID = 'current';
 
@@ -24,12 +25,6 @@ export const STATS_ID = 'current';
  *  even sent, so verify/reject can always thread against it even if the
  *  "received" send itself failed or is still in flight. */
 const donationMessageId = (id: string): string => `<sadaqah-${id}@bustandeen.com>`;
-
-const httpError = (status: number, message: string): Error & { status: number } => {
-  const err = new Error(message) as Error & { status: number };
-  err.status = status;
-  return err;
-};
 
 /** 'YYYY-Qn' → the calendar-quarter date range, end exclusive. Validated by
  *  the zod schema (`^\d{4}-Q[1-4]$`) before this ever runs. */

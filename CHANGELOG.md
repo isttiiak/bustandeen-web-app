@@ -2,6 +2,28 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.210.4 - The admin panel shows and saves correct data - 2026-12-24
+
+Fourth part of the admin panel audit of 2026-12-24 (items B9, B15, B17 to B21, B23 to B26, Q7).
+
+### Fixed
+
+- **Reference checks could name the wrong person on the public page** (B9). There is no default name any more: "Checked by" is required and starts with the admin's own name, and "Confirmed by a scholar" asks for that scholar's name. Changing a note keeps the original name and date. Admins also see which account last saved each check; visitors do not. Existing checks are unchanged.
+- **Feedback beyond the newest 50 could not be reached** (B15). The inbox and the Compose picker have pages, and open messages start with the longest waiting. A page that becomes empty steps back by itself.
+- **Zikr requests:** "Add to library & notify" did nothing when a required field was empty; every missing field now says so (B18). Approving or reopening refreshes "Manage library" (B17), and Edit starts from the current text, not an old copy (B24).
+- **The user list** stayed out of date after disabling, enabling, deleting or emailing someone (B19).
+- **Banners:** a failed publish could leave the site with no banner; the new one is now saved before the old one is switched off (B20). A banner can have an end, which must be in the future (B21).
+- **Refused actions keep their reason:** one shared handler (`utils/httpError.ts`) replaces ten copies with different lists of statuses, so a refusal is no longer reported as a crash (B23).
+- **Labels:** the fields of a new email have names, and the menu says "Compose email" (B25).
+
+### Removed
+
+- The retired `aiEnabled` from the admin user list and detail (B26).
+
+### Tests
+
+- `adminCorrectData.e2e.test.js`, `e2e/admin-data.spec.ts`, `zikrEntry.test.ts`, and a check that payments and costs on the first and last day count in their quarter (Q7).
+
 ## v5.210.2 - The admin panel says when something failed - 2026-12-24
 
 Third part of the admin panel audit of 2026-12-24 (items B8, B16, Q1, Q2 and most of Q3).
