@@ -17,9 +17,13 @@ import {
   useCreateAnnouncement,
   useDeactivateAnnouncement,
 } from '../hooks/useAdminAnnouncements.js';
+import { askAdmin } from '../store/useAdminConfirmStore.js';
+import { useAdminDraft } from '../store/useAdminDraftStore.js';
 import { focusField } from '../utils/focusField.js';
 import { FieldError } from '../components/admin/FieldError.js';
 import { QueryState } from '../components/admin/QueryState.js';
+
+const EMPTY_BANNER = { title: '', body: '' };
 
 /** Visitors see it: switched on, and its end has not passed. */
 const isLive = (a: AdminAnnouncement) =>
@@ -31,12 +35,12 @@ export default function AdminBroadcast() {
   const announcements = historyQuery.data;
   const create = useCreateAnnouncement();
   const deactivate = useDeactivateAnnouncement();
-  const [form, setForm] = useState({ title: '', body: '' });
+  const [form, setForm] = useAdminDraft('banner', EMPTY_BANNER);
   const [tab, setTab] = useState<'banner' | 'email'>('banner');
   const titleRef = useRef<HTMLInputElement>(null);
   const endsRef = useRef<HTMLInputElement>(null);
   /** Local date and time, as the browser's field gives it. Empty: no end. */
-  const [ends, setEnds] = useState('');
+  const [ends, setEnds] = useAdminDraft('banner-ends', '');
   const [endsPast, setEndsPast] = useState(false);
   const [reopened, setReopened] = useState(false);
 
@@ -49,17 +53,14 @@ export default function AdminBroadcast() {
     titleRef.current?.focus();
   };
 
-  const stop = (a: AdminAnnouncement) => {
-    if (
-      window.confirm(
-        t(
-          'adminBroadcast.deactivateConfirm',
-          'Deactivate "{{title}}"? Visitors stop seeing it right away.',
-          { title: a.title }
-        )
-      )
-    )
-      deactivate.mutate(a._id);
+  const stop = async (a: AdminAnnouncement) => {
+    const yes = await askAdmin({
+      title: `Deactivate "${a.title}"?`,
+      message: 'Visitors stop seeing it right away.',
+      confirmLabel: 'Deactivate',
+      danger: true,
+    });
+    if (yes) deactivate.mutate(a._id);
   };
 
   const publish = () => {
@@ -77,7 +78,7 @@ export default function AdminBroadcast() {
       },
       {
         onSuccess: () => {
-          setForm({ title: '', body: '' });
+          setForm(EMPTY_BANNER);
           setEnds('');
           setReopened(false);
         },

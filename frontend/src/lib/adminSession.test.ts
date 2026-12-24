@@ -29,6 +29,7 @@ const { confirmAdminSession } = await import('./adminSession.js');
 const { forgetAdminOnSignOut } = await import('./adminForget.js');
 const { useAdminStore } = await import('../store/useAdminStore.js');
 const { useAdminReauthStore } = await import('../store/useAdminReauthStore.js');
+const { askAdmin, useAdminConfirmStore } = await import('../store/useAdminConfirmStore.js');
 const { adminAuthProblem } = await import('../utils/adminAuthProblem.js');
 
 const user = (uid = 'u1', getIdToken = async () => 'token') =>
@@ -132,6 +133,46 @@ describe('forgetAdminOnSignOut', () => {
     await expect(prompt).resolves.toBe(false);
     expect(useAdminReauthStore.getState().open).toBe(false);
     stop();
+  });
+
+  // E2: a session that only ended keeps the page, for the same admin.
+  it('keeps the data under a new sign-in when the session ended, and loads it again after', async () => {
+    const client = new QueryClient();
+    const again = vi.spyOn(client, 'invalidateQueries');
+    const stop = forgetAdminOnSignOut(client);
+    state().setSession('a@test.dev', 'servant', null);
+    client.setQueryData(['admin', 'users'], ['private']);
+    const password = useAdminReauthStore.getState().request();
+    const question = askAdmin({ title: 'Delete?', message: '', confirmLabel: 'Delete' });
+
+    state().setSignedOut('ended');
+    expect(state()).toMatchObject({ status: 'signedOut', held: true, email: 'a@test.dev' });
+    expect(client.getQueryData(['admin', 'users'])).toEqual(['private']);
+    await expect(password).resolves.toBe(false);
+    expect(useAdminConfirmStore.getState().question).not.toBeNull();
+
+    // The server is down for a moment, then a code is needed: still the same page.
+    state().setUnavailable('server');
+    expect(state()).toMatchObject({ held: true, role: 'servant' });
+    state().setSession('a@test.dev', 'servant', null, 'verify');
+    expect(state()).toMatchObject({ status: 'mfa', held: true });
+    again.mockClear();
+    state().setMfaPassed();
+    expect(again).toHaveBeenCalledOnce();
+
+    // Someone else signs in instead: nothing of the first admin is left.
+    state().setSignedOut('ended');
+    state().setSession('b@test.dev', 'ansar', 'general', 'verify');
+    expect(state()).toMatchObject({ held: false, email: 'b@test.dev' });
+    expect(client.getQueryData(['admin', 'users'])).toBeUndefined();
+    await expect(question).resolves.toBe(false);
+    stop();
+  });
+
+  it.each([undefined, 'notRegistered'] as const)('signing out (%s) keeps nothing', (reason) => {
+    state().setSession('a@test.dev', 'servant', null);
+    state().setSignedOut(reason);
+    expect(state()).toMatchObject({ held: false, email: null, role: null });
   });
 });
 

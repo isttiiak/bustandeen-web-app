@@ -5,6 +5,7 @@ import {
   useUpdateLibraryItem,
   type GlobalLibraryItem,
 } from '../../hooks/useAdminZikr.js';
+import { askAdmin } from '../../store/useAdminConfirmStore.js';
 import { focusField } from '../../utils/focusField.js';
 import { entryOf, zikrEntryErrors } from '../../utils/zikrEntry.js';
 import { BTN_PRIMARY } from '../bustanStyles.js';
@@ -63,11 +64,14 @@ export function LibraryItemRow({ item }: { item: GlobalLibraryItem }) {
           {t('adminSadaqah.edit', 'Edit')}
         </button>
         <button
-          onClick={() => {
-            if (
-              confirm(t('adminZikrLibrary.confirmDelete', 'Delete this library entry permanently?'))
-            )
-              del.mutate(item._id);
+          onClick={async () => {
+            const yes = await askAdmin({
+              title: `Delete "${item.name}"?`,
+              message: 'It leaves the public library for good. This cannot be undone.',
+              confirmLabel: 'Delete',
+              danger: true,
+            });
+            if (yes) del.mutate(item._id);
           }}
           className={BTN_DANGER}
         >

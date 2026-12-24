@@ -220,6 +220,20 @@ export const passwordResetEmailLimiter = makeEmailLimit(
   RESET_MESSAGE,
   'passwordResetEmail'
 );
+/** The same for the admin panel's own "Forgot password?", counted apart. */
+export const adminForgotIpLimiter = makeLimit(
+  60 * 60 * 1000,
+  5,
+  RESET_MESSAGE,
+  'adminForgotIp',
+  'shared'
+);
+export const adminForgotEmailLimiter = makeEmailLimit(
+  60 * 60 * 1000,
+  3,
+  RESET_MESSAGE,
+  'adminForgotEmail'
+);
 
 /** Email-first sign-up step 1 (public, sends an email): 5 per hour per IP,
  *  3 per hour per address. Same answer whether or not the email is known. */

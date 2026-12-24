@@ -1,4 +1,4 @@
-﻿import axios, { AxiosError } from 'axios';
+﻿import axios, { AxiosError, CanceledError } from 'axios';
 import type { InternalAxiosRequestConfig, AxiosHeaders } from 'axios';
 import toast from 'react-hot-toast';
 import i18n from '../i18n.js';
@@ -114,6 +114,20 @@ api.interceptors.request.use(async (config) => {
 // /api/admin/*.
 api.interceptors.request.use(async (config) => {
   const adminUser = loadedAdminAuth()?.currentUser;
+  // The panel's page is kept while its admin signs in again (`held`). Its
+  // timers must not ask the server meanwhile: a late "signed out" answer
+  // would end the new sign-in.
+  const { status, held } = useAdminStore.getState();
+  const url = config.url ?? '';
+  if (
+    !adminUser &&
+    held &&
+    status === 'signedOut' &&
+    url.startsWith('/api/admin/') &&
+    !url.startsWith('/api/admin/auth/')
+  ) {
+    throw new CanceledError();
+  }
   if (adminUser) {
     try {
       config.headers['X-Admin-Token'] = await adminUser.getIdToken();

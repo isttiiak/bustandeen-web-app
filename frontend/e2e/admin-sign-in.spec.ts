@@ -123,7 +123,7 @@ test('a changed password is reported as changed when only the last step fails', 
   });
   await page.goto('/admin');
   await signIn(page);
-  await page.getByRole('button', { name: /password/i }).click();
+  await page.getByRole('button', { name: 'Change password' }).click();
   const dialog = page.getByRole('dialog');
   await dialog.getByLabel('Current password').fill('mock-only-value');
   await dialog.getByLabel('New password', { exact: true }).fill('mock-new-value');

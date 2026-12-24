@@ -45,3 +45,8 @@ export const adminMfaPolicySchema = z.object({
 export const adminMfaCodeSchema = z.object({
   body: z.object({ code: z.string().trim().min(6).max(20) }),
 });
+
+/** "Forgot password?" on the admin sign-in page. */
+export const adminForgotPasswordSchema = z.object({
+  body: z.object({ email: z.string().trim().toLowerCase().email().max(200) }),
+});

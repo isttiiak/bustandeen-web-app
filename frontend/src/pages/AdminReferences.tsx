@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ClipboardDocumentCheckIcon } from '@heroicons/react/24/outline';
 import AnimatedBackground from '../components/AnimatedBackground.js';
-import ConfirmDialog from '../components/ConfirmDialog.js';
+import { askAdmin } from '../store/useAdminConfirmStore.js';
 import Seo from '../components/Seo.js';
 import { AdminHero, BTN_SMALL } from '../components/admin/adminParts.js';
 import { BTN_PRIMARY, CARD } from '../components/bustanStyles.js';
@@ -116,7 +116,6 @@ export default function AdminReferences() {
   const [scholarFor, setScholarFor] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [onlyOpen, setOnlyOpen] = useState(true);
-  const [toClear, setToClear] = useState<MappedReference | null>(null);
 
   // No list until the saved checks are known: without them every reference
   // looks unchecked, and marking one would overwrite the real check.
@@ -141,6 +140,16 @@ export default function AdminReferences() {
     if (by.trim()) return mark(r, status, by.trim());
     setNameMissing(true);
     focusField(nameRef.current);
+  };
+
+  const askToClear = async (r: MappedReference) => {
+    const yes = await askAdmin({
+      title: 'Clear this check?',
+      message: `${r.citation} will show "Manual check: not yet" on the public page again. The audit log keeps what it was.`,
+      confirmLabel: 'Clear the check',
+      danger: true,
+    });
+    if (yes) clear.mutate(r.id);
   };
 
   // A note adds to the check that was made: its name and date stay.
@@ -262,7 +271,7 @@ export default function AdminReferences() {
                       if (v) choose(r, v);
                       else {
                         setScholarFor(null);
-                        if (m) setToClear(r);
+                        if (m) void askToClear(r);
                       }
                     }}
                     aria-label={`Manual check for ${r.citation}`}
@@ -332,22 +341,6 @@ export default function AdminReferences() {
           })}
         </ul>
       </div>
-
-      <ConfirmDialog
-        open={toClear !== null}
-        title="Clear this check?"
-        message={
-          toClear
-            ? `${toClear.citation} will show "Manual check: not yet" on the public page again. The audit log keeps what it was.`
-            : ''
-        }
-        confirmLabel="Clear the check"
-        onConfirm={() => {
-          if (toClear) clear.mutate(toClear.id);
-          setToClear(null);
-        }}
-        onCancel={() => setToClear(null)}
-      />
     </AnimatedBackground>
   );
 }
