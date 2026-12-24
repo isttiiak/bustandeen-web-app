@@ -7,7 +7,6 @@ import { useAdminQueue } from '../hooks/useAdminStats.js';
 import { useEscapeKey } from '../hooks/useEscapeKey.js';
 import AdminConfirm from './admin/AdminConfirm.js';
 import AdminMenu from './admin/AdminMenu.js';
-import AdminPasswordDialog from './admin/AdminPasswordDialog.js';
 import AdminSessionEnding from './admin/AdminSessionEnding.js';
 
 /**
@@ -28,7 +27,6 @@ import AdminSessionEnding from './admin/AdminSessionEnding.js';
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const isServant = useAdminStore((s) => s.role === 'servant');
   const waiting = Object.values(useAdminQueue().data?.counts ?? {}).some((n) => n > 0);
-  const [passwordOpen, setPasswordOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const { key } = useLocation();
@@ -38,10 +36,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     setMenuOpen(false);
     menuButton.current?.focus();
   }, []);
-  // An open dialog hears Escape first.
-  useEscapeKey(closeMenu, menuOpen && !passwordOpen);
+  useEscapeKey(closeMenu, menuOpen);
 
-  const changePassword = () => setPasswordOpen(true);
   const brand = (
     <Link
       to="/admin"
@@ -65,7 +61,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <aside className="sticky top-0 hidden h-screen overflow-y-auto border-r border-brand-border bg-brand-deep lg:flex lg:flex-col">
         <div className="px-5 pt-3">{brand}</div>
         <div className="flex-1">
-          <AdminMenu onChangePassword={changePassword} />
+          <AdminMenu />
         </div>
       </aside>
       <div className="min-w-0">
@@ -99,7 +95,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               id="admin-menu"
               className="absolute inset-x-0 top-full h-[calc(100dvh-100%)] overflow-y-auto overscroll-contain bg-brand-deep lg:hidden"
             >
-              <AdminMenu onChangePassword={changePassword} />
+              <AdminMenu />
             </div>
           )}
         </div>
@@ -114,7 +110,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </main>
       </div>
       <AdminConfirm />
-      {passwordOpen && <AdminPasswordDialog onClose={() => setPasswordOpen(false)} />}
     </div>
   );
 }

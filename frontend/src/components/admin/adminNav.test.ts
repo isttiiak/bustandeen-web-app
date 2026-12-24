@@ -9,7 +9,9 @@ const routeOf = (path: string) =>
 describe('the admin menu', () => {
   it('has every page of the panel', () => {
     const paths = [...routes.matchAll(/path="(\/admin\/[^":]+)"/g)].map((m) => m[1]);
-    expect(pages.map((p) => p.to).sort()).toEqual(paths.sort());
+    // My account is with the name at the bottom; an invitation is only a link.
+    const elsewhere = ['/admin/account', '/admin/invite'];
+    expect([...pages.map((p) => p.to), ...elsewhere].sort()).toEqual(paths.sort());
   });
 
   it.each(pages.map((p) => [p.to, p.ansar] as const))('%s: %s matches its guard', (to, ansar) => {

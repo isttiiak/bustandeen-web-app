@@ -59,11 +59,11 @@ describe('Admin account management (servant only)', () => {
     expect(res.status).toBe(403);
   });
 
-  test('an Ansar cannot register a new admin', async () => {
+  test('an Ansar cannot invite a new admin', async () => {
     const res = await request(app)
-      .post('/api/admin/accounts')
+      .post('/api/admin/accounts/invites')
       .set('X-Admin-Token', ansarToken)
-      .send({ email: 'new-ansar@test.dev', password: 'strongpassword1', role: 'ansar' });
+      .send({ email: 'new-ansar@test.dev', ansarDomain: 'general' });
     expect(res.status).toBe(403);
   });
 

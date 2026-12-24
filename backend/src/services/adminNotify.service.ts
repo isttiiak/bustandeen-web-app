@@ -9,7 +9,7 @@ import { escapeHtml, toSimpleHtml } from './sadaqahEmail.templates.js';
 // Emails from the panel to the people who run it (admin audit N2, N7, N13).
 // They never name a donor or a user: the panel shows that, behind its sign-in.
 
-const adminUrl = (path: string): string =>
+export const adminUrl = (path: string): string =>
   `https://${adminHostFromEnv() ?? 'admin.bustandeen.com'}${path}`;
 
 interface AdminMail {
@@ -18,18 +18,25 @@ interface AdminMail {
   lines: string[];
   /** The page of the panel to open, e.g. '/admin/sadaqah'. */
   page: string;
+  linkText?: string;
 }
 
 /** Never throws. When one mailbox cannot send, the other one tries: the
  *  news may well be that the first is broken. */
-export const mailAdmin = async ({ to, subject, lines, page }: AdminMail): Promise<boolean> => {
+export const mailAdmin = async ({
+  to,
+  subject,
+  lines,
+  page,
+  linkText = 'Open the admin panel',
+}: AdminMail): Promise<boolean> => {
   const url = adminUrl(page);
   const body = lines.join('\n\n');
   const mail = {
     to,
     subject,
     text: `${body}\n\n${url}`,
-    html: `${toSimpleHtml(body)}<p><a href="${escapeHtml(url)}">Open the admin panel</a></p>`,
+    html: `${toSimpleHtml(body)}<p><a href="${escapeHtml(url)}">${linkText}</a></p>`,
     fromName: 'Bustandeen Admin',
   };
   return !!(

@@ -11,6 +11,8 @@ const AdminZikrRequests = lazy(() => import('./pages/AdminZikrRequests.js'));
 const AdminUsers = lazy(() => import('./pages/AdminUsers.js'));
 const AdminUserDetail = lazy(() => import('./pages/AdminUserDetail.js'));
 const AdminAccounts = lazy(() => import('./pages/AdminAccounts.js'));
+const AdminMyAccount = lazy(() => import('./pages/AdminMyAccount.js'));
+const AdminInvite = lazy(() => import('./pages/AdminInvite.js'));
 const AdminFeedback = lazy(() => import('./pages/AdminFeedback.js'));
 const AdminAuditLog = lazy(() => import('./pages/AdminAuditLog.js'));
 const AdminOpsHealth = lazy(() => import('./pages/AdminOpsHealth.js'));
@@ -144,6 +146,16 @@ export default function AdminRoutes() {
           </AdminProtected>
         }
       />
+      <Route
+        path="/admin/account"
+        element={
+          <AdminProtected>
+            <AdminMyAccount />
+          </AdminProtected>
+        }
+      />
+      {/* Not behind the gate: an invited person has no sign-in yet. */}
+      <Route path="/admin/invite" element={<AdminInvite />} />
       <Route path="*" element={<Navigate to="/admin" replace />} />
     </Routes>
   );
