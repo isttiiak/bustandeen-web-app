@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { adminRead } from './adminData.js';
-import { mockAdmin, servant, signIn } from './adminMock.js';
+import { mockAdmin, openMenu, servant, signIn } from './adminMock.js';
 
 // Admin audit 2026-12-24, PR 1: signing in to the panel, with Firebase and the
 // API answered by e2e/adminMock.ts.
@@ -11,7 +11,7 @@ test.use({ colorScheme: 'dark', serviceWorkers: 'block' });
 const REQUESTS = '/admin/zikr-requests';
 const form = '#admin-email';
 const panel = (page: import('@playwright/test').Page) =>
-  page.getByRole('button', { name: 'Log out' });
+  page.getByRole('button', { name: /Menu$/ });
 
 test('a refused session goes back to the form, and signing in again works', async ({ page }) => {
   let refuse = false;
@@ -28,7 +28,8 @@ test('a refused session goes back to the form, and signing in again works', asyn
   // Home's own requests must be answered first, or they are the refused ones.
   await page.waitForLoadState('networkidle');
   refuse = true;
-  await page.locator(`a[href="${REQUESTS}"]`).first().click();
+  await openMenu(page);
+  await page.locator(`a[href="${REQUESTS}"]:visible`).first().click();
   await expect(page.locator(form)).toBeVisible();
   await expect(page.getByRole('alert')).toContainText('not registered');
 
@@ -102,7 +103,8 @@ test('the next admin in the same tab loads their own data', async ({ page }) => 
   await page.goto(REQUESTS);
   await signIn(page);
   await expect.poll(lists).toBe(1);
-  await panel(page).click();
+  await openMenu(page);
+  await page.getByRole('button', { name: 'Log out' }).click();
   await expect(page.locator(form)).toBeVisible();
   await expect(page.locator(form)).toHaveValue('');
   await signIn(page);
@@ -123,6 +125,7 @@ test('a changed password is reported as changed when only the last step fails', 
   });
   await page.goto('/admin');
   await signIn(page);
+  await openMenu(page);
   await page.getByRole('button', { name: 'Change password' }).click();
   const dialog = page.getByRole('dialog');
   await dialog.getByLabel('Current password').fill('mock-only-value');

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import AnimatedBackground from '../components/AnimatedBackground.js';
-import { AdminHero } from '../components/admin/adminParts.js';
+import { AdminTitle } from '../components/admin/adminParts.js';
 import { AnalyticsTab } from '../components/admin/sadaqah/AnalyticsTab.js';
 import { ExpensesTab } from '../components/admin/sadaqah/ExpensesTab.js';
 import { SubmissionsTab } from '../components/admin/sadaqah/SubmissionsTab.js';
@@ -30,8 +30,12 @@ export default function AdminSadaqah() {
         path="/admin/sadaqah"
         index={false}
       />
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
-        <AdminHero icon={BanknotesIcon} title={t('adminSadaqah.title', 'Sadaqah Admin')} />
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+        <AdminTitle
+          icon={BanknotesIcon}
+          title={t('adminSadaqah.title', 'Sadaqah')}
+          subtitle={t('adminSadaqah.subtitle', 'Donations, expenses and quarterly totals.')}
+        />
 
         <div className="flex gap-2 border-b border-brand-border pb-px">
           {tabs.map((tb) => (

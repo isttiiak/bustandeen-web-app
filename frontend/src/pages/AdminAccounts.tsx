@@ -7,7 +7,7 @@ import Seo from '../components/Seo.js';
 import { askAdmin } from '../store/useAdminConfirmStore.js';
 import {
   ADMIN_INPUT_SM,
-  AdminHero,
+  AdminTitle,
   BTN_DANGER,
   BTN_SMALL,
   OPTION_CHIP,
@@ -444,10 +444,10 @@ export default function AdminAccounts() {
         path="/admin/accounts"
         index={false}
       />
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
-        <AdminHero
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+        <AdminTitle
           icon={ShieldCheckIcon}
-          title={t('adminAccounts.title', 'Manage Ansars')}
+          title={t('adminAccounts.title', 'Ansars')}
           subtitle={t(
             'adminAccounts.subtitle',
             'Servant-only. Add a new Ansar, change which area they manage, or revoke an existing one. Every change takes effect immediately.'

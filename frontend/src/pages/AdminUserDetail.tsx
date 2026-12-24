@@ -9,7 +9,7 @@ import { askAdmin } from '../store/useAdminConfirmStore.js';
 import { useAdminDraft } from '../store/useAdminDraftStore.js';
 import {
   ADMIN_INPUT_SM,
-  AdminHero,
+  AdminTitle,
   BTN_DANGER,
   PILL_GOLD,
   PILL_RED,
@@ -144,7 +144,7 @@ export default function AdminUserDetail() {
         path="/admin/users"
         index={false}
       />
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
         <Link
           to="/admin/users"
           className="inline-flex items-center gap-1.5 text-white/80 text-sm hover:text-white"
@@ -157,7 +157,7 @@ export default function AdminUserDetail() {
 
         {user && (
           <>
-            <AdminHero
+            <AdminTitle
               icon={UserCircleIcon}
               title={
                 user.displayName ||
@@ -167,7 +167,7 @@ export default function AdminUserDetail() {
               subtitle={<span className="break-all">{user.email}</span>}
             >
               {(user.admin || user.disabled) && (
-                <div className="flex justify-center gap-2 mt-3">
+                <div className="flex gap-2 mt-2">
                   {user.admin && (
                     <span
                       title={`${user.admin.role}${user.admin.active ? '' : ', inactive'}`}
@@ -183,7 +183,7 @@ export default function AdminUserDetail() {
                   )}
                 </div>
               )}
-            </AdminHero>
+            </AdminTitle>
 
             <div className={`${CARD} p-4 grid grid-cols-2 sm:grid-cols-4 gap-4`}>
               <Field

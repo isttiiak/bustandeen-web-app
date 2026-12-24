@@ -6,7 +6,7 @@ import AnimatedBackground from '../components/AnimatedBackground.js';
 import { BTN_PRIMARY, CARD, OPTION_OFF, OPTION_ON } from '../components/bustanStyles.js';
 import {
   ADMIN_INPUT_SM,
-  AdminHero,
+  AdminTitle,
   BTN_DANGER,
   BTN_SMALL,
   OPTION_CHIP,
@@ -439,8 +439,12 @@ export default function AdminZikrRequests() {
         path="/admin/zikr-requests"
         index={false}
       />
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
-        <AdminHero icon={InboxStackIcon} title={t('adminZikr.title', 'Zikr Requests')} />
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+        <AdminTitle
+          icon={InboxStackIcon}
+          title={t('adminZikr.title', 'Zikr requests')}
+          subtitle={t('adminZikr.subtitle', 'Approve or reject what people suggest.')}
+        />
 
         <div className="flex gap-2">
           {(['pending', 'approved', 'rejected', 'all'] as const).map((s) => (

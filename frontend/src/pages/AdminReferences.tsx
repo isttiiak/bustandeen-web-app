@@ -4,7 +4,7 @@ import { ClipboardDocumentCheckIcon } from '@heroicons/react/24/outline';
 import AnimatedBackground from '../components/AnimatedBackground.js';
 import { askAdmin } from '../store/useAdminConfirmStore.js';
 import Seo from '../components/Seo.js';
-import { AdminHero, BTN_SMALL } from '../components/admin/adminParts.js';
+import { AdminTitle, BTN_SMALL } from '../components/admin/adminParts.js';
 import { BTN_PRIMARY, CARD } from '../components/bustanStyles.js';
 import {
   mappedReferences,
@@ -169,8 +169,8 @@ export default function AdminReferences() {
         path="/admin/references"
         index={false}
       />
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-5">
-        <AdminHero
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5">
+        <AdminTitle
           icon={ClipboardDocumentCheckIcon}
           title={t('adminReferences.title', 'Reference checks')}
           subtitle={t(

@@ -15,6 +15,19 @@ export const overviewHandler = async (
   }
 };
 
+export const queueHandler = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const queue = await adminStatsService.getQueue(req.admin!.role, req.admin!.ansarDomain);
+    res.json({ ok: true, ...queue });
+  } catch (err) {
+    next(err);
+  }
+};
+
 export const dailyHandler = async (
   _req: Request,
   res: Response,

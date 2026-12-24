@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { adminRead } from './adminData.js';
-import { mockAdmin, openPanel, type Reply } from './adminMock.js';
+import { mockAdmin, openMenu, openPanel, type Reply } from './adminMock.js';
 
 // Admin audit 2026-12-24, PR 4: what the panel shows and sends is correct.
 
@@ -198,7 +198,8 @@ test('the user list is right after disabling someone', async ({ page }) => {
     },
   });
   await openPanel(page);
-  await page.getByRole('link', { name: /User management/ }).click();
+  await openMenu(page);
+  await page.getByRole('link', { name: 'Users', exact: true }).click();
   const row = page.getByRole('row', { name: /person1@/ });
   await expect(row).toBeVisible();
   await expect(row).not.toContainText(/disabled/i);
@@ -233,6 +234,6 @@ test('the fields of a new email have their own names', async ({ page }) => {
   await button(page, 'Custom recipient').click();
   for (const name of ['To', 'Subject', 'Message'])
     await expect(page.getByRole('textbox', { name, exact: true })).toBeVisible();
-  await button(page, 'Tools').click();
+  await openMenu(page);
   await expect(page.getByRole('link', { name: 'Compose email' })).toBeVisible();
 });
