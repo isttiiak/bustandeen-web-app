@@ -127,7 +127,7 @@ test('fonts are self-hosted: Latin, Arabic and Bangla faces load from the site i
     };
   });
   expect(loaded).toEqual({ latin: true, arabic: true, bangla: true });
-  expect([...fontHosts]).toEqual(['localhost:4173']);
+  expect([...fontHosts]).toEqual([new URL(page.url()).host]);
 });
 
 test('the manifest is installable-rich and every asset it lists exists', async ({ request }) => {

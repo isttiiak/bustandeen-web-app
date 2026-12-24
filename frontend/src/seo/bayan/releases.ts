@@ -21,6 +21,32 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.210.8',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Better care of your details behind the scenes',
+        added: [
+          "When someone on our team opens a person's account details, that is now recorded, so it is always clear who looked and when.",
+        ],
+        fixed: [
+          'Our own records no longer keep the full email address of a donor we write to.',
+          'Screen readers now say what an "are you sure?" question is about.',
+        ],
+      },
+      bn: {
+        title: 'আড়ালে আপনার তথ্যের আরও যত্ন',
+        added: [
+          'আমাদের দলের কেউ কারও অ্যাকাউন্টের তথ্য খুললে এখন তা লিখে রাখা হয়, তাই কে কখন দেখেছেন তা সব সময় পরিষ্কার থাকে।',
+        ],
+        fixed: [
+          'আমরা যে দাতাকে ইমেইল লিখি, তাঁর পুরো ইমেইল ঠিকানা আর আমাদের নিজস্ব রেকর্ডে রাখা হয় না।',
+          '"আপনি কি নিশ্চিত?" ধরনের প্রশ্ন কী নিয়ে, স্ক্রিন রিডার এখন তা বলে দেয়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.210.7',
     date: '2026-12-24',
     text: {

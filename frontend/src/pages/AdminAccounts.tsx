@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import AnimatedBackground from '../components/AnimatedBackground.js';
 import { PlusIcon, ShieldCheckIcon } from '@heroicons/react/24/outline';
 import Seo from '../components/Seo.js';
+import ConfirmDialog from '../components/ConfirmDialog.js';
 import {
   ADMIN_INPUT_SM,
   AdminHero,
@@ -286,6 +287,11 @@ function AccountRow({ account }: { account: AdminAccountListItem }) {
   const sendReset = useSendAdminPasswordReset();
   const resetMfa = useResetAdminMfa();
   const isSelf = account.email === myEmail;
+  // Both wait for a yes: the select keeps showing the current area until then.
+  const [newDomain, setNewDomain] = useState<AnsarDomain>('general');
+  const [confirmDomain, setConfirmDomain] = useState(false);
+  const [confirmActive, setConfirmActive] = useState(false);
+  const who = account.displayName ? `${account.displayName} (${account.email})` : account.email;
 
   return (
     <tr className="border-b border-brand-border/60 last:border-0">
@@ -303,9 +309,10 @@ function AccountRow({ account }: { account: AdminAccountListItem }) {
         {account.role === 'ansar' ? (
           <select
             value={account.ansarDomain ?? 'general'}
-            onChange={(e) =>
-              setDomain.mutate({ id: account.id, ansarDomain: e.target.value as AnsarDomain })
-            }
+            onChange={(e) => {
+              setNewDomain(e.target.value as AnsarDomain);
+              setConfirmDomain(true);
+            }}
             disabled={setDomain.isPending}
             aria-label={t('adminAccounts.colDomain', 'Domain')}
             className={`${ADMIN_INPUT_SM} !py-1 text-xs disabled:opacity-50`}
@@ -330,13 +337,13 @@ function AccountRow({ account }: { account: AdminAccountListItem }) {
           : t('adminAccounts.mfaOff', 'Not set up')}
       </td>
       <td className="px-3 py-2 text-white/70">
-        {account.lastLoginAt ? new Date(account.lastLoginAt).toLocaleString() : '-'}
+        {account.lastActiveAt ? new Date(account.lastActiveAt).toLocaleString() : '-'}
       </td>
       <td className="px-3 py-2">
         {!isSelf && (
           <div className="flex flex-wrap items-center gap-2">
             <button
-              onClick={() => setActive.mutate({ id: account.id, active: !account.active })}
+              onClick={() => setConfirmActive(true)}
               disabled={setActive.isPending}
               className={account.active ? BTN_DANGER : BTN_SMALL}
             >
@@ -396,6 +403,62 @@ function AccountRow({ account }: { account: AdminAccountListItem }) {
             )}
           </div>
         )}
+        <ConfirmDialog
+          open={confirmActive}
+          icon={<ShieldCheckIcon className="w-6 h-6" aria-hidden="true" />}
+          title={
+            account.active
+              ? t('adminAccounts.deactivateTitle', 'Deactivate this admin?')
+              : t('adminAccounts.reactivateTitle', 'Reactivate this admin?')
+          }
+          message={
+            account.active
+              ? t(
+                  'adminAccounts.deactivateBody',
+                  '{{who}} loses access to the panel at once, on every device. You can reactivate them later.',
+                  { who }
+                )
+              : t(
+                  'adminAccounts.reactivateBody',
+                  '{{who}} can use the panel again after signing in.',
+                  { who }
+                )
+          }
+          confirmLabel={
+            account.active
+              ? t('adminAccounts.deactivate', 'Deactivate')
+              : t('adminAccounts.reactivate', 'Reactivate')
+          }
+          onConfirm={() => {
+            setConfirmActive(false);
+            setActive.mutate({ id: account.id, active: !account.active });
+          }}
+          onCancel={() => setConfirmActive(false)}
+        />
+        <ConfirmDialog
+          open={confirmDomain}
+          icon={<ShieldCheckIcon className="w-6 h-6" aria-hidden="true" />}
+          title={t('adminAccounts.areaTitle', 'Change what they manage?')}
+          message={
+            newDomain === 'sadaqah'
+              ? t(
+                  'adminAccounts.areaToSadaqah',
+                  '{{who}} will review donations and expenses, and no longer see zikr requests, feedback and announcements.',
+                  { who }
+                )
+              : t(
+                  'adminAccounts.areaToGeneral',
+                  '{{who}} will handle zikr requests, feedback and announcements, and no longer see donations and expenses.',
+                  { who }
+                )
+          }
+          confirmLabel={t('adminAccounts.areaConfirm', 'Change area')}
+          onConfirm={() => {
+            setConfirmDomain(false);
+            setDomain.mutate({ id: account.id, ansarDomain: newDomain });
+          }}
+          onCancel={() => setConfirmDomain(false)}
+        />
       </td>
     </tr>
   );
@@ -438,7 +501,7 @@ export default function AdminAccounts() {
                   <th className="px-3 py-2">{t('adminAccounts.colDomain', 'Domain')}</th>
                   <th className="px-3 py-2">{t('adminAccounts.colStatus', 'Status')}</th>
                   <th className="px-3 py-2">{t('adminAccounts.colMfa', 'Authenticator')}</th>
-                  <th className="px-3 py-2">{t('adminAccounts.colLastLogin', 'Last login')}</th>
+                  <th className="px-3 py-2">{t('adminAccounts.colLastActive', 'Last active')}</th>
                   <th className="px-3 py-2" />
                 </tr>
               </thead>
