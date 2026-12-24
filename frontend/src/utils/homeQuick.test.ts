@@ -22,7 +22,7 @@ import {
   setQuickZikr,
 } from './zikrQuick.js';
 import { QURAN_LAST_KEY, continueHref, getLastRead, setLastRead } from './quranLastRead.js';
-import { nextSunnahFast, quickFastPlan } from './fastingQuick.js';
+import { isFridayAlone, nextSunnahFast, quickFastPlan } from './fastingQuick.js';
 import type { DayRuling } from './fastingRules.js';
 
 // T3.4 E: Home quick sections (Quran, Zikr, Fasting) and their settings.
@@ -267,5 +267,25 @@ describe('nextSunnahFast', () => {
     const next = nextSunnahFast(new Date('2026-10-15T12:00:00+06:00'));
     expect(next?.kind).toBe('mon_thu');
     expect(next?.date.getDate()).toBe(19);
+  });
+});
+
+describe('isFridayAlone', () => {
+  const next = (day: string) => nextSunnahFast(new Date(`${day}T12:00:00+06:00`))!;
+
+  it('a Friday in the first days of Dhul Ḥijjah, unless Thursday is fasted too', () => {
+    const friday = next('2027-05-06'); // 2027-05-07 is a Friday and 1 Dhul Ḥijjah
+    expect(friday.kind).toBe('dhul_hijjah');
+    expect(isFridayAlone(friday.ruling, undefined)).toBe(true);
+    expect(isFridayAlone(friday.ruling, 'broken')).toBe(true);
+    expect(isFridayAlone(friday.ruling, 'intended')).toBe(false);
+    expect(isFridayAlone(friday.ruling, 'completed')).toBe(false);
+  });
+
+  it('not a Friday with its own virtue, nor another day', () => {
+    const white = next('2027-06-17'); // Friday 2027-06-18 is a white day
+    expect(white.kind).toBe('ayyam_bid');
+    expect(isFridayAlone(white.ruling, undefined)).toBe(false);
+    expect(isFridayAlone(next('2026-10-15').ruling, undefined)).toBe(false);
   });
 });

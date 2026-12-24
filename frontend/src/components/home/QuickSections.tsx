@@ -12,7 +12,7 @@ import {
   useUpsertFastingLog,
 } from '../../hooks/useFasting.js';
 import { useZikrStore } from '../../store/useZikrStore.js';
-import { formatLocaleDate, formatLocaleNumber } from '../../utils/localeDate.js';
+import { formatLocaleNumber } from '../../utils/localeDate.js';
 import {
   loadSurahList,
   locateGlobalAyah,
@@ -23,12 +23,13 @@ import { continueHref, getLastRead } from '../../utils/quranLastRead.js';
 import { counterHref, getQuickZikr, type QuickZikr } from '../../utils/zikrQuick.js';
 import { zikrDisplayName } from '../../utils/zikrLibrary.js';
 import { getDayRuling, VOLUNTARY_BY_ID } from '../../utils/fastingRules.js';
-import { nextSunnahFast, quickFastPlan } from '../../utils/fastingQuick.js';
-import { deviceYmd, ymdNoon, calcPrayerTimesForDay, formatTime, fastDate } from '@bustandeen/core';
+import { quickFastPlan } from '../../utils/fastingQuick.js';
+import { ymdNoon, fastDate } from '@bustandeen/core';
 import { celebrateSmall } from '../../utils/celebrate.js';
 import ZikrLogCountsModal from '../zikr/ZikrLogCountsModal.js';
 import ZikrQuickConfirm from '../zikr/ZikrQuickConfirm.js';
 import { useDiscreet } from '../../hooks/useDiscreet.js';
+import NextSunnahFast from './NextSunnahFast.js';
 
 /** Home's per-habit quick sections (T3.4 E): one compact card each, at most
  *  two rows of actions, in the user's habit order (utils/homeSections.ts). */
@@ -285,23 +286,6 @@ export function FastingQuickCard({ excused }: { excused: boolean }) {
   const fasting = log?.status === 'intended' || log?.status === 'completed';
   const broke = log?.status === 'broken';
 
-  const next = useMemo(() => {
-    const n = nextSunnahFast(ymdNoon(date));
-    if (!n) return null;
-    let times: { sehri: Date; maghrib: Date } | null = null;
-    try {
-      const raw = localStorage.getItem('bustandeen_location');
-      if (raw) {
-        const loc = JSON.parse(raw) as { latitude: number; longitude: number };
-        const pt = calcPrayerTimesForDay(loc.latitude, loc.longitude, deviceYmd(n.date));
-        times = { sehri: pt.sehri, maghrib: pt.maghrib };
-      }
-    } catch {
-      times = null;
-    }
-    return { ...n, times };
-  }, [date]);
-
   const yes = () => {
     if (fasting || broke) {
       // A second tap undoes it (Istiak: no separate "No").
@@ -400,33 +384,7 @@ export function FastingQuickCard({ excused }: { excused: boolean }) {
           )}
         </div>
       )}
-      {(!excused || discreet) && next && (
-        <p className="mt-2.5 flex items-start gap-1.5 text-[11px] text-white/70 leading-snug">
-          <span
-            className="mt-1 w-1.5 h-1.5 rounded-full bg-brand-gold shrink-0"
-            aria-hidden="true"
-          />
-          <span>
-            {next.kind === 'mon_thu'
-              ? t('home.quick.nextSunnahDay', 'Next sunnah fast: {{day}}', {
-                  day: formatLocaleDate(next.date, { weekday: 'long' }),
-                })
-              : t('home.quick.nextSunnah', 'Next sunnah fast: {{day}}, {{kind}}', {
-                  day: formatLocaleDate(next.date, { weekday: 'long' }),
-                  kind: kindLabel(next.kind),
-                })}
-            {next.times &&
-              ` · ${t(
-                'home.quick.suhoorIftar',
-                'suḥūr until {{fajr}}, ifṭār (Maghrib) {{maghrib}}',
-                {
-                  fajr: formatTime(next.times.sehri),
-                  maghrib: formatTime(next.times.maghrib),
-                }
-              )}`}
-          </span>
-        </p>
-      )}
+      {(!excused || discreet) && <NextSunnahFast date={date} todayStatus={log?.status} />}
     </Shell>
   );
 }
