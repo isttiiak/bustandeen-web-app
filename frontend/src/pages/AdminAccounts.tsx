@@ -13,6 +13,7 @@ import {
   PILL_EMERALD,
   PILL_GOLD,
   PILL_MUTED,
+  TableScroll,
 } from '../components/admin/adminParts.js';
 import {
   BTN_PRIMARY,
@@ -35,6 +36,7 @@ import {
   type AdminFirebaseLink,
 } from '../hooks/useAdminAccounts.js';
 import type { AnsarDomain } from '../store/useAdminStore.js';
+import { QueryState } from '../components/admin/QueryState.js';
 
 function AddAnsarForm() {
   const { t } = useTranslation();
@@ -186,7 +188,8 @@ function TwoStepCard({ accounts }: { accounts: AdminAccountListItem[] | undefine
   const { t } = useTranslation();
   const myEmail = useAdminStore((s) => s.email);
   const startMfaSetup = useAdminStore((s) => s.startMfaSetup);
-  const { data: policy } = useAdminMfaPolicy();
+  const policyQuery = useAdminMfaPolicy();
+  const policy = policyQuery.data;
   const setPolicy = useSetAdminMfaPolicy();
   const on = policy?.mfaRequired ?? false;
   const me = accounts?.find((a) => a.email === myEmail);
@@ -218,21 +221,26 @@ function TwoStepCard({ accounts }: { accounts: AdminAccountListItem[] | undefine
         <div className="space-y-1">
           <h2 id="two-step-title" className="font-display text-white font-bold text-base">
             {t('adminAccounts.twoStepTitle', 'Two-step sign-in')}{' '}
-            <span className={on ? PILL_EMERALD : PILL_MUTED}>
-              {on ? t('adminAccounts.twoStepOn', 'On') : t('adminAccounts.twoStepOff', 'Off')}
-            </span>
+            {policy && (
+              <span className={on ? PILL_EMERALD : PILL_MUTED}>
+                {on ? t('adminAccounts.twoStepOn', 'On') : t('adminAccounts.twoStepOff', 'Off')}
+              </span>
+            )}
           </h2>
-          <p className="text-sm text-white/80">
-            {on
-              ? t(
-                  'adminAccounts.twoStepOnText',
-                  'Every admin enters a code from their authenticator app after the password.'
-                )
-              : t(
-                  'adminAccounts.twoStepOffText',
-                  'Admins sign in with the password only. Turn it on before the panel is used by others.'
-                )}
-          </p>
+          <QueryState query={policyQuery} what="the two-step setting" />
+          {policy && (
+            <p className="text-sm text-white/80">
+              {on
+                ? t(
+                    'adminAccounts.twoStepOnText',
+                    'Every admin enters a code from their authenticator app after the password.'
+                  )
+                : t(
+                    'adminAccounts.twoStepOffText',
+                    'Admins sign in with the password only. Turn it on before the panel is used by others.'
+                  )}
+            </p>
+          )}
         </div>
         <button
           type="button"
@@ -256,7 +264,7 @@ function TwoStepCard({ accounts }: { accounts: AdminAccountListItem[] | undefine
           })}
         </p>
       )}
-      {me && !me.mfaEnabled && !on && (
+      {policy && me && !me.mfaEnabled && !on && (
         <button type="button" onClick={startMfaSetup} className={BTN_SMALL}>
           {t('adminAccounts.setUpMine', 'Set up my authenticator now')}
         </button>
@@ -395,7 +403,8 @@ function AccountRow({ account }: { account: AdminAccountListItem }) {
 
 export default function AdminAccounts() {
   const { t } = useTranslation();
-  const { data: accounts, isLoading } = useAdminAccounts();
+  const query = useAdminAccounts();
+  const accounts = query.data;
 
   return (
     <AnimatedBackground variant="dark">
@@ -419,32 +428,28 @@ export default function AdminAccounts() {
 
         <AddAnsarForm />
 
-        <div className="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="text-left text-white/70 text-xs uppercase tracking-wide border-b border-brand-border">
-                <th className="px-3 py-2">{t('adminAccounts.colEmail', 'Email')}</th>
-                <th className="px-3 py-2">{t('adminAccounts.colRole', 'Role')}</th>
-                <th className="px-3 py-2">{t('adminAccounts.colDomain', 'Domain')}</th>
-                <th className="px-3 py-2">{t('adminAccounts.colStatus', 'Status')}</th>
-                <th className="px-3 py-2">{t('adminAccounts.colMfa', 'Authenticator')}</th>
-                <th className="px-3 py-2">{t('adminAccounts.colLastLogin', 'Last login')}</th>
-                <th className="px-3 py-2" />
-              </tr>
-            </thead>
-            <tbody>
-              {isLoading && (
-                <tr>
-                  <td colSpan={7} className="text-center text-white/70 py-6">
-                    {t('common.loading', 'Loading…')}
-                  </td>
+        <div className="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 overflow-hidden">
+          <TableScroll label="Admin accounts">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="text-left text-white/70 text-xs uppercase tracking-wide border-b border-brand-border">
+                  <th className="px-3 py-2">{t('adminAccounts.colEmail', 'Email')}</th>
+                  <th className="px-3 py-2">{t('adminAccounts.colRole', 'Role')}</th>
+                  <th className="px-3 py-2">{t('adminAccounts.colDomain', 'Domain')}</th>
+                  <th className="px-3 py-2">{t('adminAccounts.colStatus', 'Status')}</th>
+                  <th className="px-3 py-2">{t('adminAccounts.colMfa', 'Authenticator')}</th>
+                  <th className="px-3 py-2">{t('adminAccounts.colLastLogin', 'Last login')}</th>
+                  <th className="px-3 py-2" />
                 </tr>
-              )}
-              {accounts?.map((a) => (
-                <AccountRow key={a.id} account={a} />
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                <QueryState query={query} what="the accounts" colSpan={7} />
+                {accounts?.map((a) => (
+                  <AccountRow key={a.id} account={a} />
+                ))}
+              </tbody>
+            </table>
+          </TableScroll>
         </div>
       </div>
     </AnimatedBackground>

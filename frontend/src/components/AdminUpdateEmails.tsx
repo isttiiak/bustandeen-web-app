@@ -11,10 +11,13 @@ import {
 import { ADMIN_INPUT_SM } from './admin/adminParts.js';
 import UpdateEmailRow, { errorText } from './admin/UpdateEmailRow.js';
 import { BTN_PRIMARY, CARD } from './bustanStyles.js';
+import { QueryState } from './admin/QueryState.js';
 
 export default function AdminUpdateEmails() {
-  const { data: audience, isLoading: audienceLoading } = useUpdateEmailAudience();
-  const { data: campaigns } = useUpdateEmailCampaigns();
+  const audienceQuery = useUpdateEmailAudience();
+  const audience = audienceQuery.data;
+  const campaignsQuery = useUpdateEmailCampaigns();
+  const campaigns = campaignsQuery.data;
 
   // Either a group (brothers / sisters / all) or a custom list of addresses.
   const [mode, setMode] = useState<'group' | 'custom'>('group');
@@ -321,11 +324,12 @@ ${trailer}`);
         </div>
 
         <div className="flex items-center justify-between gap-3 flex-wrap">
-          <p className="text-white/70 text-xs">
-            {audienceLoading
-              ? 'Counting…'
-              : `${recipientCount} recipient${recipientCount === 1 ? '' : 's'}`}
-          </p>
+          <QueryState query={audienceQuery} what="the recipients" />
+          {audience && (
+            <p className="text-white/70 text-xs">
+              {recipientCount} recipient{recipientCount === 1 ? '' : 's'}
+            </p>
+          )}
           <button onClick={() => setConfirmOpen(true)} disabled={!canSend} className={BTN_PRIMARY}>
             {send.isPending ? 'Sending…' : 'Send update'}
           </button>
@@ -351,9 +355,11 @@ ${trailer}`);
       <section className="space-y-3">
         <h2 className="text-white/80 font-bold text-sm uppercase tracking-widest">Sent updates</h2>
         <div className={`${CARD} p-4 space-y-3`}>
-          {campaigns?.length === 0 && (
-            <p className="text-white/70 text-sm">No update emails sent yet.</p>
-          )}
+          <QueryState
+            query={campaignsQuery}
+            what="the sent updates"
+            empty={campaigns?.length === 0 && 'No update emails sent yet.'}
+          />
           {campaigns?.map((c) => (
             <UpdateEmailRow key={c._id} c={c} />
           ))}

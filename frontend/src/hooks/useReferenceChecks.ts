@@ -49,6 +49,7 @@ function useRefresh() {
 export function useSaveReferenceCheck() {
   const refresh = useRefresh();
   return useMutation({
+    meta: { showsError: true },
     mutationFn: async (input: SaveReferenceCheck) =>
       (await api.put<{ ok: boolean; check: ManualCheck }>('/api/admin/references/checks', input))
         .data,
@@ -59,6 +60,7 @@ export function useSaveReferenceCheck() {
 export function useClearReferenceCheck() {
   const refresh = useRefresh();
   return useMutation({
+    meta: { showsError: true },
     mutationFn: async (refId: string) =>
       (await api.delete(`/api/admin/references/checks/${encodeURIComponent(refId)}`)).data,
     onSuccess: refresh,

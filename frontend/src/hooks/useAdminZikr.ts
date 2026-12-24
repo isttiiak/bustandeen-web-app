@@ -169,6 +169,7 @@ export function useUpdateLibraryItem() {
 export function useDeleteLibraryItem() {
   const queryClient = useQueryClient();
   return useMutation({
+    meta: { success: 'Removed from the library.' },
     mutationFn: (id: string) => api.delete(`/api/admin/zikr-requests/library/${id}`),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['admin', 'zikr-library'] });

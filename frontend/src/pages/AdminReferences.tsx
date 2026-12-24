@@ -17,6 +17,8 @@ import {
   useSaveReferenceCheck,
 } from '../hooks/useReferenceChecks.js';
 import { publicSiteUrl } from '../utils/siteLinks.js';
+import { serverReason } from '../utils/adminErrors.js';
+import { QueryState } from '../components/admin/QueryState.js';
 
 // Manual checks on the reference map (/references), the Servant and the
 // general Ansar. A change
@@ -41,7 +43,8 @@ const today = () => {
 
 export default function AdminReferences() {
   const { t } = useTranslation();
-  const { data: checks, isLoading, isError } = useAdminReferenceChecks();
+  const checksQuery = useAdminReferenceChecks();
+  const checks = checksQuery.data;
   const save = useSaveReferenceCheck();
   const clear = useClearReferenceCheck();
   const [by, setBy] = useState(() => localStorage.getItem(BY_KEY) ?? '');
@@ -49,7 +52,9 @@ export default function AdminReferences() {
   const [onlyOpen, setOnlyOpen] = useState(true);
   const [toClear, setToClear] = useState<MappedReference | null>(null);
 
-  const all = useMemo(() => mappedReferences(checks ?? {}), [checks]);
+  // No list until the saved checks are known: without them every reference
+  // looks unchecked, and marking one would overwrite the real check.
+  const all = useMemo(() => (checks ? mappedReferences(checks) : []), [checks]);
   const marked = all.filter((r) => r.manual).length;
   const q = query.trim().toLowerCase();
   const shown = all.filter(
@@ -102,19 +107,15 @@ export default function AdminReferences() {
             className={`${FIELD} w-full`}
           />
           <p className="text-xs text-white/70">
-            {isLoading
-              ? 'Loading the checks… '
-              : `${marked} of ${all.length} references checked by hand. `}
+            {checks && `${marked} of ${all.length} references checked by hand. `}
             <a href={`${publicSiteUrl().replace(/\/$/, '')}/references`} className="underline">
               Open the public page
             </a>
           </p>
-          {isError && (
-            <p className="text-xs text-red-400">Could not load the saved checks. Try again.</p>
-          )}
+          <QueryState query={checksQuery} what="the saved checks" />
           {error && (
             <p className="text-xs text-red-400" role="alert">
-              Not saved: {error instanceof Error ? error.message : 'try again'}.
+              Not saved. {serverReason(error) ?? 'Please try again.'}
             </p>
           )}
         </section>

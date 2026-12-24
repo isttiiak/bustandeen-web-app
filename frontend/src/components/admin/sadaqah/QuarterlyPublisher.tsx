@@ -9,6 +9,7 @@ import {
   useQuarterlyPreview,
   useUnpublishQuarterly,
 } from '../../../hooks/useAdminSadaqah.js';
+import { QueryState } from '../QueryState.js';
 
 /** Current quarter as 'YYYY-Qn' — the default starting point for the
  *  publish flow, since publishing last quarter's final numbers is the most
@@ -20,7 +21,8 @@ function currentQuarter(): string {
 
 export function QuarterlyPublisher() {
   const { t } = useTranslation();
-  const { data: quarterlyList } = useAdminQuarterlyList();
+  const query = useAdminQuarterlyList();
+  const quarterlyList = query.data;
   const preview = useQuarterlyPreview();
   const publish = usePublishQuarterly();
   const unpublish = useUnpublishQuarterly();
@@ -114,9 +116,11 @@ export function QuarterlyPublisher() {
           <p className="text-white/70 text-xs font-bold uppercase tracking-wide">
             {t('adminSadaqah.publishedQuarters', 'Quarters')}
           </p>
-          {quarterlyList?.length === 0 && (
-            <p className="text-white/70 text-sm">{t('adminSadaqah.noQuarters', 'None yet.')}</p>
-          )}
+          <QueryState
+            query={query}
+            what="the quarters"
+            empty={quarterlyList?.length === 0 && t('adminSadaqah.noQuarters', 'None yet.')}
+          />
           {quarterlyList?.map((q) => (
             <div
               key={q.quarter}

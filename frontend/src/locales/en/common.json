@@ -126,7 +126,6 @@
     "unavailable": "The server could not be reached. You are still signed in, so please try again in a moment."
   },
   "adminSadaqah": {
-    "actionFailed": "That did not go through. Please try again.",
     "emailSent": "Email sent.",
     "seoTitle": "Sadaqah Admin",
     "title": "Sadaqah Admin",
@@ -154,9 +153,6 @@
     "colAmount": "Amount",
     "colTrxId": "Trx ID",
     "colStatus": "Status",
-    "prevPage": "Prev",
-    "pageOf": "Page {{page}} of {{total}}",
-    "nextPage": "Next",
     "quarterlyTitle": "Quarterly breakdown",
     "noQuarters": "No quarters recorded yet.",
     "edit": "Edit",

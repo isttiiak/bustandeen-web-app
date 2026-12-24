@@ -55,6 +55,7 @@ export function useAdminMoonSighting() {
 export function useCreateMoonSighting() {
   const queryClient = useQueryClient();
   return useMutation({
+    meta: { showsError: true },
     mutationFn: async (input: NewMoonSighting) =>
       (await api.post<SavedMoonSighting>('/api/admin/moon-sighting', input)).data,
     onSuccess: () => {

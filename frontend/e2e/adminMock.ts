@@ -1,4 +1,4 @@
-import type { Page, Route } from '@playwright/test';
+import { expect, type Page, type Route } from '@playwright/test';
 
 /**
  * A signed-in admin panel without Firebase or a backend: both are answered
@@ -6,7 +6,7 @@ import type { Page, Route } from '@playwright/test';
  * path or a Firebase operation, 'abort' for "no network", or nothing for the
  * default (a Servant whose lists are all empty).
  */
-type Reply = [status: number, body: unknown] | 'abort';
+export type Reply = [status: number, body: unknown] | 'abort';
 
 interface AdminMock {
   api?: (path: string, method: string) => Reply | undefined;
@@ -82,4 +82,12 @@ export async function signIn(page: Page): Promise<void> {
   await page.locator('#admin-email').fill('servant@example.test');
   await page.locator('#admin-password').fill('mock-only-value');
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+}
+
+/** Signs in and waits until the panel is open, so the next page.goto finds
+ *  the sign-in already stored. */
+export async function openPanel(page: Page): Promise<void> {
+  await page.goto('/admin');
+  await signIn(page);
+  await expect(page.getByRole('heading', { name: 'Admin overview' })).toBeVisible();
 }

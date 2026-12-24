@@ -21,7 +21,7 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
-    version: '5.210.2',
+    version: '5.210.3',
     date: '2026-12-24',
     text: {
       en: {
@@ -34,6 +34,24 @@ export const RELEASES: Release[] = [
         title: 'ক্যালেন্ডারের নিয়ম এক জায়গায়',
         added: [
           'ইসলামি ক্যালেন্ডারের মাস, বাংলা তারিখ আর ক্যালেন্ডারে চিহ্নিত দিনগুলোর নিয়ম এখন ওয়েবসাইট ও আসন্ন মোবাইল অ্যাপের জন্য একই জায়গায় রাখা হয়েছে, তাই দুটোতেই একই দেখাবে। ক্যালেন্ডারে সবকিছু আগের মতোই আছে।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.210.2',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Behind the scenes: our team sees problems sooner',
+        fixed: [
+          'When something did not load or save in the tools our team uses, they were often not told. Now they see it at once, so your messages and requests are less likely to be missed.',
+        ],
+      },
+      bn: {
+        title: 'পর্দার আড়ালে: সমস্যা এখন আরও আগে চোখে পড়ে',
+        fixed: [
+          'আমাদের দলের কাজের পাতায় কিছু লোড বা সংরক্ষণ না হলে আগে অনেক সময় তা বোঝা যেত না। এখন সঙ্গে সঙ্গে জানা যায়, তাই আপনার বার্তা বা অনুরোধ চোখ এড়িয়ে যাওয়ার আশঙ্কা কম।',
         ],
       },
     },

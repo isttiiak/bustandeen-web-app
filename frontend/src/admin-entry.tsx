@@ -9,7 +9,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 import { LazyMotion } from 'framer-motion';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from 'react-hot-toast';
 import i18n, { i18nReady } from './i18n.js';
 import './fonts.js';
@@ -22,14 +22,11 @@ import AdminRoutes from './adminRoutes.js';
 import { AdminFallback } from './adminGuards.js';
 import { initErrorReporting } from './utils/errorReporting.js';
 import { API_BASE } from './lib/api.js';
+import { createAdminQueryClient } from './lib/adminQueryClient.js';
 
 initErrorReporting(API_BASE);
 
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: { staleTime: 60_000, refetchOnWindowFocus: false, retry: 1 },
-  },
-});
+const queryClient = createAdminQueryClient();
 
 const loadMotionFeatures = () => import('./motionFeatures.js').then((mod) => mod.default);
 
