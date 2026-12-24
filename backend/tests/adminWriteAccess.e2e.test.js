@@ -20,6 +20,7 @@ const MOUNTS = {
   adminOps: '/ops',
   adminReferenceCheck: '/references',
   adminSadaqah: '/sadaqah',
+  adminSearch: '/search',
   adminStats: '/stats',
   adminUsers: '/users',
   adminZikr: '/zikr-requests',
@@ -63,6 +64,10 @@ const WRITES = [
   ['DELETE /sadaqah/:id', 'servant', RECENT],
   ['POST /sadaqah/donor-email-send', 'servant'],
   ['POST /sadaqah/expenses', 'sadaqah'],
+  // Files with personal data (N12).
+  ['POST /sadaqah/export', 'servant', RECENT],
+  ['POST /sadaqah/expenses/export', 'servant', RECENT],
+  ['POST /audit-log/export', 'servant', RECENT],
   ['DELETE /sadaqah/expenses/:id', 'servant', RECENT],
   ['POST /sadaqah/quarterly/:quarter/publish', 'servant'],
   ['PATCH /sadaqah/quarterly/:quarter/unpublish', 'servant'],

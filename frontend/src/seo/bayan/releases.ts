@@ -21,7 +21,7 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
-    version: '5.219.0',
+    version: '5.220.0',
     date: '2026-12-25',
     text: {
       en: {
@@ -34,6 +34,26 @@ export const RELEASES: Release[] = [
         title: 'অ্যান্ড্রয়েড অ্যাপের প্রস্তুতি',
         added: [
           'আমরা অ্যান্ড্রয়েডের জন্য Bustandeen অ্যাপ তৈরি করছি। অ্যাপটি কখন আপডেট করা দরকার, আমাদের সার্ভার এখন তা জানাতে পারে। ওয়েবসাইটে আপনার জন্য কিছুই বদলায়নি।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.219.0',
+    date: '2026-12-25',
+    text: {
+      en: {
+        title: 'Donations are easier for us to check',
+        added: [
+          'Our team can now compare the donations that are waiting with the bKash or Nagad statement in one step. A person still confirms every donation.',
+          'When you write to us, we find your earlier messages and requests faster.',
+        ],
+      },
+      bn: {
+        title: 'দান যাচাই করা এখন আমাদের জন্য আরও সহজ',
+        added: [
+          'আমাদের দল এখন অপেক্ষায় থাকা দানগুলো বিকাশ বা নগদের স্টেটমেন্টের সঙ্গে একবারেই মিলিয়ে দেখতে পারে। প্রতিটি দান এখনও একজন মানুষই নিশ্চিত করেন।',
+          'আপনি আমাদের লিখলে আপনার আগের বার্তা ও অনুরোধ আমরা এখন আরও দ্রুত খুঁজে পাই।',
         ],
       },
     },

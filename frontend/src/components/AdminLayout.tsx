@@ -1,13 +1,18 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
-import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
+import { Bars3Icon, MagnifyingGlassIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { BrandMark } from './BrandMark.js';
 import { useAdminStore } from '../store/useAdminStore.js';
 import { useAdminQueue } from '../hooks/useAdminStats.js';
 import { useEscapeKey } from '../hooks/useEscapeKey.js';
 import AdminConfirm from './admin/AdminConfirm.js';
 import AdminMenu from './admin/AdminMenu.js';
+import AdminSearch from './admin/AdminSearch.js';
+import { openDialogs } from './admin/openDialogs.js';
+import { PanelHidden } from './admin/panelHidden.js';
 import AdminSessionEnding from './admin/AdminSessionEnding.js';
+
+const SEARCH_KEYS = /Mac|iP(hone|ad)/.test(navigator.userAgent) ? '⌘K' : 'Ctrl K';
 
 /**
  * The admin panel's OWN chrome — deliberately never the main app's Navbar
@@ -30,13 +35,28 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const { key } = useLocation();
+  const [searching, setSearching] = useState(false);
+  const hidden = useContext(PanelHidden);
 
   useEffect(() => setMenuOpen(false), [key]);
   const closeMenu = useCallback(() => {
     setMenuOpen(false);
     menuButton.current?.focus();
   }, []);
-  useEscapeKey(closeMenu, menuOpen);
+  useEscapeKey(closeMenu, menuOpen && !searching);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key.toLowerCase() !== 'k' || !(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey)
+        return;
+      // The browser has its own use for it: never both.
+      e.preventDefault();
+      // Not over another dialog, or while the gate asks for the password.
+      if (!hidden && openDialogs.length === 0) setSearching(true);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [hidden]);
 
   const brand = (
     <Link
@@ -60,6 +80,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       </a>
       <aside className="sticky top-0 hidden h-screen overflow-y-auto border-r border-brand-border bg-brand-deep lg:flex lg:flex-col">
         <div className="px-5 pt-3">{brand}</div>
+        <div className="px-2.5 pt-2">
+          <button
+            type="button"
+            onClick={() => setSearching(true)}
+            className="flex min-h-[44px] w-full items-center gap-2.5 rounded-control border border-brand-border bg-brand-surface px-3 text-sm text-white/85 hover:text-white"
+          >
+            <MagnifyingGlassIcon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+            Search
+            <kbd className="ml-auto font-sans text-xs text-white/70">{SEARCH_KEYS}</kbd>
+          </button>
+        </div>
         <div className="flex-1">
           <AdminMenu />
         </div>
@@ -68,6 +99,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div className="sticky top-0 z-20">
           <header className="flex items-center justify-between border-b border-brand-border bg-brand-deep pl-4 pr-1.5 lg:hidden">
             {brand}
+            <button
+              type="button"
+              onClick={() => setSearching(true)}
+              aria-label="Search"
+              className="ml-auto grid h-11 w-11 place-items-center rounded-control text-white"
+            >
+              <MagnifyingGlassIcon className="h-5 w-5" aria-hidden="true" />
+            </button>
             <button
               ref={menuButton}
               type="button"
@@ -109,6 +148,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           {children}
         </main>
       </div>
+      {searching && <AdminSearch onClose={() => setSearching(false)} />}
       <AdminConfirm />
     </div>
   );

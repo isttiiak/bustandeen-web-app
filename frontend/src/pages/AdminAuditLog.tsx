@@ -13,6 +13,7 @@ import { dayStartIso } from '../utils/listAddress.js';
 import { Choice, FILTER_LABEL } from '../components/admin/Choice.js';
 import { auditActionLabel, auditActions, auditTargetLink } from '../utils/adminAuditLabels.js';
 import { auditDetails } from '../utils/adminAuditDetails.js';
+import { ExportButton } from '../components/admin/ExportButton.js';
 import { QueryState } from '../components/admin/QueryState.js';
 import { AdminPager } from '../components/admin/AdminPager.js';
 
@@ -67,17 +68,14 @@ export default function AdminAuditLog() {
   const { area } = filters;
   const limit = 50;
   const actions = auditActions(area);
-  const query = useAdminAuditLog(
-    {
-      actor: useDebouncedValue(actor.trim()),
-      area,
-      action: filters.action,
-      from: dayStartIso(filters.from),
-      before: dayStartIso(filters.to, 1),
-    },
-    page,
-    limit
-  );
+  const shown = {
+    actor: useDebouncedValue(actor.trim()),
+    area,
+    action: filters.action,
+    from: dayStartIso(filters.from),
+    before: dayStartIso(filters.to, 1),
+  };
+  const query = useAdminAuditLog(shown, page, limit);
   const data = query.data;
 
   return (
@@ -161,6 +159,7 @@ export default function AdminAuditLog() {
               Clear filters
             </button>
           )}
+          <ExportButton what="audit-log" filters={shown} search={shown.actor} />
         </div>
 
         <div className="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 overflow-hidden">

@@ -8,6 +8,7 @@ import {
 import { validate } from '../middleware/validate.js';
 import {
   adminListQuerySchema,
+  exportDonationsSchema,
   verifyDonationSchema,
   rejectDonationSchema,
   emailDraftQuerySchema,
@@ -18,6 +19,7 @@ import {
   addExpenseSchema,
   donationIdParamSchema,
 } from '../validation/sadaqah.schemas.js';
+import * as adminExportController from '../controllers/adminExport.controller.js';
 import * as adminSadaqahController from '../controllers/adminSadaqah.controller.js';
 
 const router = Router();
@@ -74,6 +76,21 @@ router.post(
   requireServant,
   validate(donorEmailSendSchema),
   adminSadaqahController.donorEmailSendHandler
+);
+
+// A file with every donor's name, email and phone number, or the costs (N12).
+router.post(
+  '/export',
+  requireServant,
+  requireAdminRecentAuth,
+  validate(exportDonationsSchema),
+  adminExportController.donationsHandler
+);
+router.post(
+  '/expenses/export',
+  requireServant,
+  requireAdminRecentAuth,
+  adminExportController.expensesHandler
 );
 
 router.get('/expenses', adminSadaqahController.listExpensesHandler);
