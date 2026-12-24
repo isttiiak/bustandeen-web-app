@@ -45,6 +45,7 @@ const ACTION_LABELS: Record<string, string> = {
   'zikrRequest.reopen': 'Reopened a decided zikr request',
   'account.signIn': 'Entered their password (sign-in)',
   'account.relinked': 'Connected to a new Firebase login',
+  'account.emailChoices': 'Changed which emails they get',
   'account.passwordChanged': 'Changed their own admin password',
   'account.sendPasswordReset': 'Sent an admin a password reset link',
   'account.forgotPassword': 'Asked for a password reset link (sign-in page)',

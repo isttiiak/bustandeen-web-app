@@ -35,8 +35,8 @@ Browser ──► Vercel edge (bustandeen.com → 308 → www.bustandeen.com)
 `index.html` is the prerendered landing page, not the app shell: never point the catch-all back at it.
 
 Local dev runs the same Express app via `backend/src/index.ts` (listens on 5000, then connects to
-Mongo), and Vite on 5173. Two Vercel crons call `/api/cron/rebuild` (monthly) and `/api/cron/email-check`
-(daily) with the `CRON_SECRET` bearer.
+Mongo), and Vite on 5173. Three Vercel crons call `/api/cron/rebuild` (monthly), `/api/cron/email-check`
+and `/api/cron/admin-morning` (both daily) with the `CRON_SECRET` bearer.
 
 ### Inside the Express app (`backend/src/app.ts`)
 

@@ -2,6 +2,23 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.217.0 - The admin panel writes to its admins when something waits or breaks - 2026-12-25
+
+Eleventh part of the admin panel audit of 2026-12-24 (items N2, N7, N13, N14).
+
+### Added
+
+- **A daily email of what waits** (N2) to every active admin, between 08:00 and 09:00 in Bangladesh, for their own area only, and only when something waits. Cron `/api/cron/admin-morning`.
+- **An email for every new donation, at once** (N2), for those who turn it on. It has the amount and never the donor's name.
+- **"Emails to me" on Home**: each admin chooses. `GET` and `PATCH /api/admin/auth/email-choices` (`AdminAccount.emailChoices`).
+- **Ops alerts** (N13): the Servant gets one email a day at most when a scheduled job failed, the daily email check did not run, the database is 70% full, 3 or more emails failed in 24 hours, or app errors tripled (and are at least 20). A check that cannot run is reported too. When the first mailbox cannot send, the second one tries.
+- **Sign-in alerts** (N7): the admin and the Servant get an email when an account is signed in to with a browser and system it has not used in 90 days. A re-linked account now tells the admin as well as the Servant.
+- **Moon-sighting reminder** (N14): from the 29th of the month in Bangladesh until the record is entered, on Home and in the daily email. It only reminds; an admin always enters the announcement.
+
+### Tests
+
+- `adminAlerts.e2e.test.js`, two more in `e2e/admin-home.spec.ts`.
+
 ## v5.216.0 - The admin panel's queues and content tools do more of the work - 2026-12-25
 
 Tenth part of the admin panel audit of 2026-12-24 (items E16 to E24, N4, N10).

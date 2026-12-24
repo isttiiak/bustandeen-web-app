@@ -53,6 +53,7 @@ beforeAll(async () => {
 
 beforeEach(async () => {
   mail.sent.length = 0;
+  mail.messages.length = 0;
   mail.fails = () => false;
   await Promise.all(Object.values(models).map((m) => m.deleteMany({})));
   await models.AdminAccount.create([
@@ -134,14 +135,14 @@ describe('an admin with a new Firebase login (S3)', () => {
   const relinked = (authTime = now, verified = true) =>
     as(api('get', '/auth/session'), 'ansar-new', authTime, 'ansar@records.dev', verified);
 
-  test('is let in, recorded once, and the Servant hears about it once', async () => {
+  test('is let in, recorded once, and they and the Servant hear about it once', async () => {
     const all = await Promise.all([relinked(), relinked(), relinked()]);
     expect(all.map((r) => r.status)).toEqual([200, 200, 200]);
     const found = await entries('account.relinked');
     expect(found).toHaveLength(1);
     expect(found[0]).toMatchObject({ actorUid: 'ansar-new', metadata: { system: 'Windows' } });
-    expect(mail.sent).toHaveLength(1);
-    expect(mail.sent[0]).toBe('servant@records.dev');
+    const told = mail.messages.filter((x) => /connected to a new login/.test(x.subject));
+    expect(told.map((x) => x.to).sort()).toEqual(['ansar@records.dev', 'servant@records.dev']);
   });
 
   test('ends every older sign-in, also of the new login', async () => {
@@ -234,7 +235,8 @@ test("no donor's or recipient's address is stored (S7)", async () => {
   });
   await as(api('post', '/sadaqah/donor-email-send'), 'servant').send({ email, ...text });
   await as(api('post', '/compose-email/send'), 'servant').send({ to: email, ...text });
-  expect(mail.sent).toHaveLength(3);
+  // Besides the Servant's own 'new sign-in' email.
+  expect(mail.sent.filter((address) => address !== 'servant@records.dev')).toHaveLength(3);
   expect((await entries('donor.email')).map((e) => e.targetId)).toEqual([
     'd***@gifts.dev',
     String(insertedId),

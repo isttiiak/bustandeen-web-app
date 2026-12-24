@@ -1,7 +1,7 @@
 import CronRun from '../models/CronRun.js';
 import { verifySender, type EmailSender } from './email.service.js';
 
-export type CronJob = 'rebuild' | 'email-check' | 'moon-rebuild';
+export type CronJob = 'rebuild' | 'email-check' | 'moon-rebuild' | 'admin-morning';
 
 export interface CronResult {
   ok: boolean;

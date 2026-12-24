@@ -33,6 +33,8 @@ interface AdminQueue {
   counts: Partial<Record<AdminQueueKind, number>>;
   /** The 10 oldest of each area, all together oldest first. */
   items: AdminQueueItem[];
+  /** The month whose announced start is to be entered now (N14). */
+  moon?: { hijriYear: number; hijriMonth: number; monthName: string };
 }
 
 export const ADMIN_QUEUE_KEY = ['admin', 'stats', 'queue'];

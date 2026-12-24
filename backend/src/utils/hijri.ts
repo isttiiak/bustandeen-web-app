@@ -24,7 +24,7 @@ export function daysBetween(from: string, to: string): number {
 }
 
 /** Umm al-Qura date of a civil day (YYYY-MM-DD). */
-function ummAlQura(day: string): HijriYmd {
+export function ummAlQura(day: string): HijriYmd {
   uqFormat ??= new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura', {
     day: 'numeric',
     month: 'numeric',

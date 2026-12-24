@@ -2,6 +2,8 @@ import { Request, Response, NextFunction } from 'express';
 import AdminAccount from '../models/AdminAccount.js';
 import * as adminAccountService from '../services/adminAccount.service.js';
 import * as adminMfaService from '../services/adminMfa.service.js';
+import { getEmailChoices, setEmailChoices } from '../services/adminNotify.service.js';
+import type { AdminEmailChoices } from '../models/AdminAccount.js';
 import { logAdminAction } from '../services/adminAudit.service.js';
 import { audit } from '../utils/audit.js';
 import { handleServiceError } from '../utils/httpError.js';
@@ -220,6 +222,34 @@ export const forgotPasswordHandler = async (
     };
     await Promise.all([ask(), new Promise((done) => setTimeout(done, FORGOT_PASSWORD_MS))]);
     res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
+};
+
+/** GET /auth/email-choices: only the emails this admin can get at all. */
+export const emailChoicesHandler = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    res.json({ ok: true, choices: await getEmailChoices(req.admin!.uid) });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const setEmailChoicesHandler = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const change = req.body as Partial<AdminEmailChoices>;
+    const choices = await setEmailChoices(req.admin!.uid, change);
+    await audit(req, 'account.emailChoices', 'AdminAccount', req.admin!.email, { ...change });
+    res.json({ ok: true, choices });
   } catch (err) {
     next(err);
   }

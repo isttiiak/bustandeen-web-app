@@ -95,6 +95,8 @@ const OWN_SESSION = [
   'POST /auth/mfa/enroll/confirm',
   'POST /auth/mfa/verify',
   'POST /auth/password-changed',
+  // Their own emails about the panel: tested in adminAlerts.
+  'PATCH /auth/email-choices',
 ];
 // Without a sign-in, so it must answer everyone the same: tested in adminPassword.
 const PUBLIC = ['POST /auth/forgot-password'];

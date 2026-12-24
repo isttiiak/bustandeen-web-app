@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import * as cronService from '../services/cron.service.js';
+import { runAdminMorning } from '../services/adminMorning.service.js';
 
 /** GET /api/cron/email-check (Vercel Cron, daily). 502 when a sender fails. */
 export const emailCheckHandler = async (
@@ -28,6 +29,23 @@ export const rebuildHandler = async (
     await cronService.recordCronRun('rebuild', result);
     res.status(result.ok ? 200 : 502).json({ ok: result.ok, detail: result.detail });
   } catch (err) {
+    next(err);
+  }
+};
+
+/** GET /api/cron/admin-morning (Vercel Cron, daily at 08:00 in Bangladesh).
+ *  502 when an email to an admin could not be sent. */
+export const adminMorningHandler = async (
+  _req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const result = await runAdminMorning();
+    await cronService.recordCronRun('admin-morning', result);
+    res.status(result.ok ? 200 : 502).json({ ok: result.ok, detail: result.detail });
+  } catch (err) {
+    await cronService.recordCronRun('admin-morning', { ok: false, detail: 'It stopped halfway' });
     next(err);
   }
 };

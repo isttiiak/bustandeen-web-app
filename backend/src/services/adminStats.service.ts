@@ -5,6 +5,8 @@ import FeedbackMessage from '../models/FeedbackMessage.js';
 import User from '../models/User.js';
 import AdminAuditLog from '../models/AdminAuditLog.js';
 import { countOpenFeedback } from './feedback.service.js';
+import { awaitedMonth, type AwaitedMonth } from './moonSighting.service.js';
+import { bangladeshDay } from '../utils/bangladeshDay.js';
 import { excludeAdminUids } from './adminAccount.service.js';
 import type { AdminRole, AnsarDomain } from '../models/AdminAccount.js';
 
@@ -83,6 +85,8 @@ export interface AdminQueue {
   counts: Partial<Record<QueueKind, number>>;
   /** The oldest of each area, all together oldest first. */
   items: QueueItem[];
+  /** The month whose start is to be entered now (N14), for those who can. */
+  moon?: AwaitedMonth;
 }
 
 const QUEUE_OLDEST = 10;
@@ -138,7 +142,8 @@ const openFeedback = async (): Promise<QueueItem[]> => {
  *  Kept apart from getOverview: every page asks for it, so it stays cheap. */
 export const getQueue = async (
   role: AdminRole,
-  ansarDomain: AnsarDomain | null
+  ansarDomain: AnsarDomain | null,
+  now = new Date()
 ): Promise<AdminQueue> => {
   const isServant = role === 'servant';
   const counts: AdminQueue['counts'] = {};
@@ -155,10 +160,15 @@ export const getQueue = async (
     area('zikr', ZikrRequest.countDocuments({ status: 'pending' }).exec(), pendingZikr());
     area('feedback', countOpenFeedback(), openFeedback());
   }
-  const [items] = await Promise.all([Promise.all(lists), Promise.all(counting)]);
+  const [items, moon] = await Promise.all([
+    Promise.all(lists),
+    isServant || ansarDomain === 'general' ? awaitedMonth(bangladeshDay(now)) : null,
+    Promise.all(counting),
+  ]);
   return {
     counts,
     items: items.flat().sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime()),
+    ...(moon ? { moon } : {}),
   };
 };
 

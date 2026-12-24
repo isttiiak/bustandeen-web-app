@@ -6,6 +6,7 @@ import {
   nextHijriMonth,
   previousHijriMonth,
   recordShift,
+  ummAlQura,
 } from '../utils/hijri.js';
 
 /** What devices receive: the active records only, oldest first per country. */
@@ -119,4 +120,67 @@ export async function deactivate(id: string, by: string): Promise<IMoonSighting 
     { $set: { active: false, deactivatedBy: by, deactivatedAt: new Date() } },
     { returnDocument: 'after' }
   );
+}
+
+const COUNTRY = 'BD';
+const MONTHS = [
+  'Muharram',
+  'Safar',
+  "Rabi' al-Awwal",
+  "Rabi' al-Akhir",
+  'Jumada al-Ula',
+  'Jumada al-Akhirah',
+  'Rajab',
+  "Sha'ban",
+  'Ramadan',
+  'Shawwal',
+  "Dhul Qa'dah",
+  'Dhul Hijjah',
+];
+/** The 30th and two days more, in case the 29th was missed. */
+const REMIND_UNTIL_DAY = 32;
+
+export interface AwaitedMonth {
+  hijriYear: number;
+  hijriMonth: number;
+  monthName: string;
+}
+
+/**
+ * The month whose start Bangladesh's committee announces around `day`, from
+ * the 29th of the month before, or null: no reminder is due, or its record is
+ * already there (N14). Counted from the latest record, else from Umm al-Qura
+ * shifted like it, as the app does. Only a reminder: an admin always enters
+ * the announcement, nothing here sets a date.
+ */
+export async function awaitedMonth(day: string): Promise<AwaitedMonth | null> {
+  const [last] = await MoonSighting.find({
+    active: true,
+    country: COUNTRY,
+    startDate: { $lte: day },
+  })
+    .sort({ startDate: -1 })
+    .limit(1)
+    .lean();
+  const counted = last ? daysBetween(last.startDate, day) + 1 : Infinity;
+
+  let awaited: { year: number; month: number };
+  if (last && counted <= REMIND_UNTIL_DAY) {
+    if (counted < 29) return null;
+    awaited = nextHijriMonth(last.hijriYear, last.hijriMonth);
+  } else {
+    const h = ummAlQura(addDays(day, last ? (recordShift(last) ?? 0) : 0));
+    if (h.day >= 29) awaited = nextHijriMonth(h.year, h.month);
+    else if (h.day <= REMIND_UNTIL_DAY - 30) awaited = h;
+    else return null;
+  }
+  const { year: hijriYear, month: hijriMonth } = awaited;
+  const known = await MoonSighting.exists({
+    active: true,
+    country: COUNTRY,
+    hijriYear,
+    hijriMonth,
+  });
+  if (known) return null;
+  return { hijriYear, hijriMonth, monthName: MONTHS[hijriMonth - 1] ?? '' };
 }

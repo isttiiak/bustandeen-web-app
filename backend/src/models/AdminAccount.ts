@@ -3,6 +3,16 @@ import mongoose, { Document, Schema } from 'mongoose';
 export type AdminRole = 'servant' | 'ansar';
 export type AnsarDomain = 'sadaqah' | 'general';
 
+/** Which emails about the panel an admin wants (admin audit N2, N13). */
+export interface AdminEmailChoices {
+  /** Once a day, only when something waits. */
+  digest: boolean;
+  /** At once, for every new donation. */
+  newDonation: boolean;
+  /** Servant: once a day, only when something is broken. */
+  opsAlerts: boolean;
+}
+
 /**
  * A real Firebase account (its own email/password, verified via Firebase
  * Admin SDK on every request) that is additionally registered here as an
@@ -51,6 +61,10 @@ export interface IAdminAccount extends Document {
   backupCodeHashes?: string[];
   /** Bumped on every enrolment and reset, voiding older MFA proofs. */
   mfaVersion: number;
+  emailChoices: AdminEmailChoices;
+  /** The day (Bangladesh, YYYY-MM-DD) of the last digest and ops alert. */
+  digestDay?: string | null;
+  opsAlertDay?: string | null;
 }
 
 const AdminAccountSchema = new Schema<IAdminAccount>({
@@ -72,6 +86,13 @@ const AdminAccountSchema = new Schema<IAdminAccount>({
   totpLastStep: { type: Number, default: null },
   backupCodeHashes: { type: [String], default: [] },
   mfaVersion: { type: Number, default: 0 },
+  emailChoices: {
+    digest: { type: Boolean, default: true },
+    newDonation: { type: Boolean, default: false },
+    opsAlerts: { type: Boolean, default: true },
+  },
+  digestDay: { type: String, default: null },
+  opsAlertDay: { type: String, default: null },
 });
 
 export default mongoose.model<IAdminAccount>('AdminAccount', AdminAccountSchema);
