@@ -1,4 +1,3 @@
-import AdminAuditLog from '../models/AdminAuditLog.js';
 import User, { IUser } from '../models/User.js';
 import { sendWelcomeEmail } from './welcomeEmail.service.js';
 import { welcomeEmail } from './welcomeEmail.templates.js';
@@ -197,46 +196,6 @@ export const getUserDetail = async (uid: string): Promise<UserDetail> => {
   ]);
   if (!user) throw httpError(404, 'User not found');
   return { ...user.toJSON(), admin: adminTags.get(uid) ?? null };
-};
-
-const EMAIL_ACTIONS = {
-  'user.resendWelcome': 'welcome',
-  'user.reengagementEmail': 'reengagement',
-  'user.customEmail': 'custom',
-} as const;
-
-export interface UserEmailEntry {
-  kind: (typeof EMAIL_ACTIONS)[keyof typeof EMAIL_ACTIONS];
-  sentAt: Date;
-  /** Null: sent by the system, or before the audit log had it. */
-  sentBy: string | null;
-}
-
-const EMAIL_HISTORY_MAX = 50;
-
-/** The welcome, re-engagement and custom emails one person was sent, newest
- *  first, from the audit log. */
-export const getUserEmails = async (uid: string): Promise<UserEmailEntry[]> => {
-  const [user, log] = await Promise.all([
-    User.findOne({ uid: { $eq: uid } }).select('welcomeEmailSentAt'),
-    AdminAuditLog.find({ targetId: { $eq: uid }, action: { $in: Object.keys(EMAIL_ACTIONS) } })
-      .sort({ createdAt: -1 })
-      .limit(EMAIL_HISTORY_MAX)
-      .lean(),
-  ]);
-  if (!user) throw httpError(404, 'User not found');
-  const emails: UserEmailEntry[] = log.map((e) => ({
-    kind: EMAIL_ACTIONS[e.action as keyof typeof EMAIL_ACTIONS],
-    sentAt: e.createdAt,
-    sentBy: e.actorEmail,
-  }));
-  // The batch for older accounts is one audit entry for everyone, and the
-  // first welcome emails went out by themselves: only the stamp knows them.
-  if (user.welcomeEmailSentAt && !emails.some((e) => e.kind === 'welcome')) {
-    emails.push({ kind: 'welcome', sentAt: user.welcomeEmailSentAt, sentBy: null });
-    emails.sort((a, b) => b.sentAt.getTime() - a.sentAt.getTime());
-  }
-  return emails;
 };
 
 /** Drafts the (editable) welcome email for a specific user — welcome email is

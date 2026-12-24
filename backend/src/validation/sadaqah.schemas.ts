@@ -70,6 +70,10 @@ export const adminListQuerySchema = z.object({
   }),
 });
 
+export const exportDonationsSchema = z.object({
+  body: z.object({ status: z.enum(['pending', 'verified', 'rejected']).optional() }),
+});
+
 // Verify/reject now send a full, admin-edited email body (prefilled from a
 // draft, always reviewed before sending) rather than a short fixed reason.
 const emailBodyField = z.string().trim().min(1).max(5000);

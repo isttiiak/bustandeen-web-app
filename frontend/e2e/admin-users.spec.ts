@@ -150,15 +150,17 @@ test('a phone shows every table as cards, without sideways scrolling', async ({ 
   await expect(page.getByRole('columnheader', { name: 'Target' })).toBeVisible();
 });
 
-test('a person has the emails they were sent', async ({ page }) => {
+test('a person has a timeline, with the emails they were sent', async ({ page }) => {
   await mockAdmin(page, { api: adminRead });
   await openPanel(page);
   await page.goto('/admin/users/uid1');
-  const list = page.getByRole('region', { name: 'Emails sent' }).getByRole('listitem');
-  await expect(list).toHaveCount(2);
-  await expect(list.first()).toContainText('Custom email');
-  await expect(list.first()).toContainText('owner@example.test');
-  await expect(list.last()).toContainText('sender not recorded');
+  const list = page.getByRole('region', { name: 'Timeline' }).getByRole('listitem');
+  await expect(list).toHaveCount(5);
+  await expect(list.nth(1)).toContainText('Custom email');
+  await expect(list.nth(1)).toContainText('owner@example.test');
+  await expect(list.nth(3)).toContainText('sender not recorded');
+  await list.getByRole('link', { name: 'Donated 1,000 BDT' }).click();
+  await expect(page).toHaveURL(/\/admin\/sadaqah\?id=5f/);
 });
 
 test('a filter shows its new value at once, also on a slow device', async ({ page }) => {

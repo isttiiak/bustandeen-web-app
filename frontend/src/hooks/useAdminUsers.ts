@@ -98,23 +98,28 @@ export function useAdminUserDetail(uid: string) {
   });
 }
 
-export type UserEmailKind = 'welcome' | 'reengagement' | 'custom';
-
-interface UserEmailEntry {
-  kind: UserEmailKind;
-  sentAt: string;
-  /** Null: sent by the system, or before the audit log had it. */
-  sentBy: string | null;
+/** One thing between a person and the team (backend adminTimeline.service). */
+export interface UserEvent {
+  kind: 'joined' | 'lastActive' | 'email' | 'feedback' | 'zikr' | 'donation' | 'admin';
+  at: string;
+  id?: string;
+  email?: 'welcome' | 'reengagement' | 'custom' | 'update';
+  action?: string;
+  /** Null: the system, or before the audit log had it. */
+  by?: string | null;
+  title?: string;
+  amount?: number;
+  status?: string;
 }
 
-const emailsKey = (uid: string) => ['admin', 'users', 'emails', uid];
+const timelineKey = (uid: string) => ['admin', 'users', 'timeline', uid];
 
-/** The welcome, re-engagement and custom emails one person was sent, newest first. */
-export function useAdminUserEmails(uid: string) {
-  return useQuery<UserEmailEntry[]>({
-    queryKey: emailsKey(uid),
+/** Everything between one person and the team, newest first. */
+export function useAdminUserTimeline(uid: string) {
+  return useQuery<UserEvent[]>({
+    queryKey: timelineKey(uid),
     queryFn: async () =>
-      (await api.get<{ emails: UserEmailEntry[] }>(`/api/admin/users/${uid}/emails`)).data.emails,
+      (await api.get<{ events: UserEvent[] }>(`/api/admin/users/${uid}/timeline`)).data.events,
   });
 }
 
@@ -128,7 +133,7 @@ function useRefreshUser() {
       refetchType: deleted ? 'none' : 'active',
     });
     void queryClient.invalidateQueries({
-      queryKey: emailsKey(uid),
+      queryKey: timelineKey(uid),
       refetchType: deleted ? 'none' : 'active',
     });
     void queryClient.invalidateQueries({ queryKey: ['admin', 'users', 'list'] });

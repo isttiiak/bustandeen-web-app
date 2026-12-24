@@ -181,16 +181,22 @@ const donationSearch = (search: string): Record<string, unknown> => {
   return phone ? { $or: [words, { phone: { $regex: phone } }] } : words;
 };
 
+export const donationQuery = ({
+  status,
+  search,
+  id,
+}: DonationListFilter): Record<string, unknown> => ({
+  ...(status && { status }),
+  ...(id && { _id: { $eq: id } }),
+  ...(search && donationSearch(search)),
+});
+
 export const listAll = async (
-  { status, search, id }: DonationListFilter,
+  wanted: DonationListFilter,
   page: number,
   limit: number
 ): Promise<{ donations: IDonation[]; total: number; page: number; limit: number }> => {
-  const filter = {
-    ...(status && { status }),
-    ...(id && { _id: { $eq: id } }),
-    ...(search && donationSearch(search)),
-  };
+  const filter = donationQuery(wanted);
   const [donations, total] = await Promise.all([
     Donation.find(filter)
       .sort({ createdAt: -1 })

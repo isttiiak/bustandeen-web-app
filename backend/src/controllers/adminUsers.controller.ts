@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import * as adminUsersService from '../services/adminUsers.service.js';
+import { getUserTimeline } from '../services/adminTimeline.service.js';
 import { logUserView } from '../services/adminAudit.service.js';
 import { adminSearch, queryDate, queryText } from '../utils/adminSearch.js';
 import { audit, isoDate } from '../utils/audit.js';
@@ -53,14 +54,13 @@ export const countriesHandler = async (
   }
 };
 
-export const emailsHandler = async (
+export const timelineHandler = async (
   req: Request,
   res: Response,
   next: NextFunction
 ): Promise<void> => {
   try {
-    const emails = await adminUsersService.getUserEmails(paramString(req.params.uid));
-    res.json({ ok: true, emails });
+    res.json({ ok: true, events: await getUserTimeline(paramString(req.params.uid)) });
   } catch (err) {
     handleServiceError(err, res, next);
   }

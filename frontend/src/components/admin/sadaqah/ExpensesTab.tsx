@@ -5,6 +5,7 @@ import { BTN_PRIMARY, CARD } from '../../bustanStyles.js';
 import { ADMIN_INPUT_SM, BTN_DANGER } from '../adminParts.js';
 import { useAddExpense, useDeleteExpense, useExpenses } from '../../../hooks/useAdminSadaqah.js';
 import { askAdmin } from '../../../store/useAdminConfirmStore.js';
+import { ExportButton } from '../ExportButton.js';
 import { QueryState } from '../QueryState.js';
 
 export function ExpensesTab({ isServant }: { isServant: boolean }) {
@@ -55,6 +56,7 @@ export function ExpensesTab({ isServant }: { isServant: boolean }) {
           )}
         </p>
       </div>
+      {isServant && !!expenses?.length && <ExportButton what="costs" />}
 
       <div className="grid lg:grid-cols-2 gap-6">
         <div className={`${CARD} p-4 space-y-2`}>

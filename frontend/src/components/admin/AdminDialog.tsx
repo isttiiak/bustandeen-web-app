@@ -1,14 +1,12 @@
-import { useContext, useEffect, useId, useRef, type ReactNode, type RefObject } from 'react';
+import { useContext, useEffect, useId, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useEscapeKey } from '../../hooks/useEscapeKey.js';
 import { DIALOG } from '../bustanStyles.js';
+import { openDialogs } from './openDialogs.js';
 import { PanelHidden } from './panelHidden.js';
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])';
-
-/** The open dialogs, the one in front last: only that one hears the keyboard. */
-const openDialogs: RefObject<HTMLElement | null>[] = [];
 
 /**
  * Every dialog of the admin panel. Focus moves into it, Tab stays inside it,

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CARD } from '../../bustanStyles.js';
 import { ADMIN_INPUT_SM, BTN_SMALL } from '../adminParts.js';
@@ -17,8 +18,11 @@ import {
   usePendingDonations,
   useReopenDonation,
 } from '../../../hooks/useAdminSadaqah.js';
+import type { StatementMatches } from '../../../utils/statement.js';
 import type { Donation, DonationStatus } from '../../../types/api.js';
+import { ExportButton } from '../ExportButton.js';
 import { PendingCard } from './PendingCard.js';
+import { StatementMatch } from './StatementMatch.js';
 import { donorLabel, pendingCardId } from './adminSadaqahUtils.js';
 import { QueryState } from '../QueryState.js';
 import { AdminPager } from '../AdminPager.js';
@@ -77,6 +81,8 @@ export function SubmissionsTab({ isServant }: { isServant: boolean }) {
     if (yes) deleteDonation.mutate(d._id);
   };
 
+  const [matches, setMatches] = useState<StatementMatches | null>(null);
+
   const verifiedThisMonth = recentQuery.data?.donations.filter((d) =>
     isThisMonth(d.verifiedAt)
   ).length;
@@ -121,9 +127,10 @@ export function SubmissionsTab({ isServant }: { isServant: boolean }) {
             pending?.length === 0 && t('adminSadaqah.noPending', 'Nothing waiting. All caught up.')
           }
         />
+        {!!pending?.length && <StatementMatch pending={pending} onMatches={setMatches} />}
         <div className="grid lg:grid-cols-2 gap-3">
           {pending?.map((d) => (
-            <PendingCard key={d._id} donation={d} />
+            <PendingCard key={d._id} donation={d} match={matches?.get(d._id)} />
           ))}
         </div>
       </section>
@@ -161,6 +168,13 @@ export function SubmissionsTab({ isServant }: { isServant: boolean }) {
                 <option value="verified">{t('adminSadaqah.statusVerified', 'Verified')}</option>
                 <option value="rejected">{t('adminSadaqah.statusRejected', 'Rejected')}</option>
               </select>
+              {isServant && (
+                <ExportButton
+                  what="donations"
+                  filters={{ status: filterStatus === 'all' ? undefined : filterStatus }}
+                  search={settled}
+                />
+              )}
             </div>
           )}
         </div>

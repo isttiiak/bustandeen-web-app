@@ -21,6 +21,26 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.219.0',
+    date: '2026-12-25',
+    text: {
+      en: {
+        title: 'Donations are easier for us to check',
+        added: [
+          'Our team can now compare the donations that are waiting with the bKash or Nagad statement in one step. A person still confirms every donation.',
+          'When you write to us, we find your earlier messages and requests faster.',
+        ],
+      },
+      bn: {
+        title: 'দান যাচাই করা এখন আমাদের জন্য আরও সহজ',
+        added: [
+          'আমাদের দল এখন অপেক্ষায় থাকা দানগুলো বিকাশ বা নগদের স্টেটমেন্টের সঙ্গে একবারেই মিলিয়ে দেখতে পারে। প্রতিটি দান এখনও একজন মানুষই নিশ্চিত করেন।',
+          'আপনি আমাদের লিখলে আপনার আগের বার্তা ও অনুরোধ আমরা এখন আরও দ্রুত খুঁজে পাই।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.218.0',
     date: '2026-12-25',
     text: {
