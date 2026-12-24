@@ -11,6 +11,8 @@ export type Reply = [status: number, body: unknown] | 'abort';
 interface AdminMock {
   api?: (path: string, method: string) => Reply | undefined;
   firebase?: (operation: string) => Reply | undefined;
+  /** How long ago the password was entered, in seconds (0 by default). */
+  passwordAge?: () => number;
 }
 
 export const servant: Reply = [
@@ -33,9 +35,9 @@ const send = (route: Route, reply: Reply) =>
       });
 
 const part = (o: unknown) => Buffer.from(JSON.stringify(o)).toString('base64url');
-const token = () => {
+const token = (age = 0) => {
   const now = Math.floor(Date.now() / 1000);
-  const claims = { user_id: 'u1', sub: 'u1', auth_time: now, iat: now, exp: now + 3600 };
+  const claims = { user_id: 'u1', sub: 'u1', auth_time: now - age, iat: now, exp: now + 3600 };
   return `${part({ alg: 'RS256', typ: 'JWT' })}.${part(claims)}.sig`;
 };
 
@@ -55,7 +57,7 @@ export async function mockAdmin(page: Page, mock: AdminMock = {}): Promise<strin
       return send(route, url.pathname.endsWith('/auth/session') ? servant : [200, { ok: true }]);
     }
     if (url.hostname.startsWith('securetoken.')) {
-      const t = token();
+      const t = token(mock.passwordAge?.());
       return send(route, [
         200,
         { id_token: t, access_token: t, refresh_token: 'r', expires_in: '3600', user_id: 'u1' },
@@ -70,7 +72,13 @@ export async function mockAdmin(page: Page, mock: AdminMock = {}): Promise<strin
         200,
         operation === 'lookup'
           ? { users: [{ localId: 'u1', email, emailVerified: true, providerUserInfo: [] }] }
-          : { localId: 'u1', email, idToken: token(), refreshToken: 'r', expiresIn: '3600' },
+          : {
+              localId: 'u1',
+              email,
+              idToken: token(mock.passwordAge?.()),
+              refreshToken: 'r',
+              expiresIn: '3600',
+            },
       ]);
     }
     return route.abort();

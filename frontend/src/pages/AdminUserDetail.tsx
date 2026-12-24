@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 import AnimatedBackground from '../components/AnimatedBackground.js';
 import { ArrowLeftIcon, UserCircleIcon } from '@heroicons/react/24/outline';
 import Seo from '../components/Seo.js';
+import { askAdmin } from '../store/useAdminConfirmStore.js';
+import { useAdminDraft } from '../store/useAdminDraftStore.js';
 import {
   ADMIN_INPUT_SM,
   AdminHero,
@@ -66,7 +68,6 @@ export default function AdminUserDetail() {
   const reengagementDraft = useReengagementDraft();
   const sendReengagement = useSendReengagementEmail();
   const sendCustomEmail = useSendCustomEmail();
-  const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleteReason, setDeleteReason] = useState('');
   const [disableReason, setDisableReason] = useState('');
   const [showDisableForm, setShowDisableForm] = useState(false);
@@ -75,10 +76,10 @@ export default function AdminUserDetail() {
     subject: string;
     body: string;
   } | null>(null);
-  const [customEmailForm, setCustomEmailForm] = useState<{
+  const [customEmailForm, setCustomEmailForm] = useAdminDraft<{
     subject: string;
     body: string;
-  } | null>(null);
+  } | null>(`user-email:${uid}`, null);
 
   const startWelcomeDraft = () => {
     welcomeDraft.mutate(uid, {
@@ -121,12 +122,14 @@ export default function AdminUserDetail() {
     );
   };
 
-  const clickDelete = () => {
-    if (!confirmDelete) {
-      setConfirmDelete(true);
-      setTimeout(() => setConfirmDelete(false), 6000);
-      return;
-    }
+  const clickDelete = async () => {
+    const yes = await askAdmin({
+      title: 'Delete this account for good?',
+      message: `${user?.email || user?.displayName || 'This person'} and all of their data are deleted. This cannot be undone.`,
+      confirmLabel: 'Delete for good',
+      danger: true,
+    });
+    if (!yes) return;
     deleteUser.mutate(
       { uid, reason: deleteReason.trim() || undefined },
       { onSuccess: () => navigate('/admin/users') }
@@ -142,13 +145,13 @@ export default function AdminUserDetail() {
         index={false}
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
-        <button
-          onClick={() => navigate('/admin/users')}
+        <Link
+          to="/admin/users"
           className="inline-flex items-center gap-1.5 text-white/80 text-sm hover:text-white"
         >
           <ArrowLeftIcon className="w-4 h-4" aria-hidden="true" />
           {t('adminUserDetail.back', 'Back to users')}
-        </button>
+        </Link>
 
         <QueryState query={query} what="this person" />
 
@@ -568,16 +571,11 @@ export default function AdminUserDetail() {
                     <button
                       onClick={clickDelete}
                       disabled={deleteUser.isPending}
-                      className={`${BTN_DANGER} !text-sm !px-4 !py-2.5 shrink-0 ${confirmDelete ? '!bg-red-400/25' : ''}`}
+                      className={`${BTN_DANGER} !text-sm !px-4 !py-2.5 shrink-0`}
                     >
                       {deleteUser.isPending
                         ? '…'
-                        : confirmDelete
-                          ? t(
-                              'adminUserDetail.confirmDelete',
-                              'Click again to confirm. This is permanent.'
-                            )
-                          : t('adminUserDetail.deleteAccount', 'Delete this account')}
+                        : t('adminUserDetail.deleteAccount', 'Delete this account')}
                     </button>
                   </div>
                 </>

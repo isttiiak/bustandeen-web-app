@@ -14,6 +14,7 @@ import {
 import { InboxStackIcon, SpeakerWaveIcon } from '@heroicons/react/24/outline';
 import Seo from '../components/Seo.js';
 import { useAdminStore } from '../store/useAdminStore.js';
+import { askAdmin } from '../store/useAdminConfirmStore.js';
 import {
   useAdminZikrRequests,
   useZikrRequestEmailDraft,
@@ -55,7 +56,6 @@ function RequestCard({ request }: { request: ZikrRequest }) {
   const reject = useRejectZikrRequest();
   const reopen = useReopenZikrRequest();
   const isServant = useAdminStore((s) => s.role) === 'servant';
-  const [confirmReopen, setConfirmReopen] = useState(false);
   const [mode, setMode] = useState<ReviewMode>('idle');
   const [emailText, setEmailText] = useState('');
   const [adminNote, setAdminNote] = useState('');
@@ -133,6 +133,19 @@ function RequestCard({ request }: { request: ZikrRequest }) {
       },
       { onSuccess: afterDecision }
     );
+  };
+
+  const askToReopen = async () => {
+    const yes = await askAdmin({
+      title: `Reopen "${request.name}"?`,
+      message:
+        request.status === 'approved'
+          ? 'It goes back to the queue and leaves the public library. No email is sent.'
+          : 'It goes back to the queue. No email is sent.',
+      confirmLabel: 'Reopen',
+      danger: request.status === 'approved',
+    });
+    if (yes) reopen.mutate(request._id);
   };
 
   const sending = approve.isPending || reject.isPending;
@@ -229,37 +242,16 @@ function RequestCard({ request }: { request: ZikrRequest }) {
       {!isPending && isServant && (
         <div className="flex items-center gap-2">
           <button
-            onClick={() => {
-              if (!confirmReopen) return setConfirmReopen(true);
-              setConfirmReopen(false);
-              reopen.mutate(request._id, {
-                onError: () => toast.error(t('adminZikr.reopenFailed', 'Could not reopen it.')),
-              });
-            }}
+            onClick={askToReopen}
             disabled={reopen.isPending}
-            className={`text-[11px] ${confirmReopen ? 'text-brand-gold font-bold' : 'text-white/70 hover:text-white'}`}
+            className={BTN_SMALL}
             title={t(
               'adminZikr.reopenHint',
               'Back to the queue, for a decision taken by mistake. No email is sent.'
             )}
           >
-            {confirmReopen
-              ? request.status === 'approved'
-                ? t(
-                    'adminZikr.confirmReopenApproved',
-                    'Reopen and remove it from the library? Click again.'
-                  )
-                : t('adminZikr.confirmReopen', 'Reopen? Click again.')
-              : t('adminZikr.reopen', 'Reopen')}
+            {t('adminZikr.reopen', 'Reopen')}
           </button>
-          {confirmReopen && (
-            <button
-              onClick={() => setConfirmReopen(false)}
-              className="text-[11px] text-white/70 hover:text-white"
-            >
-              {t('adminZikr.cancel', 'Cancel')}
-            </button>
-          )}
         </div>
       )}
 

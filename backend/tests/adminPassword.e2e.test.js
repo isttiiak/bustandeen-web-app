@@ -3,8 +3,10 @@ import request from 'supertest';
 import mongoose from 'mongoose';
 import app from '../src/app.js';
 import AdminAccount from '../src/models/AdminAccount.js';
+import AdminAuditLog from '../src/models/AdminAuditLog.js';
 import {
   brandedAdminResetLink,
+  requestAdminPasswordReset,
   sendAdminPasswordReset,
 } from '../src/services/adminAccount.service.js';
 import { MongoMemoryServer } from 'mongodb-memory-server';
@@ -154,6 +156,58 @@ describe('Admin passwords (U8.7)', () => {
       expect(brandedAdminResetLink('https://example.test/reset?x=1')).toBe(
         'https://example.test/reset?x=1'
       );
+    });
+  });
+
+  describe('"Forgot password?" on the sign-in page', () => {
+    const forgot = (email) => request(app).post('/api/admin/auth/forgot-password').send({ email });
+    const linker = (over = {}) => ({
+      generatePasswordResetLink: jest.fn(async () => 'https://example.test/reset?x=1'),
+      getUserByEmail: jest.fn(async () => ({ disabled: false })),
+      ...over,
+    });
+
+    test('answers the same for an admin, a former admin and a stranger', async () => {
+      const answers = [];
+      for (const email of ['Ansar@pw.dev ', 'former@pw.dev', 'nobody@pw.dev']) {
+        const res = await forgot(email);
+        answers.push([res.status, res.body]);
+      }
+      expect(answers).toEqual(Array(3).fill([200, { ok: true }]));
+      expect((await forgot('not an email')).status).toBe(400);
+    });
+
+    test('is recorded for the admin it was asked for, and for nobody else', async () => {
+      const rows = await AdminAuditLog.find({ action: 'account.forgotPassword' }).lean();
+      expect(rows).toHaveLength(1);
+      expect(rows[0]).toMatchObject({
+        actorEmail: 'ansar@pw.dev',
+        actorRole: 'ansar',
+        targetId: ansarId,
+        // No Firebase under test: the log says why no email went out.
+        metadata: { sent: false, problem: 'Password reset is not configured here' },
+      });
+    });
+
+    test('asks Firebase only for an active admin', async () => {
+      const l = linker();
+      expect(await requestAdminPasswordReset('former@pw.dev', l)).toBeNull();
+      expect(await requestAdminPasswordReset('nobody@pw.dev', l)).toBeNull();
+      expect(l.generatePasswordResetLink).not.toHaveBeenCalled();
+      // SMTP is not configured under test, so the send itself fails, quietly.
+      const { problem } = await requestAdminPasswordReset('ansar@pw.dev', l);
+      expect(problem).toMatch(/Send failed/);
+      expect(l.generatePasswordResetLink).toHaveBeenCalledWith('ansar@pw.dev');
+    });
+
+    test('a crash in Firebase never reaches the person asking', async () => {
+      const quiet = jest.spyOn(console, 'error').mockImplementation(() => {});
+      const { problem } = await requestAdminPasswordReset(
+        'ansar@pw.dev',
+        linker({ generatePasswordResetLink: async () => Promise.reject(new Error('quota')) })
+      );
+      expect(problem).toBe('The link could not be created');
+      quiet.mockRestore();
     });
   });
 

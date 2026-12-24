@@ -2,6 +2,30 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.212.0 - The admin panel keeps your work and works by keyboard - 2026-12-24
+
+Seventh part of the admin panel audit of 2026-12-24 (items E1, E2, E5, E9).
+
+### Added
+
+- **"Forgot password?" on the admin sign-in page** (E1). It emails a link to an active admin and answers every address the same, in the same time, so it never tells who is an admin. 5 tries an hour per network, 3 per address, and each request for a real admin is in the audit log with whether the email went out.
+- **A session that ends no longer costs what you were writing** (E2). The page stays open, out of sight, while the same admin signs in again. Another admin, or "Close my page and sign out", drops it. 10 minutes before the 12 hours end the panel says so, and the password starts them again.
+- **Drafts are kept while you look at another page** (E2): feedback and mailbox replies, composed emails, a person's email, the banner and the update email. In memory only, never in browser storage, and gone at sign-out or reload.
+
+### Changed
+
+- **One dialog for the whole panel** (E5, `AdminDialog`): focus moves into it, Tab stays inside, Escape closes it, focus goes back. Every browser prompt and "click again" button now asks through it (`askAdmin()`), and names what is about to happen.
+- A donation is deleted with a button that says Delete, not a cross.
+
+### Fixed
+
+- The Tools menu closes on Escape and when Tab leaves it.
+- A person in the users list opens by keyboard, and in a new tab (E9): the email is a real link.
+
+### Tests
+
+- `e2e/admin-dialogs.spec.ts`, `adminDialog.test.ts`, `adminSessionTime.test.ts`, `adminPassword.e2e.test.js`.
+
 ## v5.211.0 - Update emails can be turned off - 2026-12-24
 
 Sixth part of the admin panel audit of 2026-12-24 (item S9, decision D1).

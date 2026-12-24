@@ -21,6 +21,7 @@ import {
   type HijriYmd,
   type MoonSightingRecord,
 } from '../utils/hijriOffset.js';
+import { askAdmin } from '../store/useAdminConfirmStore.js';
 import { QueryState } from '../components/admin/QueryState.js';
 
 const MONTHS = [
@@ -87,7 +88,6 @@ export default function AdminMoonSighting() {
       sourceUrl: '',
     };
   });
-  const [confirmId, setConfirmId] = useState<string | null>(null);
 
   const shift = form.startDate ? recordShift(form) : null;
   const valid =
@@ -366,38 +366,27 @@ export default function AdminMoonSighting() {
                   </>
                 )}
               </p>
-              {r.active &&
-                (confirmId === r._id ? (
-                  <div className="flex gap-2 mt-2">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        deactivate.mutate(r._id, {
-                          onSuccess: (data) => setRebuild(data.rebuild ?? null),
-                          onSettled: () => setConfirmId(null),
-                        })
-                      }
-                      className={`${BTN_SMALL} min-h-[44px] text-red-300`}
-                    >
-                      Yes, deactivate
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setConfirmId(null)}
-                      className={`${BTN_SMALL} min-h-[44px]`}
-                    >
-                      Keep
-                    </button>
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setConfirmId(r._id)}
-                    className={`${BTN_SMALL} min-h-[44px] mt-2`}
-                  >
-                    Deactivate
-                  </button>
-                ))}
+              {r.active && (
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const yes = await askAdmin({
+                      title: 'Deactivate this record?',
+                      message: `The dates it set for ${r.country} no longer apply.`,
+                      confirmLabel: 'Deactivate',
+                      danger: true,
+                    });
+                    if (yes)
+                      deactivate.mutate(r._id, {
+                        onSuccess: (data) => setRebuild(data.rebuild ?? null),
+                      });
+                  }}
+                  disabled={deactivate.isPending}
+                  className={`${BTN_SMALL} min-h-[44px] mt-2`}
+                >
+                  Deactivate
+                </button>
+              )}
             </div>
           ))}
         </section>

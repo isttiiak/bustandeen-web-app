@@ -31,6 +31,14 @@ export function useAdminLogin() {
   });
 }
 
+/** Emails a link to set a new password, if the address is an admin's. */
+export function useAdminForgotPassword() {
+  return useMutation({
+    meta: { showsError: true },
+    mutationFn: (email: string) => api.post('/api/admin/auth/forgot-password', { email }),
+  });
+}
+
 export function useAdminLogout() {
   const setSignedOut = useAdminStore((s) => s.setSignedOut);
   return useMutation({

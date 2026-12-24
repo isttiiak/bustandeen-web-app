@@ -86,6 +86,8 @@ const OWN_SESSION = [
   'POST /auth/mfa/verify',
   'POST /auth/password-changed',
 ];
+// Without a sign-in, so it must answer everyone the same: tested in adminPassword.
+const PUBLIC = ['POST /auth/forgot-password'];
 
 const part = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
 // Signed in an hour ago: a valid session, but not a recent password.
@@ -144,7 +146,7 @@ test('every admin write has a row here', async () => {
       }
     }
   }
-  expect(found.sort()).toEqual([...WRITES.map(([w]) => w), ...OWN_SESSION].sort());
+  expect(found.sort()).toEqual([...WRITES.map(([w]) => w), ...OWN_SESSION, ...PUBLIC].sort());
 });
 
 test.each(WRITES)('%s: %s', async (write, who, recent = false) => {

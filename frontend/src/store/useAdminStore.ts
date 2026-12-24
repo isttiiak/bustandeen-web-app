@@ -10,6 +10,10 @@ type AdminSignOutReason = 'ended' | 'notRegistered';
 type AdminUnavailableReason = 'server' | 'tooMany';
 
 interface AdminState {
+  /** The panel has been open for this admin, so its page stays mounted (not
+   *  shown) under whatever the gate asks for: a new sign-in after the session
+   *  ended, a code, another try. Nothing they were writing is lost. */
+  held: boolean;
   /** 'checking' — Firebase is restoring/verifying the admin-app session on
    *  mount (see AdminGate's onAuthStateChanged listener). 'signedOut' — no
    *  admin Firebase session, show the sign-in form (also the state right
@@ -36,6 +40,7 @@ interface AdminState {
   mfaVoluntary: boolean;
   /** Forgets the admin and checks again: another admin signed in elsewhere. */
   setChecking: () => void;
+  /** 'ended' keeps a held page and its admin; anything else forgets both. */
   setSignedOut: (reason?: AdminSignOutReason) => void;
   setUnavailable: (reason: AdminUnavailableReason) => void;
   setSession: (
@@ -55,6 +60,7 @@ interface AdminState {
 }
 
 const NOBODY = {
+  held: false,
   email: null,
   displayName: null,
   role: null,
@@ -69,10 +75,18 @@ export const useAdminStore = create<AdminState>((set) => ({
   status: 'checking',
   ...NOBODY,
   setChecking: () => set({ status: 'checking', ...NOBODY }),
-  setSignedOut: (reason) => set({ status: 'signedOut', ...NOBODY, signOutReason: reason ?? null }),
-  setUnavailable: (reason) => set({ status: 'unavailable', ...NOBODY, unavailableReason: reason }),
+  setSignedOut: (reason) =>
+    set((s) => ({
+      status: 'signedOut',
+      ...(s.held && reason === 'ended' ? { mfaStep: null, mfaVoluntary: false } : NOBODY),
+      unavailableReason: null,
+      signOutReason: reason ?? null,
+    })),
+  setUnavailable: (reason) =>
+    set((s) => ({ status: 'unavailable', ...(s.held ? {} : NOBODY), unavailableReason: reason })),
   setSession: (email, role, ansarDomain, mfa = 'ok', displayName = null) =>
-    set({
+    set((s) => ({
+      held: mfa === 'ok' || (s.held && s.email === email),
       status: mfa === 'ok' ? 'ready' : 'mfa',
       email,
       displayName,
@@ -82,7 +96,7 @@ export const useAdminStore = create<AdminState>((set) => ({
       mfaVoluntary: false,
       signOutReason: null,
       unavailableReason: null,
-    }),
+    })),
   setMfaRequired: (step) =>
     set((s) =>
       s.status === 'signedOut' ? s : { status: 'mfa', mfaStep: step, mfaVoluntary: false }
@@ -91,5 +105,5 @@ export const useAdminStore = create<AdminState>((set) => ({
     set((s) =>
       s.status === 'ready' ? { status: 'mfa', mfaStep: 'enroll', mfaVoluntary: true } : s
     ),
-  setMfaPassed: () => set({ status: 'ready', mfaStep: null, mfaVoluntary: false }),
+  setMfaPassed: () => set({ status: 'ready', held: true, mfaStep: null, mfaVoluntary: false }),
 }));

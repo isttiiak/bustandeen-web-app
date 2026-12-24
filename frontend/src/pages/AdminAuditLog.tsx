@@ -58,6 +58,7 @@ const ACTION_LABELS: Record<string, string> = {
   'account.relinked': 'Connected to a new Firebase login',
   'account.passwordChanged': 'Changed their own admin password',
   'account.sendPasswordReset': 'Sent an admin a password reset link',
+  'account.forgotPassword': 'Asked for a password reset link (sign-in page)',
   'account.mfaEnrolled': 'Set up their authenticator',
   'account.mfaBackupCodeUsed': 'Signed in with a backup code',
   'account.mfaReset': "Reset an admin's authenticator",

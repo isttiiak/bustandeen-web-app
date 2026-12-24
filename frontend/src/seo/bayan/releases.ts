@@ -21,6 +21,30 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.212.0',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Easier tools for the team that answers you',
+        added: [
+          'When someone on our team is writing you a reply and their session ends, the reply is no longer lost. They sign in again and carry on.',
+        ],
+        fixed: [
+          'Our team now sees a clear question before anything is deleted or published, so mistakes are less likely.',
+        ],
+      },
+      bn: {
+        title: 'যাঁরা আপনাকে উত্তর দেন, তাঁদের কাজ আরও সহজ',
+        added: [
+          'আমাদের দলের কেউ আপনাকে উত্তর লেখার সময় তাঁর সেশন শেষ হয়ে গেলে লেখাটি আর হারায় না। আবার সাইন ইন করে সেখান থেকেই লিখতে পারেন।',
+        ],
+        fixed: [
+          'কিছু মুছে ফেলা বা প্রকাশ করার আগে আমাদের দল এখন একটি পরিষ্কার প্রশ্ন দেখে, তাই ভুলের সম্ভাবনা কম।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.211.0',
     date: '2026-12-24',
     text: {
