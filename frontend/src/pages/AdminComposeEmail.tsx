@@ -20,6 +20,7 @@ import {
   type AdminFeedbackMessage,
   type FeedbackStatus,
 } from '../hooks/useAdminFeedback.js';
+import { QueryState } from '../components/admin/QueryState.js';
 
 type Mode = 'inbox' | 'custom' | 'mailbox';
 
@@ -27,7 +28,8 @@ function InboxPicker({ onPick }: { onPick: (message: AdminFeedbackMessage) => vo
   const { t } = useTranslation();
   const [filter, setFilter] = useState<FeedbackStatus | 'all'>('open');
   const [search, setSearch] = useState('');
-  const { data, isLoading } = useAdminFeedback(filter, 1, 100);
+  const query = useAdminFeedback(filter, 1, 100);
+  const data = query.data;
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -63,10 +65,11 @@ function InboxPicker({ onPick }: { onPick: (message: AdminFeedbackMessage) => vo
       </div>
 
       <div className="space-y-2 max-h-[28rem] overflow-y-auto pr-1">
-        {isLoading && <p className="text-white/70 text-sm">{t('adminZikr.loading', 'Loading…')}</p>}
-        {!isLoading && filtered.length === 0 && (
-          <p className="text-white/70 text-sm">{t('adminZikr.empty', 'Nothing here.')}</p>
-        )}
+        <QueryState
+          query={query}
+          what="the messages"
+          empty={filtered.length === 0 && t('adminZikr.empty', 'Nothing here.')}
+        />
         {filtered.map((m) => (
           <motion.button
             key={m._id}
@@ -286,7 +289,7 @@ export default function AdminComposeEmail() {
                 }}
                 placeholder="someone@example.com"
                 aria-label="someone@example.com"
-                className="px-3 py-2 rounded-control bg-brand-surface border border-brand-border text-white text-sm placeholder:text-white/70 focus:outline-none focus:border-brand-emerald focus:ring-2 focus:ring-brand-emerald/30 transition-colors w-full mt-1"
+                className={`${ADMIN_INPUT_SM} w-full mt-1`}
               />
             </div>
             <div>
@@ -299,7 +302,7 @@ export default function AdminComposeEmail() {
                   setCustomForm((f) => ({ ...f, subject: e.target.value }));
                   setSentOk(false);
                 }}
-                className="px-3 py-2 rounded-control bg-brand-surface border border-brand-border text-white text-sm placeholder:text-white/70 focus:outline-none focus:border-brand-emerald focus:ring-2 focus:ring-brand-emerald/30 transition-colors w-full mt-1"
+                className={`${ADMIN_INPUT_SM} w-full mt-1`}
               />
             </div>
             <div>

@@ -21,6 +21,7 @@ import {
   PILL_GOLD,
   PILL_MUTED,
 } from './admin/adminParts.js';
+import { QueryState } from './admin/QueryState.js';
 
 const statusChip = (status: FeedbackStatus) =>
   `shrink-0 uppercase tracking-wide ${
@@ -220,12 +221,11 @@ export default function FounderMailbox() {
       </div>
 
       <div className="space-y-3">
-        {mailbox.isLoading && (
-          <p className="text-white/70 text-sm">{t('adminZikr.loading', 'Loading…')}</p>
-        )}
-        {!mailbox.isLoading && mailbox.data?.messages.length === 0 && (
-          <p className="text-white/70 text-sm">{t('adminZikr.empty', 'Nothing here.')}</p>
-        )}
+        <QueryState
+          query={mailbox}
+          what="the mailbox"
+          empty={mailbox.data?.messages.length === 0 && t('adminZikr.empty', 'Nothing here.')}
+        />
         {mailbox.data?.messages.map((m) => (
           <MailboxCard key={m._id} message={m} />
         ))}

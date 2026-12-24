@@ -4,10 +4,13 @@ import { CARD } from '../../bustanStyles.js';
 import { useDonorAnalytics } from '../../../hooks/useAdminSadaqah.js';
 import { DonorEmailAction } from './DonorEmailAction.js';
 import { QuarterlyPublisher } from './QuarterlyPublisher.js';
+import { TableScroll } from '../adminParts.js';
+import { QueryState } from '../QueryState.js';
 
 export function AnalyticsTab({ isServant }: { isServant: boolean }) {
   const { t } = useTranslation();
-  const { data: donorAnalytics } = useDonorAnalytics(isServant);
+  const query = useDonorAnalytics(isServant);
+  const donorAnalytics = query.data;
 
   if (!isServant) {
     return (
@@ -21,6 +24,7 @@ export function AnalyticsTab({ isServant }: { isServant: boolean }) {
     <div className="space-y-6">
       <QuarterlyPublisher />
 
+      <QueryState query={query} what="the donor analytics" />
       {donorAnalytics && (
         <section className="space-y-3">
           <h2 className="text-white font-bold text-sm uppercase tracking-widest text-white/70">
@@ -70,7 +74,7 @@ export function AnalyticsTab({ isServant }: { isServant: boolean }) {
           )}
 
           <div className={`${CARD} overflow-hidden`}>
-            <div className="overflow-x-auto">
+            <TableScroll label="Top donors">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="text-white/70 text-xs border-b border-brand-border">
@@ -109,7 +113,7 @@ export function AnalyticsTab({ isServant }: { isServant: boolean }) {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </TableScroll>
           </div>
         </section>
       )}

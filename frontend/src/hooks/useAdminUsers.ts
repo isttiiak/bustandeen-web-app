@@ -97,6 +97,7 @@ export function useWelcomeDraft() {
 export function useSendWelcomeEmail() {
   const queryClient = useQueryClient();
   return useMutation({
+    meta: { showsError: true },
     mutationFn: ({ uid, subject, body }: { uid: string; subject: string; body: string }) =>
       api.post(`/api/admin/users/${uid}/welcome-send`, { subject, body }),
     onSuccess: (_data, { uid }) => {
@@ -109,6 +110,7 @@ export function useSendWelcomeEmail() {
  *  admin writes subject and body from scratch. */
 export function useSendCustomEmail() {
   return useMutation({
+    meta: { showsError: true },
     mutationFn: ({ uid, subject, body }: { uid: string; subject: string; body: string }) =>
       api.post(`/api/admin/users/${uid}/custom-email`, { subject, body }),
   });
@@ -117,6 +119,7 @@ export function useSendCustomEmail() {
 /** Single-UID only, explicit confirm required in the UI — no bulk variant. */
 export function useDeleteUser() {
   return useMutation({
+    meta: { success: 'Account deleted.' },
     mutationFn: (uid: string) => api.delete(`/api/admin/users/${uid}`),
   });
 }
@@ -137,6 +140,7 @@ export function useReengagementDraft() {
 export function useSendReengagementEmail() {
   const queryClient = useQueryClient();
   return useMutation({
+    meta: { showsError: true },
     mutationFn: ({ uid, subject, body }: { uid: string; subject: string; body: string }) =>
       api.post(`/api/admin/users/${uid}/reengagement-send`, { subject, body }),
     onSuccess: (_data, { uid }) => {

@@ -4,10 +4,12 @@ import { deviceYmd } from '@bustandeen/core';
 import { BTN_PRIMARY, CARD } from '../../bustanStyles.js';
 import { ADMIN_INPUT_SM, BTN_DANGER } from '../adminParts.js';
 import { useAddExpense, useDeleteExpense, useExpenses } from '../../../hooks/useAdminSadaqah.js';
+import { QueryState } from '../QueryState.js';
 
 export function ExpensesTab({ isServant }: { isServant: boolean }) {
   const { t } = useTranslation();
-  const { data: expenses } = useExpenses();
+  const query = useExpenses();
+  const expenses = query.data;
   const [expForm, setExpForm] = useState({
     date: deviceYmd(),
     amount: '',
@@ -56,11 +58,11 @@ export function ExpensesTab({ isServant }: { isServant: boolean }) {
 
       <div className="grid lg:grid-cols-2 gap-6">
         <div className={`${CARD} p-4 space-y-2`}>
-          {expenses?.length === 0 && (
-            <p className="text-white/70 text-sm">
-              {t('adminSadaqah.noExpenses', 'No costs recorded yet.')}
-            </p>
-          )}
+          <QueryState
+            query={query}
+            what="the costs"
+            empty={expenses?.length === 0 && t('adminSadaqah.noExpenses', 'No costs recorded yet.')}
+          />
           {expenses?.map((e) => (
             <div
               key={e._id}
@@ -103,6 +105,7 @@ export function ExpensesTab({ isServant }: { isServant: boolean }) {
             <input
               type="date"
               value={expForm.date}
+              aria-label="Date"
               onChange={(e) => setExpForm((f) => ({ ...f, date: e.target.value }))}
               className={ADMIN_INPUT_SM}
             />

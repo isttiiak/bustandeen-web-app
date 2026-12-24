@@ -23,6 +23,7 @@ import { clearAdminMfaProof, setAdminMfaProof } from '../lib/adminMfa.js';
  */
 export function useAdminLogin() {
   return useMutation({
+    meta: { showsError: true },
     mutationFn: async (creds: { email: string; password: string }) => {
       const { user } = await signInWithEmailAndPassword(adminAuth, creds.email, creds.password);
       await confirmAdminSession(user);
@@ -58,6 +59,7 @@ async function endOtherSessions(): Promise<void> {
  */
 export function useChangeAdminPassword() {
   return useMutation({
+    meta: { showsError: true },
     mutationFn: async ({ current, next }: { current: string; next: string }) => {
       const user = adminAuth.currentUser;
       if (!user?.email) throw new Error('not_signed_in');
@@ -75,7 +77,7 @@ export function useChangeAdminPassword() {
 
 /** Retry for the last step of useChangeAdminPassword. */
 export function useEndOtherAdminSessions() {
-  return useMutation({ mutationFn: endOtherSessions });
+  return useMutation({ meta: { showsError: true }, mutationFn: endOtherSessions });
 }
 
 // ── Second factor (T1.4) ─────────────────────────────────────────────────────
@@ -83,6 +85,7 @@ export function useEndOtherAdminSessions() {
 /** Sign-in step: a 6-digit authenticator code or a backup code. */
 export function useAdminMfaVerify() {
   return useMutation({
+    meta: { showsError: true },
     mutationFn: (code: string) =>
       api
         .post<{
@@ -98,6 +101,7 @@ export function useAdminMfaVerify() {
 /** Enrolment step 1: a new secret for the authenticator app. */
 export function useAdminMfaEnrolStart() {
   return useMutation({
+    meta: { showsError: true },
     mutationFn: () =>
       api
         .post<{ secret: string; otpauthUri: string }>('/api/admin/auth/mfa/enroll/start')
@@ -109,6 +113,7 @@ export function useAdminMfaEnrolStart() {
 export function useAdminMfaEnrolConfirm() {
   const queryClient = useQueryClient();
   return useMutation({
+    meta: { showsError: true },
     mutationFn: (code: string) =>
       api
         .post<{

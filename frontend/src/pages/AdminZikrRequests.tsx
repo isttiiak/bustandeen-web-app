@@ -31,6 +31,8 @@ import type {
   ZikrRequestStatus,
 } from '../hooks/useZikrRequests.js';
 import { safeHttpsUrl } from '../utils/safeHttpsUrl.js';
+import { QueryState } from '../components/admin/QueryState.js';
+import { AdminPager } from '../components/admin/AdminPager.js';
 
 type ReviewMode = 'idle' | 'approving' | 'rejecting';
 
@@ -92,8 +94,10 @@ function RequestCard({ request }: { request: ZikrRequest }) {
   // The review decision (approve/reject) always goes through regardless of
   // the email — this only warns the admin that the requester was never
   // actually notified, so they know to follow up.
-  const warnIfEmailFailed = (res: { emailSent: boolean }) => {
-    if (!res.emailSent) {
+  const afterDecision = (res: { emailSent: boolean }) => {
+    if (res.emailSent) {
+      toast.success(t('adminZikr.saved', 'Saved.'));
+    } else {
       toast.error(
         t(
           'adminZikr.emailFailedWarning',
@@ -114,7 +118,7 @@ function RequestCard({ request }: { request: ZikrRequest }) {
       return;
     approve.mutate(
       { id: request._id, ...form, audioAdded, emailBody: emailText.trim() },
-      { onSuccess: warnIfEmailFailed }
+      { onSuccess: afterDecision }
     );
   };
   const confirmReject = () => {
@@ -124,7 +128,7 @@ function RequestCard({ request }: { request: ZikrRequest }) {
         adminNote: adminNote.trim() || undefined,
         emailBody: emailText.trim() || undefined,
       },
-      { onSuccess: warnIfEmailFailed }
+      { onSuccess: afterDecision }
     );
   };
 
@@ -337,6 +341,7 @@ function RequestCard({ request }: { request: ZikrRequest }) {
             />
           </div>
           <select
+            aria-label="Category"
             className={`${ADMIN_INPUT_SM} w-full`}
             value={form.category}
             onChange={(e) =>
@@ -573,7 +578,7 @@ function LibraryItemRow({ item }: { item: GlobalLibraryItem }) {
 
 function ManageLibrarySection() {
   const { t } = useTranslation();
-  const { data: items, isLoading } = useAdminZikrLibrary();
+  const query = useAdminZikrLibrary();
 
   return (
     <section className="space-y-3">
@@ -581,13 +586,15 @@ function ManageLibrarySection() {
         {t('adminZikrLibrary.title', 'Manage library')}
       </h2>
       <div className={`${CARD} p-4 space-y-3`}>
-        {isLoading && <p className="text-white/70 text-sm">{t('common.loading', 'Loading…')}</p>}
-        {!isLoading && items?.length === 0 && (
-          <p className="text-white/70 text-sm">
-            {t('adminZikrLibrary.empty', 'No published library entries yet.')}
-          </p>
-        )}
-        {items?.map((item) => (
+        <QueryState
+          query={query}
+          what="the library"
+          empty={
+            query.data?.length === 0 &&
+            t('adminZikrLibrary.empty', 'No published library entries yet.')
+          }
+        />
+        {query.data?.map((item) => (
           <LibraryItemRow key={item._id} item={item} />
         ))}
       </div>
@@ -600,9 +607,8 @@ export default function AdminZikrRequests() {
   const isServant = useAdminStore((s) => s.role) === 'servant';
   const [filter, setFilter] = useState<ZikrRequestStatus | 'all'>('pending');
   const [page, setPage] = useState(1);
-  const { data, isLoading } = useAdminZikrRequests(filter === 'all' ? undefined : filter, page);
-  const requests = data?.requests;
-  const totalPages = data ? Math.max(1, Math.ceil(data.total / data.limit)) : 1;
+  const query = useAdminZikrRequests(filter === 'all' ? undefined : filter, page);
+  const data = query.data;
 
   return (
     <AnimatedBackground variant="dark">
@@ -632,38 +638,17 @@ export default function AdminZikrRequests() {
         </div>
 
         <div className="space-y-3">
-          {isLoading && (
-            <p className="text-white/70 text-sm">{t('adminZikr.loading', 'Loading…')}</p>
-          )}
-          {!isLoading && requests?.length === 0 && (
-            <p className="text-white/70 text-sm">{t('adminZikr.empty', 'Nothing here.')}</p>
-          )}
-          {requests?.map((r) => (
+          <QueryState
+            query={query}
+            what="the requests"
+            empty={data?.requests.length === 0 && t('adminZikr.empty', 'Nothing here.')}
+          />
+          {data?.requests.map((r) => (
             <RequestCard key={r._id} request={r} />
           ))}
         </div>
 
-        {totalPages > 1 && (
-          <div className="flex items-center justify-center gap-3 text-sm text-white/70">
-            <button
-              onClick={() => setPage((p) => Math.max(1, p - 1))}
-              disabled={page <= 1}
-              className={`${OPTION_CHIP} ${OPTION_OFF} disabled:opacity-50`}
-            >
-              {t('adminUsers.prev', 'Prev')}
-            </button>
-            <span>
-              {t('adminUsers.pageOf', 'Page {{page}} of {{total}}', { page, total: totalPages })}
-            </span>
-            <button
-              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              disabled={page >= totalPages}
-              className={`${OPTION_CHIP} ${OPTION_OFF} disabled:opacity-50`}
-            >
-              {t('adminUsers.next', 'Next')}
-            </button>
-          </div>
-        )}
+        <AdminPager page={page} total={data?.total} limit={data?.limit ?? 50} onPage={setPage} />
 
         {isServant && <ManageLibrarySection />}
       </div>
