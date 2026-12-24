@@ -136,7 +136,7 @@ export function clearSyncOutbox(): void {
 }
 
 /** No response at all: offline, DNS, timeout. A 4xx/5xx is a real answer. */
-function isNetworkError(err: unknown): boolean {
+export function isNetworkError(err: unknown): boolean {
   return axios.isAxiosError(err) && !err.response;
 }
 

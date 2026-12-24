@@ -21,6 +21,30 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.214.0',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Nafl in Ramadan, from Maghrib to Maghrib',
+        added: [
+          'The Ramadan page now counts your nafl prayers by the Islamic day, from one Maghrib to the next. Nafl on the first night of Ramadan counts, and nafl after the last Maghrib of the month does not.',
+          'Because of this, the nafl card on the Ramadan page starts fresh at Maghrib. What you marked earlier is still on the Salat page.',
+        ],
+        fixed: [
+          'Nafl marked offline before and after Maghrib is now all kept when you are back online.',
+        ],
+      },
+      bn: {
+        title: 'রমজানের নফল, মাগরিব থেকে মাগরিব',
+        added: [
+          'রমজানের পাতায় নফল নামাজ এখন ইসলামি দিন অনুযায়ী গোনা হয়, এক মাগরিব থেকে পরের মাগরিব পর্যন্ত। রমজানের প্রথম রাতের নফল গোনা হয়, আর মাসের শেষ মাগরিবের পরের নফল গোনা হয় না।',
+          'তাই রমজানের পাতায় নফলের কার্ড মাগরিবে নতুন করে শুরু হয়। আগে যা চিহ্নিত করেছেন, তা সালাতের পাতায় থেকে যায়।',
+        ],
+        fixed: ['অফলাইনে মাগরিবের আগে ও পরে চিহ্নিত করা নফল এখন অনলাইনে ফিরলে সবই থাকে।'],
+      },
+    },
+  },
+  {
     version: '5.213.0',
     date: '2026-12-24',
     text: {

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import hook from './useSalatLog.ts?raw';
+import naflHook from './useNafl.ts?raw';
 import trackerPage from '../pages/SalatTracker.tsx?raw';
 // The tracker's state and handlers moved into these hooks (audit P4-1, PR 16).
 import trackerState from '../components/salat/useSalatTrackerState.ts?raw';
@@ -18,7 +19,7 @@ import ramadanCard from '../components/RamadanSalatCard.tsx?raw';
 const tracker = [trackerPage, trackerState, trackerNaflDebt, trackerCredit, trackerHandlers].join(
   '\n'
 );
-const surfaces = { hook, tracker, timeline, ramadanCard };
+const surfaces = { hook, naflHook, tracker, timeline, ramadanCard };
 
 describe('salat is dated by the prayer date', () => {
   it.each(Object.entries(surfaces))('%s uses no civil "today"', (_name, src) => {
