@@ -3,18 +3,40 @@ import { m as motion } from 'framer-motion';
 import toast from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
 import { BTN_PRIMARY, CARD } from '../../bustanStyles.js';
-import { BTN_DANGER, BTN_SMALL, PILL_GOLD, PILL_MUTED } from '../adminParts.js';
+import {
+  BTN_DANGER,
+  BTN_SMALL,
+  PILL_EMERALD,
+  PILL_GOLD,
+  PILL_MUTED,
+  PILL_RED,
+} from '../adminParts.js';
 import {
   useEmailDraft,
   useRejectDonation,
   useVerifyDonation,
 } from '../../../hooks/useAdminSadaqah.js';
 import type { Donation } from '../../../types/api.js';
+import type { StatementMatch } from '../../../utils/statement.js';
 import { waitingTime } from '../../../utils/adminWaiting.js';
 import { CopyButton } from '../CopyButton.js';
 import { donorLabel, pendingCardId } from './adminSadaqahUtils.js';
 
-export function PendingCard({ donation }: { donation: Donation }) {
+const MATCH: Record<StatementMatch['kind'], { text: string; pill: string }> = {
+  match: { text: 'On the statement, same amount', pill: PILL_EMERALD },
+  amount: { text: 'On the statement, different amount', pill: PILL_RED },
+  several: { text: 'More than once on the statement', pill: PILL_RED },
+  missing: { text: 'Not on the statement', pill: PILL_GOLD },
+};
+
+export function PendingCard({
+  donation,
+  match,
+}: {
+  donation: Donation;
+  /** What the opened statement says about it, if one is open. */
+  match?: StatementMatch | undefined;
+}) {
   const { t } = useTranslation();
   const draft = useEmailDraft();
   const verify = useVerifyDonation();
@@ -116,6 +138,17 @@ export function PendingCard({ donation }: { donation: Donation }) {
           </p>
         </div>
       </div>
+
+      {match && (
+        <div className="space-y-1 text-xs">
+          <span className={MATCH[match.kind].pill}>{MATCH[match.kind].text}</span>
+          {match.rows.map((row, i) => (
+            <p key={i} className="text-white/70 break-words">
+              {row}
+            </p>
+          ))}
+        </div>
+      )}
 
       {donation.message && (
         <p className="text-white/70 text-xs italic border-l-2 border-brand-border pl-3">

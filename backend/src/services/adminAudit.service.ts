@@ -96,11 +96,7 @@ export interface AuditLogFilter {
   before?: Date;
 }
 
-export const listAuditLog = async (
-  filter: AuditLogFilter,
-  page: number,
-  limit: number
-): Promise<AuditLogListResult> => {
+export const auditLogQuery = (filter: AuditLogFilter): Record<string, unknown> => {
   const query: Record<string, unknown> = {};
   // Part of the address is enough. Stored lower-case, as AdminAccount.email is.
   if (filter.actorEmail)
@@ -114,6 +110,15 @@ export const listAuditLog = async (
       ...(filter.before && { $lt: filter.before }),
     };
   }
+  return query;
+};
+
+export const listAuditLog = async (
+  filter: AuditLogFilter,
+  page: number,
+  limit: number
+): Promise<AuditLogListResult> => {
+  const query = auditLogQuery(filter);
   const [entries, total] = await Promise.all([
     AdminAuditLog.find(query)
       .sort({ createdAt: -1 })

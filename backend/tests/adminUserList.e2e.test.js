@@ -150,43 +150,6 @@ describe('filters', () => {
   });
 });
 
-describe('the emails one person was sent', () => {
-  const sent = (action, targetId, days) => ({
-    actorEmail: 's@list.dev',
-    actorRole: 'servant',
-    action,
-    targetType: 'User',
-    targetId,
-    createdAt: daysAgo(days),
-  });
-
-  test('newest first, with the sender, and only theirs', async () => {
-    await AdminAuditLog.create([
-      sent('user.reengagementEmail', 'Uid-Amina', 5),
-      sent('user.customEmail', 'Uid-Amina', 2),
-      sent('user.view', 'Uid-Amina', 1),
-      sent('user.customEmail', 'Uid-Bilal', 1),
-    ]);
-    // Welcomed by the system: only the stamp on the account knows it.
-    await User.updateOne({ uid: 'Uid-Amina' }, { $set: { welcomeEmailSentAt: daysAgo(3) } });
-    const res = await get('/Uid-Amina/emails');
-    expect(res.body.emails.map((e) => [e.kind, e.sentBy])).toEqual([
-      ['custom', 's@list.dev'],
-      ['welcome', null],
-      ['reengagement', 's@list.dev'],
-    ]);
-  });
-
-  test('a welcome email an admin sent is listed once', async () => {
-    await User.updateOne({ uid: 'Uid-New' }, { $set: { welcomeEmailSentAt: daysAgo(1) } });
-    await AdminAuditLog.create(sent('user.resendWelcome', 'Uid-New', 1));
-    const res = await get('/Uid-New/emails');
-    expect(res.body.emails.map((e) => [e.kind, e.sentBy])).toEqual([['welcome', 's@list.dev']]);
-  });
-
-  test('nobody there is a 404, and an Ansar gets none of it', async () => {
-    expect((await get('/nobody/emails')).status).toBe(404);
-    expect((await get('/Uid-Amina/emails', {}, ansar)).status).toBe(403);
-    expect((await get('/countries', {}, ansar)).status).toBe(403);
-  });
+test('an Ansar does not get the countries', async () => {
+  expect((await get('/countries', {}, ansar)).status).toBe(403);
 });

@@ -24,7 +24,7 @@ router.post(
   adminUsersController.welcomeBackfillSendHandler
 );
 router.get('/:uid', validate(adminUserParamSchema), adminUsersController.detailHandler);
-router.get('/:uid/emails', validate(adminUserParamSchema), adminUsersController.emailsHandler);
+router.get('/:uid/timeline', validate(adminUserParamSchema), adminUsersController.timelineHandler);
 router.get('/:uid/welcome-draft', adminUsersController.welcomeDraftHandler);
 router.post(
   '/:uid/welcome-send',

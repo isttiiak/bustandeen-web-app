@@ -1,6 +1,9 @@
 const ACTION_LABELS: Record<string, string> = {
   'donation.verify': 'Verified donation',
   'donation.reject': 'Rejected donation',
+  'donation.export': 'Downloaded the donations',
+  'expense.export': 'Downloaded the costs',
+  'account.exportAuditLog': 'Downloaded the audit log',
   'donation.delete': 'Deleted donation',
   'expense.add': 'Added expense',
   'expense.delete': 'Deleted expense',

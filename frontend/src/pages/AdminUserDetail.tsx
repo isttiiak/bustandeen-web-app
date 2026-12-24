@@ -7,7 +7,7 @@ import { ArrowLeftIcon, UserCircleIcon } from '@heroicons/react/24/outline';
 import Seo from '../components/Seo.js';
 import { DeleteUserDialog } from '../components/admin/DeleteUserDialog.js';
 import { EmailPreview } from '../components/admin/EmailPreview.js';
-import { UserEmailHistory } from '../components/admin/UserEmailHistory.js';
+import { UserTimeline } from '../components/admin/UserTimeline.js';
 import { useAdminDraft } from '../store/useAdminDraftStore.js';
 import {
   ADMIN_INPUT_SM,
@@ -238,7 +238,7 @@ export default function AdminUserDetail() {
               />
             </div>
 
-            <UserEmailHistory uid={uid} />
+            <UserTimeline uid={uid} />
 
             <section className="space-y-3">
               <h2 className="font-bold text-sm uppercase tracking-widest text-white/80">

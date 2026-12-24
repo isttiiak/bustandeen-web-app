@@ -125,11 +125,14 @@ const READS: [RegExp, object][] = [
   [/-draft$/, { subject: 'Subject', body: 'Body text', isDuplicate: false }],
   [/\/users\/countries$/, { countries: ['Bangladesh', 'Malaysia'] }],
   [
-    /\/users\/[^/]+\/emails$/,
+    /\/users\/[^/]+\/timeline$/,
     {
-      emails: [
-        { kind: 'custom', sentAt: d, sentBy: 'owner@example.test' },
-        { kind: 'welcome', sentAt: '2026-09-01T10:00:00.000Z', sentBy: null },
+      events: [
+        { kind: 'lastActive', at: d },
+        { kind: 'email', email: 'custom', at: d, by: 'owner@example.test' },
+        { kind: 'donation', id: id('5', 2), at: d, amount: 1000, status: 'verified' },
+        { kind: 'email', email: 'welcome', at: '2026-09-01T10:00:00.000Z', by: null },
+        { kind: 'joined', at: '2026-09-01T09:00:00.000Z' },
       ],
     },
   ],

@@ -74,7 +74,9 @@ test('signs out everywhere, this sign-in too, and nobody else', async () => {
   for (const ago of [600, 10])
     expect((await call('get', '/session', { ago })).body.error).toBe('admin_session_expired');
   expect((await call('get', '/session', { uid: 'other' })).status).toBe(200);
-  const later = await call('get', '/session', { ago: -5 });
+  // Signed in again after it, by the clock of this moment and not of the file's start.
+  const ago = now - Math.ceil(Date.now() / 1000) - 1;
+  const later = await call('get', '/session', { ago });
   expect(later.status).toBe(200);
 });
 
