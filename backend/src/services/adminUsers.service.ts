@@ -3,7 +3,7 @@ import { sendWelcomeEmail } from './welcomeEmail.service.js';
 import { welcomeEmail } from './welcomeEmail.templates.js';
 import { deleteAccount } from './user.service.js';
 import { WELCOME_BACKFILL_MAX } from '../validation/adminUsers.schemas.js';
-import { sendMail } from './email.service.js';
+import { sendMail, type SendMailOptions } from './email.service.js';
 import {
   excludeAdminUids,
   getAdminTagsByUid,
@@ -11,12 +11,8 @@ import {
   type AdminTag,
 } from './adminAccount.service.js';
 import { REENGAGEMENT_SUBJECT, reengagementDraft, toSimpleHtml } from './userEmail.templates.js';
-
-const httpError = (status: number, message: string): Error & { status: number } => {
-  const err = new Error(message) as Error & { status: number };
-  err.status = status;
-  return err;
-};
+import { withUnsubscribe } from './emailUpdates.service.js';
+import { httpError } from '../utils/httpError.js';
 
 // Welcome email became fully manual/admin-triggered on this date (see
 // auth.controller.ts — no more auto-send on first sign-in). The bulk
@@ -28,13 +24,14 @@ const httpError = (status: number, message: string): Error & { status: number } 
 const WELCOME_MANUAL_SINCE = new Date('2026-09-18T00:00:00.000Z');
 const MISSING_WELCOME_FILTER = {
   welcomeEmailSentAt: { $exists: false },
+  emailOptOutAt: null,
   // Genuinely old accounts predate `timestamps: true` too and may have no
   // createdAt at all — treat "missing createdAt" the same as "old enough".
   $or: [{ createdAt: { $exists: false } }, { createdAt: { $lt: WELCOME_MANUAL_SINCE } }],
 };
 
 const USER_LIST_FIELDS =
-  'uid email displayName firstName lastName gender country city createdAt lastActiveAt aiEnabled welcomeEmailSentAt disabled';
+  'uid email displayName firstName lastName gender country city createdAt lastActiveAt welcomeEmailSentAt disabled';
 
 export interface UserListResult {
   users: (Pick<
@@ -49,7 +46,6 @@ export interface UserListResult {
     | 'city'
     | 'createdAt'
     | 'lastActiveAt'
-    | 'aiEnabled'
     | 'welcomeEmailSentAt'
     | 'disabled'
   > & { admin: AdminTag | null })[];
@@ -121,7 +117,7 @@ export const countMissingWelcomeEmail = async (): Promise<number> =>
   User.countDocuments({ ...MISSING_WELCOME_FILTER, ...(await excludeAdminUids()) });
 
 const USER_DETAIL_FIELDS =
-  'uid email displayName firstName lastName gender country city createdAt lastActiveAt aiEnabled welcomeEmailSentAt reengagementEmailSentAt reengagementEmailCount totalCount salatResetDate disabled disabledAt disabledReason';
+  'uid email displayName firstName lastName gender country city createdAt lastActiveAt welcomeEmailSentAt reengagementEmailSentAt reengagementEmailCount emailOptOutAt totalCount salatResetDate disabled disabledAt disabledReason';
 
 export type UserDetail = Pick<
   IUser,
@@ -135,10 +131,10 @@ export type UserDetail = Pick<
   | 'city'
   | 'createdAt'
   | 'lastActiveAt'
-  | 'aiEnabled'
   | 'welcomeEmailSentAt'
   | 'reengagementEmailSentAt'
   | 'reengagementEmailCount'
+  | 'emailOptOutAt'
   | 'totalCount'
   | 'salatResetDate'
   | 'disabled'
@@ -173,6 +169,14 @@ export const getWelcomeDraft = async (uid: string): Promise<{ subject: string; b
   return { subject, body: text };
 };
 
+/** sendMail never throws and answers null when nothing went out. The admin
+ *  pressed Send, so a failure must reach them, before anything is stamped or
+ *  logged as sent. */
+const sendOrThrow = async (opts: SendMailOptions): Promise<void> => {
+  if (await sendMail(opts)) return;
+  throw httpError(502, 'The email was not sent. Check System & ops health, then try again.');
+};
+
 export const sendWelcomeEmailEdited = async (
   uid: string,
   subject: string,
@@ -182,7 +186,7 @@ export const sendWelcomeEmailEdited = async (
   const user = await User.findOne({ uid }).select('uid email');
   if (!user) throw httpError(404, 'User not found');
   if (!user.email) throw httpError(400, 'User has no email on file');
-  await sendMail({
+  await sendOrThrow({
     to: user.email,
     subject,
     text: body,
@@ -205,7 +209,7 @@ export const sendCustomEmail = async (
   const user = await User.findOne({ uid }).select('uid email');
   if (!user) throw httpError(404, 'User not found');
   if (!user.email) throw httpError(400, 'User has no email on file');
-  await sendMail({
+  await sendOrThrow({
     to: user.email,
     subject,
     text: body,
@@ -277,10 +281,16 @@ export const sendReengagementEmail = async (
   body: string
 ): Promise<void> => {
   if (!subject?.trim() || !body?.trim()) throw httpError(400, 'Subject and body are required');
-  const user = await User.findOne({ uid }).select('uid email');
+  const user = await User.findOne({ uid }).select('uid email emailOptOutAt');
   if (!user) throw httpError(404, 'User not found');
   if (!user.email) throw httpError(400, 'User has no email on file');
-  await sendMail({ to: user.email, subject, text: body, html: toSimpleHtml(body), from: 'ansar' });
+  if (user.emailOptOutAt) throw httpError(409, 'This person has turned these emails off.');
+  await sendOrThrow({
+    to: user.email,
+    subject,
+    ...withUnsubscribe(body, uid),
+    from: 'ansar',
+  });
   await User.updateOne(
     { uid },
     { $set: { reengagementEmailSentAt: new Date() }, $inc: { reengagementEmailCount: 1 } }
@@ -291,11 +301,12 @@ export const sendReengagementEmail = async (
  * that a user's own account-deletion flow already uses (user.service.ts) —
  * no separate deletion logic to keep in sync. Single-UID only, no bulk
  * variant, per TODO-v3.md's explicit note. */
-export const deleteUserByAdmin = async (uid: string): Promise<void> => {
-  const user = await User.findOne({ uid }).select('uid');
+export const deleteUserByAdmin = async (uid: string): Promise<{ joined: Date }> => {
+  const user = await User.findOne({ uid }).select('uid createdAt');
   if (!user) throw httpError(404, 'User not found');
   await refuseActiveAdmin(uid);
   await deleteAccount(uid);
+  return { joined: user.createdAt };
 };
 
 /**
@@ -309,18 +320,19 @@ export const deleteUserByAdmin = async (uid: string): Promise<void> => {
  */
 export const sendWelcomeBackfill = async (
   limit = WELCOME_BACKFILL_MAX
-): Promise<{ sent: number; remaining: number }> => {
+): Promise<{ sent: number; failed: number; remaining: number }> => {
   const users = await User.find({ ...MISSING_WELCOME_FILTER, ...(await excludeAdminUids()) })
     .select('uid email displayName')
     .limit(limit);
 
   let sent = 0;
+  let failed = 0;
   for (const u of users) {
     if (!u.email) continue;
-    await sendWelcomeEmail(u.uid, u.email, u.displayName || undefined);
-    sent++;
+    if (await sendWelcomeEmail(u.uid, u.email, u.displayName || undefined)) sent++;
+    else failed++;
   }
 
   const remaining = await countMissingWelcomeEmail();
-  return { sent, remaining };
+  return { sent, failed, remaining };
 };

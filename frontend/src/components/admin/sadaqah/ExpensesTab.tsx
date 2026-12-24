@@ -1,14 +1,18 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { deviceYmd } from '@bustandeen/core';
 import { BTN_PRIMARY, CARD } from '../../bustanStyles.js';
 import { ADMIN_INPUT_SM, BTN_DANGER } from '../adminParts.js';
 import { useAddExpense, useDeleteExpense, useExpenses } from '../../../hooks/useAdminSadaqah.js';
+import { askAdmin } from '../../../store/useAdminConfirmStore.js';
+import { QueryState } from '../QueryState.js';
 
 export function ExpensesTab({ isServant }: { isServant: boolean }) {
   const { t } = useTranslation();
-  const { data: expenses } = useExpenses();
+  const query = useExpenses();
+  const expenses = query.data;
   const [expForm, setExpForm] = useState({
-    date: new Date().toISOString().slice(0, 10),
+    date: deviceYmd(),
     amount: '',
     description: '',
   });
@@ -16,26 +20,26 @@ export function ExpensesTab({ isServant }: { isServant: boolean }) {
   const deleteExpense = useDeleteExpense();
   const totalExpenses = expenses?.reduce((sum, e) => sum + e.amount, 0) ?? 0;
 
+  // Number('') is 0, so an empty amount must be refused before it is read as a cost of 0.
+  const amount = expForm.amount.trim() === '' ? NaN : Number(expForm.amount);
+  const canSave = !!expForm.date && !!expForm.description.trim() && amount > 0;
   const saveExpense = () => {
-    const amount = Number(expForm.amount);
-    if (!expForm.date || !expForm.description.trim() || !(amount >= 0)) return;
+    if (!canSave) return;
     addExpense.mutate(
       { date: expForm.date, amount, description: expForm.description.trim() },
       {
-        onSuccess: () =>
-          setExpForm({ date: new Date().toISOString().slice(0, 10), amount: '', description: '' }),
+        onSuccess: () => setExpForm({ date: deviceYmd(), amount: '', description: '' }),
       }
     );
   };
-  const [confirmDeleteExpenseId, setConfirmDeleteExpenseId] = useState<string | null>(null);
-  const clickDeleteExpense = (id: string) => {
-    if (confirmDeleteExpenseId !== id) {
-      setConfirmDeleteExpenseId(id);
-      setTimeout(() => setConfirmDeleteExpenseId((cur) => (cur === id ? null : cur)), 6000);
-      return;
-    }
-    setConfirmDeleteExpenseId(null);
-    deleteExpense.mutate(id);
+  const askToDelete = async (e: { _id: string; amount: number; description: string }) => {
+    const yes = await askAdmin({
+      title: 'Delete this cost?',
+      message: `${e.amount.toLocaleString()} BDT, ${e.description}. This cannot be undone.`,
+      confirmLabel: 'Delete',
+      danger: true,
+    });
+    if (yes) deleteExpense.mutate(e._id);
   };
 
   return (
@@ -54,11 +58,11 @@ export function ExpensesTab({ isServant }: { isServant: boolean }) {
 
       <div className="grid lg:grid-cols-2 gap-6">
         <div className={`${CARD} p-4 space-y-2`}>
-          {expenses?.length === 0 && (
-            <p className="text-white/70 text-sm">
-              {t('adminSadaqah.noExpenses', 'No costs recorded yet.')}
-            </p>
-          )}
+          <QueryState
+            query={query}
+            what="the costs"
+            empty={expenses?.length === 0 && t('adminSadaqah.noExpenses', 'No costs recorded yet.')}
+          />
           {expenses?.map((e) => (
             <div
               key={e._id}
@@ -74,12 +78,11 @@ export function ExpensesTab({ isServant }: { isServant: boolean }) {
               </div>
               {isServant && (
                 <button
-                  onClick={() => clickDeleteExpense(e._id)}
+                  onClick={() => askToDelete(e)}
+                  disabled={deleteExpense.isPending}
                   className={`${BTN_DANGER} shrink-0`}
                 >
-                  {confirmDeleteExpenseId === e._id
-                    ? t('adminSadaqah.confirmDelete', 'Confirm?')
-                    : t('adminSadaqah.delete', 'Delete')}
+                  {t('adminSadaqah.delete', 'Delete')}
                 </button>
               )}
             </div>
@@ -101,6 +104,7 @@ export function ExpensesTab({ isServant }: { isServant: boolean }) {
             <input
               type="date"
               value={expForm.date}
+              aria-label="Date"
               onChange={(e) => setExpForm((f) => ({ ...f, date: e.target.value }))}
               className={ADMIN_INPUT_SM}
             />
@@ -122,12 +126,7 @@ export function ExpensesTab({ isServant }: { isServant: boolean }) {
           />
           <button
             onClick={saveExpense}
-            disabled={
-              !expForm.date ||
-              !expForm.description.trim() ||
-              !(Number(expForm.amount) >= 0) ||
-              addExpense.isPending
-            }
+            disabled={!canSave || addExpense.isPending}
             className={BTN_PRIMARY}
           >
             {t('adminSadaqah.save', 'Save')}

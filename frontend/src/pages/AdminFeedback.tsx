@@ -16,15 +16,23 @@ import {
 } from '../components/admin/adminParts.js';
 import Seo from '../components/Seo.js';
 import { useAdminStore } from '../store/useAdminStore.js';
+import { askAdmin } from '../store/useAdminConfirmStore.js';
+import { useAdminDraft } from '../store/useAdminDraftStore.js';
 import {
+  defaultFeedbackSort,
   useAdminFeedback,
   useReplyFeedback,
   useMarkRepliedExternal,
   useArchiveFeedback,
   useDeleteFeedback,
   type AdminFeedbackMessage,
+  type FeedbackSort,
   type FeedbackStatus,
 } from '../hooks/useAdminFeedback.js';
+import { AdminPager } from '../components/admin/AdminPager.js';
+import { QueryState } from '../components/admin/QueryState.js';
+
+const PAGE_SIZE = 50;
 
 function FeedbackCard({ message }: { message: AdminFeedbackMessage }) {
   const { t } = useTranslation();
@@ -33,12 +41,20 @@ function FeedbackCard({ message }: { message: AdminFeedbackMessage }) {
   const markRepliedExternal = useMarkRepliedExternal();
   const archive = useArchiveFeedback();
   const del = useDeleteFeedback();
-  const [replying, setReplying] = useState(false);
-  const [body, setBody] = useState('');
+  const [body, setBody] = useAdminDraft(`feedback:${message._id}`, '');
+  const [replying, setReplying] = useState(body !== '');
 
   const sendReply = () => {
     if (!body.trim()) return;
-    reply.mutate({ id: message._id, body: body.trim() }, { onSuccess: () => setReplying(false) });
+    reply.mutate(
+      { id: message._id, body: body.trim() },
+      {
+        onSuccess: () => {
+          setReplying(false);
+          setBody('');
+        },
+      }
+    );
   };
 
   return (
@@ -85,16 +101,14 @@ function FeedbackCard({ message }: { message: AdminFeedbackMessage }) {
           )}
           {message.status === 'open' && (
             <button
-              onClick={() => {
-                if (
-                  confirm(
-                    t(
-                      'adminFeedback.confirmMarkReplied',
-                      'Mark as replied? Only do this if you already sent a reply yourself (e.g. via the Zoho mail app). This does not send anything.'
-                    )
-                  )
-                )
-                  markRepliedExternal.mutate(message._id);
+              onClick={async () => {
+                const yes = await askAdmin({
+                  title: 'Mark as replied?',
+                  message:
+                    'Only if you already answered them yourself, for example from the Zoho mail app. This does not send anything.',
+                  confirmLabel: 'Mark replied',
+                });
+                if (yes) markRepliedExternal.mutate(message._id);
               }}
               className={BTN_SMALL}
               title={t(
@@ -112,9 +126,14 @@ function FeedbackCard({ message }: { message: AdminFeedbackMessage }) {
           )}
           {isServant && (
             <button
-              onClick={() => {
-                if (confirm(t('adminFeedback.confirmDelete', 'Delete this message permanently?')))
-                  del.mutate(message._id);
+              onClick={async () => {
+                const yes = await askAdmin({
+                  title: 'Delete this message?',
+                  message: `The message from ${message.name} is deleted for good. This cannot be undone.`,
+                  confirmLabel: 'Delete',
+                  danger: true,
+                });
+                if (yes) del.mutate(message._id);
               }}
               className={BTN_DANGER}
             >
@@ -151,7 +170,10 @@ function FeedbackCard({ message }: { message: AdminFeedbackMessage }) {
 export default function AdminFeedback() {
   const { t } = useTranslation();
   const [filter, setFilter] = useState<FeedbackStatus | 'all'>('open');
-  const { data, isLoading } = useAdminFeedback(filter, 1, 50);
+  const [sort, setSort] = useState<FeedbackSort>(defaultFeedbackSort('open'));
+  const [page, setPage] = useState(1);
+  const query = useAdminFeedback(filter, page, PAGE_SIZE, sort);
+  const data = query.data;
 
   return (
     <AnimatedBackground variant="dark">
@@ -171,7 +193,11 @@ export default function AdminFeedback() {
           {(['open', 'replied', 'archived', 'all'] as const).map((s) => (
             <button
               key={s}
-              onClick={() => setFilter(s)}
+              onClick={() => {
+                setFilter(s);
+                setSort(defaultFeedbackSort(s));
+                setPage(1);
+              }}
               aria-pressed={filter === s}
               className={`${OPTION_CHIP} capitalize ${filter === s ? OPTION_ON : OPTION_OFF}`}
             >
@@ -179,18 +205,34 @@ export default function AdminFeedback() {
             </button>
           ))}
         </div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p role="status" className="text-white/70 text-xs">
+            {data && `${data.total} message${data.total === 1 ? '' : 's'}`}
+          </p>
+          <button
+            onClick={() => {
+              setSort(sort === 'oldest' ? 'newest' : 'oldest');
+              setPage(1);
+            }}
+            aria-pressed={sort === 'oldest'}
+            className={`${OPTION_CHIP} ${sort === 'oldest' ? OPTION_ON : OPTION_OFF}`}
+          >
+            {t('adminFeedback.oldestFirst', 'Oldest first')}
+          </button>
+        </div>
 
         <div className="space-y-3">
-          {isLoading && (
-            <p className="text-white/70 text-sm">{t('adminZikr.loading', 'Loading…')}</p>
-          )}
-          {!isLoading && data?.messages.length === 0 && (
-            <p className="text-white/70 text-sm">{t('adminZikr.empty', 'Nothing here.')}</p>
-          )}
+          <QueryState
+            query={query}
+            what="the messages"
+            empty={data?.messages.length === 0 && t('adminZikr.empty', 'Nothing here.')}
+          />
           {data?.messages.map((m) => (
             <FeedbackCard key={m._id} message={m} />
           ))}
         </div>
+
+        <AdminPager page={page} total={data?.total} limit={PAGE_SIZE} onPage={setPage} />
       </div>
     </AnimatedBackground>
   );

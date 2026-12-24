@@ -1,9 +1,12 @@
+import axios from 'axios';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import AnimatedBackground from '../components/AnimatedBackground.js';
 import { ArrowLeftIcon, UserCircleIcon } from '@heroicons/react/24/outline';
 import Seo from '../components/Seo.js';
+import { askAdmin } from '../store/useAdminConfirmStore.js';
+import { useAdminDraft } from '../store/useAdminDraftStore.js';
 import {
   ADMIN_INPUT_SM,
   AdminHero,
@@ -23,6 +26,7 @@ import {
   useDisableUser,
   useEnableUser,
 } from '../hooks/useAdminUsers.js';
+import { QueryState } from '../components/admin/QueryState.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const daysInactive = (lastActiveAt: string | null | undefined, createdAt: string): number =>
@@ -37,11 +41,25 @@ function Field({ label, value }: { label: string; value: React.ReactNode }) {
   );
 }
 
+/** Under a Send button: the email did not go out. The text stays in the form. */
+function SendError({ error }: { error: unknown }) {
+  if (!error) return null;
+  const message = axios.isAxiosError(error)
+    ? (error.response?.data as { error?: string } | undefined)?.error
+    : undefined;
+  return (
+    <p role="alert" className="text-red-400 text-xs">
+      {message ?? 'The email was not sent. Please try again.'}
+    </p>
+  );
+}
+
 export default function AdminUserDetail() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { uid = '' } = useParams<{ uid: string }>();
-  const { data: user, isLoading } = useAdminUserDetail(uid);
+  const query = useAdminUserDetail(uid);
+  const user = query.data;
   const welcomeDraft = useWelcomeDraft();
   const sendWelcome = useSendWelcomeEmail();
   const deleteUser = useDeleteUser();
@@ -50,7 +68,7 @@ export default function AdminUserDetail() {
   const reengagementDraft = useReengagementDraft();
   const sendReengagement = useSendReengagementEmail();
   const sendCustomEmail = useSendCustomEmail();
-  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleteReason, setDeleteReason] = useState('');
   const [disableReason, setDisableReason] = useState('');
   const [showDisableForm, setShowDisableForm] = useState(false);
   const [welcomeForm, setWelcomeForm] = useState<{ subject: string; body: string } | null>(null);
@@ -58,10 +76,10 @@ export default function AdminUserDetail() {
     subject: string;
     body: string;
   } | null>(null);
-  const [customEmailForm, setCustomEmailForm] = useState<{
+  const [customEmailForm, setCustomEmailForm] = useAdminDraft<{
     subject: string;
     body: string;
-  } | null>(null);
+  } | null>(`user-email:${uid}`, null);
 
   const startWelcomeDraft = () => {
     welcomeDraft.mutate(uid, {
@@ -104,13 +122,18 @@ export default function AdminUserDetail() {
     );
   };
 
-  const clickDelete = () => {
-    if (!confirmDelete) {
-      setConfirmDelete(true);
-      setTimeout(() => setConfirmDelete(false), 6000);
-      return;
-    }
-    deleteUser.mutate(uid, { onSuccess: () => navigate('/admin/users') });
+  const clickDelete = async () => {
+    const yes = await askAdmin({
+      title: 'Delete this account for good?',
+      message: `${user?.email || user?.displayName || 'This person'} and all of their data are deleted. This cannot be undone.`,
+      confirmLabel: 'Delete for good',
+      danger: true,
+    });
+    if (!yes) return;
+    deleteUser.mutate(
+      { uid, reason: deleteReason.trim() || undefined },
+      { onSuccess: () => navigate('/admin/users') }
+    );
   };
 
   return (
@@ -122,15 +145,15 @@ export default function AdminUserDetail() {
         index={false}
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
-        <button
-          onClick={() => navigate('/admin/users')}
+        <Link
+          to="/admin/users"
           className="inline-flex items-center gap-1.5 text-white/80 text-sm hover:text-white"
         >
           <ArrowLeftIcon className="w-4 h-4" aria-hidden="true" />
           {t('adminUserDetail.back', 'Back to users')}
-        </button>
+        </Link>
 
-        {isLoading && <p className="text-white/70 text-sm">{t('common.loading', 'Loading…')}</p>}
+        <QueryState query={query} what="this person" />
 
         {user && (
           <>
@@ -200,6 +223,14 @@ export default function AdminUserDetail() {
                         date: new Date(user.reengagementEmailSentAt!).toLocaleDateString(),
                       })
                     : '-'
+                }
+              />
+              <Field
+                label="Update emails"
+                value={
+                  user.emailOptOutAt
+                    ? `Turned off ${new Date(user.emailOptOutAt).toLocaleDateString()}`
+                    : 'On'
                 }
               />
               <Field
@@ -274,6 +305,7 @@ export default function AdminUserDetail() {
                     </div>
                   </div>
                 )}
+                <SendError error={sendWelcome.error} />
                 {sendWelcome.isSuccess && (
                   <p className="text-brand-emerald text-xs">
                     {t('adminUserDetail.resendSent', 'Sent.')}
@@ -282,7 +314,12 @@ export default function AdminUserDetail() {
               </div>
 
               <div className={`${CARD} p-4 space-y-3`}>
-                {!reengagementForm ? (
+                {user.emailOptOutAt ? (
+                  <p className="text-white/70 text-sm">
+                    This person turned update emails off, so a re-engagement email cannot be sent.
+                    Replies and receipts still reach them.
+                  </p>
+                ) : !reengagementForm ? (
                   <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div className="space-y-1">
                       <p className="text-white/70 text-sm">
@@ -356,6 +393,7 @@ export default function AdminUserDetail() {
                     </div>
                   </div>
                 )}
+                <SendError error={sendReengagement.error} />
                 {sendReengagement.isSuccess && (
                   <p className="text-brand-emerald text-xs">
                     {t('adminUserDetail.resendSent', 'Sent.')}
@@ -412,6 +450,7 @@ export default function AdminUserDetail() {
                     </div>
                   </div>
                 )}
+                <SendError error={sendCustomEmail.error} />
                 {sendCustomEmail.isSuccess && (
                   <p className="text-brand-emerald text-xs">
                     {t('adminUserDetail.resendSent', 'Sent.')}
@@ -512,19 +551,31 @@ export default function AdminUserDetail() {
                         'Permanently deletes this account and all of its data across every feature (zikr, salat, fasting, Quran, Rayhanah, etc.) and revokes their Firebase sign-in. Cannot be undone.'
                       )}
                     </p>
+                    <div className="space-y-1">
+                      <input
+                        value={deleteReason}
+                        aria-label={t('adminUserDetail.deleteReason', 'Reason for deleting')}
+                        aria-describedby="delete-reason-note"
+                        onChange={(e) => setDeleteReason(e.target.value)}
+                        maxLength={500}
+                        placeholder={t('adminUserDetail.deleteReasonHint', 'Reason (optional)')}
+                        className={`${ADMIN_INPUT_SM} w-full`}
+                      />
+                      <p id="delete-reason-note" className="text-white/70 text-xs">
+                        {t(
+                          'adminUserDetail.deleteReasonNote',
+                          'It stays in the audit log, so leave out names and emails.'
+                        )}
+                      </p>
+                    </div>
                     <button
                       onClick={clickDelete}
                       disabled={deleteUser.isPending}
-                      className={`${BTN_DANGER} !text-sm !px-4 !py-2.5 shrink-0 ${confirmDelete ? '!bg-red-400/25' : ''}`}
+                      className={`${BTN_DANGER} !text-sm !px-4 !py-2.5 shrink-0`}
                     >
                       {deleteUser.isPending
                         ? '…'
-                        : confirmDelete
-                          ? t(
-                              'adminUserDetail.confirmDelete',
-                              'Click again to confirm. This is permanent.'
-                            )
-                          : t('adminUserDetail.deleteAccount', 'Delete this account')}
+                        : t('adminUserDetail.deleteAccount', 'Delete this account')}
                     </button>
                   </div>
                 </>

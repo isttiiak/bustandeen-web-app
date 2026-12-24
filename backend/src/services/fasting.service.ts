@@ -262,7 +262,17 @@ export interface FastingSummary {
   recentLogs: IFastingLog[];
 }
 
-export async function getSummary(userId: string, today?: string): Promise<FastingSummary> {
+/**
+ * `haramDays`: the Eid and Tashrīq days the person's country has announced, from their client (the server does not
+ * know their Hijri settings). A fast logged there before the announcement stays as it was logged, for the person to
+ * remove, but it counts towards nothing and an intention there is not completed (owner, 2026-12-24).
+ */
+export async function getSummary(
+  userId: string,
+  today?: string,
+  haramDays: readonly string[] = []
+): Promise<FastingSummary> {
+  const haram = new Set(haramDays);
   const end = today ?? todayDateString();
   const monthPrefix = end.substring(0, 7); // YYYY-MM
   const last30Since = shiftDateStr(end, -29);
@@ -278,7 +288,7 @@ export async function getSummary(userId: string, today?: string): Promise<Fastin
       .select('date')
       .lean(),
   ]);
-  const passed = intended.map((l) => l.date).filter((d) => !isExcused(d));
+  const passed = intended.map((l) => l.date).filter((d) => !isExcused(d) && !haram.has(d));
   if (passed.length > 0) {
     await FastingLog.updateMany(
       { userId, status: 'intended', date: { $in: passed } },
@@ -286,7 +296,7 @@ export async function getSummary(userId: string, today?: string): Promise<Fastin
     );
   }
 
-  const [profile, completedLogs, monThuLogs, recentLogs, since] = await Promise.all([
+  const [profile, allCompleted, monThuLogs, recentLogs, since] = await Promise.all([
     getOrCreateProfile(userId),
     // Plain objects with only the fields used: this reads every completed fast
     // the person ever logged (audit P1-14), so each row should be cheap.
@@ -305,10 +315,15 @@ export async function getSummary(userId: string, today?: string): Promise<Fastin
     getHistory(userId, 60, end),
     resetDateFor(userId, 'fasting'),
   ]);
+  const completedLogs = allCompleted.filter((l) => !haram.has(l.date));
   // A fresh start (U7) bounds the running stats only. Qaḍāʾ made up,
   // kaffārah and vows are obligations and always count every fast.
   const inPhase = (date: string) => !since || date >= since;
-  const monThuDateSet = new Set(monThuLogs.map((l) => l.date).filter(inPhase));
+  const monThuDateSet = new Set(
+    monThuLogs.map((l) => l.date).filter((d) => inPhase(d) && !haram.has(d))
+  );
+  // Nobody may fast on a ḥarām Monday or Thursday: the streak steps over it.
+  const isRest = (date: string) => isExcused(date) || haram.has(date);
 
   let qadaCompleted = 0;
   let total = 0;
@@ -338,7 +353,8 @@ export async function getSummary(userId: string, today?: string): Promise<Fastin
   // menstrual/postpartum period does NOT restart the count — she resumes
   // where she left off once purified. Any other gap (illness, travel,
   // forgetfulness) still breaks the chain; the UI advises consulting a
-  // scholar for genuinely disputed cases.
+  // scholar for genuinely disputed cases. An announced Eid is such a gap whether or not
+  // a fast was logged on it, as an Eid with nothing logged always was here.
   let currentRun = 0;
   let runStale = false;
   if (kaffarahDates.length > 0) {
@@ -388,8 +404,8 @@ export async function getSummary(userId: string, today?: string): Promise<Fastin
       thisMonth,
       last30,
       voluntaryTotal,
-      monThuStreak: computeMonThuStreak(monThuDateSet, end, isExcused),
-      bestMonThuStreak: computeBestMonThuStreak(monThuDateSet, end, isExcused),
+      monThuStreak: computeMonThuStreak(monThuDateSet, end, isRest),
+      bestMonThuStreak: computeBestMonThuStreak(monThuDateSet, end, isRest),
       since,
     },
     recentLogs,

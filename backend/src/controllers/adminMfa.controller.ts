@@ -1,16 +1,8 @@
 import { Request, Response, NextFunction } from 'express';
 import * as adminMfaService from '../services/adminMfa.service.js';
-import { logAdminAction } from '../services/adminAudit.service.js';
+import { audit } from '../utils/audit.js';
 import * as adminSettingService from '../services/adminSetting.service.js';
-
-const handleServiceError = (err: unknown, res: Response, next: NextFunction): void => {
-  const status = (err as { status?: number }).status;
-  if (status) {
-    res.status(status).json({ ok: false, error: (err as Error).message });
-    return;
-  }
-  next(err);
-};
+import { handleServiceError } from '../utils/httpError.js';
 
 export const startEnrolmentHandler = async (
   req: Request,
@@ -35,13 +27,7 @@ export const confirmEnrolmentHandler = async (
       req.admin!.uid,
       (req.body as { code: string }).code
     );
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'account.mfaEnrolled',
-      targetType: 'AdminAccount',
-      targetId: req.admin!.email,
-    });
+    await audit(req, 'account.mfaEnrolled', 'AdminAccount', req.admin!.email);
     res.json({ ok: true, backupCodes, mfaProof: proof });
   } catch (err) {
     handleServiceError(err, res, next);
@@ -59,13 +45,8 @@ export const verifyHandler = async (
       (req.body as { code: string }).code
     );
     if (result.usedBackupCode) {
-      await logAdminAction({
-        actorEmail: req.admin!.email,
-        actorRole: req.admin!.role,
-        action: 'account.mfaBackupCodeUsed',
-        targetType: 'AdminAccount',
-        targetId: req.admin!.email,
-        metadata: { backupCodesLeft: result.backupCodesLeft },
+      await audit(req, 'account.mfaBackupCodeUsed', 'AdminAccount', req.admin!.email, {
+        backupCodesLeft: result.backupCodesLeft,
       });
     }
     res.json({
@@ -100,13 +81,12 @@ export const setPolicyHandler = async (
   try {
     const { mfaRequired } = req.body as { mfaRequired: boolean };
     const settings = await adminSettingService.setAdminMfaRequired(mfaRequired, req.admin!.email);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: mfaRequired ? 'account.mfaPolicyOn' : 'account.mfaPolicyOff',
-      targetType: 'AdminSetting',
-      targetId: 'global',
-    });
+    await audit(
+      req,
+      mfaRequired ? 'account.mfaPolicyOn' : 'account.mfaPolicyOff',
+      'AdminSetting',
+      'global'
+    );
     res.json({ ok: true, ...settings });
   } catch (err) {
     next(err);
@@ -121,13 +101,8 @@ export const resetHandler = async (
 ): Promise<void> => {
   try {
     const account = await adminMfaService.resetMfa(req.params.id as string);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'account.mfaReset',
-      targetType: 'AdminAccount',
-      targetId: String(account._id),
-      metadata: { email: account.email },
+    await audit(req, 'account.mfaReset', 'AdminAccount', String(account._id), {
+      email: account.email,
     });
     res.json({ ok: true });
   } catch (err) {

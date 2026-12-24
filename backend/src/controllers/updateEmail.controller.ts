@@ -1,7 +1,8 @@
 import { Request, Response, NextFunction } from 'express';
 import * as updateEmailService from '../services/updateEmail.service.js';
 import type { CampaignInput } from '../services/updateEmail.service.js';
-import { logAdminAction } from '../services/adminAudit.service.js';
+import { audit } from '../utils/audit.js';
+import { handleServiceError } from '../utils/httpError.js';
 
 const idParam = (req: Request): string => {
   const v = req.params['id'];
@@ -14,12 +15,7 @@ const handle =
     try {
       await fn(req, res);
     } catch (err) {
-      const status = (err as { status?: number }).status;
-      if (status === 400 || status === 404 || status === 409) {
-        res.status(status).json({ ok: false, error: (err as Error).message });
-        return;
-      }
-      next(err);
+      handleServiceError(err, res, next);
     }
   };
 
@@ -42,15 +38,12 @@ export const createHandler = handle(async (req, res) => {
     req.body as CampaignInput,
     req.admin!.email
   );
-  const { campaign: sent } = await updateEmailService.sendNextChunk(campaign._id.toString());
-  await logAdminAction({
-    actorEmail: req.admin!.email,
-    actorRole: req.admin!.role,
-    action: 'email.update.send',
-    targetType: 'UpdateEmailCampaign',
-    targetId: campaign._id.toString(),
-    metadata: { subject: campaign.subject, recipients: campaign.recipients.length },
+  // Before the first email, so a send that breaks off is still in the audit log.
+  await audit(req, 'email.update.send', 'UpdateEmailCampaign', campaign._id.toString(), {
+    subject: campaign.subject,
+    recipients: campaign.recipients.length,
   });
+  const { campaign: sent } = await updateEmailService.sendNextChunk(campaign._id.toString());
   res.json({ ok: true, campaign: updateEmailService.summarise(sent) });
 });
 
@@ -65,13 +58,9 @@ export const continueHandler = handle(async (req, res) => {
 export const retryHandler = handle(async (req, res) => {
   const campaign = await updateEmailService.retryFailed(idParam(req));
   const summary = updateEmailService.summarise(campaign);
-  await logAdminAction({
-    actorEmail: req.admin!.email,
-    actorRole: req.admin!.role,
-    action: 'email.update.retry',
-    targetType: 'UpdateEmailCampaign',
-    targetId: summary._id,
-    metadata: { subject: summary.subject, recipients: summary.pending },
+  await audit(req, 'email.update.retry', 'UpdateEmailCampaign', summary._id, {
+    subject: summary.subject,
+    recipients: summary.pending,
   });
   res.json({ ok: true, campaign: summary });
 });

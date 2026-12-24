@@ -1,0 +1,277 @@
+import type { Reply } from './adminMock.js';
+
+/** Made-up answers for every read of the admin panel, so each screen has
+ *  something to show. Unknown paths answer with nothing (the mock's default). */
+
+const d = '2026-12-20T10:00:00.000Z';
+const id = (kind: string, n: number) => `${kind}f00000000000000000000${String(n).padStart(2, '0')}`;
+
+const user = (n: number) => ({
+  uid: `uid${n}`,
+  email: `person${n}@example.test`,
+  displayName: `Person ${n}`,
+  country: 'BD',
+  city: 'Dhaka',
+  createdAt: d,
+  lastActiveAt: d,
+  welcomeEmailSentAt: null,
+  disabled: n === 2,
+  admin: null,
+  totalCount: 1200,
+  reengagementEmailCount: 1,
+});
+const donation = (n: number, status: string) => ({
+  _id: id('5', n),
+  donorName: `Donor ${n}`,
+  isAnonymous: false,
+  email: `donor${n}@example.test`,
+  phone: '01700000000',
+  amount: 500 * n,
+  paymentMethod: 'bkash',
+  transactionId: `TRX00${n}`,
+  transactionDate: d,
+  message: 'A dua please',
+  status,
+  createdAt: d,
+  verifiedAt: status === 'verified' ? d : null,
+  verifiedBy: status === 'pending' ? null : 'owner@example.test',
+});
+const request = (n: number) => ({
+  _id: id('6', n),
+  name: `Request ${n}`,
+  arabic: 'سبحان الله',
+  meaning: 'Glory be to Allah',
+  source: 'Example source',
+  sourceUrl: 'https://example.test/source',
+  status: 'pending',
+  userEmail: 'person1@example.test',
+  createdAt: d,
+  wantsAudio: true,
+});
+const message = (n: number) => ({
+  _id: id('7', n),
+  name: `Writer ${n}`,
+  email: `writer${n}@example.test`,
+  message: 'A long message about the app. '.repeat(6),
+  category: ['Bug'],
+  kind: 'feedback',
+  userId: null,
+  status: 'open',
+  createdAt: d,
+});
+const list = (n: number) => Array.from({ length: n }, (_, i) => i);
+const report = { sinceDay: '2026-12-17', daily: [], top: [] };
+
+const READS: [RegExp, object][] = [
+  [
+    /\/stats\/overview$/,
+    {
+      pendingSadaqah: 3,
+      pendingZikrRequests: 0,
+      openFeedback: 4,
+      servant: {
+        totalVerifiedAmount: 125000,
+        newUsersThisWeek: 9,
+        totalUsers: 812,
+        recentAuditLog: [],
+        activity: {
+          today: 40,
+          week: 160,
+          month: 300,
+          signupsByWeek: [9, 7, 12, 3, 8, 5, 4, 2],
+          cameBack: { cohort: 30, returned: 11 },
+        },
+      },
+    },
+  ],
+  [
+    /\/stats\/daily$/,
+    {
+      activeSince: '2026-10-01',
+      days: list(90).map((i) => ({
+        day: new Date(Date.UTC(2026, 8, 26 + i)).toISOString().slice(0, 10),
+        active: 20 + (i % 9),
+        salat: 10,
+        zikr: 8,
+        quran: 4,
+        fasting: 2,
+      })),
+    },
+  ],
+  [/\/users$/, { users: list(25).map(user), total: 812, page: 1, limit: 25 }],
+  [/-draft$/, { subject: 'Subject', body: 'Body text', isDuplicate: false }],
+  [/\/users\/[^/]+$/, { user: user(1) }],
+  [/\/sadaqah\/pending$/, { donations: [donation(1, 'pending')] }],
+  [
+    /\/sadaqah\/all$/,
+    {
+      donations: [donation(2, 'verified'), donation(3, 'rejected')],
+      total: 45,
+      page: 1,
+      limit: 20,
+    },
+  ],
+  [
+    /\/sadaqah\/expenses$/,
+    { expenses: [{ _id: 'e1', date: d, amount: 900, description: 'Hosting' }] },
+  ],
+  [
+    /\/sadaqah\/quarterly$/,
+    {
+      quarterlyBreakdown: [
+        { quarter: '2026-Q3', received: 1000, spent: 500, notes: '', published: true },
+      ],
+    },
+  ],
+  [
+    /\/donor-analytics$/,
+    {
+      topDonors: [
+        { email: 'donor1@example.test', donationCount: 3, totalAmount: 1500, isAppUser: true },
+      ],
+      repeatDonorCount: 1,
+      oneOffDonorCount: 4,
+      monthlyTrend: [{ month: '2026-12', amount: 600, count: 1 }],
+    },
+  ],
+  [/\/sadaqah\/stats$/, { totalVerifiedAmount: 125000, quarterlyBreakdown: [], donorCount: 4 }],
+  [
+    /\/zikr-requests\/library$/,
+    {
+      items: [
+        {
+          _id: 'l1',
+          name: 'Library item',
+          arabic: 'سبحان الله',
+          meaning: 'Meaning',
+          source: 'Example source',
+          sourceUrl: 'https://example.test/source',
+          category: 'tasbih',
+          createdAt: d,
+        },
+      ],
+    },
+  ],
+  [/\/zikr-requests$/, { requests: [request(1), request(2)], total: 70, page: 1, limit: 50 }],
+  [
+    /\/mailbox$/,
+    {
+      messages: [],
+      total: 0,
+      page: 1,
+      limit: 50,
+      sync: { enabled: false, configured: false, lastSyncAt: null, lastError: null },
+    },
+  ],
+  [/\/feedback$/, { messages: [1, 2, 3].map(message), total: 3, page: 1, limit: 50 }],
+  [/\/mfa-policy$/, { mfaRequired: false, updatedBy: null, updatedAt: null }],
+  [
+    /\/accounts$/,
+    {
+      accounts: [
+        { id: '1', email: 'servant@example.test', role: 'servant', ansarDomain: null },
+        { id: '2', email: 'ansar@example.test', role: 'ansar', ansarDomain: 'general' },
+      ].map((a) => ({ ...a, active: true, createdBy: 'seed', createdAt: d, lastActiveAt: d })),
+    },
+  ],
+  [
+    /\/audit-log$/,
+    {
+      entries: [
+        {
+          _id: '1',
+          actorEmail: 'owner@example.test',
+          actorRole: 'servant',
+          action: 'donation.verify',
+          targetType: 'Donation',
+          targetId: '5f00000000000abc123',
+          metadata: { amount: 500 },
+          createdAt: d,
+        },
+      ],
+      total: 120,
+      page: 1,
+      limit: 50,
+    },
+  ],
+  [
+    /\/ops\/health$/,
+    {
+      emailSenders: { sadaqah: { configured: true, resolvedUser: 's@example.test' } },
+      senderCollisions: [],
+      recentEmailFailures: [],
+      mongoConnected: true,
+      firebaseInitialized: true,
+      cronRuns: [],
+    },
+  ],
+  [/\/rate-limit-hits$/, { hits: [] }],
+  [
+    /\/ops\/storage$/,
+    {
+      collections: [],
+      otherDatabases: [],
+      dataBytes: 1e7,
+      indexBytes: 1e6,
+      totalBytes: 1.1e7,
+      capBytes: 5.4e8,
+      usedRatio: 0.02,
+      warn: false,
+    },
+  ],
+  [/\/(csp-violations|client-errors)$/, report],
+  [
+    /\/announcements$/,
+    {
+      announcements: [
+        {
+          _id: 'a1',
+          title: 'Hello',
+          body: 'World',
+          active: true,
+          createdBy: 'owner@example.test',
+          createdAt: d,
+        },
+      ],
+    },
+  ],
+  [/\/moon-sighting$/, { records: [] }],
+  [/\/references\/checks$/, { checks: {} }],
+  [
+    /\/update-emails\/audience$/,
+    {
+      brothers: 400,
+      sisters: 300,
+      notSet: 112,
+      notSetUsers: [],
+      notSetListTruncated: false,
+      optedOut: 7,
+      trailer: 'Warm regards,\nBustandeen\nNourish Your Deen',
+      maxLength: 10_000,
+      sender: 'ansar@example.test',
+    },
+  ],
+  [/\/update-emails$/, { campaigns: [] }],
+];
+
+export const adminRead = (path: string): Reply | undefined => {
+  const hit = READS.find(([pattern]) => pattern.test(path));
+  return hit && [200, { ok: true, ...hit[1] }];
+};
+
+/** Every screen, with words that are there only once its data has loaded. */
+export const SCREENS: [path: string, loaded: string | RegExp][] = [
+  ['/admin', 'Who uses the app'],
+  ['/admin/users', 'person1@example.test'],
+  ['/admin/users/uid1', 'person1@example.test'],
+  ['/admin/sadaqah', 'TRX001'],
+  ['/admin/zikr-requests', 'Request 1'],
+  ['/admin/feedback', /Writer 1/],
+  ['/admin/accounts', 'ansar@example.test'],
+  ['/admin/audit-log', 'owner@example.test'],
+  ['/admin/ops-health', 'Firebase Admin'],
+  ['/admin/broadcast', 'Hello'],
+  ['/admin/moon-sighting', /No records yet/],
+  ['/admin/references', /references checked by hand/],
+  ['/admin/compose-email', /Writer 1/],
+];

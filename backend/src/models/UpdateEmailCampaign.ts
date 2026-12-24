@@ -1,5 +1,8 @@
 import mongoose, { Document, Schema } from 'mongoose';
 
+/** The whole message, closing lines included (updateEmail.service withTrailer). */
+export const UPDATE_EMAIL_MAX = 10_000;
+
 export type UpdateEmailAudience = 'brother' | 'sister' | 'all' | 'custom';
 export type NotSetMode = 'include' | 'skip' | 'selected';
 
@@ -9,7 +12,8 @@ export interface IUpdateEmailRecipient {
   name: string;
   /** The group the account was picked from. */
   group: 'male' | 'female' | 'unset' | 'custom';
-  status: 'pending' | 'sent' | 'failed';
+  /** skipped: the person turned update emails off, or the account is blocked or gone. */
+  status: 'pending' | 'sent' | 'failed' | 'skipped';
   sentAt?: Date;
   error?: string;
 }
@@ -41,7 +45,7 @@ const recipientSchema = new Schema<IUpdateEmailRecipient>(
     email: { type: String, required: true },
     name: { type: String, default: '' },
     group: { type: String, enum: ['male', 'female', 'unset', 'custom'], required: true },
-    status: { type: String, enum: ['pending', 'sent', 'failed'], default: 'pending' },
+    status: { type: String, enum: ['pending', 'sent', 'failed', 'skipped'], default: 'pending' },
     sentAt: { type: Date },
     error: { type: String, maxlength: 300 },
   },
@@ -50,7 +54,7 @@ const recipientSchema = new Schema<IUpdateEmailRecipient>(
 
 const campaignSchema = new Schema<IUpdateEmailCampaign>({
   subject: { type: String, required: true, maxlength: 200 },
-  body: { type: String, required: true, maxlength: 10000 },
+  body: { type: String, required: true, maxlength: UPDATE_EMAIL_MAX },
   audience: { type: String, enum: ['brother', 'sister', 'all', 'custom'], required: true },
   notSetMode: { type: String, enum: ['include', 'skip', 'selected'] },
   createdBy: { type: String, required: true },

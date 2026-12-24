@@ -165,6 +165,14 @@ export const sadaqahVerifyLimiter = makeLimit(
   'shared'
 );
 
+/** A donor's own receipts: 30 per hour per UID - each one draws a PDF. */
+export const ownReceiptLimiter = makeUidLimit(
+  60 * 60 * 1000,
+  30,
+  { ok: false, error: 'Too many receipts. Try again in an hour.' },
+  'ownReceipt'
+);
+
 /** Feedback/contact submissions: own limiter, same shape as
  *  sadaqahSubmitLimiter — a shared instance would conflate two unrelated
  *  quotas (a donor rate-limited on donations shouldn't also be blocked from
@@ -212,6 +220,20 @@ export const passwordResetEmailLimiter = makeEmailLimit(
   RESET_MESSAGE,
   'passwordResetEmail'
 );
+/** The same for the admin panel's own "Forgot password?", counted apart. */
+export const adminForgotIpLimiter = makeLimit(
+  60 * 60 * 1000,
+  5,
+  RESET_MESSAGE,
+  'adminForgotIp',
+  'shared'
+);
+export const adminForgotEmailLimiter = makeEmailLimit(
+  60 * 60 * 1000,
+  3,
+  RESET_MESSAGE,
+  'adminForgotEmail'
+);
 
 /** Email-first sign-up step 1 (public, sends an email): 5 per hour per IP,
  *  3 per hour per address. Same answer whether or not the email is known. */
@@ -230,16 +252,44 @@ export const verificationEmailLimiter = makeUidLimit(
   'verificationEmail'
 );
 
-/** Admin session confirm: 20 per 15 min per IP — the first admin-panel call
- *  after a Firebase sign-in (adminAccount.controller.ts's sessionHandler).
- *  Firebase itself throttles password guesses; this just stops someone with
- *  an unrelated Firebase ID token from hammering the AdminAccount lookup. */
-export const adminSessionLimiter = makeLimit(
+const ADMIN_SESSION_MESSAGE = {
+  ok: false,
+  error: 'Too many attempts. Please try again later.',
+};
+
+/** Admin session confirm, refused ones only: 20 per 15 min per IP. The panel
+ *  asks on every page load and new tab, and admins may share one connection,
+ *  so a confirmed session is not counted, nor is an outage (5xx). Firebase
+ *  itself throttles password guesses; this just stops someone with an
+ *  unrelated Firebase ID token from hammering the AdminAccount lookup. */
+export const adminSessionLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: isDev ? 100_000 : 20,
+  ...storeFor('shared', 'adminSession'),
+  skipSuccessfulRequests: true,
+  requestWasSuccessful: (_req: Request, res: Response) =>
+    res.statusCode < 400 || res.statusCode >= 500,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: ADMIN_SESSION_MESSAGE,
+  handler: makeThrottledHandler('adminSession', ADMIN_SESSION_MESSAGE),
+});
+
+/** Confirmed admin sessions: 200 per 15 min per admin, a flood guard only. */
+export const adminSessionUidLimiter = makeUidLimit(
   15 * 60 * 1000,
-  20,
-  { ok: false, error: 'Too many attempts. Please try again later.' },
-  'adminSession',
-  'shared'
+  200,
+  ADMIN_SESSION_MESSAGE,
+  'adminSessionUid',
+  'memory'
+);
+
+/** "My password changed, end my other sign-ins": 10 per 15 min per admin. */
+export const adminPasswordChangedLimiter = makeUidLimit(
+  15 * 60 * 1000,
+  10,
+  ADMIN_SESSION_MESSAGE,
+  'adminPasswordChanged'
 );
 
 /** Admin second-factor codes: 10 per 15 min per admin (uid, set by
@@ -263,6 +313,16 @@ export const clientErrorLimiter = makeLimit(
   30,
   { ok: false, error: 'Too many reports.' },
   'clientError'
+);
+
+/** Unsubscribe links: 1000 per 15 min per IP. High on purpose: a mail company
+ *  sends its users' one-click requests from a few addresses, and the signed
+ *  token cannot be guessed. */
+export const emailUpdatesLimiter = makeLimit(
+  15 * 60 * 1000,
+  1000,
+  { ok: false, error: 'Too many requests, please try again later.' },
+  'emailUpdates'
 );
 
 export const cspReportLimiter = makeLimit(

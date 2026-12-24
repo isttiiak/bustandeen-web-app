@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import api from '../lib/api.js';
+import { downloadBlob } from '../utils/pdfFile.js';
 import type {
   Donation,
   DonationStatsResponse,
@@ -125,12 +126,7 @@ export function useDownloadReceipt() {
       const res = await api.get<Blob>(`/api/admin/sadaqah/${id}/receipt`, {
         responseType: 'blob',
       });
-      const url = URL.createObjectURL(res.data);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `Bustandeen-Sadaqah-Receipt-${id.slice(-6).toUpperCase()}.pdf`;
-      a.click();
-      URL.revokeObjectURL(url);
+      downloadBlob(res.data, `Bustandeen-Sadaqah-Receipt-${id.slice(-6).toUpperCase()}.pdf`);
     },
   });
 }

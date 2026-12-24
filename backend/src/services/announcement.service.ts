@@ -1,10 +1,5 @@
 import Announcement, { IAnnouncement } from '../models/Announcement.js';
-
-const httpError = (status: number, message: string): Error & { status: number } => {
-  const err = new Error(message) as Error & { status: number };
-  err.status = status;
-  return err;
-};
+import { httpError } from '../utils/httpError.js';
 
 export const createAnnouncement = async (
   title: string,
@@ -12,10 +7,23 @@ export const createAnnouncement = async (
   createdBy: string,
   expiresAt?: Date
 ): Promise<IAnnouncement> => {
-  // Single active announcement at a time — the simplest model that avoids
-  // the public endpoint having to pick among several.
-  await Announcement.updateMany({ active: true }, { $set: { active: false } });
-  return Announcement.create({ title, body, createdBy, expiresAt: expiresAt ?? null });
+  // One active announcement at a time. Save the new one first: if that fails,
+  // the site keeps the banner it had. If switching the others off fails,
+  // visitors still get the newest (getActiveAnnouncement). Only earlier ones
+  // are switched off, so two people publishing together cannot end with none.
+  const doc = await Announcement.create({ title, body, createdBy, expiresAt: expiresAt ?? null });
+  await Announcement.updateMany(
+    {
+      active: true,
+      // The id settles two banners saved in the same millisecond.
+      $or: [
+        { createdAt: { $lt: doc.createdAt } },
+        { createdAt: doc.createdAt, _id: { $lt: doc._id } },
+      ],
+    },
+    { $set: { active: false } }
+  );
+  return doc;
 };
 
 export const listAnnouncements = async (): Promise<IAnnouncement[]> =>
@@ -36,4 +44,4 @@ export const getActiveAnnouncement = async (): Promise<IAnnouncement | null> =>
   Announcement.findOne({
     active: true,
     $or: [{ expiresAt: null }, { expiresAt: { $gt: new Date() } }],
-  }).sort({ createdAt: -1 });
+  }).sort({ createdAt: -1, _id: -1 });

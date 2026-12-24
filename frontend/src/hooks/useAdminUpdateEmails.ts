@@ -10,7 +10,11 @@ export interface UpdateEmailAudience {
   notSet: number;
   notSetUsers: Array<{ uid: string; email: string; name: string }>;
   notSetListTruncated: boolean;
+  /** Turned update emails off: never sent to, and in none of the counts above. */
+  optedOut: number;
   trailer: string;
+  /** The longest message that can be sent, closing lines included. */
+  maxLength: number;
   sender: string;
 }
 
@@ -25,6 +29,8 @@ export interface UpdateEmailCampaignSummary {
   sent: number;
   failed: number;
   pending: number;
+  /** Turned update emails off (or the account is gone) before their turn. */
+  skipped: number;
 }
 
 export interface UpdateEmailRecipient {
@@ -32,7 +38,7 @@ export interface UpdateEmailRecipient {
   email: string;
   name: string;
   group: 'male' | 'female' | 'unset' | 'custom';
-  status: 'pending' | 'sent' | 'failed';
+  status: 'pending' | 'sent' | 'failed' | 'skipped';
   sentAt?: string;
   error?: string;
 }
@@ -93,6 +99,18 @@ const BUSY_WAIT_MS = 3000;
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
+/** The browser asks for each chunk, so closing the page stops the sending:
+ *  have it ask first. Resume in the history picks up where it stopped. */
+async function warnBeforeLeaving<T>(work: () => Promise<T>): Promise<T> {
+  const warn = (e: BeforeUnloadEvent) => e.preventDefault();
+  window.addEventListener('beforeunload', warn);
+  try {
+    return await work();
+  } finally {
+    window.removeEventListener('beforeunload', warn);
+  }
+}
+
 /** Asks for the next chunk until nothing is pending, waiting while busy. */
 async function sendRemaining(
   campaign: UpdateEmailCampaignSummary,
@@ -115,12 +133,14 @@ async function sendRemaining(
 export function useSendUpdateEmail(onProgress?: (c: UpdateEmailCampaignSummary) => void) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async (input: SendUpdateInput) => {
-      const { campaign } = (await api.post<CampaignResponse>('/api/admin/update-emails', input))
-        .data;
-      onProgress?.(campaign);
-      return sendRemaining(campaign, onProgress);
-    },
+    meta: { showsError: true },
+    mutationFn: (input: SendUpdateInput) =>
+      warnBeforeLeaving(async () => {
+        const { campaign } = (await api.post<CampaignResponse>('/api/admin/update-emails', input))
+          .data;
+        onProgress?.(campaign);
+        return sendRemaining(campaign, onProgress);
+      }),
     onSettled: () => void qc.invalidateQueries({ queryKey: ['admin', 'update-emails'] }),
   });
 }
@@ -128,12 +148,26 @@ export function useSendUpdateEmail(onProgress?: (c: UpdateEmailCampaignSummary) 
 export function useRetryFailedUpdateEmail(onProgress?: (c: UpdateEmailCampaignSummary) => void) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async (id: string) => {
-      const { campaign } = (
-        await api.post<CampaignResponse>(`/api/admin/update-emails/${id}/retry-failed`)
-      ).data;
-      return sendRemaining(campaign, onProgress);
-    },
+    meta: { showsError: true },
+    mutationFn: (id: string) =>
+      warnBeforeLeaving(async () => {
+        const { campaign } = (
+          await api.post<CampaignResponse>(`/api/admin/update-emails/${id}/retry-failed`)
+        ).data;
+        return sendRemaining(campaign, onProgress);
+      }),
+    onSettled: () => void qc.invalidateQueries({ queryKey: ['admin', 'update-emails'] }),
+  });
+}
+
+/** Finishes a campaign whose sending stopped (tab closed, connection lost):
+ *  only the people still waiting get it. */
+export function useResumeUpdateEmail(onProgress?: (c: UpdateEmailCampaignSummary) => void) {
+  const qc = useQueryClient();
+  return useMutation({
+    meta: { showsError: true },
+    mutationFn: (campaign: UpdateEmailCampaignSummary) =>
+      warnBeforeLeaving(() => sendRemaining(campaign, onProgress)),
     onSettled: () => void qc.invalidateQueries({ queryKey: ['admin', 'update-emails'] }),
   });
 }

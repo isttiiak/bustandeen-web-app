@@ -12,7 +12,8 @@ export const adminUserEmailSchema = z.object({
   }),
 });
 
-export const adminUserDisableSchema = z.object({
+/** Disabling or deleting someone: an optional internal note, kept in the audit log. */
+export const adminUserReasonSchema = z.object({
   params: uidParams,
   body: z.object({ reason: z.string().trim().max(500).optional() }).optional(),
 });

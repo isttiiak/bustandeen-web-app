@@ -1,6 +1,8 @@
 import { Request, Response, NextFunction } from 'express';
 import * as composeEmailService from '../services/composeEmail.service.js';
-import { logAdminAction } from '../services/adminAudit.service.js';
+import { audit } from '../utils/audit.js';
+import { maskEmail } from '../utils/maskEmail.js';
+import { handleServiceError } from '../utils/httpError.js';
 
 export const sendHandler = async (
   req: Request,
@@ -18,21 +20,15 @@ export const sendHandler = async (
       { feedbackId, to, subject, body },
       req.admin!.email
     );
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: feedbackId ? 'email.compose.reply' : 'email.compose.send',
-      targetType: feedbackId ? 'FeedbackMessage' : 'Email',
-      targetId: feedbackId ?? result.to,
-      metadata: { subject: result.subject },
-    });
+    await audit(
+      req,
+      feedbackId ? 'email.compose.reply' : 'email.compose.send',
+      feedbackId ? 'FeedbackMessage' : 'Email',
+      feedbackId ?? maskEmail(result.to),
+      { subject: result.subject }
+    );
     res.json({ ok: true });
   } catch (err) {
-    const status = (err as { status?: number }).status;
-    if (status === 502 || status === 404) {
-      res.status(status).json({ ok: false, error: (err as Error).message });
-      return;
-    }
-    next(err);
+    handleServiceError(err, res, next);
   }
 };

@@ -3,6 +3,7 @@ import api from '../lib/api.js';
 
 type FeedbackKind = 'feedback' | 'contact';
 export type FeedbackStatus = 'open' | 'replied' | 'archived';
+export type FeedbackSort = 'newest' | 'oldest';
 
 export interface AdminFeedbackMessage {
   _id: string;
@@ -28,12 +29,21 @@ interface FeedbackListResult {
 
 const KEY = ['admin', 'feedback'] as const;
 
-export function useAdminFeedback(status: FeedbackStatus | 'all', page: number, limit = 25) {
+/** What waits is read oldest first, so nobody is forgotten behind newer messages. */
+export const defaultFeedbackSort = (status: FeedbackStatus | 'all'): FeedbackSort =>
+  status === 'open' ? 'oldest' : 'newest';
+
+export function useAdminFeedback(
+  status: FeedbackStatus | 'all',
+  page: number,
+  limit: number,
+  sort: FeedbackSort = defaultFeedbackSort(status)
+) {
   return useQuery<FeedbackListResult>({
-    queryKey: [...KEY, 'list', status, page, limit],
+    queryKey: [...KEY, 'list', status, page, limit, sort],
     queryFn: async () => {
       const res = await api.get<FeedbackListResult>('/api/admin/feedback', {
-        params: { status: status === 'all' ? undefined : status, page, limit },
+        params: { status: status === 'all' ? undefined : status, page, limit, sort },
       });
       return res.data;
     },
@@ -44,6 +54,7 @@ export function useAdminFeedback(status: FeedbackStatus | 'all', page: number, l
 export function useReplyFeedback() {
   const queryClient = useQueryClient();
   return useMutation({
+    meta: { success: 'Reply sent.' },
     mutationFn: async ({ id, body }: { id: string; body: string }) => {
       const res = await api.post<{ message: AdminFeedbackMessage }>(
         `/api/admin/feedback/${id}/reply`,
@@ -58,6 +69,7 @@ export function useReplyFeedback() {
 export function useMarkRepliedExternal() {
   const queryClient = useQueryClient();
   return useMutation({
+    meta: { success: 'Marked as replied.' },
     mutationFn: async (id: string) => {
       const res = await api.patch<{ message: AdminFeedbackMessage }>(
         `/api/admin/feedback/${id}/mark-replied-external`
@@ -71,6 +83,7 @@ export function useMarkRepliedExternal() {
 export function useArchiveFeedback() {
   const queryClient = useQueryClient();
   return useMutation({
+    meta: { success: 'Archived.' },
     mutationFn: async (id: string) => {
       const res = await api.patch<{ message: AdminFeedbackMessage }>(
         `/api/admin/feedback/${id}/archive`
@@ -84,6 +97,7 @@ export function useArchiveFeedback() {
 export function useDeleteFeedback() {
   const queryClient = useQueryClient();
   return useMutation({
+    meta: { success: 'Message deleted.' },
     mutationFn: async (id: string) => {
       await api.delete(`/api/admin/feedback/${id}`);
     },

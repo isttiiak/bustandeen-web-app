@@ -1,4 +1,4 @@
-﻿import axios, { AxiosError } from 'axios';
+﻿import axios, { AxiosError, CanceledError } from 'axios';
 import type { InternalAxiosRequestConfig, AxiosHeaders } from 'axios';
 import toast from 'react-hot-toast';
 import i18n from '../i18n.js';
@@ -7,6 +7,7 @@ import { useAuthStore } from '../store/useAuthStore.js';
 import { useAdminStore } from '../store/useAdminStore.js';
 import { useAdminReauthStore } from '../store/useAdminReauthStore.js';
 import { clearAdminMfaProof, getAdminMfaProof } from './adminMfa.js';
+import { isDeadSignIn } from '../utils/adminAuthProblem.js';
 import { getDemoResponse } from '../utils/demoData.js';
 import { isDeviceDateError, notifyDeviceDateWrong } from '../utils/deviceDate.js';
 
@@ -113,11 +114,30 @@ api.interceptors.request.use(async (config) => {
 // /api/admin/*.
 api.interceptors.request.use(async (config) => {
   const adminUser = loadedAdminAuth()?.currentUser;
+  // The panel's page is kept while its admin signs in again (`held`). Its
+  // timers must not ask the server meanwhile: a late "signed out" answer
+  // would end the new sign-in.
+  const { status, held } = useAdminStore.getState();
+  const url = config.url ?? '';
+  if (
+    !adminUser &&
+    held &&
+    status === 'signedOut' &&
+    url.startsWith('/api/admin/') &&
+    !url.startsWith('/api/admin/auth/')
+  ) {
+    throw new CanceledError();
+  }
   if (adminUser) {
     try {
       config.headers['X-Admin-Token'] = await adminUser.getIdToken();
-    } catch {
-      /* no admin token this request — the backend will 401 as usual */
+    } catch (err) {
+      // Without a token the server answers 401, which ends the session. That
+      // is right only when Firebase has ended this sign-in; when the token
+      // just could not be refreshed (no network) the request fails instead.
+      if (!isDeadSignIn(err) && (config.url ?? '').startsWith('/api/admin/')) {
+        throw new AxiosError('Network Error', AxiosError.ERR_NETWORK, config);
+      }
     }
     // Second factor (T1.4): the proof from the last accepted code.
     const proof = getAdminMfaProof();
@@ -152,15 +172,41 @@ api.interceptors.response.use(
         window.location.href = '/login';
       });
     }
-    // Admin session rejected/expired — drop it so AdminGate re-prompts for
-    // sign-in instead of admin requests just failing silently.
+    // Admin session rejected, or over (12 hours after the password was
+    // entered, or ended elsewhere): sign out of the admin Firebase app too,
+    // so AdminGate asks for a new sign-in and says why. Clearing only the
+    // store left the old Firebase sign-in in place, and signing in again as
+    // the same admin then did nothing.
     const adminError =
       axios.isAxiosError(err) && err.response?.status === 401
         ? (err.response.data as { error?: string } | undefined)?.error
         : undefined;
-    if (adminError === 'admin_session_required') {
+    if (
+      axios.isAxiosError(err) &&
+      (adminError === 'admin_session_required' || adminError === 'admin_session_expired')
+    ) {
+      const adminAuth = loadedAdminAuth();
+      if (adminAuth) void signOutAdmin(adminAuth);
       clearAdminMfaProof();
-      useAdminStore.getState().setSignedOut();
+      // A request that carried no token at all: Firebase had already ended it.
+      const refused =
+        adminError === 'admin_session_required' && !!err.config?.headers?.['X-Admin-Token'];
+      useAdminStore.getState().setSignedOut(refused ? 'notRegistered' : 'ended');
+    }
+    // The server could not check the session (database or Firebase down). The
+    // admin stays signed in; one message for a burst of failed requests.
+    if (
+      axios.isAxiosError(err) &&
+      err.response?.status === 503 &&
+      (err.response.data as { error?: string } | undefined)?.error === 'admin_unavailable'
+    ) {
+      toast.error(
+        i18n.t(
+          'adminNotices.unavailable',
+          'The server could not be reached. You are still signed in, so please try again in a moment.'
+        ),
+        { id: 'admin-unavailable', duration: 6000 }
+      );
     }
     // The second factor is missing or no longer valid (expired, reset by the
     // Servant): the gate asks for a code (or a new enrolment) again.
@@ -170,18 +216,6 @@ api.interceptors.response.use(
         clearAdminMfaProof();
         useAdminStore.getState().setMfaRequired(body.mfa === 'enroll' ? 'enroll' : 'verify');
       }
-    }
-    // Admin sign-ins end 12 hours after the password was entered (and when
-    // an account's sessions are ended): sign the panel out so the gate shows.
-    if (adminError === 'admin_session_expired') {
-      const adminAuth = loadedAdminAuth();
-      if (adminAuth) void signOutAdmin(adminAuth);
-      clearAdminMfaProof();
-      useAdminStore.getState().setSignedOut();
-      toast.error(
-        i18n.t('adminNotices.sessionEnded', 'Your admin session ended. Please sign in again.'),
-        { id: 'admin-session' }
-      );
     }
     // An irreversible admin action wants a recent password entry: ask once,
     // then repeat the request with the refreshed token.

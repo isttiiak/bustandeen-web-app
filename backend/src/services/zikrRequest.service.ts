@@ -19,12 +19,7 @@ import {
   REJECTED_SUBJECT,
   toSimpleHtml,
 } from './zikrRequestEmail.templates.js';
-
-const httpError = (status: number, message: string): Error & { status: number } => {
-  const err = new Error(message) as Error & { status: number };
-  err.status = status;
-  return err;
-};
+import { httpError } from '../utils/httpError.js';
 
 /** Overridable so a future admin-team change doesn't need a code deploy. */
 const REVIEW_INBOX = process.env.ZIKR_REQUEST_REVIEW_EMAIL ?? 'ansar@bustandeen.com';
@@ -395,7 +390,9 @@ export const updateLibraryItem = async (
 /** Servant-only — retires a duplicate/bad entry. Permanent; the request that
  * originally created it (if any) is left alone, only the published library
  * entry is removed. */
-export const deleteLibraryItem = async (id: string): Promise<void> => {
+/** Returns the name of what was deleted, for the audit log. */
+export const deleteLibraryItem = async (id: string): Promise<string> => {
   const result = await GlobalZikrLibraryItem.findByIdAndDelete(id);
   if (!result) throw httpError(404, 'Library item not found');
+  return result.name;
 };

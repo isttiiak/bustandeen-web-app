@@ -2,7 +2,7 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
-## v5.210.0 - Nafl counts for Ramadan from Maghrib to Maghrib - 2026-12-23
+## v5.214.0 - Nafl counts for Ramadan from Maghrib to Maghrib - 2026-12-24
 
 Native app task P7-06. Owner, 2026-12-23: nafl must "strictly follow the hijri time boundary". Nafl is kept by prayer date (Fajr to Fajr), so a prayer date holds parts of two Hijri days. The first night of Ramadan was missing and the evening after the last fast would have counted.
 
@@ -27,6 +27,236 @@ Native app task P7-06. Owner, 2026-12-23: nafl must "strictly follow the hijri t
 
 - Server: the split on both sides of Maghrib, 400 random runs of taps (each day reads back as set, parts fit the total, a repeat changes nothing), the first night and the evening after the last fast, replays, two taps at once, older clients, a backup. Website: the day of a tap in the afternoon, evening and night, the offline queue, both pages offline, and that the Hijri day is always the prayer date or the next in six places across a year.
 - `route-error.spec.ts` no longer races the app's one automatic reload, which its crashing Salat page set off when that page was fetched ahead. It failed about one run in five on main.
+
+## v5.212.2 - A fast on an announced Eid counts towards nothing - 2026-12-24
+
+### Changed
+
+- A fast logged on a day that the country then announced as Eid or Tashrīq is left out of every number on the fasting summary and the analytics charts: totals, qaḍāʾ, kaffārah, vows, and the Monday and Thursday streak, which steps over the day. An intention there is no longer completed by itself. The log is kept and shown until the person removes it.
+- The website sends the announced days with the summary (`haram`, optional; core 0.16.0 `announcedHaramDays`). Older apps do not send it and count as before. Only a country's announcements count, never a forecast or the person's own date adjustment.
+- A kaffārah run treats such a day as it always treated an Eid with nothing logged. No rule about that was added.
+
+## v5.212.1 - Fasting: safer counting, removal on Eid, and an expected 30th - 2026-12-24
+
+### Fixed
+
+- **Today's intended fast is counted only from a log the server gave after Maghrib.** The Fasting page counted whatever copy it had: one read before Maghrib could miss that the fast was broken or removed on another device, and the save wrote over that. An older copy is now read again first; offline nothing is counted and "I completed it!" is there. A tap, and the roll-back of a save that failed, no longer pass for a fresh read, and nothing is counted while an offline change to the day is waiting. Never on a ḥarām day.
+- **A fast on a day that turned out to be ḥarām can be removed on the Fasting page.** When Eid was announced after the fast was logged, the page showed only the ruling. It now has "Remove this fast log" under it (`FastingHaramDay.tsx`).
+- **The calendar says "Expected" for a 30th that no announcement has fixed.** Until the next month is announced, an announced month may still end on the 29th. Core 0.15.0 adds `CalendarDay.certain` for it. The dates do not change.
+
+## v5.212.0 - The admin panel keeps your work and works by keyboard - 2026-12-24
+
+Seventh part of the admin panel audit of 2026-12-24 (items E1, E2, E5, E9).
+
+### Added
+
+- **"Forgot password?" on the admin sign-in page** (E1). It emails a link to an active admin and answers every address the same, in the same time, so it never tells who is an admin. 5 tries an hour per network, 3 per address, and each request for a real admin is in the audit log with whether the email went out.
+- **A session that ends no longer costs what you were writing** (E2). The page stays open, out of sight, while the same admin signs in again. Another admin, or "Close my page and sign out", drops it. 10 minutes before the 12 hours end the panel says so, and the password starts them again.
+- **Drafts are kept while you look at another page** (E2): feedback and mailbox replies, composed emails, a person's email, the banner and the update email. In memory only, never in browser storage, and gone at sign-out or reload.
+
+### Changed
+
+- **One dialog for the whole panel** (E5, `AdminDialog`): focus moves into it, Tab stays inside, Escape closes it, focus goes back. Every browser prompt and "click again" button now asks through it (`askAdmin()`), and names what is about to happen.
+- A donation is deleted with a button that says Delete, not a cross.
+
+### Fixed
+
+- The Tools menu closes on Escape and when Tab leaves it.
+- A person in the users list opens by keyboard, and in a new tab (E9): the email is a real link.
+
+### Tests
+
+- `e2e/admin-dialogs.spec.ts`, `adminDialog.test.ts`, `adminSessionTime.test.ts`, `adminPassword.e2e.test.js`.
+
+## v5.211.0 - Update emails can be turned off - 2026-12-24
+
+Sixth part of the admin panel audit of 2026-12-24 (item S9, decision D1).
+
+### Added
+
+- **A way out of every update and re-engagement email**: a signed link at the end, and the headers that give mail apps their own Unsubscribe button (`List-Unsubscribe`, one-click per RFC 8058). The link opens `/unsubscribe`, which asks first, because mail scanners open every link. It needs no sign-in, never expires, and can only turn these emails off or on for one account.
+- **Settings, Emails**: a switch for update emails (`emailUpdates` on the user the app gets; `User.emailOptOutAt` in the database).
+- **Nobody who opted out is emailed**: group sends leave them out and show how many, a typed address that opted out is skipped, and each person is checked again right before sending, so a send finished days later respects a change made in between. A re-engagement email to them is refused.
+- A Bayan guide: Emails from Bustandeen. `/privacy` names the switch and the date we keep.
+
+### Changed
+
+- A stopped update that is resumed also skips accounts that were blocked or deleted since. The history shows "skipped" with the reason.
+
+Receipts, replies, welcome emails sent by hand, one-off emails from the panel, sign-up and password emails are not affected.
+
+### Tests
+
+- `emailUnsubscribe.e2e.test.js`, `e2e/unsubscribe.spec.ts`, `e2e/admin-emails.spec.ts`.
+
+## v5.210.8 - The admin panel records more, and asks before it changes access - 2026-12-24
+
+Fifth part of the admin panel audit of 2026-12-24 (items S1 to S8).
+
+### Added
+
+- **Sign-in history** (S4). The audit log records each time an admin enters their password: when, which browser and which system. Never the network address or the full browser text. These entries leave by themselves after 90 days. "Last login" was really the last time the panel was opened, so it is now called "Last active".
+- **Opening a person's details is recorded** (S6), once per admin, person and day.
+- **A reason when deleting an account** (S5), optional, kept in the audit log.
+
+### Changed
+
+- **A recent password is needed** (S1) to change an Ansar's area, disable a user, or start an update email. Not to continue one, or a long send would stop halfway.
+- **Deactivating or reactivating an admin and changing their area ask first** (S2), naming the person and what changes.
+- **An admin whose Firebase login was made again** (same email) is still let in, but it is now recorded, ends every older sign-in and is emailed to the Servant (S3).
+- **Deletes keep what matters** (S5): the amount, date and description of an expense; the amount, status and date of a donation; the name of a library item; the join date of a person, never their email.
+- **Every audit entry has the admin's uid** (S8): one helper (`utils/audit.ts`) replaces 46 hand-written copies.
+
+### Fixed
+
+- The audit log stored the full address of a donor or of the person a composed email went to (S7). It now stores the donation's id or a masked address. Older entries are unchanged.
+- The app's shared confirm dialog had no name for screen readers.
+
+### Deploy
+
+- One new index removes old sign-ins (`AdminAuditLog.expiresAt`). Run `npm run sync-indexes --prefix backend`; until then nothing breaks, but no sign-in is removed.
+
+### Tests
+
+- `adminRecords.e2e.test.js`, `deviceName.unit.test.js`, `e2e/admin-records.spec.ts`.
+
+## v5.210.7 - The admin panel shows and saves correct data - 2026-12-24
+
+Fourth part of the admin panel audit of 2026-12-24 (items B9, B15, B17 to B21, B23 to B26, Q7).
+
+### Fixed
+
+- **Reference checks could name the wrong person on the public page** (B9). There is no default name any more: "Checked by" is required and starts with the admin's own name, and "Confirmed by a scholar" asks for that scholar's name. Changing a note keeps the original name and date. Admins also see which account last saved each check; visitors do not. Existing checks are unchanged.
+- **Feedback beyond the newest 50 could not be reached** (B15). The inbox and the Compose picker have pages, and open messages start with the longest waiting. A page that becomes empty steps back by itself.
+- **Zikr requests:** "Add to library & notify" did nothing when a required field was empty; every missing field now says so (B18). Approving or reopening refreshes "Manage library" (B17), and Edit starts from the current text, not an old copy (B24).
+- **The user list** stayed out of date after disabling, enabling, deleting or emailing someone (B19).
+- **Banners:** a failed publish could leave the site with no banner; the new one is now saved before the old one is switched off (B20). A banner can have an end, which must be in the future (B21).
+- **Refused actions keep their reason:** one shared handler (`utils/httpError.ts`) replaces ten copies with different lists of statuses, so a refusal is no longer reported as a crash (B23).
+- **Labels:** the fields of a new email have names, and the menu says "Compose email" (B25).
+
+### Removed
+
+- The retired `aiEnabled` from the admin user list and detail (B26).
+
+### Tests
+
+- `adminCorrectData.e2e.test.js`, `e2e/admin-data.spec.ts`, `zikrEntry.test.ts`, and a check that payments and costs on the first and last day count in their quarter (Q7).
+
+## v5.210.6 - Home says when a suggested Friday should not be fasted alone - 2026-12-24
+
+### Fixed
+
+- Home's "Next sunnah fast" could suggest a Friday in the first days of Dhul Ḥijjah without the note the Fasting page gives. It now shows the same note, unless today's fast is the Thursday before it. A Friday with its own virtue (ʿArafah, ʿĀshūrāʾ, the white days) needs none, as on the Fasting page. The native app says the same.
+
+## v5.210.4 - The calendar says "expected" until a month is announced - 2026-12-24
+
+### Fixed
+
+- The Islamic calendar's arch said "Announced in Bangladesh" for every month once the country had any announcement, also for a later month that only follows it. It now says "Expected in Bangladesh" until that month itself is announced, like the month's status and the sentence under a day already did. The dates do not change. The native app says the same (task P7-12).
+
+## v5.210.3 - The calendar's rules move to the shared rules - 2026-12-24
+
+### Changed (code only)
+
+- The Islamic calendar's months, the Bengali date and which events fall on a day moved from `frontend/src/utils/calendarMonth.ts`, `bengaliCalendar.ts` and `calendarEvents.ts` to `packages/core` (0.14.0), every answer unchanged. The three files keep their exports, so no import path changed. Month names, Bangla digits, the holiday lists and the national days stay on the website; core takes the lists as input. Native app task P7-11: the app shows the same dates from the same rule.
+
+### Tests
+
+- Every answer of v5.210.0 is recorded from before the move as golden vectors in `packages/core/fixtures/calendar.json`. The website (`calendar.recorded.test.ts`) and core both replay them; the native app will on Hermes.
+
+## v5.210.2 - The admin panel says when something failed - 2026-12-24
+
+Third part of the admin panel audit of 2026-12-24 (items B8, B16, Q1, Q2 and most of Q3).
+
+### Fixed
+
+- **A failed load looked like an empty list** on 12 of 13 admin screens. Every list and panel now says what could not be loaded and has a Retry button (`QueryState.tsx`). A refresh that fails keeps the old data and says it may be out of date.
+- **A failed action said nothing**: replies, archiving, zikr decisions, library edits, banners, switching accounts off, area changes. The panel's query client (`adminQueryClient.ts`) now reports every failed action, so a new button is covered too. Actions with a message beside their form keep it. Actions that make a row disappear say that they worked.
+- **Without a connection** an action waited silently and went out by itself later. It now fails at once and says so.
+- **Home** showed 0 when the numbers had not loaded; it shows a dash. **System health** loads each part on its own, so one failing check no longer hides the rest.
+- **Wrong statements after a failed load**: Accounts showed two-step sign-in as Off, Moon sighting said that every country uses Umm al-Qura, Update emails said 0 recipients, and Reference checks listed every reference as unchecked, where marking one would have replaced the real check.
+- **Accessibility**: wide tables can be scrolled with the keyboard, and the donation filter, the cost date and the zikr category have names.
+
+### Changed
+
+- One pager (`AdminPager.tsx`) instead of four, and the shared input style where it was copied.
+
+### Tests
+
+- `e2e/admin-screens.spec.ts`: all 13 signed-in screens with data (phone width, axe, both themes), with a failing server, and every main action refused or offline; both Ansar areas.
+- `adminWriteAccess.e2e.test.js`: who may use each of the 48 admin writes and which need a recent password. A new write fails the test until its rule is added.
+
+## v5.210.1 - The admin panel says "sent" only when an email went out - 2026-12-24
+
+Second part of the admin panel audit of 2026-12-24 (items B5, B6, B7 and B14).
+
+### Fixed
+
+- **Welcome, re-engagement and custom emails** were reported as sent, stamped and logged even when sending failed. A failed send now answers 502, changes nothing, and the panel says so and keeps the text. The welcome backfill stamps only people who got the email and also returns `failed`; whoever repeats it must stop when a batch sends nothing.
+- **An update email that stopped halfway** (tab closed, connection lost) could not be finished. The history now shows how many are waiting and a Resume button, which asks first. The browser warns before the page is closed while sending.
+- **A crash during sending** could email up to 20 people again on resuming. Progress is now saved after every 4. The send is written to the audit log before the first email, not after.
+- **Compose email** kept the reply written for one person in the box when another was opened. Every message now has its own draft.
+- **A long update email** passed the form's check and then failed with a server error, because the closing lines were added afterwards. The limit now counts them, the server says how much is too long, and the form shows a counter.
+
+### Tests
+
+- `adminEmailTruth.e2e.test.js`, with `support/stubMail.js` standing in for the mail server; `e2e/admin-emails.spec.ts` for the panel.
+
+## v5.210.0 - My sadaqah, the new logo on the receipt, and an audit - 2026-12-24
+
+Owner, 2026-12-24: audit the sadaqah feature, fix what is wrong, and put the current logo on the receipt. Signed-in donors may keep a history of their sadaqah, or not. The receipt stays in English.
+
+### Added
+
+- **My sadaqah** (`/sadaqah/history`, signed in): the donations a donor chose to keep, with status, receipt download and Remove from history. The choice is a box on the donate form, off by default, asked for each donation. `GET /api/sadaqah/mine`, `GET /mine/:id/receipt`, `DELETE /mine/:id`: only ever the caller's own. Removing sets `userId` to null and keeps the financial record. An expired sign-in never loses a donation: it is saved unlinked and the thank-you page says so. Earlier donations were never linked, so they do not appear. Not saved in the on-device cache, not reported to analytics; `/privacy` updated.
+- **Bayan guide**: `sadaqah-history`.
+
+### Removed
+
+- "Show my name publicly" on the donate form: no page ever showed a name. The stored field stays for old records.
+
+### Changed
+
+- **Sadaqah cards on Home**: each says only what its source says. The Laylat al-Qadr card said it was tonight and that charity is multiplied; it now says to seek it in the odd nights (Bukhari 2017, Quran 97:3). Arafah is no longer called the best day of the year (Abu Dawud 1765 names the Day of Sacrifice).
+- **Day of Arafah page**: "the best day of the year" is replaced by what Muslim 1348 says, that on no day does Allah free more servants from the Fire; the hadith is added to its references.
+
+- **Receipt PDF**: the Bustandeen mark (`brandMark.ts`, v5.155.0) replaces the old plain crescent and star. It is drawn as vectors with its own gradients (`receiptLogo.ts`); a test fails if the app's logo and the receipt's ever differ.
+
+### Fixed
+
+- **Receipt PDF**: a name in Bangla or Arabic left "Given by" with nothing after it. The receipt is in English only: that line is now left out, and the donate form asks for English letters. A letter such as "ḥ" loses only its dot. A long name wraps instead of running under the VERIFIED seal.
+- **Receipt QR link**: with more than one address in `FRONTEND_ORIGIN` the link was the whole list, so it could not open. It now uses the first https one. The receipt no longer says that visiting bustandeen.com confirms it: only the code does.
+- **Donate form**: a refusal said only "Validation failed", in English. Each field now says what it needs, in both languages. "+880", spaces and Bangla digits in the bKash number, and spaces in the Transaction ID, are accepted. Between midnight and 6:00 in Bangladesh the date started on yesterday. If the bKash number cannot load, the page says so instead of "loading..." for ever.
+- **Receipt check page**: the date follows the app's language, and is the Dhaka day printed on the receipt.
+- **Public page**: quarters are listed newest first, not in publishing order.
+- **Admin**: a thank-you email that failed to send looked sent; it is now an error (502). The draft was "not found" for a donor who typed capitals in their email, and greeted an anonymous donor as "there". An empty cost was saved as 0 BDT. One quarter's notes were carried into the next one published. A failed action showed nothing. Deleting the last row of the last page left an empty table. Reopening a donation whose Transaction ID was submitted again now says why it cannot.
+- **Contributors count** (`/api/sadaqah/stats`): counted deleted donations, and one person twice if they typed their email in different cases. A user's own data export also misses no donation for that reason any more.
+
+### Tests
+
+- `receiptPdf.unit.test.js`, `sadaqahAudit.e2e.test.js`, `sadaqahHistory.e2e.test.js`, `sadaqahForm.test.ts`. No stored donation is changed.
+
+## v5.209.2 - Signing in to the admin panel works every time - 2026-12-24
+
+First part of the admin panel audit of 2026-12-24 (items B1 to B4 and B10 to B13).
+
+### Fixed
+
+- **Signing in again after a refused session** did nothing until the page was reloaded. The panel kept the old Firebase sign-in, and Firebase does not announce the same admin twice. It now signs out of Firebase too, and checks the session right after the password.
+- **An outage no longer signs an admin out.** The server answered 401 for any error; when the database or Firebase cannot be reached it now answers 503 `admin_unavailable`. The panel says "Could not reach the server", or "Too many tries" for a rate limit, and offers another try without the password. "Not registered as a Bustandeen admin" is only said when that is the reason. A request whose token cannot be refreshed offline fails instead of ending the session.
+- **The sign-in limit** (20 in 15 minutes per IP) counted every page load. It now counts refused checks only. Confirmed sessions and "password changed" have their own limits per admin.
+- **The sign-in form, the password prompt and the password dialog** name the problem (wrong password, no connection, too many attempts, account switched off) instead of always blaming the password. What was typed is kept unless it was wrong.
+- **Changing the password**: when only ending the other sign-ins fails, the dialog says the password was changed and offers to try that step again.
+- **The next admin in the same tab** saw the previous admin's loaded data, and could have confirmed their waiting delete. Both are dropped the moment an admin leaves, also when another admin signs in from another tab.
+
+### Changed
+
+- A sign-in ended by a password reset is now reported as ended, not as an account that is not an admin.
+
+### Tests
+
+- `adminSessionOutage.e2e.test.js`: a failing database, Firebase's error codes, and what the limit counts. `adminSession.test.ts` and `api.adminReauth.test.ts`: each answer, trying again, late answers, and forgetting the previous admin.
+- `e2e/admin-sign-in.spec.ts`: the signed-in panel in a browser for the first time, with Firebase and the API answered by `e2e/adminMock.ts`.
 
 ## v5.209.1 - An intended fast on a Rayhanah day is not counted on its own - 2026-12-23
 

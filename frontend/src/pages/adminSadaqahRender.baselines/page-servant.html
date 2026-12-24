@@ -99,7 +99,7 @@
 <section class="space-y-3">
 <div class="flex items-center justify-between">
 <h2 class="text-white font-bold text-sm uppercase tracking-widest text-white/70">All submissions</h2>
-<select class="px-3 py-2 rounded-control bg-brand-surface border border-brand-border text-white text-sm placeholder:text-white/70 focus:outline-none focus:border-brand-emerald focus:ring-2 focus:ring-brand-emerald/30 transition-colors">
+<select aria-label="Filter by status" class="px-3 py-2 rounded-control bg-brand-surface border border-brand-border text-white text-sm placeholder:text-white/70 focus:outline-none focus:border-brand-emerald focus:ring-2 focus:ring-brand-emerald/30 transition-colors">
 <option value="all" selected="">All</option>
 <option value="pending">Pending</option>
 <option value="verified">Verified</option>
@@ -107,7 +107,7 @@
 </select>
 </div>
 <div class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 overflow-hidden">
-<div class="overflow-x-auto">
+<div role="region" aria-label="Submissions" tabindex="0" class="overflow-x-auto">
 <table class="w-full text-sm">
 <thead>
 <tr class="text-white/70 text-xs border-b border-brand-border">
@@ -134,7 +134,7 @@
 <span class="truncate">-</span>
 </td>
 <td class="px-3 py-2 text-right whitespace-nowrap">
-<button title="Permanently delete this entry" class="text-white/70 hover:text-red-400 text-xs">✕</button>
+<button title="Permanently delete this entry" class="text-white/70 hover:text-red-400 text-xs">Delete</button>
 </td>
 </tr>
 <tr class="border-b border-brand-border/60 last:border-0">
@@ -149,7 +149,7 @@
 <span class="truncate">-</span>
 </td>
 <td class="px-3 py-2 text-right whitespace-nowrap">
-<button title="Permanently delete this entry" class="text-white/70 hover:text-red-400 text-xs">✕</button>
+<button title="Permanently delete this entry" class="text-white/70 hover:text-red-400 text-xs">Delete</button>
 </td>
 </tr>
 <tr class="border-b border-brand-border/60 last:border-0">
@@ -166,7 +166,7 @@
 </td>
 <td class="px-3 py-2 text-right whitespace-nowrap">
 <button title="Back to pending, for a decision taken by mistake. No email is sent." class="mr-3 text-white/70 hover:text-white text-xs">Reopen</button>
-<button title="Permanently delete this entry" class="text-white/70 hover:text-red-400 text-xs">✕</button>
+<button title="Permanently delete this entry" class="text-white/70 hover:text-red-400 text-xs">Delete</button>
 </td>
 </tr>
 <tr class="border-b border-brand-border/60 last:border-0">
@@ -182,18 +182,18 @@
 </td>
 <td class="px-3 py-2 text-right whitespace-nowrap">
 <button title="Back to pending, for a decision taken by mistake. No email is sent." class="mr-3 text-white/70 hover:text-white text-xs">Reopen</button>
-<button title="Permanently delete this entry" class="text-white/70 hover:text-red-400 text-xs">✕</button>
+<button title="Permanently delete this entry" class="text-white/70 hover:text-red-400 text-xs">Delete</button>
 </td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<div class="flex items-center justify-center gap-3 text-sm">
-<button disabled="" class="inline-flex items-center justify-center gap-1.5 rounded-control px-3 py-1.5 text-xs font-bold text-white/80 hover:text-white bg-brand-surface border border-brand-border hover:border-brand-emerald/40 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Prev</button>
-<span class="text-white/70">Page 1 of 3</span>
-<button class="inline-flex items-center justify-center gap-1.5 rounded-control px-3 py-1.5 text-xs font-bold text-white/80 hover:text-white bg-brand-surface border border-brand-border hover:border-brand-emerald/40 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Next</button>
-</div>
+<nav aria-label="Pages" class="flex items-center justify-center gap-3 text-sm text-white/70">
+<button type="button" disabled="" class="inline-flex items-center justify-center gap-1.5 rounded-control px-3 py-1.5 text-xs font-bold text-white/80 hover:text-white bg-brand-surface border border-brand-border hover:border-brand-emerald/40 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Prev</button>
+<span>Page <!-- -->1<!-- --> of <!-- -->3</span>
+<button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-control px-3 py-1.5 text-xs font-bold text-white/80 hover:text-white bg-brand-surface border border-brand-border hover:border-brand-emerald/40 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Next</button>
+</nav>
 </section>
 </div>
 </div>

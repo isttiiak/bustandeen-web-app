@@ -21,9 +21,20 @@ import sadaqahAnalytics from '../components/admin/sadaqah/AnalyticsTab.tsx?raw';
 import sadaqahUtils from '../components/admin/sadaqah/adminSadaqahUtils.ts?raw';
 import opsHealth from './AdminOpsHealth.tsx?raw';
 import updateEmails from '../components/AdminUpdateEmails.tsx?raw';
+import fieldError from '../components/admin/FieldError.tsx?raw';
+import queryState from '../components/admin/QueryState.tsx?raw';
+import adminPager from '../components/admin/AdminPager.tsx?raw';
+import libraryItemRow from '../components/admin/LibraryItemRow.tsx?raw';
+import zikrEntryFields from '../components/admin/ZikrEntryFields.tsx?raw';
+import updateEmailRow from '../components/admin/UpdateEmailRow.tsx?raw';
 import reauthDialog from '../components/admin/AdminReauthDialog.tsx?raw';
 import passwordDialog from '../components/admin/AdminPasswordDialog.tsx?raw';
 import dailyActivity from '../components/admin/DailyActivityPanel.tsx?raw';
+import adminDialog from '../components/admin/AdminDialog.tsx?raw';
+import adminConfirm from '../components/admin/AdminConfirm.tsx?raw';
+import forgotPassword from '../components/admin/AdminForgotPassword.tsx?raw';
+import sessionEnding from '../components/admin/AdminSessionEnding.tsx?raw';
+import moonSighting from './AdminMoonSighting.tsx?raw';
 import mfaStep from '../components/admin/AdminMfaStep.tsx?raw';
 import founderMailbox from '../components/FounderMailbox.tsx?raw';
 
@@ -36,6 +47,10 @@ const stripComments = (src: string) => src.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm,
 
 const FILES: Record<string, string> = {
   AdminLayout: layout,
+  AdminDialog: adminDialog,
+  AdminConfirm: adminConfirm,
+  AdminForgotPassword: forgotPassword,
+  AdminSessionEnding: sessionEnding,
   AdminGate: gate,
   AdminHome: home,
   AdminUsers: users,
@@ -48,6 +63,12 @@ const FILES: Record<string, string> = {
   AdminComposeEmail: compose,
   AdminZikrRequests: zikrRequests,
   AdminUpdateEmails: updateEmails,
+  UpdateEmailRow: updateEmailRow,
+  FieldError: fieldError,
+  QueryState: queryState,
+  AdminPager: adminPager,
+  LibraryItemRow: libraryItemRow,
+  ZikrEntryFields: zikrEntryFields,
   AdminSadaqah: sadaqah,
   // The Sadaqah admin tabs, cut out of the page (audit P4-1).
   AdminSadaqahPendingCard: sadaqahPending,
@@ -112,18 +133,29 @@ describe('zikr request reject email', () => {
 // Reference checks (v5.193.0): clearing a public mark asks first.
 describe('reference checks', () => {
   it('Clear goes through the confirm dialog, never straight from the select', () => {
-    expect(references).toMatch(/else if \(m\) setToClear\(r\)/);
+    expect(references).toMatch(/if \(m\) void askToClear\(r\)/);
     expect(references).not.toMatch(/onChange=\{[^}]*clear\.mutate/);
-    expect(references).toContain('<ConfirmDialog');
+    expect(references).toMatch(/if \(yes\) clear\.mutate/);
   });
 });
 
 // Audit P2-8: the irreversible or public-facing admin buttons ask first, and a past banner can be
 // reopened as a new, editable one.
 describe('admin confirmations and reopen', () => {
+  // One dialog for every question (E5): Escape, focus and a phone screen work the same in all.
+  it.each([...Object.entries(FILES), ['AdminMoonSighting', moonSighting] as const])(
+    '%s uses the panel dialog: no browser prompt, no "click again"',
+    (_n, code) => {
+      const text = stripComments(code);
+      expect(text).not.toMatch(/window\.confirm|[^.\w]confirm\(\s*[t'"`]|<ConfirmDialog/);
+      expect(text).not.toMatch(/click again/i);
+      if (code !== adminDialog) expect(text).not.toMatch(/aria-modal|createPortal/);
+    }
+  );
+
   it('broadcast: Deactivate asks first, never calls the mutation straight from the click', () => {
     expect(broadcast).not.toMatch(/onClick=\{\(\) => deactivate\.mutate/);
-    expect(broadcast).toMatch(/window\.confirm\(/);
+    expect(broadcast).toMatch(/if \(yes\) deactivate\.mutate/);
     expect(broadcast).toMatch(/onClick=\{\(\) => stop\(a\)\}/);
   });
 
@@ -140,8 +172,7 @@ describe('admin confirmations and reopen', () => {
     );
     for (const handler of ['confirmPublish', 'publishListed', 'unpublishListed', 'deleteListed']) {
       const body = sadaqahQuarterly.slice(sadaqahQuarterly.indexOf(`const ${handler} =`));
-      expect(body.slice(0, 400), handler).toMatch(/ask\(/);
+      expect(body.slice(0, 400), handler).toMatch(/await ask(Admin|ToPublish)\(/);
     }
-    expect(sadaqahQuarterly).toMatch(/window\.confirm\(/);
   });
 });

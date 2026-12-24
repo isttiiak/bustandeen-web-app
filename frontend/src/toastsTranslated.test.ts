@@ -106,7 +106,7 @@ describe.each(Object.entries(SECTIONS))('%s', (section, { files, keys }) => {
 });
 
 describe('staff-only notices stay English on purpose', () => {
-  const KEYS = ['sessionEnded'];
+  const KEYS = ['unavailable'];
 
   it.each(KEYS)('adminNotices.%s is English only, and the code uses it', (key) => {
     expect(at(read('en'), 'adminNotices')[key]).toBeTruthy();

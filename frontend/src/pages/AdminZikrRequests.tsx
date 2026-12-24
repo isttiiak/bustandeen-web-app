@@ -14,6 +14,7 @@ import {
 import { InboxStackIcon, SpeakerWaveIcon } from '@heroicons/react/24/outline';
 import Seo from '../components/Seo.js';
 import { useAdminStore } from '../store/useAdminStore.js';
+import { askAdmin } from '../store/useAdminConfirmStore.js';
 import {
   useAdminZikrRequests,
   useZikrRequestEmailDraft,
@@ -21,9 +22,6 @@ import {
   useRejectZikrRequest,
   useReopenZikrRequest,
   useAdminZikrLibrary,
-  useUpdateLibraryItem,
-  useDeleteLibraryItem,
-  type GlobalLibraryItem,
 } from '../hooks/useAdminZikr.js';
 import type {
   GlobalZikrCategory,
@@ -31,6 +29,13 @@ import type {
   ZikrRequestStatus,
 } from '../hooks/useZikrRequests.js';
 import { safeHttpsUrl } from '../utils/safeHttpsUrl.js';
+import { QueryState } from '../components/admin/QueryState.js';
+import { FieldError } from '../components/admin/FieldError.js';
+import { LibraryItemRow } from '../components/admin/LibraryItemRow.js';
+import { ZikrEntryFields } from '../components/admin/ZikrEntryFields.js';
+import { focusField } from '../utils/focusField.js';
+import { zikrEntryErrors } from '../utils/zikrEntry.js';
+import { AdminPager } from '../components/admin/AdminPager.js';
 
 type ReviewMode = 'idle' | 'approving' | 'rejecting';
 
@@ -51,7 +56,6 @@ function RequestCard({ request }: { request: ZikrRequest }) {
   const reject = useRejectZikrRequest();
   const reopen = useReopenZikrRequest();
   const isServant = useAdminStore((s) => s.role) === 'servant';
-  const [confirmReopen, setConfirmReopen] = useState(false);
   const [mode, setMode] = useState<ReviewMode>('idle');
   const [emailText, setEmailText] = useState('');
   const [adminNote, setAdminNote] = useState('');
@@ -68,8 +72,12 @@ function RequestCard({ request }: { request: ZikrRequest }) {
     sourceUrl: request.sourceUrl ?? '',
     grade: '',
     virtue: '',
-    category: 'uncategorized' as GlobalZikrCategory,
   });
+  const [category, setCategory] = useState<GlobalZikrCategory>('uncategorized');
+  const [tried, setTried] = useState(false);
+  const formId = `request-${request._id}`;
+  const errors = tried ? zikrEntryErrors(form) : {};
+  const emailMissing = tried && !emailText.trim();
   const [audioAdded, setAudioAdded] = useState(false);
 
   const loadDraft = (type: 'approved' | 'rejected') =>
@@ -87,13 +95,16 @@ function RequestCard({ request }: { request: ZikrRequest }) {
     setEmailText('');
     setAdminNote('');
     setAudioAdded(false);
+    setTried(false);
   };
 
   // The review decision (approve/reject) always goes through regardless of
   // the email — this only warns the admin that the requester was never
   // actually notified, so they know to follow up.
-  const warnIfEmailFailed = (res: { emailSent: boolean }) => {
-    if (!res.emailSent) {
+  const afterDecision = (res: { emailSent: boolean }) => {
+    if (res.emailSent) {
+      toast.success(t('adminZikr.saved', 'Saved.'));
+    } else {
       toast.error(
         t(
           'adminZikr.emailFailedWarning',
@@ -104,17 +115,13 @@ function RequestCard({ request }: { request: ZikrRequest }) {
   };
 
   const confirmApprove = () => {
-    if (
-      !form.name.trim() ||
-      !form.arabic.trim() ||
-      !form.meaning.trim() ||
-      !form.source.trim() ||
-      !form.sourceUrl.trim()
-    )
-      return;
+    setTried(true);
+    const [first] = Object.keys(zikrEntryErrors(form));
+    const refused = first ?? (emailText.trim() ? null : 'email');
+    if (refused) return focusField(document.getElementById(`${formId}-${refused}`));
     approve.mutate(
-      { id: request._id, ...form, audioAdded, emailBody: emailText.trim() },
-      { onSuccess: warnIfEmailFailed }
+      { id: request._id, ...form, category, audioAdded, emailBody: emailText.trim() },
+      { onSuccess: afterDecision }
     );
   };
   const confirmReject = () => {
@@ -124,8 +131,21 @@ function RequestCard({ request }: { request: ZikrRequest }) {
         adminNote: adminNote.trim() || undefined,
         emailBody: emailText.trim() || undefined,
       },
-      { onSuccess: warnIfEmailFailed }
+      { onSuccess: afterDecision }
     );
+  };
+
+  const askToReopen = async () => {
+    const yes = await askAdmin({
+      title: `Reopen "${request.name}"?`,
+      message:
+        request.status === 'approved'
+          ? 'It goes back to the queue and leaves the public library. No email is sent.'
+          : 'It goes back to the queue. No email is sent.',
+      confirmLabel: 'Reopen',
+      danger: request.status === 'approved',
+    });
+    if (yes) reopen.mutate(request._id);
   };
 
   const sending = approve.isPending || reject.isPending;
@@ -222,37 +242,16 @@ function RequestCard({ request }: { request: ZikrRequest }) {
       {!isPending && isServant && (
         <div className="flex items-center gap-2">
           <button
-            onClick={() => {
-              if (!confirmReopen) return setConfirmReopen(true);
-              setConfirmReopen(false);
-              reopen.mutate(request._id, {
-                onError: () => toast.error(t('adminZikr.reopenFailed', 'Could not reopen it.')),
-              });
-            }}
+            onClick={askToReopen}
             disabled={reopen.isPending}
-            className={`text-[11px] ${confirmReopen ? 'text-brand-gold font-bold' : 'text-white/70 hover:text-white'}`}
+            className={BTN_SMALL}
             title={t(
               'adminZikr.reopenHint',
               'Back to the queue, for a decision taken by mistake. No email is sent.'
             )}
           >
-            {confirmReopen
-              ? request.status === 'approved'
-                ? t(
-                    'adminZikr.confirmReopenApproved',
-                    'Reopen and remove it from the library? Click again.'
-                  )
-                : t('adminZikr.confirmReopen', 'Reopen? Click again.')
-              : t('adminZikr.reopen', 'Reopen')}
+            {t('adminZikr.reopen', 'Reopen')}
           </button>
-          {confirmReopen && (
-            <button
-              onClick={() => setConfirmReopen(false)}
-              className="text-[11px] text-white/70 hover:text-white"
-            >
-              {t('adminZikr.cancel', 'Cancel')}
-            </button>
-          )}
         </div>
       )}
 
@@ -274,74 +273,17 @@ function RequestCard({ request }: { request: ZikrRequest }) {
           <p className="text-white/70 text-[10px] uppercase tracking-wide font-bold">
             {t('adminZikr.finalFields', 'Final library entry (edit as needed)')}
           </p>
-          <input
-            className={`${ADMIN_INPUT_SM} w-full`}
-            placeholder="Name"
-            aria-label="Name"
-            value={form.name}
-            onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+          <ZikrEntryFields
+            id={formId}
+            value={form}
+            errors={errors}
+            onChange={(patch) => setForm((f) => ({ ...f, ...patch }))}
           />
-          <input
-            dir="rtl"
-            className={`${ADMIN_INPUT_SM} w-full`}
-            placeholder="Arabic"
-            aria-label="Arabic"
-            value={form.arabic}
-            onChange={(e) => setForm((f) => ({ ...f, arabic: e.target.value }))}
-          />
-          <input
-            className={`${ADMIN_INPUT_SM} w-full`}
-            placeholder="Transliteration (optional)"
-            aria-label="Transliteration (optional)"
-            value={form.transliteration}
-            onChange={(e) => setForm((f) => ({ ...f, transliteration: e.target.value }))}
-          />
-          <textarea
-            className={`${ADMIN_INPUT_SM} w-full`}
-            placeholder="Meaning"
-            aria-label="Meaning"
-            rows={2}
-            value={form.meaning}
-            onChange={(e) => setForm((f) => ({ ...f, meaning: e.target.value }))}
-          />
-          <div className="grid grid-cols-2 gap-2">
-            <input
-              className={`${ADMIN_INPUT_SM} w-full`}
-              placeholder="Source (e.g. Bukhari 6306)"
-              aria-label="Source (e.g. Bukhari 6306)"
-              value={form.source}
-              onChange={(e) => setForm((f) => ({ ...f, source: e.target.value }))}
-            />
-            <input
-              className={`${ADMIN_INPUT_SM} w-full`}
-              placeholder="Source URL"
-              aria-label="Source URL"
-              value={form.sourceUrl}
-              onChange={(e) => setForm((f) => ({ ...f, sourceUrl: e.target.value }))}
-            />
-          </div>
-          <div className="grid grid-cols-2 gap-2">
-            <input
-              className={`${ADMIN_INPUT_SM} w-full`}
-              placeholder="Grade (optional)"
-              aria-label="Grade (optional)"
-              value={form.grade}
-              onChange={(e) => setForm((f) => ({ ...f, grade: e.target.value }))}
-            />
-            <input
-              className={`${ADMIN_INPUT_SM} w-full`}
-              placeholder="Virtue (optional)"
-              aria-label="Virtue (optional)"
-              value={form.virtue}
-              onChange={(e) => setForm((f) => ({ ...f, virtue: e.target.value }))}
-            />
-          </div>
           <select
+            aria-label="Category"
             className={`${ADMIN_INPUT_SM} w-full`}
-            value={form.category}
-            onChange={(e) =>
-              setForm((f) => ({ ...f, category: e.target.value as GlobalZikrCategory }))
-            }
+            value={category}
+            onChange={(e) => setCategory(e.target.value as GlobalZikrCategory)}
           >
             {CATEGORY_OPTIONS.map((c) => (
               <option key={c.value} value={c.value}>
@@ -375,15 +317,25 @@ function RequestCard({ request }: { request: ZikrRequest }) {
               </span>
             </span>
           </label>
-          <p className="text-white/70 text-[10px] uppercase tracking-wide font-bold pt-1">
+          <label
+            htmlFor={`${formId}-email`}
+            className="block text-white/70 text-[10px] uppercase tracking-wide font-bold pt-1"
+          >
             {t('adminZikr.emailToUser', 'Email to the requester (editable)')}
-          </p>
+          </label>
           <textarea
-            className={`${ADMIN_INPUT_SM} w-full font-mono`}
+            id={`${formId}-email`}
+            aria-required
+            aria-invalid={emailMissing}
+            aria-describedby={emailMissing ? `${formId}-email-error` : undefined}
+            className={`${ADMIN_INPUT_SM} w-full font-mono ${emailMissing ? '!border-red-400' : ''}`}
             rows={6}
             value={emailText}
             onChange={(e) => setEmailText(e.target.value)}
           />
+          <FieldError id={`${formId}-email-error`}>
+            {emailMissing ? 'Write the email to the requester.' : undefined}
+          </FieldError>
           <div className="flex gap-2 pt-1">
             <button onClick={confirmApprove} disabled={sending} className={BTN_PRIMARY}>
               {approve.isPending ? '…' : t('adminZikr.confirmApprove', 'Add to library & notify')}
@@ -445,135 +397,9 @@ function RequestCard({ request }: { request: ZikrRequest }) {
   );
 }
 
-function LibraryItemRow({ item }: { item: GlobalLibraryItem }) {
-  const { t } = useTranslation();
-  const update = useUpdateLibraryItem();
-  const del = useDeleteLibraryItem();
-  const [editing, setEditing] = useState(false);
-  const [form, setForm] = useState({
-    name: item.name,
-    arabic: item.arabic,
-    transliteration: item.transliteration ?? '',
-    meaning: item.meaning,
-    source: item.source,
-    sourceUrl: item.sourceUrl,
-    grade: item.grade ?? '',
-    virtue: item.virtue ?? '',
-  });
-
-  const save = () => {
-    update.mutate({ id: item._id, ...form }, { onSuccess: () => setEditing(false) });
-  };
-
-  if (!editing) {
-    return (
-      <div className="flex items-start justify-between gap-3 border-b border-brand-border/60 pb-3 last:border-0 last:pb-0">
-        <div className="min-w-0">
-          <p className="text-white font-bold text-sm">{item.name}</p>
-          <p className="text-white/70 text-xs truncate">{item.meaning}</p>
-          <p className="text-white/70 text-[10px] mt-0.5">{item.category}</p>
-        </div>
-        <div className="flex gap-2 shrink-0">
-          <button onClick={() => setEditing(true)} className={BTN_SMALL}>
-            {t('adminSadaqah.edit', 'Edit')}
-          </button>
-          <button
-            onClick={() => {
-              if (
-                confirm(
-                  t('adminZikrLibrary.confirmDelete', 'Delete this library entry permanently?')
-                )
-              )
-                del.mutate(item._id);
-            }}
-            className={BTN_DANGER}
-          >
-            {t('adminSadaqah.delete', 'Delete')}
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="space-y-2 border-b border-brand-border/60 pb-3 last:border-0 last:pb-0">
-      <input
-        className={`${ADMIN_INPUT_SM} w-full`}
-        placeholder="Name"
-        aria-label="Name"
-        value={form.name}
-        onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-      />
-      <input
-        dir="rtl"
-        className={`${ADMIN_INPUT_SM} w-full`}
-        placeholder="Arabic"
-        aria-label="Arabic"
-        value={form.arabic}
-        onChange={(e) => setForm((f) => ({ ...f, arabic: e.target.value }))}
-      />
-      <input
-        className={`${ADMIN_INPUT_SM} w-full`}
-        placeholder="Transliteration"
-        aria-label="Transliteration"
-        value={form.transliteration}
-        onChange={(e) => setForm((f) => ({ ...f, transliteration: e.target.value }))}
-      />
-      <textarea
-        className={`${ADMIN_INPUT_SM} w-full`}
-        rows={2}
-        placeholder="Meaning"
-        aria-label="Meaning"
-        value={form.meaning}
-        onChange={(e) => setForm((f) => ({ ...f, meaning: e.target.value }))}
-      />
-      <div className="grid grid-cols-2 gap-2">
-        <input
-          className={`${ADMIN_INPUT_SM} w-full`}
-          placeholder="Source"
-          aria-label="Source"
-          value={form.source}
-          onChange={(e) => setForm((f) => ({ ...f, source: e.target.value }))}
-        />
-        <input
-          className={`${ADMIN_INPUT_SM} w-full`}
-          placeholder="Source URL"
-          aria-label="Source URL"
-          value={form.sourceUrl}
-          onChange={(e) => setForm((f) => ({ ...f, sourceUrl: e.target.value }))}
-        />
-      </div>
-      <div className="grid grid-cols-2 gap-2">
-        <input
-          className={`${ADMIN_INPUT_SM} w-full`}
-          placeholder="Grade"
-          aria-label="Grade"
-          value={form.grade}
-          onChange={(e) => setForm((f) => ({ ...f, grade: e.target.value }))}
-        />
-        <input
-          className={`${ADMIN_INPUT_SM} w-full`}
-          placeholder="Virtue"
-          aria-label="Virtue"
-          value={form.virtue}
-          onChange={(e) => setForm((f) => ({ ...f, virtue: e.target.value }))}
-        />
-      </div>
-      <div className="flex gap-2">
-        <button onClick={save} disabled={update.isPending} className={BTN_PRIMARY}>
-          {update.isPending ? '…' : t('adminSadaqah.save', 'Save')}
-        </button>
-        <button onClick={() => setEditing(false)} className={BTN_SMALL}>
-          {t('adminZikr.cancel', 'Cancel')}
-        </button>
-      </div>
-    </div>
-  );
-}
-
 function ManageLibrarySection() {
   const { t } = useTranslation();
-  const { data: items, isLoading } = useAdminZikrLibrary();
+  const query = useAdminZikrLibrary();
 
   return (
     <section className="space-y-3">
@@ -581,13 +407,15 @@ function ManageLibrarySection() {
         {t('adminZikrLibrary.title', 'Manage library')}
       </h2>
       <div className={`${CARD} p-4 space-y-3`}>
-        {isLoading && <p className="text-white/70 text-sm">{t('common.loading', 'Loading…')}</p>}
-        {!isLoading && items?.length === 0 && (
-          <p className="text-white/70 text-sm">
-            {t('adminZikrLibrary.empty', 'No published library entries yet.')}
-          </p>
-        )}
-        {items?.map((item) => (
+        <QueryState
+          query={query}
+          what="the library"
+          empty={
+            query.data?.length === 0 &&
+            t('adminZikrLibrary.empty', 'No published library entries yet.')
+          }
+        />
+        {query.data?.map((item) => (
           <LibraryItemRow key={item._id} item={item} />
         ))}
       </div>
@@ -600,9 +428,8 @@ export default function AdminZikrRequests() {
   const isServant = useAdminStore((s) => s.role) === 'servant';
   const [filter, setFilter] = useState<ZikrRequestStatus | 'all'>('pending');
   const [page, setPage] = useState(1);
-  const { data, isLoading } = useAdminZikrRequests(filter === 'all' ? undefined : filter, page);
-  const requests = data?.requests;
-  const totalPages = data ? Math.max(1, Math.ceil(data.total / data.limit)) : 1;
+  const query = useAdminZikrRequests(filter === 'all' ? undefined : filter, page);
+  const data = query.data;
 
   return (
     <AnimatedBackground variant="dark">
@@ -632,38 +459,17 @@ export default function AdminZikrRequests() {
         </div>
 
         <div className="space-y-3">
-          {isLoading && (
-            <p className="text-white/70 text-sm">{t('adminZikr.loading', 'Loading…')}</p>
-          )}
-          {!isLoading && requests?.length === 0 && (
-            <p className="text-white/70 text-sm">{t('adminZikr.empty', 'Nothing here.')}</p>
-          )}
-          {requests?.map((r) => (
+          <QueryState
+            query={query}
+            what="the requests"
+            empty={data?.requests.length === 0 && t('adminZikr.empty', 'Nothing here.')}
+          />
+          {data?.requests.map((r) => (
             <RequestCard key={r._id} request={r} />
           ))}
         </div>
 
-        {totalPages > 1 && (
-          <div className="flex items-center justify-center gap-3 text-sm text-white/70">
-            <button
-              onClick={() => setPage((p) => Math.max(1, p - 1))}
-              disabled={page <= 1}
-              className={`${OPTION_CHIP} ${OPTION_OFF} disabled:opacity-50`}
-            >
-              {t('adminUsers.prev', 'Prev')}
-            </button>
-            <span>
-              {t('adminUsers.pageOf', 'Page {{page}} of {{total}}', { page, total: totalPages })}
-            </span>
-            <button
-              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              disabled={page >= totalPages}
-              className={`${OPTION_CHIP} ${OPTION_OFF} disabled:opacity-50`}
-            >
-              {t('adminUsers.next', 'Next')}
-            </button>
-          </div>
-        )}
+        <AdminPager page={page} total={data?.total} limit={data?.limit ?? 50} onPage={setPage} />
 
         {isServant && <ManageLibrarySection />}
       </div>

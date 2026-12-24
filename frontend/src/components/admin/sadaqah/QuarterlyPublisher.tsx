@@ -9,6 +9,8 @@ import {
   useQuarterlyPreview,
   useUnpublishQuarterly,
 } from '../../../hooks/useAdminSadaqah.js';
+import { askAdmin } from '../../../store/useAdminConfirmStore.js';
+import { QueryState } from '../QueryState.js';
 
 /** Current quarter as 'YYYY-Qn' — the default starting point for the
  *  publish flow, since publishing last quarter's final numbers is the most
@@ -20,7 +22,8 @@ function currentQuarter(): string {
 
 export function QuarterlyPublisher() {
   const { t } = useTranslation();
-  const { data: quarterlyList } = useAdminQuarterlyList();
+  const query = useAdminQuarterlyList();
+  const quarterlyList = query.data;
   const preview = useQuarterlyPreview();
   const publish = usePublishQuarterly();
   const unpublish = useUnpublishQuarterly();
@@ -38,55 +41,48 @@ export function QuarterlyPublisher() {
 
   // Publishing puts the figures on the public page and deleting removes them for good, so each
   // asks first (audit P2-8). Delete also needs a recent password entry, which the panel asks for.
-  const ask = (key: string, fallback: string, quarterName: string) =>
-    window.confirm(t(key, fallback, { quarter: quarterName }));
+  const askToPublish = (q: string) =>
+    askAdmin({
+      title: `Publish ${q}?`,
+      message: 'Its received and spent figures become visible on the public sadaqah page.',
+      confirmLabel: 'Publish',
+    });
 
-  const confirmPublish = () => {
-    if (
-      !ask(
-        'adminSadaqah.publishConfirm',
-        'Publish {{quarter}}? Its received and spent figures become visible on the public sadaqah page.',
-        quarter
-      )
-    )
-      return;
+  const confirmPublish = async () => {
+    if (!(await askToPublish(quarter))) return;
     publish.mutate(
       { quarter, notes: notes.trim() || undefined },
-      { onSuccess: () => setPreviewData(null) }
+      {
+        onSuccess: () => {
+          setPreviewData(null);
+          // These notes belong to the quarter just published, not to the next one.
+          setNotes('');
+        },
+      }
     );
   };
 
-  const publishListed = (q: string) => {
-    if (
-      ask(
-        'adminSadaqah.publishConfirm',
-        'Publish {{quarter}}? Its received and spent figures become visible on the public sadaqah page.',
-        q
-      )
-    )
-      publish.mutate({ quarter: q });
+  const publishListed = async (q: string) => {
+    if (await askToPublish(q)) publish.mutate({ quarter: q });
   };
 
-  const unpublishListed = (q: string) => {
-    if (
-      ask(
-        'adminSadaqah.unpublishConfirm',
-        'Unpublish {{quarter}}? It disappears from the public sadaqah page until you publish it again.',
-        q
-      )
-    )
-      unpublish.mutate(q);
+  const unpublishListed = async (q: string) => {
+    const yes = await askAdmin({
+      title: `Unpublish ${q}?`,
+      message: 'It disappears from the public sadaqah page until you publish it again.',
+      confirmLabel: 'Unpublish',
+    });
+    if (yes) unpublish.mutate(q);
   };
 
-  const deleteListed = (q: string) => {
-    if (
-      ask(
-        'adminSadaqah.deleteQuarterConfirm',
-        'Delete the {{quarter}} report for good? This cannot be undone.',
-        q
-      )
-    )
-      deleteQuarterly.mutate(q);
+  const deleteListed = async (q: string) => {
+    const yes = await askAdmin({
+      title: `Delete the ${q} report?`,
+      message: 'It is deleted for good. This cannot be undone.',
+      confirmLabel: 'Delete',
+      danger: true,
+    });
+    if (yes) deleteQuarterly.mutate(q);
   };
 
   return (
@@ -108,9 +104,11 @@ export function QuarterlyPublisher() {
           <p className="text-white/70 text-xs font-bold uppercase tracking-wide">
             {t('adminSadaqah.publishedQuarters', 'Quarters')}
           </p>
-          {quarterlyList?.length === 0 && (
-            <p className="text-white/70 text-sm">{t('adminSadaqah.noQuarters', 'None yet.')}</p>
-          )}
+          <QueryState
+            query={query}
+            what="the quarters"
+            empty={quarterlyList?.length === 0 && t('adminSadaqah.noQuarters', 'None yet.')}
+          />
           {quarterlyList?.map((q) => (
             <div
               key={q.quarter}

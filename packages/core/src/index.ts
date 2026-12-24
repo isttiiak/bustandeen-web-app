@@ -110,7 +110,7 @@ export type {
   DayTimelinePrayerId,
 } from './dayTimeline.js';
 export { calcQiblaBearing } from './qibla.js';
-export { fastingDay, haramFast, ramadanWindow } from './fasting.js';
+export { announcedHaramDays, fastingDay, haramFast, ramadanWindow } from './fasting.js';
 export type {
   FastCautionId,
   FastingDay,
@@ -121,6 +121,26 @@ export type {
 } from './fasting.js';
 export { NIGHT_SPECIAL_DAYS, RECURRING_SPECIAL_DAYS, specialDayIds } from './specialDays.js';
 export type { SpecialDayId } from './specialDays.js';
+export { bengaliDate, bengaliMonthLength } from './bengaliCalendar.js';
+export type { BengaliDate } from './bengaliCalendar.js';
+export {
+  calendarDays,
+  calendarWindow,
+  leadingBlanks,
+  monthDays,
+  monthInWindow,
+  stepMonth,
+  weekdayOrder,
+} from './calendarMonth.js';
+export type { CalendarDay, CalendarKind, CalendarWindow, DayResolver } from './calendarMonth.js';
+export { dayEvents, upcomingEvents } from './calendarEvents.js';
+export type {
+  CalendarEvent,
+  CalendarEventFilters,
+  CountryDays,
+  HolidayDate,
+  NationalDate,
+} from './calendarEvents.js';
 export {
   addDaysYmd,
   deviceYmd,
@@ -147,4 +167,4 @@ export type { SavedPlace } from './placeClock.js';
 export { getUserTimezoneOffset } from './timezone.js';
 
 /** Core's own version (package.json), not the website's. */
-export const CORE_VERSION = '0.13.0';
+export const CORE_VERSION = '0.16.0';

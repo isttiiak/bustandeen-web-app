@@ -28,12 +28,27 @@ export function quickFastPlan(ruling: DayRuling): QuickFastPlan {
 export function nextSunnahFast(
   from: Date,
   days = 7
-): { date: Date; kind: VoluntaryKind; label: string } | null {
+): { date: Date; kind: VoluntaryKind; label: string; ruling: DayRuling } | null {
   for (let i = 1; i <= days; i++) {
     const d = new Date(from.getFullYear(), from.getMonth(), from.getDate() + i, 12);
     const r = getDayRuling(d);
     const best = r.recommended[0];
-    if (r.level === 'normal' && best) return { date: d, kind: best.id, label: best.label };
+    if (r.level === 'normal' && best)
+      return { date: d, kind: best.id, label: best.label, ruling: r };
   }
   return null;
+}
+
+/** Days with their own virtue: fasting them is not singling out a Friday. */
+const OWN_VIRTUE = ['arafah', 'ashura', 'ayyam_bid'];
+
+/** Whether a suggested day would be a Friday fasted by itself, by the Fasting page's own rule: not when today's fast
+ *  is the day before it, nor when the day has its own virtue. */
+export function isFridayAlone(
+  ruling: Pick<DayRuling, 'cautions' | 'recommended'>,
+  dayBefore: string | undefined
+): boolean {
+  if (dayBefore === 'intended' || dayBefore === 'completed') return false;
+  if (ruling.recommended.some((r) => OWN_VIRTUE.includes(r.id))) return false;
+  return ruling.cautions.some((c) => c.id === 'friday_alone');
 }

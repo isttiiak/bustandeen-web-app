@@ -17,6 +17,17 @@
     "bdOnlyNote": "Currently open to bKash donations from Bangladesh. More ways to give are on the way."
   },
   "sadaqahDonate": {
+    "englishHint": "Please use English letters, so it can appear on your receipt",
+    "historyLabel": "Keep this in my sadaqah history",
+    "historyNote": "It is linked to your account, and only you see your history. Leave it off and it is not linked. You can remove it later.",
+    "emailHint": "Enter a full email address, e.g. you@example.com",
+    "trxIdHint": "Only letters and numbers, at least 4",
+    "amountHint": "A whole amount from 10 to 25,000 BDT",
+    "dateHint": "Choose a date in the past year, up to today",
+    "numberUnavailable": "(the number could not be loaded: please reload the page, or write to sadaqah@bustandeen.com)",
+    "duplicate": "This Transaction ID has already been submitted.",
+    "checkDetails": "Some details were not accepted. Please check them and try again.",
+    "tooMany": "Too many submissions. Please try again in an hour.",
     "seoTitle": "Give Sadaqah",
     "seoDescription": "Submit your bKash sadaqah to Bustandeen, verified within 24-48 hours.",
     "submitFail": "Could not submit right now. Please check your connection and try again.",
@@ -43,12 +54,33 @@
     "messageLabel": "Message (optional)",
     "charCount": "{{count}} characters",
     "messagePlaceholder": "A du'a, a note, anything you'd like to add",
-    "showPubliclyLabel": "Show my name publicly (default: private)",
     "sending": "Submitting…",
     "submitLabel": "Submit",
     "disclaimer": "Once submitted, we will verify against our bKash records within 24-48 hours. May Allah accept."
   },
+  "sadaqahHistory": {
+    "title": "My sadaqah",
+    "intro": "Your own record. Only you can see it.",
+    "total": "Verified so far",
+    "amount": "{{amount}} BDT",
+    "pending": "Being checked",
+    "verified": "Verified",
+    "rejected": "Not matched",
+    "rejectedHelp": "We could not match this with our records. The email we sent you says what to check.",
+    "onBehalf": "On behalf of",
+    "receipt": "Receipt (PDF)",
+    "remove": "Remove from history",
+    "removeTitle": "Remove from your history?",
+    "removeMessage": "It will no longer be linked to your account, and you cannot add it back. Your sadaqah itself is not affected.",
+    "removeConfirm": "Remove",
+    "empty": "Nothing here yet. When you give, tick \"Keep this in my sadaqah history\" and it will appear here.",
+    "loadFailed": "Your record could not be loaded.",
+    "retry": "Try again",
+    "actionFailed": "That did not go through. Please try again."
+  },
   "sadaqahThankYou": {
+    "seeHistory": "See my sadaqah",
+    "historyFailed": "Your sadaqah was received, but it could not be added to your history because your sign-in had expired.",
     "seoTitle": "Thank You",
     "seoDescription": "Your sadaqah submission was received.",
     "title": "JazākAllāhu khayran",
@@ -71,29 +103,30 @@
   "sadaqahVirtue": {
     "friday": {
       "title": "It's Jumu'ah: a blessed day to give",
-      "desc": "Ibn al-Qayyim taught that charity on Friday carries the same extra merit over other days that charity in Ramadan carries over other months, and charity itself never decreases wealth."
+      "desc": "Ibn al-Qayyim taught that charity on Friday, compared with the other days of the week, is like charity in Ramadan compared with the other months. The Prophet ﷺ said that charity does not decrease wealth."
     },
     "ramadan": {
-      "title": "It's Ramadan: the most generous month",
-      "desc": "The Prophet ﷺ was already the most generous of people, and became even more generous every night of Ramadan."
+      "title": "It's Ramadan: a month of giving",
+      "desc": "The Prophet ﷺ was the most generous of people, and he was at his most generous in Ramadan."
     },
     "dhul_hijjah_first10": {
-      "title": "The first 10 days of Dhul Ḥijjah: give generously",
-      "desc": "No days are more beloved to Allah for righteous deeds than these ten, so charity given now is counted among the best deeds of the entire year."
+      "title": "The first 10 days of Dhul Ḥijjah: a time to give",
+      "desc": "In no other days are righteous deeds more beloved to Allah than in these ten, and charity is one of those deeds."
     },
     "arafah": {
-      "title": "Day of Arafah: the best day of the year",
-      "desc": "Arafah falls within the ten days most beloved to Allah for righteous deeds, so charity given today shares in that same virtue."
+      "title": "The Day of Arafah: a blessed day to give",
+      "desc": "Arafah is one of the ten days in which righteous deeds are most beloved to Allah, and charity is one of those deeds."
     },
     "laylat_qadr": {
-      "title": "Laylat al-Qadr: a night better than 1,000 months",
-      "desc": "Any charity given tonight is multiplied beyond a thousand months of ordinary worship."
+      "title": "An odd night of the last ten: seek Laylat al-Qadr",
+      "desc": "Nobody knows for certain which night it is. The Prophet ﷺ told us to seek it in the odd nights of the last ten of Ramadan. Laylat al-Qadr is better than a thousand months."
     }
   },
   "adminNotices": {
-    "sessionEnded": "Your admin session ended. Please sign in again."
+    "unavailable": "The server could not be reached. You are still signed in, so please try again in a moment."
   },
   "adminSadaqah": {
+    "emailSent": "Email sent.",
     "seoTitle": "Sadaqah Admin",
     "title": "Sadaqah Admin",
     "statPending": "Pending",
@@ -120,9 +153,6 @@
     "colAmount": "Amount",
     "colTrxId": "Trx ID",
     "colStatus": "Status",
-    "prevPage": "Prev",
-    "pageOf": "Page {{page}} of {{total}}",
-    "nextPage": "Next",
     "quarterlyTitle": "Quarterly breakdown",
     "noQuarters": "No quarters recorded yet.",
     "edit": "Edit",
@@ -1481,7 +1511,7 @@
       "body4": "Your reading and worship records never go to these sources. Our server asks them for content only, with no account details, and the app keeps what it has loaded on your device. When your device loads a file straight from a source (such as audio), that source can see your IP address like any website, and its own privacy policy applies.",
       "body5": "Your worship records are religious data. You choose what to log, you can export or delete any part of it or your whole account at any time, and we never sell or share it, including with these sources. For privacy questions write to ansar@bustandeen.com or to Gazipur-1750, Dhaka, Bangladesh; we answer within 30 days."
     },
-    "lastUpdated": "Last updated: 15 December 2026",
+    "lastUpdated": "Last updated: 24 December 2026",
     "srTitle": "Privacy Policy, Bustandeen",
     "subtitle": "Short, honest, no legalese.",
     "whatWeStore": {
@@ -1491,8 +1521,8 @@
       "body2": "Timing details: when you count zikr (kept for 90 days, to power session history and the time-of-day chart) and your Quran sessions: start, end and active minutes, which surahs and āyāt you read or heard, and which āyah's tafsir you opened and for how long. These sessions are shown only to you, never to friends. In Quran settings you can keep only the time and the number of āyāt, or clear the details of past sessions. For a surah you have not finished, we keep the āyah you stopped at and how far you had read, so you can continue from there.",
       "body3": "Rayhanah Cycle data, if you use it: start and end dates, daily flow, symptom and mood notes, and the height and weight you choose to add. Notes and body stats are encrypted (AES-256-GCM) before they reach the database. Your personal notes on āyāt, if you write any, are encrypted the same way, are shown only to you, and leave with your data when you delete it. The time you spend writing them is part of your Quran session history.",
       "body4": "Friends: mutual connections, and the Noor scores worked out from your own activity.",
-      "body5": "Messages you send us: feedback and contact forms, zikr requests, and sadaqah donation details (optional name, email, phone, payment method, transaction ID, amount, date, message, and an IP address to prevent abuse).",
-      "body6": "The time you were last active, and the service emails we send: a welcome, replies to your messages, donation status, and occasionally a gentle note after a long break.",
+      "body5": "Messages you send us: feedback and contact forms, zikr requests, and sadaqah donation details (optional name, email, phone, payment method, transaction ID, amount, date, message, and an IP address to prevent abuse). A donation is linked to your account only if you choose to keep it in your sadaqah history, and you can remove that link at any time.",
+      "body6": "The time you were last active, and the service emails we send: a welcome, replies to your messages, donation status, news about Bustandeen, and occasionally a gentle note after a long break. If you turn the last two off, we keep the date you did.",
       "body7": "How long we keep logs: when our rate limits block a request, its IP address is kept for 30 days to spot abuse, then deleted automatically. The counters behind those limits keep only a scrambled (hashed) form of your IP address or account ID and disappear when their time window ends, after 24 hours at most. A failed email delivery (address and subject) is kept for 90 days. Security reports that browsers send when a page tries to load something our security policy does not allow are counted per day by website domain only (no page address, IP address or account) and deleted after 30 days. When the app runs into an error on your device, it sends a short report: the error message (with addresses, emails and long numbers removed), our code file and line, the type of page (never the address of a private page) and the app version. No account, IP address or device ID is kept with it; reports are counted per day and deleted after 30 days. Our server's request log keeps only failed requests, and only the kind of page, the result code and how long it took: no page address, IP address, browser or account. Server error logs never contain what you logged."
     },
     "deviceOnly": {
@@ -1548,7 +1578,7 @@
         "zoho": {
           "name": "Zoho Mail",
           "why": "Sending our emails.",
-          "receives": "Your email address and the email we send you (welcome, password reset and email confirmation links, replies, donation status)."
+          "receives": "Your email address and the email we send you (welcome, password reset and email confirmation links, replies, donation status, updates)."
         },
         "quran": {
           "name": "alquran.cloud, Islamic Network, mp3quran, EveryAyah",
@@ -1610,7 +1640,8 @@
       "body0": "Export everything as a JSON backup or Excel file from Settings.",
       "body1": "Delete any feature's data separately from the Settings danger zone.",
       "body2": "Delete your entire account at the bottom of Settings, or in the Android app under More, Account. Everything you logged is removed, and your login with it. Messages you sent us (feedback and zikr requests) are kept as anonymous notes without your name or email. Sadaqah donation records are kept for accountability, with the details you entered on the form, but no longer linked to your account; the network address saved with a donation is removed. Anyone who had added you as their partner no longer points to you. Rate-limit records keep your account ID until they expire after 30 days, and a log of admin actions keeps only that ID. Emails you sent us stay in our mailbox, with your name and address, only as long as we need them to help you or keep a record of your request. Write to us if you want them deleted.",
-      "body3": "Hide from friends or keep deeds secret, remove your saved height and weight, or use discreet mode, each with a tap."
+      "body3": "Hide from friends or keep deeds secret, remove your saved height and weight, or use discreet mode, each with a tap.",
+      "body4": "Stop update emails: turn them off in Settings, or with the link at the end of each one. Receipts, replies and sign-in emails are still sent."
     },
     "rights": {
       "title": "Your rights",
@@ -1989,7 +2020,11 @@
     "stop": "Stop",
     "surahRead": "You have read {{name}}",
     "viewTitle": "Reading view",
-    "view": { "one": "One āyah", "list": "List", "page": "Page" },
+    "view": {
+      "one": "One āyah",
+      "list": "List",
+      "page": "Page"
+    },
     "viewHint": {
       "one": "One āyah at a time, with Previous and Next.",
       "list": "Scroll through a surah, one āyah per row, with its pronunciation and meaning.",
@@ -3284,7 +3319,11 @@
         "intended": "Intended",
         "broken": "Broken"
       }
-    }
+    },
+    "emailSection": "Emails",
+    "emailUpdates": "Update emails",
+    "emailUpdatesDetail": "News about Bustandeen, and a gentle note after a long break. Receipts, replies and sign-in emails always reach you.",
+    "emailUpdatesFailed": "Could not save. Check your connection and try again."
   },
   "specialDays": {
     "arafah": {
@@ -3301,10 +3340,14 @@
         "2": {
           "grade": "Quran",
           "text": "\"Today I have perfected your religion for you...\" · Quran 5:3"
+        },
+        "3": {
+          "grade": "Ṣaḥīḥ",
+          "text": "On no day does Allah free more servants from the Fire than on the Day of Arafah · Ṣaḥīḥ Muslim 1348"
         }
       },
-      "shortDesc": "9th Dhul Ḥijjah: the best day of the year. Fasting expiates two years of sins.",
-      "significance": "The Day of Arafah is the best day in the whole year. On this day, millions of pilgrims stand on the plain of Arafah in the greatest act of worship. For those not on Ḥajj, the Prophet ﷺ strongly recommended fasting: it expiates the sins of the previous year and the coming year. Allah descends and boasts to His angels about the people of Arafah. This is also the day Islam was perfected.",
+      "shortDesc": "9th Dhul Ḥijjah: the day Allah frees the most servants from the Fire. Fasting expiates two years of sins.",
+      "significance": "There is no day on which Allah frees more servants from the Fire than the Day of Arafah. On this day, millions of pilgrims stand on the plain of Arafah in the greatest act of worship. For those not on Ḥajj, the Prophet ﷺ strongly recommended fasting: it expiates the sins of the previous year and the coming year. Allah descends and boasts to His angels about the people of Arafah. This is also the day Islam was perfected.",
       "todos": {
         "0": {
           "action": "Fast the Day of Arafah (9th Dhul Ḥijjah)",
@@ -4837,6 +4880,7 @@
     },
     "moonDependent": "depends on the moon",
     "heroAnnounced": "Announced in {{country}}",
+    "heroExpected": "Expected in {{country}}",
     "heroUq": "Umm al-Qura calendar",
     "heroManual": "Your adjustment",
     "changesLabel": "Date changes",
@@ -4856,6 +4900,7 @@
     "nightNote": "The night begins at Maghrib on {{eve}}.",
     "srcRecord": "{{month}} began on {{date}} in {{country}}, as announced.",
     "srcForecast": "{{month}} is expected: Umm al-Qura, shifted like {{country}}'s last announcement. It can change when the announcement comes.",
+    "srcThirtieth": "This day is expected: {{month}} may also end on the 29th. It can change when the next month is announced.",
     "srcNone": "Umm al-Qura calendar. No announcement entered for your country.",
     "srcManual": "Umm al-Qura with your own adjustment.",
     "holidaySource": "From the government's holiday list.",
@@ -5141,5 +5186,20 @@
     "colMood": "Mood",
     "foot": "From entries logged in the Bustandeen app. Averages and dates are estimates, not a diagnosis.",
     "pageOf": "{{n}} of {{total}}"
+  },
+  "unsubscribe": {
+    "askTitle": "Stop update emails?",
+    "askDesc": "You will no longer get news about Bustandeen or a note after a long break. Receipts, replies to your messages and sign-in emails still reach you.",
+    "turnOff": "Stop update emails",
+    "offTitle": "Update emails are off",
+    "offDesc": "We will not send you any more of them. You can change this any time, here or in Settings.",
+    "turnOn": "Turn them back on",
+    "onTitle": "Update emails are on",
+    "onDesc": "You will hear from us now and then. You can change this any time, here or in Settings.",
+    "invalidTitle": "This link does not work",
+    "invalidDesc": "It may have been cut off when it was copied. Sign in and turn update emails off in Settings, or reply to the email and we will do it for you.",
+    "openSettings": "Open Settings",
+    "failed": "Could not save. Check your connection and try again.",
+    "toApp": "Go to Bustandeen"
   }
 }

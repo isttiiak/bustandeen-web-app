@@ -1939,6 +1939,15 @@ export const REFERENCES: ReferenceEntry[] = [
     desk: 'verified',
   },
   {
+    id: 'muslim:1348',
+    kind: 'hadith',
+    citation: 'Ṣaḥīḥ Muslim 1348',
+    url: 'https://sunnah.com/muslim:1348',
+    grade: 'Ṣaḥīḥ',
+    purpose: 'On no day does Allah free more servants from the Fire than on the Day of ʿArafah.',
+    desk: 'verified',
+  },
+  {
     id: 'muslim:1966',
     kind: 'hadith',
     citation: 'Ṣaḥīḥ Muslim 1966',

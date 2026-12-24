@@ -1,4 +1,5 @@
 import request from 'supertest';
+import { stubMail } from './support/stubMail.js';
 import mongoose from 'mongoose';
 import app from '../src/app.js';
 import User from '../src/models/User.js';
@@ -21,6 +22,7 @@ let staffToken;
 
 describe('Admin users — directory + welcome-email backfill (servant only)', () => {
   beforeAll(async () => {
+    stubMail();
     mongo = await MongoMemoryServer.create();
     await mongoose.connect(mongo.getUri(), { dbName: 'ihsan_test_admin_users' });
 
@@ -95,6 +97,7 @@ describe('Admin users — directory + welcome-email backfill (servant only)', ()
       .set('X-Admin-Token', ownerToken);
     expect(res.status).toBe(200);
     expect(res.body.sent).toBe(2);
+    expect(res.body.failed).toBe(0);
     expect(res.body.remaining).toBe(0);
 
     const old1 = await User.findOne({ uid: 'old-1' });

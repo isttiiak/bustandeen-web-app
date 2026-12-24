@@ -11,6 +11,8 @@ import {
   type AdminMailboxMessage,
   type FeedbackStatus,
 } from '../hooks/useAdminFeedback.js';
+import { askAdmin } from '../store/useAdminConfirmStore.js';
+import { useAdminDraft } from '../store/useAdminDraftStore.js';
 import { BTN_PRIMARY, CARD, OPTION_OFF, OPTION_ON } from './bustanStyles.js';
 import {
   ADMIN_INPUT_SM,
@@ -21,6 +23,7 @@ import {
   PILL_GOLD,
   PILL_MUTED,
 } from './admin/adminParts.js';
+import { QueryState } from './admin/QueryState.js';
 
 const statusChip = (status: FeedbackStatus) =>
   `shrink-0 uppercase tracking-wide ${
@@ -33,12 +36,20 @@ function MailboxCard({ message }: { message: AdminMailboxMessage }) {
   const markReplied = useMarkMailboxRepliedExternal();
   const archive = useArchiveMailbox();
   const del = useDeleteMailbox();
-  const [replying, setReplying] = useState(false);
-  const [body, setBody] = useState('');
+  const [body, setBody] = useAdminDraft(`mailbox:${message._id}`, '');
+  const [replying, setReplying] = useState(body !== '');
 
   const sendReply = () => {
     if (!body.trim()) return;
-    reply.mutate({ id: message._id, body: body.trim() }, { onSuccess: () => setReplying(false) });
+    reply.mutate(
+      { id: message._id, body: body.trim() },
+      {
+        onSuccess: () => {
+          setReplying(false);
+          setBody('');
+        },
+      }
+    );
   };
 
   return (
@@ -81,16 +92,14 @@ function MailboxCard({ message }: { message: AdminMailboxMessage }) {
           )}
           {message.status === 'open' && (
             <button
-              onClick={() => {
-                if (
-                  confirm(
-                    t(
-                      'adminFeedback.confirmMarkReplied',
-                      'Mark as replied? Only do this if you already sent a reply yourself (e.g. via the Zoho mail app) - this does not send anything.'
-                    )
-                  )
-                )
-                  markReplied.mutate(message._id);
+              onClick={async () => {
+                const yes = await askAdmin({
+                  title: 'Mark as replied?',
+                  message:
+                    'Only if you already answered them yourself, for example from the Zoho mail app. This does not send anything.',
+                  confirmLabel: 'Mark replied',
+                });
+                if (yes) markReplied.mutate(message._id);
               }}
               className={BTN_SMALL}
             >
@@ -103,16 +112,14 @@ function MailboxCard({ message }: { message: AdminMailboxMessage }) {
             </button>
           )}
           <button
-            onClick={() => {
-              if (
-                confirm(
-                  t(
-                    'adminFeedback.confirmDeleteMail',
-                    'Remove this from the panel? The original stays in your Zoho mailbox.'
-                  )
-                )
-              )
-                del.mutate(message._id);
+            onClick={async () => {
+              const yes = await askAdmin({
+                title: 'Remove this from the panel?',
+                message: 'The original stays in your Zoho mailbox.',
+                confirmLabel: 'Remove',
+                danger: true,
+              });
+              if (yes) del.mutate(message._id);
             }}
             className={BTN_DANGER}
           >
@@ -220,12 +227,11 @@ export default function FounderMailbox() {
       </div>
 
       <div className="space-y-3">
-        {mailbox.isLoading && (
-          <p className="text-white/70 text-sm">{t('adminZikr.loading', 'Loading…')}</p>
-        )}
-        {!mailbox.isLoading && mailbox.data?.messages.length === 0 && (
-          <p className="text-white/70 text-sm">{t('adminZikr.empty', 'Nothing here.')}</p>
-        )}
+        <QueryState
+          query={mailbox}
+          what="the mailbox"
+          empty={mailbox.data?.messages.length === 0 && t('adminZikr.empty', 'Nothing here.')}
+        />
         {mailbox.data?.messages.map((m) => (
           <MailboxCard key={m._id} message={m} />
         ))}

@@ -74,6 +74,7 @@ export function useApproveZikrRequest() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['admin', 'zikr-requests'] });
       void queryClient.invalidateQueries({ queryKey: ['zikr', 'library', 'global'] });
+      void queryClient.invalidateQueries({ queryKey: ['admin', 'zikr-library'] });
     },
   });
 }
@@ -87,6 +88,7 @@ export function useReopenZikrRequest() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['admin', 'zikr-requests'] });
       void queryClient.invalidateQueries({ queryKey: ['zikr', 'library', 'global'] });
+      void queryClient.invalidateQueries({ queryKey: ['admin', 'zikr-library'] });
     },
   });
 }
@@ -169,6 +171,7 @@ export function useUpdateLibraryItem() {
 export function useDeleteLibraryItem() {
   const queryClient = useQueryClient();
   return useMutation({
+    meta: { success: 'Removed from the library.' },
     mutationFn: (id: string) => api.delete(`/api/admin/zikr-requests/library/${id}`),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['admin', 'zikr-library'] });

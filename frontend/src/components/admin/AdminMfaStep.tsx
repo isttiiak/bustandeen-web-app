@@ -13,7 +13,6 @@ import {
   TEXT_ACTION,
 } from '../auth/authParts.js';
 import { BTN_PRIMARY, BTN_SECONDARY } from '../bustanStyles.js';
-import AdminReauthDialog from './AdminReauthDialog.js';
 import { qrPath } from '../../seo/utils/qr.js';
 import {
   useAdminLogout,
@@ -367,9 +366,6 @@ export default function AdminMfaStep({ step }: { step: Step }) {
           </button>
         )}
       </AuthCard>
-      {/* Enrolment wants a recent password entry; the panel's own dialog
-          (AdminLayout) is not mounted before the second factor passes. */}
-      <AdminReauthDialog />
     </AuthShell>
   );
 }

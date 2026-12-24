@@ -492,4 +492,244 @@ export const FEATURE_GUIDES: Guide[] = [
       },
     },
   },
+  {
+    slug: 'sadaqah-history',
+    parent: 'getting-started',
+    icon: 'people',
+    appPath: '/sadaqah/history',
+    updated: '2026-12-24',
+    text: {
+      en: {
+        title: 'My sadaqah',
+        summary: 'Keep a private record of what you gave to Bustandeen, only if you want one.',
+        sections: [
+          {
+            heading: 'What it is for',
+            paragraphs: [
+              'Some people like to look back at what they gave, or need a receipt again. Others prefer to give and leave no trace in their account. Both are fine: you decide for each donation.',
+              'It covers sadaqah given to Bustandeen through this app, nothing else.',
+            ],
+          },
+          {
+            heading: 'Keeping a donation',
+            paragraphs: ['You need to be signed in. The box is off until you tick it.'],
+            steps: [
+              'Open Sadaqah and tap Give Sadaqah.',
+              'Fill in the form and tick "Keep this in my sadaqah history".',
+              'Submit. You will find it under Sadaqah, My sadaqah.',
+            ],
+          },
+          {
+            heading: 'What you see there',
+            paragraphs: [
+              'Each donation shows its amount, date, Transaction ID and where it stands. The total counts verified donations only.',
+            ],
+            list: [
+              'Being checked: we have not compared it with our records yet.',
+              'Verified: it reached us. You can download the receipt again.',
+              'Not matched: we could not find it. The email we sent says what to check.',
+            ],
+          },
+          {
+            heading: 'If you leave the box off',
+            paragraphs: [
+              'The donation is not linked to your account and does not appear in My sadaqah. You still get the emails and the receipt. A donation given without the box, or as a guest, cannot be added later.',
+            ],
+          },
+          {
+            heading: 'Giving without your name',
+            paragraphs: [
+              '"Don\'t record my name" and the history are separate choices. With both on, no name is stored, but the donation is still linked to your account so that you can see it.',
+            ],
+          },
+          {
+            heading: 'The name on the receipt',
+            paragraphs: [
+              'The receipt is in English. Write your name, or the name of the person you give for, in English letters, or that line is left out.',
+            ],
+          },
+          {
+            heading: 'Removing and privacy',
+            paragraphs: [
+              'Remove from history unlinks a donation from your account, and it cannot be added back. The donation itself is not affected: we keep its record for accountability.',
+              'Only you see your history, friends never do. If you delete your account, every link is removed.',
+            ],
+          },
+        ],
+        cta: 'Open My sadaqah',
+      },
+      bn: {
+        title: 'আমার সদকা',
+        summary: 'Bustandeen-এ যা দান করেছেন তার ব্যক্তিগত তালিকা, শুধু আপনি চাইলে।',
+        sections: [
+          {
+            heading: 'এটি কেন',
+            paragraphs: [
+              'কেউ পরে ফিরে দেখতে চান কী দান করেছেন, বা রসিদটি আবার দরকার হয়। কেউ আবার চান অ্যাকাউন্টে কোনো চিহ্ন না থাকুক। দুটোই ঠিক আছে: প্রতিটি দানের সময় আপনিই ঠিক করবেন।',
+              'এখানে শুধু এই অ্যাপ দিয়ে Bustandeen-কে দেওয়া সদকাই থাকে।',
+            ],
+          },
+          {
+            heading: 'দান তালিকায় রাখা',
+            paragraphs: ['সাইন ইন করা থাকতে হবে। আপনি টিক না দেওয়া পর্যন্ত এটি বন্ধ থাকে।'],
+            steps: [
+              'সদকা খুলে দান করার বোতাম চাপুন।',
+              'ফর্ম পূরণ করে "এটি আমার সদকার তালিকায় রাখুন"-এ টিক দিন।',
+              'জমা দিন। সদকা পাতার আমার সদকায় এটি পাবেন।',
+            ],
+          },
+          {
+            heading: 'সেখানে কী দেখবেন',
+            paragraphs: [
+              'প্রতিটি দানের পরিমাণ, তারিখ, ট্রানজ্যাকশন আইডি ও বর্তমান অবস্থা দেখা যায়। মোট হিসাবে শুধু যাচাই হওয়া দান ধরা হয়।',
+            ],
+            list: [
+              'যাচাই চলছে: আমরা এখনো রেকর্ডের সাথে মিলিয়ে দেখিনি।',
+              'যাচাই হয়েছে: দানটি আমরা পেয়েছি। রসিদ আবার ডাউনলোড করতে পারবেন।',
+              'মেলেনি: আমরা দানটি খুঁজে পাইনি। কী মিলিয়ে দেখতে হবে, তা ইমেইলে লেখা আছে।',
+            ],
+          },
+          {
+            heading: 'টিক না দিলে',
+            paragraphs: [
+              'দানটি আপনার অ্যাকাউন্টের সাথে যুক্ত হয় না, আমার সদকাতেও দেখা যায় না। ইমেইল ও রসিদ ঠিকই পাবেন। টিক ছাড়া বা সাইন ইন না করে দেওয়া দান পরে যোগ করা যায় না।',
+            ],
+          },
+          {
+            heading: 'নাম ছাড়া দান',
+            paragraphs: [
+              'নাম সংরক্ষণ না করা আর তালিকায় রাখা দুটি আলাদা পছন্দ। দুটোই বেছে নিলে কোনো নাম রাখা হয় না, তবে আপনি যেন দেখতে পান সেজন্য দানটি আপনার অ্যাকাউন্টের সাথে যুক্ত থাকে।',
+            ],
+          },
+          {
+            heading: 'রসিদে নাম',
+            paragraphs: [
+              'রসিদ ইংরেজিতে। আপনার নাম, বা যার পক্ষ থেকে দিচ্ছেন তার নাম, ইংরেজি অক্ষরে লিখুন। না হলে সেই লাইনটি রসিদে থাকে না।',
+            ],
+          },
+          {
+            heading: 'সরানো ও গোপনীয়তা',
+            paragraphs: [
+              'তালিকা থেকে সরান চাপলে দানটি আর আপনার অ্যাকাউন্টের সাথে যুক্ত থাকে না, পরে আবার যোগও করা যায় না। দানটি যেমন আছে তেমনই থাকে: জবাবদিহির জন্য এর রেকর্ড আমরা রাখি।',
+              'আপনার তালিকা শুধু আপনিই দেখেন, বন্ধুরা কখনো নয়। অ্যাকাউন্ট মুছলে সব সংযোগ মুছে যায়।',
+            ],
+          },
+        ],
+        cta: 'আমার সদকা খুলুন',
+      },
+    },
+  },
+  {
+    slug: 'emails-from-bustandeen',
+    parent: 'getting-started',
+    icon: 'start',
+    appPath: '/settings',
+    updated: '2026-12-24',
+    text: {
+      en: {
+        title: 'Emails from Bustandeen',
+        summary: 'Which emails we send, and how to stop the ones you do not want.',
+        sections: [
+          {
+            heading: 'Emails you can turn off',
+            paragraphs: ['We call these update emails. We send them rarely.'],
+            list: [
+              'News about Bustandeen, such as a new feature.',
+              'A gentle note when you have been away for a long time.',
+            ],
+          },
+          {
+            heading: 'Emails that always reach you',
+            paragraphs: ['These answer something you did, so the switch does not change them.'],
+            list: [
+              'Links to sign up, confirm your email or reset your password.',
+              'Replies to feedback, zikr requests and other messages you send us.',
+              'The status and the receipt of your sadaqah.',
+            ],
+          },
+          {
+            heading: 'Turning them off from an email',
+            paragraphs: ['You do not need to sign in.'],
+            steps: [
+              'Open any update email and go to its last line.',
+              'Tap "Stop update emails".',
+              'On the page that opens, tap Stop update emails to confirm.',
+            ],
+          },
+          {
+            heading: 'Turning them off in the app',
+            paragraphs: ['You need to be signed in.'],
+            steps: ['Open Settings.', 'Find Emails.', 'Switch Update emails off.'],
+          },
+          {
+            heading: 'Changing your mind',
+            paragraphs: [
+              'Switch Update emails on again in Settings, or tap "Turn them back on" on the page the link opens. The link in an old email keeps working.',
+            ],
+          },
+          {
+            heading: 'Common questions',
+            paragraphs: [
+              'Some mail apps show their own Unsubscribe button beside our name. It does the same thing.',
+              'An email that was already on its way may still arrive after you turn them off.',
+              'If you forward an update email, the person who gets it can use your link too. It can only turn these emails off or on, nothing else.',
+            ],
+          },
+        ],
+        cta: 'Open Settings',
+      },
+      bn: {
+        title: 'Bustandeen-এর ইমেইল',
+        summary: 'আমরা কোন ইমেইল পাঠাই, আর যেগুলো চান না সেগুলো কীভাবে বন্ধ করবেন।',
+        sections: [
+          {
+            heading: 'যে ইমেইল বন্ধ করা যায়',
+            paragraphs: ['এগুলোকে আমরা খবরাখবরের ইমেইল বলি। এমন ইমেইল আমরা কমই পাঠাই।'],
+            list: [
+              'Bustandeen-এর খবর, যেমন নতুন কোনো ফিচার।',
+              'অনেক দিন অ্যাপে না এলে একটি কোমল বার্তা।',
+            ],
+          },
+          {
+            heading: 'যে ইমেইল সব সময় পাবেন',
+            paragraphs: ['এগুলো আপনার কোনো কাজের জবাবে যায়, তাই সুইচটি এগুলো বদলায় না।'],
+            list: [
+              'সাইন আপ, ইমেইল নিশ্চিত করা বা পাসওয়ার্ড রিসেটের লিঙ্ক।',
+              'মতামত, যিকিরের অনুরোধ ও আপনার অন্য বার্তার উত্তর।',
+              'আপনার সদকার অবস্থা ও রসিদ।',
+            ],
+          },
+          {
+            heading: 'ইমেইল থেকে বন্ধ করা',
+            paragraphs: ['সাইন ইন করতে হবে না।'],
+            steps: [
+              'যেকোনো খবরাখবরের ইমেইল খুলে শেষ লাইনে যান।',
+              '"Stop update emails" চাপুন।',
+              'যে পাতা খুলবে সেখানে খবরাখবরের ইমেইল বন্ধ করুন চেপে নিশ্চিত করুন।',
+            ],
+          },
+          {
+            heading: 'অ্যাপ থেকে বন্ধ করা',
+            paragraphs: ['সাইন ইন করা থাকতে হবে।'],
+            steps: ['সেটিংস খুলুন।', 'ইমেইল অংশে যান।', 'খবরাখবরের ইমেইল সুইচটি বন্ধ করুন।'],
+          },
+          {
+            heading: 'মত বদলালে',
+            paragraphs: [
+              'সেটিংসে খবরাখবরের ইমেইল আবার চালু করুন, অথবা লিঙ্কের পাতায় "আবার চালু করুন" চাপুন। পুরোনো ইমেইলের লিঙ্কও কাজ করে।',
+            ],
+          },
+          {
+            heading: 'সাধারণ প্রশ্ন',
+            paragraphs: [
+              'কিছু ইমেইল অ্যাপ আমাদের নামের পাশে নিজেদের Unsubscribe বোতাম দেখায়। সেটিও একই কাজ করে।',
+              'বন্ধ করার আগেই পাঠানো হয়ে গেছে এমন ইমেইল পরে এসে পৌঁছাতে পারে।',
+              'খবরাখবরের ইমেইল কাউকে ফরোয়ার্ড করলে তিনিও আপনার লিঙ্কটি ব্যবহার করতে পারবেন। লিঙ্কটি দিয়ে শুধু এই ইমেইল বন্ধ বা চালু করা যায়, আর কিছু নয়।',
+            ],
+          },
+        ],
+        cta: 'সেটিংস খুলুন',
+      },
+    },
+  },
 ];

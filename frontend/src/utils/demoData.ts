@@ -1129,6 +1129,7 @@ export function getDemoResponse(
       lastUpdated: new Date().toISOString(),
       quarterlyBreakdown: [],
     };
+  if (url.includes('/api/sadaqah/mine')) return { ok: true, donations: [], totalVerified: 0 };
   if (url.includes('/api/sadaqah/config'))
     return { ok: true, bkashNumber: null, nagadNumber: null, nagadEnabled: false };
   if (url.includes('/api/announcements/active')) return { ok: true, announcement: null };

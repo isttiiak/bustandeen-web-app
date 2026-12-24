@@ -143,6 +143,8 @@ export interface SendMailOptions {
    *  one conversation instead of three separate ones. */
   inReplyTo?: string;
   references?: string;
+  /** Extra headers (List-Unsubscribe on update emails). */
+  headers?: Record<string, string>;
   /** Files attached to the message (e.g. the signed sadaqah receipt PDF). */
   attachments?: Array<{ filename: string; content: Buffer; contentType: string }>;
 }
@@ -174,6 +176,7 @@ export const sendMail = async (opts: SendMailOptions): Promise<string | null> =>
       messageId: opts.messageId,
       inReplyTo: opts.inReplyTo,
       references: opts.references,
+      headers: opts.headers,
       attachments: opts.attachments,
     });
     return info.messageId ?? null;

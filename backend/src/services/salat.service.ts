@@ -329,7 +329,7 @@ export interface NaflDay {
 }
 
 /** The nafl of each Hijri day from `from` to `to` that has any. Marks without a known Hijri
- * day (made before v5.210.0, or on a past date) are left out: they are on the Salat page. */
+ * day (made before v5.214.0, or on a past date) are left out: they are on the Salat page. */
 export async function getNaflDays(userId: string, from: string, to: string): Promise<NaflDay[]> {
   const rows = await SalatLog.find({
     userId,

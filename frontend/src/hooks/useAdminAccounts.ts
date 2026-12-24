@@ -11,7 +11,8 @@ export interface AdminAccountListItem {
   active: boolean;
   createdBy: string;
   createdAt: string;
-  lastLoginAt?: string | null;
+  /** When this admin last opened the panel. */
+  lastActiveAt?: string | null;
   /** Authenticator (second factor) set up. */
   mfaEnabled?: boolean;
 }
@@ -39,6 +40,7 @@ export type AdminFirebaseLink = 'created' | 'linked' | 'reclaimed';
 export function useCreateAdminAccount() {
   const queryClient = useQueryClient();
   return useMutation({
+    meta: { showsError: true },
     mutationFn: (input: {
       email: string;
       password: string;
@@ -74,6 +76,7 @@ export function useSetAdminAccountActive() {
 export function useSetAdminAccountDomain() {
   const queryClient = useQueryClient();
   return useMutation({
+    meta: { success: 'Area changed.' },
     mutationFn: ({ id, ansarDomain }: { id: string; ansarDomain: AnsarDomain }) =>
       api.patch(`/api/admin/accounts/${id}/domain`, { ansarDomain }),
     onSuccess: () => {
@@ -101,6 +104,7 @@ export function useAdminMfaPolicy() {
 export function useSetAdminMfaPolicy() {
   const queryClient = useQueryClient();
   return useMutation({
+    meta: { showsError: true },
     mutationFn: (mfaRequired: boolean) =>
       api
         .put<AdminMfaPolicy>('/api/admin/accounts/mfa-policy', { mfaRequired })
@@ -117,6 +121,7 @@ export function useSetAdminMfaPolicy() {
 export function useResetAdminMfa() {
   const queryClient = useQueryClient();
   return useMutation({
+    meta: { showsError: true },
     mutationFn: (id: string) => api.post(`/api/admin/accounts/${id}/mfa-reset`),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['admin', 'accounts'] });
@@ -127,6 +132,7 @@ export function useResetAdminMfa() {
 /** Servant-only — emails an admin a link to set a new password. */
 export function useSendAdminPasswordReset() {
   return useMutation({
+    meta: { showsError: true },
     mutationFn: (id: string) => api.post(`/api/admin/accounts/${id}/password-reset`),
   });
 }

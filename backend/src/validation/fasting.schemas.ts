@@ -77,6 +77,15 @@ export const clearFastingLogSchema = z.object({
 export const fastingSummarySchema = z.object({
   query: z.object({
     today: clientToday.optional(),
+    /**
+     * The ḥarām days the person's country has announced (core `announcedHaramDays`), comma-separated: a fast logged
+     * there is left out of the counts. Optional: clients from before v5.212.2 do not send it and count as before.
+     */
+    haram: z
+      .string()
+      .max(1200)
+      .regex(/^\d{4}-\d{2}-\d{2}(,\d{4}-\d{2}-\d{2})*$/)
+      .optional(),
   }),
   body: z.object({}).optional(),
 });

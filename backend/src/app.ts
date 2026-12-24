@@ -38,6 +38,7 @@ import updateEmailRoutes from './routes/updateEmail.routes.js';
 import composeEmailRoutes from './routes/composeEmail.routes.js';
 import cspReportRoutes from './routes/cspReport.routes.js';
 import clientErrorRoutes from './routes/clientError.routes.js';
+import emailUpdatesRoutes from './routes/emailUpdates.routes.js';
 import cronRoutes from './routes/cron.routes.js';
 import * as healthController from './controllers/health.controller.js';
 import { generalLimiter, authLimiter, zikrLimiter } from './middleware/rateLimiter.js';
@@ -132,6 +133,8 @@ app.use((req, res, next) =>
 // visitor's general API allowance, so they are mounted before it.
 app.use('/api/csp-report', cspReportRoutes);
 app.use('/api/client-errors', clientErrorRoutes);
+// Mail apps unsubscribe many people from one address, so this has its own limit too.
+app.use('/api/email', emailUpdatesRoutes);
 
 // Apply general rate limiter globally
 app.use(generalLimiter);

@@ -275,7 +275,7 @@ export const updateNaflSchema = z.object({
       rakat: z.number().int().min(2).max(200).default(2),
       date: replayedClientToday.optional(),
       completedAt: z.string().datetime().optional(),
-      /** The Hijri day of the tap (from v5.210.0): where a kind it adds is counted. */
+      /** The Hijri day of the tap (from v5.214.0): where a kind it adds is counted. */
       day: replayedClientToday.optional(),
     })
     .refine((b) => !b.day || (!!b.date && onPrayerDate(b.day, b.date)), dayIssue),

@@ -3,21 +3,15 @@ import AdminAccount from '../models/AdminAccount.js';
 import * as adminAccountService from '../services/adminAccount.service.js';
 import * as adminMfaService from '../services/adminMfa.service.js';
 import { logAdminAction } from '../services/adminAudit.service.js';
-
-const handleServiceError = (err: unknown, res: Response, next: NextFunction): void => {
-  const status = (err as { status?: number }).status;
-  if (status) {
-    res.status(status).json({ ok: false, error: (err as Error).message });
-    return;
-  }
-  next(err);
-};
+import { audit } from '../utils/audit.js';
+import { handleServiceError } from '../utils/httpError.js';
 
 /**
  * Confirms an admin's Firebase sign-in actually maps to an active
  * AdminAccount row, and tells the frontend which role it holds. Also stamps
- * lastLoginAt — the only place that field is ever written, so it reflects
- * every successful admin-panel entry, not just the AdminAccount CRUD below.
+ * lastLoginAt, the only place that field is ever written: the panel asks on
+ * every page load, so it means "last active". Real sign-ins are in the audit
+ * log (adminSignIn.service).
  */
 export const sessionHandler = async (
   req: Request,
@@ -29,13 +23,14 @@ export const sessionHandler = async (
       res.status(401).json({ ok: false, error: 'admin_session_required' });
       return;
     }
-    await AdminAccount.updateOne(
+    const account = await AdminAccount.findOneAndUpdate(
       { firebaseUid: req.admin.uid },
       { $set: { lastLoginAt: new Date() } }
     );
     res.json({
       ok: true,
       email: req.admin.email,
+      displayName: account?.displayName ?? null,
       role: req.admin.role,
       ansarDomain: req.admin.ansarDomain,
       // 'ok' | 'verify' (enter a code) | 'enroll' (set up the authenticator)
@@ -66,7 +61,7 @@ export const listHandler = async (
         active: a.active,
         createdBy: a.createdBy,
         createdAt: a.createdAt,
-        lastLoginAt: a.lastLoginAt,
+        lastActiveAt: a.lastLoginAt,
         mfaEnabled: !!a.totpSecretEnc,
       })),
     });
@@ -96,18 +91,11 @@ export const createHandler = async (
       ansarDomain,
       createdBy: req.admin!.email,
     });
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'account.create',
-      targetType: 'AdminAccount',
-      targetId: String(account._id),
-      metadata: {
-        email: account.email,
-        role: account.role,
-        ansarDomain: account.ansarDomain,
-        firebase: link,
-      },
+    await audit(req, 'account.create', 'AdminAccount', String(account._id), {
+      email: account.email,
+      role: account.role,
+      ansarDomain: account.ansarDomain,
+      firebase: link,
     });
     res.status(201).json({
       ok: true,
@@ -139,14 +127,7 @@ export const setDomainHandler = async (
       req.params.id as string,
       ansarDomain
     );
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'account.setDomain',
-      targetType: 'AdminAccount',
-      targetId: String(account._id),
-      metadata: { ansarDomain },
-    });
+    await audit(req, 'account.setDomain', 'AdminAccount', String(account._id), { ansarDomain });
     res.json({ ok: true, account: { id: account._id, ansarDomain: account.ansarDomain } });
   } catch (err) {
     handleServiceError(err, res, next);
@@ -165,13 +146,12 @@ export const setActiveHandler = async (
       active,
       req.admin!.email
     );
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: active ? 'account.activate' : 'account.deactivate',
-      targetType: 'AdminAccount',
-      targetId: String(account._id),
-    });
+    await audit(
+      req,
+      active ? 'account.activate' : 'account.deactivate',
+      'AdminAccount',
+      String(account._id)
+    );
     res.json({ ok: true, account: { id: account._id, active: account.active } });
   } catch (err) {
     handleServiceError(err, res, next);
@@ -186,13 +166,7 @@ export const passwordChangedHandler = async (
 ): Promise<void> => {
   try {
     await adminAccountService.endOtherSessions(req.admin!.uid, req.admin!.authTime);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'account.passwordChanged',
-      targetType: 'AdminAccount',
-      targetId: req.admin!.email,
-    });
+    await audit(req, 'account.passwordChanged', 'AdminAccount', req.admin!.email);
     // Ending the other sessions also ended this one's MFA proof (issued
     // before the new sign-in time): hand back a fresh one.
     res.json({ ok: true, mfaProof: await adminMfaService.reissueProof(req.admin!.uid) });
@@ -209,16 +183,44 @@ export const sendPasswordResetHandler = async (
 ): Promise<void> => {
   try {
     const account = await adminAccountService.sendAdminPasswordReset(req.params.id as string);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'account.sendPasswordReset',
-      targetType: 'AdminAccount',
-      targetId: String(account._id),
-      metadata: { email: account.email },
+    await audit(req, 'account.sendPasswordReset', 'AdminAccount', String(account._id), {
+      email: account.email,
     });
     res.json({ ok: true });
   } catch (err) {
     handleServiceError(err, res, next);
+  }
+};
+
+/** Looking an address up is quick and sending an email is not, so every answer
+ *  takes at least this long: the time does not tell who is an admin. */
+const FORGOT_PASSWORD_MS = process.env.NODE_ENV === 'test' ? 0 : 3000;
+
+/** POST /auth/forgot-password (public): the same answer for every address. */
+export const forgotPasswordHandler = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const { email } = req.body as { email: string };
+    const ask = async () => {
+      const outcome = await adminAccountService.requestAdminPasswordReset(email);
+      if (!outcome) return;
+      const { account, problem } = outcome;
+      await logAdminAction({
+        actorEmail: account.email,
+        actorUid: account.firebaseUid,
+        actorRole: account.role,
+        action: 'account.forgotPassword',
+        targetType: 'AdminAccount',
+        targetId: String(account._id),
+        metadata: { sent: !problem, ...(problem ? { problem } : {}) },
+      });
+    };
+    await Promise.all([ask(), new Promise((done) => setTimeout(done, FORGOT_PASSWORD_MS))]);
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
   }
 };

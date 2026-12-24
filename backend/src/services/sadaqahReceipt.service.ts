@@ -5,6 +5,7 @@ import qrcode from 'qrcode-generator';
 import type { IDonation } from '../models/Donation.js';
 import { sadaqahRef } from './sadaqahEmail.templates.js';
 import { EL_MESSIRI_BOLD_B64, EL_MESSIRI_MEDIUM_B64 } from './receiptFonts.js';
+import { drawMark } from './receiptLogo.js';
 
 /**
  * Signed PDF receipt for a verified sadaqah.
@@ -60,15 +61,16 @@ export const verifyReceiptSignature = (d: Signable, sig: string): boolean => {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 };
 
+/** FRONTEND_ORIGIN is a comma-separated list (see app.ts): the first https one is the site. */
 const siteOrigin = (): string => {
-  const o = process.env.FRONTEND_ORIGIN;
-  return o && o.startsWith('https://') ? o.replace(/\/$/, '') : `https://${SITE}`;
+  const origins = (process.env.FRONTEND_ORIGIN ?? '').split(',').map((o) => o.trim());
+  return origins.find((o) => o.startsWith('https://'))?.replace(/\/$/, '') ?? `https://${SITE}`;
 };
 
 export const receiptFilename = (id: string): string =>
   `Bustandeen-Sadaqah-Receipt-${sadaqahRef(id)}.pdf`;
 
-const receiptVerifyUrl = (id: string, sig: string): string =>
+export const receiptVerifyUrl = (id: string, sig: string): string =>
   `${siteOrigin()}/sadaqah/verify/${id}?s=${sig}`;
 
 // ── Drawing helpers (designed in top-down coordinates, like SVG) ────────────
@@ -162,23 +164,46 @@ const rect = (
   fillPath(ctx, path, color, opacity);
 };
 
-/** Glyphs El Messiri's Latin subset lacks (e.g. Bengali names) would render
- *  as blank boxes, so drop them rather than ship a broken-looking PDF. */
-const safeText = (font: PDFFont, text: string): string => {
+/** The receipt is in English only, and its font has only Latin letters. A letter
+ *  with a diacritic it lacks loses only the diacritic (Iḥsān → Ihsan); anything
+ *  else it cannot draw is dropped, never shown as a blank box. */
+const safeText = (font: PDFFont, str: string): string => {
   const supported = new Set(font.getCharacterSet());
-  const cleaned = Array.from(text.replace(/[\r\n\t]+/g, ' '))
-    .filter((ch) => supported.has(ch.codePointAt(0)!))
+  const can = (ch: string) => supported.has(ch.codePointAt(0)!);
+  return Array.from(str.normalize('NFC').replace(/[\r\n\t]+/g, ' '))
+    .map((ch) => (can(ch) ? ch : ch.normalize('NFD').charAt(0)))
+    .filter((ch) => ch !== '' && can(ch))
     .join('')
     .trim();
-  return cleaned;
 };
 
-const fit = (font: PDFFont, text: string, size: number, maxWidth: number): string => {
-  const t = safeText(font, text);
+/** A name typed in another script (Bangla, Arabic) leaves nothing to print. */
+export const receiptName = (font: PDFFont, name: string | null): string | null => {
+  const shown = safeText(font, name ?? '');
+  return /[A-Za-z]/.test(shown) && !/[^\P{L}\p{Script=Latin}]/u.test(name ?? '') ? shown : null;
+};
+
+const widthOf = (font: PDFFont, str: string, size: number): number =>
+  font.widthOfTextAtSize(safeText(font, str), size);
+
+const fit = (font: PDFFont, str: string, size: number, maxWidth: number): string => {
+  const t = safeText(font, str);
   if (font.widthOfTextAtSize(t, size) <= maxWidth) return t;
-  let s = t;
-  while (s.length > 1 && font.widthOfTextAtSize(`${s}...`, size) > maxWidth) s = s.slice(0, -1);
-  return `${s.trimEnd()}...`;
+  let cut = t;
+  while (cut.length > 1 && font.widthOfTextAtSize(`${cut}...`, size) > maxWidth) {
+    cut = cut.slice(0, -1);
+  }
+  return `${cut.trimEnd()}...`;
+};
+
+/** One line, or two when it is too wide; the second line is cut if it still does not fit. */
+const wrapTwo = (font: PDFFont, str: string, size: number, maxWidth: number): string[] => {
+  const words = str.split(' ');
+  let taken = words.length;
+  while (taken > 1 && widthOf(font, words.slice(0, taken).join(' '), size) > maxWidth) taken--;
+  const first = fit(font, words.slice(0, taken).join(' '), size, maxWidth);
+  const rest = words.slice(taken).join(' ');
+  return rest ? [first, fit(font, rest, size, maxWidth)] : [first];
 };
 
 const text = (
@@ -217,12 +242,6 @@ const starLattice = (
       fillPath(ctx, path, color, opacity);
     }
   }
-};
-
-const drawCrescent = (ctx: Ctx, cx: number, cy: number, r: number, color: Rgb) => {
-  // A disc with an offset disc (the arch's own fill colour) cut out of it.
-  ctx.page.drawCircle({ x: cx, y: H - cy, size: r, color });
-  ctx.page.drawCircle({ x: cx + r * 0.42, y: H - cy, size: r * 0.86, color: C.archInner });
 };
 
 /** Mihrab-style pointed arch silhouette used as the header emblem frame. */
@@ -265,15 +284,15 @@ const drawHeader = (ctx: Ctx) => {
     });
   }
 
-  // Emblem: arch frame, crescent, star.
+  // Emblem: the Bustandeen mark in an arch frame.
   fillPath(ctx, archPath(W / 2, 20, 104, 118), C.deep, 0.9, { color: C.gold, width: 1.6 });
   fillPath(ctx, archPath(W / 2, 30, 84, 98), C.archInner, 1, {
     color: C.goldLight,
     width: 0.7,
     opacity: 0.8,
   });
-  drawCrescent(ctx, W / 2 - 4, 88, 20, C.goldLight);
-  fillPath(ctx, poly(starPoints(W / 2 + 12, 82, 9, 4, 5)), C.goldLight);
+  const markSize = 98;
+  drawMark(ctx.page, W / 2 - markSize / 2, 84 - markSize / 2, markSize);
 
   text(ctx, 'SADAQAH RECEIPT', W / 2, 146, 27, C.paper, { bold: true, align: 'center' });
   text(ctx, 'Bustandeen  |  Nourish Your Deen', W / 2, 180, 11.5, C.mint, { align: 'center' });
@@ -412,11 +431,20 @@ export const buildReceiptPdf = async (input: ReceiptInput): Promise<Uint8Array> 
     bold: true,
     align: 'center',
   });
-  const who = input.donorName ? input.donorName : 'Anonymous';
-  text(ctx, `Given by ${who}`, W / 2, heroY + 90, 14, C.mid, {
-    align: 'center',
-    maxWidth: cardW - 40,
-  });
+  // Between the seal and its mirror ornament. The receipt is in English: a name in
+  // another script leaves the line out, since an empty "Given by" reads as a mistake.
+  const nameW = cardW - 248;
+  const who = input.donorName === null ? 'Anonymous' : receiptName(med, input.donorName);
+  if (who) {
+    const line = `Given by ${who}`;
+    if (widthOf(med, line, 14) <= nameW) {
+      text(ctx, line, W / 2, heroY + 90, 14, C.mid, { align: 'center' });
+    } else {
+      wrapTwo(med, line, 11.5, nameW).forEach((part, i) =>
+        text(ctx, part, W / 2, heroY + 83 + i * 14.5, 11.5, C.mid, { align: 'center' })
+      );
+    }
+  }
 
   // ── Detail rows ──
   const rows: Array<[string, string]> = [
@@ -427,7 +455,8 @@ export const buildReceiptPdf = async (input: ReceiptInput): Promise<Uint8Array> 
     ['Verified on', fmtDate(input.verifiedAt)],
     ['Status', 'Verified by the Bustandeen team'],
   ];
-  if (input.onBehalfOf) rows.splice(1, 0, ['On behalf of', input.onBehalfOf]);
+  const behalf = receiptName(bold, input.onBehalfOf);
+  if (behalf) rows.splice(1, 0, ['On behalf of', behalf]);
 
   const rowsY = 360;
   const rowH = 30;
@@ -438,10 +467,13 @@ export const buildReceiptPdf = async (input: ReceiptInput): Promise<Uint8Array> 
     // small gold star bullet
     fillPath(ctx, poly(starPoints(cardX + 26, y + rowH / 2, 4.2, 1.9, 8)), C.gold);
     text(ctx, label, cardX + 40, y + 8, 12, C.muted);
-    text(ctx, value, cardX + cardW - 22, y + 7, 13.5, C.ink, {
+    // A long value gets smaller before it gets cut.
+    const valueW = cardW - 190;
+    const size = [13.5, 12.5, 11.5].find((s) => widthOf(bold, value, s) <= valueW) ?? 11.5;
+    text(ctx, value, cardX + cardW - 22, y + 7 + (13.5 - size) * 0.5, size, C.ink, {
       bold: true,
       align: 'right',
-      maxWidth: cardW - 210,
+      maxWidth: valueW,
     });
   });
 
@@ -473,7 +505,7 @@ export const buildReceiptPdf = async (input: ReceiptInput): Promise<Uint8Array> 
   text(ctx, sig.slice(22), cardX + 136, sigY + 77, 10.5, C.ink, { bold: true });
   text(
     ctx,
-    'Scan the code, or visit bustandeen.com, to confirm this receipt is genuine.',
+    'Scan the code to confirm on bustandeen.com that this receipt is genuine.',
     cardX + 136,
     sigY + 91,
     8.5,

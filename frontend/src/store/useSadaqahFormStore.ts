@@ -1,7 +1,6 @@
 import { create } from 'zustand';
+import { deviceYmd } from '@bustandeen/core';
 import type { SadaqahPaymentMethod } from '../types/api.js';
-
-const today = (): string => new Date().toISOString().slice(0, 10);
 
 export interface SadaqahFormFields {
   donorName: string;
@@ -13,7 +12,7 @@ export interface SadaqahFormFields {
   amount: string;
   transactionDate: string;
   message: string;
-  showNamePublicly: boolean;
+  saveToHistory: boolean;
   isAnonymous: boolean;
 }
 
@@ -25,9 +24,9 @@ const initialFields: SadaqahFormFields = {
   paymentMethod: 'bkash',
   transactionId: '',
   amount: '',
-  transactionDate: today(),
+  transactionDate: deviceYmd(),
   message: '',
-  showNamePublicly: false,
+  saveToHistory: false,
   isAnonymous: false,
 };
 
@@ -42,5 +41,5 @@ interface SadaqahFormState extends SadaqahFormFields {
 export const useSadaqahFormStore = create<SadaqahFormState>((set) => ({
   ...initialFields,
   setField: (field, value) => set({ [field]: value } as Partial<SadaqahFormFields>),
-  reset: () => set({ ...initialFields, transactionDate: today() }),
+  reset: () => set({ ...initialFields, transactionDate: deviceYmd() }),
 }));

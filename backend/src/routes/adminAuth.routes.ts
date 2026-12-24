@@ -4,10 +4,24 @@ import {
   requireAdminIdentity,
   requireAdminRecentAuth,
 } from '../middleware/auth.js';
-import { adminMfaLimiter, adminSessionLimiter } from '../middleware/rateLimiter.js';
+import {
+  adminForgotEmailLimiter,
+  adminForgotIpLimiter,
+  adminMfaLimiter,
+  adminPasswordChangedLimiter,
+  adminSessionLimiter,
+  adminSessionUidLimiter,
+} from '../middleware/rateLimiter.js';
 import { validate } from '../middleware/validate.js';
-import { adminMfaCodeSchema } from '../validation/adminAccount.schemas.js';
-import { passwordChangedHandler, sessionHandler } from '../controllers/adminAccount.controller.js';
+import {
+  adminForgotPasswordSchema,
+  adminMfaCodeSchema,
+} from '../validation/adminAccount.schemas.js';
+import {
+  forgotPasswordHandler,
+  passwordChangedHandler,
+  sessionHandler,
+} from '../controllers/adminAccount.controller.js';
 import {
   confirmEnrolmentHandler,
   startEnrolmentHandler,
@@ -22,7 +36,13 @@ const router = Router();
 // frontend calls it once right after sign-in.
 // Also reports the second-factor state ('ok' / 'verify' / 'enroll'), so it
 // runs before the MFA check.
-router.get('/session', adminSessionLimiter, requireAdminIdentity, sessionHandler);
+router.get(
+  '/session',
+  adminSessionLimiter,
+  requireAdminIdentity,
+  adminSessionUidLimiter,
+  sessionHandler
+);
 
 // Second factor (T1.4). The only other routes reachable without an MFA
 // proof: they exist to get one. Enrolment needs a fresh password entry, so a
@@ -53,10 +73,20 @@ router.post(
 // every other sign-in of this admin stops working.
 router.post(
   '/password-changed',
-  adminSessionLimiter,
   requireAdminAuth,
+  adminPasswordChangedLimiter,
   requireAdminRecentAuth,
   passwordChangedHandler
+);
+
+// "Forgot password?" on the sign-in page: the only admin route without a
+// sign-in, so it answers the same for every address.
+router.post(
+  '/forgot-password',
+  adminForgotIpLimiter,
+  validate(adminForgotPasswordSchema),
+  adminForgotEmailLimiter,
+  forgotPasswordHandler
 );
 
 export default router;

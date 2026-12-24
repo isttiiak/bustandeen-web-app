@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink, useLocation } from 'react-router';
 import {
@@ -21,7 +21,9 @@ import {
 import { BrandMark } from './BrandMark.js';
 import { useAdminStore } from '../store/useAdminStore.js';
 import { useAdminLogout } from '../hooks/useAdminAuth.js';
-import AdminReauthDialog from './admin/AdminReauthDialog.js';
+import AdminConfirm from './admin/AdminConfirm.js';
+import AdminSessionEnding from './admin/AdminSessionEnding.js';
+import { useEscapeKey } from '../hooks/useEscapeKey.js';
 import AdminPasswordDialog from './admin/AdminPasswordDialog.js';
 import { publicSiteUrl } from '../utils/siteLinks.js';
 
@@ -58,6 +60,7 @@ function ToolsMenu({ links }: { links: ToolLink[] }) {
   const [open, setOpen] = useState(false);
   const location = useLocation();
   const ref = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
   const isActive = links.some((l) => location.pathname.startsWith(l.to));
 
   useEffect(() => {
@@ -71,12 +74,26 @@ function ToolsMenu({ links }: { links: ToolLink[] }) {
 
   useEffect(() => setOpen(false), [location.pathname]);
 
+  const escape = useCallback(() => {
+    setOpen(false);
+    button.current?.focus();
+  }, []);
+  useEscapeKey(escape, open);
+
   return (
-    <div ref={ref} className="relative shrink-0">
+    <div
+      ref={ref}
+      className="relative shrink-0"
+      // Tab past the last link closes it. A click on nothing has no new focus.
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+    >
       <button
+        ref={button}
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        aria-haspopup="menu"
+        aria-controls="admin-tools"
         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-control text-sm font-medium whitespace-nowrap transition-colors ${
           isActive || open
             ? 'bg-brand-emerald/15 text-brand-emerald'
@@ -90,7 +107,10 @@ function ToolsMenu({ links }: { links: ToolLink[] }) {
         />
       </button>
       {open && (
-        <div className="absolute right-0 top-full mt-1.5 w-52 rounded-control border border-brand-border bg-brand-deep shadow-elev-3 py-1.5 z-30">
+        <div
+          id="admin-tools"
+          className="absolute right-0 top-full mt-1.5 w-52 rounded-control border border-brand-border bg-brand-deep shadow-elev-3 py-1.5 z-30"
+        >
           {links.map((l) => (
             <NavLink
               key={l.to}
@@ -148,7 +168,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     {
       to: '/admin/compose-email',
       icon: PaperAirplaneIcon,
-      label: t('adminLayout.composeEmail', 'Email Istiak'),
+      label: t('adminLayout.composeEmail', 'Compose email'),
     },
     {
       to: '/admin/references',
@@ -277,9 +297,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             )}
           </nav>
         </div>
+        <AdminSessionEnding />
       </header>
       <main>{children}</main>
-      <AdminReauthDialog />
+      <AdminConfirm />
       {passwordOpen && <AdminPasswordDialog onClose={() => setPasswordOpen(false)} />}
     </div>
   );

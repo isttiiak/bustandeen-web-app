@@ -21,8 +21,8 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
-    version: '5.210.0',
-    date: '2026-12-23',
+    version: '5.214.0',
+    date: '2026-12-24',
     text: {
       en: {
         title: 'Nafl in Ramadan, from Maghrib to Maghrib',
@@ -41,6 +41,286 @@ export const RELEASES: Release[] = [
           'তাই রমজানের পাতায় নফলের কার্ড মাগরিবে নতুন করে শুরু হয়। আগে যা চিহ্নিত করেছেন, তা সালাতের পাতায় থেকে যায়।',
         ],
         fixed: ['অফলাইনে মাগরিবের আগে ও পরে চিহ্নিত করা নফল এখন অনলাইনে ফিরলে সবই থাকে।'],
+      },
+    },
+  },
+  {
+    version: '5.212.2',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'A fast on an announced Eid is not counted',
+        fixed: [
+          'If your country announces Eid for a day you had already logged a fast on, that fast is no longer counted in your totals, make-up fasts or vows. It stays in your history until you remove it.',
+        ],
+      },
+      bn: {
+        title: 'ঘোষিত ঈদের দিনের রোজা আর গণনায় আসে না',
+        fixed: [
+          'রোজা লগ করার পর আপনার দেশে সেদিন ঈদ ঘোষণা হলে, সেই রোজা আর মোট সংখ্যা, কাজা বা মানতের হিসাবে ধরা হয় না। আপনি না মোছা পর্যন্ত সেটি ইতিহাসে থেকে যায়।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.212.1',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Fasting and calendar fixes',
+        fixed: [
+          'Today\'s intended fast is counted after Maghrib only once your latest record has loaded, so a fast you broke or removed on another device stays that way. Without a connection, tap "I completed it!".',
+          'If Eid is announced after you logged a fast for that day, you can now remove it on the Fasting page.',
+          'The Islamic calendar says "Expected" for the 30th of a month until the next month is announced.',
+        ],
+      },
+      bn: {
+        title: 'রোজা ও ক্যালেন্ডারের কিছু সংশোধন',
+        fixed: [
+          'আজকের নিয়ত করা রোজা এখন মাগরিবের পর আপনার সর্বশেষ তথ্য আসার পরই সম্পন্ন হিসেবে গণনা হয়। তাই অন্য ডিভাইসে ভাঙা বা মুছে ফেলা রোজা তেমনই থাকে। ইন্টারনেট না থাকলে নিজে সম্পন্ন হিসেবে চিহ্নিত করুন।',
+          'কোনো দিনের রোজা লগ করার পর সেদিন ঈদ ঘোষণা হলে, এখন রোজার পাতা থেকেই সেটি মুছে ফেলা যায়।',
+          'পরের মাসের ঘোষণা না আসা পর্যন্ত ইসলামি ক্যালেন্ডারে মাসের ৩০ তারিখের পাশে "সম্ভাব্য" লেখা থাকে।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.212.0',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Easier tools for the team that answers you',
+        added: [
+          'When someone on our team is writing you a reply and their session ends, the reply is no longer lost. They sign in again and carry on.',
+        ],
+        fixed: [
+          'Our team now sees a clear question before anything is deleted or published, so mistakes are less likely.',
+        ],
+      },
+      bn: {
+        title: 'যাঁরা আপনাকে উত্তর দেন, তাঁদের কাজ আরও সহজ',
+        added: [
+          'আমাদের দলের কেউ আপনাকে উত্তর লেখার সময় তাঁর সেশন শেষ হয়ে গেলে লেখাটি আর হারায় না। আবার সাইন ইন করে সেখান থেকেই লিখতে পারেন।',
+        ],
+        fixed: [
+          'কিছু মুছে ফেলা বা প্রকাশ করার আগে আমাদের দল এখন একটি পরিষ্কার প্রশ্ন দেখে, তাই ভুলের সম্ভাবনা কম।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.211.0',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'You choose whether we send you news',
+        added: [
+          'Update emails now end with a link to stop them. One tap on the page it opens is enough, without signing in.',
+          'Settings has a new Emails part with a switch for update emails. Receipts, replies and sign-in emails always reach you.',
+          'A guide to the emails we send: Emails from Bustandeen.',
+        ],
+      },
+      bn: {
+        title: 'আমাদের খবর পাবেন কি না, আপনিই ঠিক করুন',
+        added: [
+          'খবরাখবরের ইমেইলের শেষে এখন তা বন্ধ করার লিঙ্ক থাকে। যে পাতা খোলে সেখানে একবার চাপলেই হয়, সাইন ইন করতে হয় না।',
+          'সেটিংসে নতুন ইমেইল অংশে খবরাখবরের ইমেইলের একটি সুইচ আছে। রসিদ, উত্তর ও সাইন-ইনের ইমেইল সব সময়ই পাবেন।',
+          'আমাদের পাঠানো ইমেইল নিয়ে একটি গাইড: Bustandeen-এর ইমেইল।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.210.8',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Better care of your details behind the scenes',
+        added: [
+          "When someone on our team opens a person's account details, that is now recorded, so it is always clear who looked and when.",
+        ],
+        fixed: [
+          'Our own records no longer keep the full email address of a donor we write to.',
+          'Screen readers now say what an "are you sure?" question is about.',
+        ],
+      },
+      bn: {
+        title: 'আড়ালে আপনার তথ্যের আরও যত্ন',
+        added: [
+          'আমাদের দলের কেউ কারও অ্যাকাউন্টের তথ্য খুললে এখন তা লিখে রাখা হয়, তাই কে কখন দেখেছেন তা সব সময় পরিষ্কার থাকে।',
+        ],
+        fixed: [
+          'আমরা যে দাতাকে ইমেইল লিখি, তাঁর পুরো ইমেইল ঠিকানা আর আমাদের নিজস্ব রেকর্ডে রাখা হয় না।',
+          '"আপনি কি নিশ্চিত?" ধরনের প্রশ্ন কী নিয়ে, স্ক্রিন রিডার এখন তা বলে দেয়।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.210.7',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Clearer credit for checked references',
+        added: [
+          'When our team marks a reference as checked, it now always carries the name of the person or scholar who checked it.',
+        ],
+        fixed: [
+          'Our team now sees every message you send, with the longest waiting first.',
+          'A new notice at the top of the site can no longer remove the old one if it fails to save.',
+        ],
+      },
+      bn: {
+        title: 'যাচাই করা রেফারেন্সে যাচাইকারীর নাম আরও স্পষ্ট',
+        added: [
+          'আমাদের দল কোনো রেফারেন্স যাচাই করা হয়েছে বলে চিহ্নিত করলে এখন সব সময় যিনি যাচাই করেছেন, তাঁর বা সেই আলেমের নাম থাকে।',
+        ],
+        fixed: [
+          'আপনাদের পাঠানো প্রতিটি বার্তা এখন আমাদের দল দেখতে পায়, যেটি সবচেয়ে বেশি সময় অপেক্ষায় আছে সেটি আগে।',
+          'সাইটের ওপরের নতুন কোনো ঘোষণা সংরক্ষণ না হলে আগেরটি আর মুছে যায় না।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.210.6',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Home reminds you not to fast a Friday by itself',
+        fixed: [
+          'When Home suggests a Friday for your next sunnah fast, it now shows the same note as the Fasting page: join it with Thursday or Saturday.',
+        ],
+      },
+      bn: {
+        title: 'শুধু শুক্রবার রোজা রাখার বিষয়ে হোমে এখন মনে করিয়ে দেওয়া হয়',
+        fixed: [
+          'পরবর্তী সুন্নাহ রোজা হিসেবে হোম শুক্রবার দেখালে এখন রোজার পাতার মতোই লেখা থাকে: এর সাথে বৃহস্পতি বা শনিবার যোগ করুন।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.210.4',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'The calendar says "expected" until a month is announced',
+        fixed: [
+          'At the top of the Islamic calendar, a month that has not been announced in your country yet now says "Expected". Before, it said "Announced" too early. The dates are the same.',
+        ],
+      },
+      bn: {
+        title: 'ঘোষণার আগে ক্যালেন্ডারে এখন "সম্ভাব্য" লেখা থাকে',
+        fixed: [
+          'আপনার দেশে যে মাসের ঘোষণা এখনো আসেনি, ইসলামি ক্যালেন্ডারের উপরে সেটির পাশে এখন "সম্ভাব্য" লেখা থাকে। আগে সেখানেও "ঘোষিত" লেখা থাকত। তারিখ আগের মতোই আছে।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.210.3',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'The calendar joins the shared rules',
+        added: [
+          "The Islamic calendar's months, the Bengali date and the days marked on it now sit in the shared home for the website and the coming phone app, so both will show the same. Everything on the calendar is the same as before.",
+        ],
+      },
+      bn: {
+        title: 'ক্যালেন্ডারের নিয়ম এক জায়গায়',
+        added: [
+          'ইসলামি ক্যালেন্ডারের মাস, বাংলা তারিখ আর ক্যালেন্ডারে চিহ্নিত দিনগুলোর নিয়ম এখন ওয়েবসাইট ও আসন্ন মোবাইল অ্যাপের জন্য একই জায়গায় রাখা হয়েছে, তাই দুটোতেই একই দেখাবে। ক্যালেন্ডারে সবকিছু আগের মতোই আছে।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.210.2',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Behind the scenes: our team sees problems sooner',
+        fixed: [
+          'When something did not load or save in the tools our team uses, they were often not told. Now they see it at once, so your messages and requests are less likely to be missed.',
+        ],
+      },
+      bn: {
+        title: 'পর্দার আড়ালে: সমস্যা এখন আরও আগে চোখে পড়ে',
+        fixed: [
+          'আমাদের দলের কাজের পাতায় কিছু লোড বা সংরক্ষণ না হলে আগে অনেক সময় তা বোঝা যেত না। এখন সঙ্গে সঙ্গে জানা যায়, তাই আপনার বার্তা বা অনুরোধ চোখ এড়িয়ে যাওয়ার আশঙ্কা কম।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.210.1',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Behind the scenes: more reliable emails from our team',
+        fixed: [
+          'When an email from our team could not be sent, we were not always told. Now we see it at once and can send it again. An update email that stops halfway can also be finished.',
+        ],
+      },
+      bn: {
+        title: 'পর্দার আড়ালে: আমাদের দলের ইমেইল আরও নির্ভরযোগ্য',
+        fixed: [
+          'আমাদের দলের কোনো ইমেইল পাঠানো না গেলে আগে তা সবসময় জানা যেত না। এখন সঙ্গে সঙ্গে জানা যায় এবং আবার পাঠানো যায়। আপডেটের ইমেইল মাঝপথে থেমে গেলে বাকিদেরও পাঠানো যায়।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.210.0',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'My sadaqah, and a better receipt',
+        added: [
+          'If you are signed in, you can choose to keep a donation in your own sadaqah history: see where it stands, download its receipt again, or remove it. It is off unless you tick the box.',
+          'The sadaqah receipt now carries the Bustandeen logo.',
+        ],
+        fixed: [
+          'The donate form tells you which detail needs fixing, and accepts a bKash number with +880 or spaces.',
+          'Just after midnight, the donate form no longer starts with the date of the day before.',
+          'The sadaqah cards on Home now say only what their sources say. On the odd nights of late Ramadan, the card no longer says that tonight is Laylat al-Qadr, but to seek it.',
+          'The Day of Arafah page now gives its virtue from Sahih Muslim, instead of calling it the best day of the year.',
+        ],
+        removed: ['The "Show my name publicly" box. Donor names were never shown anywhere.'],
+      },
+      bn: {
+        title: 'আমার সদকা, আর আরও ভালো রসিদ',
+        added: [
+          'সাইন ইন করা থাকলে চাইলে দানটি নিজের সদকার তালিকায় রাখতে পারেন: কী অবস্থায় আছে দেখা, রসিদ আবার ডাউনলোড করা, বা সরিয়ে দেওয়া যায়। টিক না দিলে এটি বন্ধ থাকে।',
+          'সদকার রসিদে এখন Bustandeen-এর লোগো আছে।',
+        ],
+        fixed: [
+          'কোন তথ্যটি ঠিক করতে হবে, দানের ফর্ম এখন তা বলে দেয়। বিকাশ নম্বরে +880 বা ফাঁকা জায়গা থাকলেও চলে।',
+          'মধ্যরাতের ঠিক পরে দানের ফর্মে আর আগের দিনের তারিখ বসানো থাকে না।',
+          'হোমের সদকার কার্ডগুলো এখন শুধু সূত্রে যা আছে তাই বলে। রমাদানের শেষ দশকের বেজোড় রাতে কার্ডটি আর বলে না যে আজই লাইলাতুল কদর, বরং তা তালাশ করতে বলে।',
+          'আরাফাহর দিনের পাতায় এখন "বছরের সর্বশ্রেষ্ঠ দিন" না বলে সহীহ মুসলিমে বর্ণিত ফযীলতটি দেওয়া আছে।',
+        ],
+        removed: ['"আমার নাম প্রকাশ্যে দেখান" ঘরটি। দাতাদের নাম কখনোই কোথাও দেখানো হতো না।'],
+      },
+    },
+  },
+  {
+    version: '5.209.2',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Behind the scenes: a steadier team sign-in',
+        fixed: [
+          'Signing in to the tools our team uses to answer your messages and requests is now more reliable. Nothing changes for you in the app, and your data is not affected.',
+        ],
+      },
+      bn: {
+        title: 'পর্দার আড়ালে: দলের সাইন ইন আরও নির্ভরযোগ্য',
+        fixed: [
+          'আপনার বার্তা ও অনুরোধের উত্তর দিতে আমাদের দল যে টুল ব্যবহার করে, তাতে সাইন ইন করা এখন আরও নির্ভরযোগ্য। অ্যাপে আপনার জন্য কিছুই বদলায়নি, আপনার তথ্যেও কোনো প্রভাব পড়ে না।',
+        ],
       },
     },
   },

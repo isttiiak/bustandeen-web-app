@@ -1,19 +1,11 @@
 import { Request, Response, NextFunction } from 'express';
 import * as feedbackService from '../services/feedback.service.js';
 import { FeedbackStatus } from '../models/FeedbackMessage.js';
-import { logAdminAction } from '../services/adminAudit.service.js';
+import { audit } from '../utils/audit.js';
+import { handleServiceError } from '../utils/httpError.js';
 
 const paramString = (v: string | string[] | undefined): string =>
   (Array.isArray(v) ? v[0] : v) ?? '';
-
-const handleServiceError = (err: unknown, res: Response, next: NextFunction): void => {
-  const status = (err as { status?: number }).status;
-  if (status === 400 || status === 404 || status === 502) {
-    res.status(status).json({ ok: false, error: (err as Error).message });
-    return;
-  }
-  next(err);
-};
 
 export const listHandler = async (
   req: Request,
@@ -24,7 +16,8 @@ export const listHandler = async (
     const status = req.query.status as FeedbackStatus | undefined;
     const page = Math.max(1, Number(req.query.page) || 1);
     const limit = Math.min(100, Math.max(1, Number(req.query.limit) || 25));
-    const result = await feedbackService.listFeedback(status, page, limit);
+    const sort = req.query.sort === 'oldest' ? 'oldest' : 'newest';
+    const result = await feedbackService.listFeedback(status, page, limit, sort);
     res.json({ ok: true, ...result });
   } catch (err) {
     next(err);
@@ -40,13 +33,7 @@ export const replyHandler = async (
     const { body } = req.body as { body: string };
     const id = paramString(req.params.id);
     const message = await feedbackService.replyToFeedback(id, body, req.admin!.email);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'feedback.reply',
-      targetType: 'FeedbackMessage',
-      targetId: id,
-    });
+    await audit(req, 'feedback.reply', 'FeedbackMessage', id);
     res.json({ ok: true, message });
   } catch (err) {
     handleServiceError(err, res, next);
@@ -61,13 +48,7 @@ export const markRepliedExternalHandler = async (
   try {
     const id = paramString(req.params.id);
     const message = await feedbackService.markRepliedExternally(id, req.admin!.email);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'feedback.markRepliedExternal',
-      targetType: 'FeedbackMessage',
-      targetId: id,
-    });
+    await audit(req, 'feedback.markRepliedExternal', 'FeedbackMessage', id);
     res.json({ ok: true, message });
   } catch (err) {
     handleServiceError(err, res, next);
@@ -82,13 +63,7 @@ export const archiveHandler = async (
   try {
     const id = paramString(req.params.id);
     const message = await feedbackService.archiveFeedback(id);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'feedback.archive',
-      targetType: 'FeedbackMessage',
-      targetId: id,
-    });
+    await audit(req, 'feedback.archive', 'FeedbackMessage', id);
     res.json({ ok: true, message });
   } catch (err) {
     handleServiceError(err, res, next);
@@ -103,13 +78,7 @@ export const deleteHandler = async (
   try {
     const id = paramString(req.params.id);
     await feedbackService.deleteFeedback(id);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'feedback.delete',
-      targetType: 'FeedbackMessage',
-      targetId: id,
-    });
+    await audit(req, 'feedback.delete', 'FeedbackMessage', id);
     res.json({ ok: true });
   } catch (err) {
     handleServiceError(err, res, next);

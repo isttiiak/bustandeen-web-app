@@ -65,6 +65,8 @@ export interface AdminUserDetail extends AdminUserListItem {
   disabledReason?: string | null;
   reengagementEmailSentAt?: string | null;
   reengagementEmailCount: number;
+  /** Set when the person turned update and re-engagement emails off. */
+  emailOptOutAt?: string | null;
 }
 
 /** Servant-only single-user profile summary — not a full data editor. */
@@ -77,6 +79,20 @@ export function useAdminUserDetail(uid: string) {
     },
     enabled: !!uid,
   });
+}
+
+/** After an action on one account: its page, the directory and Home's numbers. */
+function useRefreshUser() {
+  const queryClient = useQueryClient();
+  return (uid: string, deleted = false) => {
+    void queryClient.invalidateQueries({
+      queryKey: ['admin', 'users', 'detail', uid],
+      // A deleted account's page is still open for a moment: do not ask for it.
+      refetchType: deleted ? 'none' : 'active',
+    });
+    void queryClient.invalidateQueries({ queryKey: ['admin', 'users', 'list'] });
+    void queryClient.invalidateQueries({ queryKey: ['admin', 'stats'] });
+  };
 }
 
 /** Draft-then-confirm, same pattern as the re-engagement email — welcome
@@ -95,13 +111,12 @@ export function useWelcomeDraft() {
 }
 
 export function useSendWelcomeEmail() {
-  const queryClient = useQueryClient();
+  const refresh = useRefreshUser();
   return useMutation({
+    meta: { showsError: true },
     mutationFn: ({ uid, subject, body }: { uid: string; subject: string; body: string }) =>
       api.post(`/api/admin/users/${uid}/welcome-send`, { subject, body }),
-    onSuccess: (_data, { uid }) => {
-      void queryClient.invalidateQueries({ queryKey: ['admin', 'users', 'detail', uid] });
-    },
+    onSuccess: (_data, { uid }) => refresh(uid),
   });
 }
 
@@ -109,6 +124,7 @@ export function useSendWelcomeEmail() {
  *  admin writes subject and body from scratch. */
 export function useSendCustomEmail() {
   return useMutation({
+    meta: { showsError: true },
     mutationFn: ({ uid, subject, body }: { uid: string; subject: string; body: string }) =>
       api.post(`/api/admin/users/${uid}/custom-email`, { subject, body }),
   });
@@ -116,8 +132,12 @@ export function useSendCustomEmail() {
 
 /** Single-UID only, explicit confirm required in the UI — no bulk variant. */
 export function useDeleteUser() {
+  const refresh = useRefreshUser();
   return useMutation({
-    mutationFn: (uid: string) => api.delete(`/api/admin/users/${uid}`),
+    meta: { success: 'Account deleted.' },
+    mutationFn: ({ uid, reason }: { uid: string; reason?: string }) =>
+      api.delete(`/api/admin/users/${uid}`, { data: { reason } }),
+    onSuccess: (_data, { uid }) => refresh(uid, true),
   });
 }
 
@@ -135,33 +155,28 @@ export function useReengagementDraft() {
 }
 
 export function useSendReengagementEmail() {
-  const queryClient = useQueryClient();
+  const refresh = useRefreshUser();
   return useMutation({
+    meta: { showsError: true },
     mutationFn: ({ uid, subject, body }: { uid: string; subject: string; body: string }) =>
       api.post(`/api/admin/users/${uid}/reengagement-send`, { subject, body }),
-    onSuccess: (_data, { uid }) => {
-      void queryClient.invalidateQueries({ queryKey: ['admin', 'users', 'detail', uid] });
-    },
+    onSuccess: (_data, { uid }) => refresh(uid),
   });
 }
 
 export function useDisableUser() {
-  const queryClient = useQueryClient();
+  const refresh = useRefreshUser();
   return useMutation({
     mutationFn: ({ uid, reason }: { uid: string; reason?: string }) =>
       api.post(`/api/admin/users/${uid}/disable`, { reason }),
-    onSuccess: (_data, { uid }) => {
-      void queryClient.invalidateQueries({ queryKey: ['admin', 'users', 'detail', uid] });
-    },
+    onSuccess: (_data, { uid }) => refresh(uid),
   });
 }
 
 export function useEnableUser() {
-  const queryClient = useQueryClient();
+  const refresh = useRefreshUser();
   return useMutation({
     mutationFn: (uid: string) => api.post(`/api/admin/users/${uid}/enable`),
-    onSuccess: (_data, uid) => {
-      void queryClient.invalidateQueries({ queryKey: ['admin', 'users', 'detail', uid] });
-    },
+    onSuccess: (_data, uid) => refresh(uid),
   });
 }
