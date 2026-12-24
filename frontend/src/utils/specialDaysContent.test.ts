@@ -18,6 +18,8 @@ import { SPECIAL_DAYS } from './islamicCalendar.js';
 // (Muslim 852, Abū Dāwūd 2449, Bukhārī 1979, 953), the Dhul Ḥijjah quote cites Tirmidhī 757,
 // and Qurbānī cites Muslim 1966 (the sacrifice) instead of 1977 (hair and nails).
 // Laylat al-Barā'ah 2026-11-30: one reference removed (its link does not mention Ibn Rajab), no other word.
+// Arafah 2026-12-24: "the best day of the year" had no source (Abū Dāwūd 1765 names the Day of
+// Sacrifice); replaced by Muslim 1348, now in its references.
 type Dict = Record<string, unknown>;
 
 const strings = (v: unknown): string[] =>
@@ -47,7 +49,7 @@ const wordsFingerprint = (v: unknown) =>
 
 const FINGERPRINTS = {
   en: {
-    arafah: '9aa794a7',
+    arafah: 'ab2cdc73',
     ashura: '45f26ec3',
     ayyam_al_bid: '39a8efaf',
     dhul_hijjah_first10: '09c6fe9f',
@@ -61,7 +63,7 @@ const FINGERPRINTS = {
     typeBadge: '5bfd8f7e',
   },
   bn: {
-    arafah: '030c931b',
+    arafah: 'c3a601d5',
     ashura: 'f5a954ee',
     ayyam_al_bid: '94c14779',
     dhul_hijjah_first10: '238d1f0f',

@@ -48,8 +48,10 @@ export const submitDonationSchema = z.object({
       amount: amountField,
       transactionDate: transactionDateField,
       message: z.string().trim().max(500).optional(),
-      showNamePublicly: z.boolean().optional().default(false),
       isAnonymous: z.boolean().optional().default(false),
+      // Signed-in donors only: link this donation to the account, so it shows in
+      // their own history. Off unless they ask; then the donation stays unlinked.
+      saveToHistory: z.boolean().optional().default(false),
     })
     // Donor name is only optional when donating anonymously — this can't be
     // expressed as a plain per-field rule since it depends on isAnonymous.

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import toast from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
 import { BTN_PRIMARY, BTN_SECONDARY } from '../../bustanStyles.js';
 import { ADMIN_INPUT_SM, BTN_SMALL } from '../adminParts.js';
@@ -17,7 +18,12 @@ export function DonorEmailAction({ email }: { email: string }) {
     if (!form) return;
     send.mutate(
       { email, subject: form.subject, body: form.body },
-      { onSuccess: () => setForm(null) }
+      {
+        onSuccess: () => {
+          setForm(null);
+          toast.success(t('adminSadaqah.emailSent', 'Email sent.'));
+        },
+      }
     );
   };
 

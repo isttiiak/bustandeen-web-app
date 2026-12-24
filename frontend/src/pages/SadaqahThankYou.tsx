@@ -1,13 +1,14 @@
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { m as motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { CheckCircleIcon } from '@heroicons/react/24/solid';
 import AnimatedBackground from '../components/AnimatedBackground.js';
 import Seo from '../components/Seo.js';
-import { BTN_PRIMARY } from '../components/bustanStyles.js';
+import { BTN_PRIMARY, BTN_SECONDARY } from '../components/bustanStyles.js';
 
 export default function SadaqahThankYou() {
   const { t } = useTranslation();
+  const history = (useLocation().state as { history?: 'saved' | 'failed' | null } | null)?.history;
 
   return (
     <AnimatedBackground variant="dark">
@@ -45,6 +46,19 @@ export default function SadaqahThankYou() {
               'May Allah accept it from you and make it a means of ongoing reward.'
             )}
           </p>
+          {history === 'failed' && (
+            <p className="text-brand-gold text-xs leading-relaxed">
+              {t(
+                'sadaqahThankYou.historyFailed',
+                'Your sadaqah was received, but it could not be added to your history because your sign-in had expired.'
+              )}
+            </p>
+          )}
+          {history === 'saved' && (
+            <Link to="/sadaqah/history" className={`${BTN_SECONDARY} w-full`}>
+              {t('sadaqahThankYou.seeHistory', 'See my sadaqah')}
+            </Link>
+          )}
           <Link to="/" className={`${BTN_PRIMARY} mt-2 w-full`}>
             {t('sadaqahThankYou.backToApp', 'Back to Bustandeen')}
           </Link>

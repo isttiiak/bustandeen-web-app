@@ -176,6 +176,20 @@ export interface SubmitDonationRequest {
   amount: number;
   transactionDate: string;
   message?: string;
-  showNamePublicly?: boolean;
   isAnonymous?: boolean;
+  /** Signed-in donors only: link it to the account, so it shows in their history. */
+  saveToHistory?: boolean;
+}
+
+/** One donation in the donor's own history. */
+export interface OwnDonation {
+  id: string;
+  receiptNo: string;
+  amount: number;
+  status: DonationStatus;
+  paymentMethod: SadaqahPaymentMethod;
+  transactionId: string;
+  transactionDate: string;
+  onBehalfOf: string | null;
+  verifiedAt: string | null;
 }

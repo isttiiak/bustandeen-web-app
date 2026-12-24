@@ -6,7 +6,7 @@ import AnimatedBackground from '../components/AnimatedBackground.js';
 import Seo from '../components/Seo.js';
 import { BTN_PRIMARY } from '../components/bustanStyles.js';
 import { useReceiptCheck } from '../hooks/useSadaqah.js';
-import { formatLocaleNumber } from '../utils/localeDate.js';
+import { formatLocaleDate, formatLocaleNumber } from '../utils/localeDate.js';
 
 /** Target of the QR code printed on every signed sadaqah receipt. */
 export default function SadaqahVerify() {
@@ -62,10 +62,12 @@ export default function SadaqahVerify() {
                       {t('sadaqahVerify.verifiedOn', 'Verified on')}
                     </dt>
                     <dd className="text-white font-bold">
-                      {new Date(data.verifiedAt).toLocaleDateString(undefined, {
+                      {/* Dhaka time, so the day is the one printed on the receipt. */}
+                      {formatLocaleDate(new Date(data.verifiedAt), {
                         day: 'numeric',
                         month: 'long',
                         year: 'numeric',
+                        timeZone: 'Asia/Dhaka',
                       })}
                     </dd>
                   </div>

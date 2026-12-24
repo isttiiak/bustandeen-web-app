@@ -4,14 +4,22 @@ import { useTranslation } from 'react-i18next';
 import { ArrowTrendingUpIcon } from '@heroicons/react/24/outline';
 import AnimatedBackground from '../components/AnimatedBackground.js';
 import Seo from '../components/Seo.js';
-import { BTN_PRIMARY, CARD, SECTION_TITLE, TILE } from '../components/bustanStyles.js';
+import {
+  BTN_PRIMARY,
+  BTN_SECONDARY,
+  CARD,
+  SECTION_TITLE,
+  TILE,
+} from '../components/bustanStyles.js';
 import { DuaHandsIcon, LeafIcon } from '../components/icons/IslamicIcons.js';
+import { useAuthStore } from '../store/useAuthStore.js';
 import { useSadaqahStats } from '../hooks/useSadaqah.js';
 import { formatLocaleNumber } from '../utils/localeDate.js';
 
 export default function Sadaqah() {
   const { t } = useTranslation();
   const { data: stats } = useSadaqahStats();
+  const signedIn = useAuthStore((s) => !!s.user);
 
   return (
     <AnimatedBackground variant="dark">
@@ -38,10 +46,17 @@ export default function Sadaqah() {
               'Bustandeen stays free for everyone. If it has helped you, you can support the community that keeps it running (server costs, qari recordings, and features still to come) as an ongoing charity, sadaqah jariyah.'
             )}
           </p>
-          <Link to="/sadaqah/donate" className={`${BTN_PRIMARY} mt-5`}>
-            <DuaHandsIcon className="w-4 h-4" aria-hidden />
-            {t('sadaqah.giveCta', 'Give Sadaqah')}
-          </Link>
+          <div className="flex flex-wrap justify-center gap-3 mt-5">
+            <Link to="/sadaqah/donate" className={BTN_PRIMARY}>
+              <DuaHandsIcon className="w-4 h-4" aria-hidden />
+              {t('sadaqah.giveCta', 'Give Sadaqah')}
+            </Link>
+            {signedIn && (
+              <Link to="/sadaqah/history" className={BTN_SECONDARY}>
+                {t('sadaqahHistory.title', 'My sadaqah')}
+              </Link>
+            )}
+          </div>
           <p className="text-white/60 text-[11px] mt-3">
             {t(
               'sadaqah.bdOnlyNote',

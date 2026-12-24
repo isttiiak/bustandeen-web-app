@@ -185,7 +185,7 @@
            <h2 class="font-display text-brand-gold font-semibold text-base">
             "It's Jumu'ah: a blessed day to give"
            <p class="text-white/70 text-xs mt-1.5 leading-relaxed">
-            "Ibn al-Qayyim taught that charity on Friday carries the same extra merit over other days that charity in Ramadan carries over other months, and charity itself never decreases wealth."
+            "Ibn al-Qayyim taught that charity on Friday, compared with the other days of the week, is like charity in Ramadan compared with the other months. The Prophet ﷺ said that charity does not decrease wealth."
            <p class="text-[11px] text-white/60 mt-2">
             "Ibn al-Qayyim (Zād al-Maʿād) on Friday's merit; "Charity does not decrease wealth" · Ṣaḥīḥ Muslim 2588"
             "·"

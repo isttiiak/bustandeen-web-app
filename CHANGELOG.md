@@ -2,7 +2,7 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
-## v5.209.3 - The admin panel says "sent" only when an email went out - 2026-12-24
+## v5.210.1 - The admin panel says "sent" only when an email went out - 2026-12-24
 
 Second part of the admin panel audit of 2026-12-24 (items B5, B6, B7 and B14).
 
@@ -17,6 +17,40 @@ Second part of the admin panel audit of 2026-12-24 (items B5, B6, B7 and B14).
 ### Tests
 
 - `adminEmailTruth.e2e.test.js`, with `support/stubMail.js` standing in for the mail server; `e2e/admin-emails.spec.ts` for the panel.
+
+## v5.210.0 - My sadaqah, the new logo on the receipt, and an audit - 2026-12-24
+
+Owner, 2026-12-24: audit the sadaqah feature, fix what is wrong, and put the current logo on the receipt. Signed-in donors may keep a history of their sadaqah, or not. The receipt stays in English.
+
+### Added
+
+- **My sadaqah** (`/sadaqah/history`, signed in): the donations a donor chose to keep, with status, receipt download and Remove from history. The choice is a box on the donate form, off by default, asked for each donation. `GET /api/sadaqah/mine`, `GET /mine/:id/receipt`, `DELETE /mine/:id`: only ever the caller's own. Removing sets `userId` to null and keeps the financial record. An expired sign-in never loses a donation: it is saved unlinked and the thank-you page says so. Earlier donations were never linked, so they do not appear. Not saved in the on-device cache, not reported to analytics; `/privacy` updated.
+- **Bayan guide**: `sadaqah-history`.
+
+### Removed
+
+- "Show my name publicly" on the donate form: no page ever showed a name. The stored field stays for old records.
+
+### Changed
+
+- **Sadaqah cards on Home**: each says only what its source says. The Laylat al-Qadr card said it was tonight and that charity is multiplied; it now says to seek it in the odd nights (Bukhari 2017, Quran 97:3). Arafah is no longer called the best day of the year (Abu Dawud 1765 names the Day of Sacrifice).
+- **Day of Arafah page**: "the best day of the year" is replaced by what Muslim 1348 says, that on no day does Allah free more servants from the Fire; the hadith is added to its references.
+
+- **Receipt PDF**: the Bustandeen mark (`brandMark.ts`, v5.155.0) replaces the old plain crescent and star. It is drawn as vectors with its own gradients (`receiptLogo.ts`); a test fails if the app's logo and the receipt's ever differ.
+
+### Fixed
+
+- **Receipt PDF**: a name in Bangla or Arabic left "Given by" with nothing after it. The receipt is in English only: that line is now left out, and the donate form asks for English letters. A letter such as "ḥ" loses only its dot. A long name wraps instead of running under the VERIFIED seal.
+- **Receipt QR link**: with more than one address in `FRONTEND_ORIGIN` the link was the whole list, so it could not open. It now uses the first https one. The receipt no longer says that visiting bustandeen.com confirms it: only the code does.
+- **Donate form**: a refusal said only "Validation failed", in English. Each field now says what it needs, in both languages. "+880", spaces and Bangla digits in the bKash number, and spaces in the Transaction ID, are accepted. Between midnight and 6:00 in Bangladesh the date started on yesterday. If the bKash number cannot load, the page says so instead of "loading..." for ever.
+- **Receipt check page**: the date follows the app's language, and is the Dhaka day printed on the receipt.
+- **Public page**: quarters are listed newest first, not in publishing order.
+- **Admin**: a thank-you email that failed to send looked sent; it is now an error (502). The draft was "not found" for a donor who typed capitals in their email, and greeted an anonymous donor as "there". An empty cost was saved as 0 BDT. One quarter's notes were carried into the next one published. A failed action showed nothing. Deleting the last row of the last page left an empty table. Reopening a donation whose Transaction ID was submitted again now says why it cannot.
+- **Contributors count** (`/api/sadaqah/stats`): counted deleted donations, and one person twice if they typed their email in different cases. A user's own data export also misses no donation for that reason any more.
+
+### Tests
+
+- `receiptPdf.unit.test.js`, `sadaqahAudit.e2e.test.js`, `sadaqahHistory.e2e.test.js`, `sadaqahForm.test.ts`. No stored donation is changed.
 
 ## v5.209.2 - Signing in to the admin panel works every time - 2026-12-24
 
