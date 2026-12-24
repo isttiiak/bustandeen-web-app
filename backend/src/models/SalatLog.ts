@@ -61,11 +61,21 @@ export interface IPrayerEntry {
   credit?: DhikrCredit;
 }
 
+/** The nafl of one Hijri day (Maghrib to Maghrib) on a row: the row's date or the next one. */
+export interface INaflDayPart {
+  day: string;
+  types: NaflType[];
+  rakat: number;
+  completedAt?: Date;
+}
+
+/** The total of the prayer date. `byDay` is the part whose Hijri day is known (utils/naflDays.ts). */
 export interface INaflEntry {
   completed: boolean;
   types: NaflType[];
   rakat: number;
   completedAt?: Date;
+  byDay?: INaflDayPart[];
 }
 
 /** Tahajjud of the night BEFORE this row's date (the night is named after the daylight
@@ -114,12 +124,23 @@ const prayerEntrySchema = new Schema<IPrayerEntry>(
   { _id: false }
 );
 
+const naflDaySchema = new Schema<INaflDayPart>(
+  {
+    day: { type: String, required: true, match: /^\d{4}-\d{2}-\d{2}$/ },
+    types: [{ type: String, enum: NAFL_TYPE_IDS }],
+    rakat: { type: Number, required: true, min: 0, max: 400 },
+    completedAt: { type: Date },
+  },
+  { _id: false }
+);
+
 const naflEntrySchema = new Schema<INaflEntry>(
   {
     completed: { type: Boolean, default: false },
     types: [{ type: String, enum: NAFL_TYPE_IDS }],
     rakat: { type: Number, default: 2, min: 2 },
     completedAt: { type: Date },
+    byDay: { type: [naflDaySchema], default: undefined },
   },
   { _id: false }
 );

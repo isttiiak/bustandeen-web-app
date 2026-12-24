@@ -1081,6 +1081,8 @@ export function getDemoResponse(
       ],
     };
   if (/\/api\/salat\/debt(\?|$)/.test(url)) return demoDebtNow();
+  if (url.includes('/api/salat/nafl/days'))
+    return { ok: true, days: [{ day: queryParam(url, 'from'), ...buildSalatLog().log.nafl }] };
   if (url.includes('/api/salat')) return buildSalatLog();
   if (url.includes('/api/fasting/summary')) return buildFastingSummary();
   if (url.includes('/api/fasting')) {

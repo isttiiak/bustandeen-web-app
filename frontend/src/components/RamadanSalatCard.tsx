@@ -6,11 +6,11 @@ import { useQueryClient } from '@tanstack/react-query';
 import {
   useSalatLog,
   useUpdatePrayer,
-  useUpdateNafl,
   type PrayerId,
   type PrayerStatus,
   type NaflType,
 } from '../hooks/useSalatLog.js';
+import { useNaflDay, useUpdateNaflDay } from '../hooks/useNafl.js';
 import { translateSalatName, getTrackingDay } from '@bustandeen/core';
 import { useZikrStore } from '../store/useZikrStore.js';
 import {
@@ -45,7 +45,8 @@ import { MIN_RAKAT, naflChoices, suggestedRakat } from './salat/salatParts.js';
  * /ramadan to mark Fajr and losing your scroll position is exactly the friction
  * Ramadan should not have. This is a COMPACT view over the very same hooks and
  * the same server rows as /salat — not a copy of the data — so anything logged
- * here shows up there and vice versa, including the tasbīḥ → dhikr wiring.
+ * here shows up there and vice versa, including the tasbīḥ → dhikr wiring. Nafl
+ * alone is counted from Maghrib to Maghrib (`naflDay`), as Ramadan's days are.
  *
  * Deliberately NOT included (they belong on the full page): per-prayer location
  * tags, the date navigator, past-day editing, and the post-salat Qurʾān links.
@@ -69,6 +70,7 @@ const chip = (on: boolean, onCls: string) =>
 
 export default function RamadanSalatCard({
   date,
+  naflDay,
   excused,
   excusedIds = NO_PRAYERS,
   tarawih,
@@ -77,6 +79,8 @@ export default function RamadanSalatCard({
   canSave = () => true,
 }: {
   date: string;
+  /** The Hijri day of this moment: after Maghrib, tomorrow's fast. */
+  naflDay: string;
   excused: boolean;
   /** Rayhanah starts or ends that day: the prayers it excuses. The others stay open to log. */
   excusedIds?: PrayerId[];
@@ -95,7 +99,8 @@ export default function RamadanSalatCard({
   const { data: log } = useSalatLog(date);
   const discreet = useDiscreet();
   const updatePrayer = useUpdatePrayer();
-  const updateNafl = useUpdateNafl();
+  const updateNafl = useUpdateNaflDay();
+  const { data: naflOfDay } = useNaflDay(naflDay);
   const queryClient = useQueryClient();
   const addCounts = useZikrStore((s) => s.addCounts);
   const flushZikr = useZikrStore((s) => s.flush);
@@ -103,7 +108,8 @@ export default function RamadanSalatCard({
   const [openPrayer, setOpenPrayer] = useState<PrayerId | null>(null);
   const [naflOpen, setNaflOpen] = useState(false);
 
-  const nafl = log?.nafl ?? { completed: false, types: [] as NaflType[], rakat: MIN_RAKAT };
+  const nafl = naflOfDay ?? { completed: false, types: [] as NaflType[], rakat: MIN_RAKAT };
+  const naflTap = { date, day: naflDay, completed: nafl.completed };
 
   const doneCount = useMemo(
     () =>
@@ -201,7 +207,7 @@ export default function RamadanSalatCard({
     if (!canSave()) return;
     const completed = !nafl.completed;
     const types = completed ? (nafl.types ?? []) : [];
-    updateNafl.mutate({ completed, types, rakat: suggestedRakat(types), date });
+    updateNafl.mutate({ ...naflTap, completed, types, rakat: suggestedRakat(types) });
     setNaflOpen(completed);
   };
 
@@ -209,18 +215,13 @@ export default function RamadanSalatCard({
     if (!canSave()) return;
     const cur = nafl.types ?? [];
     const next = cur.includes(t) ? cur.filter((x) => x !== t) : [...cur, t];
-    updateNafl.mutate({
-      completed: nafl.completed,
-      types: next,
-      rakat: suggestedRakat(next),
-      date,
-    });
+    updateNafl.mutate({ ...naflTap, types: next, rakat: suggestedRakat(next) });
   };
 
   const stepRakat = (delta: number) => {
     if (!canSave()) return;
     const next = Math.max(MIN_RAKAT, (nafl.rakat ?? suggestedRakat(nafl.types ?? [])) + delta * 2);
-    updateNafl.mutate({ completed: nafl.completed, types: nafl.types ?? [], rakat: next, date });
+    updateNafl.mutate({ ...naflTap, types: nafl.types ?? [], rakat: next });
   };
 
   return (
