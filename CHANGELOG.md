@@ -2,6 +2,14 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.210.5 - Fasting: safer counting, removal on Eid, and an expected 30th - 2026-12-24
+
+### Fixed
+
+- **Today's intended fast is counted only from a log the server gave after Maghrib.** The Fasting page counted whatever copy it had: one read before Maghrib could miss that the fast was broken or removed on another device, and the save wrote over that. An older copy is now read again first; offline nothing is counted and "I completed it!" is there. A tap, and the roll-back of a save that failed, no longer pass for a fresh read, and nothing is counted while an offline change to the day is waiting. Never on a ḥarām day.
+- **A fast on a day that turned out to be ḥarām can be removed on the Fasting page.** When Eid was announced after the fast was logged, the page showed only the ruling. It now has "Remove this fast log" under it (`FastingHaramDay.tsx`).
+- **The calendar says "Expected" for a 30th that no announcement has fixed.** Until the next month is announced, an announced month may still end on the 29th. Core 0.15.0 adds `CalendarDay.certain` for it. The dates do not change.
+
 ## v5.210.4 - The calendar says "expected" until a month is announced - 2026-12-24
 
 ### Fixed

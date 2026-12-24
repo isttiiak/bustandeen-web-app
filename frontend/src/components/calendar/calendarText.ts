@@ -31,6 +31,10 @@ export const HIJRI_MONTHS_AR = [
 
 export const hijriMonthName = (t: TFunction, month: number) => t(`hijriMonths.${month - 1}`);
 
+/** The day is inside an announced month. */
+export const inAnnouncedMonth = (d: CalendarDay): boolean =>
+  d.record?.hijriYear === d.hijri.year && d.record.hijriMonth === d.hijri.month;
+
 /** "3 Jumādā al-Ūlā 1448 AH" in the app language. */
 export const hijriLabel = (t: TFunction, h: HijriYmd, lang: Lang) =>
   `${num(h.day, lang)} ${hijriMonthName(t, h.month)} ${num(h.year, lang)} ${t('hijriMonths.ah')}`;

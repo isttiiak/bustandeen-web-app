@@ -4891,6 +4891,7 @@
     "nightNote": "The night begins at Maghrib on {{eve}}.",
     "srcRecord": "{{month}} began on {{date}} in {{country}}, as announced.",
     "srcForecast": "{{month}} is expected: Umm al-Qura, shifted like {{country}}'s last announcement. It can change when the announcement comes.",
+    "srcThirtieth": "This day is expected: {{month}} may also end on the 29th. It can change when the next month is announced.",
     "srcNone": "Umm al-Qura calendar. No announcement entered for your country.",
     "srcManual": "Umm al-Qura with your own adjustment.",
     "holidaySource": "From the government's holiday list.",

@@ -32,6 +32,7 @@ import {
   gregShort,
   hijriLabel,
   hijriMonthName,
+  inAnnouncedMonth,
   monthSpan,
   monthTitle,
   num,
@@ -216,9 +217,9 @@ export default function IslamicCalendar() {
       ? t('calendar.heroManual')
       : nowDay.hijriSource === 'none'
         ? t('calendar.heroUq')
-        : // Announced only for the announced month itself; a later one is expected.
-          nowDay.record?.hijriYear === nowDay.hijri.year &&
-            nowDay.record.hijriMonth === nowDay.hijri.month
+        : // Announced only for the announced month itself; a later one is expected, and so is
+          // its 30th until the next month is announced.
+          nowDay.certain && inAnnouncedMonth(nowDay)
           ? t('calendar.heroAnnounced', { country: countryLabel })
           : t('calendar.heroExpected', { country: countryLabel });
 
