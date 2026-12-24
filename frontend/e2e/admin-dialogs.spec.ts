@@ -148,6 +148,7 @@ test('the menu and the password dialog close on Escape and give the focus back',
   await expect(home).toHaveCount(0);
   await expect(menu).toBeFocused();
   await menu.press('Enter');
+  await page.getByRole('link', { name: 'My account' }).press('Enter');
 
   const password = page.getByRole('button', { name: 'Change password' });
   await password.press('Enter');

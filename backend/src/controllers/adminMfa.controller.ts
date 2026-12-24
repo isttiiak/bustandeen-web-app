@@ -109,3 +109,34 @@ export const resetHandler = async (
     handleServiceError(err, res, next);
   }
 };
+
+/** New backup codes for the signed-in admin; shown once. */
+export const renewBackupCodesHandler = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const { code } = req.body as { code: string };
+    const backupCodes = await adminMfaService.renewBackupCodes(req.admin!.uid, code);
+    await audit(req, 'account.mfaBackupCodesRenewed', 'AdminAccount', req.admin!.email);
+    res.json({ ok: true, backupCodes });
+  } catch (err) {
+    handleServiceError(err, res, next);
+  }
+};
+
+export const removeOwnHandler = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const { code } = req.body as { code: string };
+    await adminMfaService.removeOwnMfa(req.admin!.uid, code);
+    await audit(req, 'account.mfaRemoved', 'AdminAccount', req.admin!.email);
+    res.json({ ok: true });
+  } catch (err) {
+    handleServiceError(err, res, next);
+  }
+};

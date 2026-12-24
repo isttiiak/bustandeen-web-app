@@ -3,7 +3,7 @@ import {
   ArrowRightOnRectangleIcon,
   ArrowTopRightOnSquareIcon,
   HomeIcon,
-  KeyIcon,
+  UserCircleIcon,
 } from '@heroicons/react/24/outline';
 import { useAdminLogout } from '../../hooks/useAdminAuth.js';
 import { useAdminQueue } from '../../hooks/useAdminStats.js';
@@ -19,8 +19,8 @@ const itemClass = ({ isActive }: { isActive: boolean }) =>
 
 /** Every page this admin can open, then who is signed in and how to leave.
  *  The sidebar on a wide screen, the open menu on a phone. */
-export default function AdminMenu({ onChangePassword }: { onChangePassword: () => void }) {
-  const { email, role, ansarDomain } = useAdminStore();
+export default function AdminMenu() {
+  const { email, displayName, role, ansarDomain } = useAdminStore();
   const logout = useAdminLogout();
   const counts = useAdminQueue().data?.counts;
   const isServant = role === 'servant';
@@ -57,6 +57,7 @@ export default function AdminMenu({ onChangePassword }: { onChangePassword: () =
       </nav>
       <section className="mt-auto pt-4" aria-label="Your account">
         <div className="border-t border-brand-border px-3 pt-3 pb-1 text-xs text-white/85">
+          {displayName && <p className="break-words font-bold text-white">{displayName}</p>}
           <p className="break-all">{email}</p>
           <p className={`font-bold ${isServant ? 'text-brand-gold' : 'text-brand-emerald'}`}>
             {isServant ? 'Servant' : `Ansar, ${ansarDomain ?? 'no area yet'}`}
@@ -66,10 +67,10 @@ export default function AdminMenu({ onChangePassword }: { onChangePassword: () =
           <ArrowTopRightOnSquareIcon className="w-[18px] h-[18px] shrink-0" aria-hidden="true" />
           Public site
         </a>
-        <button type="button" onClick={onChangePassword} className={`${ITEM} ${IDLE}`}>
-          <KeyIcon className="w-[18px] h-[18px] shrink-0" aria-hidden="true" />
-          Change password
-        </button>
+        <NavLink to="/admin/account" className={itemClass}>
+          <UserCircleIcon className="w-[18px] h-[18px] shrink-0" aria-hidden="true" />
+          My account
+        </NavLink>
         <button type="button" onClick={() => logout.mutate()} className={`${ITEM} ${IDLE}`}>
           <ArrowRightOnRectangleIcon className="w-[18px] h-[18px] shrink-0" aria-hidden="true" />
           Log out

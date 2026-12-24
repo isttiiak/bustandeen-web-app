@@ -107,38 +107,6 @@ test('a wide screen has the sidebar, every page in it, and a way past it', async
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1280);
 });
 
-test('an admin chooses which emails they get (N2)', async ({ page }) => {
-  let choices = { digest: true, newDonation: false, opsAlerts: true };
-  let fail = false;
-  const sent: string[] = [];
-  await mockAdmin(page, {
-    api: (path, method) => {
-      if (!path.endsWith('/auth/email-choices')) return adminRead(path);
-      if (method === 'PATCH') {
-        sent.push(path);
-        if (fail) return [400, { ok: false, error: 'Not possible now' }];
-        choices = { ...choices, newDonation: true };
-      }
-      return [200, { ok: true, choices }];
-    },
-  });
-  await openPanel(page);
-  const card = page.getByRole('region', { name: 'Emails to me' });
-  await expect(card.getByRole('checkbox')).toHaveCount(3);
-  const donation = card.getByRole('checkbox', { name: /Every new donation/ });
-  await expect(donation).not.toBeChecked();
-  await donation.click();
-  await expect(donation).toBeChecked();
-  await expect(page.getByText('Saved.')).toBeVisible();
-  // One that could not be saved goes back to what it was.
-  fail = true;
-  const digest = card.getByRole('checkbox', { name: /What waits for me/ });
-  await digest.click();
-  await expect(page.getByText('Not possible now')).toBeVisible();
-  await expect(digest).toBeChecked();
-  expect(sent).toHaveLength(2);
-});
-
 test('Home asks for the moon announcement when it is due (N14)', async ({ page }) => {
   const moon = { hijriYear: 1448, hijriMonth: 9, monthName: 'Ramadan' };
   await mockAdmin(page, {

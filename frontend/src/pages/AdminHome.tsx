@@ -19,7 +19,6 @@ import {
   type AdminOverviewStats,
   type AdminQueueKind,
 } from '../hooks/useAdminStats.js';
-import { EmailChoices } from '../components/admin/EmailChoices.js';
 import DailyActivityPanel from '../components/admin/DailyActivityPanel.js';
 import { cameBackPercent, weekLabel } from '../utils/adminActivity.js';
 import { auditActionLabel } from '../utils/adminAuditLabels.js';
@@ -317,7 +316,6 @@ export default function AdminHome() {
       )}
       {isServant && <QueryState query={dailyQuery} what="the daily activity" />}
       {isServant && daily?.days?.length ? <DailyActivityPanel series={daily} /> : null}
-      <EmailChoices />
     </div>
   );
 }

@@ -2,6 +2,30 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.218.0 - Admins have an account page, and an Ansar is invited by a link - 2026-12-25
+
+Twelfth part of the admin panel audit of 2026-12-24 (items N6, N15).
+
+### Added
+
+- **My account** (N6, `/admin/account`), for every admin, from the menu: name, password, authenticator, sign-ins of the last 90 days (up to 20) and the email choices, which moved here from Home. `GET` and `PATCH /api/admin/auth/account`.
+- **New backup codes** and **removing your own authenticator** (for a new phone). Both need a recent password and a current code. `POST /api/admin/auth/mfa/backup-codes` and `/mfa/remove`.
+- **Sign out everywhere** ends every sign-in to the panel, this one too. A sign-in to the app itself stays. `POST /api/admin/auth/sign-out-everywhere`.
+- **Invite an Ansar by a link** (N15). It works once, for 48 hours, and can be sent again or cancelled. The invited person chooses their own password; someone with a verified Bustandeen account keeps theirs. If the email does not go out, the Servant gets the link to pass on. Only a hash of the link is stored (`AdminInvite`).
+- **The Servant can edit any admin's name.** The menu shows your own.
+
+### Removed
+
+- `POST /api/admin/accounts` and its form, where the Servant made up a temporary password.
+
+### Fixed
+
+- The admin sign-in page had no main landmark for screen readers.
+
+### Tests
+
+- `adminInvite.e2e.test.js`, `adminOwnAccount.e2e.test.js`, `e2e/admin-account.spec.ts`.
+
 ## v5.217.0 - The admin panel writes to its admins when something waits or breaks - 2026-12-25
 
 Eleventh part of the admin panel audit of 2026-12-24 (items N2, N7, N13, N14).

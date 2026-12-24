@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { adminRead } from './adminData.js';
-import { mockAdmin, openMenu, servant, signIn } from './adminMock.js';
+import { mockAdmin, openMenu, openPanel, servant, signIn } from './adminMock.js';
 
 // Admin audit 2026-12-24, PR 1: signing in to the panel, with Firebase and the
 // API answered by e2e/adminMock.ts.
@@ -121,11 +121,10 @@ test('a changed password is reported as changed when only the last step fails', 
         ? down
           ? [503, { ok: false, error: 'admin_unavailable' }]
           : [200, { ok: true }]
-        : undefined,
+        : adminRead(path),
   });
-  await page.goto('/admin');
-  await signIn(page);
-  await openMenu(page);
+  await openPanel(page);
+  await page.goto('/admin/account');
   await page.getByRole('button', { name: 'Change password' }).click();
   const dialog = page.getByRole('dialog');
   await dialog.getByLabel('Current password').fill('mock-only-value');

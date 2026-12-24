@@ -162,6 +162,26 @@ export const resetMfa = async (accountId: string): Promise<IAdminAccount> => {
   return account;
 };
 
+/**
+ * An admin's own new set of backup codes; the old ones stop working. A code
+ * is needed as well as the password, or a stolen password alone could make
+ * itself a second factor.
+ */
+export const renewBackupCodes = async (uid: string, code: string): Promise<string[]> => {
+  await verifyCode(uid, code);
+  const account = await findActive(uid);
+  const backupCodes = generateBackupCodes();
+  account.backupCodeHashes = backupCodes.map(hashBackupCode);
+  await account.save();
+  return backupCodes;
+};
+
+/** An admin's own authenticator, for a new phone; a code proves they have it. */
+export const removeOwnMfa = async (uid: string, code: string): Promise<void> => {
+  await verifyCode(uid, code);
+  await resetMfa(String((await findActive(uid))._id));
+};
+
 /** A fresh proof for the caller (after a password change ends older sessions). */
 export const reissueProof = async (uid: string, nowMs: number = Date.now()): Promise<string> => {
   const account = await findActive(uid);

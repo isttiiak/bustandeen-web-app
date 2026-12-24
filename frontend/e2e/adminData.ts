@@ -211,6 +211,39 @@ const READS: [RegExp, object][] = [
   [/\/feedback$/, { messages: [1, 2, 3].map(message), total: 3, page: 1, limit: 50 }],
   [/\/mfa-policy$/, { mfaRequired: false, updatedBy: null, updatedAt: null }],
   [
+    /\/auth\/account$/,
+    {
+      account: {
+        displayName: 'Istiak',
+        createdAt: d,
+        mfaEnabled: true,
+        backupCodesLeft: 2,
+        signIns: [
+          { at: hoursAgo(1), browser: 'Chrome', system: 'macOS' },
+          { at: hoursAgo(50), browser: 'Safari', system: 'iOS' },
+        ],
+      },
+    },
+  ],
+  [/\/auth\/email-choices$/, { choices: { digest: true, newDonation: false, opsAlerts: true } }],
+  [
+    /\/accounts\/invites$/,
+    {
+      invites: [
+        {
+          id: 'i1',
+          email: 'invited@example.test',
+          displayName: 'Bilal',
+          ansarDomain: 'sadaqah',
+          createdBy: 'servant@example.test',
+          createdAt: hoursAgo(60),
+          expiresAt: hoursAgo(12),
+          expired: true,
+        },
+      ],
+    },
+  ],
+  [
     /\/accounts$/,
     {
       accounts: [
@@ -313,6 +346,7 @@ export const SCREENS: [path: string, loaded: string | RegExp][] = [
   ['/admin/zikr-requests', 'Request 1'],
   ['/admin/feedback', /Writer 1/],
   ['/admin/accounts', 'ansar@example.test'],
+  ['/admin/account', 'Chrome on macOS'],
   ['/admin/audit-log', 'owner@example.test'],
   ['/admin/ops-health', 'Firebase Admin'],
   ['/admin/broadcast', 'Hello'],

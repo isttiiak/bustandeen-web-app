@@ -7,6 +7,7 @@ import {
 import {
   adminForgotEmailLimiter,
   adminForgotIpLimiter,
+  adminInviteLimiter,
   adminMfaLimiter,
   adminPasswordChangedLimiter,
   adminSessionLimiter,
@@ -15,18 +16,27 @@ import {
 import { validate } from '../middleware/validate.js';
 import {
   adminEmailChoicesSchema,
+  acceptInviteSchema,
   adminForgotPasswordSchema,
   adminMfaCodeSchema,
+  openInviteSchema,
+  renameSelfSchema,
 } from '../validation/adminAccount.schemas.js';
 import {
   emailChoicesHandler,
   forgotPasswordHandler,
+  ownAccountHandler,
   passwordChangedHandler,
+  renameSelfHandler,
   sessionHandler,
   setEmailChoicesHandler,
+  signOutEverywhereHandler,
 } from '../controllers/adminAccount.controller.js';
+import { acceptHandler, openHandler } from '../controllers/adminInvite.controller.js';
 import {
   confirmEnrolmentHandler,
+  removeOwnHandler,
+  renewBackupCodesHandler,
   startEnrolmentHandler,
   verifyHandler,
 } from '../controllers/adminMfa.controller.js';
@@ -72,6 +82,28 @@ router.post(
   verifyHandler
 );
 
+// "My account" (N6): new backup codes and a new phone need a fresh password and
+// a code. requireAdminAuth, so they never work before the second factor.
+router.post(
+  '/mfa/backup-codes',
+  requireAdminAuth,
+  adminMfaLimiter,
+  requireAdminRecentAuth,
+  validate(adminMfaCodeSchema),
+  renewBackupCodesHandler
+);
+router.post(
+  '/mfa/remove',
+  requireAdminAuth,
+  adminMfaLimiter,
+  requireAdminRecentAuth,
+  validate(adminMfaCodeSchema),
+  removeOwnHandler
+);
+router.get('/account', requireAdminAuth, ownAccountHandler);
+router.patch('/account', requireAdminAuth, validate(renameSelfSchema), renameSelfHandler);
+router.post('/sign-out-everywhere', requireAdminAuth, signOutEverywhereHandler);
+
 // After a password change in the panel (which needs a fresh sign-in anyway):
 // every other sign-in of this admin stops working.
 router.post(
@@ -91,8 +123,12 @@ router.patch(
   setEmailChoicesHandler
 );
 
-// "Forgot password?" on the sign-in page: the only admin route without a
-// sign-in, so it answers the same for every address.
+// An invited Ansar has no sign-in yet: the token from their email opens these.
+router.post('/invite/open', adminInviteLimiter, validate(openInviteSchema), openHandler);
+router.post('/invite/accept', adminInviteLimiter, validate(acceptInviteSchema), acceptHandler);
+
+// "Forgot password?" on the sign-in page: anyone can ask, so it answers the
+// same for every address.
 router.post(
   '/forgot-password',
   adminForgotIpLimiter,

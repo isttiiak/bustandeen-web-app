@@ -303,6 +303,16 @@ export const adminMfaLimiter = makeUidLimit(
   'adminMfa'
 );
 
+/** The invitation page (public): 30 per hour per IP. The token cannot be
+ *  guessed; this only keeps a flood off the database and Firebase. */
+export const adminInviteLimiter = makeLimit(
+  60 * 60 * 1000,
+  30,
+  { ok: false, error: 'Too many tries. Please wait an hour and open the link again.' },
+  'adminInvite',
+  'shared'
+);
+
 /** "Send a test to me": 20 per hour per admin. Each one is a real email. */
 export const adminTestEmailLimiter = makeUidLimit(
   60 * 60 * 1000,

@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.218.0',
+    date: '2026-12-25',
+    text: {
+      en: {
+        title: 'Safer accounts for the team that helps you',
+        added: [
+          'The people who answer your messages and check donations now choose their own password from the start, and can sign out of every device at once.',
+        ],
+      },
+      bn: {
+        title: 'যাঁরা আপনাকে সাহায্য করেন, তাঁদের অ্যাকাউন্ট এখন আরও নিরাপদ',
+        added: [
+          'যাঁরা আপনার বার্তার উত্তর দেন ও দান যাচাই করেন, তাঁরা এখন শুরু থেকেই নিজের পাসওয়ার্ড নিজে ঠিক করেন, আর একবারেই সব ডিভাইস থেকে সাইন আউট করতে পারেন।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.217.0',
     date: '2026-12-25',
     text: {
