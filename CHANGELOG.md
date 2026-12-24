@@ -23,6 +23,22 @@ Eighth part of the admin panel audit of 2026-12-24 (items E3, E4, E6, E7, E8, N1
 
 - `adminQueue.e2e.test.js`, `adminNav.test.ts`, `adminWaiting.test.ts`, `e2e/admin-home.spec.ts`.
 
+## v5.212.2 - A fast on an announced Eid counts towards nothing - 2026-12-24
+
+### Changed
+
+- A fast logged on a day that the country then announced as Eid or Tashrīq is left out of every number on the fasting summary and the analytics charts: totals, qaḍāʾ, kaffārah, vows, and the Monday and Thursday streak, which steps over the day. An intention there is no longer completed by itself. The log is kept and shown until the person removes it.
+- The website sends the announced days with the summary (`haram`, optional; core 0.16.0 `announcedHaramDays`). Older apps do not send it and count as before. Only a country's announcements count, never a forecast or the person's own date adjustment.
+- A kaffārah run treats such a day as it always treated an Eid with nothing logged. No rule about that was added.
+
+## v5.212.1 - Fasting: safer counting, removal on Eid, and an expected 30th - 2026-12-24
+
+### Fixed
+
+- **Today's intended fast is counted only from a log the server gave after Maghrib.** The Fasting page counted whatever copy it had: one read before Maghrib could miss that the fast was broken or removed on another device, and the save wrote over that. An older copy is now read again first; offline nothing is counted and "I completed it!" is there. A tap, and the roll-back of a save that failed, no longer pass for a fresh read, and nothing is counted while an offline change to the day is waiting. Never on a ḥarām day.
+- **A fast on a day that turned out to be ḥarām can be removed on the Fasting page.** When Eid was announced after the fast was logged, the page showed only the ruling. It now has "Remove this fast log" under it (`FastingHaramDay.tsx`).
+- **The calendar says "Expected" for a 30th that no announcement has fixed.** Until the next month is announced, an announced month may still end on the 29th. Core 0.15.0 adds `CalendarDay.certain` for it. The dates do not change.
+
 ## v5.212.0 - The admin panel keeps your work and works by keyboard - 2026-12-24
 
 Seventh part of the admin panel audit of 2026-12-24 (items E1, E2, E5, E9).

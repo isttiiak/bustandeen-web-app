@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { fastingDay, haramFast, ramadanWindow } from '../src/fasting.js';
+import { announcedHaramDays, fastingDay, haramFast, ramadanWindow } from '../src/fasting.js';
 import { specialDayIds } from '../src/specialDays.js';
 import { resolveHijriDay, type MoonSightingRecord } from '../src/hijriOffset.js';
 
@@ -166,5 +166,47 @@ describe('the fasting day: exact cases', () => {
     // Announced: 10 Mar is the 30th fast.
     expect(at([late, shawwal], '2027-03-10')).toEqual({ year: 1448, month: 9, day: 30 });
     expect(fastingDay(at([late, shawwal], '2027-03-10'), 3).level).toBe('ramadan');
+  });
+});
+
+describe('announcedHaramDays', () => {
+  const rec = (hijriMonth: number, startDate: string, country = 'BD'): MoonSightingRecord => ({
+    id: `${country}-${hijriMonth}`,
+    country,
+    hijriYear: 1448,
+    hijriMonth,
+    startDate,
+    effectiveFrom: startDate,
+    offset: -1,
+    note: 'fixture',
+  });
+  const auto = (...records: MoonSightingRecord[]) => ({
+    manual: false,
+    userOffset: 0,
+    country: 'BD',
+    records,
+  });
+  const RAMADAN = rec(9, '2027-02-09');
+  const EID = rec(10, '2027-03-11');
+
+  it('is empty until Shawwal is announced, then holds its first day only', () => {
+    expect(announcedHaramDays(auto(RAMADAN))).toEqual([]); // 10 March is a forecast Eid
+    expect(announcedHaramDays(auto(RAMADAN, EID))).toEqual(['2027-03-11']); // 10 March is the 30th fast
+  });
+
+  it('holds 10 to 13 Dhul Hijjah of an announced Dhul Hijjah', () => {
+    expect(announcedHaramDays(auto(rec(12, '2027-05-08')))).toEqual([
+      '2027-05-17',
+      '2027-05-18',
+      '2027-05-19',
+      '2027-05-20',
+    ]);
+  });
+
+  it("ignores another country's announcement, a wrong record and the person's own offset", () => {
+    expect(announcedHaramDays(auto(rec(10, '2027-03-10', 'SA')))).toEqual([]);
+    expect(announcedHaramDays(auto(rec(10, '2027-04-11')))).toEqual([]);
+    expect(announcedHaramDays({ ...auto(EID), manual: true })).toEqual([]);
+    expect(announcedHaramDays({ ...auto(EID), country: null })).toEqual([]);
   });
 });

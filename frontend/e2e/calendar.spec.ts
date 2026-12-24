@@ -72,6 +72,18 @@ test('a month not announced yet says expected, not announced', async ({ page }) 
   await expect(page.getByTestId('calendar-source')).toHaveText(/Expected in Bangladesh/);
 });
 
+test("an announced month's 30th says expected until the next month is announced", async ({
+  page,
+}) => {
+  await openCalendar(page, '2026-11-11T10:00:00+06:00');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('30 Jumādā al-Ūlā 1448 AH');
+  await expect(page.getByTestId('calendar-source')).toHaveText(/Expected in Bangladesh/);
+  await expect(page.getByTestId('calendar-day')).toContainText('may also end on the 29th');
+  // Its 29th is inside the announced month
+  await cell(page, '2026-11-10').click();
+  await expect(page.getByTestId('calendar-day')).toContainText('as announced');
+});
+
 test('a holiday shows in the strip, in red, and in the lists', async ({ page }) => {
   await openCalendar(page, '2026-10-21T10:00:00+06:00');
   await expect(page.getByTestId('calendar-today-events')).toContainText(

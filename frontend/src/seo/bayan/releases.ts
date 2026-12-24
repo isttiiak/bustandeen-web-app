@@ -39,6 +39,46 @@ export const RELEASES: Release[] = [
     },
   },
   {
+    version: '5.212.2',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'A fast on an announced Eid is not counted',
+        fixed: [
+          'If your country announces Eid for a day you had already logged a fast on, that fast is no longer counted in your totals, make-up fasts or vows. It stays in your history until you remove it.',
+        ],
+      },
+      bn: {
+        title: 'ঘোষিত ঈদের দিনের রোজা আর গণনায় আসে না',
+        fixed: [
+          'রোজা লগ করার পর আপনার দেশে সেদিন ঈদ ঘোষণা হলে, সেই রোজা আর মোট সংখ্যা, কাজা বা মানতের হিসাবে ধরা হয় না। আপনি না মোছা পর্যন্ত সেটি ইতিহাসে থেকে যায়।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.212.1',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Fasting and calendar fixes',
+        fixed: [
+          'Today\'s intended fast is counted after Maghrib only once your latest record has loaded, so a fast you broke or removed on another device stays that way. Without a connection, tap "I completed it!".',
+          'If Eid is announced after you logged a fast for that day, you can now remove it on the Fasting page.',
+          'The Islamic calendar says "Expected" for the 30th of a month until the next month is announced.',
+        ],
+      },
+      bn: {
+        title: 'রোজা ও ক্যালেন্ডারের কিছু সংশোধন',
+        fixed: [
+          'আজকের নিয়ত করা রোজা এখন মাগরিবের পর আপনার সর্বশেষ তথ্য আসার পরই সম্পন্ন হিসেবে গণনা হয়। তাই অন্য ডিভাইসে ভাঙা বা মুছে ফেলা রোজা তেমনই থাকে। ইন্টারনেট না থাকলে নিজে সম্পন্ন হিসেবে চিহ্নিত করুন।',
+          'কোনো দিনের রোজা লগ করার পর সেদিন ঈদ ঘোষণা হলে, এখন রোজার পাতা থেকেই সেটি মুছে ফেলা যায়।',
+          'পরের মাসের ঘোষণা না আসা পর্যন্ত ইসলামি ক্যালেন্ডারে মাসের ৩০ তারিখের পাশে "সম্ভাব্য" লেখা থাকে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.212.0',
     date: '2026-12-24',
     text: {

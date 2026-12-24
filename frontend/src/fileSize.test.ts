@@ -39,7 +39,7 @@ const sizes = (dir: string): Record<string, number> =>
 
 /** Pages over the limit (none of them part of P4-1), at their length today. */
 const PAGE_CAPS: Record<string, number> = {
-  'pages/FastingTracker.tsx': 927,
+  'pages/FastingTracker.tsx': 907,
   'pages/ZikrCounter.tsx': 873,
   'pages/IslamicCalendar.tsx': 692,
   'pages/QuranAnalytics.tsx': 612,

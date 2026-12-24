@@ -28,7 +28,6 @@ import { BTN_PRIMARY, CARD } from '../components/bustanStyles.js';
 import {
   CATEGORY_ICON,
   CautionIcon,
-  ProhibitedIcon,
   STATUS_ICON,
   STATUS_TONE,
   VOLUNTARY_ICON,
@@ -70,6 +69,7 @@ import SignInSheet from '../components/SignInSheet.js';
 import FastingMakruhModal from '../components/fasting/FastingMakruhModal.js';
 import FastingSettingsSheet from '../components/fasting/FastingSettingsSheet.js';
 import FastingTypeSheet from '../components/fasting/FastingTypeSheet.js';
+import FastingHaramDay from '../components/fasting/FastingHaramDay.js';
 import FastingLearn from '../components/fasting/FastingLearn.js';
 import FastingProgressChips from '../components/fasting/FastingProgressChips.js';
 import FastingWeekStrip from '../components/fasting/FastingWeekStrip.js';
@@ -99,7 +99,8 @@ export default function FastingTracker() {
   const dateObj = useMemo(() => new Date(selectedDate + 'T12:00:00'), [selectedDate]);
   const ruling = useMemo(() => getDayRuling(dateObj), [dateObj]);
 
-  const { data: log } = useFastingLog(selectedDate);
+  const dayLog = useFastingLog(selectedDate);
+  const log = dayLog.data;
   const { data: summary } = useFastingSummary();
   const upsert = useUpsertFastingLog();
   const upsertFast = upsert.mutate; // stable across renders (TanStack Query)
@@ -178,7 +179,7 @@ export default function FastingTracker() {
 
   // ── Count today's intention once iftar (maghrib) has passed ────────────────
   useCountIntention(
-    selectedDate === today ? log : null,
+    selectedDate === today && ruling.level !== 'haram' ? dayLog : { ...dayLog, data: null },
     today,
     dayTimes?.maghrib ?? null,
     upsertFast
@@ -511,28 +512,7 @@ export default function FastingTracker() {
 
                 {/* State display */}
                 {ruling.level === 'haram' && ruling.haram ? (
-                  <div className="space-y-2 py-1">
-                    <span className="mx-auto w-16 h-16 rounded-full grid place-items-center bg-red-400/10 border border-red-400/40 text-red-400">
-                      <ProhibitedIcon className="w-8 h-8" aria-hidden="true" />
-                    </span>
-                    <p className="text-red-400 font-bold text-lg leading-tight">
-                      {ruling.haram.title}
-                    </p>
-                    <p className="text-white/80 text-sm leading-relaxed max-w-sm mx-auto">
-                      {t(`fastingRules.prohibitedDetail.${ruling.haram.id}`, ruling.haram.detail)}
-                    </p>
-                    <div className="flex justify-center gap-2 flex-wrap">
-                      {ruling.haram.refs.map((r) => (
-                        <RefLink key={r.url} r={r} />
-                      ))}
-                    </div>
-                    <p className="text-white/70 text-sm pt-1">
-                      {t(
-                        'fasting.enjoyBlessing',
-                        'Enjoy the blessing: today is for eating and celebrating.'
-                      )}
-                    </p>
-                  </div>
+                  <FastingHaramDay haram={ruling.haram} onRemove={log ? handleClear : null} />
                 ) : ruling.level === 'ramadan' ? (
                   <div className="space-y-3 py-1">
                     <span className="mx-auto w-16 h-16 rounded-full grid place-items-center bg-brand-gold/10 border border-brand-gold/40 text-brand-gold">

@@ -27,6 +27,8 @@ export interface CalendarDay {
   /** Where the Hijri date comes from (own offset, a country record, Umm al-Qura). */
   hijriSource: HijriDaySource['source'];
   record?: MoonSightingRecord;
+  /** Known rather than forecast (HijriDaySource.certain): false for a 30th that no announcement has fixed yet. */
+  certain: boolean;
   bengali: BengaliDate;
 }
 
@@ -45,6 +47,7 @@ export function calendarDays(inputs: HijriInputs): DayResolver {
       hijri: src.hijri,
       hijriSource: src.source,
       record: src.record,
+      certain: src.certain,
       bengali: bengaliDate(ymd),
     };
     cache.set(ymd, day);
