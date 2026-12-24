@@ -2,6 +2,30 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.215.0 - The admin panel finds people faster, and its lists stay as you left them - 2026-12-24
+
+Ninth part of the admin panel audit of 2026-12-24 (items E10 to E15, Q5).
+
+### Added
+
+- **More filters on Users** (E12): country, brothers or sisters, joined from and until, not seen for 30, 60 or 90 days. Someone never seen since they joined counts from the day they joined. "Clear filters" resets them all.
+- **Emails sent on a person's page** (E15): welcome, re-engagement and custom emails with date and sender, from the audit log. `GET /api/admin/users/:uid/emails`.
+
+### Changed
+
+- **Search** (E10): also first and last names, several words in any order, and an exact uid. It waits 300 ms after the last letter, and the old rows stay until the new ones arrive. The audit log's admin filter does the same, and part of an address is enough.
+- **Lists keep their filters** (E11): filter, order, tab and page are in the address on Users, Sadaqah, Zikr requests, Feedback, Compose email, Reference checks and the audit log. What was typed to find a person stays in memory, never in the address.
+- **Tables are cards on a phone** (E13): users, donations, top donors, admins and the audit log, without sideways scrolling (`AdminTable`).
+- **Deleting an account** (E14) lists what is deleted and what is kept, and needs the person's email typed by hand.
+
+### Checked
+
+- **Indexes** (Q5): with 20,000 made-up users every list query took under 50 ms without a new index, so none is added. Donations by transaction ID already have one.
+
+### Tests
+
+- `adminUserList.e2e.test.js`, `listAddress.test.ts`, `e2e/admin-users.spec.ts`.
+
 ## v5.214.0 - Nafl counts for Ramadan from Maghrib to Maghrib - 2026-12-24
 
 Native app task P7-06. Owner, 2026-12-23: nafl must "strictly follow the hijri time boundary". Nafl is kept by prayer date (Fajr to Fajr), so a prayer date holds parts of two Hijri days. The first night of Ramadan was missing and the evening after the last fast would have counted.

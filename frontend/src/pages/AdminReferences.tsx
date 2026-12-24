@@ -21,6 +21,8 @@ import { publicSiteUrl } from '../utils/siteLinks.js';
 import { serverReason } from '../utils/adminErrors.js';
 import { focusField } from '../utils/focusField.js';
 import { useAdminStore } from '../store/useAdminStore.js';
+import { useAdminDraft } from '../store/useAdminDraftStore.js';
+import { useListFilters } from '../hooks/useListFilters.js';
 import { FieldError } from '../components/admin/FieldError.js';
 import { QueryState } from '../components/admin/QueryState.js';
 
@@ -39,6 +41,8 @@ const STATUSES: { value: ManualStatus; label: string }[] = [
   { value: 'scholar-confirmed', label: 'Confirmed by a scholar' },
   { value: 'needs-correction', label: 'Needs correction' },
 ];
+
+const FILTERS = { show: ['unchecked', 'all'] } as const;
 
 /** Today in the admin's own calendar (the day the check was made). */
 const today = () => {
@@ -114,8 +118,9 @@ export default function AdminReferences() {
   const nameRef = useRef<HTMLInputElement>(null);
   /** The reference waiting for its scholar's name. */
   const [scholarFor, setScholarFor] = useState<string | null>(null);
-  const [query, setQuery] = useState('');
-  const [onlyOpen, setOnlyOpen] = useState(true);
+  const [query, setQuery] = useAdminDraft('reference-search', '');
+  const { filters, setFilters } = useListFilters(FILTERS);
+  const onlyOpen = filters.show === 'unchecked';
 
   // No list until the saved checks are known: without them every reference
   // looks unchecked, and marking one would overwrite the real check.
@@ -229,7 +234,7 @@ export default function AdminReferences() {
             <input
               type="checkbox"
               checked={onlyOpen}
-              onChange={(e) => setOnlyOpen(e.target.checked)}
+              onChange={(e) => setFilters({ show: e.target.checked ? 'unchecked' : 'all' })}
               className="checkbox checkbox-sm"
             />
             Only unchecked

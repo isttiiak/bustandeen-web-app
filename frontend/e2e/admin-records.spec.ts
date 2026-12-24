@@ -42,15 +42,33 @@ test("an Ansar's access changes only after a yes that names them", async ({ page
     .toEqual(['PATCH /api/admin/accounts/2/domain', 'PATCH /api/admin/accounts/2/active']);
 });
 
-test('deleting an account sends the reason along', async ({ page }) => {
-  await mockAdmin(page, { api: read });
+test('deleting an account: what goes, what stays, their email typed, and the reason', async ({
+  page,
+}) => {
+  const calls = await mockAdmin(page, { api: read });
   await openPanel(page);
   await page.goto('/admin/users/uid1');
-  await page.getByRole('textbox', { name: 'Reason for deleting' }).fill('Asked us to');
-  const sent = page.waitForRequest((r) => r.method() === 'DELETE');
   await page.getByRole('button', { name: 'Delete this account' }).click();
-  await page.getByRole('alertdialog').getByRole('button', { name: 'Delete for good' }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByRole('heading', { name: 'Kept' })).toBeVisible();
+  const { violations } = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+
+  const yes = dialog.getByRole('button', { name: 'Delete for good' });
+  const typed = dialog.getByRole('textbox', { name: /to confirm$/ });
+  await expect(typed).toBeFocused();
+  await expect(yes).toBeDisabled();
+  await typed.fill('person2@example.test');
+  await typed.press('Enter');
+  await expect(yes).toBeDisabled();
+  expect(writes(calls)).toEqual([]);
+
+  await typed.fill('Person1@example.test ');
+  await dialog.getByRole('textbox', { name: /Reason for deleting/ }).fill('Asked us to');
+  const sent = page.waitForRequest((r) => r.method() === 'DELETE');
+  await yes.click();
   expect((await sent).postDataJSON()).toEqual({ reason: 'Asked us to' });
+  await expect(page).toHaveURL(/\/admin\/users$/);
 });
 
 test('the audit log names sign-ins, re-linked logins and opened people', async ({ page }) => {

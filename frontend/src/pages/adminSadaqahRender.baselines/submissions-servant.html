@@ -80,29 +80,29 @@
 </div>
 <div class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 overflow-hidden">
 <div role="region" aria-label="Submissions" tabindex="0" class="overflow-x-auto">
-<table class="w-full text-sm">
+<table class="admin-table w-full text-sm">
 <thead>
-<tr class="text-white/70 text-xs border-b border-brand-border">
-<th class="text-left px-3 py-2">Date</th>
-<th class="text-left px-3 py-2">Donor</th>
-<th class="text-right px-3 py-2">Amount</th>
-<th class="text-left px-3 py-2">Trx ID</th>
-<th class="text-left px-3 py-2">Status</th>
-<th class="text-left px-3 py-2">Handled by</th>
-<th class="px-3 py-2">
+<tr class="text-white/70 text-xs uppercase tracking-wide border-b border-brand-border">
+<th class="px-3 py-2 text-left">Date</th>
+<th class="px-3 py-2 text-left">Donor</th>
+<th class="px-3 py-2 text-right">Amount</th>
+<th class="px-3 py-2 text-left">Trx ID</th>
+<th class="px-3 py-2 text-left">Status</th>
+<th class="px-3 py-2 text-left">Handled by</th>
+<th class="px-3 py-2 text-left">
 </th>
 </tr>
 </thead>
 <tbody>
 <tr class="border-b border-brand-border/60 last:border-0">
 <td class="px-3 py-2 text-white/70 whitespace-nowrap">2026-10-12</td>
-<td class="px-3 py-2 text-white/80 truncate max-w-[160px]">Amina Rahman</td>
-<td class="px-3 py-2 text-white text-right font-bold whitespace-nowrap">1,500</td>
-<td class="px-3 py-2 text-white/70 font-mono text-xs">TRX100001</td>
-<td class="px-3 py-2">
+<td data-label="Donor" class="px-3 py-2 text-white/80 truncate max-w-[160px]">Amina Rahman</td>
+<td data-label="Amount" class="px-3 py-2 text-white text-right font-bold whitespace-nowrap">1,500</td>
+<td data-label="Trx ID" class="px-3 py-2 text-white/70 font-mono text-xs">TRX100001</td>
+<td data-label="Status" class="px-3 py-2">
 <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold border shrink-0 bg-brand-gold/15 text-brand-gold border-brand-gold/30">Pending</span>
 </td>
-<td class="px-3 py-2 text-white/70 text-xs max-w-[220px]">
+<td data-label="Handled by" class="px-3 py-2 text-white/70 text-xs max-w-[220px]">
 <span class="truncate">-</span>
 </td>
 <td class="px-3 py-2 text-right whitespace-nowrap">
@@ -111,13 +111,13 @@
 </tr>
 <tr class="border-b border-brand-border/60 last:border-0">
 <td class="px-3 py-2 text-white/70 whitespace-nowrap">2026-10-12</td>
-<td class="px-3 py-2 text-white/80 truncate max-w-[160px]">Anonymous</td>
-<td class="px-3 py-2 text-white text-right font-bold whitespace-nowrap">500</td>
-<td class="px-3 py-2 text-white/70 font-mono text-xs">TRX100002</td>
-<td class="px-3 py-2">
+<td data-label="Donor" class="px-3 py-2 text-white/80 truncate max-w-[160px]">Anonymous</td>
+<td data-label="Amount" class="px-3 py-2 text-white text-right font-bold whitespace-nowrap">500</td>
+<td data-label="Trx ID" class="px-3 py-2 text-white/70 font-mono text-xs">TRX100002</td>
+<td data-label="Status" class="px-3 py-2">
 <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold border shrink-0 bg-brand-gold/15 text-brand-gold border-brand-gold/30">Pending</span>
 </td>
-<td class="px-3 py-2 text-white/70 text-xs max-w-[220px]">
+<td data-label="Handled by" class="px-3 py-2 text-white/70 text-xs max-w-[220px]">
 <span class="truncate">-</span>
 </td>
 <td class="px-3 py-2 text-right whitespace-nowrap">
@@ -126,13 +126,13 @@
 </tr>
 <tr class="border-b border-brand-border/60 last:border-0">
 <td class="px-3 py-2 text-white/70 whitespace-nowrap">2026-10-12</td>
-<td class="px-3 py-2 text-white/80 truncate max-w-[160px]">Amina Rahman</td>
-<td class="px-3 py-2 text-white text-right font-bold whitespace-nowrap">2,000</td>
-<td class="px-3 py-2 text-white/70 font-mono text-xs">TRX100003</td>
-<td class="px-3 py-2">
+<td data-label="Donor" class="px-3 py-2 text-white/80 truncate max-w-[160px]">Amina Rahman</td>
+<td data-label="Amount" class="px-3 py-2 text-white text-right font-bold whitespace-nowrap">2,000</td>
+<td data-label="Trx ID" class="px-3 py-2 text-white/70 font-mono text-xs">TRX100003</td>
+<td data-label="Status" class="px-3 py-2">
 <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold border shrink-0 bg-brand-emerald/15 text-brand-emerald border-brand-emerald/30">Verified</span>
 </td>
-<td class="px-3 py-2 text-white/70 text-xs max-w-[220px]">
+<td data-label="Handled by" class="px-3 py-2 text-white/70 text-xs max-w-[220px]">
 <span class="truncate">servant@bustandeen.com</span>
 <button title="Download the signed receipt PDF" class="ml-2 text-brand-emerald hover:underline disabled:opacity-40">Receipt PDF</button>
 </td>
@@ -143,13 +143,13 @@
 </tr>
 <tr class="border-b border-brand-border/60 last:border-0">
 <td class="px-3 py-2 text-white/70 whitespace-nowrap">2026-10-12</td>
-<td class="px-3 py-2 text-white/80 truncate max-w-[160px]">Omar Faruq</td>
-<td class="px-3 py-2 text-white text-right font-bold whitespace-nowrap">100</td>
-<td class="px-3 py-2 text-white/70 font-mono text-xs">TRX100004</td>
-<td class="px-3 py-2">
+<td data-label="Donor" class="px-3 py-2 text-white/80 truncate max-w-[160px]">Omar Faruq</td>
+<td data-label="Amount" class="px-3 py-2 text-white text-right font-bold whitespace-nowrap">100</td>
+<td data-label="Trx ID" class="px-3 py-2 text-white/70 font-mono text-xs">TRX100004</td>
+<td data-label="Status" class="px-3 py-2">
 <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold border shrink-0 bg-red-500/15 text-red-300 border-red-400/30">Rejected</span>
 </td>
-<td class="px-3 py-2 text-white/70 text-xs max-w-[220px]">
+<td data-label="Handled by" class="px-3 py-2 text-white/70 text-xs max-w-[220px]">
 <span class="truncate">ansar@bustandeen.com</span>
 </td>
 <td class="px-3 py-2 text-right whitespace-nowrap">

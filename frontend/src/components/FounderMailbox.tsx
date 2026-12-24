@@ -12,6 +12,7 @@ import {
   type FeedbackStatus,
 } from '../hooks/useAdminFeedback.js';
 import { askAdmin } from '../store/useAdminConfirmStore.js';
+import { useListFilters } from '../hooks/useListFilters.js';
 import { useAdminDraft } from '../store/useAdminDraftStore.js';
 import { BTN_PRIMARY, CARD, OPTION_OFF, OPTION_ON } from './bustanStyles.js';
 import {
@@ -24,6 +25,8 @@ import {
   PILL_MUTED,
 } from './admin/adminParts.js';
 import { QueryState } from './admin/QueryState.js';
+
+const FILTERS = { status: ['open', 'replied', 'archived', 'all'] } as const;
 
 const statusChip = (status: FeedbackStatus) =>
   `shrink-0 uppercase tracking-wide ${
@@ -162,7 +165,8 @@ function MailboxCard({ message }: { message: AdminMailboxMessage }) {
  *  case this shows a paused notice and only lists what was already synced. */
 export default function FounderMailbox() {
   const { t } = useTranslation();
-  const [filter, setFilter] = useState<FeedbackStatus | 'all'>('open');
+  const { filters, setFilters } = useListFilters(FILTERS);
+  const filter = filters.status;
   const mailbox = useAdminMailbox(filter, true);
   const { mutate: syncMailbox, isPending: syncing } = useSyncMailbox();
   const sync = mailbox.data?.sync;
@@ -214,10 +218,10 @@ export default function FounderMailbox() {
       )}
 
       <div className="flex flex-wrap gap-2">
-        {(['open', 'replied', 'archived', 'all'] as const).map((s) => (
+        {FILTERS.status.map((s) => (
           <button
             key={s}
-            onClick={() => setFilter(s)}
+            onClick={() => setFilters({ status: s })}
             aria-pressed={filter === s}
             className={`${OPTION_CHIP} capitalize ${filter === s ? OPTION_ON : OPTION_OFF}`}
           >

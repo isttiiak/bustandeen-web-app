@@ -1,5 +1,6 @@
 import AdminAuditLog from '../models/AdminAuditLog.js';
 import type { AdminRole } from '../models/AdminAccount.js';
+import { escapeRegex } from '../utils/escapeRegex.js';
 
 /**
  * Awaited by every caller (never fire-and-forget — Vercel can freeze a
@@ -90,8 +91,9 @@ export const listAuditLog = async (
   limit: number
 ): Promise<AuditLogListResult> => {
   const query: Record<string, unknown> = {};
-  // Stored lower-case (AdminAccount.email is lowercase), so match that way.
-  if (filter.actorEmail) query.actorEmail = filter.actorEmail.toLowerCase();
+  // Part of the address is enough. Stored lower-case, as AdminAccount.email is.
+  if (filter.actorEmail)
+    query.actorEmail = { $regex: escapeRegex(filter.actorEmail.toLowerCase()) };
   // Built only from the fixed AUDIT_AREAS list, never from request text.
   if (filter.area) query.action = { $regex: `^(${AUDIT_AREAS[filter.area].join('|')})\\.` };
   const [entries, total] = await Promise.all([

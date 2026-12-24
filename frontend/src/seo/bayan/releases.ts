@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.215.0',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'We find your account faster when you ask for help',
+        added: [
+          'Our team can find an account by first name, last name or country, and sees which emails you were already sent, so you do not get the same one twice.',
+        ],
+      },
+      bn: {
+        title: 'সাহায্য চাইলে আমরা এখন আপনার অ্যাকাউন্ট আরও দ্রুত খুঁজে পাই',
+        added: [
+          'আমাদের দল এখন নামের প্রথম বা শেষ অংশ কিংবা দেশ দিয়ে অ্যাকাউন্ট খুঁজতে পারে। আপনাকে আগে কোন ইমেইল পাঠানো হয়েছে তাও দেখা যায়, যাতে একই ইমেইল দুবার না যায়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.214.0',
     date: '2026-12-24',
     text: {

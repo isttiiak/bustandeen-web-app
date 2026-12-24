@@ -19,6 +19,7 @@ const user = (n: number) => ({
   admin: null,
   totalCount: 1200,
   reengagementEmailCount: 1,
+  reengagementEmailSentAt: d,
 });
 const donation = (n: number, status: string) => ({
   _id: id('5', n),
@@ -122,6 +123,16 @@ const READS: [RegExp, object][] = [
   ],
   [/\/users$/, { users: list(25).map(user), total: 812, page: 1, limit: 25 }],
   [/-draft$/, { subject: 'Subject', body: 'Body text', isDuplicate: false }],
+  [/\/users\/countries$/, { countries: ['Bangladesh', 'Malaysia'] }],
+  [
+    /\/users\/[^/]+\/emails$/,
+    {
+      emails: [
+        { kind: 'custom', sentAt: d, sentBy: 'owner@example.test' },
+        { kind: 'welcome', sentAt: '2026-09-01T10:00:00.000Z', sentBy: null },
+      ],
+    },
+  ],
   [/\/users\/[^/]+$/, { user: user(1) }],
   [/\/sadaqah\/pending$/, { donations: [donation(1, 'pending')] }],
   [

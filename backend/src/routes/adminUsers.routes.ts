@@ -16,6 +16,7 @@ const router = Router();
 router.use(requireAdminAuth, requireServant);
 
 router.get('/', adminUsersController.listHandler);
+router.get('/countries', adminUsersController.countriesHandler);
 router.get('/welcome-backfill', adminUsersController.welcomeBackfillStatusHandler);
 router.post(
   '/welcome-backfill',
@@ -23,6 +24,7 @@ router.post(
   adminUsersController.welcomeBackfillSendHandler
 );
 router.get('/:uid', validate(adminUserParamSchema), adminUsersController.detailHandler);
+router.get('/:uid/emails', validate(adminUserParamSchema), adminUsersController.emailsHandler);
 router.get('/:uid/welcome-draft', adminUsersController.welcomeDraftHandler);
 router.post(
   '/:uid/welcome-send',

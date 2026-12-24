@@ -4,12 +4,18 @@ import { logUserView } from '../services/adminAudit.service.js';
 import { audit, isoDate } from '../utils/audit.js';
 import { handleServiceError } from '../utils/httpError.js';
 
-const USER_LIST_SHOWS: adminUsersService.UserListShow[] = [
-  'all',
-  'disabled',
-  'staff',
-  'neverWelcomed',
-];
+const SHOWS: adminUsersService.UserListShow[] = ['all', 'disabled', 'staff', 'neverWelcomed'];
+const GENDERS: adminUsersService.UserListGender[] = ['brother', 'sister', 'notSet'];
+const INACTIVE_DAYS = [30, 60, 90];
+
+/** A query value as text. Anything else (a list, an object) is left out. */
+const queryText = (v: unknown, max = 200): string | undefined =>
+  (typeof v === 'string' && v.trim().slice(0, max)) || undefined;
+
+const queryDate = (v: unknown): Date | undefined => {
+  const date = new Date(queryText(v) ?? '');
+  return Number.isNaN(date.getTime()) ? undefined : date;
+};
 
 const paramString = (v: string | string[] | undefined): string =>
   (Array.isArray(v) ? v[0] : v) ?? '';
@@ -20,21 +26,51 @@ export const listHandler = async (
   next: NextFunction
 ): Promise<void> => {
   try {
-    const search = typeof req.query.search === 'string' ? req.query.search.trim() : undefined;
-    const page = Math.max(1, Number(req.query.page) || 1);
-    const limit = Math.min(100, Math.max(1, Number(req.query.limit) || 25));
-    const sortBy = req.query.sort === 'inactive' ? 'inactive' : 'newest';
-    const show = USER_LIST_SHOWS.find((v) => v === req.query.show) ?? 'all';
+    const q = req.query;
+    const page = Math.max(1, Number(q.page) || 1);
+    const limit = Math.min(100, Math.max(1, Number(q.limit) || 25));
     const result = await adminUsersService.listUsers(
-      search || undefined,
+      {
+        search: queryText(q.search),
+        show: SHOWS.find((v) => v === q.show),
+        gender: GENDERS.find((v) => v === q.gender),
+        country: queryText(q.country),
+        joinedFrom: queryDate(q.joinedFrom),
+        joinedBefore: queryDate(q.joinedBefore),
+        inactiveDays: INACTIVE_DAYS.find((d) => String(d) === q.inactiveDays),
+      },
       page,
       limit,
-      sortBy,
-      show
+      q.sort === 'inactive' ? 'inactive' : 'newest'
     );
     res.json({ ok: true, ...result });
   } catch (err) {
     next(err);
+  }
+};
+
+export const countriesHandler = async (
+  _req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    res.json({ ok: true, countries: await adminUsersService.listUserCountries() });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const emailsHandler = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const emails = await adminUsersService.getUserEmails(paramString(req.params.uid));
+    res.json({ ok: true, emails });
+  } catch (err) {
+    handleServiceError(err, res, next);
   }
 };
 

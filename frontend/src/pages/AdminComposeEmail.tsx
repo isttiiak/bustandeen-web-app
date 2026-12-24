@@ -16,24 +16,23 @@ import Seo from '../components/Seo.js';
 import FounderMailbox from '../components/FounderMailbox.js';
 import { useAdminDraft } from '../store/useAdminDraftStore.js';
 import { useSendComposedEmail } from '../hooks/useComposeEmail.js';
-import {
-  useAdminFeedback,
-  type AdminFeedbackMessage,
-  type FeedbackStatus,
-} from '../hooks/useAdminFeedback.js';
+import { useAdminFeedback, type AdminFeedbackMessage } from '../hooks/useAdminFeedback.js';
 import { AdminPager } from '../components/admin/AdminPager.js';
+import { useListFilters } from '../hooks/useListFilters.js';
 import { QueryState } from '../components/admin/QueryState.js';
 
-type Mode = 'inbox' | 'custom' | 'mailbox';
+const MODES = { mode: ['inbox', 'custom', 'mailbox'] } as const;
+type Mode = (typeof MODES.mode)[number];
+const INBOX = { status: ['open', 'replied', 'archived', 'all'] } as const;
 
 const EMPTY_EMAIL = { to: '', subject: '', body: '' };
 const NO_REPLIES: Record<string, string> = {};
 
 function InboxPicker({ onPick }: { onPick: (message: AdminFeedbackMessage) => void }) {
   const { t } = useTranslation();
-  const [filter, setFilter] = useState<FeedbackStatus | 'all'>('open');
-  const [search, setSearch] = useState('');
-  const [page, setPage] = useState(1);
+  const { filters, page, setFilters, setPage } = useListFilters(INBOX);
+  const filter = filters.status;
+  const [search, setSearch] = useAdminDraft('compose-search', '');
   const query = useAdminFeedback(filter, page, 100);
   const data = query.data;
 
@@ -51,13 +50,10 @@ function InboxPicker({ onPick }: { onPick: (message: AdminFeedbackMessage) => vo
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap gap-2 items-center">
-        {(['open', 'replied', 'archived', 'all'] as const).map((s) => (
+        {INBOX.status.map((s) => (
           <button
             key={s}
-            onClick={() => {
-              setFilter(s);
-              setPage(1);
-            }}
+            onClick={() => setFilters({ status: s })}
             aria-pressed={filter === s}
             className={`${OPTION_CHIP} ${filter === s ? OPTION_ON : OPTION_OFF}`}
           >
@@ -116,7 +112,8 @@ function InboxPicker({ onPick }: { onPick: (message: AdminFeedbackMessage) => vo
 export default function AdminComposeEmail() {
   const { t } = useTranslation();
   const send = useSendComposedEmail();
-  const [mode, setMode] = useState<Mode>('inbox');
+  const { filters, setFilters } = useListFilters(MODES);
+  const { mode } = filters;
   const [selected, setSelected] = useState<AdminFeedbackMessage | null>(null);
   const [customForm, setCustomForm] = useAdminDraft('compose', EMPTY_EMAIL);
   // One draft per message, so a reply written for one person can never be
@@ -127,7 +124,7 @@ export default function AdminComposeEmail() {
   const [sentOk, setSentOk] = useState(false);
 
   const switchMode = (m: Mode) => {
-    setMode(m);
+    setFilters({ mode: m });
     send.reset();
     setSelected(null);
     setReviewing(false);

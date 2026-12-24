@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import api from '../lib/api.js';
 
 interface AdminUserListItem {
@@ -29,31 +29,45 @@ interface AdminUserListResult {
   limit: number;
 }
 
-export type UserListSort = 'newest' | 'inactive';
-/** Server-side narrowing of the directory (adminUsers.service UserListShow). */
-export type UserListShow = 'all' | 'disabled' | 'staff' | 'neverWelcomed';
+/** What the server can narrow the directory by (adminUsers.service). An empty
+ *  value is left out. */
+interface UserListQuery {
+  search: string;
+  sort: string;
+  show: string;
+  gender: string;
+  country: string;
+  inactiveDays: string;
+  /** Joined at or after / before these moments (ISO). */
+  joinedFrom: string | undefined;
+  joinedBefore: string | undefined;
+}
 
-/** Servant-only user directory — a simple paginated list with optional
- *  email/name search, not a full analytics view (see TODO-v3.md).
- *  `sort: 'inactive'` surfaces the least-recently-active users first
- *  (oldest `updatedAt`), server-side across the whole user base — not just
- *  a client-side filter on the current page. */
-export function useAdminUserList(
-  search: string,
-  page: number,
-  limit = 25,
-  sort: UserListSort = 'newest',
-  show: UserListShow = 'all'
-) {
+/** Servant-only user directory, searched, filtered and sorted on the server
+ *  across everyone, not only the page on screen. The old rows stay while the
+ *  next ones load. */
+export function useAdminUserList(list: UserListQuery, page: number, limit = 25) {
+  const params = Object.fromEntries(Object.entries(list).filter(([, v]) => v));
   return useQuery<AdminUserListResult>({
-    queryKey: ['admin', 'users', 'list', search, page, limit, sort, show],
+    queryKey: ['admin', 'users', 'list', params, page, limit],
     queryFn: async () => {
       const res = await api.get<AdminUserListResult>('/api/admin/users', {
-        params: { search: search || undefined, page, limit, sort, show },
+        params: { ...params, page, limit },
       });
       return res.data;
     },
+    placeholderData: keepPreviousData,
     staleTime: 15_000,
+  });
+}
+
+/** The countries people have on their profile, for the filter. */
+export function useAdminUserCountries() {
+  return useQuery<string[]>({
+    queryKey: ['admin', 'users', 'countries'],
+    queryFn: async () =>
+      (await api.get<{ countries: string[] }>('/api/admin/users/countries')).data.countries,
+    staleTime: 10 * 60_000,
   });
 }
 
@@ -81,6 +95,26 @@ export function useAdminUserDetail(uid: string) {
   });
 }
 
+export type UserEmailKind = 'welcome' | 'reengagement' | 'custom';
+
+interface UserEmailEntry {
+  kind: UserEmailKind;
+  sentAt: string;
+  /** Null: sent by the system, or before the audit log had it. */
+  sentBy: string | null;
+}
+
+const emailsKey = (uid: string) => ['admin', 'users', 'emails', uid];
+
+/** The welcome, re-engagement and custom emails one person was sent, newest first. */
+export function useAdminUserEmails(uid: string) {
+  return useQuery<UserEmailEntry[]>({
+    queryKey: emailsKey(uid),
+    queryFn: async () =>
+      (await api.get<{ emails: UserEmailEntry[] }>(`/api/admin/users/${uid}/emails`)).data.emails,
+  });
+}
+
 /** After an action on one account: its page, the directory and Home's numbers. */
 function useRefreshUser() {
   const queryClient = useQueryClient();
@@ -88,6 +122,10 @@ function useRefreshUser() {
     void queryClient.invalidateQueries({
       queryKey: ['admin', 'users', 'detail', uid],
       // A deleted account's page is still open for a moment: do not ask for it.
+      refetchType: deleted ? 'none' : 'active',
+    });
+    void queryClient.invalidateQueries({
+      queryKey: emailsKey(uid),
       refetchType: deleted ? 'none' : 'active',
     });
     void queryClient.invalidateQueries({ queryKey: ['admin', 'users', 'list'] });
@@ -123,10 +161,12 @@ export function useSendWelcomeEmail() {
 /** Fully free-form email to one user — no predefined draft endpoint, the
  *  admin writes subject and body from scratch. */
 export function useSendCustomEmail() {
+  const refresh = useRefreshUser();
   return useMutation({
     meta: { showsError: true },
     mutationFn: ({ uid, subject, body }: { uid: string; subject: string; body: string }) =>
       api.post(`/api/admin/users/${uid}/custom-email`, { subject, body }),
+    onSuccess: (_data, { uid }) => refresh(uid),
   });
 }
 

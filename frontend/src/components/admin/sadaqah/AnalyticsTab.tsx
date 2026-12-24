@@ -4,7 +4,7 @@ import { CARD } from '../../bustanStyles.js';
 import { useDonorAnalytics } from '../../../hooks/useAdminSadaqah.js';
 import { DonorEmailAction } from './DonorEmailAction.js';
 import { QuarterlyPublisher } from './QuarterlyPublisher.js';
-import { TableScroll } from '../adminParts.js';
+import { AdminTable } from '../AdminTable.js';
 import { QueryState } from '../QueryState.js';
 
 export function AnalyticsTab({ isServant }: { isServant: boolean }) {
@@ -74,46 +74,38 @@ export function AnalyticsTab({ isServant }: { isServant: boolean }) {
           )}
 
           <div className={`${CARD} overflow-hidden`}>
-            <TableScroll label="Top donors">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="text-white/70 text-xs border-b border-brand-border">
-                    <th className="text-left px-3 py-2">{t('adminSadaqah.colEmail', 'Email')}</th>
-                    <th className="text-right px-3 py-2">
-                      {t('adminSadaqah.colDonations', 'Donations')}
-                    </th>
-                    <th className="text-right px-3 py-2">{t('adminSadaqah.colTotal', 'Total')}</th>
-                    <th className="text-left px-3 py-2">
-                      {t('adminSadaqah.colAppUser', 'App user?')}
-                    </th>
-                    <th className="px-3 py-2" />
-                  </tr>
-                </thead>
-                <tbody>
-                  {donorAnalytics.topDonors.map((d) => (
-                    <tr key={d.email} className="border-b border-brand-border/60 last:border-0">
-                      <td className="px-3 py-2 text-white/80 truncate max-w-[200px]">{d.email}</td>
-                      <td className="px-3 py-2 text-white text-right font-bold">
-                        {d.donationCount}
-                      </td>
-                      <td className="px-3 py-2 text-white text-right font-bold">
-                        {d.totalAmount.toLocaleString()}
-                      </td>
-                      <td className="px-3 py-2">
-                        {d.isAppUser ? (
-                          <CheckIcon className="w-4 h-4 text-brand-emerald" aria-label="App user" />
-                        ) : (
-                          '-'
-                        )}
-                      </td>
-                      <td className="px-3 py-2 text-right">
-                        <DonorEmailAction email={d.email} />
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </TableScroll>
+            <AdminTable
+              label="Top donors"
+              columns={[
+                { label: 'Email' },
+                { label: 'Donations', right: true },
+                { label: 'Total', right: true },
+                { label: 'App user?' },
+                {},
+              ]}
+            >
+              {donorAnalytics.topDonors.map((d) => (
+                <tr key={d.email} className="border-b border-brand-border/60 last:border-0">
+                  <td className="px-3 py-2 text-white/80 truncate max-w-[200px]">{d.email}</td>
+                  <td data-label="Donations" className="px-3 py-2 text-white text-right font-bold">
+                    {d.donationCount}
+                  </td>
+                  <td data-label="Total" className="px-3 py-2 text-white text-right font-bold">
+                    {d.totalAmount.toLocaleString()}
+                  </td>
+                  <td data-label="App user?" className="px-3 py-2">
+                    {d.isAppUser ? (
+                      <CheckIcon className="w-4 h-4 text-brand-emerald" aria-label="App user" />
+                    ) : (
+                      '-'
+                    )}
+                  </td>
+                  <td className="px-3 py-2 text-right">
+                    <DonorEmailAction email={d.email} />
+                  </td>
+                </tr>
+              ))}
+            </AdminTable>
           </div>
         </section>
       )}

@@ -64,14 +64,3 @@ export function AdminHero({ title, subtitle }: { title: ReactNode; subtitle?: Re
     </section>
   );
 }
-
-/** Around a wide table: it scrolls sideways inside its box, also with the
- *  arrow keys (a box that scrolls has to be reachable by keyboard). */
-export function TableScroll({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    // eslint-disable-next-line jsx-a11y-x/no-noninteractive-tabindex -- a scrolling region must take focus to be scrolled by keyboard
-    <div role="region" aria-label={label} tabIndex={0} className="overflow-x-auto">
-      {children}
-    </div>
-  );
-}

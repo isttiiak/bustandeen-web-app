@@ -86,4 +86,9 @@ describe('Audit log filters (U8.6)', () => {
     const none = await list({ actor: 'ansar@audit.dev', area: 'zikr' });
     expect(none.body.total).toBe(0);
   });
+
+  test('part of the address is enough, and it is never a pattern', async () => {
+    expect((await list({ actor: 'ansar' })).body.total).toBe(2);
+    expect((await list({ actor: '.*' })).body.total).toBe(0);
+  });
 });
