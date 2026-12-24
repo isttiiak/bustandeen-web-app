@@ -198,6 +198,25 @@ describe('the calendar: exact cases', () => {
     expect(d.bengali).toEqual({ year: 1433, month: 6, day: 30 });
   });
 
+  it('a 30th is certain only once the next month is announced: 11 Nov 2026 in Bangladesh', () => {
+    const thirtieth = { year: 1448, month: 5, day: 30 };
+    expect(BD('2026-11-10')).toMatchObject({ hijri: { day: 29 }, certain: true });
+    // Its month's own record, yet a forecast: the month may end on the 29th.
+    expect(BD('2026-11-11')).toMatchObject({
+      hijri: thirtieth,
+      record: { id: 'bd-1448-5' },
+      certain: false,
+    });
+    const next = { ...BD_JUMADA, id: 'bd-1448-6', hijriMonth: 6, startDate: '2026-11-12' };
+    const announced = calendarDays({
+      manual: false,
+      userOffset: 0,
+      country: 'BD',
+      records: [BD_JUMADA, next],
+    });
+    expect(announced('2026-11-11')).toMatchObject({ hijri: thirtieth, certain: true });
+  });
+
   it('12 Hijri months forward and back land on the same month', () => {
     let a = '2026-10-15';
     for (let i = 0; i < 12; i++) a = stepMonth(a, 'hijri', 1, BD);
