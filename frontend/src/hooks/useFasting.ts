@@ -5,7 +5,8 @@ import api from '../lib/api.js';
 import { OfflineQueuedError, peekSyncOutbox, sendOrQueue } from '../utils/syncOutbox.js';
 import { useAuthStore } from '../store/useAuthStore.js';
 import type { FastingCategory, FastingStatus, VoluntaryKind } from '../utils/fastingRules.js';
-import { fastDate } from '@bustandeen/core';
+import { announcedHaramDays, fastDate } from '@bustandeen/core';
+import { readHijriInputs } from '../utils/islamicCalendar.js';
 import { hijriDayOf, isHaramDayRefusal } from '../utils/fastingHijriDay.js';
 
 export interface FastingLog {
@@ -67,11 +68,13 @@ export function useFastingLog(date: string) {
 export function useFastingSummary() {
   const user = useAuthStore((s) => s.user);
   const today = fastDate();
+  // A fast on an announced Eid counts towards nothing. The latest 100 days: 20 years of them.
+  const haram = announcedHaramDays(readHijriInputs()).slice(-100).join(',');
   return useQuery({
-    queryKey: ['fasting', 'summary', today],
+    queryKey: ['fasting', 'summary', today, ...(haram ? [haram] : [])],
     queryFn: async () => {
       const { data } = await api.get<FastingSummary & { ok: boolean }>(
-        `/api/fasting/summary?today=${today}`
+        `/api/fasting/summary?today=${today}${haram && `&haram=${haram}`}`
       );
       return data;
     },

@@ -64,7 +64,8 @@ export const getSummary = async (
 ): Promise<void> => {
   try {
     const today = req.query['today'] as string | undefined;
-    const summary = await fastingService.getSummary(req.user.uid, today);
+    const haram = req.query['haram'] as string | undefined;
+    const summary = await fastingService.getSummary(req.user.uid, today, haram?.split(','));
     res.json({ ok: true, ...summary });
   } catch (err) {
     next(err);
