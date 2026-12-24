@@ -21,7 +21,7 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
-    version: '5.210.5',
+    version: '5.210.7',
     date: '2026-12-24',
     text: {
       en: {
@@ -42,6 +42,24 @@ export const RELEASES: Release[] = [
         fixed: [
           'আপনাদের পাঠানো প্রতিটি বার্তা এখন আমাদের দল দেখতে পায়, যেটি সবচেয়ে বেশি সময় অপেক্ষায় আছে সেটি আগে।',
           'সাইটের ওপরের নতুন কোনো ঘোষণা সংরক্ষণ না হলে আগেরটি আর মুছে যায় না।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.210.6',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Home reminds you not to fast a Friday by itself',
+        fixed: [
+          'When Home suggests a Friday for your next sunnah fast, it now shows the same note as the Fasting page: join it with Thursday or Saturday.',
+        ],
+      },
+      bn: {
+        title: 'শুধু শুক্রবার রোজা রাখার বিষয়ে হোমে এখন মনে করিয়ে দেওয়া হয়',
+        fixed: [
+          'পরবর্তী সুন্নাহ রোজা হিসেবে হোম শুক্রবার দেখালে এখন রোজার পাতার মতোই লেখা থাকে: এর সাথে বৃহস্পতি বা শনিবার যোগ করুন।',
         ],
       },
     },

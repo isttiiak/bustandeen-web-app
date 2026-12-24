@@ -2,7 +2,7 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
-## v5.210.5 - The admin panel shows and saves correct data - 2026-12-24
+## v5.210.7 - The admin panel shows and saves correct data - 2026-12-24
 
 Fourth part of the admin panel audit of 2026-12-24 (items B9, B15, B17 to B21, B23 to B26, Q7).
 
@@ -23,6 +23,12 @@ Fourth part of the admin panel audit of 2026-12-24 (items B9, B15, B17 to B21, B
 ### Tests
 
 - `adminCorrectData.e2e.test.js`, `e2e/admin-data.spec.ts`, `zikrEntry.test.ts`, and a check that payments and costs on the first and last day count in their quarter (Q7).
+
+## v5.210.6 - Home says when a suggested Friday should not be fasted alone - 2026-12-24
+
+### Fixed
+
+- Home's "Next sunnah fast" could suggest a Friday in the first days of Dhul Ḥijjah without the note the Fasting page gives. It now shows the same note, unless today's fast is the Thursday before it. A Friday with its own virtue (ʿArafah, ʿĀshūrāʾ, the white days) needs none, as on the Fasting page. The native app says the same.
 
 ## v5.210.4 - The calendar says "expected" until a month is announced - 2026-12-24
 
