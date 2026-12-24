@@ -41,6 +41,7 @@ import composeEmailRoutes from './routes/composeEmail.routes.js';
 import cspReportRoutes from './routes/cspReport.routes.js';
 import clientErrorRoutes from './routes/clientError.routes.js';
 import emailUpdatesRoutes from './routes/emailUpdates.routes.js';
+import appConfigRoutes from './routes/appConfig.routes.js';
 import cronRoutes from './routes/cron.routes.js';
 import * as healthController from './controllers/health.controller.js';
 import { generalLimiter, authLimiter, zikrLimiter } from './middleware/rateLimiter.js';
@@ -138,6 +139,10 @@ app.use('/api/csp-report', cspReportRoutes);
 app.use('/api/client-errors', clientErrorRoutes);
 // Mail apps unsubscribe many people from one address, so this has its own limit too.
 app.use('/api/email', emailUpdatesRoutes);
+// The native app's update check. Many phones in Bangladesh share one carrier address, so it must
+// not count toward the general limit. It has no limit of its own either: the answer is a constant,
+// and refusing a call (which is logged to the database) would cost more than answering it.
+app.use('/api/app', appConfigRoutes);
 
 // Apply general rate limiter globally
 app.use(generalLimiter);
