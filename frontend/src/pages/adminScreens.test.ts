@@ -21,6 +21,11 @@ import sadaqahAnalytics from '../components/admin/sadaqah/AnalyticsTab.tsx?raw';
 import sadaqahUtils from '../components/admin/sadaqah/adminSadaqahUtils.ts?raw';
 import opsHealth from './AdminOpsHealth.tsx?raw';
 import updateEmails from '../components/AdminUpdateEmails.tsx?raw';
+import fieldError from '../components/admin/FieldError.tsx?raw';
+import queryState from '../components/admin/QueryState.tsx?raw';
+import adminPager from '../components/admin/AdminPager.tsx?raw';
+import libraryItemRow from '../components/admin/LibraryItemRow.tsx?raw';
+import zikrEntryFields from '../components/admin/ZikrEntryFields.tsx?raw';
 import updateEmailRow from '../components/admin/UpdateEmailRow.tsx?raw';
 import reauthDialog from '../components/admin/AdminReauthDialog.tsx?raw';
 import passwordDialog from '../components/admin/AdminPasswordDialog.tsx?raw';
@@ -50,6 +55,11 @@ const FILES: Record<string, string> = {
   AdminZikrRequests: zikrRequests,
   AdminUpdateEmails: updateEmails,
   UpdateEmailRow: updateEmailRow,
+  FieldError: fieldError,
+  QueryState: queryState,
+  AdminPager: adminPager,
+  LibraryItemRow: libraryItemRow,
+  ZikrEntryFields: zikrEntryFields,
   AdminSadaqah: sadaqah,
   // The Sadaqah admin tabs, cut out of the page (audit P4-1).
   AdminSadaqahPendingCard: sadaqahPending,
@@ -114,7 +124,7 @@ describe('zikr request reject email', () => {
 // Reference checks (v5.193.0): clearing a public mark asks first.
 describe('reference checks', () => {
   it('Clear goes through the confirm dialog, never straight from the select', () => {
-    expect(references).toMatch(/else if \(m\) setToClear\(r\)/);
+    expect(references).toMatch(/if \(m\) setToClear\(r\)/);
     expect(references).not.toMatch(/onChange=\{[^}]*clear\.mutate/);
     expect(references).toContain('<ConfirmDialog');
   });

@@ -42,7 +42,6 @@ const PAGE_CAPS: Record<string, number> = {
   'pages/FastingTracker.tsx': 927,
   'pages/ZikrCounter.tsx': 873,
   'pages/IslamicCalendar.tsx': 692,
-  'pages/AdminZikrRequests.tsx': 657,
   'pages/QuranAnalytics.tsx': 612,
 };
 

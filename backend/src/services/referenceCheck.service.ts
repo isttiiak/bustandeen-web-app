@@ -50,6 +50,15 @@ export async function listChecks(): Promise<Record<string, PublicReferenceCheck>
   return Object.fromEntries(rows.map((r) => [r.refId, toPublic(r)]));
 }
 
+/** The same marks for the admin panel, with the account that last saved each.
+ *  Never public: it is an admin's email address. */
+export async function listChecksForAdmin(): Promise<
+  Record<string, PublicReferenceCheck & { savedBy: string }>
+> {
+  const rows = await ReferenceCheck.find({}).sort({ refId: 1 }).limit(2000);
+  return Object.fromEntries(rows.map((r) => [r.refId, { ...toPublic(r), savedBy: r.updatedBy }]));
+}
+
 /** Add or replace the mark on one reference. Returns it, and the mark it replaced. */
 export async function saveCheck(
   input: ReferenceCheckInput,

@@ -21,9 +21,6 @@ import {
   useRejectZikrRequest,
   useReopenZikrRequest,
   useAdminZikrLibrary,
-  useUpdateLibraryItem,
-  useDeleteLibraryItem,
-  type GlobalLibraryItem,
 } from '../hooks/useAdminZikr.js';
 import type {
   GlobalZikrCategory,
@@ -32,6 +29,11 @@ import type {
 } from '../hooks/useZikrRequests.js';
 import { safeHttpsUrl } from '../utils/safeHttpsUrl.js';
 import { QueryState } from '../components/admin/QueryState.js';
+import { FieldError } from '../components/admin/FieldError.js';
+import { LibraryItemRow } from '../components/admin/LibraryItemRow.js';
+import { ZikrEntryFields } from '../components/admin/ZikrEntryFields.js';
+import { focusField } from '../utils/focusField.js';
+import { zikrEntryErrors } from '../utils/zikrEntry.js';
 import { AdminPager } from '../components/admin/AdminPager.js';
 
 type ReviewMode = 'idle' | 'approving' | 'rejecting';
@@ -70,8 +72,12 @@ function RequestCard({ request }: { request: ZikrRequest }) {
     sourceUrl: request.sourceUrl ?? '',
     grade: '',
     virtue: '',
-    category: 'uncategorized' as GlobalZikrCategory,
   });
+  const [category, setCategory] = useState<GlobalZikrCategory>('uncategorized');
+  const [tried, setTried] = useState(false);
+  const formId = `request-${request._id}`;
+  const errors = tried ? zikrEntryErrors(form) : {};
+  const emailMissing = tried && !emailText.trim();
   const [audioAdded, setAudioAdded] = useState(false);
 
   const loadDraft = (type: 'approved' | 'rejected') =>
@@ -89,6 +95,7 @@ function RequestCard({ request }: { request: ZikrRequest }) {
     setEmailText('');
     setAdminNote('');
     setAudioAdded(false);
+    setTried(false);
   };
 
   // The review decision (approve/reject) always goes through regardless of
@@ -108,16 +115,12 @@ function RequestCard({ request }: { request: ZikrRequest }) {
   };
 
   const confirmApprove = () => {
-    if (
-      !form.name.trim() ||
-      !form.arabic.trim() ||
-      !form.meaning.trim() ||
-      !form.source.trim() ||
-      !form.sourceUrl.trim()
-    )
-      return;
+    setTried(true);
+    const [first] = Object.keys(zikrEntryErrors(form));
+    const refused = first ?? (emailText.trim() ? null : 'email');
+    if (refused) return focusField(document.getElementById(`${formId}-${refused}`));
     approve.mutate(
-      { id: request._id, ...form, audioAdded, emailBody: emailText.trim() },
+      { id: request._id, ...form, category, audioAdded, emailBody: emailText.trim() },
       { onSuccess: afterDecision }
     );
   };
@@ -278,75 +281,17 @@ function RequestCard({ request }: { request: ZikrRequest }) {
           <p className="text-white/70 text-[10px] uppercase tracking-wide font-bold">
             {t('adminZikr.finalFields', 'Final library entry (edit as needed)')}
           </p>
-          <input
-            className={`${ADMIN_INPUT_SM} w-full`}
-            placeholder="Name"
-            aria-label="Name"
-            value={form.name}
-            onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+          <ZikrEntryFields
+            id={formId}
+            value={form}
+            errors={errors}
+            onChange={(patch) => setForm((f) => ({ ...f, ...patch }))}
           />
-          <input
-            dir="rtl"
-            className={`${ADMIN_INPUT_SM} w-full`}
-            placeholder="Arabic"
-            aria-label="Arabic"
-            value={form.arabic}
-            onChange={(e) => setForm((f) => ({ ...f, arabic: e.target.value }))}
-          />
-          <input
-            className={`${ADMIN_INPUT_SM} w-full`}
-            placeholder="Transliteration (optional)"
-            aria-label="Transliteration (optional)"
-            value={form.transliteration}
-            onChange={(e) => setForm((f) => ({ ...f, transliteration: e.target.value }))}
-          />
-          <textarea
-            className={`${ADMIN_INPUT_SM} w-full`}
-            placeholder="Meaning"
-            aria-label="Meaning"
-            rows={2}
-            value={form.meaning}
-            onChange={(e) => setForm((f) => ({ ...f, meaning: e.target.value }))}
-          />
-          <div className="grid grid-cols-2 gap-2">
-            <input
-              className={`${ADMIN_INPUT_SM} w-full`}
-              placeholder="Source (e.g. Bukhari 6306)"
-              aria-label="Source (e.g. Bukhari 6306)"
-              value={form.source}
-              onChange={(e) => setForm((f) => ({ ...f, source: e.target.value }))}
-            />
-            <input
-              className={`${ADMIN_INPUT_SM} w-full`}
-              placeholder="Source URL"
-              aria-label="Source URL"
-              value={form.sourceUrl}
-              onChange={(e) => setForm((f) => ({ ...f, sourceUrl: e.target.value }))}
-            />
-          </div>
-          <div className="grid grid-cols-2 gap-2">
-            <input
-              className={`${ADMIN_INPUT_SM} w-full`}
-              placeholder="Grade (optional)"
-              aria-label="Grade (optional)"
-              value={form.grade}
-              onChange={(e) => setForm((f) => ({ ...f, grade: e.target.value }))}
-            />
-            <input
-              className={`${ADMIN_INPUT_SM} w-full`}
-              placeholder="Virtue (optional)"
-              aria-label="Virtue (optional)"
-              value={form.virtue}
-              onChange={(e) => setForm((f) => ({ ...f, virtue: e.target.value }))}
-            />
-          </div>
           <select
             aria-label="Category"
             className={`${ADMIN_INPUT_SM} w-full`}
-            value={form.category}
-            onChange={(e) =>
-              setForm((f) => ({ ...f, category: e.target.value as GlobalZikrCategory }))
-            }
+            value={category}
+            onChange={(e) => setCategory(e.target.value as GlobalZikrCategory)}
           >
             {CATEGORY_OPTIONS.map((c) => (
               <option key={c.value} value={c.value}>
@@ -380,15 +325,25 @@ function RequestCard({ request }: { request: ZikrRequest }) {
               </span>
             </span>
           </label>
-          <p className="text-white/70 text-[10px] uppercase tracking-wide font-bold pt-1">
+          <label
+            htmlFor={`${formId}-email`}
+            className="block text-white/70 text-[10px] uppercase tracking-wide font-bold pt-1"
+          >
             {t('adminZikr.emailToUser', 'Email to the requester (editable)')}
-          </p>
+          </label>
           <textarea
-            className={`${ADMIN_INPUT_SM} w-full font-mono`}
+            id={`${formId}-email`}
+            aria-required
+            aria-invalid={emailMissing}
+            aria-describedby={emailMissing ? `${formId}-email-error` : undefined}
+            className={`${ADMIN_INPUT_SM} w-full font-mono ${emailMissing ? '!border-red-400' : ''}`}
             rows={6}
             value={emailText}
             onChange={(e) => setEmailText(e.target.value)}
           />
+          <FieldError id={`${formId}-email-error`}>
+            {emailMissing ? 'Write the email to the requester.' : undefined}
+          </FieldError>
           <div className="flex gap-2 pt-1">
             <button onClick={confirmApprove} disabled={sending} className={BTN_PRIMARY}>
               {approve.isPending ? '…' : t('adminZikr.confirmApprove', 'Add to library & notify')}
@@ -447,132 +402,6 @@ function RequestCard({ request }: { request: ZikrRequest }) {
         </div>
       )}
     </motion.div>
-  );
-}
-
-function LibraryItemRow({ item }: { item: GlobalLibraryItem }) {
-  const { t } = useTranslation();
-  const update = useUpdateLibraryItem();
-  const del = useDeleteLibraryItem();
-  const [editing, setEditing] = useState(false);
-  const [form, setForm] = useState({
-    name: item.name,
-    arabic: item.arabic,
-    transliteration: item.transliteration ?? '',
-    meaning: item.meaning,
-    source: item.source,
-    sourceUrl: item.sourceUrl,
-    grade: item.grade ?? '',
-    virtue: item.virtue ?? '',
-  });
-
-  const save = () => {
-    update.mutate({ id: item._id, ...form }, { onSuccess: () => setEditing(false) });
-  };
-
-  if (!editing) {
-    return (
-      <div className="flex items-start justify-between gap-3 border-b border-brand-border/60 pb-3 last:border-0 last:pb-0">
-        <div className="min-w-0">
-          <p className="text-white font-bold text-sm">{item.name}</p>
-          <p className="text-white/70 text-xs truncate">{item.meaning}</p>
-          <p className="text-white/70 text-[10px] mt-0.5">{item.category}</p>
-        </div>
-        <div className="flex gap-2 shrink-0">
-          <button onClick={() => setEditing(true)} className={BTN_SMALL}>
-            {t('adminSadaqah.edit', 'Edit')}
-          </button>
-          <button
-            onClick={() => {
-              if (
-                confirm(
-                  t('adminZikrLibrary.confirmDelete', 'Delete this library entry permanently?')
-                )
-              )
-                del.mutate(item._id);
-            }}
-            className={BTN_DANGER}
-          >
-            {t('adminSadaqah.delete', 'Delete')}
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="space-y-2 border-b border-brand-border/60 pb-3 last:border-0 last:pb-0">
-      <input
-        className={`${ADMIN_INPUT_SM} w-full`}
-        placeholder="Name"
-        aria-label="Name"
-        value={form.name}
-        onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-      />
-      <input
-        dir="rtl"
-        className={`${ADMIN_INPUT_SM} w-full`}
-        placeholder="Arabic"
-        aria-label="Arabic"
-        value={form.arabic}
-        onChange={(e) => setForm((f) => ({ ...f, arabic: e.target.value }))}
-      />
-      <input
-        className={`${ADMIN_INPUT_SM} w-full`}
-        placeholder="Transliteration"
-        aria-label="Transliteration"
-        value={form.transliteration}
-        onChange={(e) => setForm((f) => ({ ...f, transliteration: e.target.value }))}
-      />
-      <textarea
-        className={`${ADMIN_INPUT_SM} w-full`}
-        rows={2}
-        placeholder="Meaning"
-        aria-label="Meaning"
-        value={form.meaning}
-        onChange={(e) => setForm((f) => ({ ...f, meaning: e.target.value }))}
-      />
-      <div className="grid grid-cols-2 gap-2">
-        <input
-          className={`${ADMIN_INPUT_SM} w-full`}
-          placeholder="Source"
-          aria-label="Source"
-          value={form.source}
-          onChange={(e) => setForm((f) => ({ ...f, source: e.target.value }))}
-        />
-        <input
-          className={`${ADMIN_INPUT_SM} w-full`}
-          placeholder="Source URL"
-          aria-label="Source URL"
-          value={form.sourceUrl}
-          onChange={(e) => setForm((f) => ({ ...f, sourceUrl: e.target.value }))}
-        />
-      </div>
-      <div className="grid grid-cols-2 gap-2">
-        <input
-          className={`${ADMIN_INPUT_SM} w-full`}
-          placeholder="Grade"
-          aria-label="Grade"
-          value={form.grade}
-          onChange={(e) => setForm((f) => ({ ...f, grade: e.target.value }))}
-        />
-        <input
-          className={`${ADMIN_INPUT_SM} w-full`}
-          placeholder="Virtue"
-          aria-label="Virtue"
-          value={form.virtue}
-          onChange={(e) => setForm((f) => ({ ...f, virtue: e.target.value }))}
-        />
-      </div>
-      <div className="flex gap-2">
-        <button onClick={save} disabled={update.isPending} className={BTN_PRIMARY}>
-          {update.isPending ? '…' : t('adminSadaqah.save', 'Save')}
-        </button>
-        <button onClick={() => setEditing(false)} className={BTN_SMALL}>
-          {t('adminZikr.cancel', 'Cancel')}
-        </button>
-      </div>
-    </div>
   );
 }
 

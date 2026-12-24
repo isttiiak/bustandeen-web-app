@@ -17,15 +17,20 @@ import {
 import Seo from '../components/Seo.js';
 import { useAdminStore } from '../store/useAdminStore.js';
 import {
+  defaultFeedbackSort,
   useAdminFeedback,
   useReplyFeedback,
   useMarkRepliedExternal,
   useArchiveFeedback,
   useDeleteFeedback,
   type AdminFeedbackMessage,
+  type FeedbackSort,
   type FeedbackStatus,
 } from '../hooks/useAdminFeedback.js';
+import { AdminPager } from '../components/admin/AdminPager.js';
 import { QueryState } from '../components/admin/QueryState.js';
+
+const PAGE_SIZE = 50;
 
 function FeedbackCard({ message }: { message: AdminFeedbackMessage }) {
   const { t } = useTranslation();
@@ -152,7 +157,9 @@ function FeedbackCard({ message }: { message: AdminFeedbackMessage }) {
 export default function AdminFeedback() {
   const { t } = useTranslation();
   const [filter, setFilter] = useState<FeedbackStatus | 'all'>('open');
-  const query = useAdminFeedback(filter, 1, 50);
+  const [sort, setSort] = useState<FeedbackSort>(defaultFeedbackSort('open'));
+  const [page, setPage] = useState(1);
+  const query = useAdminFeedback(filter, page, PAGE_SIZE, sort);
   const data = query.data;
 
   return (
@@ -173,13 +180,32 @@ export default function AdminFeedback() {
           {(['open', 'replied', 'archived', 'all'] as const).map((s) => (
             <button
               key={s}
-              onClick={() => setFilter(s)}
+              onClick={() => {
+                setFilter(s);
+                setSort(defaultFeedbackSort(s));
+                setPage(1);
+              }}
               aria-pressed={filter === s}
               className={`${OPTION_CHIP} capitalize ${filter === s ? OPTION_ON : OPTION_OFF}`}
             >
               {s}
             </button>
           ))}
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p role="status" className="text-white/70 text-xs">
+            {data && `${data.total} message${data.total === 1 ? '' : 's'}`}
+          </p>
+          <button
+            onClick={() => {
+              setSort(sort === 'oldest' ? 'newest' : 'oldest');
+              setPage(1);
+            }}
+            aria-pressed={sort === 'oldest'}
+            className={`${OPTION_CHIP} ${sort === 'oldest' ? OPTION_ON : OPTION_OFF}`}
+          >
+            {t('adminFeedback.oldestFirst', 'Oldest first')}
+          </button>
         </div>
 
         <div className="space-y-3">
@@ -192,6 +218,8 @@ export default function AdminFeedback() {
             <FeedbackCard key={m._id} message={m} />
           ))}
         </div>
+
+        <AdminPager page={page} total={data?.total} limit={PAGE_SIZE} onPage={setPage} />
       </div>
     </AnimatedBackground>
   );

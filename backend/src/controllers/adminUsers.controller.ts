@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import * as adminUsersService from '../services/adminUsers.service.js';
 import { logAdminAction } from '../services/adminAudit.service.js';
+import { handleServiceError } from '../utils/httpError.js';
 
 const USER_LIST_SHOWS: adminUsersService.UserListShow[] = [
   'all',
@@ -11,15 +12,6 @@ const USER_LIST_SHOWS: adminUsersService.UserListShow[] = [
 
 const paramString = (v: string | string[] | undefined): string =>
   (Array.isArray(v) ? v[0] : v) ?? '';
-
-const handleServiceError = (err: unknown, res: Response, next: NextFunction): void => {
-  const status = (err as { status?: number }).status;
-  if (status) {
-    res.status(status).json({ ok: false, error: (err as Error).message });
-    return;
-  }
-  next(err);
-};
 
 export const listHandler = async (
   req: Request,

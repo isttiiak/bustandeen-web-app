@@ -8,6 +8,7 @@ import { isDeadSignIn } from '../utils/adminAuthProblem.js';
 
 interface SessionAnswer {
   email: string;
+  displayName?: string | null;
   role: AdminRole;
   ansarDomain: AnsarDomain | null;
   mfa?: 'ok' | 'verify' | 'enroll';
@@ -36,7 +37,8 @@ async function check(user: User): Promise<void> {
     // The second factor (T1.4): 'verify' / 'enroll' show AdminMfaStep.
     const mfa = res.data.mfa ?? 'ok';
     if (mfa !== 'ok') clearAdminMfaProof();
-    store.setSession(res.data.email, res.data.role, res.data.ansarDomain ?? null, mfa);
+    const { email, role, ansarDomain, displayName } = res.data;
+    store.setSession(email, role, ansarDomain ?? null, mfa, displayName ?? null);
   } catch (err) {
     const current = adminAuth.currentUser;
     if (current && current.uid !== user.uid) return;

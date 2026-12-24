@@ -21,6 +21,32 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.210.7',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Clearer credit for checked references',
+        added: [
+          'When our team marks a reference as checked, it now always carries the name of the person or scholar who checked it.',
+        ],
+        fixed: [
+          'Our team now sees every message you send, with the longest waiting first.',
+          'A new notice at the top of the site can no longer remove the old one if it fails to save.',
+        ],
+      },
+      bn: {
+        title: 'যাচাই করা রেফারেন্সে যাচাইকারীর নাম আরও স্পষ্ট',
+        added: [
+          'আমাদের দল কোনো রেফারেন্স যাচাই করা হয়েছে বলে চিহ্নিত করলে এখন সব সময় যিনি যাচাই করেছেন, তাঁর বা সেই আলেমের নাম থাকে।',
+        ],
+        fixed: [
+          'আপনাদের পাঠানো প্রতিটি বার্তা এখন আমাদের দল দেখতে পায়, যেটি সবচেয়ে বেশি সময় অপেক্ষায় আছে সেটি আগে।',
+          'সাইটের ওপরের নতুন কোনো ঘোষণা সংরক্ষণ না হলে আগেরটি আর মুছে যায় না।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.210.6',
     date: '2026-12-24',
     text: {
