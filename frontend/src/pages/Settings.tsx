@@ -19,6 +19,7 @@ import { SettingsBackupControls } from '../components/settings/SettingsBackupCon
 import { SettingsDangerZone } from '../components/settings/SettingsDangerZone.js';
 import { SettingsDayStartSection } from '../components/settings/SettingsDayStartSection.js';
 import { SettingsDisplaySections } from '../components/settings/SettingsDisplaySections.js';
+import { SettingsEmailSection } from '../components/settings/SettingsEmailSection.js';
 import { SettingsLanguageSection } from '../components/settings/SettingsLanguageSection.js';
 import { SettingsMusafirSection } from '../components/settings/SettingsMusafirSection.js';
 import { SectionCard } from '../components/settings/settingsParts.js';
@@ -98,6 +99,9 @@ export default function Settings() {
               <KazaDebtReset row />
             </div>
           </SectionCard>
+
+          {/* ── Emails from us (accounts only) ── */}
+          <SettingsEmailSection />
 
           {/* ── Your data ── */}
           <SectionCard

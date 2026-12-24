@@ -245,6 +245,7 @@ const READS: [RegExp, object][] = [
       notSet: 112,
       notSetUsers: [],
       notSetListTruncated: false,
+      optedOut: 7,
       trailer: 'Warm regards,\nBustandeen\nNourish Your Deen',
       maxLength: 10_000,
       sender: 'ansar@example.test',

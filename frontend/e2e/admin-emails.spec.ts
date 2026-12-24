@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { adminRead } from './adminData.js';
 import { mockAdmin, signIn } from './adminMock.js';
 
 // Admin audit 2026-12-24, PR 2: emails from the panel (Firebase and the API
@@ -17,6 +18,7 @@ const campaign = (sent: number) => ({
   sent,
   failed: 0,
   pending: 60 - sent,
+  skipped: 0,
 });
 const audience = {
   ok: true,
@@ -25,6 +27,7 @@ const audience = {
   notSet: 0,
   notSetUsers: [],
   notSetListTruncated: false,
+  optedOut: 0,
   trailer: 'Warm regards,\nBustandeen\nNourish Your Deen',
   maxLength: 10_000,
   sender: 'ansar@bustandeen.com',
@@ -123,4 +126,35 @@ test('an email that did not go out says so and keeps the text', async ({ page })
   await expect(page.getByRole('alert')).toContainText('was not sent');
   await expect(page.getByRole('textbox', { name: 'Subject' })).toHaveValue('Salam');
   await expect(page.getByText('Sent.', { exact: true })).toHaveCount(0);
+});
+
+test('people who turned update emails off are counted, and cannot be sent a nudge', async ({
+  page,
+}) => {
+  await mockAdmin(page, {
+    api: (path, method) => {
+      if (path.endsWith('/users/uid1')) {
+        const [status, body] = adminRead(path) as [number, { user: object }];
+        return [status, { ...body, user: { ...body.user, emailOptOutAt: '2026-12-20T10:00:00Z' } }];
+      }
+      if (path.endsWith('/update-emails') && method === 'GET') {
+        const done = { ...campaign(58), pending: 0, skipped: 2 };
+        return [200, { ok: true, campaigns: [done] }];
+      }
+      return adminRead(path);
+    },
+  });
+  await page.goto('/admin/broadcast');
+  await signIn(page);
+  await page
+    .getByRole('button', { name: /update email/i })
+    .first()
+    .click();
+  await expect(page.getByText('7 turned update emails off')).toBeVisible();
+  await expect(page.getByText('2 skipped')).toBeVisible();
+
+  await page.goto('/admin/users/uid1');
+  await expect(page.getByText(/^Turned off/)).toBeVisible();
+  await expect(page.getByText('a re-engagement email cannot be sent')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Draft re-engagement email' })).toHaveCount(0);
 });

@@ -130,7 +130,8 @@ ${trailer}`);
         Sends an update email from{' '}
         <b className="text-white/70">{audience?.sender ?? 'ansar@bustandeen.com'}</b> to the
         accounts you choose. Choose a group or type custom addresses (handy for a test send), then
-        write the message. Everyone receives the same text.
+        write the message. Everyone receives the same text, with their own link to stop these emails
+        added at the end.
       </p>
 
       <div className={`${CARD} p-4 space-y-4`}>
@@ -328,6 +329,8 @@ ${trailer}`);
           {audience && (
             <p className="text-white/70 text-xs">
               {recipientCount} recipient{recipientCount === 1 ? '' : 's'}
+              {audience.optedOut > 0 &&
+                `. ${audience.optedOut} turned update emails off and will not get it.`}
             </p>
           )}
           <button onClick={() => setConfirmOpen(true)} disabled={!canSend} className={BTN_PRIMARY}>
@@ -340,11 +343,14 @@ ${trailer}`);
             <div className="h-1.5 rounded-full bg-brand-border overflow-hidden">
               <div
                 className="h-full bg-brand-emerald transition-all"
-                style={{ width: `${((progress.sent + progress.failed) / progress.total) * 100}%` }}
+                style={{
+                  width: `${((progress.total - progress.pending) / progress.total) * 100}%`,
+                }}
               />
             </div>
             <p className="text-white/70">
               {progress.sent} sent, {progress.failed} failed, {progress.pending} to go
+              {progress.skipped > 0 ? `, ${progress.skipped} skipped` : ''}
               {progress.pending === 0 && !send.isPending ? '. Done.' : ''}
             </p>
           </div>

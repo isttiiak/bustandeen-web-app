@@ -21,7 +21,7 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
-    version: '5.210.9',
+    version: '5.211.1',
     date: '2026-12-24',
     text: {
       en: {
@@ -38,6 +38,28 @@ export const RELEASES: Release[] = [
           'আজকের নিয়ত করা রোজা এখন মাগরিবের পর আপনার সর্বশেষ তথ্য আসার পরই সম্পন্ন হিসেবে গণনা হয়। তাই অন্য ডিভাইসে ভাঙা বা মুছে ফেলা রোজা তেমনই থাকে। ইন্টারনেট না থাকলে নিজে সম্পন্ন হিসেবে চিহ্নিত করুন।',
           'কোনো দিনের রোজা লগ করার পর সেদিন ঈদ ঘোষণা হলে, এখন রোজার পাতা থেকেই সেটি মুছে ফেলা যায়।',
           'পরের মাসের ঘোষণা না আসা পর্যন্ত ইসলামি ক্যালেন্ডারে মাসের ৩০ তারিখের পাশে "সম্ভাব্য" লেখা থাকে।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.211.0',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'You choose whether we send you news',
+        added: [
+          'Update emails now end with a link to stop them. One tap on the page it opens is enough, without signing in.',
+          'Settings has a new Emails part with a switch for update emails. Receipts, replies and sign-in emails always reach you.',
+          'A guide to the emails we send: Emails from Bustandeen.',
+        ],
+      },
+      bn: {
+        title: 'আমাদের খবর পাবেন কি না, আপনিই ঠিক করুন',
+        added: [
+          'খবরাখবরের ইমেইলের শেষে এখন তা বন্ধ করার লিঙ্ক থাকে। যে পাতা খোলে সেখানে একবার চাপলেই হয়, সাইন ইন করতে হয় না।',
+          'সেটিংসে নতুন ইমেইল অংশে খবরাখবরের ইমেইলের একটি সুইচ আছে। রসিদ, উত্তর ও সাইন-ইনের ইমেইল সব সময়ই পাবেন।',
+          'আমাদের পাঠানো ইমেইল নিয়ে একটি গাইড: Bustandeen-এর ইমেইল।',
         ],
       },
     },

@@ -78,6 +78,7 @@ export const updateUserSchema = z.object({
     // The prayer date now, sent with a mode change by apps that store prayers by it.
     prayerDatesFrom: clientToday.optional(),
     aiEnabled: z.boolean().optional(),
+    emailUpdates: z.boolean().optional(),
     onboarded: z.literal(true).optional(),
   }),
 });

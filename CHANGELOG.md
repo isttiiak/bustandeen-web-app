@@ -2,13 +2,34 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
-## v5.210.9 - Fasting: safer counting, removal on Eid, and an expected 30th - 2026-12-24
+## v5.211.1 - Fasting: safer counting, removal on Eid, and an expected 30th - 2026-12-24
 
 ### Fixed
 
 - **Today's intended fast is counted only from a log the server gave after Maghrib.** The Fasting page counted whatever copy it had: one read before Maghrib could miss that the fast was broken or removed on another device, and the save wrote over that. An older copy is now read again first; offline nothing is counted and "I completed it!" is there. A tap, and the roll-back of a save that failed, no longer pass for a fresh read, and nothing is counted while an offline change to the day is waiting. Never on a ḥarām day.
 - **A fast on a day that turned out to be ḥarām can be removed on the Fasting page.** When Eid was announced after the fast was logged, the page showed only the ruling. It now has "Remove this fast log" under it (`FastingHaramDay.tsx`).
 - **The calendar says "Expected" for a 30th that no announcement has fixed.** Until the next month is announced, an announced month may still end on the 29th. Core 0.15.0 adds `CalendarDay.certain` for it. The dates do not change.
+
+## v5.211.0 - Update emails can be turned off - 2026-12-24
+
+Sixth part of the admin panel audit of 2026-12-24 (item S9, decision D1).
+
+### Added
+
+- **A way out of every update and re-engagement email**: a signed link at the end, and the headers that give mail apps their own Unsubscribe button (`List-Unsubscribe`, one-click per RFC 8058). The link opens `/unsubscribe`, which asks first, because mail scanners open every link. It needs no sign-in, never expires, and can only turn these emails off or on for one account.
+- **Settings, Emails**: a switch for update emails (`emailUpdates` on the user the app gets; `User.emailOptOutAt` in the database).
+- **Nobody who opted out is emailed**: group sends leave them out and show how many, a typed address that opted out is skipped, and each person is checked again right before sending, so a send finished days later respects a change made in between. A re-engagement email to them is refused.
+- A Bayan guide: Emails from Bustandeen. `/privacy` names the switch and the date we keep.
+
+### Changed
+
+- A stopped update that is resumed also skips accounts that were blocked or deleted since. The history shows "skipped" with the reason.
+
+Receipts, replies, welcome emails sent by hand, one-off emails from the panel, sign-up and password emails are not affected.
+
+### Tests
+
+- `emailUnsubscribe.e2e.test.js`, `e2e/unsubscribe.spec.ts`, `e2e/admin-emails.spec.ts`.
 
 ## v5.210.8 - The admin panel records more, and asks before it changes access - 2026-12-24
 

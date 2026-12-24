@@ -223,6 +223,14 @@ export default function AdminUserDetail() {
                 }
               />
               <Field
+                label="Update emails"
+                value={
+                  user.emailOptOutAt
+                    ? `Turned off ${new Date(user.emailOptOutAt).toLocaleDateString()}`
+                    : 'On'
+                }
+              />
+              <Field
                 label={t('adminUserDetail.uid', 'UID')}
                 value={<span className="font-mono text-xs break-all">{user.uid}</span>}
               />
@@ -303,7 +311,12 @@ export default function AdminUserDetail() {
               </div>
 
               <div className={`${CARD} p-4 space-y-3`}>
-                {!reengagementForm ? (
+                {user.emailOptOutAt ? (
+                  <p className="text-white/70 text-sm">
+                    This person turned update emails off, so a re-engagement email cannot be sent.
+                    Replies and receipts still reach them.
+                  </p>
+                ) : !reengagementForm ? (
                   <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div className="space-y-1">
                       <p className="text-white/70 text-sm">
