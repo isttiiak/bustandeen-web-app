@@ -31,6 +31,9 @@ export {
   type SalatDebt,
 } from './useSalatDebt.js';
 
+// The nafl writes, and the nafl of a Hijri day, live in useNafl.ts; imported from here as before.
+export { useUpdateNafl } from './useNafl.js';
+
 // Thrown from a mutationFn to tell onError/onSettled "this wasn't a real
 // failure — it's queued for replay, keep the optimistic UI as-is."
 class OfflineQueuedError extends Error {
@@ -321,6 +324,8 @@ export interface UpdateNaflVars {
   /** The prayer date the nafl is listed under. */
   date: string;
   completedAt?: string;
+  /** The Hijri day of the tap; for a Hijri-day write, the day it sets. Not known on a past date. */
+  day?: string;
 }
 
 export interface SalatAnalytics {
@@ -499,62 +504,6 @@ export function useUpdatePrayer() {
       void qc.invalidateQueries({ queryKey: ['salat', 'debt'] });
       void qc.invalidateQueries({ queryKey: ['salat', 'debtUnits'] });
       void qc.invalidateQueries({ queryKey: ['salat', 'debtHistory'] });
-    },
-  });
-}
-
-export function useUpdateNafl() {
-  const qc = useQueryClient();
-  return useMutation({
-    networkMode: 'always', // see useUpdatePrayer
-    mutationFn: async (tap: UpdateNaflVars) => {
-      const vars = { ...tap, completedAt: new Date().toISOString() };
-      try {
-        const { data } = await api.patch<{ ok: boolean; log: SalatLog }>('/api/salat/nafl', vars);
-        return data.log;
-      } catch (err) {
-        if (isNetworkError(err)) {
-          enqueueSalatOp({ kind: 'nafl', vars });
-          throw new OfflineQueuedError();
-        }
-        throw err;
-      }
-    },
-    onMutate: async (vars) => {
-      const key = ['salat', 'log', vars.date];
-      await qc.cancelQueries({ queryKey: key });
-      const previous = qc.getQueryData<SalatLog>(key);
-      qc.setQueryData<SalatLog>(key, (old) => {
-        if (!old) return old;
-        return {
-          ...old,
-          nafl: {
-            completed: vars.completed,
-            types: vars.types,
-            rakat: vars.rakat,
-            completedAt: vars.completed ? new Date().toISOString() : undefined,
-          },
-        };
-      });
-      return { previous, key };
-    },
-    onError: (err, _vars, context) => {
-      if (err instanceof OfflineQueuedError) {
-        toast(
-          i18n.t(
-            'salat.toast.offline',
-            "You're offline. This will sync automatically once you're back online."
-          ),
-          { icon: '📶', id: 'salat-offline' }
-        );
-        return;
-      }
-      if (context?.previous !== undefined) qc.setQueryData(context.key, context.previous);
-    },
-    onSettled: (_data, err, vars) => {
-      if (err instanceof OfflineQueuedError) return;
-      void qc.invalidateQueries({ queryKey: ['salat', 'log', vars.date] });
-      void qc.invalidateQueries({ queryKey: ['salat', 'analytics'] });
     },
   });
 }
@@ -780,7 +729,11 @@ export async function replaySalatOutbox(qc: QueryClient): Promise<void> {
       continue;
     }
     try {
-      await api.patch(`/api/salat/${op.kind}`, salatOpBody(op));
+      if (op.kind === 'naflDay')
+        await api.put('/api/salat/nafl/day', salatOpBody(op), {
+          headers: { 'X-Client-Op-Id': op.id },
+        });
+      else await api.patch(`/api/salat/${op.kind}`, salatOpBody(op));
       removeSalatOp(op.id);
       replayedAny = true;
     } catch (err) {

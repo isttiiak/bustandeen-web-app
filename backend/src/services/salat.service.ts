@@ -10,7 +10,9 @@ import SalatLog, {
   NaflType,
   MissedReason,
   JamKind,
+  type INaflEntry,
 } from '../models/SalatLog.js';
+import { partsAfterTotal, partsOf, setDay } from '../utils/naflDays.js';
 import { openDayFor, takeBackCredit } from './salatAuto.service.js';
 import * as salatDebtService from './salatDebt.service.js';
 import { getExcusedDaySet, getExcusedPrayersByDay, getPartialExcusedMap } from './cycle.service.js';
@@ -235,7 +237,9 @@ export async function updateNafl(
   rakat: number,
   date?: string,
   /** The moment of the tap, from the app (older apps: the server's clock). */
-  completedAt?: string
+  completedAt?: string,
+  /** The Hijri day of the tap: where a kind it adds is counted (older apps: not known). */
+  day?: string
 ) {
   const d = date ?? todayDateString();
   return withLogRace(async () => {
@@ -245,20 +249,110 @@ export async function updateNafl(
       log.nafl?.completed === completed &&
       [...(log.nafl?.types ?? [])].sort().join() === [...types].sort().join();
 
+    const next = { completed, types, rakat: Math.max(2, rakat) };
+    const at = believableMoment(completedAt) ?? new Date();
+    const byDay = partsAfterTotal(plainNafl(log.nafl), next, day, at);
+
     log.nafl = {
-      completed,
-      types,
-      rakat: Math.max(2, rakat),
-      completedAt: !completed
-        ? undefined
-        : same
-          ? log.nafl?.completedAt
-          : (believableMoment(completedAt) ?? new Date()),
+      ...next,
+      completedAt: !completed ? undefined : same ? log.nafl?.completedAt : at,
+      ...(byDay.length ? { byDay } : {}),
     };
 
     await log.save();
     return log;
   });
+}
+
+/** A row's nafl as plain values (Mongoose arrays and sub-documents compare and copy badly). */
+const plainNafl = (n: INaflEntry | undefined): INaflEntry | undefined =>
+  n && {
+    completed: n.completed,
+    types: [...n.types],
+    rakat: n.rakat,
+    completedAt: n.completedAt,
+    byDay: (n.byDay ?? []).map((p) => ({
+      day: p.day,
+      types: [...p.types],
+      rakat: p.rakat,
+      ...(p.completedAt ? { completedAt: p.completedAt } : {}),
+    })),
+  };
+
+export interface NaflDayInput {
+  /** The Hijri day, named by the date of its daylight. */
+  day: string;
+  /** The prayer date the person is on: the row new kinds go to (`day` or the day before). */
+  date: string;
+  completed: boolean;
+  types: NaflType[];
+  rakat: number;
+  completedAt?: string;
+}
+
+/** Sets all the nafl of one Hijri day (Maghrib to Maghrib), which two rows share. */
+export async function setNaflDay(userId: string, input: NaflDayInput): Promise<void> {
+  const { day, date, completed, types } = input;
+  const otherDate = date === day ? shiftDateStr(day, -1) : day;
+  const at = believableMoment(input.completedAt) ?? new Date();
+  await withLogRace(async () => {
+    const found = await SalatLog.find({ userId, date: { $in: [date, otherDate] } });
+    found.forEach(normaliseLegacyPrayers);
+    const target = found.find((l) => l.date === date);
+    const other = found.find((l) => l.date === otherDate);
+    const next = setDay(
+      plainNafl(target?.nafl),
+      plainNafl(other?.nafl),
+      day,
+      { completed, types: [...new Set(types)], rakat: Math.max(2, input.rakat) },
+      at
+    );
+    // A cleared day never creates a row, and the second row is only ever changed.
+    if (target || next.target.completed) {
+      const row = target ?? new SalatLog({ userId, date });
+      row.nafl = next.target;
+      await row.save();
+    }
+    if (other) {
+      other.nafl = next.other;
+      await other.save();
+    }
+  });
+}
+
+export interface NaflDay {
+  day: string;
+  completed: true;
+  types: NaflType[];
+  rakat: number;
+  completedAt?: Date;
+}
+
+/** The nafl of each Hijri day from `from` to `to` that has any. Marks without a known Hijri
+ * day (made before v5.210.0, or on a past date) are left out: they are on the Salat page. */
+export async function getNaflDays(userId: string, from: string, to: string): Promise<NaflDay[]> {
+  const rows = await SalatLog.find({
+    userId,
+    date: { $gte: shiftDateStr(from, -1), $lte: to },
+    'nafl.byDay.0': { $exists: true },
+  })
+    .select('date nafl')
+    .sort({ date: 1 })
+    .lean();
+  const days = new Map<string, NaflDay>();
+  for (const part of rows.flatMap((r) => partsOf(r.nafl))) {
+    if (part.day < from || part.day > to) continue;
+    const seen = days.get(part.day);
+    const at = [seen?.completedAt, part.completedAt].filter((d) => d !== undefined).at(-1);
+    days.set(part.day, {
+      day: part.day,
+      completed: true,
+      types: [...new Set([...(seen?.types ?? []), ...part.types])],
+      rakat: (seen?.rakat ?? 0) + part.rakat,
+      ...(at ? { completedAt: at } : {}),
+    });
+  }
+  return [...days.values()].sort((a, b) => (a.day < b.day ? -1 : 1));
 }
 
 /** Shift a YYYY-MM-DD date string by `delta` days (pure string math, no TZ). */

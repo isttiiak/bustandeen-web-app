@@ -20,7 +20,8 @@ interface QueuedPrayerOp {
 }
 interface QueuedNaflOp {
   id: string;
-  kind: 'nafl';
+  /** `nafl`: the total of a prayer date. `naflDay`: all of one Hijri day (vars.day). */
+  kind: 'nafl' | 'naflDay';
   vars: UpdateNaflVars;
   queuedAt: number;
   owner?: string;
@@ -60,7 +61,8 @@ function writeQueue(queue: QueuedSalatOp[]): void {
 function opKey(op: NewSalatOp): string {
   return op.kind === 'prayer'
     ? `prayer:${op.vars.date ?? ''}:${op.vars.prayer}`
-    : `nafl:${op.vars.date ?? ''}`;
+    : // Before and after Maghrib are two Hijri days on one date: both taps must be sent.
+      `${op.kind}:${op.vars.date ?? ''}:${op.vars.day ?? ''}`;
 }
 
 /** An edit of the same mark made while still offline is not a new moment (time audit h). */
@@ -69,7 +71,7 @@ function keepFirstMoment(op: NewSalatOp, earlier: QueuedSalatOp | undefined): Ne
     if (earlier.vars.status !== op.vars.status) return op;
     return { ...op, vars: { ...op.vars, prayedAt: earlier.vars.prayedAt ?? op.vars.prayedAt } };
   }
-  if (op.kind === 'nafl' && earlier?.kind === 'nafl') {
+  if (op.kind !== 'prayer' && earlier && earlier.kind !== 'prayer') {
     const done = (v: UpdateNaflVars) => `${v.completed} ${[...v.types].sort().join()}`;
     if (done(earlier.vars) !== done(op.vars)) return op;
     const completedAt = earlier.vars.completedAt ?? op.vars.completedAt;

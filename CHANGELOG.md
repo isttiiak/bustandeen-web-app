@@ -2,6 +2,32 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.210.0 - Nafl counts for Ramadan from Maghrib to Maghrib - 2026-12-23
+
+Native app task P7-06. Owner, 2026-12-23: nafl must "strictly follow the hijri time boundary". Nafl is kept by prayer date (Fajr to Fajr), so a prayer date holds parts of two Hijri days. The first night of Ramadan was missing and the evening after the last fast would have counted.
+
+### Added
+
+- **`SalatLog.nafl.byDay`**: how much of the entry belongs to each of its two Hijri days (the date, and after Maghrib the next one). The entry's own total is unchanged, so the Salat page, Noor, analytics and exports read what they always did. Backups carry it.
+- **`PUT /api/salat/nafl/day`** sets all the nafl of one Hijri day, tapped on prayer date `date`. It takes `X-Client-Op-Id`.
+- **`GET /api/salat/nafl/days?from&to`** lists the Hijri days that have nafl (62 days at most).
+- **`PATCH /api/salat/nafl`** takes an optional `day`, the Hijri day of the tap. Without it (an older website tab or app build, or a mark on a past date) the nafl is saved as before and has no Hijri day.
+
+### Changed
+
+- **The Ramadan page** shows and marks the nafl of the Hijri day, so its card and its tile start again at Maghrib. The five prayers there still go by the prayer date.
+- **The Salat page** looks the same. Its marks on the running prayer date now also say their Hijri day.
+- Nafl saved before this version has no Hijri day and is not guessed: it stays on the Salat page and is not counted for Ramadan. Tahajjud has its own record by night, and is not part of these days.
+
+### Fixed
+
+- Offline, a nafl tap before Maghrib and one after it on the same prayer date are both kept, and a tap on one page shows on the other, so the next tap there does not take it off.
+
+### Tests
+
+- Server: the split on both sides of Maghrib, 400 random runs of taps (each day reads back as set, parts fit the total, a repeat changes nothing), the first night and the evening after the last fast, replays, two taps at once, older clients, a backup. Website: the day of a tap in the afternoon, evening and night, the offline queue, both pages offline, and that the Hijri day is always the prayer date or the next in six places across a year.
+- `route-error.spec.ts` no longer races the app's one automatic reload, which its crashing Salat page set off when that page was fetched ahead. It failed about one run in five on main.
+
 ## v5.209.1 - An intended fast on a Rayhanah day is not counted on its own - 2026-12-23
 
 Found while building the native app's Fasting page (P7-07). Owner, 2026-12-23: fix it on the website too.

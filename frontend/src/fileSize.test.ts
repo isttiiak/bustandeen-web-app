@@ -48,7 +48,7 @@ const PAGE_CAPS: Record<string, number> = {
 
 /** Components and hooks over the limit, at their length when this guard was added. */
 const PART_CAPS: Record<string, number> = {
-  'hooks/useSalatLog.ts': 817,
+  'hooks/useSalatLog.ts': 770,
   'components/calendar/DownloadSheet.tsx': 806,
   'components/Navbar.tsx': 622,
   'components/QuranSettings.tsx': 590,
