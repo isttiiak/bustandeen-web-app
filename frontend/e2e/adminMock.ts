@@ -57,6 +57,8 @@ export async function mockAdmin(page: Page, mock: AdminMock = {}): Promise<strin
       if (url.pathname.endsWith('/auth/session')) return send(route, servant);
       if (url.pathname.endsWith('/stats/queue'))
         return send(route, [200, { ok: true, counts: {}, items: [] }]);
+      if (url.pathname.endsWith('/auth/email-choices'))
+        return send(route, [200, { ok: true, choices: { digest: true } }]);
       return send(route, [200, { ok: true }]);
     }
     if (url.hostname.startsWith('securetoken.')) {

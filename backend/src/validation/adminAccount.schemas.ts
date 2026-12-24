@@ -50,3 +50,14 @@ export const adminMfaCodeSchema = z.object({
 export const adminForgotPasswordSchema = z.object({
   body: z.object({ email: z.string().trim().toLowerCase().email().max(200) }),
 });
+
+/** An admin's own emails about the panel. One change or several. */
+export const adminEmailChoicesSchema = z.object({
+  body: z
+    .object({
+      digest: z.boolean().optional(),
+      newDonation: z.boolean().optional(),
+      opsAlerts: z.boolean().optional(),
+    })
+    .refine((body) => Object.keys(body).length > 0, { message: 'Nothing to change' }),
+});

@@ -6,6 +6,7 @@ import {
   ClipboardDocumentListIcon,
   EnvelopeIcon,
   InboxStackIcon,
+  MoonIcon,
 } from '@heroicons/react/24/outline';
 import Seo from '../components/Seo.js';
 import { AdminHero, OPTION_CHIP } from '../components/admin/adminParts.js';
@@ -18,6 +19,7 @@ import {
   type AdminOverviewStats,
   type AdminQueueKind,
 } from '../hooks/useAdminStats.js';
+import { EmailChoices } from '../components/admin/EmailChoices.js';
 import DailyActivityPanel from '../components/admin/DailyActivityPanel.js';
 import { cameBackPercent, weekLabel } from '../utils/adminActivity.js';
 import { auditActionLabel } from '../utils/adminAuditLabels.js';
@@ -127,6 +129,27 @@ function WaitingList({ queue }: { queue: NonNullable<ReturnType<typeof useAdminQ
         </ul>
       )}
     </section>
+  );
+}
+
+/** From the 29th of the month in Bangladesh until the record is entered (N14).
+ *  Nothing is ever set by itself. */
+function MoonNotice({ moon }: { moon: { hijriYear: number; monthName: string } }) {
+  return (
+    <Link
+      to="/admin/moon-sighting"
+      className={`${CARD} flex items-center gap-3 p-4 hover:border-brand-emerald/40 transition-colors`}
+    >
+      <MoonIcon className="w-6 h-6 shrink-0 text-brand-gold" aria-hidden="true" />
+      <span className="min-w-0">
+        <span className="block font-bold text-white">
+          {moon.monthName} {moon.hijriYear}: enter the committee's announcement
+        </span>
+        <span className="block text-xs text-white/80">
+          When Bangladesh's moon-sighting committee has said which day it begins.
+        </span>
+      </span>
+    </Link>
   );
 }
 
@@ -260,6 +283,7 @@ export default function AdminHome() {
         subtitle={summary(queueQuery.data)}
       />
 
+      {queueQuery.data?.moon && <MoonNotice moon={queueQuery.data.moon} />}
       <QueryState query={queueQuery} what="what is waiting" />
       {queueQuery.data && <WaitingList queue={queueQuery.data} />}
 
@@ -293,6 +317,7 @@ export default function AdminHome() {
       )}
       {isServant && <QueryState query={dailyQuery} what="the daily activity" />}
       {isServant && daily?.days?.length ? <DailyActivityPanel series={daily} /> : null}
+      <EmailChoices />
     </div>
   );
 }

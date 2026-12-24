@@ -21,6 +21,26 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.217.0',
+    date: '2026-12-25',
+    text: {
+      en: {
+        title: 'Your donation or message waits less',
+        added: [
+          'Our team now gets a reminder every morning when a donation, a zikr request or a message is waiting.',
+          "We are also reminded to enter Bangladesh's moon-sighting announcement, so the Hijri date in the app follows it sooner.",
+        ],
+      },
+      bn: {
+        title: 'আপনার দান বা বার্তার জন্য অপেক্ষা এখন কম',
+        added: [
+          'কোনো দান, জিকিরের অনুরোধ বা বার্তা অপেক্ষায় থাকলে আমাদের দল এখন প্রতিদিন সকালে তা মনে করিয়ে দেওয়া ইমেইল পায়।',
+          'বাংলাদেশের চাঁদ দেখার ঘোষণা যোগ করার কথাও আমাদের মনে করিয়ে দেওয়া হয়, তাই অ্যাপের হিজরি তারিখ আরও দ্রুত ঘোষণা অনুযায়ী ঠিক হয়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.216.0',
     date: '2026-12-25',
     text: {

@@ -14,13 +14,16 @@ import {
 } from '../middleware/rateLimiter.js';
 import { validate } from '../middleware/validate.js';
 import {
+  adminEmailChoicesSchema,
   adminForgotPasswordSchema,
   adminMfaCodeSchema,
 } from '../validation/adminAccount.schemas.js';
 import {
+  emailChoicesHandler,
   forgotPasswordHandler,
   passwordChangedHandler,
   sessionHandler,
+  setEmailChoicesHandler,
 } from '../controllers/adminAccount.controller.js';
 import {
   confirmEnrolmentHandler,
@@ -77,6 +80,15 @@ router.post(
   adminPasswordChangedLimiter,
   requireAdminRecentAuth,
   passwordChangedHandler
+);
+
+// Which emails about the panel this admin gets: always their own choice.
+router.get('/email-choices', requireAdminAuth, emailChoicesHandler);
+router.patch(
+  '/email-choices',
+  requireAdminAuth,
+  validate(adminEmailChoicesSchema),
+  setEmailChoicesHandler
 );
 
 // "Forgot password?" on the sign-in page: the only admin route without a

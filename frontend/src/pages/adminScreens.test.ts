@@ -30,6 +30,7 @@ import bannerPreview from '../components/admin/BannerPreview.tsx?raw';
 import categorySelect from '../components/admin/CategorySelect.tsx?raw';
 import choice from '../components/admin/Choice.tsx?raw';
 import copyButton from '../components/admin/CopyButton.tsx?raw';
+import emailChoices from '../components/admin/EmailChoices.tsx?raw';
 import emailPreview from '../components/admin/EmailPreview.tsx?raw';
 import feedbackCard from '../components/admin/FeedbackCard.tsx?raw';
 import oneEntryNote from '../components/admin/OneEntryNote.tsx?raw';
@@ -90,6 +91,7 @@ const FILES: Record<string, string> = {
   CategorySelect: categorySelect,
   Choice: choice,
   CopyButton: copyButton,
+  EmailChoices: emailChoices,
   EmailPreview: emailPreview,
   FeedbackCard: feedbackCard,
   OneEntryNote: oneEntryNote,

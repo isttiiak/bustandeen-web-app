@@ -10,5 +10,6 @@ router.use(requireCronSecret);
 
 router.get('/rebuild', cronController.rebuildHandler);
 router.get('/email-check', cronController.emailCheckHandler);
+router.get('/admin-morning', cronController.adminMorningHandler);
 
 export default router;

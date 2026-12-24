@@ -4,6 +4,7 @@ import Donation, { IDonation } from '../models/Donation.js';
 import DonationStats, { IDonationStats, IQuarterlyEntry } from '../models/DonationStats.js';
 import SadaqahExpense, { ISadaqahExpense } from '../models/SadaqahExpense.js';
 import { sendMail, EmailSender } from './email.service.js';
+import { tellAboutDonation } from './adminNotify.service.js';
 import {
   donationReceivedEmail,
   donationVerifiedDraft,
@@ -98,16 +99,19 @@ export const submitDonation = async (
     emailMessageId: donationMessageId(_id.toString()),
   });
 
-  await sendMail({
-    to: donation.email,
-    messageId: donation.emailMessageId ?? undefined,
-    ...donationReceivedEmail({
-      id: donation._id.toString(),
-      donorName: donation.donorName,
-      amount: donation.amount,
-      transactionId: donation.transactionId,
+  await Promise.all([
+    sendMail({
+      to: donation.email,
+      messageId: donation.emailMessageId ?? undefined,
+      ...donationReceivedEmail({
+        id: donation._id.toString(),
+        donorName: donation.donorName,
+        amount: donation.amount,
+        transactionId: donation.transactionId,
+      }),
     }),
-  });
+    tellAboutDonation(donation.amount),
+  ]);
 
   return donation;
 };
