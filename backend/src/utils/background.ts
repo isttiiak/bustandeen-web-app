@@ -13,7 +13,7 @@ interface VercelContext {
  */
 export const inBackground = (what: string, work: Promise<unknown>): void => {
   const safe = work.catch((err: unknown) => console.error(`${what} stopped:`, err));
-  const vercel = (globalThis as { [VERCEL_CONTEXT]?: VercelContext })[VERCEL_CONTEXT];
+  const vercel = Reflect.get(globalThis, VERCEL_CONTEXT) as VercelContext | undefined;
   const context = vercel?.get?.();
   if (context?.waitUntil) context.waitUntil(safe);
   // Without it the work may freeze; the open page and the daily job finish it.

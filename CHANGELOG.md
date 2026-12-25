@@ -2,6 +2,15 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.222.0 - Only the Servant sends update emails - 2026-12-25
+
+Owner decision D2 of the admin panel audit of 2026-12-24.
+
+### Changed
+
+- An update email written by a general Ansar, to a group or to typed addresses, is saved as "Prepared". Only the Servant can send it, with a recent password. Resuming and retrying are for the Servant too.
+- An Ansar can still preview, send a test to their own address, and pause or cancel.
+
 ## v5.221.0 - Banners with dates, Bangla and a country, and update emails the server sends by itself - 2026-12-25
 
 Fourteenth part of the admin panel audit of 2026-12-24 (items N8, N9).

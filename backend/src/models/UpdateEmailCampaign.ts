@@ -6,8 +6,9 @@ export const UPDATE_EMAIL_MAX = 10_000;
 export type UpdateEmailAudience = 'brother' | 'sister' | 'all' | 'custom';
 export type NotSetMode = 'include' | 'skip' | 'selected';
 
-/** cancelled: the people still waiting never get it. */
-export type CampaignState = 'sending' | 'paused' | 'cancelled' | 'done';
+/** prepared: written by an Ansar, waits for the Servant to send it.
+ *  cancelled: the people still waiting never get it. */
+export type CampaignState = 'prepared' | 'sending' | 'paused' | 'cancelled' | 'done';
 
 export interface IUpdateEmailRecipient {
   uid: string;
@@ -66,7 +67,11 @@ const campaignSchema = new Schema<IUpdateEmailCampaign>({
   createdBy: { type: String, required: true },
   createdAt: { type: Date, default: Date.now, index: true },
   recipients: { type: [recipientSchema], default: [] },
-  state: { type: String, enum: ['sending', 'paused', 'cancelled', 'done', null], default: null },
+  state: {
+    type: String,
+    enum: ['prepared', 'sending', 'paused', 'cancelled', 'done', null],
+    default: null,
+  },
   pausedReason: { type: String, default: null, maxlength: 300 },
   sendingUntil: { type: Date, default: null },
 });

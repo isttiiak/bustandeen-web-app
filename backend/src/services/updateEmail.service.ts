@@ -155,7 +155,8 @@ async function accountsByEmail(
 
 export async function createCampaign(
   input: CampaignInput,
-  createdBy: string
+  createdBy: string,
+  state: 'sending' | 'prepared'
 ): Promise<IUpdateEmailCampaign> {
   const body = withTrailer(input.body);
   if (body.length > UPDATE_EMAIL_MAX) {
@@ -190,7 +191,7 @@ export async function createCampaign(
       body,
       audience: 'custom',
       createdBy,
-      state: 'sending',
+      state,
       recipients,
     });
   }
@@ -209,7 +210,7 @@ export async function createCampaign(
     audience: input.audience,
     notSetMode: input.notSetMode,
     createdBy,
-    state: 'sending',
+    state,
     recipients: recipients.map((r) => ({ ...r, status: 'pending' })),
   });
 }
@@ -370,12 +371,21 @@ async function setState(
 export const pauseCampaign = (id: string) =>
   setState(id, ['sending'], 'paused', 'This update is not being sent now.');
 
+/** What an Ansar prepared goes out, to the people chosen then. */
+export const sendPrepared = (id: string) =>
+  setState(id, ['prepared'], 'sending', 'This update was already sent or cancelled.');
+
 export const resumeCampaign = (id: string) =>
   setState(id, ['paused', null], 'sending', 'This update cannot be resumed.');
 
 /** For good: nobody still waiting gets it. */
 export const cancelCampaign = (id: string) =>
-  setState(id, ['sending', 'paused', null], 'cancelled', 'This update cannot be cancelled now.');
+  setState(
+    id,
+    ['prepared', 'sending', 'paused', null],
+    'cancelled',
+    'This update cannot be cancelled now.'
+  );
 
 /** Puts failed recipients back to pending and lets it be sent again. Refused
  *  while it is being sent, since that saves the whole recipient list. */

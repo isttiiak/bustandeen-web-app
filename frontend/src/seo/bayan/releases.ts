@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.222.0',
+    date: '2026-12-25',
+    text: {
+      en: {
+        title: 'More care before we email you',
+        added: [
+          'An update email to our users now goes out only after a final check by the person responsible.',
+        ],
+      },
+      bn: {
+        title: 'আপনাকে ইমেইল পাঠানোর আগে আরও যত্ন',
+        added: [
+          'ব্যবহারকারীদের কাছে আপডেট ইমেইল এখন দায়িত্বপ্রাপ্ত ব্যক্তির শেষ যাচাইয়ের পরেই পাঠানো হয়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.221.0',
     date: '2026-12-25',
     text: {

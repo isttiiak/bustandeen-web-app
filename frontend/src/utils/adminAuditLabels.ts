@@ -44,6 +44,7 @@ const ACTION_LABELS: Record<string, string> = {
   'user.welcomeBackfill': 'Sent welcome emails to older accounts',
   'email.compose.reply': 'Replied to feedback (composed email)',
   'email.update.send': 'Sent an update email',
+  'email.update.prepare': 'Prepared an update email',
   'email.update.pause': 'Paused an update email',
   'email.update.resume': 'Resumed an update email',
   'email.update.cancel': 'Cancelled the rest of an update email',

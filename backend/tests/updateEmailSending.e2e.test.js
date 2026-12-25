@@ -10,12 +10,12 @@ import { stubMail } from './support/stubMail.js';
 const mail = stubMail();
 const SECRET = 'x'.repeat(24);
 /** To people: the admin also gets one about a new sign-in. */
-const sent = () => mail.sent.filter((to) => to !== 's@test.dev');
+const sent = () => mail.sent.filter((to) => !['s@test.dev', 'a@test.dev'].includes(to));
 let app, mongo, service, User, Campaign, AdminAuditLog;
 
-const token = () => {
+const token = (uid = 's') => {
   const part = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
-  const claims = { uid: 's', auth_time: Math.floor(Date.now() / 1000) };
+  const claims = { uid, auth_time: Math.floor(Date.now() / 1000) };
   return `${part({ alg: 'none', typ: 'JWT' })}.${part(claims)}.`;
 };
 const call = (method, path, body) =>
@@ -87,6 +87,13 @@ beforeAll(async () => {
     firebaseUid: 's',
     email: 's@test.dev',
     role: 'servant',
+    createdBy: 'seed',
+  });
+  await AdminAccount.create({
+    firebaseUid: 'a',
+    email: 'a@test.dev',
+    role: 'ansar',
+    ansarDomain: 'general',
     createdBy: 'seed',
   });
   await User.create(
@@ -237,4 +244,47 @@ test('someone who turns the emails off meanwhile is skipped', async () => {
   await User.updateOne({ uid: 'u44' }, { emailOptOutAt: null });
   expect(await one(id)).toMatchObject({ state: 'done', sent: 44, skipped: 1 });
   expect(sent()).not.toContain('u44@test.dev');
+});
+
+test('what an Ansar writes waits until the Servant sends it (D2)', async () => {
+  const asAnsar = (path, body) =>
+    request(app)
+      .post(`/api/admin/update-emails${path}`)
+      .set('X-Admin-Token', token('a'))
+      .send(body);
+  const text = { subject: 'Prepared', body: 'Salam', audience: 'brother', notSetMode: 'skip' };
+  const { body } = await asAnsar('', text);
+  expect(body.campaign).toMatchObject({ state: 'prepared', pending: 45, createdBy: 'a@test.dev' });
+  const id = body.campaign._id;
+  // A typed address is no way around it.
+  const typed = await asAnsar('', { subject: 'x', body: 'y', customEmails: ['x@else.dev'] });
+  expect(typed.body.campaign.state).toBe('prepared');
+
+  for (const step of ['send', 'resume', 'retry-failed'])
+    expect([step, (await asAnsar(`/${id}/${step}`)).status]).toEqual([step, 403]);
+  await asAnsar(`/${id}/continue`);
+  await service.sendWaitingCampaigns();
+  expect((await call('post', `/${id}/resume`)).status).toBe(409);
+  expect(await one(id)).toMatchObject({ state: 'prepared', sent: 0 });
+  expect(sent()).toHaveLength(0);
+
+  expect((await call('post', `/${id}/send`)).body.campaign.state).toBe('sending');
+  await settled(id);
+  expect(await one(id)).toMatchObject({ state: 'done', sent: 45 });
+  expect((await call('post', `/${id}/send`)).status).toBe(409);
+  expect(sent()).toHaveLength(45);
+  // Not sent: the Ansar can take back what they prepared.
+  expect((await asAnsar(`/${typed.body.campaign._id}/cancel`)).body.campaign.state).toBe(
+    'cancelled'
+  );
+  const actions = (await AdminAuditLog.find({ action: /^email/ }).sort({ _id: 1 })).map((a) => [
+    a.actorEmail,
+    a.action,
+  ]);
+  expect(actions).toEqual([
+    ['a@test.dev', 'email.update.prepare'],
+    ['a@test.dev', 'email.update.prepare'],
+    ['s@test.dev', 'email.update.send'],
+    ['a@test.dev', 'email.update.cancel'],
+  ]);
 });

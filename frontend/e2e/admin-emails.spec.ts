@@ -180,3 +180,54 @@ test('people who turned update emails off are counted, and cannot be sent a nudg
   await expect(page.getByText('a re-engagement email cannot be sent')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Draft re-engagement email' })).toHaveCount(0);
 });
+
+test('an Ansar prepares an update, the Servant sends it (D2)', async ({ page }) => {
+  let role = 'ansar';
+  let list: object[] = [];
+  const prepared = { ...campaign(0), createdBy: 'ansar@example.test', state: 'prepared' };
+  const calls = await mockAdmin(page, {
+    api: (path, method) => {
+      if (path.endsWith('/auth/session')) {
+        const ansarDomain = role === 'ansar' ? 'general' : null;
+        const email = 'servant@example.test';
+        return [200, { ok: true, email, role, ansarDomain, mfa: 'ok' }];
+      }
+      if (path.endsWith('/c1/send')) {
+        return [200, { ok: true, campaign: { ...prepared, state: 'sending', working: true } }];
+      }
+      if (path.endsWith('/update-emails')) {
+        if (method === 'GET') return [200, { ok: true, campaigns: list }];
+        list = [prepared];
+        return [200, { ok: true, campaign: prepared }];
+      }
+      return adminRead(path);
+    },
+  });
+  const open = () =>
+    page
+      .getByRole('button', { name: /update email/i })
+      .first()
+      .click();
+  await page.goto('/admin/broadcast');
+  await signIn(page);
+  await open();
+  await page.getByRole('textbox', { name: 'Subject' }).fill('Ramadan update');
+  await expect(page.getByRole('button', { name: 'Send update' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Save for the Servant' }).click();
+  await expect(page.getByText('Nothing is emailed until the Servant sends it')).toBeVisible();
+  await page.getByRole('button', { name: 'Save it' }).click();
+  await expect(page.getByText('It waits for the Servant to send it.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Send', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Cancel it' })).toBeVisible();
+
+  role = 'servant';
+  await page.reload();
+  await open();
+  await expect(page.getByText('It waits for you to send it.')).toBeVisible();
+  await page.getByRole('button', { name: 'Send', exact: true }).click();
+  const ask = page.getByRole('alertdialog');
+  await expect(ask).toContainText('prepared by ansar@example.test');
+  expect(calls.filter((c) => c.endsWith('/send'))).toEqual([]);
+  await ask.getByRole('button', { name: 'Send' }).click();
+  await expect.poll(() => calls.filter((c) => c.endsWith('/send')).length).toBe(1);
+});
