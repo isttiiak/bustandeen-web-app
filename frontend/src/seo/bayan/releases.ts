@@ -41,6 +41,26 @@ export const RELEASES: Release[] = [
     },
   },
   {
+    version: '5.221.0',
+    date: '2026-12-25',
+    text: {
+      en: {
+        title: 'Announcements in your language, for your country',
+        added: [
+          'An announcement at the top of the app can now be in Bangla too, and can have a link to read more.',
+          'An announcement can be for one country only. Your device decides if it is for you; your country is not sent to us.',
+        ],
+      },
+      bn: {
+        title: 'আপনার ভাষায়, আপনার দেশের জন্য ঘোষণা',
+        added: [
+          'অ্যাপের উপরের ঘোষণা এখন বাংলাতেও দেখা যাবে, আর বিস্তারিত পড়ার লিংকও থাকতে পারে।',
+          'কোনো ঘোষণা শুধু একটি দেশের জন্যও হতে পারে। সেটি আপনার জন্য কি না, তা আপনার ডিভাইসই ঠিক করে; আপনার দেশের নাম আমাদের কাছে পাঠানো হয় না।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.220.0',
     date: '2026-12-25',
     text: {

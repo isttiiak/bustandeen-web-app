@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import * as announcementService from '../services/announcement.service.js';
+import type { NewBanner } from '../services/announcement.service.js';
 import { audit } from '../utils/audit.js';
 import { handleServiceError } from '../utils/httpError.js';
 
@@ -25,18 +26,13 @@ export const createHandler = async (
   next: NextFunction
 ): Promise<void> => {
   try {
-    const { title, body, expiresAt } = req.body as {
-      title: string;
-      body: string;
-      expiresAt?: Date;
-    };
     const announcement = await announcementService.createAnnouncement(
-      title,
-      body,
-      req.admin!.email,
-      expiresAt
+      req.body as NewBanner,
+      req.admin!.email
     );
-    await audit(req, 'announcement.create', 'Announcement', String(announcement._id), { title });
+    await audit(req, 'announcement.create', 'Announcement', String(announcement._id), {
+      title: announcement.title,
+    });
     res.status(201).json({ ok: true, announcement });
   } catch (err) {
     next(err);
@@ -49,18 +45,14 @@ export const updateHandler = async (
   next: NextFunction
 ): Promise<void> => {
   try {
-    const { title, body, expiresAt } = req.body as {
-      title: string;
-      body: string;
-      expiresAt: Date | null;
-    };
     const id = paramString(req.params.id);
-    const announcement = await announcementService.updateAnnouncement(id, {
-      title,
-      body,
-      expiresAt,
+    const announcement = await announcementService.updateAnnouncement(
+      id,
+      req.body as Omit<NewBanner, 'country'>
+    );
+    await audit(req, 'announcement.update', 'Announcement', id, {
+      title: announcement.title,
     });
-    await audit(req, 'announcement.update', 'Announcement', id, { title });
     res.json({ ok: true, announcement });
   } catch (err) {
     handleServiceError(err, res, next);

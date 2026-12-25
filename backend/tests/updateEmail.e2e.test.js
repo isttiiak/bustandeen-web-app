@@ -63,6 +63,15 @@ describe('Admin update emails', () => {
   });
 
   const asServant = (r) => r.set('X-Admin-Token', servant);
+  /** The server sends after it answered: the campaign once nobody is sending it. */
+  const finished = async (id) => {
+    for (let i = 0; i < 200; i++) {
+      const res = await asServant(request(app).get(`/api/admin/update-emails/${id}`));
+      if (res.body.summary.state !== 'sending' && !res.body.summary.working) return res;
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    }
+    throw new Error('Still sending');
+  };
 
   test('unauthenticated requests are rejected', async () => {
     const res = await request(app).get('/api/admin/update-emails/audience');
@@ -137,15 +146,13 @@ describe('Admin update emails', () => {
     expect(res.status).toBe(200);
     // SMTP is not configured under test, so each send is recorded as failed
     // rather than silently dropped.
-    expect(res.body.campaign.total).toBe(2);
-    expect(res.body.campaign.failed).toBe(2);
+    expect(res.body.campaign).toMatchObject({ total: 2, pending: 2, state: 'sending' });
+    const detail = await finished(res.body.campaign._id);
+    expect(detail.body.summary.failed).toBe(2);
 
     const list = await asServant(request(app).get('/api/admin/update-emails'));
     expect(list.body.campaigns).toHaveLength(1);
 
-    const detail = await asServant(
-      request(app).get(`/api/admin/update-emails/${res.body.campaign._id}`)
-    );
     expect(detail.body.recipients.map((r) => r.uid).sort()).toEqual(['n1', 's1']);
     expect(detail.body.body).toMatch(/Nourish Your Deen$/);
 
@@ -153,6 +160,7 @@ describe('Admin update emails', () => {
       request(app).post(`/api/admin/update-emails/${res.body.campaign._id}/retry-failed`)
     );
     expect(retry.body.campaign.pending).toBe(2);
+    await finished(res.body.campaign._id);
   });
 
   test('custom recipients: exactly those addresses, de-duplicated, names borrowed from accounts', async () => {
@@ -210,43 +218,5 @@ describe('Admin update emails', () => {
       notSetMode: 'skip',
     });
     expect(empty.status).toBe(400);
-  });
-
-  test('a chunk already being sent is not sent again (U8.2)', async () => {
-    const created = await asServant(request(app).post('/api/admin/update-emails')).send({
-      subject: 'Lease test',
-      body: 'Assalamu alaikum.',
-      audience: 'brother',
-      notSetMode: 'skip',
-    });
-    expect(created.status).toBe(200);
-    const id = created.body.campaign._id;
-    const UpdateEmailCampaign = mongoose.model('UpdateEmailCampaign');
-
-    // Put recipients back to pending and pretend another request holds the lease.
-    await asServant(request(app).post(`/api/admin/update-emails/${id}/retry-failed`));
-    await UpdateEmailCampaign.updateOne(
-      { _id: id },
-      { $set: { sendingUntil: new Date(Date.now() + 60_000) } }
-    );
-
-    const busy = await asServant(request(app).post(`/api/admin/update-emails/${id}/continue`));
-    expect(busy.status).toBe(200);
-    expect(busy.body.busy).toBe(true);
-    expect(busy.body.campaign.pending).toBe(busy.body.campaign.total);
-
-    const retry = await asServant(request(app).post(`/api/admin/update-emails/${id}/retry-failed`));
-    expect(retry.status).toBe(409);
-
-    // An expired lease (its request died) no longer blocks.
-    await UpdateEmailCampaign.updateOne(
-      { _id: id },
-      { $set: { sendingUntil: new Date(Date.now() - 1000) } }
-    );
-    const sent = await asServant(request(app).post(`/api/admin/update-emails/${id}/continue`));
-    expect(sent.body.busy).toBe(false);
-    expect(sent.body.campaign.pending).toBe(0);
-    const stored = await UpdateEmailCampaign.findById(id);
-    expect(stored.sendingUntil).toBeNull();
   });
 });

@@ -55,12 +55,25 @@ afterAll(async () => {
   await mongo?.stop();
 });
 
-const send = (body) =>
+const start = (body) =>
   asServant(request(app).post('/api/admin/update-emails')).send({
     subject: 'Update',
     body: 'Assalamu alaikum.',
     ...body,
   });
+/** The server sends after its answer: the campaign once it has finished. */
+const finished = async (id) => {
+  for (let i = 0; i < 200; i++) {
+    const res = await asServant(request(app).get(`/api/admin/update-emails/${id}`));
+    if (res.body.summary.state !== 'sending' && !res.body.summary.working) return res.body.summary;
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  }
+  throw new Error('Still sending');
+};
+const send = async (input) => {
+  const { status, body } = await start(input);
+  return { status, body: { campaign: body.campaign && (await finished(body.campaign._id)) } };
+};
 
 describe('the signed link', () => {
   test('names its account, and nothing that was changed is accepted', () => {
@@ -181,8 +194,12 @@ describe('update emails', () => {
 
     const path = `/api/admin/update-emails/${body.campaign._id}`;
     await asServant(request(app).post(`${path}/retry-failed`));
-    const done = await asServant(request(app).post(`${path}/continue`));
-    expect(done.body.campaign).toMatchObject({ sent: 1, skipped: 2, failed: 0, pending: 0 });
+    expect(await finished(body.campaign._id)).toMatchObject({
+      sent: 1,
+      skipped: 2,
+      failed: 0,
+      pending: 0,
+    });
     expect(mail.sent).toEqual(['b3@t.dev']);
   });
 });

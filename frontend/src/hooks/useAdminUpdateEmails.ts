@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import api from '../lib/api.js';
 
@@ -31,6 +32,12 @@ export interface UpdateEmailCampaignSummary {
   pending: number;
   /** Turned update emails off (or the account is gone) before their turn. */
   skipped: number;
+  /** cancelled: the people still waiting never get it. */
+  state: 'sending' | 'paused' | 'cancelled' | 'done';
+  /** Why the server paused it by itself. */
+  pausedReason: string | null;
+  /** The server is sending it at this moment. */
+  working: boolean;
 }
 
 export interface UpdateEmailRecipient {
@@ -45,6 +52,7 @@ export interface UpdateEmailRecipient {
 
 const AUDIENCE_KEY = ['admin', 'update-emails', 'audience'] as const;
 const LIST_KEY = ['admin', 'update-emails', 'list'] as const;
+const PROGRESS_MS = 3000;
 
 export function useUpdateEmailAudience() {
   return useQuery<UpdateEmailAudience>({
@@ -55,14 +63,31 @@ export function useUpdateEmailAudience() {
   });
 }
 
+/** The sent updates, looked at again every few seconds while one is sending.
+ *  A run of the server ends after some minutes: when one that should be sent is
+ *  not, this open page has it go on. Otherwise the daily job does. */
 export function useUpdateEmailCampaigns() {
-  return useQuery<UpdateEmailCampaignSummary[]>({
+  const query = useQuery<UpdateEmailCampaignSummary[]>({
     queryKey: LIST_KEY,
     queryFn: async () =>
       (await api.get<{ campaigns: UpdateEmailCampaignSummary[] }>('/api/admin/update-emails')).data
         .campaigns,
     staleTime: 10_000,
+    refetchInterval: ({ state }) =>
+      state.data?.some((c) => c.state === 'sending') ? PROGRESS_MS : false,
   });
+  const { data, dataUpdatedAt } = query;
+  const { mutate: goOn, isPending } = useMutation({
+    // The next look tells how it goes.
+    meta: { showsError: true },
+    mutationFn: (id: string) => api.post(`/api/admin/update-emails/${id}/continue`),
+  });
+  const idle = data?.find((c) => c.state === 'sending' && !c.working)?._id;
+  useEffect(() => {
+    if (idle && !isPending) goOn(idle);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once for each look at the list, not again when the request ends
+  }, [idle, dataUpdatedAt]);
+  return query;
 }
 
 export function useUpdateEmailCampaign(id: string | null) {
@@ -91,83 +116,40 @@ export interface SendUpdateInput {
   customEmails?: string[];
 }
 
-type CampaignResponse = { campaign: UpdateEmailCampaignSummary; busy?: boolean };
+type CampaignResponse = { campaign: UpdateEmailCampaignSummary };
 
-/** How long to wait when another tab or request is sending this campaign's
- *  next chunk (the server answers `busy` instead of sending it twice). */
-const BUSY_WAIT_MS = 3000;
-
-const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-
-/** The browser asks for each chunk, so closing the page stops the sending:
- *  have it ask first. Resume in the history picks up where it stopped. */
-async function warnBeforeLeaving<T>(work: () => Promise<T>): Promise<T> {
-  const warn = (e: BeforeUnloadEvent) => e.preventDefault();
-  window.addEventListener('beforeunload', warn);
-  try {
-    return await work();
-  } finally {
-    window.removeEventListener('beforeunload', warn);
-  }
-}
-
-/** Asks for the next chunk until nothing is pending, waiting while busy. */
-async function sendRemaining(
-  campaign: UpdateEmailCampaignSummary,
-  onProgress?: (c: UpdateEmailCampaignSummary) => void
-): Promise<UpdateEmailCampaignSummary> {
-  while (campaign.pending > 0) {
-    const data = (
-      await api.post<CampaignResponse>(`/api/admin/update-emails/${campaign._id}/continue`)
-    ).data;
-    campaign = data.campaign;
-    onProgress?.(campaign);
-    if (data.busy) await wait(BUSY_WAIT_MS);
-  }
-  return campaign;
-}
-
-/** Creates the campaign (first chunk goes out with it), then keeps asking the
- * server for the next chunk until nothing is pending. Progress is reported so
- * the page can show "sent 40 of 130". */
-export function useSendUpdateEmail(onProgress?: (c: UpdateEmailCampaignSummary) => void) {
+/** Puts the server's answer in the list at once. */
+function useCampaignMutation<Input>(send: (input: Input) => Promise<{ data: CampaignResponse }>) {
   const qc = useQueryClient();
   return useMutation({
     meta: { showsError: true },
-    mutationFn: (input: SendUpdateInput) =>
-      warnBeforeLeaving(async () => {
-        const { campaign } = (await api.post<CampaignResponse>('/api/admin/update-emails', input))
-          .data;
-        onProgress?.(campaign);
-        return sendRemaining(campaign, onProgress);
-      }),
+    mutationFn: async (input: Input) => {
+      const { campaign } = (await send(input)).data;
+      // The server starts right after this answer.
+      return { ...campaign, working: campaign.state === 'sending' };
+    },
+    onSuccess: async (campaign) => {
+      // A look that began before this would bring the old state back.
+      await qc.cancelQueries({ queryKey: LIST_KEY });
+      qc.setQueryData<UpdateEmailCampaignSummary[]>(LIST_KEY, (list) =>
+        list?.some((c) => c._id === campaign._id)
+          ? list.map((c) => (c._id === campaign._id ? campaign : c))
+          : [campaign, ...(list ?? [])]
+      );
+    },
     onSettled: () => void qc.invalidateQueries({ queryKey: ['admin', 'update-emails'] }),
   });
 }
 
-export function useRetryFailedUpdateEmail(onProgress?: (c: UpdateEmailCampaignSummary) => void) {
-  const qc = useQueryClient();
-  return useMutation({
-    meta: { showsError: true },
-    mutationFn: (id: string) =>
-      warnBeforeLeaving(async () => {
-        const { campaign } = (
-          await api.post<CampaignResponse>(`/api/admin/update-emails/${id}/retry-failed`)
-        ).data;
-        return sendRemaining(campaign, onProgress);
-      }),
-    onSettled: () => void qc.invalidateQueries({ queryKey: ['admin', 'update-emails'] }),
-  });
-}
+/** Starts it; the server goes on sending when the page is closed. */
+export const useSendUpdateEmail = () =>
+  useCampaignMutation((input: SendUpdateInput) =>
+    api.post<CampaignResponse>('/api/admin/update-emails', input)
+  );
 
-/** Finishes a campaign whose sending stopped (tab closed, connection lost):
- *  only the people still waiting get it. */
-export function useResumeUpdateEmail(onProgress?: (c: UpdateEmailCampaignSummary) => void) {
-  const qc = useQueryClient();
-  return useMutation({
-    meta: { showsError: true },
-    mutationFn: (campaign: UpdateEmailCampaignSummary) =>
-      warnBeforeLeaving(() => sendRemaining(campaign, onProgress)),
-    onSettled: () => void qc.invalidateQueries({ queryKey: ['admin', 'update-emails'] }),
-  });
-}
+export type CampaignStep = 'pause' | 'resume' | 'cancel' | 'retry-failed';
+
+export const useUpdateEmailStep = (id: string) =>
+  useCampaignMutation((step: CampaignStep) =>
+    api.post<CampaignResponse>(`/api/admin/update-emails/${id}/${step}`)
+  );
