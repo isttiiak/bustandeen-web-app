@@ -74,6 +74,7 @@ test('an Ansar only finds their own pages', async ({ page }) => {
   await expect(page.getByRole('dialog').getByRole('link')).toHaveText([
     /^Home/,
     /^Sadaqah/,
+    /^Guide/,
     /^My account/,
   ]);
 });

@@ -30,8 +30,8 @@ describe('admin site', () => {
     expect(routes).toContain('<Route path="/admin/*" element={<AdminRedirect />} />');
     expect(routeGuards).not.toMatch(/AdminGate|AdminLayout|useAdminStore/);
     // Every page is behind the sign-in, except the one an invitation opens.
-    expect(adminRoutes.match(/<AdminProtected>/g)).toHaveLength(14);
-    expect(adminRoutes.match(/path="\/admin[^"]*"/g)).toHaveLength(15);
+    expect(adminRoutes.match(/<AdminProtected>/g)).toHaveLength(15);
+    expect(adminRoutes.match(/path="\/admin[^"]*"/g)).toHaveLength(16);
     expect(adminRoutes).toContain('<Route path="/admin/invite" element={<AdminInvite />} />');
   });
 
@@ -50,7 +50,7 @@ describe('admin site', () => {
     expect(adminHtml).toContain('noindex');
     // Email and password only: no popup helper, so no Firebase auth iframe.
     expect(adminFirebase).toMatch(
-      /initializeAuth\(adminApp, \{ persistence: browserLocalPersistence \}\)/
+      /initializeAuth\(adminApp, \{\s+persistence: PRACTICE \? inMemoryPersistence : browserLocalPersistence,/
     );
     expect(adminFirebase).not.toContain('getAuth(');
     // The app's worker never answers /admin.

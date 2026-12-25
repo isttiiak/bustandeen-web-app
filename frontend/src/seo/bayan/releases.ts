@@ -21,7 +21,7 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
-    version: '5.223.0',
+    version: '5.224.0',
     date: '2026-12-25',
     text: {
       en: {
@@ -36,6 +36,24 @@ export const RELEASES: Release[] = [
         added: [
           'এখন আপনি কুরআনের ৫০০টি আয়াত ও ৫০০টি দুআ সংরক্ষণ করতে পারবেন, আগে ছিল ১০০টি। তালিকা পূর্ণ হলে আমরা আপনাকে জানাব। আগে আরেকটি আয়াত সংরক্ষণ করলে সবচেয়ে পুরোনোটি নীরবে মুছে যেত।',
           'আমরা যে অ্যান্ড্রয়েড অ্যাপ তৈরি করছি, আমাদের সার্ভার এখন তার জন্য প্রস্তুত: ইন্টারনেট ছাড়া সেখানে সংরক্ষণ করা আয়াত বা দুআ এবং হিফজের পুনরাবৃত্তি পরে পাঠানো যাবে, আর হিসাব হবে সঠিক দিনেই।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.223.0',
+    date: '2026-12-25',
+    text: {
+      en: {
+        title: 'Better training for the people who help you',
+        added: [
+          'Those who check donations and answer your messages can now practise with made-up data first. Nothing changes for you in the app.',
+        ],
+      },
+      bn: {
+        title: 'যাঁরা আপনাকে সাহায্য করেন, তাঁদের জন্য আরও ভালো প্রশিক্ষণ',
+        added: [
+          'যাঁরা দান যাচাই করেন ও আপনার বার্তার উত্তর দেন, তাঁরা এখন আগে কাল্পনিক তথ্য দিয়ে অনুশীলন করতে পারেন। অ্যাপে আপনার জন্য কিছুই বদলায়নি।',
         ],
       },
     },
