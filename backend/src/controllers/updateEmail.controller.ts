@@ -42,11 +42,20 @@ const answerAndSend = (res: Response, campaign: IUpdateEmailCampaign): void => {
 const record = (req: Request, action: string, c: IUpdateEmailCampaign, recipients: number) =>
   audit(req, action, 'UpdateEmailCampaign', c._id.toString(), { subject: c.subject, recipients });
 
+/** The Servant's goes out at once. An Ansar's waits for the Servant (owner
+ *  decision D2): an email to everyone cannot be taken back. */
 export const createHandler = handle(async (req, res) => {
+  const state = req.admin!.role === 'servant' ? 'sending' : 'prepared';
   const campaign = await updateEmailService.createCampaign(
     req.body as CampaignInput,
-    req.admin!.email
+    req.admin!.email,
+    state
   );
+  if (state === 'prepared') {
+    await record(req, 'email.update.prepare', campaign, campaign.recipients.length);
+    res.json({ ok: true, campaign: updateEmailService.summarise(campaign) });
+    return;
+  }
   // Before the first email, so a send that breaks off is still in the audit log.
   await record(req, 'email.update.send', campaign, campaign.recipients.length);
   answerAndSend(res, campaign);
@@ -70,6 +79,12 @@ export const cancelHandler = handle(async (req, res) => {
   const campaign = await updateEmailService.cancelCampaign(idParam(req));
   await record(req, 'email.update.cancel', campaign, pending(campaign));
   res.json({ ok: true, campaign: updateEmailService.summarise(campaign) });
+});
+
+export const sendHandler = handle(async (req, res) => {
+  const campaign = await updateEmailService.sendPrepared(idParam(req));
+  await record(req, 'email.update.send', campaign, pending(campaign));
+  answerAndSend(res, campaign);
 });
 
 export const resumeHandler = handle(async (req, res) => {
