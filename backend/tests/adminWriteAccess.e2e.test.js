@@ -94,6 +94,9 @@ const WRITES = [
   ['DELETE /reply-templates/:id', 'servant'],
   ['POST /update-emails', 'general', RECENT],
   ['POST /update-emails/:id/continue', 'general'],
+  ['POST /update-emails/:id/pause', 'general'],
+  ['POST /update-emails/:id/resume', 'general'],
+  ['POST /update-emails/:id/cancel', 'general'],
   ['POST /update-emails/:id/retry-failed', 'general'],
 ];
 // An admin's own sign-in, any role: tested in adminMfa and adminPassword.

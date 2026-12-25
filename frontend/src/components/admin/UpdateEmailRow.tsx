@@ -2,8 +2,7 @@ import { useState } from 'react';
 import { askAdmin } from '../../store/useAdminConfirmStore.js';
 import {
   useUpdateEmailCampaign,
-  useRetryFailedUpdateEmail,
-  useResumeUpdateEmail,
+  useUpdateEmailStep,
   type NotSetMode,
   type UpdateAudience,
   type UpdateEmailCampaignSummary,
@@ -28,23 +27,30 @@ const NOT_SET_LABEL: Record<NotSetMode, string> = {
 export const errorText = (err: unknown, fallback: string): string =>
   (err as { response?: { data?: { error?: string } } })?.response?.data?.error ?? fallback;
 
-/** One update in the history: who got it, and Resume / Retry for the rest. */
+const people = (n: number) => `${n} account${n === 1 ? '' : 's'}`;
+
+/** One update in the history: how far it is, and what can be done with it. */
 export default function UpdateEmailRow({ c }: { c: UpdateEmailCampaignSummary }) {
   const [open, setOpen] = useState(false);
   const detail = useUpdateEmailCampaign(open ? c._id : null);
-  const [progress, setProgress] = useState<UpdateEmailCampaignSummary | null>(null);
-  const retry = useRetryFailedUpdateEmail(setProgress);
-  const resume = useResumeUpdateEmail(setProgress);
-  const busy = retry.isPending || resume.isPending;
-  const shown = progress ?? c;
+  const step = useUpdateEmailStep(c._id);
 
   const askToResume = async () => {
     const yes = await askAdmin({
       title: 'Finish sending this update?',
-      message: `"${c.subject}" was started on ${new Date(c.createdAt).toLocaleDateString()}. It will be emailed to the ${shown.pending} account${shown.pending === 1 ? '' : 's'} still waiting. This cannot be undone.`,
+      message: `"${c.subject}" was started on ${new Date(c.createdAt).toLocaleDateString()}. It will be emailed to the ${people(c.pending)} still waiting. This cannot be undone.`,
       confirmLabel: 'Resume sending',
     });
-    if (yes) resume.mutate(shown);
+    if (yes) step.mutate('resume');
+  };
+  const askToCancel = async () => {
+    const yes = await askAdmin({
+      title: 'Cancel the rest of this update?',
+      message: `The ${people(c.pending)} still waiting will never get "${c.subject}". The ${c.sent} already sent cannot be taken back.`,
+      confirmLabel: 'Cancel the rest',
+      danger: true,
+    });
+    if (yes) step.mutate('cancel');
   };
 
   return (
@@ -62,40 +68,79 @@ export default function UpdateEmailRow({ c }: { c: UpdateEmailCampaignSummary })
         </div>
         <div className="text-right shrink-0">
           <p className="text-xs font-bold text-brand-emerald">
-            {shown.sent}/{shown.total} sent
+            {c.sent}/{c.total} sent
           </p>
-          {shown.pending > 0 && (
-            <p className="text-[11px] text-brand-gold">{shown.pending} not sent yet</p>
+          {c.pending > 0 && (
+            <p className="text-[11px] text-brand-gold">
+              {c.pending} {c.state === 'cancelled' ? 'not sent' : 'not sent yet'}
+            </p>
           )}
-          {shown.skipped > 0 && (
-            <p className="text-[11px] text-white/70">{shown.skipped} skipped</p>
-          )}
-          {shown.failed > 0 && <p className="text-[11px] text-red-300">{shown.failed} failed</p>}
+          {c.skipped > 0 && <p className="text-[11px] text-white/70">{c.skipped} skipped</p>}
+          {c.failed > 0 && <p className="text-[11px] text-red-300">{c.failed} failed</p>}
         </div>
       </div>
-      <div className="flex gap-2 mt-2">
+      {c.state === 'sending' && (
+        <div
+          role="progressbar"
+          aria-label={`Sending ${c.subject}`}
+          aria-valuemin={0}
+          aria-valuemax={c.total}
+          aria-valuenow={c.total - c.pending}
+          className="mt-2 h-1.5 rounded-full bg-brand-border overflow-hidden"
+        >
+          <div
+            className="h-full bg-brand-emerald transition-all"
+            style={{ width: `${((c.total - c.pending) / c.total) * 100}%` }}
+          />
+        </div>
+      )}
+      {c.state !== 'done' && (
+        <p className="mt-1 text-xs text-white/80">
+          {c.state === 'sending'
+            ? 'Sending. You can close this page.'
+            : c.state === 'cancelled'
+              ? 'Cancelled.'
+              : c.pausedReason
+                ? `Paused by the server: ${c.pausedReason} See System & ops health before you resume.`
+                : 'Paused.'}
+        </p>
+      )}
+      <div className="flex flex-wrap gap-2 mt-2">
         <button onClick={() => setOpen((v) => !v)} className={BTN_SMALL}>
           {open ? 'Hide recipients' : 'See recipients'}
         </button>
-        {(resume.isPending || (shown.pending > 0 && !retry.isPending)) && (
-          <button onClick={askToResume} disabled={busy} className={BTN_SMALL}>
-            {resume.isPending ? 'Sending…' : `Resume (${shown.pending} left)`}
+        {c.state === 'sending' && (
+          <button
+            onClick={() => step.mutate('pause')}
+            disabled={step.isPending}
+            className={BTN_SMALL}
+          >
+            Pause
           </button>
         )}
-        {shown.failed > 0 && (
-          <button onClick={() => retry.mutate(c._id)} disabled={busy} className={BTN_SMALL}>
-            {retry.isPending ? 'Retrying…' : 'Retry failed'}
+        {c.state === 'paused' && (
+          <button onClick={askToResume} disabled={step.isPending} className={BTN_SMALL}>
+            Resume ({c.pending} left)
+          </button>
+        )}
+        {(c.state === 'sending' || c.state === 'paused') && (
+          <button onClick={askToCancel} disabled={step.isPending} className={BTN_SMALL}>
+            Cancel the rest
+          </button>
+        )}
+        {c.failed > 0 && (c.state === 'done' || c.state === 'paused') && (
+          <button
+            onClick={() => step.mutate('retry-failed')}
+            disabled={step.isPending}
+            className={BTN_SMALL}
+          >
+            {c.state === 'paused' ? 'Resume and retry failed' : 'Retry failed'}
           </button>
         )}
       </div>
-      {retry.isError && (
-        <p role="alert" className="mt-1 text-[11px] text-red-300">
-          {errorText(retry.error, 'Retry did not finish. Try again in a minute.')}
-        </p>
-      )}
-      {resume.isError && (
-        <p role="alert" className="mt-1 text-[11px] text-red-300">
-          {errorText(resume.error, 'Sending stopped again. Resume in a minute.')}
+      {step.isError && (
+        <p role="alert" className="mt-1 text-xs text-red-300">
+          {errorText(step.error, 'That did not work. Try again in a minute.')}
         </p>
       )}
       {open && (

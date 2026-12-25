@@ -86,6 +86,20 @@ describe('update emails', () => {
   const update = (body) =>
     post('/update-emails', { subject: 'Update', body, customEmails: emails });
 
+  /** The server sends after its answer. */
+  const until = async (check) => {
+    for (let i = 0; i < 300; i++) {
+      if (await check()) return;
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    }
+    throw new Error('It never happened');
+  };
+  const finished = (id) =>
+    until(async () => {
+      const c = await UpdateEmailCampaign.findById(id).lean();
+      return c.state === 'done' && !c.sendingUntil;
+    });
+
   test('a send that breaks off resumes after the last group it recorded (B5)', async () => {
     // The database goes away while the second group of four is being saved.
     const save = UpdateEmailCampaign.prototype.save;
@@ -95,7 +109,9 @@ describe('update emails', () => {
       if (saves > 1) return Promise.reject(new Error('connection closed'));
       return save.apply(this, args);
     });
-    expect((await update('Assalamu alaikum')).status).toBe(500);
+    expect((await update('Assalamu alaikum')).status).toBe(200);
+    // The first group, the second, and giving the lease back.
+    await until(() => saves === 3);
     jest.restoreAllMocks();
     expect(await AdminAuditLog.countDocuments({ action: 'email.update.send' })).toBe(1);
 
@@ -105,11 +121,13 @@ describe('update emails', () => {
     // Only the group in progress went out unrecorded, not the whole chunk.
     expect(mail.sent).toHaveLength(8);
 
-    // The dead request's lease runs out, then the admin presses Resume.
+    // The dead request's lease runs out, then the open page or the daily job goes on.
     await UpdateEmailCampaign.updateOne({ _id: stored._id }, { $set: { sendingUntil: null } });
     mail.sent.length = 0;
-    const res = await post(`/update-emails/${stored._id}/continue`);
-    expect(res.body.campaign).toMatchObject({ sent: 10, pending: 0, failed: 0 });
+    await post(`/update-emails/${stored._id}/continue`);
+    await finished(stored._id);
+    const after = await UpdateEmailCampaign.findById(stored._id);
+    expect(after.recipients.every((r) => r.status === 'sent')).toBe(true);
     expect([...mail.sent].sort()).toEqual(emails.slice(4));
   });
 
@@ -124,6 +142,8 @@ describe('update emails', () => {
     expect(over.status).toBe(400);
     expect(over.body.error).toMatch(/1 characters too long/);
     expect(mail.sent).toEqual([]);
-    expect((await update('x'.repeat(room))).status).toBe(200);
+    const fits = await update('x'.repeat(room));
+    expect(fits.status).toBe(200);
+    await finished(fits.body.campaign._id);
   });
 });

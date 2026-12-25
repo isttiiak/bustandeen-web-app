@@ -51,6 +51,7 @@ import dailyActivity from '../components/admin/DailyActivityPanel.tsx?raw';
 import adminTable from '../components/admin/AdminTable.tsx?raw';
 import deleteUserDialog from '../components/admin/DeleteUserDialog.tsx?raw';
 import userTimeline from '../components/admin/UserTimeline.tsx?raw';
+import bannerEditor from '../components/admin/BannerEditor.tsx?raw';
 import exportButton from '../components/admin/ExportButton.tsx?raw';
 import adminSearchBox from '../components/admin/AdminSearch.tsx?raw';
 import statementMatch from '../components/admin/sadaqah/StatementMatch.tsx?raw';
@@ -96,6 +97,7 @@ const FILES: Record<string, string> = {
   AdminTable: adminTable,
   DeleteUserDialog: deleteUserDialog,
   UserTimeline: userTimeline,
+  BannerEditor: bannerEditor,
   ExportButton: exportButton,
   AdminSearch: adminSearchBox,
   StatementMatch: statementMatch,
@@ -213,7 +215,8 @@ describe('admin confirmations and reopen', () => {
 
   it('broadcast: Reopen as new copies the old text into the form and publishes as a new banner', () => {
     expect(broadcast).toContain('Reopen as new');
-    expect(broadcast).toMatch(/setForm\(\{ title: a\.title, body: a\.body \}\)/);
+    // As a new one (null), and never with the old dates.
+    expect(broadcast).toMatch(/write\(\{ \.\.\.formOf\(a\), starts: '', ends: '' \}, null\)/);
     expect(broadcast).toMatch(/onClick=\{\(\) => reopen\(a\)\}/);
   });
 

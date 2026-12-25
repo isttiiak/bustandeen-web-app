@@ -6,6 +6,9 @@ export const UPDATE_EMAIL_MAX = 10_000;
 export type UpdateEmailAudience = 'brother' | 'sister' | 'all' | 'custom';
 export type NotSetMode = 'include' | 'skip' | 'selected';
 
+/** cancelled: the people still waiting never get it. */
+export type CampaignState = 'sending' | 'paused' | 'cancelled' | 'done';
+
 export interface IUpdateEmailRecipient {
   uid: string;
   email: string;
@@ -20,9 +23,8 @@ export interface IUpdateEmailRecipient {
 
 /**
  * One "send an update email" action from the admin Broadcast page: who it
- * went to and what happened to each address. Sent from ansar@bustandeen.com in
- * small chunks (see updateEmail.service.ts) so a large audience never has to
- * fit inside one serverless request.
+ * went to and what happened to each address. Sent from ansar@bustandeen.com by
+ * the server, after the answer (see updateEmail.service.ts).
  */
 export interface IUpdateEmailCampaign extends Document {
   subject: string;
@@ -33,9 +35,13 @@ export interface IUpdateEmailCampaign extends Document {
   createdBy: string;
   createdAt: Date;
   recipients: IUpdateEmailRecipient[];
-  /** Set while one request sends a chunk (or resets failed ones), so a
-   *  second tab or a retried request never sends the same chunk again.
-   *  Expires on its own if that request dies. */
+  /** What the team wants. Null: from before v5.221.0, so its sending stopped
+   *  with the tab; only a person starts it again. */
+  state?: CampaignState | null;
+  /** Why the server paused it by itself. */
+  pausedReason?: string | null;
+  /** Set while one request sends (or resets failed ones), so a second one
+   *  never sends the same emails. Expires on its own if that request dies. */
   sendingUntil?: Date | null;
 }
 
@@ -60,6 +66,8 @@ const campaignSchema = new Schema<IUpdateEmailCampaign>({
   createdBy: { type: String, required: true },
   createdAt: { type: Date, default: Date.now, index: true },
   recipients: { type: [recipientSchema], default: [] },
+  state: { type: String, enum: ['sending', 'paused', 'cancelled', 'done', null], default: null },
+  pausedReason: { type: String, default: null, maxlength: 300 },
   sendingUntil: { type: Date, default: null },
 });
 

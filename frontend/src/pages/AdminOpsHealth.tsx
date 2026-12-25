@@ -299,6 +299,7 @@ const CRON_LABELS: Record<string, string> = {
   rebuild: 'Monthly rebuild (1st, 06:30 BD)',
   'email-check': 'Email login check (daily, 07:00 BD)',
   'admin-morning': 'Emails to the admins (daily, 08:00 BD)',
+  'update-emails': 'Unfinished update emails (daily, 10:00 BD)',
 };
 
 function CronSection({ runs }: { runs: CronRunSummary[] }) {

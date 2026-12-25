@@ -7,7 +7,6 @@ import {
   useSendUpdateEmail,
   type NotSetMode,
   type UpdateAudience,
-  type UpdateEmailCampaignSummary,
 } from '../hooks/useAdminUpdateEmails.js';
 import { ADMIN_INPUT_SM } from './admin/adminParts.js';
 import { EmailPreview } from './admin/EmailPreview.js';
@@ -32,9 +31,8 @@ export default function AdminUpdateEmails() {
   const [customText, setCustomText] = useAdminDraft('update-to', '');
   const [subject, setSubject] = useAdminDraft('update-subject', '');
   const [body, setBody] = useAdminDraft('update-body', '');
-  const [progress, setProgress] = useState<UpdateEmailCampaignSummary | null>(null);
   const [error, setError] = useState('');
-  const send = useSendUpdateEmail(setProgress);
+  const send = useSendUpdateEmail();
 
   const trailer = audience?.trailer ?? '';
 
@@ -94,7 +92,7 @@ export default function AdminUpdateEmails() {
   const askToSend = async () => {
     const yes = await askAdmin({
       title: 'Send this update?',
-      message: `It will be emailed from ${audience?.sender ?? 'ansar@bustandeen.com'} to ${recipientCount} account${recipientCount === 1 ? '' : 's'}. This cannot be undone.`,
+      message: `It will be emailed from ${audience?.sender ?? 'ansar@bustandeen.com'} to ${recipientCount} account${recipientCount === 1 ? '' : 's'}. You can pause it, but an email that went out cannot be taken back.`,
       confirmLabel: 'Send',
     });
     if (yes) doSend();
@@ -102,7 +100,6 @@ export default function AdminUpdateEmails() {
 
   const doSend = () => {
     setError('');
-    setProgress(null);
     send.mutate(
       {
         subject: subject.trim(),
@@ -126,7 +123,7 @@ export default function AdminUpdateEmails() {
           setError(
             errorText(
               err,
-              'Sending stopped. If the update is in the history below, resume it there.'
+              'It may not have started. Look at the history below before you try again.'
             )
           );
         },
@@ -348,27 +345,13 @@ export default function AdminUpdateEmails() {
           )}
           <EmailPreview kind="update" subject={subject} body={body} />
           <button onClick={askToSend} disabled={!canSend} className={BTN_PRIMARY}>
-            {send.isPending ? 'Sending…' : 'Send update'}
+            {send.isPending ? 'Starting…' : 'Send update'}
           </button>
         </div>
 
-        {(send.isPending || progress) && progress && (
-          <div className="rounded-control bg-shade/20 p-3 text-xs space-y-1.5">
-            <div className="h-1.5 rounded-full bg-brand-border overflow-hidden">
-              <div
-                className="h-full bg-brand-emerald transition-all"
-                style={{
-                  width: `${((progress.total - progress.pending) / progress.total) * 100}%`,
-                }}
-              />
-            </div>
-            <p className="text-white/70">
-              {progress.sent} sent, {progress.failed} failed, {progress.pending} to go
-              {progress.skipped > 0 ? `, ${progress.skipped} skipped` : ''}
-              {progress.pending === 0 && !send.isPending ? '. Done.' : ''}
-            </p>
-          </div>
-        )}
+        <p role="status" className="text-sm text-white/80">
+          {send.isSuccess && 'It is being sent. You can close this page; the progress is below.'}
+        </p>
         {error && <p className="text-red-300 text-xs">{error}</p>}
       </div>
 
