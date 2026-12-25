@@ -32,8 +32,9 @@ export interface UpdateEmailCampaignSummary {
   pending: number;
   /** Turned update emails off (or the account is gone) before their turn. */
   skipped: number;
-  /** cancelled: the people still waiting never get it. */
-  state: 'sending' | 'paused' | 'cancelled' | 'done';
+  /** prepared: by an Ansar, waits for the Servant. cancelled: the people still
+   *  waiting never get it. */
+  state: 'prepared' | 'sending' | 'paused' | 'cancelled' | 'done';
   /** Why the server paused it by itself. */
   pausedReason: string | null;
   /** The server is sending it at this moment. */
@@ -141,13 +142,13 @@ function useCampaignMutation<Input>(send: (input: Input) => Promise<{ data: Camp
   });
 }
 
-/** Starts it; the server goes on sending when the page is closed. */
+/** The Servant's is sent, also when the page is closed; an Ansar's is saved. */
 export const useSendUpdateEmail = () =>
   useCampaignMutation((input: SendUpdateInput) =>
     api.post<CampaignResponse>('/api/admin/update-emails', input)
   );
 
-export type CampaignStep = 'pause' | 'resume' | 'cancel' | 'retry-failed';
+export type CampaignStep = 'send' | 'pause' | 'resume' | 'cancel' | 'retry-failed';
 
 export const useUpdateEmailStep = (id: string) =>
   useCampaignMutation((step: CampaignStep) =>

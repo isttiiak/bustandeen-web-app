@@ -7,6 +7,7 @@ import {
   type UpdateAudience,
   type UpdateEmailCampaignSummary,
 } from '../../hooks/useAdminUpdateEmails.js';
+import { useAdminStore } from '../../store/useAdminStore.js';
 import { BTN_SMALL } from './adminParts.js';
 import { QueryState } from './QueryState.js';
 
@@ -34,6 +35,17 @@ export default function UpdateEmailRow({ c }: { c: UpdateEmailCampaignSummary })
   const [open, setOpen] = useState(false);
   const detail = useUpdateEmailCampaign(open ? c._id : null);
   const step = useUpdateEmailStep(c._id);
+  // An Ansar prepares and can stop a send; only the Servant starts one (D2).
+  const isServant = useAdminStore((s) => s.role) === 'servant';
+
+  const askToSend = async () => {
+    const yes = await askAdmin({
+      title: 'Send this update?',
+      message: `"${c.subject}", prepared by ${c.createdBy}, will be emailed to ${people(c.pending)}. Read the text first, under See text and recipients. An email that went out cannot be taken back.`,
+      confirmLabel: 'Send',
+    });
+    if (yes) step.mutate('send');
+  };
 
   const askToResume = async () => {
     const yes = await askAdmin({
@@ -45,9 +57,9 @@ export default function UpdateEmailRow({ c }: { c: UpdateEmailCampaignSummary })
   };
   const askToCancel = async () => {
     const yes = await askAdmin({
-      title: 'Cancel the rest of this update?',
-      message: `The ${people(c.pending)} still waiting will never get "${c.subject}". The ${c.sent} already sent cannot be taken back.`,
-      confirmLabel: 'Cancel the rest',
+      title: c.state === 'prepared' ? 'Cancel this update?' : 'Cancel the rest of this update?',
+      message: `The ${people(c.pending)} still waiting will never get "${c.subject}".${c.sent ? ` The ${c.sent} already sent cannot be taken back.` : ''}`,
+      confirmLabel: c.state === 'prepared' ? 'Cancel it' : 'Cancel the rest',
       danger: true,
     });
     if (yes) step.mutate('cancel');
@@ -96,18 +108,22 @@ export default function UpdateEmailRow({ c }: { c: UpdateEmailCampaignSummary })
       )}
       {c.state !== 'done' && (
         <p className="mt-1 text-xs text-white/80">
-          {c.state === 'sending'
-            ? 'Sending. You can close this page.'
-            : c.state === 'cancelled'
-              ? 'Cancelled.'
-              : c.pausedReason
-                ? `Paused by the server: ${c.pausedReason} See System & ops health before you resume.`
-                : 'Paused.'}
+          {c.state === 'prepared'
+            ? isServant
+              ? 'Prepared. It waits for you to send it.'
+              : 'Prepared. It waits for the Servant to send it.'
+            : c.state === 'sending'
+              ? 'Sending. You can close this page.'
+              : c.state === 'cancelled'
+                ? 'Cancelled.'
+                : c.pausedReason
+                  ? `Paused by the server: ${c.pausedReason} See System & ops health before you resume.`
+                  : 'Paused.'}
         </p>
       )}
       <div className="flex flex-wrap gap-2 mt-2">
         <button onClick={() => setOpen((v) => !v)} className={BTN_SMALL}>
-          {open ? 'Hide recipients' : 'See recipients'}
+          {open ? 'Hide text and recipients' : 'See text and recipients'}
         </button>
         {c.state === 'sending' && (
           <button
@@ -118,17 +134,22 @@ export default function UpdateEmailRow({ c }: { c: UpdateEmailCampaignSummary })
             Pause
           </button>
         )}
-        {c.state === 'paused' && (
+        {c.state === 'prepared' && isServant && (
+          <button onClick={askToSend} disabled={step.isPending} className={BTN_SMALL}>
+            Send
+          </button>
+        )}
+        {c.state === 'paused' && isServant && (
           <button onClick={askToResume} disabled={step.isPending} className={BTN_SMALL}>
             Resume ({c.pending} left)
           </button>
         )}
-        {(c.state === 'sending' || c.state === 'paused') && (
+        {['prepared', 'sending', 'paused'].includes(c.state) && (
           <button onClick={askToCancel} disabled={step.isPending} className={BTN_SMALL}>
-            Cancel the rest
+            {c.state === 'prepared' ? 'Cancel it' : 'Cancel the rest'}
           </button>
         )}
-        {c.failed > 0 && (c.state === 'done' || c.state === 'paused') && (
+        {isServant && c.failed > 0 && (c.state === 'done' || c.state === 'paused') && (
           <button
             onClick={() => step.mutate('retry-failed')}
             disabled={step.isPending}
