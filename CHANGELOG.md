@@ -2,6 +2,23 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.224.0 - Quran bookmarks and hifz writes are safe to send again, and up to 500 can be saved - 2026-12-25
+
+Task P6-05 of the native app (F-42, F-45, backend change B4). The app queues writes offline and may send one twice, or days later.
+
+### Added
+
+- **`saved: true | false`** (optional) on `POST /api/quran/bookmark` and `/api/quran/dua-bookmark`. The server sets that state, so the same write twice leaves the same result, also when both arrive at once. Without it, the bookmark flips as before.
+
+### Changed
+
+- **Up to 500 saved āyāt and 500 saved duas** (was 100). A new one on a full list is refused with 400 and `code: 'bookmark_limit_reached'`, and the website says so. Before, the 101st āyah silently removed the oldest, and the 101st dua was silently not saved.
+- **Hifz writes accept a past day** (`/api/hifz/next`, `/entries`, `/review`), as Quran reading does. A review is scheduled from the day it was done. Before, a day more than 2 days back was refused. A day that has not come yet is still refused, and the reads (`/summary`, `/queue`) keep the old rule.
+
+### Tests
+
+- `offlineSafeWrites.e2e.test.js`, `bookmarkLimit.test.ts`. `hifz.e2e.test.js` no longer expects a past day to be refused.
+
 ## v5.223.0 - Practice mode and a guide for a new Ansar - 2026-12-25
 
 Fifteenth and last part of the admin panel audit of 2026-12-24 (items N16, Q4, Q6).

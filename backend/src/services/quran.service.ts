@@ -216,7 +216,22 @@ export async function addAyatReading(
   return { log, profile, khatmCompleted };
 }
 
-/** Toggle a saved ayah. Returns the new bookmark list (capped at 100). */
+/** The most saved āyāt, and the most saved duas, one person can have. */
+const BOOKMARK_LIMIT = 500;
+/** Matches a list that still has room: its last allowed place is empty. */
+const LAST_PLACE = BOOKMARK_LIMIT - 1;
+/** Machine-readable marker on the refusal. Do not rename it: the apps read it. */
+const BOOKMARK_LIMIT_CODE = 'bookmark_limit_reached';
+
+/** A 400, not a 409: the offline outboxes send a 409 again and again. */
+export class BookmarkLimitError extends Error {
+  readonly code = BOOKMARK_LIMIT_CODE;
+  constructor() {
+    super(`You can save up to ${BOOKMARK_LIMIT}. Remove one to save another.`);
+  }
+}
+
+/** Toggle a saved ayah. Returns the new list; refuses a new one when it is full. */
 export async function toggleBookmark(
   userId: string,
   surah: number,
@@ -225,13 +240,41 @@ export async function toggleBookmark(
   const profile = await getOrCreateProfile(userId);
   const i = profile.bookmarks.findIndex((b) => b.surah === surah && b.ayah === ayah);
   if (i >= 0) profile.bookmarks.splice(i, 1);
-  else {
-    profile.bookmarks.unshift({ surah, ayah });
-    if (profile.bookmarks.length > 100) profile.bookmarks.length = 100;
-  }
+  else if (profile.bookmarks.length >= BOOKMARK_LIMIT) throw new BookmarkLimitError();
+  else profile.bookmarks.unshift({ surah, ayah });
   profile.markModified('bookmarks');
   await profile.save();
   return profile.bookmarks;
+}
+
+/**
+ * Put a saved ayah in the asked state. Repeating the write changes nothing, also
+ * when both copies arrive at once: each is one atomic update, not read-then-save.
+ * Same limit as the toggle.
+ */
+export async function setBookmark(
+  userId: string,
+  surah: number,
+  ayah: number,
+  saved: boolean
+): Promise<Array<{ surah: number; ayah: number }>> {
+  await getOrCreateProfile(userId);
+  if (saved) {
+    await QuranProfile.updateOne(
+      {
+        userId,
+        bookmarks: { $not: { $elemMatch: { surah, ayah } } },
+        [`bookmarks.${LAST_PLACE}`]: { $exists: false },
+      },
+      { $push: { bookmarks: { $each: [{ surah, ayah }], $position: 0 } } }
+    );
+  } else {
+    await QuranProfile.updateOne({ userId }, { $pull: { bookmarks: { surah, ayah } } });
+  }
+  const { bookmarks } = await getOrCreateProfile(userId);
+  const isIn = bookmarks.some((b) => b.surah === surah && b.ayah === ayah);
+  if (saved && !isIn && bookmarks.length >= BOOKMARK_LIMIT) throw new BookmarkLimitError();
+  return bookmarks;
 }
 
 /** Daily units for the analytics tab (last N days, oldest first). */
@@ -434,9 +477,36 @@ export async function toggleDuaBookmark(userId: string, duaId: string): Promise<
   const profile = await getOrCreateProfile(userId);
   const i = profile.savedDuas.indexOf(duaId);
   if (i >= 0) profile.savedDuas.splice(i, 1);
-  else if (profile.savedDuas.length < 100) profile.savedDuas.push(duaId);
+  else if (profile.savedDuas.length >= BOOKMARK_LIMIT) throw new BookmarkLimitError();
+  else profile.savedDuas.push(duaId);
   await profile.save();
   return profile.savedDuas;
+}
+
+/** Put a curated dua in the asked state; safe to repeat, like `setBookmark`. */
+export async function setDuaBookmark(
+  userId: string,
+  duaId: string,
+  saved: boolean
+): Promise<string[]> {
+  await getOrCreateProfile(userId);
+  if (saved) {
+    await QuranProfile.updateOne(
+      {
+        userId,
+        savedDuas: { $ne: duaId },
+        [`savedDuas.${LAST_PLACE}`]: { $exists: false },
+      },
+      { $push: { savedDuas: duaId } }
+    );
+  } else {
+    await QuranProfile.updateOne({ userId }, { $pull: { savedDuas: duaId } });
+  }
+  const { savedDuas } = await getOrCreateProfile(userId);
+  if (saved && !savedDuas.includes(duaId) && savedDuas.length >= BOOKMARK_LIMIT) {
+    throw new BookmarkLimitError();
+  }
+  return savedDuas;
 }
 
 /** Explicitly begin the khatam journey (opt-in, Istiak's spec). */

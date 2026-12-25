@@ -43,17 +43,13 @@ const utcDay = (offset = 0) =>
 const TODAY = utcDay();
 
 describe('the day the app sends', () => {
-  test('a day nobody can be living in is refused, today is accepted', async () => {
+  test('a day that has not come yet is refused, today is accepted', async () => {
     const u = await newUser();
     for (const path of ['/api/hifz/entries', '/api/hifz/next']) {
       const far = await u
         .as(request(app).post(path))
         .send({ surah: 1, ayah: 1, date: '2099-01-01' });
       expect(far.status).toBe(400);
-      const old = await u
-        .as(request(app).post(path))
-        .send({ surah: 1, ayah: 1, date: '2001-01-01' });
-      expect(old.status).toBe(400);
     }
     expect(await HifzEntry.countDocuments({ userId: u.uid })).toBe(0);
     const ok = await u

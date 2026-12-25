@@ -4,6 +4,13 @@ import { QURAN_NOTE_MAX } from '../models/QuranNote.js';
 import { QURAN_SESSION_MODES } from '../models/QuranReadingSession.js';
 import { clientToday, replayedClientToday } from './clientDay.js';
 
+/**
+ * The state a bookmark write asks for. With it the server sets that state, so a
+ * write the app sends again (lost answer, offline queue) changes nothing the
+ * second time. Without it the bookmark flips, as older apps and the site expect.
+ */
+const saved = z.boolean().optional();
+
 const dateStr = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
 export const quranReadSchema = z.object({
@@ -61,6 +68,7 @@ export const quranDuaBookmarkSchema = z.object({
       .min(1)
       .max(60)
       .regex(/^[a-z0-9-]+$/),
+    saved,
   }),
 });
 
@@ -90,6 +98,7 @@ export const quranBookmarkSchema = z.object({
   body: z.object({
     surah: z.number().int().min(1).max(114),
     ayah: z.number().int().min(1).max(286),
+    saved,
   }),
 });
 

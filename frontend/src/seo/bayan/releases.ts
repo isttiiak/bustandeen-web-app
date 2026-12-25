@@ -21,6 +21,26 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.224.0',
+    date: '2026-12-25',
+    text: {
+      en: {
+        title: 'Save up to 500 āyāt and 500 duas',
+        added: [
+          'You can now save up to 500 āyāt and 500 duas from the Quran, instead of 100. If a list is full, we tell you. Before, saving one more āyah quietly removed your oldest one.',
+          'Our server is ready for the Android app we are building: an āyah or dua you save there, or a hifz review you do, while offline can be sent later and still count on the right day.',
+        ],
+      },
+      bn: {
+        title: '৫০০টি আয়াত ও ৫০০টি দুআ সংরক্ষণ করুন',
+        added: [
+          'এখন আপনি কুরআনের ৫০০টি আয়াত ও ৫০০টি দুআ সংরক্ষণ করতে পারবেন, আগে ছিল ১০০টি। তালিকা পূর্ণ হলে আমরা আপনাকে জানাব। আগে আরেকটি আয়াত সংরক্ষণ করলে সবচেয়ে পুরোনোটি নীরবে মুছে যেত।',
+          'আমরা যে অ্যান্ড্রয়েড অ্যাপ তৈরি করছি, আমাদের সার্ভার এখন তার জন্য প্রস্তুত: ইন্টারনেট ছাড়া সেখানে সংরক্ষণ করা আয়াত বা দুআ এবং হিফজের পুনরাবৃত্তি পরে পাঠানো যাবে, আর হিসাব হবে সঠিক দিনেই।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.223.0',
     date: '2026-12-25',
     text: {
