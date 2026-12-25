@@ -21,6 +21,34 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.227.0',
+    date: '2026-12-26',
+    text: {
+      en: {
+        title: 'A quiet reminder on your birth date',
+        added: [
+          'If your birth date is in your Profile, Home shows one quiet card on that day. It opens a page to thank Allah, make dua for your parents and plan one good deed. It is not a celebration.',
+          'It is on by default. Turn it off on the card, on the page or in Profile, under Birth Date.',
+        ],
+        fixed: [
+          'Clear beside Birth Date in Profile now really removes the date.',
+          'In some countries the age in Profile changed one day too early.',
+        ],
+      },
+      bn: {
+        title: 'জন্ম তারিখে একটি নীরব রিমাইন্ডার',
+        added: [
+          'প্রোফাইলে জন্ম তারিখ দেওয়া থাকলে ওই দিন হোমে একটি নীরব কার্ড দেখা যাবে। কার্ডটি খুললে একটি পাতা পাবেন: আল্লাহর শুকরিয়া, মা-বাবার জন্য দুআ, আর একটি ভালো কাজের নিয়ত। এটি কোনো উদযাপন নয়।',
+          'এটি শুরু থেকেই চালু থাকে। কার্ডে, পাতায় বা প্রোফাইলে জন্ম তারিখের নিচে বন্ধ করতে পারবেন।',
+        ],
+        fixed: [
+          'প্রোফাইলে জন্ম তারিখের পাশের "মুছুন" এখন তারিখটি সত্যিই মুছে দেয়।',
+          'কিছু দেশে প্রোফাইলে বয়স এক দিন আগেই বদলে যেত।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.226.0',
     date: '2026-12-25',
     text: {

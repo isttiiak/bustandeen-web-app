@@ -2,6 +2,26 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.227.0 - A quiet reminder on your birth date - 2026-12-26
+
+Not a celebration and no act of worship for the date: a day to look back and plan one good deed. Prototype: `docs/design/birthday-reflection.html`.
+
+### Added
+
+- **Birthday page** (`/birthday`): one part by age (under 40: grow in good deeds; 40: the dua of Quran 46:15; after 40: the best can still be ahead), thanks to Allah, dua for parents, and two private lines. The lines stay in this browser, per account, and go with account deletion.
+- **Home card** on that day only, by the civil date at the person's place. Born on 29 February: 1 March in a common year. On by default; it is turned off on the card, on the page or in Profile under Birth Date (`bustandeen_birthday_reminder`, synced between devices).
+- The sadaqah link there says it is not a birthday charity.
+- Eleven references, the Bayan guide "A quiet reminder on your birth date", and two lines on the Privacy page.
+
+### Fixed
+
+- **Clear** beside Birth Date in Profile did not remove the date from the server: nothing was sent, so it came back. `PATCH /api/user/me` now takes `birthDate: null`.
+- The age in Profile could be a day early west of London.
+
+### Tests
+
+- `birthday.test.ts`, `birthdayScreen.test.ts`, `e2e/birthday.spec.ts`, `userUpdate.unit.test.js`.
+
 ## v5.226.0 - A surah's audio address from Quran Foundation, for the native app - 2026-12-25
 
 Task WEB-07 of the native app. Quran Foundation needs a client secret, which may only live on the server. So the app asks us where the audio is, then streams it straight from them.
