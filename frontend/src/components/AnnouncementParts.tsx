@@ -1,6 +1,7 @@
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { XMarkIcon } from '@heroicons/react/24/outline';
+import { isSitePath } from '../utils/banners.js';
 
 // How the banner looks: shared by the site and the admin panel's preview, so
 // the preview cannot differ from what visitors see.
@@ -8,11 +9,31 @@ import { XMarkIcon } from '@heroicons/react/24/outline';
 interface AnnouncementText {
   title: string;
   body: string;
+  link?: string | null | undefined;
+  /** The panel's preview: following the link must not leave the panel. */
+  preview?: boolean;
+}
+
+function MoreLink({ link, preview }: Pick<AnnouncementText, 'link' | 'preview'>) {
+  const { t } = useTranslation();
+  if (!link) return null;
+  const newTab = preview || !isSitePath(link);
+  return (
+    <a
+      href={link}
+      {...(newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      className="font-bold text-brand-emerald underline underline-offset-2"
+    >
+      {t('common.learnMore', 'Learn more')}
+    </a>
+  );
 }
 
 export function AnnouncementBar({
   title,
   body,
+  link,
+  preview,
   onDetails,
   onDismiss,
 }: AnnouncementText & { onDetails: () => void; onDismiss: () => void }) {
@@ -32,12 +53,15 @@ export function AnnouncementBar({
           >
             {body}
           </p>
-          <button
-            onClick={onDetails}
-            className="mt-1 text-[11px] font-bold text-brand-emerald underline underline-offset-2"
-          >
-            {t('common.seeDetails', 'See details')}
-          </button>
+          <p className="mt-1 flex flex-wrap items-center gap-x-4 text-[11px]">
+            <button
+              onClick={onDetails}
+              className="font-bold text-brand-emerald underline underline-offset-2"
+            >
+              {t('common.seeDetails', 'See details')}
+            </button>
+            <MoreLink link={link} preview={preview} />
+          </p>
         </div>
         <button
           onClick={onDismiss}
@@ -54,6 +78,8 @@ export function AnnouncementBar({
 export function AnnouncementDetails({
   title,
   body,
+  link,
+  preview,
   onCancel,
   onCloseForever,
 }: AnnouncementText & { onCancel: () => void; onCloseForever: () => void }) {
@@ -76,6 +102,11 @@ export function AnnouncementDetails({
         <p className="text-white/70 text-sm leading-relaxed whitespace-pre-line break-words">
           {body}
         </p>
+        {link && (
+          <p className="text-sm">
+            <MoreLink link={link} preview={preview} />
+          </p>
+        )}
         <div className="flex gap-2 pt-1">
           <button
             onClick={onCancel}

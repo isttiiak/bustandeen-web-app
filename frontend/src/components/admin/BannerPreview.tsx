@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { BannerForm } from '../../utils/bannerForm.js';
 import { useEscapeKey } from '../../hooks/useEscapeKey.js';
 import { AnnouncementBar, AnnouncementDetails } from '../AnnouncementParts.js';
 import { OPTION_OFF, OPTION_ON } from '../bustanStyles.js';
@@ -10,7 +11,16 @@ const WIDTHS = [
 ] as const;
 
 /** The site's own banner with the text being written. Its details open too. */
-export function BannerPreview({ title, body }: { title: string; body: string }) {
+export function BannerPreview({ form }: { form: BannerForm }) {
+  const [bangla, setBangla] = useState(false);
+  const hasBangla = !!form.titleBn.trim() && !!form.bodyBn.trim();
+  const inBangla = bangla && hasBangla;
+  const shown = {
+    title: (inBangla ? form.titleBn : form.title).trim() || 'e.g. Ramadan hours changed',
+    body: (inBangla ? form.bodyBn : form.body).trim(),
+    link: form.link.trim(),
+    preview: true,
+  };
   const [width, setWidth] = useState<'phone' | 'desktop'>('phone');
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
@@ -30,20 +40,23 @@ export function BannerPreview({ title, body }: { title: string; body: string }) 
             {label}
           </button>
         ))}
+        {hasBangla && (
+          <button
+            type="button"
+            onClick={() => setBangla((v) => !v)}
+            aria-pressed={inBangla}
+            className={`${OPTION_CHIP} ${inBangla ? OPTION_ON : OPTION_OFF}`}
+          >
+            In Bangla
+          </button>
+        )}
       </div>
       <div
         className={`border border-brand-border overflow-hidden ${width === 'phone' ? 'max-w-[375px]' : ''}`}
       >
-        <AnnouncementBar
-          title={title}
-          body={body}
-          onDetails={() => setOpen(true)}
-          onDismiss={close}
-        />
+        <AnnouncementBar {...shown} onDetails={() => setOpen(true)} onDismiss={close} />
       </div>
-      {open && (
-        <AnnouncementDetails title={title} body={body} onCancel={close} onCloseForever={close} />
-      )}
+      {open && <AnnouncementDetails {...shown} onCancel={close} onCloseForever={close} />}
     </section>
   );
 }

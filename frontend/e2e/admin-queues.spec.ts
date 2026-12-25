@@ -174,7 +174,15 @@ test('a typo in the banner is fixed in place, seen as visitors see it', async ({
   await expect.poll(() => violations(page)).toEqual([]);
   expect(
     await sent(page, '/announcements/a1', () => button(page, 'Save the correction').click())
-  ).toEqual({ title: 'Hello all', body: 'World', expiresAt: null });
+  ).toEqual({
+    title: 'Hello all',
+    body: 'World',
+    titleBn: null,
+    bodyBn: null,
+    link: null,
+    startsAt: null,
+    expiresAt: null,
+  });
   await expect(page.getByLabel('Banner title')).toHaveValue('');
   await expect(button(page, 'Publish')).toBeVisible();
 });

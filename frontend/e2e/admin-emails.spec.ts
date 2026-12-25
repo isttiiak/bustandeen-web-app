@@ -19,6 +19,9 @@ const campaign = (sent: number) => ({
   failed: 0,
   pending: 60 - sent,
   skipped: 0,
+  state: 'paused',
+  pausedReason: null as string | null,
+  working: false,
 });
 const audience = {
   ok: true,
@@ -33,32 +36,50 @@ const audience = {
   sender: 'ansar@bustandeen.com',
 };
 
-test('an update that stopped halfway is resumed from the history', async ({ page }) => {
-  let sent = 20;
+test('the server sends by itself; it can be paused, resumed and cancelled', async ({ page }) => {
+  let now = campaign(20);
+  now.pausedReason = '8 emails in a row were refused.';
   const calls = await mockAdmin(page, {
     api: (path, method) => {
       if (path.endsWith('/update-emails/audience')) return [200, audience];
-      if (path.endsWith('/c1/continue')) {
-        sent += 20;
-        return [200, { ok: true, campaign: campaign(sent), busy: false }];
-      }
+      const step = /\/c1\/(\w+)$/.exec(path)?.[1];
+      if (step === 'resume') now = { ...campaign(20), state: 'sending' };
+      // The server starts on its next 20 when the page asks it to go on.
+      if (step === 'continue') now = { ...campaign(40), state: 'sending', working: true };
+      if (step === 'pause') now = { ...campaign(40) };
+      if (step === 'cancel') now = { ...campaign(40), state: 'cancelled' };
+      if (step) return [200, { ok: true, campaign: now }];
       if (path.endsWith('/update-emails') && method === 'GET') {
-        return [200, { ok: true, campaigns: [campaign(sent)] }];
+        return [200, { ok: true, campaigns: [now] }];
       }
       return undefined;
     },
   });
+  const steps = () => calls.filter((c) => c.includes('/c1/')).map((c) => c.split('/').pop());
   await page.goto('/admin/broadcast');
   await signIn(page);
-  const tab = page.getByRole('button', { name: /update email/i });
-  await tab.first().click();
+  await page
+    .getByRole('button', { name: /update email/i })
+    .first()
+    .click();
+  await expect(page.getByText('Paused by the server: 8 emails in a row')).toBeVisible();
   await page.getByRole('button', { name: 'Resume (40 left)' }).click();
   await expect(page.getByText('40 accounts still waiting')).toBeVisible();
-  expect(calls.filter((c) => c.endsWith('/continue'))).toHaveLength(0);
+  expect(steps()).toEqual([]);
   await page.getByRole('button', { name: 'Resume sending' }).click();
-  await expect(page.getByText('60/60 sent')).toBeVisible();
-  await expect(page.getByRole('button', { name: /^Resume/ })).toHaveCount(0);
-  expect(calls.filter((c) => c.endsWith('/continue'))).toHaveLength(2);
+  await expect(page.getByText('You can close this page')).toBeVisible();
+  // Nobody was sending it, so the open page asked once.
+  await expect(page.getByText('40/60 sent')).toBeVisible();
+  expect(steps()).toEqual(['resume', 'continue']);
+  await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '40');
+
+  await page.getByRole('button', { name: 'Pause' }).click();
+  await expect(page.getByText('Paused.')).toBeVisible();
+  await page.getByRole('button', { name: 'Cancel the rest' }).click();
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Cancel the rest' }).click();
+  await expect(page.getByText('20 not sent', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^(Resume|Pause|Cancel)/ })).toHaveCount(0);
+  expect(steps()).toEqual(['resume', 'continue', 'pause', 'cancel']);
 
   // The counter includes the closing lines, and too long cannot be sent.
   await page.getByRole('textbox', { name: 'Subject' }).fill('Hi');
@@ -139,7 +160,7 @@ test('people who turned update emails off are counted, and cannot be sent a nudg
         return [status, { ...body, user: { ...body.user, emailOptOutAt: '2026-12-20T10:00:00Z' } }];
       }
       if (path.endsWith('/update-emails') && method === 'GET') {
-        const done = { ...campaign(58), pending: 0, skipped: 2 };
+        const done = { ...campaign(58), pending: 0, skipped: 2, state: 'done' };
         return [200, { ok: true, campaigns: [done] }];
       }
       return adminRead(path);

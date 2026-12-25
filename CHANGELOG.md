@@ -2,6 +2,26 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.220.0 - Banners with dates, Bangla and a country, and update emails the server sends by itself - 2026-12-25
+
+Fourteenth part of the admin panel audit of 2026-12-24 (items N8, N9).
+
+### Added
+
+- **Better banners** (N8): a start, an end, a Bangla text, a link, and everyone or one country. Each audience has one banner; a visitor sees the last started one that is for them. The device compares the country, which is never sent. A banner that waits for its start can be corrected or dropped.
+- **The server sends update emails** (N9): the panel page can be closed. A campaign can be paused, resumed or cancelled, each recorded in the audit log. After 8 refused emails in a row the server pauses it, so the rest is not lost.
+
+### Changed
+
+- Vercel's Hobby plan allows a cron job once a day and refuses a deployment with a more frequent one. So a run goes on after the answer (Vercel's `waitUntil`, no new dependency) in a second function, `api/send.ts`, for up to 200 seconds. What is left is sent while a Broadcast page is open, or by the new daily job `/api/cron/update-emails` (10:00 in Bangladesh).
+- An unfinished campaign from before this version is never started by itself: it says "Paused" and waits for Resume or Cancel.
+- `GET /api/announcements/active` answers a list, `announcements`; the old field `announcement` stays for pages that are still open.
+- There will be no private admin notes about a person (owner decision D7).
+
+### Tests
+
+- `updateEmailSending.e2e.test.js`, `banners.e2e.test.js`, `banners.test.ts`, `bannerForm.test.ts`, `e2e/banners.spec.ts`.
+
 ## v5.219.0 - The admin panel has a search, a timeline of each person, CSV files and statement matching - 2026-12-25
 
 Thirteenth part of the admin panel audit of 2026-12-24 (items N3, N5, N11, N12).
@@ -9,7 +29,7 @@ Thirteenth part of the admin panel audit of 2026-12-24 (items N3, N5, N11, N12).
 ### Added
 
 - **Search** (N3) with Ctrl K, Cmd K or the Search button: pages, people, donations, zikr requests and feedback. `GET /api/admin/search` looks only where the admin's role and area may.
-- **A timeline on a person's page** (N5), in place of the list of emails: joined, last seen, emails with update emails, messages, zikr requests, admin actions and donations. Only donations the person kept in their account, and none given with "Don't record my name". Never worship or cycle data. `GET /api/admin/users/:uid/timeline` replaces `/emails`. Private notes wait for the owner's decision (D7).
+- **A timeline on a person's page** (N5), in place of the list of emails: joined, last seen, emails with update emails, messages, zikr requests, admin actions and donations. Only donations the person kept in their account, and none given with "Don't record my name". Never worship or cycle data. `GET /api/admin/users/:uid/timeline` replaces `/emails`.
 - **Compare a bKash or Nagad statement** (N11) with the pending donations: same amount, different amount, more than once or not found. The CSV file is read in the browser and never sent or stored, and an admin still decides each donation.
 - **CSV files** (N12) of the donations, the costs and the audit log, with the filters on screen. Servant only, with a recent password, and recorded. Text that looks like a formula cannot run, and the donor's message is left out. At most 10,000 rows in one file.
 

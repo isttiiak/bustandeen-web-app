@@ -1,14 +1,27 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import api from '../lib/api.js';
 
-export interface AdminAnnouncement {
+/** What an admin writes. Null: none; for the start, now. */
+export interface BannerInput {
+  title: string;
+  body: string;
+  titleBn: string | null;
+  bodyBn: string | null;
+  link: string | null;
+  startsAt: string | null;
+  expiresAt: string | null;
+}
+
+/** Banners from before v5.220.0 have only the text and perhaps an end. */
+export interface AdminAnnouncement extends Partial<BannerInput> {
   _id: string;
   title: string;
   body: string;
+  /** ISO code; none is everyone. */
+  country?: string | null;
   active: boolean;
   createdBy: string;
   createdAt: string;
-  expiresAt?: string | null;
 }
 
 const KEY = ['admin', 'announcements'] as const;
@@ -27,26 +40,19 @@ export function useAdminAnnouncements() {
 export function useCreateAnnouncement() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (input: { title: string; body: string; expiresAt?: string }) =>
+    mutationFn: (input: BannerInput & { country: string | null }) =>
       api.post('/api/admin/announcements', input),
     onSuccess: () => void queryClient.invalidateQueries({ queryKey: KEY }),
   });
 }
 
-/** Corrects the banner on the site. `expiresAt: null` means it has no end. */
+/** Corrects a banner that is on the site or waits for its start. */
 export function useUpdateAnnouncement() {
   const queryClient = useQueryClient();
   return useMutation({
     meta: { success: 'Banner corrected.' },
-    mutationFn: ({
-      id,
-      ...change
-    }: {
-      id: string;
-      title: string;
-      body: string;
-      expiresAt: string | null;
-    }) => api.patch(`/api/admin/announcements/${id}`, change),
+    mutationFn: ({ id, ...change }: BannerInput & { id: string }) =>
+      api.patch(`/api/admin/announcements/${id}`, change),
     onSuccess: () => void queryClient.invalidateQueries({ queryKey: KEY }),
   });
 }
