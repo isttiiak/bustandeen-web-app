@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import axios from 'axios';
 import api from '../lib/api.js';
 import { useAuthStore } from '../store/useAuthStore.js';
+import { forgetBirthdayNotes } from '../utils/birthday.js';
 import { salatToday } from '../utils/salatDay.js';
 
 export interface DBUserProfile {
@@ -43,7 +44,6 @@ export type ProfilePatch = Partial<
     | 'photoUrl'
     | 'avatarId'
     | 'gender'
-    | 'birthDate'
     | 'occupation'
     | 'bio'
     | 'city'
@@ -51,6 +51,8 @@ export type ProfilePatch = Partial<
     | 'dayStartMode'
   >
 > & {
+  /** YYYY-MM-DD, or null to remove it */
+  birthDate?: string | null;
   /** Finished, skipped or dismissed onboarding; the server keeps the first. */
   onboarded?: true;
   /** The user's own offset, or null = Automatic (country record, T4.1) */
@@ -144,7 +146,9 @@ export function useDeleteAccount() {
   return useMutation({
     networkMode: 'always',
     mutationFn: async () => {
+      const uid = useAuthStore.getState().user?.uid;
       await api.delete('/api/user/me');
+      if (uid) forgetBirthdayNotes(uid);
     },
   });
 }

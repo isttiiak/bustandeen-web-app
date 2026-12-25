@@ -732,4 +732,129 @@ export const FEATURE_GUIDES: Guide[] = [
       },
     },
   },
+  {
+    slug: 'birth-date-reminder',
+    parent: 'getting-started',
+    icon: 'leaf',
+    appPath: '/birthday',
+    updated: '2026-12-26',
+    text: {
+      en: {
+        title: 'A quiet reminder on your birth date',
+        summary: 'One card a year to look back, give thanks and plan one good deed.',
+        sections: [
+          {
+            heading: 'What it is, and what it is not',
+            paragraphs: [
+              'The date is only a reminder of how far you have come. There is no greeting, no party and no special worship for it. Scholars differ on marking a birthday, and many say not to celebrate it, so we do not.',
+              'Everything on the page is good on any day of the year.',
+            ],
+          },
+          {
+            heading: 'Turning it on',
+            paragraphs: ['It is on by default, but it needs your birth date.'],
+            steps: [
+              'Sign in and open Profile.',
+              'Choose your Birth Date and save.',
+              'On that day, Home shows one card. Tap it to open the page.',
+            ],
+          },
+          {
+            heading: 'What is on the page',
+            paragraphs: ['One part changes with your age. The rest is the same for everyone.'],
+            list: [
+              'Under 40: two hadith that encourage you to do more good.',
+              'At 40: the dua the Quran gives for that age.',
+              'After 40: examples of great deeds that came later in life.',
+              'For everyone: thanks to Allah, a dua for your parents, and two short questions to answer for yourself.',
+            ],
+          },
+          {
+            heading: 'What you write',
+            paragraphs: [
+              "Your two answers stay in the browser you wrote them in. We never receive them, so they are not in your backup and do not appear on your other devices. If you clear the site's data, they are gone.",
+            ],
+          },
+          {
+            heading: 'Turning it off',
+            paragraphs: ['Any one of these is enough, and it works on all your devices.'],
+            list: [
+              'On the Home card: Turn off this reminder.',
+              'At the bottom of the page: Turn off this reminder.',
+              'In Profile, under Birth Date: the switch Remind me quietly on this day.',
+            ],
+          },
+          {
+            heading: 'Common questions',
+            paragraphs: [
+              'Do friends see it? No. Friends never see your birth date or this card, and we send no email about it.',
+              'Is the sadaqah link a birthday charity? No. It is the same sadaqah you can give on any day.',
+              'I was born on 29 February. In a year without that day, the card comes on 1 March.',
+              'Can I open the page later? Yes. In Profile, tap See the page under Birth Date.',
+              'How do I remove my birth date? In Profile, tap Clear beside it and save.',
+            ],
+          },
+        ],
+        cta: 'Open the page',
+      },
+      bn: {
+        title: 'জন্ম তারিখে একটি নীরব রিমাইন্ডার',
+        summary: 'বছরে একটি কার্ড: ফিরে দেখা, শুকরিয়া আর একটি ভালো কাজের নিয়ত।',
+        sections: [
+          {
+            heading: 'এটি কী, আর কী নয়',
+            paragraphs: [
+              'তারিখটি শুধু মনে করিয়ে দেয়, আপনি কতটা পথ এসেছেন। এখানে কোনো শুভেচ্ছা, উদযাপন বা এই দিনের আলাদা ইবাদত নেই। জন্মদিন পালন নিয়ে আলেমদের মতভেদ আছে, অনেকেই তা উদযাপন করতে নিষেধ করেন। তাই আমরাও করি না।',
+              'পাতার সবকিছু বছরের যেকোনো দিনই ভালো।',
+            ],
+          },
+          {
+            heading: 'চালু করা',
+            paragraphs: ['এটি শুরু থেকেই চালু থাকে, তবে আপনার জন্ম তারিখ দেওয়া থাকতে হবে।'],
+            steps: [
+              'সাইন ইন করে প্রোফাইল খুলুন।',
+              'জন্ম তারিখ বেছে নিয়ে সংরক্ষণ করুন।',
+              'ওই দিন হোমে একটি কার্ড দেখা যাবে। চাপলে পাতাটি খুলবে।',
+            ],
+          },
+          {
+            heading: 'পাতায় কী আছে',
+            paragraphs: ['একটি অংশ বয়স অনুযায়ী বদলায়। বাকিটা সবার জন্য একই।'],
+            list: [
+              '৪০-এর আগে: আরও ভালো কাজে উৎসাহ দেয় এমন দুটি হাদিস।',
+              '৪০ বছরে: কুরআনে এই বয়সের জন্য যে দুআ এসেছে।',
+              '৪০-এর পরে: জীবনের পরের ভাগে করা বড় আমলের উদাহরণ।',
+              'সবার জন্য: আল্লাহর শুকরিয়া, মা-বাবার জন্য দুআ, আর নিজের জন্য দুটি ছোট প্রশ্ন।',
+            ],
+          },
+          {
+            heading: 'আপনি যা লেখেন',
+            paragraphs: [
+              'আপনার উত্তর দুটি যে ব্রাউজারে লিখেছেন সেখানেই থাকে। আমরা কখনো পাই না, তাই ব্যাকআপে থাকে না এবং আপনার অন্য ডিভাইসেও দেখা যায় না। সাইটের ডেটা মুছলে লেখাগুলোও মুছে যাবে।',
+            ],
+          },
+          {
+            heading: 'বন্ধ করা',
+            paragraphs: ['নিচের যেকোনো একটিই যথেষ্ট, আর তা আপনার সব ডিভাইসে কাজ করে।'],
+            list: [
+              'হোমের কার্ডে: এই রিমাইন্ডার বন্ধ করুন।',
+              'পাতার নিচে: এই রিমাইন্ডার বন্ধ করুন।',
+              'প্রোফাইলে জন্ম তারিখের নিচে: এই দিনে আমাকে নীরবে মনে করিয়ে দিন সুইচটি।',
+            ],
+          },
+          {
+            heading: 'সাধারণ প্রশ্ন',
+            paragraphs: [
+              'বন্ধুরা কি দেখবেন? না। বন্ধুরা আপনার জন্ম তারিখ বা এই কার্ড কখনো দেখেন না, আর এ নিয়ে আমরা কোনো ইমেইল পাঠাই না।',
+              'সদকার লিংকটি কি জন্মদিনের দান? না। যেকোনো দিন যে সদকা করেন, এটি সেই সাধারণ সদকাই।',
+              'আমার জন্ম ২৯ ফেব্রুয়ারি। যে বছর এই তারিখ নেই, সে বছর কার্ডটি ১ মার্চ আসবে।',
+              'পরে কি পাতাটি খোলা যাবে? হ্যাঁ। প্রোফাইলে জন্ম তারিখের নিচে "পাতাটি দেখুন" চাপুন।',
+              'জন্ম তারিখ কীভাবে সরাব? প্রোফাইলে তারিখের পাশে "মুছুন" চেপে সংরক্ষণ করুন।',
+            ],
+          },
+        ],
+        cta: 'পাতাটি খুলুন',
+      },
+    },
+  },
 ];

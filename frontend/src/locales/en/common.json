@@ -1339,6 +1339,7 @@
     "friends": "Friends",
     "home": "Home",
     "myProfile": "My Profile",
+    "birthday": "Reflect",
     "prayerTimes": "Prayer Times",
     "privacy": "Privacy",
     "qibla": "Qibla Compass",
@@ -1512,7 +1513,7 @@
       "body4": "Your reading and worship records never go to these sources. Our server asks them for content only, with no account details, and the app keeps what it has loaded on your device. When your device loads a file straight from a source (such as audio), that source can see your IP address like any website, and its own privacy policy applies.",
       "body5": "Your worship records are religious data. You choose what to log, you can export or delete any part of it or your whole account at any time, and we never sell or share it, including with these sources. For privacy questions write to ansar@bustandeen.com or to Gazipur-1750, Dhaka, Bangladesh; we answer within 30 days."
     },
-    "lastUpdated": "Last updated: 25 December 2026",
+    "lastUpdated": "Last updated: 26 December 2026",
     "srTitle": "Privacy Policy, Bustandeen",
     "subtitle": "Short, honest, no legalese.",
     "whatWeStore": {
@@ -1524,14 +1525,16 @@
       "body4": "Friends: mutual connections, and the Noor scores worked out from your own activity.",
       "body5": "Messages you send us: feedback and contact forms with our answers, zikr requests, and sadaqah donation details (optional name, email, phone, payment method, transaction ID, amount, date, message, and an IP address to prevent abuse). A donation is linked to your account only if you choose to keep it in your sadaqah history, and you can remove that link at any time.",
       "body6": "The time you were last active, and the service emails we send: a welcome, replies to your messages, donation status, news about Bustandeen, and occasionally a gentle note after a long break. If you turn the last two off, we keep the date you did.",
-      "body7": "How long we keep logs: when our rate limits block a request, its IP address is kept for 30 days to spot abuse, then deleted automatically. The counters behind those limits keep only a scrambled (hashed) form of your IP address or account ID and disappear when their time window ends, after 24 hours at most. A failed email delivery (address and subject) is kept for 90 days. Security reports that browsers send when a page tries to load something our security policy does not allow are counted per day by website domain only (no page address, IP address or account) and deleted after 30 days. When the app runs into an error on your device, it sends a short report: the error message (with addresses, emails and long numbers removed), our code file and line, the type of page (never the address of a private page) and the app version. No account, IP address or device ID is kept with it; reports are counted per day and deleted after 30 days. Our server's request log keeps only failed requests, and only the kind of page, the result code and how long it took: no page address, IP address, browser or account. Server error logs never contain what you logged."
+      "body7": "How long we keep logs: when our rate limits block a request, its IP address is kept for 30 days to spot abuse, then deleted automatically. The counters behind those limits keep only a scrambled (hashed) form of your IP address or account ID and disappear when their time window ends, after 24 hours at most. A failed email delivery (address and subject) is kept for 90 days. Security reports that browsers send when a page tries to load something our security policy does not allow are counted per day by website domain only (no page address, IP address or account) and deleted after 30 days. When the app runs into an error on your device, it sends a short report: the error message (with addresses, emails and long numbers removed), our code file and line, the type of page (never the address of a private page) and the app version. No account, IP address or device ID is kept with it; reports are counted per day and deleted after 30 days. Our server's request log keeps only failed requests, and only the kind of page, the result code and how long it took: no page address, IP address, browser or account. Server error logs never contain what you logged.",
+      "body8": "Your birth date, if you add it: we use it to show your age in Profile and in the Rayhanah report you download, and for one quiet card on Home on that day, which you can turn off. We send no email about it and friends never see it. Clear it in Profile and it is removed."
     },
     "deviceOnly": {
       "title": "Stays on your device only",
       "body0": "Your prayer-times location (latitude and longitude). It is used to calculate times on your device and is never sent to our servers. In the Bustandeen app for Android and iPhone, \"Use my location\" asks for your approximate location once, only when you tap it, and never in the background.",
       "body1": "Place names (showing your location as \"Dhaka, Bangladesh\", or finding a city you type) come from a city list inside the app by default, so nothing leaves your device. If you switch place names to OpenStreetMap, your location rounded to about 1 km, or the city you type, goes to OpenStreetMap's Nominatim service.",
       "body2": "Preferences (language, units, discreet mode, hide BMI), cached Quran text, counts waiting to sync while you are offline, and your sign-in token.",
-      "body3": "A copy of your recent records (prayers, Quran, fasting, zikr), kept for up to a day so the app opens instantly, and wiped when you sign out. Rayhanah (cycle) data is never kept in this copy: it is fetched fresh each time."
+      "body3": "A copy of your recent records (prayers, Quran, fasting, zikr), kept for up to a day so the app opens instantly, and wiped when you sign out. Rayhanah (cycle) data is never kept in this copy: it is fetched fresh each time.",
+      "body4": "The two lines you can write on the birthday page. They are not sent to us, so they are not in your backup, and they are gone if you clear the site's data or delete your account."
     },
     "friendsSee": {
       "title": "What friends can see",
@@ -5203,5 +5206,75 @@
     "openSettings": "Open Settings",
     "failed": "Could not save. Check your connection and try again.",
     "toApp": "Go to Bustandeen"
+  },
+  "birthday": {
+    "title": "Another year of life, alhamdulillah",
+    "today": "{{date}}. You are {{age}} today.",
+    "past": "{{date}}. You turned {{age}}.",
+    "note": "This date only reminds you how far you have come. Islam sets no special worship for it, and everything here is good on any day.",
+    "fromRef": "From {{ref}}",
+    "young": {
+      "title": "Your strong years",
+      "shade": "Seven kinds of people will have the shade of Allah on the Day when there is no other shade. One of them is a young person who grew up worshipping Him.",
+      "closer": "Allah says the deeds He loves most from us are the ones He made obligatory. Then, with extra good deeds, we keep coming closer until He loves us.",
+      "close": "Start where you are, even with one small habit."
+    },
+    "forty": {
+      "title": "A dua for the age of forty",
+      "dua": "My Lord, help me to be thankful for Your favours to me and my parents, and to do good that pleases You. Make my children righteous. I turn to You in repentance, and I am one of those who submit to You.",
+      "next": "In the next ayah there is good news for them: Allah accepts the good they did and overlooks their misdeeds."
+    },
+    "later": {
+      "title": "Your best deeds can still be ahead",
+      "revelation": "The Prophet ﷺ was forty when revelation first came to him.",
+      "itikaf": "He used to spend ten days of Ramadan in itikaf. In the last year of his life, he spent twenty.",
+      "umar": "Umar (RA) led the Muslims after he had passed forty. He is one of the ten who were promised Paradise.",
+      "umarRefFor": "The promise of Paradise",
+      "close": "Keep what you already do, and add a little more."
+    },
+    "thank": {
+      "title": "Thank Allah",
+      "meaning": "If you are thankful, I will surely give you more."
+    },
+    "parents": {
+      "title": "Dua for your parents",
+      "meaning": "My Lord, have mercy on them, as they raised me when I was small."
+    },
+    "look": {
+      "title": "Look back, look ahead",
+      "meaning": "Let every soul look to what it has sent ahead for tomorrow.",
+      "thanksLabel": "What am I thankful for from this year?",
+      "thanksHint": "A few words are enough",
+      "intentionLabel": "One good thing to keep doing this year",
+      "intentionHint": {
+        "young": "Small and steady, such as one page of Quran a day",
+        "forty": "A fresh start, such as every prayer on time",
+        "later": "A little more, such as two rakat before Fajr"
+      },
+      "private": "Stays on this device only. Clearing the site's data removes it.",
+      "saved": "Saved on this device",
+      "failed": "This browser did not let us save it.",
+      "save": "Save",
+      "longLife": "The Prophet ﷺ was asked who the best people are. He said: those who live long and do good deeds."
+    },
+    "sadaqah": "Give sadaqah",
+    "sadaqahSub": "Not a birthday charity. Just the sadaqah we give on any day.",
+    "why": {
+      "title": "Why is this page so quiet?",
+      "text": "Scholars differ on marking a birthday, and many say not to celebrate it. So there is no celebration here and no special worship, only a reminder to do good. You can turn it off at any time."
+    },
+    "off": "Turn off this reminder",
+    "on": "Turn the reminder back on",
+    "isOff": "The reminder is off. Home will not show it.",
+    "offToast": "Turned off. You can turn it on again in Profile.",
+    "homeSub": "Give thanks, and plan one good deed",
+    "setting": "Remind me quietly on this day",
+    "settingDetail": "One card on Home. No email, and friends never see it. Turn it off whenever you like.",
+    "settingOpen": "See the page",
+    "none": {
+      "title": "No birth date yet",
+      "text": "Add your birth date in Profile, and this page will be here for you.",
+      "open": "Open Profile"
+    }
   }
 }

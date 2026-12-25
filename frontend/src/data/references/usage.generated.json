@@ -953,6 +953,19 @@
       "frontend/src/pages/RamadanAnalytics.tsx"
     ]
   },
+  "bukhari:2044": {
+    "places": [
+      {
+        "page": "birthday",
+        "section": "Reminder on your birth date",
+        "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+        "text": "Ṣaḥīḥ al-Bukhārī 2044"
+      }
+    ],
+    "files": [
+      "frontend/src/data/birthday.ts"
+    ]
+  },
   "bukhari:2311": {
     "places": [
       {
@@ -1200,6 +1213,19 @@
     ],
     "files": [
       "frontend/src/hooks/useSalatLog.ts"
+    ]
+  },
+  "bukhari:3851": {
+    "places": [
+      {
+        "page": "birthday",
+        "section": "Reminder on your birth date",
+        "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+        "text": "Ṣaḥīḥ al-Bukhārī 3851"
+      }
+    ],
+    "files": [
+      "frontend/src/data/birthday.ts"
     ]
   },
   "bukhari:4205": {
@@ -1576,6 +1602,32 @@
     ],
     "files": [
       "backend/src/services/welcomeEmail.templates.ts"
+    ]
+  },
+  "bukhari:6502": {
+    "places": [
+      {
+        "page": "birthday",
+        "section": "Reminder on your birth date",
+        "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+        "text": "Ṣaḥīḥ al-Bukhārī 6502"
+      }
+    ],
+    "files": [
+      "frontend/src/data/birthday.ts"
+    ]
+  },
+  "bukhari:660": {
+    "places": [
+      {
+        "page": "birthday",
+        "section": "Reminder on your birth date",
+        "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+        "text": "Ṣaḥīḥ al-Bukhārī 660"
+      }
+    ],
+    "files": [
+      "frontend/src/data/birthday.ts"
     ]
   },
   "bukhari:6682": {
@@ -3483,6 +3535,32 @@
       "frontend/src/utils/quranMeta.ts"
     ]
   },
+  "quran:14:7": {
+    "places": [
+      {
+        "page": "birthday",
+        "section": "Reminder on your birth date",
+        "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+        "text": "Quran 14:7"
+      }
+    ],
+    "files": [
+      "frontend/src/data/birthday.ts"
+    ]
+  },
+  "quran:17:24": {
+    "places": [
+      {
+        "page": "birthday",
+        "section": "Reminder on your birth date",
+        "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+        "text": "Quran 17:24"
+      }
+    ],
+    "files": [
+      "frontend/src/data/birthday.ts"
+    ]
+  },
   "quran:18:9-26": {
     "places": [
       {
@@ -3849,6 +3927,33 @@
       "frontend/src/utils/quranMeta.ts"
     ]
   },
+  "quran:46:15": {
+    "places": [
+      {
+        "page": "birthday",
+        "section": "Reminder on your birth date",
+        "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+        "text": "Quran 46:15"
+      }
+    ],
+    "files": [
+      "frontend/src/data/birthday.ts",
+      "frontend/src/utils/birthday.ts"
+    ]
+  },
+  "quran:46:16": {
+    "places": [
+      {
+        "page": "birthday",
+        "section": "Reminder on your birth date",
+        "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+        "text": "Quran 46:16"
+      }
+    ],
+    "files": [
+      "frontend/src/data/birthday.ts"
+    ]
+  },
   "quran:4:101": {
     "places": [
       {
@@ -3888,6 +3993,19 @@
     ],
     "files": [
       "frontend/src/utils/postSalatQuran.ts"
+    ]
+  },
+  "quran:59:18": {
+    "places": [
+      {
+        "page": "birthday",
+        "section": "Reminder on your birth date",
+        "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+        "text": "Quran 59:18"
+      }
+    ],
+    "files": [
+      "frontend/src/data/birthday.ts"
     ]
   },
   "quran:5:3": {
@@ -4236,6 +4354,19 @@
       "frontend/src/utils/quranMeta.ts"
     ]
   },
+  "tirmidhi:2329": {
+    "places": [
+      {
+        "page": "birthday",
+        "section": "Reminder on your birth date",
+        "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+        "text": "Jāmiʿ at-Tirmidhī 2329"
+      }
+    ],
+    "files": [
+      "frontend/src/data/birthday.ts"
+    ]
+  },
   "tirmidhi:2891": {
     "places": [
       {
@@ -4496,6 +4627,19 @@
     "files": [
       "frontend/src/locales/en/common.json",
       "frontend/src/utils/islamicCalendar.ts"
+    ]
+  },
+  "tirmidhi:3747": {
+    "places": [
+      {
+        "page": "birthday",
+        "section": "Reminder on your birth date",
+        "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+        "text": "Jāmiʿ at-Tirmidhī 3747"
+      }
+    ],
+    "files": [
+      "frontend/src/data/birthday.ts"
     ]
   },
   "tirmidhi:415": {

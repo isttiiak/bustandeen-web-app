@@ -11,6 +11,7 @@ import AdminRedirect from './components/AdminRedirect.js';
 // and Profile/Settings are large; keep them out of the initial bundle.
 const ZikrAnalytics = lazy(() => import('./pages/ZikrAnalytics.js'));
 const Settings = lazy(() => import('./pages/Settings.js'));
+const BirthdayReflection = lazy(() => import('./pages/BirthdayReflection.js'));
 const Journey = lazy(() => import('./pages/Journey.js'));
 const Onboarding = lazy(() => import('./pages/Onboarding.js'));
 const AuthSignIn = lazy(() => import('./pages/AuthSignIn.js'));
@@ -226,6 +227,14 @@ export default function AppRoutes({ revision }: { revision: number }) {
         element={
           <Protected>
             <Journey />
+          </Protected>
+        }
+      />
+      <Route
+        path="/birthday"
+        element={
+          <Protected>
+            <BirthdayReflection />
           </Protected>
         }
       />

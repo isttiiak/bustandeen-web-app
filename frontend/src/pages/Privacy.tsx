@@ -25,9 +25,9 @@ import { CARD } from '../components/bustanStyles.js';
 type HeroIcon = typeof LockClosedIcon;
 
 const SECTION_KEYS: { Icon: HeroIcon; key: string; bodyCount: number }[] = [
-  { Icon: ArrowDownTrayIcon, key: 'whatWeStore', bodyCount: 8 },
+  { Icon: ArrowDownTrayIcon, key: 'whatWeStore', bodyCount: 9 },
   { Icon: EyeSlashIcon, key: 'sensitive', bodyCount: 1 },
-  { Icon: DevicePhoneMobileIcon, key: 'deviceOnly', bodyCount: 4 },
+  { Icon: DevicePhoneMobileIcon, key: 'deviceOnly', bodyCount: 5 },
   { Icon: UsersIcon, key: 'friendsSee', bodyCount: 6 },
   { Icon: GlobeAltIcon, key: 'thirdParty', bodyCount: 3 },
   { Icon: GlobeAsiaAustraliaIcon, key: 'whereData', bodyCount: 2 },
