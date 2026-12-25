@@ -18,7 +18,7 @@ export interface IAnnouncement extends Document {
   active: boolean;
   createdBy: string;
   createdAt: Date;
-  /** Missing on banners from before v5.220.0: they started when created. */
+  /** Missing on banners from before v5.221.0: they started when created. */
   startsAt?: Date | null;
   expiresAt?: Date | null;
 }

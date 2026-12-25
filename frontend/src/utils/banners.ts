@@ -40,7 +40,7 @@ export interface BannerState {
 function readAll(): Partial<BannerState>[] {
   try {
     const parsed: unknown = JSON.parse(localStorage.getItem(STATE_KEY) ?? '[]');
-    // One banner was remembered, not a list, before v5.220.0.
+    // One banner was remembered, not a list, before v5.221.0.
     const list: unknown[] = Array.isArray(parsed) ? parsed : [parsed];
     return list.filter((s) => !!s && typeof s === 'object');
   } catch {

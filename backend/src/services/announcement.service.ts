@@ -25,7 +25,7 @@ const lastStartedFirst = (a: Dates, b: Dates) =>
   startOf(b) - startOf(a) || String(b._id).localeCompare(String(a._id));
 
 const activeFor = (country: string | null) =>
-  // null also finds banners from before v5.220.0, which have no country.
+  // null also finds banners from before v5.221.0, which have no country.
   Announcement.find({ active: true, country: { $eq: country } });
 
 /** Switches off the banners this one took the place of. */

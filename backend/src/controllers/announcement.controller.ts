@@ -21,7 +21,7 @@ export const getActiveHandler = async (
         link: a.link ?? null,
         country: a.country ?? null,
       })),
-      // For pages opened before v5.220.0.
+      // For pages opened before v5.221.0.
       announcement: forAll ? { id: forAll._id, title: forAll.title, body: forAll.body } : null,
     });
   } catch (err) {

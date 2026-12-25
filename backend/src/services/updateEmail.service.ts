@@ -334,7 +334,7 @@ export async function sendCampaign(id: string, budgetMs = RUN_MS): Promise<void>
 }
 
 /** The daily job: finishes what a run could not. Only campaigns the team wants
- *  sent; one from before v5.220.0 has no state and is left alone. */
+ *  sent; one from before v5.221.0 has no state and is left alone. */
 export async function sendWaitingCampaigns(): Promise<{ continued: number; left: number }> {
   const end = Date.now() + RUN_MS;
   const rows = await UpdateEmailCampaign.find({ state: 'sending' })
