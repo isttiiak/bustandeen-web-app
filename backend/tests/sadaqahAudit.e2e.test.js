@@ -57,15 +57,22 @@ describe('Sadaqah audit fixes', () => {
   test('the thank-you draft finds a donor who typed capitals in their email', async () => {
     await donate();
     await donate({ email: 'amina@test.dev', amount: 50 });
-    const res = await admin('get', '/donor-email-draft').query({ email: 'amina@test.dev' });
+    const res = await admin('post', '/donor-email-draft').send({ email: 'amina@test.dev' });
     expect(res.status).toBe(200);
     expect(res.body.body).toMatch(/^Assalamu Alaikum Amina,/);
     expect(res.body.body).toContain('150 BDT across 2 donations');
   });
 
+  test("the donor's address is not taken from the URL", async () => {
+    await donate();
+    const inUrl = '/donor-email-draft?email=amina@test.dev';
+    expect((await admin('post', inUrl).send({})).status).toBe(400);
+    expect((await admin('get', inUrl)).status).toBe(404);
+  });
+
   test('an anonymous donor is greeted without a name', async () => {
     await donate({ donorName: null, isAnonymous: true });
-    const res = await admin('get', '/donor-email-draft').query({ email: 'amina@test.dev' });
+    const res = await admin('post', '/donor-email-draft').send({ email: 'amina@test.dev' });
     expect(res.body.body).toMatch(/^Assalamu Alaikum,\n/);
   });
 

@@ -6,7 +6,15 @@ import AdminDialog from './AdminDialog.js';
 import { BTN_SMALL } from './adminParts.js';
 import { QueryState } from './QueryState.js';
 
-function PreviewDialog({ draft, onClose }: { draft: EmailDraft; onClose: () => void }) {
+function PreviewDialog({
+  draft,
+  onClose,
+  onTested,
+}: {
+  draft: EmailDraft;
+  onClose: () => void;
+  onTested?: () => void;
+}) {
   const query = useEmailPreview(draft);
   const test = useSendTestEmail();
   const shown = query.data;
@@ -41,7 +49,7 @@ function PreviewDialog({ draft, onClose }: { draft: EmailDraft; onClose: () => v
       <div className="flex flex-wrap justify-end gap-2">
         <button
           type="button"
-          onClick={() => test.mutate(draft)}
+          onClick={() => test.mutate(draft, { onSuccess: onTested })}
           disabled={!shown || test.isPending}
           className={BTN_SECONDARY}
         >
@@ -56,7 +64,12 @@ function PreviewDialog({ draft, onClose }: { draft: EmailDraft; onClose: () => v
 }
 
 /** Shows an email as it will arrive, and can send it to the admin alone. */
-export function EmailPreview({ kind, subject, body }: EmailDraft) {
+export function EmailPreview({
+  kind,
+  subject,
+  body,
+  onTested,
+}: EmailDraft & { /** The admin was sent this text as a test. */ onTested?: () => void }) {
   const [open, setOpen] = useState(false);
   const draft = { kind, subject: subject.trim(), body: body.trim() };
   return (
@@ -69,7 +82,7 @@ export function EmailPreview({ kind, subject, body }: EmailDraft) {
       >
         Preview and test
       </button>
-      {open && <PreviewDialog draft={draft} onClose={() => setOpen(false)} />}
+      {open && <PreviewDialog draft={draft} onClose={() => setOpen(false)} onTested={onTested} />}
     </>
   );
 }
