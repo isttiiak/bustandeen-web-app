@@ -21,6 +21,20 @@ const QF_RECITERS = {
 export type ReciterKey = keyof typeof QF_RECITERS;
 export const RECITER_KEYS = Object.keys(QF_RECITERS) as [ReciterKey, ...ReciterKey[]];
 
+/**
+ * Every path we may ask QF for: 7 reciters x 114 surahs, built from our own values.
+ * What a caller sends only picks one of them and never becomes part of an address.
+ * QF sends the āyah times only together with the word segments, which we drop.
+ */
+const AUDIO_PATHS = new Map<string, string>(
+  Object.entries(QF_RECITERS).flatMap(([reciter, id]) =>
+    Array.from({ length: 114 }, (_, i): [string, string] => [
+      `${reciter}:${i + 1}`,
+      `/content/api/v4/chapter_recitations/${id}/${i + 1}?segments=true`,
+    ])
+  )
+);
+
 interface Recitation {
   reciter: ReciterKey;
   surah: number;
@@ -212,10 +226,9 @@ async function loadRecitation(
   reciter: ReciterKey,
   surah: number
 ): Promise<Recitation> {
-  // eslint-disable-next-line security/detect-object-injection -- a ReciterKey, checked by the route's schema
-  const reciterId = QF_RECITERS[reciter];
-  // QF sends the āyah times only together with the word segments, which we drop.
-  const url = `${config.api}/content/api/v4/chapter_recitations/${reciterId}/${surah}?segments=true`;
+  const path = AUDIO_PATHS.get(`${reciter}:${surah}`);
+  if (!path) throw new RecitationUnavailableError('unknown reciter or surah');
+  const url = `${config.api}${path}`;
   const ask = (accessToken: string): Promise<unknown> =>
     askQf('audio', url, { headers: { 'x-auth-token': accessToken, 'x-client-id': config.id } });
 
