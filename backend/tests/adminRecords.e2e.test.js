@@ -90,8 +90,10 @@ describe('sign-ins (S4)', () => {
     });
     expect(found[0].createdAt).toEqual(new Date((now - 60) * 1000));
     expect(found[0].expiresAt - found[0].createdAt).toBe(90 * 24 * 60 * 60 * 1000);
-    // Neither the address nor the full browser text is kept.
-    expect(JSON.stringify(found[0])).not.toMatch(/127\.0\.0\.1|::1|Mozilla|142/);
+    // Neither the address nor the full browser text is kept. The two random ids
+    // are left out: one can contain "142" by chance.
+    const kept = { ...found[0], _id: undefined, targetId: undefined };
+    expect(JSON.stringify(kept)).not.toMatch(/127\.0\.0\.1|::1|Mozilla|142/);
   });
 
   test('an older sign-in first used after a newer one is still recorded', async () => {
