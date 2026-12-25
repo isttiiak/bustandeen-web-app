@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.220.0',
+    date: '2026-12-25',
+    text: {
+      en: {
+        title: 'Getting ready for the Android app',
+        added: [
+          'We are building a Bustandeen app for Android. Our server can now tell that app when it needs an update. Nothing changes for you on the website.',
+        ],
+      },
+      bn: {
+        title: 'অ্যান্ড্রয়েড অ্যাপের প্রস্তুতি',
+        added: [
+          'আমরা অ্যান্ড্রয়েডের জন্য Bustandeen অ্যাপ তৈরি করছি। অ্যাপটি কখন আপডেট করা দরকার, আমাদের সার্ভার এখন তা জানাতে পারে। ওয়েবসাইটে আপনার জন্য কিছুই বদলায়নি।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.219.0',
     date: '2026-12-25',
     text: {

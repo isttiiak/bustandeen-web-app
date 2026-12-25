@@ -2,6 +2,19 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.220.0 - The server can tell the Android app which versions still work - 2026-12-25
+
+Task WEB-06 of the native app (N-12, backend change B2).
+
+### Added
+
+- **`GET /api/app/config`** (public): the oldest supported and the newest Android build, a maintenance switch with a message in English and Bangla, and the store address. The values are in `backend/src/config/appConfig.ts`, so a change is a reviewed PR. Everything starts open (`minBuild` 1, no maintenance). From now on fields are only added, because installed apps read this shape.
+- It reads no database and nothing about the caller, and is cached for 5 minutes. It is mounted before the general per-address limit, because many phones in Bangladesh share one address.
+
+### Tests
+
+- `appConfig.e2e.test.js`.
+
 ## v5.219.0 - The admin panel has a search, a timeline of each person, CSV files and statement matching - 2026-12-25
 
 Thirteenth part of the admin panel audit of 2026-12-24 (items N3, N5, N11, N12).
