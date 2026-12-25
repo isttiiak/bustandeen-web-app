@@ -406,6 +406,8 @@ describe('the audio address', () => {
     'https://quranicaudio.com/a.mp3',
     'https://download.quranicaudio.com/a.mp3',
     'https://audio.qurancdn.com/a.mp3',
+    // QF really sends a double slash for one reciter: it must stay.
+    'https://download.quranicaudio.com/qdc//maher/112.mp3',
   ])('%s is allowed', async (url) => {
     expect((await answer(url)).body.url).toBe(url);
   });
