@@ -22,9 +22,10 @@ import AdminRoutes from './adminRoutes.js';
 import { AdminFallback } from './adminGuards.js';
 import { initErrorReporting } from './utils/errorReporting.js';
 import { API_BASE } from './lib/api.js';
+import { PRACTICE, PRACTICE_BASE } from './practice/practiceMode.js';
 import { createAdminQueryClient } from './lib/adminQueryClient.js';
 
-initErrorReporting(API_BASE);
+if (!PRACTICE) initErrorReporting(API_BASE);
 
 const queryClient = createAdminQueryClient();
 
@@ -37,7 +38,7 @@ const render = () =>
       <QueryClientProvider client={queryClient}>
         <LazyMotion features={loadMotionFeatures} strict>
           <MotionPrefs>
-            <BrowserRouter>
+            <BrowserRouter basename={PRACTICE_BASE}>
               <ThemeInit />
               <UiInit />
               <ErrorBoundary>
@@ -52,4 +53,12 @@ const render = () =>
       </QueryClientProvider>
     </React.StrictMode>
   );
-void i18nReady.then(() => i18n.changeLanguage('en')).then(render, render);
+const start = () => void i18nReady.then(() => i18n.changeLanguage('en')).then(render, render);
+// Without its own server practice mode would ask the real one: then it stays closed.
+if (PRACTICE) {
+  const area = PRACTICE;
+  void import('./practice/startPractice.js').then(({ startPractice }) => {
+    startPractice(area);
+    start();
+  });
+} else start();

@@ -1,6 +1,7 @@
 // The admin panel's route guards (moved out of routeGuards.tsx in v5.163.0,
 // when the panel became its own site: admin.html, src/admin-entry.tsx).
 import React, { lazy, Suspense } from 'react';
+import { PRACTICE } from './practice/practiceMode.js';
 import { useAdminStore } from './store/useAdminStore.js';
 
 // Lazy, both: they bring the admin panel's own Firebase app (adminFirebase.ts,
@@ -36,9 +37,14 @@ export function AdminFallback() {
  */
 export const AdminProtected = ({ children }: ProtectedProps) => (
   <Suspense fallback={<AdminFallback />}>
-    <AdminGate>
+    {/* Practice mode has no account to sign in to, and nothing behind it. */}
+    {PRACTICE ? (
       <AdminLayout>{children}</AdminLayout>
-    </AdminGate>
+    ) : (
+      <AdminGate>
+        <AdminLayout>{children}</AdminLayout>
+      </AdminGate>
+    )}
   </Suspense>
 );
 

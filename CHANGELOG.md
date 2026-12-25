@@ -2,6 +2,23 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.223.0 - Practice mode and a guide for a new Ansar - 2026-12-25
+
+Fifteenth and last part of the admin panel audit of 2026-12-24 (items N16, Q4, Q6).
+
+### Added
+
+- **Practice mode** (N16): `/admin/practice/sadaqah` and `/admin/practice/general` open the real panel with made-up people. Every request is answered inside the page, so nothing is saved, sent or asked of the server, and what it cannot do it refuses. It needs no sign-in, never sees the real one, and a gold bar says "Practice" on every page. "Start over" brings the data back.
+- **Guide** (Q6): one page in the panel's menu with what each area does, what to do when unsure, and how to look after the account. An Ansar sees their own area.
+
+### Changed
+
+- Three large files are split (Q4): `AdminUserDetail`, `AdminZikrRequests` and `AdminUpdateEmails`. The three email forms of a person are one component. Nothing works differently.
+
+### Tests
+
+- `practice.test.ts`, `e2e/admin-practice.spec.ts`.
+
 ## v5.222.0 - Only the Servant sends update emails - 2026-12-25
 
 Owner decision D2 of the admin panel audit of 2026-12-24.

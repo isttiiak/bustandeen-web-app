@@ -3,6 +3,7 @@
 // was; admin.bustandeen.com/ itself redirects to /admin (vercel.json).
 import { lazy } from 'react';
 import { Navigate, Route, Routes } from 'react-router';
+import { PRACTICE } from './practice/practiceMode.js';
 import { AdminProtected, GeneralDomainProtected, ServantProtected } from './adminGuards.js';
 
 const AdminHome = lazy(() => import('./pages/AdminHome.js'));
@@ -19,6 +20,7 @@ const AdminOpsHealth = lazy(() => import('./pages/AdminOpsHealth.js'));
 const AdminBroadcast = lazy(() => import('./pages/AdminBroadcast.js'));
 const AdminMoonSighting = lazy(() => import('./pages/AdminMoonSighting.js'));
 const AdminComposeEmail = lazy(() => import('./pages/AdminComposeEmail.js'));
+const AdminGuide = lazy(() => import('./pages/AdminGuide.js'));
 const AdminReferences = lazy(() => import('./pages/AdminReferences.js'));
 
 export default function AdminRoutes() {
@@ -149,8 +151,17 @@ export default function AdminRoutes() {
       <Route
         path="/admin/account"
         element={
+          // Practice mode has no account.
           <AdminProtected>
-            <AdminMyAccount />
+            {PRACTICE ? <Navigate to="/admin" replace /> : <AdminMyAccount />}
+          </AdminProtected>
+        }
+      />
+      <Route
+        path="/admin/guide"
+        element={
+          <AdminProtected>
+            <AdminGuide />
           </AdminProtected>
         }
       />
