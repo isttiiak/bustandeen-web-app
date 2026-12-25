@@ -2,6 +2,22 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.226.0 - A surah's audio address from Quran Foundation, for the native app - 2026-12-25
+
+Task WEB-07 of the native app. Quran Foundation needs a client secret, which may only live on the server. So the app asks us where the audio is, then streams it straight from them.
+
+### Added
+
+- **`GET /api/quran/recitation?reciter=&surah=`** answers `{ ok, reciter, surah, url, durationMs, ayat }`, where `ayat` holds `[ayah, fromMs, toMs]`. Guests may call it. Only our 7 reciters and 114 surahs get through, and only https addresses on Quran Foundation's audio hosts are passed on.
+- An answer is kept in memory for a day, and parallel requests for one surah share one call. A failure is remembered for 30 seconds, and a 429 is respected.
+- Settings `QF_CLIENT_ID`, `QF_CLIENT_SECRET` and `QF_ENV`. Until they are set the route answers 503 with `code: 'recitation_unavailable'`, and all else works.
+
+The website's own player is unchanged.
+
+### Tests
+
+- `recitation.e2e.test.js`, against a mocked Quran Foundation.
+
 ## v5.225.0 - A test email cannot go to everyone by mistake - 2026-12-25
 
 Found while the owner tested the emails of the admin panel on 2026-12-25.

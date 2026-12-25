@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.226.0',
+    date: '2026-12-25',
+    text: {
+      en: {
+        title: 'Getting ready for recitation in the Android app',
+        added: [
+          'Our server is getting ready to play recitations from Quran Foundation in the Android app we are building. Listening on the website works as before.',
+        ],
+      },
+      bn: {
+        title: 'অ্যান্ড্রয়েড অ্যাপে তিলাওয়াতের প্রস্তুতি',
+        added: [
+          'আমরা যে অ্যান্ড্রয়েড অ্যাপ তৈরি করছি, সেখানে Quran Foundation-এর তিলাওয়াত শোনানোর জন্য আমাদের সার্ভার প্রস্তুত হচ্ছে। ওয়েবসাইটে তিলাওয়াত শোনা আগের মতোই চলবে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.225.0',
     date: '2026-12-25',
     text: {
