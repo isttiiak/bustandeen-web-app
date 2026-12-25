@@ -277,9 +277,9 @@ export function useDonorAnalytics(enabled = true) {
 export function useDonorEmailDraft() {
   return useMutation({
     mutationFn: async (email: string) => {
-      const res = await api.get<{ subject: string; body: string }>(
+      const res = await api.post<{ subject: string; body: string }>(
         '/api/admin/sadaqah/donor-email-draft',
-        { params: { email } }
+        { email }
       );
       return res.data;
     },

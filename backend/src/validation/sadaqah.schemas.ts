@@ -105,8 +105,8 @@ export const publishQuarterlySchema = z.object({
   }),
 });
 
-export const donorEmailDraftQuerySchema = z.object({
-  query: z.object({ email: z.string().trim().email() }),
+export const donorEmailDraftSchema = z.object({
+  body: z.object({ email: z.string().trim().email() }),
 });
 
 export const donorEmailSendSchema = z.object({

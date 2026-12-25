@@ -62,6 +62,8 @@ const WRITES = [
   ['PATCH /sadaqah/:id/reject', 'sadaqah'],
   ['PATCH /sadaqah/:id/reopen', 'servant'],
   ['DELETE /sadaqah/:id', 'servant', RECENT],
+  // Reads only; a POST keeps the donor's address out of the URL.
+  ['POST /sadaqah/donor-email-draft', 'servant'],
   ['POST /sadaqah/donor-email-send', 'servant'],
   ['POST /sadaqah/expenses', 'sadaqah'],
   // Files with personal data (N12).

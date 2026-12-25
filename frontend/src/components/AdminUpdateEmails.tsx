@@ -9,6 +9,7 @@ import {
   type NotSetMode,
   type UpdateAudience,
 } from '../hooks/useAdminUpdateEmails.js';
+import { recipientsText, updateTextKey } from '../utils/updateAudience.js';
 import { ADMIN_INPUT_SM } from './admin/adminParts.js';
 import { EmailPreview } from './admin/EmailPreview.js';
 import { UpdateRecipients } from './admin/UpdateRecipients.js';
@@ -16,6 +17,7 @@ import UpdateEmailRow, { errorText } from './admin/UpdateEmailRow.js';
 import { BTN_PRIMARY, CARD } from './bustanStyles.js';
 import { QueryState } from './admin/QueryState.js';
 
+const NOT_TESTED: string[] = [];
 /** Every message starts from the greeting and the closing lines. */
 const blank = (trailer: string) => `Assalamu alaikum, Bustandeen family,\n\n\n\n${trailer}`;
 
@@ -27,8 +29,13 @@ export default function AdminUpdateEmails() {
   const campaigns = campaignsQuery.data;
 
   // Either a group (brothers / sisters / all) or a custom list of addresses.
-  const [mode, setMode] = useState<'group' | 'custom'>('group');
-  const [aud, setAud] = useState<Exclude<UpdateAudience, 'custom'>>('all');
+  const [mode, setMode] = useAdminDraft<'group' | 'custom'>('update-mode', 'group');
+  // Never chosen beforehand, and not kept with the text: a test must not go to
+  // everyone because the page was opened again.
+  const [aud, setAud] = useState<Exclude<UpdateAudience, 'custom'> | null>(null);
+  // The texts that went out as a test since the panel was opened.
+  const [tested, setTested] = useAdminDraft('update-tested', NOT_TESTED);
+  const addTested = () => setTested((list) => [...list, updateTextKey(subject, body)]);
   const [notSetMode, setNotSetMode] = useState<NotSetMode>('skip');
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [customText, setCustomText] = useAdminDraft('update-to', '');
@@ -57,7 +64,7 @@ export default function AdminUpdateEmails() {
 
   const recipientCount = useMemo(() => {
     if (mode === 'custom') return validEmails.length;
-    if (!audience) return 0;
+    if (!audience || !aud) return 0;
     const base =
       aud === 'brother'
         ? audience.brothers
@@ -85,7 +92,25 @@ export default function AdminUpdateEmails() {
     !send.isPending;
 
   const askToSend = async () => {
-    const people = `${recipientCount} account${recipientCount === 1 ? '' : 's'}`;
+    const people =
+      mode === 'custom' || !aud
+        ? recipientsText({ mode: 'custom', total: recipientCount })
+        : recipientsText({
+            mode: 'group',
+            group: aud,
+            notSetMode,
+            notSet: notSetMode === 'include' ? (audience?.notSet ?? 0) : selected.size,
+            total: recipientCount,
+          });
+    if (isServant && mode === 'group' && !tested.includes(updateTextKey(subject, body))) {
+      const untested = await askAdmin({
+        title: 'Send it without a test?',
+        message: `This exact text was not sent as a test since you opened the panel. It is for ${people}. To test it first, use Preview and test, or Custom recipients.`,
+        confirmLabel: 'Go on without a test',
+        danger: true,
+      });
+      if (!untested) return;
+    }
     const yes = await askAdmin(
       isServant
         ? {
@@ -111,7 +136,7 @@ export default function AdminUpdateEmails() {
         ...(mode === 'custom'
           ? { customEmails: validEmails }
           : {
-              audience: aud,
+              audience: aud ?? undefined,
               notSetMode,
               selectedUids: notSetMode === 'selected' ? [...selected] : undefined,
             }),
@@ -119,7 +144,13 @@ export default function AdminUpdateEmails() {
       {
         onSuccess: () => {
           // The group has it. A custom list is often a test before that, so its text stays.
-          if (mode === 'custom') return;
+          if (mode === 'custom') {
+            addTested();
+            return;
+          }
+          setAud(null);
+          setSelected(new Set());
+          setNotSetMode('skip');
           setSubject('');
           setBody(blank(trailer));
         },
@@ -198,12 +229,14 @@ export default function AdminUpdateEmails() {
           <QueryState query={audienceQuery} what="the recipients" />
           {audience && (
             <p className="text-white/70 text-xs">
-              {recipientCount} recipient{recipientCount === 1 ? '' : 's'}
+              {mode === 'group' && !aud
+                ? 'Choose who gets it'
+                : `${recipientCount} recipient${recipientCount === 1 ? '' : 's'}`}
               {audience.optedOut > 0 &&
                 `. ${audience.optedOut} turned update emails off and will not get it.`}
             </p>
           )}
-          <EmailPreview kind="update" subject={subject} body={body} />
+          <EmailPreview kind="update" subject={subject} body={body} onTested={addTested} />
           <button onClick={askToSend} disabled={!canSend} className={BTN_PRIMARY}>
             {send.isPending ? 'Saving…' : isServant ? 'Send update' : 'Save for the Servant'}
           </button>

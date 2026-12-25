@@ -193,6 +193,11 @@ export function UserEmails({ user }: { user: AdminUserDetail }) {
                 { count }
               )}
             </p>
+            {count < 7 && (
+              <p className="text-brand-gold text-xs">
+                This person was here in the last 7 days, so they may not need this email.
+              </p>
+            )}
             {user.reengagementEmailCount > 0 && (
               <p className="text-white/70 text-xs">
                 {t(
