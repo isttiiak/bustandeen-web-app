@@ -47,7 +47,8 @@ Order matters:
 2. `helmet` (CSP `default-src 'none'` etc. - applies to **API responses only**, not the static site)
 3. CORS allowlist (`FRONTEND_ORIGIN`, bustandeen.com, the admin host for `/api/admin/*`, and Vercel previews of
    this project under this account: `utils/corsOrigins.ts`)
-4. `/api/csp-report` and `/api/client-errors`, mounted before the general limiter
+4. `/api/csp-report`, `/api/client-errors`, `/api/email` and `/api/app/config` (the native app's update check: a
+   constant from `config/appConfig.ts`, no DB, no limiter), mounted before the general limiter
 5. `generalLimiter`, then the JSON/urlencoded body parsers (1 MB) and `/api/health` (no DB; `/deep` and `/email` do check)
 6. Per-domain routers, some with their own limiter (`authLimiter`, `zikrLimiter`, `aiLimiter`)
 7. Error handler `middleware/errorHandler.ts` (`globalErrorHandler`)
@@ -60,7 +61,7 @@ token → `req.user`, rejects disabled users on every request) or `requireAdminA
 Every write route is validated with Zod (`middleware/validate.ts` plus `validation/*.schemas.ts`).
 
 API route groups: `auth, zikr, ai, user, analytics, salat, stats, fasting, adhkar, quran, hifz, social, cycle,
-insights, sadaqah, feedback, announcements, calendar, cron, csp-report, client-errors`,
+insights, sadaqah, feedback, announcements, calendar, cron, csp-report, client-errors, app`,
 and `admin/*` (sadaqah, zikr-requests, auth, users, accounts, audit-log, feedback + mailbox, stats, ops,
 announcements, moon-sighting, compose-email, update-emails).
 

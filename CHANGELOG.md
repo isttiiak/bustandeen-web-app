@@ -2,7 +2,7 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
-## v5.221.0 - Only the Servant sends update emails - 2026-12-25
+## v5.222.0 - Only the Servant sends update emails - 2026-12-25
 
 Owner decision D2 of the admin panel audit of 2026-12-24.
 
@@ -11,7 +11,7 @@ Owner decision D2 of the admin panel audit of 2026-12-24.
 - An update email written by a general Ansar, to a group or to typed addresses, is saved as "Prepared". Only the Servant can send it, with a recent password. Resuming and retrying are for the Servant too.
 - An Ansar can still preview, send a test to their own address, and pause or cancel.
 
-## v5.220.0 - Banners with dates, Bangla and a country, and update emails the server sends by itself - 2026-12-25
+## v5.221.0 - Banners with dates, Bangla and a country, and update emails the server sends by itself - 2026-12-25
 
 Fourteenth part of the admin panel audit of 2026-12-24 (items N8, N9).
 
@@ -31,6 +31,19 @@ Fourteenth part of the admin panel audit of 2026-12-24 (items N8, N9).
 
 - `updateEmailSending.e2e.test.js`, `banners.e2e.test.js`, `banners.test.ts`, `bannerForm.test.ts`, `e2e/banners.spec.ts`.
 
+## v5.220.0 - The server can tell the Android app which versions still work - 2026-12-25
+
+Task WEB-06 of the native app (N-12, backend change B2).
+
+### Added
+
+- **`GET /api/app/config`** (public): the oldest supported and the newest Android build, a maintenance switch with a message in English and Bangla, and the store address. The values are in `backend/src/config/appConfig.ts`, so a change is a reviewed PR. Everything starts open (`minBuild` 1, no maintenance). From now on fields are only added, because installed apps read this shape.
+- It reads no database and nothing about the caller, and is cached for 5 minutes. It is mounted before the general per-address limit, because many phones in Bangladesh share one address.
+
+### Tests
+
+- `appConfig.e2e.test.js`.
+
 ## v5.219.0 - The admin panel has a search, a timeline of each person, CSV files and statement matching - 2026-12-25
 
 Thirteenth part of the admin panel audit of 2026-12-24 (items N3, N5, N11, N12).
@@ -38,7 +51,7 @@ Thirteenth part of the admin panel audit of 2026-12-24 (items N3, N5, N11, N12).
 ### Added
 
 - **Search** (N3) with Ctrl K, Cmd K or the Search button: pages, people, donations, zikr requests and feedback. `GET /api/admin/search` looks only where the admin's role and area may.
-- **A timeline on a person's page** (N5), in place of the list of emails: joined, last seen, emails with update emails, messages, zikr requests, admin actions and donations. Only donations the person kept in their account, and none given with "Don't record my name". Never worship or cycle data. `GET /api/admin/users/:uid/timeline` replaces `/emails`.
+- **A timeline on a person's page** (N5), in place of the list of emails: joined, last seen, emails with update emails, messages, zikr requests, admin actions and donations. Only donations the person kept in their account, and none given with "Don't record my name". Never worship or cycle data. `GET /api/admin/users/:uid/timeline` replaces `/emails`. Private notes wait for the owner's decision (D7).
 - **Compare a bKash or Nagad statement** (N11) with the pending donations: same amount, different amount, more than once or not found. The CSV file is read in the browser and never sent or stored, and an admin still decides each donation.
 - **CSV files** (N12) of the donations, the costs and the audit log, with the filters on screen. Servant only, with a recent password, and recorded. Text that looks like a formula cannot run, and the donor's message is left out. At most 10,000 rows in one file.
 
