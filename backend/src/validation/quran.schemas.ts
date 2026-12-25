@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { ayahCountOf } from '../utils/surahAyahCounts.js';
 import { QURAN_NOTE_MAX } from '../models/QuranNote.js';
 import { QURAN_SESSION_MODES } from '../models/QuranReadingSession.js';
+import { RECITER_KEYS } from '../services/recitation.service.js';
 import { clientToday, replayedClientToday } from './clientDay.js';
 
 /**
@@ -136,6 +137,19 @@ export const quranTafsirSchema = z.object({
     surah: z.coerce.number().int().min(1).max(114),
     ayah: z.coerce.number().int().min(1).max(286),
     editionId: z.coerce.number().int(),
+  }),
+  body: z.object({}).optional(),
+});
+
+// GET /api/quran/recitation: digits only, so "" or "1e2" is not read as a surah
+export const quranRecitationSchema = z.object({
+  query: z.object({
+    reciter: z.enum(RECITER_KEYS),
+    surah: z
+      .string()
+      .regex(/^\d{1,3}$/)
+      .transform(Number)
+      .pipe(z.number().int().min(1).max(114)),
   }),
   body: z.object({}).optional(),
 });

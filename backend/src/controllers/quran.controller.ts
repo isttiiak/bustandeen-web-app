@@ -1,6 +1,11 @@
 import { Request, Response, NextFunction } from 'express';
 import * as quranService from '../services/quran.service.js';
 import * as quranNoteService from '../services/quranNote.service.js';
+import {
+  getRecitation as findRecitation,
+  RecitationUnavailableError,
+  type ReciterKey,
+} from '../services/recitation.service.js';
 import { runIdempotent } from '../middleware/idempotency.js';
 
 export const read = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
@@ -283,6 +288,25 @@ export const getTimeOfDay = async (
     res.json({ ok: true, hours });
   } catch (err) {
     next(err);
+  }
+};
+
+// GET /api/quran/recitation?reciter=&surah= — where a surah's audio is (Quran Foundation)
+export const getRecitation = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const { reciter, surah } = req.query as unknown as { reciter: ReciterKey; surah: number };
+    res.json({ ok: true, ...(await findRecitation(reciter, surah)) });
+  } catch (err) {
+    if (!(err instanceof RecitationUnavailableError)) {
+      next(err);
+      return;
+    }
+    console.warn(JSON.stringify({ tag: 'recitation', reason: err.reason }));
+    res.status(503).json({ ok: false, error: err.message, code: err.code });
   }
 };
 
