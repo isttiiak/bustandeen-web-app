@@ -10,6 +10,7 @@ import AdminMenu from './admin/AdminMenu.js';
 import AdminSearch from './admin/AdminSearch.js';
 import { openDialogs } from './admin/openDialogs.js';
 import { PanelHidden } from './admin/panelHidden.js';
+import PracticeBanner from '../practice/PracticeBanner.js';
 import AdminSessionEnding from './admin/AdminSessionEnding.js';
 
 const SEARCH_KEYS = /Mac|iP(hone|ad)/.test(navigator.userAgent) ? '⌘K' : 'Ctrl K';
@@ -128,6 +129,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               {menuOpen ? 'Close' : 'Menu'}
             </button>
           </header>
+          <PracticeBanner />
           <AdminSessionEnding />
           {menuOpen && (
             <div

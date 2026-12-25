@@ -11,6 +11,13 @@ import auditLog from './AdminAuditLog.tsx?raw';
 import feedback from './AdminFeedback.tsx?raw';
 import broadcast from './AdminBroadcast.tsx?raw';
 import references from './AdminReferences.tsx?raw';
+import zikrRequestCard from '../components/admin/ZikrRequestCard.tsx?raw';
+import zikrLibrary from '../components/admin/ZikrLibrary.tsx?raw';
+import userEmails from '../components/admin/UserEmails.tsx?raw';
+import userAccess from '../components/admin/UserAccess.tsx?raw';
+import updateRecipients from '../components/admin/UpdateRecipients.tsx?raw';
+import guide from './AdminGuide.tsx?raw';
+import practiceBanner from '../practice/PracticeBanner.tsx?raw';
 import compose from './AdminComposeEmail.tsx?raw';
 import zikrRequests from './AdminZikrRequests.tsx?raw';
 import sadaqah from './AdminSadaqah.tsx?raw';
@@ -134,6 +141,13 @@ const FILES: Record<string, string> = {
   DailyActivityPanel: dailyActivity,
   AdminMfaStep: mfaStep,
   FounderMailbox: founderMailbox,
+  AdminGuide: guide,
+  PracticeBanner: practiceBanner,
+  ZikrRequestCard: zikrRequestCard,
+  ZikrLibrary: zikrLibrary,
+  UserEmails: userEmails,
+  UserAccess: userAccess,
+  UpdateRecipients: updateRecipients,
 };
 const SCREENS: Record<string, string> = {
   AdminHome: home,
@@ -150,6 +164,7 @@ const SCREENS: Record<string, string> = {
   AdminSadaqah: sadaqah,
   AdminOpsHealth: opsHealth,
   AdminMoonSighting: moonSighting,
+  AdminGuide: guide,
 };
 
 describe('admin screens', () => {
@@ -173,14 +188,14 @@ describe('admin screens', () => {
 // nothing" but came pre-filled, so a rejection email went out by default.
 describe('zikr request reject email', () => {
   it('starts blank; the draft is only fetched for Approve or on purpose', () => {
-    const start = zikrRequests.slice(
-      zikrRequests.indexOf('const startReview'),
-      zikrRequests.indexOf('const cancel')
+    const start = zikrRequestCard.slice(
+      zikrRequestCard.indexOf('const startReview'),
+      zikrRequestCard.indexOf('const cancel')
     );
     expect(start).toMatch(/if \(type === 'approving'\) loadDraft\('approved'\)/);
     expect(start).not.toMatch(/'rejected'/);
-    expect(zikrRequests).toMatch(/onClick=\{\(\) => loadDraft\('rejected'\)\}/);
-    expect(zikrRequests).toContain('Reject without email');
+    expect(zikrRequestCard).toMatch(/onClick=\{\(\) => loadDraft\('rejected'\)\}/);
+    expect(zikrRequestCard).toContain('Reject without email');
   });
 });
 

@@ -1,6 +1,7 @@
 import { initializeApp } from 'firebase/app';
-import { initializeAuth, browserLocalPersistence } from 'firebase/auth';
+import { initializeAuth, browserLocalPersistence, inMemoryPersistence } from 'firebase/auth';
 import { markAdminAuthLoaded } from './authClient.js';
+import { PRACTICE } from './practice/practiceMode.js';
 
 /**
  * A SECOND, named Firebase app instance — same project as the main app's
@@ -36,6 +37,9 @@ const firebaseConfig = {
 };
 
 const adminApp = initializeApp(firebaseConfig, 'admin');
-export const adminAuth = initializeAuth(adminApp, { persistence: browserLocalPersistence });
+// Practice mode never sees the real sign-in of this browser (and cannot end it).
+export const adminAuth = initializeAuth(adminApp, {
+  persistence: PRACTICE ? inMemoryPersistence : browserLocalPersistence,
+});
 
 markAdminAuthLoaded(adminAuth);

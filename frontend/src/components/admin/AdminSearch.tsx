@@ -1,6 +1,7 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { MagnifyingGlassIcon } from '@heroicons/react/24/outline';
+import { PRACTICE } from '../../practice/practiceMode.js';
 import { SEARCH_MIN, useAdminFind } from '../../hooks/useAdminSearch.js';
 import { useDebouncedValue } from '../../hooks/useDebouncedValue.js';
 import { useAdminStore } from '../../store/useAdminStore.js';
@@ -31,7 +32,8 @@ export default function AdminSearch({ onClose }: { onClose: () => void }) {
   const pages = [
     { to: '/admin', label: 'Home' },
     ...adminNavFor(role === 'servant', ansarDomain).flatMap((g) => g.pages),
-    { to: '/admin/account', label: 'My account' },
+    { to: '/admin/guide', label: 'Guide' },
+    ...(PRACTICE ? [] : [{ to: '/admin/account', label: 'My account' }]),
   ]
     .filter((p) => p.label.toLowerCase().includes(text.toLowerCase()))
     .map((p) => ({ to: p.to, title: p.label, detail: '', label: 'Page' }));

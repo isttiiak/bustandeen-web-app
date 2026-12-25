@@ -2,9 +2,11 @@ import { NavLink } from 'react-router';
 import {
   ArrowRightOnRectangleIcon,
   ArrowTopRightOnSquareIcon,
+  BookOpenIcon,
   HomeIcon,
   UserCircleIcon,
 } from '@heroicons/react/24/outline';
+import { PRACTICE } from '../../practice/practiceMode.js';
 import { useAdminLogout } from '../../hooks/useAdminAuth.js';
 import { useAdminQueue } from '../../hooks/useAdminStats.js';
 import { useAdminStore } from '../../store/useAdminStore.js';
@@ -67,14 +69,25 @@ export default function AdminMenu() {
           <ArrowTopRightOnSquareIcon className="w-[18px] h-[18px] shrink-0" aria-hidden="true" />
           Public site
         </a>
-        <NavLink to="/admin/account" className={itemClass}>
-          <UserCircleIcon className="w-[18px] h-[18px] shrink-0" aria-hidden="true" />
-          My account
+        <NavLink to="/admin/guide" className={itemClass}>
+          <BookOpenIcon className="w-[18px] h-[18px] shrink-0" aria-hidden="true" />
+          Guide
         </NavLink>
-        <button type="button" onClick={() => logout.mutate()} className={`${ITEM} ${IDLE}`}>
-          <ArrowRightOnRectangleIcon className="w-[18px] h-[18px] shrink-0" aria-hidden="true" />
-          Log out
-        </button>
+        {!PRACTICE && (
+          <>
+            <NavLink to="/admin/account" className={itemClass}>
+              <UserCircleIcon className="w-[18px] h-[18px] shrink-0" aria-hidden="true" />
+              My account
+            </NavLink>
+            <button type="button" onClick={() => logout.mutate()} className={`${ITEM} ${IDLE}`}>
+              <ArrowRightOnRectangleIcon
+                className="w-[18px] h-[18px] shrink-0"
+                aria-hidden="true"
+              />
+              Log out
+            </button>
+          </>
+        )}
       </section>
     </div>
   );

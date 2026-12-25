@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.223.0',
+    date: '2026-12-25',
+    text: {
+      en: {
+        title: 'Better training for the people who help you',
+        added: [
+          'Those who check donations and answer your messages can now practise with made-up data first. Nothing changes for you in the app.',
+        ],
+      },
+      bn: {
+        title: 'যাঁরা আপনাকে সাহায্য করেন, তাঁদের জন্য আরও ভালো প্রশিক্ষণ',
+        added: [
+          'যাঁরা দান যাচাই করেন ও আপনার বার্তার উত্তর দেন, তাঁরা এখন আগে কাল্পনিক তথ্য দিয়ে অনুশীলন করতে পারেন। অ্যাপে আপনার জন্য কিছুই বদলায়নি।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.222.0',
     date: '2026-12-25',
     text: {
