@@ -82,6 +82,7 @@ test('the server sends by itself; it can be paused, resumed and cancelled', asyn
   expect(steps()).toEqual(['resume', 'continue', 'pause', 'cancel']);
 
   // The counter includes the closing lines, and too long cannot be sent.
+  await page.getByRole('radio', { name: /^All/ }).check();
   await page.getByRole('textbox', { name: 'Subject' }).fill('Hi');
   await page.getByRole('textbox', { name: 'Message' }).fill('x'.repeat(9_999));
   await expect(page.getByText(/Shorten it by \d+/)).toBeVisible();
@@ -212,8 +213,10 @@ test('an Ansar prepares an update, the Servant sends it (D2)', async ({ page }) 
   await signIn(page);
   await open();
   await page.getByRole('textbox', { name: 'Subject' }).fill('Ramadan update');
+  await page.getByRole('radio', { name: /^Brothers/ }).check();
   await expect(page.getByRole('button', { name: 'Send update' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Save for the Servant' }).click();
+  await expect(page.getByText('It is for all brothers (400 accounts).')).toBeVisible();
   await expect(page.getByText('Nothing is emailed until the Servant sends it')).toBeVisible();
   await page.getByRole('button', { name: 'Save it' }).click();
   await expect(page.getByText('It waits for the Servant to send it.')).toBeVisible();
@@ -230,4 +233,66 @@ test('an Ansar prepares an update, the Servant sends it (D2)', async ({ page }) 
   expect(calls.filter((c) => c.endsWith('/send'))).toEqual([]);
   await ask.getByRole('button', { name: 'Send' }).click();
   await expect.poll(() => calls.filter((c) => c.endsWith('/send')).length).toBe(1);
+});
+
+test('a test text cannot reach everyone by mistake', async ({ page }) => {
+  const calls = await mockAdmin(page, {
+    api: (path, method) =>
+      path.endsWith('/update-emails') && method === 'POST'
+        ? [200, { ok: true, campaign: { ...campaign(60), state: 'done' } }]
+        : adminRead(path),
+  });
+  const sends = () => calls.filter((c) => c === 'POST /api/admin/update-emails').length;
+  const send = page.getByRole('button', { name: 'Send update' });
+  const ask = page.getByRole('alertdialog');
+  const openTab = () => page.getByRole('button', { name: 'Update emails' }).click();
+  await page.goto('/admin/broadcast');
+  await signIn(page);
+  await openTab();
+
+  // Nobody is chosen beforehand.
+  await page.getByRole('textbox', { name: 'Subject' }).fill('Salam');
+  await expect(page.getByText('Choose who gets it')).toBeVisible();
+  await expect(page.getByRole('radio', { name: /^(Brothers|Sisters|All) / })).toHaveCount(3);
+  for (const name of [/^Brothers/, /^Sisters/, /^All/]) {
+    await expect(page.getByRole('radio', { name })).not.toBeChecked();
+  }
+  await expect(send).toBeDisabled();
+
+  // Not tested: one more question, and saying no sends nothing.
+  await page.getByRole('radio', { name: /^All/ }).check();
+  await send.click();
+  await expect(ask).toContainText('Send it without a test?');
+  await expect(ask).toContainText('all brothers and sisters (700 accounts)');
+  await ask.getByRole('button', { name: 'Cancel' }).click();
+  expect(sends()).toBe(0);
+
+  // A test goes to the typed address, and the page remembers both.
+  await page.getByRole('button', { name: 'Custom recipients' }).click();
+  await page.getByRole('textbox', { name: 'Recipient emails' }).fill('me@example.test');
+  await send.click();
+  await expect(ask).toContainText('only the address you typed');
+  await ask.getByRole('button', { name: 'Send' }).click();
+  await expect.poll(sends).toBe(1);
+  await page.getByRole('button', { name: /Menu$/ }).click();
+  await page.getByRole('link', { name: 'Guide' }).click();
+  await page.getByRole('button', { name: /Menu$/ }).click();
+  await page.getByRole('link', { name: 'Broadcast' }).click();
+  await openTab();
+  await expect(page.getByRole('textbox', { name: 'Recipient emails' })).toHaveValue(
+    'me@example.test'
+  );
+  await expect(page.getByRole('textbox', { name: 'Subject' })).toHaveValue('Salam');
+
+  // The tested text: only the last question, which says who gets it.
+  await page.getByRole('button', { name: 'Choose a group' }).click();
+  await expect(send).toBeDisabled();
+  await page.getByRole('radio', { name: /^All/ }).check();
+  await send.click();
+  await expect(ask).toContainText('Send this update?');
+  await expect(ask).toContainText('to all brothers and sisters (700 accounts)');
+  await ask.getByRole('button', { name: 'Send' }).click();
+  await expect.poll(sends).toBe(2);
+  // Afterwards nobody is chosen again.
+  await expect(page.getByRole('radio', { name: /^All/ })).not.toBeChecked();
 });

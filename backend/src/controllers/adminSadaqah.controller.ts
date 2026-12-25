@@ -290,7 +290,7 @@ export const donorEmailDraftHandler = async (
   next: NextFunction
 ): Promise<void> => {
   try {
-    const email = typeof req.query.email === 'string' ? req.query.email : '';
+    const { email } = req.body as { email: string };
     const draft = await adminDonorAnalyticsService.getDonorEmailDraft(email);
     res.json({ ok: true, ...draft });
   } catch (err) {

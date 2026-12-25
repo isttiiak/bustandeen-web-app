@@ -14,7 +14,7 @@ import {
   emailDraftQuerySchema,
   quarterlyParamSchema,
   publishQuarterlySchema,
-  donorEmailDraftQuerySchema,
+  donorEmailDraftSchema,
   donorEmailSendSchema,
   addExpenseSchema,
   donationIdParamSchema,
@@ -65,10 +65,12 @@ router.delete(
 // Financial cross-referencing (which donors are engaged app users, repeat
 // patterns, month-over-month trend) — owner-only per TODO-v3.md.
 router.get('/donor-analytics', requireServant, adminSadaqahController.donorAnalyticsHandler);
-router.get(
+// A POST, though it changes nothing: the donor's address stays out of the URL,
+// which servers write to their logs.
+router.post(
   '/donor-email-draft',
   requireServant,
-  validate(donorEmailDraftQuerySchema),
+  validate(donorEmailDraftSchema),
   adminSadaqahController.donorEmailDraftHandler
 );
 router.post(

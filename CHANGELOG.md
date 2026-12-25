@@ -18,6 +18,23 @@ The website's own player is unchanged.
 
 - `recitation.e2e.test.js`, against a mocked Quran Foundation.
 
+## v5.225.0 - A test email cannot go to everyone by mistake - 2026-12-25
+
+Found while the owner tested the emails of the admin panel on 2026-12-25.
+
+### Changed
+
+- **Update emails** (admin): no group is chosen beforehand, and none after a send. The question before sending says who gets it ("all brothers and sisters (26 accounts)"), not only how many. A group send of a text that was not sent as a test since the panel was opened asks once more. The page remembers "Custom recipients" while the panel is open.
+- **Re-engagement draft**: "It has been about N days" only from 7 days on, and the page says so when the person was here in the last 7 days. It said "about 0 days" to someone active.
+
+### Fixed
+
+- The draft of an email to a donor is asked for with `POST /api/admin/sadaqah/donor-email-draft` instead of `GET ?email=`, so the donor's address is no longer in a URL, which servers log.
+
+### Tests
+
+- `updateAudience.test.ts`, `e2e/admin-emails.spec.ts`, `emailCopy.unit.test.js`, `sadaqahAudit.e2e.test.js`.
+
 ## v5.224.0 - Quran bookmarks and hifz writes are safe to send again, and up to 500 can be saved - 2026-12-25
 
 Task P6-05 of the native app (F-42, F-45, backend change B4). The app queues writes offline and may send one twice, or days later.

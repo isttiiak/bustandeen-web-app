@@ -39,6 +39,30 @@ export const RELEASES: Release[] = [
     },
   },
   {
+    version: '5.225.0',
+    date: '2026-12-25',
+    text: {
+      en: {
+        title: 'More care with the emails we send you',
+        added: [
+          'Our team now checks an update email twice before it goes to everyone, so you do not get a test by mistake.',
+        ],
+        fixed: [
+          'When we write to thank a donor, their email address no longer appears in our server records of visited addresses.',
+        ],
+      },
+      bn: {
+        title: 'আপনাকে পাঠানো ইমেইলে আরও যত্ন',
+        added: [
+          'সবার কাছে কোনো ইমেইল পাঠানোর আগে আমাদের দল এখন দুবার যাচাই করে, যাতে ভুল করে কোনো পরীক্ষামূলক ইমেইল আপনার কাছে না যায়।',
+        ],
+        fixed: [
+          'দাতাকে ধন্যবাদ জানিয়ে লেখার সময় তাঁর ইমেইল ঠিকানা আর আমাদের সার্ভারের ঠিকানা দেখার রেকর্ডে থাকে না।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.224.0',
     date: '2026-12-25',
     text: {
