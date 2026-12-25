@@ -38,16 +38,27 @@ export const readAyat = async (req: Request, res: Response, next: NextFunction):
   }
 };
 
+/** Answers a save the full list refused; false when it was another error. */
+function refusedAsFull(res: Response, err: unknown): boolean {
+  if (!(err instanceof quranService.BookmarkLimitError)) return false;
+  res.status(400).json({ ok: false, error: err.message, code: err.code });
+  return true;
+}
+
 export const toggleBookmark = async (
   req: Request,
   res: Response,
   next: NextFunction
 ): Promise<void> => {
   try {
-    const { surah, ayah } = req.body as { surah: number; ayah: number };
-    const bookmarks = await quranService.toggleBookmark(req.user.uid, surah, ayah);
+    const { surah, ayah, saved } = req.body as { surah: number; ayah: number; saved?: boolean };
+    const bookmarks =
+      saved === undefined
+        ? await quranService.toggleBookmark(req.user.uid, surah, ayah)
+        : await quranService.setBookmark(req.user.uid, surah, ayah, saved);
     res.json({ ok: true, bookmarks });
   } catch (err) {
+    if (refusedAsFull(res, err)) return;
     next(err);
   }
 };
@@ -132,10 +143,14 @@ export const toggleDuaBookmark = async (
   next: NextFunction
 ): Promise<void> => {
   try {
-    const { duaId } = req.body as { duaId: string };
-    const savedDuas = await quranService.toggleDuaBookmark(req.user.uid, duaId);
+    const { duaId, saved } = req.body as { duaId: string; saved?: boolean };
+    const savedDuas =
+      saved === undefined
+        ? await quranService.toggleDuaBookmark(req.user.uid, duaId)
+        : await quranService.setDuaBookmark(req.user.uid, duaId, saved);
     res.json({ ok: true, savedDuas });
   } catch (err) {
+    if (refusedAsFull(res, err)) return;
     next(err);
   }
 };

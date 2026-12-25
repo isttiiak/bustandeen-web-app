@@ -69,7 +69,7 @@ export const clientToday = z
  * the Rayhanah outbox): the "today" in the body was true when the write was
  * made, so an old one is expected. Only a day that has not happened yet
  * anywhere is refused. Also the bound of every date a person logs an act on
- * (salat, nafl, adhkar, Quran, Rayhanah; not fasts, which may be planned).
+ * (salat, nafl, adhkar, Quran, hifz, Rayhanah; not fasts, which may be planned).
  */
 export const replayedClientToday = z
   .string()

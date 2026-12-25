@@ -34,7 +34,7 @@ router.post(
   quranController.readAyat
 );
 
-// POST /api/quran/bookmark — toggle a saved ayah
+// POST /api/quran/bookmark — toggle a saved ayah, or set it with `saved`
 router.post(
   '/bookmark',
   requireAuth,
@@ -86,7 +86,7 @@ router.patch('/profile', requireAuth, validate(quranProfileSchema), quranControl
 // PUT /api/quran/resume — per-surah reader position (cross-device continue)
 router.put('/resume', requireAuth, validate(quranResumeSchema), quranController.setResume);
 
-// POST /api/quran/dua-bookmark — toggle a curated dua in the saved list
+// POST /api/quran/dua-bookmark — toggle a curated dua in the saved list, or set it with `saved`
 router.post(
   '/dua-bookmark',
   requireAuth,

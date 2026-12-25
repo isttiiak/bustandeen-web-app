@@ -3,6 +3,7 @@ import api from '../lib/api.js';
 import { OfflineQueuedError, sendOrQueue } from '../utils/syncOutbox.js';
 import { useAuthStore } from '../store/useAuthStore.js';
 import { getTrackingDay, placeClockOffsetMin } from '@bustandeen/core';
+import { notifyIfBookmarkLimit } from '../utils/bookmarkLimit.js';
 import { khatamAfter } from '../utils/ayahRanges.js';
 import type { ReadingReach } from '../utils/surahReading.js';
 import { surahStartIndex } from '../utils/surahAyahCounts.js';
@@ -201,6 +202,7 @@ export function useToggleBookmark() {
       );
       return data.bookmarks;
     },
+    onError: notifyIfBookmarkLimit,
     onSuccess: () => void qc.invalidateQueries({ queryKey: ['quran', 'summary'] }),
   });
 }
@@ -265,6 +267,7 @@ export function useToggleDuaBookmark() {
       );
       return data.savedDuas;
     },
+    onError: notifyIfBookmarkLimit,
     onSuccess: () => void qc.invalidateQueries({ queryKey: ['quran', 'summary'] }),
   });
 }
