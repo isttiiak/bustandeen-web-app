@@ -35,7 +35,7 @@ export interface IUpdateEmailCampaign extends Document {
   createdBy: string;
   createdAt: Date;
   recipients: IUpdateEmailRecipient[];
-  /** What the team wants. Null: from before v5.220.0, so its sending stopped
+  /** What the team wants. Null: from before v5.221.0, so its sending stopped
    *  with the tab; only a person starts it again. */
   state?: CampaignState | null;
   /** Why the server paused it by itself. */

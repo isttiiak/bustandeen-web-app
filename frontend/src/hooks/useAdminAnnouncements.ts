@@ -12,7 +12,7 @@ export interface BannerInput {
   expiresAt: string | null;
 }
 
-/** Banners from before v5.220.0 have only the text and perhaps an end. */
+/** Banners from before v5.221.0 have only the text and perhaps an end. */
 export interface AdminAnnouncement extends Partial<BannerInput> {
   _id: string;
   title: string;
