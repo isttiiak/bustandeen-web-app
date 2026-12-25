@@ -41,7 +41,7 @@ export default function UpdateEmailRow({ c }: { c: UpdateEmailCampaignSummary })
   const askToSend = async () => {
     const yes = await askAdmin({
       title: 'Send this update?',
-      message: `"${c.subject}", prepared by ${c.createdBy}, will be emailed to ${people(c.pending)}. Read the text first, under See text and recipients. An email that went out cannot be taken back.`,
+      message: `"${c.subject}", prepared by ${c.createdBy}, will be emailed to ${people(c.pending)}: ${AUDIENCE_LABEL[c.audience]}. Read the text first, under See text and recipients. An email that went out cannot be taken back.`,
       confirmLabel: 'Send',
     });
     if (yes) step.mutate('send');

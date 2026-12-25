@@ -27,8 +27,9 @@ export function UpdateRecipients({
   audience: UpdateEmailAudience | undefined;
   mode: 'group' | 'custom';
   setMode: Setter<'group' | 'custom'>;
-  aud: Exclude<UpdateAudience, 'custom'>;
-  setAud: Setter<Exclude<UpdateAudience, 'custom'>>;
+  /** Null until one is chosen. */
+  aud: Exclude<UpdateAudience, 'custom'> | null;
+  setAud: Setter<Exclude<UpdateAudience, 'custom'> | null>;
   notSetMode: NotSetMode;
   setNotSetMode: Setter<NotSetMode>;
   selected: Set<string>;

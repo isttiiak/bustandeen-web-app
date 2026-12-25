@@ -53,6 +53,15 @@ describe('Predefined email copy', () => {
     expect(text).not.toMatch(/[–—]/);
   });
 
+  test('the re-engagement draft counts days only for someone who was away', () => {
+    expect(bodies.reengagement).toContain('It has been about 14 days since you last opened');
+    for (const daysInactive of [0, 1, 6]) {
+      const text = reengagementDraft({ name: 'Amina', daysInactive });
+      expect(text).toContain('\n\nWe wanted to send a quiet hello.');
+      expect(text).not.toMatch(/\bdays?\b/);
+    }
+  });
+
   test('subjects have no em or en dashes', () => {
     for (const s of subjects) expect(s).not.toMatch(/[–—]/);
   });
