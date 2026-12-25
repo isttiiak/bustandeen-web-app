@@ -180,7 +180,7 @@ qibla, ramadan, duas, adhkar, utilities. Also `robots.txt` and `llms.txt`.
 
 Fonts are self-hosted (`frontend/src/fonts.ts`, audit T2.7); no font requests leave the site.
 
-The backend talks to MongoDB Atlas, Firebase Admin, api.quran.com (tafsir proxy), and Zoho SMTP/IMAP. Every browser-facing origin is listed in the privacy page (`/privacy`); add one there
+The backend talks to MongoDB Atlas, Firebase Admin, api.quran.com (tafsir proxy), Quran Foundation (`services/recitation.service.ts`: where a surah's audio is, for the native app), and Zoho SMTP/IMAP. Every browser-facing origin is listed in the privacy page (`/privacy`); add one there
 before adding it here.
 
 ## 7. Local development
@@ -197,6 +197,9 @@ npm run dev            # backend :5000 + frontend :5173 (the CORS allowlist expe
 
 - `backend/.env`: `MONGODB_URI`, `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`,
   `FIELD_ENCRYPTION_KEY`. macOS: port 5000 is AirPlay, use `PORT=5001`.
+- Optional, recitations for the native app: `QF_CLIENT_ID`, `QF_CLIENT_SECRET` and `QF_ENV` (`production`, also when
+  empty, or `prelive`) from the Quran Foundation developer app. The secret stays on the server. Without the keys
+  `/api/quran/recitation` (open to guests) answers 503 (`recitation_unavailable`) and all else works. Prelive only has surahs 1 and 2.
 - `frontend/.env`: `VITE_BACKEND_URL` (local dev only; production calls `/api` same-origin) and `VITE_FIREBASE_*`.
 - The `.env` files are gitignored; copy them to each machine. Claude Code worktrees copy only `frontend/.env*`
   (`.worktreeinclude`).
