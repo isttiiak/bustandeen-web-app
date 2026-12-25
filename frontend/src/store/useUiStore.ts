@@ -53,6 +53,9 @@ interface UiState {
   /** Home timeline: morning/evening adhkār cards while their window is open. */
   homeAdhkar: boolean;
   setHomeAdhkar: (val: boolean) => void;
+  /** One quiet card on Home on the person's birth date (utils/birthday.ts). On unless turned off. */
+  birthdayReminder: boolean;
+  setBirthdayReminder: (val: boolean) => void;
   setCycleHeightUnit: (val: 'm' | 'ft') => void;
   setCycleWeightUnit: (val: 'kg' | 'lbs') => void;
   setHideBmi: (val: boolean) => void;
@@ -106,6 +109,7 @@ type StoredPrefs = Pick<
   | 'hideBmi'
   | 'homeSpecialLayout'
   | 'homeAdhkar'
+  | 'birthdayReminder'
 >;
 
 /** Reads every persisted UI preference from localStorage. Used for the initial
@@ -131,6 +135,7 @@ function readStoredPrefs(): StoredPrefs {
     hideBmi: localStorage.getItem('bustandeen_hide_bmi') === '1',
     homeSpecialLayout: parseHomeSpecialLayout(localStorage.getItem(HOME_SPECIAL_KEY)),
     homeAdhkar: localStorage.getItem('bustandeen_home_adhkar') !== '0',
+    birthdayReminder: localStorage.getItem('bustandeen_birthday_reminder') !== '0',
   };
 }
 
@@ -231,6 +236,11 @@ export const useUiStore = create<UiState>((set) => ({
   setHomeAdhkar: (val) => {
     localStorage.setItem('bustandeen_home_adhkar', val ? '1' : '0');
     set({ homeAdhkar: !!val });
+  },
+
+  setBirthdayReminder: (val) => {
+    localStorage.setItem('bustandeen_birthday_reminder', val ? '1' : '0');
+    set({ birthdayReminder: !!val });
   },
 
   setDiscreetMode: (val) => {

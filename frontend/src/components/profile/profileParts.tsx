@@ -221,7 +221,8 @@ export function CountryFlag({ countryName }: { countryName: string }) {
 // ── Helpers ───────────────────────────────────────────────────────────────────
 export function calcFullAge(birthDate: string): { years: number; months: number } | null {
   if (!birthDate) return null;
-  const birth = new Date(birthDate);
+  // Noon: a bare date is read as UTC midnight, which is the day before west of London.
+  const birth = new Date(`${birthDate}T12:00:00`);
   const now = new Date();
   let years = now.getFullYear() - birth.getFullYear();
   let months = now.getMonth() - birth.getMonth();

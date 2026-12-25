@@ -64,7 +64,7 @@ export const updateUserHandler = async (
       photoUrl?: string;
       avatarId?: AvatarId | null;
       gender?: 'male' | 'female' | 'other' | 'prefer_not_say';
-      birthDate?: string;
+      birthDate?: string | null;
       firstName?: string;
       lastName?: string;
       occupation?: string;

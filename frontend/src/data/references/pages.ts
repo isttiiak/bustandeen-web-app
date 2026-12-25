@@ -72,6 +72,7 @@ export const REF_PAGES = {
   },
   sadaqah: { label: 'Sadaqah', labelBn: 'সদকা', path: '/sadaqah' },
   about: { label: 'About', labelBn: 'আমাদের সম্পর্কে', path: '/about' },
+  birthday: { label: 'Birthday page', labelBn: 'জন্মদিনের পাতা', path: '/birthday' },
   bayan: {
     label: 'Bayān help site (Credits, How we calculate)',
     labelBn: 'বায়ান হেল্প সাইট (কৃতজ্ঞতা, হিসাব পদ্ধতি)',
@@ -261,6 +262,10 @@ const FILE_RULES: [RegExp, Rule][] = [
     r('zikr', 'Counter: “Full text & reference” card', 'কাউন্টার: “পূর্ণ পাঠ ও রেফারেন্স” কার্ড'),
   ],
   [/components\/zikr\//, r('zikr', 'Counter: counting on the fingertips', 'কাউন্টার: আঙুলে গোনা')],
+  [
+    /data\/birthday\.ts$/,
+    noItem(r('birthday', 'Reminder on your birth date', 'জন্ম তারিখের রিমাইন্ডার')),
+  ],
   [/hooks\/useSalatLog\.ts$/, r('salat', 'Nafl prayers list', 'নফল নামাযের তালিকা')],
   [/pages\/About\.tsx$/, r('about', 'Top of the page', 'পাতার উপরে')],
   [

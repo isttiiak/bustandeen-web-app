@@ -135,7 +135,8 @@ export interface UserUpdateFields {
   photoUrl?: string;
   avatarId?: AvatarId | null;
   gender?: 'male' | 'female' | 'other' | 'prefer_not_say';
-  birthDate?: Date | string;
+  /** null removes it */
+  birthDate?: Date | string | null;
   firstName?: string;
   lastName?: string;
   occupation?: string;
@@ -370,7 +371,8 @@ export async function updateUser(uid: string, fields: UserUpdateFields): Promise
     unset.avatarId = '';
   }
   if (fields.gender !== undefined) updates.gender = fields.gender;
-  if (fields.birthDate !== undefined) updates.birthDate = new Date(fields.birthDate);
+  if (fields.birthDate === null) unset.birthDate = '';
+  else if (fields.birthDate !== undefined) updates.birthDate = new Date(fields.birthDate);
   if (fields.firstName !== undefined) updates.firstName = fields.firstName;
   if (fields.lastName !== undefined) updates.lastName = fields.lastName;
   if (fields.occupation !== undefined) updates.occupation = fields.occupation;

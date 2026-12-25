@@ -44,6 +44,7 @@ const PRIVATE_PREFIXES = [
   '/musafir',
   '/naseeh',
   '/profile',
+  '/birthday',
   '/settings',
   '/friends',
   '/unsubscribe',

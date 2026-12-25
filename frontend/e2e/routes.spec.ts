@@ -32,6 +32,7 @@ const ROUTES = [
   '/journey',
   '/welcome',
   '/profile',
+  '/birthday',
   '/special-day/ashura',
   '/sadaqah',
   '/sadaqah/donate',
