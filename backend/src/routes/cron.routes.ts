@@ -12,5 +12,6 @@ router.get('/rebuild', cronController.rebuildHandler);
 router.get('/email-check', cronController.emailCheckHandler);
 router.get('/admin-morning', cronController.adminMorningHandler);
 router.get('/update-emails', cronController.updateEmailsHandler);
+router.get('/quran-texts', cronController.quranTextsHandler);
 
 export default router;

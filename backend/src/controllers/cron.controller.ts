@@ -2,6 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import * as cronService from '../services/cron.service.js';
 import { runAdminMorning } from '../services/adminMorning.service.js';
 import { sendWaitingCampaigns } from '../services/updateEmail.service.js';
+import { syncQuranTexts } from '../services/quranSync.service.js';
 
 /** GET /api/cron/email-check (Vercel Cron, daily). 502 when a sender fails. */
 export const emailCheckHandler = async (
@@ -66,6 +67,23 @@ export const updateEmailsHandler = async (
     res.json({ ok: true, detail });
   } catch (err) {
     await cronService.recordCronRun('update-emails', { ok: false, detail: 'It stopped halfway' });
+    next(err);
+  }
+};
+
+/** GET /api/cron/quran-texts (Vercel Cron, daily): brings our copy of Quran Foundation's texts
+ *  up to date. 502 when a text is missing or has not been synced for more than a day. */
+export const quranTextsHandler = async (
+  _req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const result = await syncQuranTexts();
+    await cronService.recordCronRun('quran-texts', result);
+    res.status(result.ok ? 200 : 502).json({ ok: result.ok, detail: result.detail });
+  } catch (err) {
+    await cronService.recordCronRun('quran-texts', { ok: false, detail: 'It stopped halfway' });
     next(err);
   }
 };

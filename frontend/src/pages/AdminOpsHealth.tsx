@@ -300,6 +300,7 @@ const CRON_LABELS: Record<string, string> = {
   'email-check': 'Email login check (daily, 07:00 BD)',
   'admin-morning': 'Emails to the admins (daily, 08:00 BD)',
   'update-emails': 'Unfinished update emails (daily, 10:00 BD)',
+  'quran-texts': 'Quran Foundation texts (daily, 02:00 BD)',
 };
 
 function CronSection({ runs }: { runs: CronRunSummary[] }) {
