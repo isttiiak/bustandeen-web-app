@@ -146,43 +146,43 @@
               <p class="flex justify-center leading-none mb-0.5 h-3">
                <svg aria-hidden="true" aria-label="goal met" class="w-3 h-3 text-data-good" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path d="<21:2edcb7cd>" stroke-linecap="round" stroke-linejoin="round">
-              <div class="w-full rounded-t-sm " style="height: 28px; background: rgb(var(--c-data-good) / 0.85); transform: none; transform-origin: 50% 100% 0px">
+              <div class="w-full rounded-t-sm " style="height: 28px; background: rgb(var(--c-data-good) / 0.85); transform-origin: 50% 100% 0px; transform: none">
               <p class="text-[9px] text-center mt-0.5 text-white/70">
                "F"
              <div class="tooltip flex-1" data-tip="Sat, Oct 10: 1,292 zikr (258% of goal)">
               <p class="flex justify-center leading-none mb-0.5 h-3">
                <svg aria-hidden="true" aria-label="goal met" class="w-3 h-3 text-data-good" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path d="<21:2edcb7cd>" stroke-linecap="round" stroke-linejoin="round">
-              <div class="w-full rounded-t-sm " style="height: 28px; background: rgb(var(--c-data-good) / 0.85); transform: none; transform-origin: 50% 100% 0px">
+              <div class="w-full rounded-t-sm " style="height: 28px; background: rgb(var(--c-data-good) / 0.85); transform-origin: 50% 100% 0px; transform: none">
               <p class="text-[9px] text-center mt-0.5 text-white/70">
                "S"
              <div class="tooltip flex-1" data-tip="Sun, Oct 11: 432 zikr (86% of goal) - in progress">
               <p class="flex justify-center leading-none mb-0.5 h-3">
-              <div class="w-full rounded-t-sm " style="height: 25px; background: rgb(var(--c-data-good) / 0.45); transform: none; transform-origin: 50% 100% 0px">
+              <div class="w-full rounded-t-sm " style="height: 25px; background: rgb(var(--c-data-good) / 0.45); transform-origin: 50% 100% 0px; transform: none">
               <p class="text-[9px] text-center mt-0.5 text-white/70">
                "S"
              <div class="tooltip flex-1" data-tip="Mon, Oct 12: 1,258 zikr (252% of goal)">
               <p class="flex justify-center leading-none mb-0.5 h-3">
                <svg aria-hidden="true" aria-label="goal met" class="w-3 h-3 text-data-good" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path d="<21:2edcb7cd>" stroke-linecap="round" stroke-linejoin="round">
-              <div class="w-full rounded-t-sm " style="height: 28px; background: rgb(var(--c-data-good) / 0.85); transform: none; transform-origin: 50% 100% 0px">
+              <div class="w-full rounded-t-sm " style="height: 28px; background: rgb(var(--c-data-good) / 0.85); transform-origin: 50% 100% 0px; transform: none">
               <p class="text-[9px] text-center mt-0.5 text-white/70">
                "M"
              <div class="tooltip flex-1" data-tip="Tue, Oct 13: 626 zikr (125% of goal)">
               <p class="flex justify-center leading-none mb-0.5 h-3">
                <svg aria-hidden="true" aria-label="goal met" class="w-3 h-3 text-data-good" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path d="<21:2edcb7cd>" stroke-linecap="round" stroke-linejoin="round">
-              <div class="w-full rounded-t-sm " style="height: 28px; background: rgb(var(--c-data-good) / 0.85); transform: none; transform-origin: 50% 100% 0px">
+              <div class="w-full rounded-t-sm " style="height: 28px; background: rgb(var(--c-data-good) / 0.85); transform-origin: 50% 100% 0px; transform: none">
               <p class="text-[9px] text-center mt-0.5 text-white/70">
                "T"
              <div class="tooltip flex-1" data-tip="Wed, Oct 14: 246 zikr (49% of goal) - in progress">
               <p class="flex justify-center leading-none mb-0.5 h-3">
-              <div class="w-full rounded-t-sm " style="height: 18px; background: rgb(var(--c-data-mid) / 0.6); transform: none; transform-origin: 50% 100% 0px">
+              <div class="w-full rounded-t-sm " style="height: 18px; background: rgb(var(--c-data-mid) / 0.6); transform-origin: 50% 100% 0px; transform: none">
               <p class="text-[9px] text-center mt-0.5 text-white/70">
                "W"
              <div class="tooltip flex-1" data-tip="Thu, Oct 15: 0 zikr (0% of goal) - in progress">
               <p class="flex justify-center leading-none mb-0.5 h-3">
-              <div class="w-full rounded-t-sm ring-1 ring-white/40" style="height: 8px; background: var(--track); transform: none; transform-origin: 50% 100% 0px">
+              <div class="w-full rounded-t-sm ring-1 ring-white/40" style="height: 8px; background: var(--track); transform-origin: 50% 100% 0px; transform: none">
               <p class="text-[9px] text-center mt-0.5 text-white font-bold">
                "T"
             <div class="flex items-center gap-2 mt-1.5 flex-wrap">
@@ -234,7 +234,7 @@
             <div class="relative w-28 h-28 sm:w-32 sm:h-32">
              <svg aria-hidden="true" class="w-full h-full -rotate-90" viewBox="0 0 120 120">
               <circle class="text-track" cx="60" cy="60" fill="none" r="50" stroke="currentColor" stroke-width="8">
-              <circle class="text-data-mid" cx="60" cy="60" fill="none" r="50" stroke="currentColor" stroke-dasharray="314.1592653589793" stroke-dashoffset="314.1592653589793" stroke-linecap="round" stroke-width="8">
+              <circle class="text-data-mid" cx="60" cy="60" fill="none" r="50" stroke="currentColor" stroke-dasharray="314.1592653589793" stroke-dashoffset="314.1592653589793" stroke-linecap="round" stroke-width="8" style="stroke-dashoffset: 314.159">
              <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
               <div class="font-display text-4xl sm:text-5xl font-bold leading-none tabular-nums">
                "0"
@@ -1064,7 +1064,7 @@
          <p class="text-white/70 text-[10px] leading-relaxed">
           "Counter sessions come from real taps and show their start and end. Each time you use Log counts, it is listed as its own row with the time you logged it. The tasbih the salat tracker adds for you isn't listed here."
  <div class="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center z-[70] p-4" style="opacity: 1">
-  <div aria-labelledby="id6" aria-modal="true" class="bg-brand-deep rounded-card w-full max-w-md shadow-elev-3 border border-brand-border overflow-hidden max-h-[88vh] overflow-y-auto" data-testid="zikr-log-modal" role="dialog" style="opacity: 0; transform: none">
+  <div aria-labelledby="id6" aria-modal="true" class="bg-brand-deep rounded-card w-full max-w-md shadow-elev-3 border border-brand-border overflow-hidden max-h-[88vh] overflow-y-auto" data-testid="zikr-log-modal" role="dialog" style="opacity: 0.001; transform: none">
    <div class="flex items-center justify-between px-6 pt-6 pb-4 border-b border-brand-border/60">
     <div>
      <h3 class="font-display text-lg font-bold text-brand-emerald" id="id6">

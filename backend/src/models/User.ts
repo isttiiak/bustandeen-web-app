@@ -13,7 +13,7 @@ export interface ILinkedProvider {
   providerUid: string; // Google's sub-UID
 }
 
-export interface ISalatResetEntry {
+interface ISalatResetEntry {
   date: string; // YYYY-MM-DD — first day of the new phase
   note: string;
   resetAt: Date;
@@ -38,7 +38,7 @@ export interface IStatsResetEntry {
   owedBefore?: number;
 }
 
-export interface IStatsResets {
+interface IStatsResets {
   zikr?: IStatsResetEntry[];
   fasting?: IStatsResetEntry[];
   quran?: IStatsResetEntry[];

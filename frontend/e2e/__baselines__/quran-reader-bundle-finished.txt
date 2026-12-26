@@ -139,7 +139,7 @@
         <div class="relative w-28 h-28 mx-auto">
          <svg aria-hidden="true" class="w-28 h-28 -rotate-90" viewBox="0 0 100 100">
           <circle class="text-track" cx="50" cy="50" fill="none" r="42" stroke="currentColor" stroke-width="8">
-          <circle class="text-data-good" cx="50" cy="50" fill="none" r="42" stroke="currentColor" stroke-dasharray="263.89378290154264" stroke-dashoffset="79.16813487046281" stroke-linecap="round" stroke-width="8">
+          <circle class="text-data-good" cx="50" cy="50" fill="none" r="42" stroke="currentColor" stroke-dasharray="263.89378290154264" stroke-dashoffset="263.89378290154264" stroke-linecap="round" stroke-width="8" style="stroke-dashoffset: 79.1681">
          <div class="absolute inset-0 grid place-items-center">
           <div>
            <p class="font-display text-3xl font-bold text-white leading-none tabular-nums">
