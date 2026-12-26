@@ -2,6 +2,18 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.230.0 - Noto Sans Bengali, and a choice of Bangla font - 2026-12-27
+
+### Fixed
+
+- **Hind Siliguri draws ১ (U+09E7) wrongly at weights 400, 500 and 600**, so ১১ looked almost like ০০. Bangla text now uses Noto Sans Bengali: one 106 KB file instead of four (282 KB).
+
+### Added
+
+- **Settings → Language → Bangla font**: Noto Sans (default), Tiro Bangla, Tiro Bangla with Noto Serif Bengali for its bold, Anek Bangla, Google Sans. The choice sets `data-bangla-font` on `<html>`, which changes the `--font-bangla` token (`styles/banglaFonts.css`, `utils/banglaFont.ts`). A face downloads only when text uses it. Synced as `bustandeen_bangla_font`.
+- Print sheets, share cards and the Rayhanah report name Noto Sans Bengali directly: their layouts are fixed.
+- A Bayan guide, and font credits in Bayan and `NOTICE` (Hind Siliguri had been missing there).
+
 ## v5.228.3 - Our own synced copy of Quran Foundation's texts - 2026-12-26
 
 ### Added

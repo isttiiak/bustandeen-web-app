@@ -1,0 +1,89 @@
+/* The Bangla faces (utils/banglaFont.ts, Settings → Language). Self-hosted from
+   the fontsource packages, Bengali glyphs only. A face downloads only when text
+   on screen uses it, so people who keep the default load one file. */
+@font-face {
+  font-family: 'Noto Sans Bengali';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/noto-sans-bengali/files/noto-sans-bengali-bengali-wght-normal.woff2')
+    format('woff2');
+  unicode-range:
+    U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA,
+    U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1;
+}
+@font-face {
+  font-family: 'Tiro Bangla';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('@fontsource/tiro-bangla/files/tiro-bangla-bengali-400-normal.woff2') format('woff2');
+  unicode-range:
+    U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA,
+    U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1;
+}
+
+/* Tiro has one weight. Here its bold comes from Noto Serif Bengali, which has
+   the same book style, instead of the browser's faint imitation. */
+@font-face {
+  font-family: 'Tiro Bangla with Bold';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 500;
+  src: url('@fontsource/tiro-bangla/files/tiro-bangla-bengali-400-normal.woff2') format('woff2');
+  unicode-range:
+    U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA,
+    U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1;
+}
+@font-face {
+  font-family: 'Tiro Bangla with Bold';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600 900;
+  src: url('@fontsource-variable/noto-serif-bengali/files/noto-serif-bengali-bengali-wght-normal.woff2')
+    format('woff2');
+  unicode-range:
+    U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA,
+    U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1;
+}
+
+@font-face {
+  font-family: 'Anek Bangla';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url('@fontsource-variable/anek-bangla/files/anek-bangla-bengali-wght-normal.woff2')
+    format('woff2');
+  unicode-range:
+    U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA,
+    U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1;
+}
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url('@fontsource-variable/google-sans/files/google-sans-bengali-wght-normal.woff2')
+    format('woff2');
+  unicode-range:
+    U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA,
+    U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1;
+}
+
+/* Print sheets, share cards and the Rayhanah report name Noto Sans Bengali
+   directly: their layouts are fixed, so they do not follow the choice. */
+:root {
+  --font-bangla: 'Noto Sans Bengali';
+}
+:root[data-bangla-font='tiro'] {
+  --font-bangla: 'Tiro Bangla', 'Noto Sans Bengali';
+}
+:root[data-bangla-font='tiro-bold'] {
+  --font-bangla: 'Tiro Bangla with Bold', 'Noto Sans Bengali';
+}
+:root[data-bangla-font='anek'] {
+  --font-bangla: 'Anek Bangla', 'Noto Sans Bengali';
+}
+:root[data-bangla-font='google'] {
+  --font-bangla: 'Google Sans', 'Noto Sans Bengali';
+}

@@ -21,6 +21,30 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.230.0',
+    date: '2026-12-27',
+    text: {
+      en: {
+        title: 'Clearer Bangla text, and a choice of font',
+        added: [
+          'You can choose the Bangla font: Noto Sans, Tiro Bangla, Tiro Bangla with a clear bold, Anek Bangla or Google Sans. It is in Settings, under Language.',
+        ],
+        fixed: [
+          'The Bangla ১ was drawn wrongly and looked almost like ০, so ১১ was hard to read. Bangla text now uses Noto Sans, where every number is clear.',
+        ],
+      },
+      bn: {
+        title: 'আরও পরিষ্কার বাংলা লেখা, আর ফন্ট বেছে নেওয়ার সুযোগ',
+        added: [
+          'এখন বাংলা ফন্ট বেছে নিতে পারবেন: Noto Sans, Tiro Bangla, স্পষ্ট বোল্ডসহ Tiro Bangla, Anek Bangla বা Google Sans। সেটিংসে ভাষা অংশে পাবেন।',
+        ],
+        fixed: [
+          'বাংলা ১ ভুলভাবে আঁকা ছিল, দেখতে প্রায় ০-এর মতো লাগত, তাই ১১ পড়া কঠিন হতো। এখন বাংলা লেখা Noto Sans ফন্টে, যেখানে সব সংখ্যা পরিষ্কার।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.228.3',
     date: '2026-12-26',
     text: {

@@ -32,6 +32,7 @@ import { mountConsentBanner } from './utils/consentBanner.js';
 import { loadZoneLookup, readSavedPlace, migratePrayerDefaultsOnce } from '@bustandeen/core';
 import { initErrorReporting } from './utils/errorReporting.js';
 import { API_BASE } from './lib/api.js';
+import { applyBanglaFont } from './utils/banglaFont.js';
 import { retireAdminSession } from './utils/retireAdminSession.js';
 
 initErrorReporting(API_BASE);
@@ -43,6 +44,7 @@ initAnalytics();
 mountConsentBanner();
 // Before the first render, so no screen ever shows a timetable that then jumps.
 migratePrayerDefaultsOnce();
+applyBanglaFont();
 // The saved place's clock zone (far-zone fix): a small on-device map, loaded
 // in the background; until it arrives the day comes from an estimate.
 if (readSavedPlace()) void loadZoneLookup();
