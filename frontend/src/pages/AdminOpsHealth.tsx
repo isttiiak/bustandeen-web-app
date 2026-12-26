@@ -299,6 +299,8 @@ const CRON_LABELS: Record<string, string> = {
   rebuild: 'Monthly rebuild (1st, 06:30 BD)',
   'email-check': 'Email login check (daily, 07:00 BD)',
   'admin-morning': 'Emails to the admins (daily, 08:00 BD)',
+  'moon-evening': 'Moon reminder (daily, 19:00 BD)',
+  'moon-night': 'Second moon reminder (daily, 21:00 BD)',
   'update-emails': 'Unfinished update emails (daily, 10:00 BD)',
   'quran-texts': 'Quran Foundation texts (daily, 02:00 BD)',
 };

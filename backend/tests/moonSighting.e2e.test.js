@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import app from '../src/app.js';
 import AdminAccount from '../src/models/AdminAccount.js';
 import AdminAuditLog from '../src/models/AdminAuditLog.js';
+import MoonSighting from '../src/models/MoonSighting.js';
 import User from '../src/models/User.js';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 
@@ -185,6 +186,71 @@ describe('Moon-sighting overrides (T4.1)', () => {
     await asServant(
       request(app).patch(`/api/admin/moon-sighting/${ok.body.record._id}/deactivate`)
     );
+  });
+
+  test('changing a date: one step, the old record kept, the rules still apply (step 4)', async () => {
+    const post = (body) => asAnsar(request(app).post('/api/admin/moon-sighting')).send(body);
+    const PK = { ...BD, country: 'PK', sourceUrl: 'https://example.com/first' };
+    const first = (await post(PK)).body.record;
+    const next = { ...PK, hijriMonth: 10, startDate: '2027-03-10', note: 'Eid on 10 March.' };
+    expect((await post(next)).status).toBe(201);
+
+    // Shawwal is entered, so Ramadan cannot become 31 days long; nothing changes.
+    const wrong = await post({ ...PK, startDate: '2027-02-07', replaces: first._id });
+    expect(wrong.status).toBe(400);
+    expect(wrong.body.error).toMatch(/29 or 30 days/);
+    expect((await post({ ...PK, replaces: 'x' })).status).toBe(400);
+
+    const { sourceUrl: _, ...noSource } = PK;
+    const change = {
+      ...noSource,
+      startDate: '2027-02-08',
+      note: 'Corrected.',
+      replaces: first._id,
+    };
+    const res = await post(change);
+    expect(res.status).toBe(201);
+    expect(res.body.record).toMatchObject({
+      startDate: '2027-02-08',
+      note: 'Corrected.',
+      createdBy: ANSAR,
+      active: true,
+    });
+    expect(res.body.record.sourceUrl).toBeUndefined();
+
+    const all = (await asAnsar(request(app).get('/api/admin/moon-sighting'))).body.records;
+    const ramadan = all.filter((r) => r.country === 'PK' && r.hijriMonth === 9);
+    expect(ramadan.filter((r) => r.active)).toHaveLength(1);
+    expect(ramadan.find((r) => !r.active)).toMatchObject({
+      startDate: '2027-02-09',
+      sourceUrl: 'https://example.com/first',
+      createdAt: first.createdAt,
+      deactivatedBy: ANSAR,
+    });
+    const logged = await AdminAuditLog.findOne({ action: 'moonSighting.replace' });
+    expect(logged.metadata).toMatchObject({ country: 'PK', startDate: '2027-02-08' });
+
+    // A page that is out of date: the month's record is another one, or gone.
+    const stale = await post({ ...change, replaces: 'a'.repeat(24) });
+    expect(stale.status).toBe(409);
+    const none = await post({ ...change, hijriMonth: 8, startDate: '2027-01-09' });
+    expect(none.status).toBe(409);
+
+    // Two changes at the same time: one is saved, and no extra copy is kept.
+    const both = await Promise.all([
+      post({ ...change, startDate: '2027-02-09' }),
+      post({ ...change, note: 'Corrected again.' }),
+    ]);
+    const saved = both.filter((r) => r.status === 201).length;
+    expect(saved).toBeGreaterThanOrEqual(1);
+    expect(both.every((r) => [201, 409].includes(r.status))).toBe(true);
+    const after = (await asAnsar(request(app).get('/api/admin/moon-sighting'))).body.records;
+    const now = after.filter((r) => r.country === 'PK' && r.hijriMonth === 9);
+    expect(now.filter((r) => r.active)).toHaveLength(1);
+    expect(now.filter((r) => !r.active)).toHaveLength(1 + saved);
+
+    await MoonSighting.deleteMany({ country: 'PK' });
+    await AdminAuditLog.deleteMany({ actorEmail: ANSAR });
   });
 
   test('deactivating hides it publicly but keeps it, audited', async () => {

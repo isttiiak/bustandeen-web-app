@@ -24,6 +24,8 @@ export interface NewMoonSighting {
   startDate: string;
   note: string;
   sourceUrl?: string;
+  /** The id of this month's active record, to change it in one step. */
+  replaces?: string;
 }
 
 /** R11a: what the server did about rebuilding the prerendered pages. */

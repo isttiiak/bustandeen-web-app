@@ -9,6 +9,11 @@ export const createMoonSightingSchema = z.object({
       startDate: z.string().date(),
       note: z.string().trim().min(3).max(200),
       sourceUrl: z.string().url().max(300).startsWith('https://').optional(),
+      /** The id of this month's active record, to change it in one step. */
+      replaces: z
+        .string()
+        .regex(/^[a-f0-9]{24}$/)
+        .optional(),
     })
     .strict(),
 });

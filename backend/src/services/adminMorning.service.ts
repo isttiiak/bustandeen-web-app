@@ -1,33 +1,14 @@
-import AdminAccount, { type IAdminAccount } from '../models/AdminAccount.js';
+import AdminAccount from '../models/AdminAccount.js';
 import CronRun from '../models/CronRun.js';
 import { bangladeshDay } from '../utils/bangladeshDay.js';
+import { countOf, oncePer, type Outcome } from './adminMailOnce.js';
 import { mailAdmin } from './adminNotify.service.js';
 import { getQueue, type AdminQueue } from './adminStats.service.js';
 import type { CronResult } from './cron.service.js';
+import { sendMoonReminder } from './moonReminder.service.js';
 import { findOpsProblems } from './opsAlert.service.js';
 
 const DAY_MS = 24 * 3_600_000;
-
-type DayField = 'digestDay' | 'opsAlertDay';
-type Outcome = 'sent' | 'failed' | 'already';
-
-/** One email of a kind per admin per day, also when Vercel calls the job
- *  twice. A send that failed gives the day back, so a second call can retry. */
-const oncePerDay = async (
-  account: Pick<IAdminAccount, '_id'>,
-  field: DayField,
-  day: string,
-  send: () => Promise<boolean>
-): Promise<Outcome> => {
-  const claimed = await AdminAccount.updateOne(
-    { _id: account._id, [field]: { $ne: day } },
-    { $set: { [field]: day } }
-  );
-  if (claimed.modifiedCount === 0) return 'already';
-  if (await send()) return 'sent';
-  await AdminAccount.updateOne({ _id: account._id }, { $set: { [field]: null } });
-  return 'failed';
-};
 
 const AREAS = [
   ['sadaqah', 'donation', 'donations'],
@@ -61,16 +42,18 @@ const digestLines = (queue: AdminQueue, now: Date): { subject: string; lines: st
   };
 };
 
-const sendDigests = async (now: Date, day: string): Promise<Outcome[]> => {
+/** `moonTold`: the moon reminder went out on its own, so it is not repeated. */
+const sendDigests = async (now: Date, day: string, moonTold: boolean): Promise<Outcome[]> => {
   const admins = await AdminAccount.find({
     active: true,
     'emailChoices.digest': { $ne: false },
   });
   const outcomes = await Promise.all(
     admins.map(async (admin): Promise<Outcome | null> => {
-      const digest = digestLines(await getQueue(admin.role, admin.ansarDomain, now), now);
+      const { moon, ...queue } = await getQueue(admin.role, admin.ansarDomain, now);
+      const digest = digestLines(moonTold || !moon ? queue : { ...queue, moon }, now);
       if (!digest) return null;
-      return oncePerDay(admin, 'digestDay', day, () =>
+      return oncePer(admin, 'digestDay', day, () =>
         mailAdmin({ to: admin.email, ...digest, page: '/admin' })
       );
     })
@@ -89,7 +72,7 @@ const sendOpsAlerts = async (now: Date, day: string): Promise<Outcome[]> => {
   });
   return Promise.all(
     servants.map((servant) =>
-      oncePerDay(servant, 'opsAlertDay', day, () =>
+      oncePer(servant, 'opsAlertDay', day, () =>
         mailAdmin({
           to: servant.email,
           subject: `Bustandeen needs a look: ${problems.length} problem${problems.length === 1 ? '' : 's'}`,
@@ -101,19 +84,18 @@ const sendOpsAlerts = async (now: Date, day: string): Promise<Outcome[]> => {
   );
 };
 
-const count = (outcomes: Outcome[], outcome: Outcome) =>
-  outcomes.filter((o) => o === outcome).length;
-
 /** The daily emails to the team, 08:00 in Bangladesh: what waits (N2, with the
- *  moon reminder N14) and what is broken (N13). Nothing to say, nothing sent. */
+ *  moon reminder N14, on its own when a fast or an Eid waits for it) and what
+ *  is broken (N13). Nothing to say, nothing sent. */
 export const runAdminMorning = async (now = new Date()): Promise<CronResult> => {
   const day = bangladeshDay(now);
   // Alerts first: they read the emails that failed before this run.
   const alerts = await sendOpsAlerts(now, day);
-  const digests = await sendDigests(now, day);
-  const failed = count([...alerts, ...digests], 'failed');
+  const moon = await sendMoonReminder('morning', now);
+  const digests = await sendDigests(now, day, moon !== null);
+  const failed = countOf([...alerts, ...(moon ?? []), ...digests], 'failed');
   return {
     ok: failed === 0,
-    detail: `${count(digests, 'sent')} digests and ${count(alerts, 'sent')} alerts sent, ${failed} failed`,
+    detail: `${countOf(digests, 'sent')} digests, ${countOf(alerts, 'sent')} alerts and ${countOf(moon ?? [], 'sent')} moon reminders sent, ${failed} failed`,
   };
 };
