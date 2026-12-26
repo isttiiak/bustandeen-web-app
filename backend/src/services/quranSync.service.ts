@@ -13,6 +13,7 @@ import mongoose from 'mongoose';
 import SyncedText from '../models/SyncedText.js';
 import SyncedTextSurah from '../models/SyncedTextSurah.js';
 import type { CronResult } from './cron.service.js';
+import { surahId } from './quranCopy.service.js';
 import { qfGet, QfUnavailableError } from './quranFoundation.client.js';
 import { BadCopyError, shapeCopy, type TextGroup } from './quranSync.shape.js';
 import { listTafsirEditions } from './quranText.service.js';
@@ -135,7 +136,7 @@ async function storeCopy({ key, group, id }: Text): Promise<string | null> {
   const version = new mongoose.Types.ObjectId().toHexString();
   const docs = await Promise.all(
     [...surahs].map(async ([surah, content]) => ({
-      _id: `${key}|${version}|${surah}`,
+      _id: surahId(key, version, surah),
       gz: await zip(JSON.stringify(content)),
     }))
   );
