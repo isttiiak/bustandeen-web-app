@@ -2,6 +2,25 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.227.1 - The Privacy page says exactly what is saved and what the phone app does - 2026-12-26
+
+Task WEB-01 of the native app, recheck of 2026-12-26. Wording only: what is collected did not change.
+
+### Fixed
+
+- **Settings**: the page said that language, units, discreet mode and hide BMI stay on the device. For signed-in people they are saved to the account (`userPrefs.service.ts`, `prefsSync.ts`), with most other settings, the Musafir journey and the last 12 journeys. "What we store" now lists them, and "Stays on your device only" names what really stays.
+- **Google**: it sees the IP address at sign-in and when a Google profile photo loads, a friend's included.
+- **"This update"** still named 28 November 2026 under a later "Last updated" date.
+- **quran.com and Quran Foundation**: "never sees you" is now said only of reading tafsir, which our server fetches. In the phone app a recitation loads straight from `download.quranicaudio.com`, which sees the IP address and the recording. The website's own player does not contact that host.
+
+### Added
+
+- Section **"In our phone app"**: location, Qibla compass, reminders made on the phone, exact alarms, listening with the screen off, and what stays on the phone after sign-out.
+
+### Tests
+
+- `aboutPrivacyFeedbackScreen.test.ts`: every line written for a Privacy section is shown, and "This update (date)" is the last-updated date, in both languages.
+
 ## v5.227.0 - A quiet reminder on your birth date - 2026-12-26
 
 Not a celebration and no act of worship for the date: a day to look back and plan one good deed. Prototype: `docs/design/birthday-reflection.html`.
