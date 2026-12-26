@@ -2,6 +2,15 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.228.3 - Our own synced copy of Quran Foundation's texts - 2026-12-26
+
+### Added
+
+- **A daily job keeps a private copy of 11 texts through Quran Foundation's Content Sync** (`GET /api/cron/quran-texts`, 02:00 in Bangladesh): the six tafsirs, the transliteration and four Bangla translations. Their terms ask for this on websites, at least every 7 days. **Nothing reads the copy yet**: the reader still asks Quran Foundation as before.
+- Each text has its own checkpoint, so one that fails does not stop the others and keeps its last copy. A changed text is fetched whole, checked, stored beside the old copy and then switched. A copy with a missing āyah or word is refused.
+- A text that Quran Foundation withdraws is deleted from our copy too. The admin is told about that, and when a text misses two days in a row.
+- New collections `SyncedText` and `SyncedTextSurah` (compressed, about 20 MB, no new indexes). The job runs in `api/send.ts`, which may take 300 seconds.
+
 ## v5.228.2 - The transliteration comes from Quran Foundation - 2026-12-26
 
 ### Fixed

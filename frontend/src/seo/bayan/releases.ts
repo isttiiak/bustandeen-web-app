@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.228.3',
+    date: '2026-12-26',
+    text: {
+      en: {
+        title: 'Getting ready for more Quran texts',
+        added: [
+          'Behind the scenes, our server now keeps its copy of the Quran Foundation texts up to date every day. Nothing changes in the reader yet.',
+        ],
+      },
+      bn: {
+        title: 'কুরআনের আরও লেখা যোগ করার প্রস্তুতি',
+        added: [
+          'আমাদের সার্ভার এখন প্রতিদিন কুরআন ফাউন্ডেশনের লেখাগুলোর নিজস্ব কপি হালনাগাদ করে। রিডারে এখনো কিছু বদলায়নি।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.228.2',
     date: '2026-12-26',
     text: {

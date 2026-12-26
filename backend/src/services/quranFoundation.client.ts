@@ -1,14 +1,16 @@
 /**
  * The one way our server asks Quran Foundation (QF) for content: keys, tokens, pauses after
- * failures and a short memory. Used by recitation.service.ts and quranText.service.ts.
+ * failures and a short memory. Used by recitation.service.ts, quranText.service.ts and
+ * quranSync.service.ts.
  *
  * QF wants a client secret, so apps ask us and never QF's API. QF's terms allow keeping an
- * answer for a week at most.
+ * answer for a week at most, unless it came through Content Sync.
  * Docs: https://api-docs.quran.foundation/docs/quickstart/token-management/
  */
 
 /** Each permission has its own token, so one we do not hold cannot stop the others. */
-type QfScope = 'content.audio.read' | 'content.tafsirs.read' | 'content.quran.read';
+type QfScope =
+  'content.audio.read' | 'content.tafsirs.read' | 'content.quran.read' | 'content.sync.read';
 
 /** QF cannot answer right now. What the person sees is up to the controller. */
 export class QfUnavailableError extends Error {
@@ -111,7 +113,8 @@ async function askQf(
   state: ScopeState,
   what: string,
   url: string,
-  init: RequestInit
+  init: RequestInit,
+  timeoutMs = TIMEOUT_MS
 ): Promise<unknown> {
   if (isPaused(state)) throw new QfUnavailableError('paused');
   try {
@@ -119,7 +122,7 @@ async function askQf(
     const res = await fetch(url, {
       ...init,
       redirect: 'error',
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
     if (res.status === 401) return null;
     if (res.status === 429) {
@@ -179,13 +182,22 @@ async function getToken(scope: QfScope, state: ScopeState, config: QfConfig): Pr
  * QF's answer for one path. `path` must come from a list we built ourselves: what a caller
  * sends only picks from it and never becomes part of an address. `what` names it in our log.
  */
-export async function qfGet(scope: QfScope, what: string, path: string): Promise<unknown> {
+export async function qfGet(
+  scope: QfScope,
+  what: string,
+  path: string,
+  timeoutMs?: number
+): Promise<unknown> {
   const config = readConfig();
   const state = stateOf(scope);
   const ask = (accessToken: string): Promise<unknown> =>
-    askQf(state, what, `${config.api}${path}`, {
-      headers: { 'x-auth-token': accessToken, 'x-client-id': config.id },
-    });
+    askQf(
+      state,
+      what,
+      `${config.api}${path}`,
+      { headers: { 'x-auth-token': accessToken, 'x-client-id': config.id } },
+      timeoutMs
+    );
 
   const used = await getToken(scope, state, config);
   let body = await ask(used);

@@ -30,6 +30,10 @@
     {
       "path": "/api/cron/update-emails",
       "schedule": "0 4 * * *"
+    },
+    {
+      "path": "/api/cron/quran-texts",
+      "schedule": "0 20 * * *"
     }
   ],
   "redirects": [
@@ -135,7 +139,7 @@
   ],
   "rewrites": [
     {
-      "source": "/api/(admin/update-emails.*|cron/update-emails)",
+      "source": "/api/(admin/update-emails.*|cron/update-emails|cron/quran-texts)",
       "destination": "/api/send",
       "missing": [
         {
