@@ -28,6 +28,14 @@
       "schedule": "0 2 * * *"
     },
     {
+      "path": "/api/cron/moon-evening",
+      "schedule": "0 13 * * *"
+    },
+    {
+      "path": "/api/cron/moon-night",
+      "schedule": "0 15 * * *"
+    },
+    {
       "path": "/api/cron/update-emails",
       "schedule": "0 4 * * *"
     },

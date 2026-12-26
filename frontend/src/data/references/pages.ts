@@ -183,6 +183,7 @@ const FILE_RULES: [RegExp, Rule][] = [
   ],
   [/components\/cycle\/RayhanahTodayNote/, r('rayhanah', "Today's note", 'আজকের নোট')],
   [/components\/cycle\//, r('rayhanah', 'Rayhanah', 'রায়হানাহ')],
+  [/fasting\/FastingRamadanDay\.tsx$/, r('fasting', 'Travelling while fasting', 'সফরে রোজা')],
   [
     /components\/fasting\/FastingSettingsSheet/,
     r('fasting', 'Make-up fasts: qaḍāʾ, kaffārah, nadhr', 'কাযা, কাফফারা ও মানতের রোজা'),

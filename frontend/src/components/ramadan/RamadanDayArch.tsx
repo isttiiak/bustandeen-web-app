@@ -8,6 +8,7 @@ import ExcusedCard from '../ExcusedCard.js';
 import { formatTime } from '@bustandeen/core';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { translateReference } from '../../utils/localeReference.js';
+import { openNote } from '../../utils/openDayText.js';
 import { INSET } from './ramadanShared.js';
 import { type RamadanPage } from './useRamadanPage.js';
 
@@ -16,6 +17,8 @@ export default function RamadanDayArch({ page }: { page: RamadanPage }) {
   const navigate = useNavigate();
   const {
     window_,
+    onThe30th,
+    totalDays,
     today,
     excusedToday,
     todayLog,
@@ -46,14 +49,31 @@ export default function RamadanDayArch({ page }: { page: RamadanPage }) {
           {t('ramadan.ramadanYear', 'Ramadan {{year}}', { year: yearLabel })}{' '}
           {t('hijriMonths.ah', 'AH')}
         </p>
-        <h2 className="font-display text-4xl font-bold text-white mt-1">
-          {t('ramadan.dayLabel', 'Day {{day}}', { day: formatLocaleNumber(dayNo) })}{' '}
-          <span className="text-white/70 text-lg font-semibold">
-            {t('ramadan.ofDays', 'of {{total}}', {
-              total: formatLocaleNumber(window_.days.length),
-            })}
-          </span>
-        </h2>
+        {onThe30th ? (
+          <>
+            <h2 className="font-display text-3xl font-bold text-white mt-1">
+              {t('ramadan.possibleDay', 'Possible day {{day}}', { day: formatLocaleNumber(dayNo) })}
+            </h2>
+            <p
+              className="text-white text-sm font-semibold leading-snug mt-2 max-w-sm mx-auto"
+              data-testid="ramadan-open-day"
+            >
+              {openNote(t, 'thirtieth')}
+            </p>
+          </>
+        ) : (
+          <h2 className="font-display text-4xl font-bold text-white mt-1">
+            {t('ramadan.dayLabel', 'Day {{day}}', { day: formatLocaleNumber(dayNo) })}{' '}
+            <span className="text-white/70 text-lg font-semibold">
+              {window_.possible30
+                ? t('ramadan.ofDaysOpen', 'of {{a}} or {{b}}', {
+                    a: formatLocaleNumber(totalDays),
+                    b: formatLocaleNumber(totalDays + 1),
+                  })
+                : t('ramadan.ofDays', 'of {{total}}', { total: formatLocaleNumber(totalDays) })}
+            </span>
+          </h2>
+        )}
       </div>
 
       {/* Live countdown: the number a fasting person keeps glancing at. */}
@@ -184,9 +204,11 @@ export default function RamadanDayArch({ page }: { page: RamadanPage }) {
             <CheckIcon className="w-8 h-8" aria-hidden="true" />
           </span>
           <p className="text-data-good font-bold">
-            {t('ramadan.dayFasted', 'Day {{day}} fasted. Taqabbal Allāh!', {
-              day: formatLocaleNumber(dayNo),
-            })}
+            {onThe30th
+              ? t('fasting.mayAllahAccept', 'May Allah accept it.')
+              : t('ramadan.dayFasted', 'Day {{day}} fasted. Taqabbal Allāh!', {
+                  day: formatLocaleNumber(dayNo),
+                })}
           </p>
           {confirmUnlog ? (
             <p className="text-xs">

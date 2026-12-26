@@ -54,9 +54,9 @@ import {
   type UnsyncedSummary,
 } from '../utils/signOutSync.js';
 
-// ── Page metadata ─────────────────────────────────────────────────────────────
-// i18n keys for the translatable page titles (fallback = the English title)
+// Page metadata: i18n keys for the translatable page titles (fallback = the English title)
 const PAGE_KEYS: Record<string, string> = {
+  '/references': 'nav.references',
   '/zikr': 'nav.zikrCounter',
   '/zikr/analytics': 'nav.zikrAnalytics',
   '/salat': 'nav.salatTracker',
@@ -99,7 +99,7 @@ const PAGE_META: Record<
   '/about': { title: 'About Bustandeen', Icon: LeafIcon },
   '/privacy': { title: 'Privacy', Icon: LockClosedIcon },
   '/delete-account': { title: 'Delete account', Icon: TrashIcon },
-  '/references': { title: 'Reference Map', Icon: BookOpenIcon },
+  '/references': { title: 'Sources & checks', Icon: BookOpenIcon },
   '/terms': { title: 'Terms', Icon: DocumentTextIcon },
   '/feedback': { title: 'Feedback', Icon: ChatBubbleLeftRightIcon },
   '/contact': { title: 'Contact Us', Icon: EnvelopeIcon },
@@ -492,7 +492,7 @@ export default function Navbar() {
                       {(
                         [
                           ['/sadaqah', HeartIcon, 'nav.sadaqah', 'Sadaqah'],
-                          ['/references', BookOpenIcon, 'nav.references', 'References'],
+                          ['/references', BookOpenIcon, 'nav.references', 'Sources & checks'],
                         ] as const
                       ).map(([to, Icon, key, fallback]) => (
                         <Link

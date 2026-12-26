@@ -41,7 +41,7 @@ export default function Footer() {
               to="/references"
               className="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors"
             >
-              {t('footer.references', 'References')}
+              {t('footer.references', 'Sources & checks')}
             </Link>
             <span className="text-white/60" aria-hidden="true">
               •

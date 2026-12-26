@@ -2,7 +2,7 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
-## v5.229.0 - Four Bangla translations from Quran Foundation - 2026-12-26
+## v5.233.0 - Four Bangla translations from Quran Foundation - 2026-12-27
 
 ### Added
 
@@ -11,7 +11,7 @@ All notable changes to Ihsan are documented here. Format is loosely [Keep a Chan
 - The website keeps an opened surah in IndexedDB (`utils/quranTranslationQf.ts`), asks again after a day and deletes copies not renewed for 7 days. A text that our server has no more is removed from the device too.
 - One line in Quran settings explains the numbers in Zakaria's translation. Quran Foundation is credited where these translations are shown, except on share cards. Bayan guide `quran-translations`, Privacy page, credits and references updated.
 
-## v5.228.4 - Tafsir and transliteration come from our synced copy - 2026-12-26
+## v5.232.1 - Tafsir and transliteration come from our synced copy - 2026-12-27
 
 ### Changed
 
@@ -19,6 +19,56 @@ All notable changes to Ihsan are documented here. Format is loosely [Keep a Chan
 - A tafsir text that explains several āyāt is now found by its range. An āyah that stands in more than one text gets all of them.
 - Without a copy (local development, previews) both answer 503, as they did without the keys. Recitations still ask Quran Foundation directly.
 - The permissions `content.tafsirs.read` and `content.quran.read` are no longer used.
+
+## v5.232.0 - The moon sighting is easier to enter on time - 2026-12-27
+
+### Added
+
+- **An evening reminder for admins.** Two daily jobs, `GET /api/cron/moon-evening` (13:00 UTC, 19:00 in Bangladesh) and `/moon-night` (15:00 UTC, 21:00), do nothing except around the 29th of a Hijri month. Every month: one email on the evening of the 29th with the two possible dates. For Ramadan, Shawwal and Dhul Hijjah: again at 21:00, then every morning and evening until the month is entered, also to an admin who turned the daily email off. One email per admin and slot (`AdminAccount.moonMailSlot`), because Vercel may call a job twice.
+- **The moon-sighting form offers the two possible dates**, counted from the month before, with nothing chosen in advance. "Another date" stays, but not one that gives a month 28 or 31 days. When the month before is missing, the form says so.
+- `POST /api/admin/moon-sighting` accepts an optional `replaces` (the id of the month's active record): the date is changed in one write, so devices are never without a record. The old one is kept, deactivated; the audit log has `moonSighting.replace`.
+
+### Fixed
+
+- The form suggested its month from Umm al-Qura, so on 9 January it would have offered Ramadan instead of Sha'ban. It now follows the country's last record.
+- The panel's reminder for Ramadan, Shawwal and Dhul Hijjah stopped about three days after the 29th. It now stays until the month is entered.
+
+## v5.231.1 - No Eid before it is announced - 2026-12-27
+
+### Fixed
+
+- **The day after the 29th fast was shown as Eid al-Fitr until Shawwal was entered**: fasting was called haram and the 30th fast could not be logged. The same rule as in the native app now applies (`utils/openDay.ts`): until the record is there, that day is "30 Ramadan or 1 Shawwal", on Home, Fasting, Ramadan, its analytics, Salat, Prayer times, the calendar and its prints. It also applies to a person's own Hijri number and in countries without records.
+- The day after that may still be Eid, so no sunnah fast is suggested on it. The next sunnah fast on Home skips both days.
+- The Ramadan page keeps a possible 30th day that can be logged, and tarawih on the night before it. No suhoor is counted down to when the next day may be Eid.
+- An open page follows a new moon record without being opened again. On such a day the records are asked for every 5 minutes. Browsers keep the answer for 4 minutes instead of 15.
+
+### Known
+
+- A 30th fast that was not logged on the day itself cannot be added later, as before.
+
+## v5.231.0 - Corrected Arabic fonts for the Quran reader, and Sources & checks - 2026-12-27
+
+### Fixed
+
+- **The reader drew a small meem that a printed mushaf does not have**, 6,643 times. Tanzil writes the sequential tanwin as a tanwin plus a small meem, and ordinary fonts draw both. `scripts/build-quran-fonts.py` makes corrected copies of Noto Naskh Arabic and Scheherazade New: the pair becomes the font's own sequential tanwin, and iqlab (339) one stroke plus the meem. It checks every ayah. The Quran text is not changed.
+- **References page**: the "Weak" filter missed 6 entries that the audit had also corrected, and no card said that 18 are still being checked. In Bangla its title in the top bar was in English.
+
+### Changed
+
+- **Arabic font setting**: Clean ('Bustandeen Naskh', 37 KB, default; it was the device's Tahoma) and Traditional ('Bustandeen Quran', 70 KB). The Uthmani choice (Amiri) is removed; a saved or synced `uthmani` shows as Traditional. The server still accepts it, because the phone app has it.
+- The Reference map is called **Sources & checks**, still at `/references`. Its cards: total, match the source, still being checked, checked by a person.
+
+## v5.230.0 - Noto Sans Bengali, and a choice of Bangla font - 2026-12-27
+
+### Fixed
+
+- **Hind Siliguri draws ১ (U+09E7) wrongly at weights 400, 500 and 600**, so ১১ looked almost like ০০. Bangla text now uses Noto Sans Bengali: one 106 KB file instead of four (282 KB).
+
+### Added
+
+- **Settings → Language → Bangla font**: Noto Sans (default), Tiro Bangla, Tiro Bangla with Noto Serif Bengali for its bold, Anek Bangla, Google Sans. The choice sets `data-bangla-font` on `<html>`, which changes the `--font-bangla` token (`styles/banglaFonts.css`, `utils/banglaFont.ts`). A face downloads only when text uses it. Synced as `bustandeen_bangla_font`.
+- Print sheets, share cards and the Rayhanah report name Noto Sans Bengali directly: their layouts are fixed.
+- A Bayan guide, and font credits in Bayan and `NOTICE` (Hind Siliguri had been missing there).
 
 ## v5.228.3 - Our own synced copy of Quran Foundation's texts - 2026-12-26
 

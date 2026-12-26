@@ -3,8 +3,9 @@
 // The hijri date used everywhere is the ADJUSTED one (user's ±2 day moon-sighting
 // setting from Settings) via getHijriDate().
 
-import { fastingDay, type HaramFastId } from '@bustandeen/core';
-import { getHijriDate, formatHijriDate } from './islamicCalendar.js';
+import { deviceYmd, fastDate, fastingDay, type HaramFastId } from '@bustandeen/core';
+import { getHijriDate, formatHijriDate, readHijriInputs } from './islamicCalendar.js';
+import { mayBeEid, openDay, type OpenDay } from './openDay.js';
 import i18n from '../i18n.js';
 
 // 'ramadan' is logged only by the dedicated Ramadan tracker (/ramadan)
@@ -425,8 +426,10 @@ export interface DayCaution {
 }
 
 export interface DayRuling {
-  /** 'haram' blocks logging; 'ramadan' defers to the future Ramadan tracker */
-  level: 'haram' | 'ramadan' | 'normal';
+  /** 'haram' blocks logging; 'ramadan' defers to the Ramadan tracker; 'open' is a day the end of Ramadan leaves
+   *  open (`open` says which), where the rule is only a forecast and a screen says so instead */
+  level: 'haram' | 'ramadan' | 'normal' | 'open';
+  open?: OpenDay;
   haram?: HaramRuling;
   /** Sunnah fasts applicable to this specific day, most specific first */
   recommended: VoluntaryMeta[];
@@ -474,7 +477,14 @@ export function getDayRuling(
   hijriOverride?: import('./islamicCalendar.js').HijriDate | null
 ): DayRuling {
   const h = hijriOverride !== undefined ? hijriOverride : getHijriDate(date);
-  const hijriLabel = h ? formatHijriDate(h) : null;
+  // Settled by the caller's own Hijri date when it gives one.
+  const inputs = h && hijriOverride === undefined ? readHijriInputs() : null;
+  const ymd = deviceYmd(date);
+  const unsettled = inputs && openDay(inputs, ymd);
+  const hijriLabel = h ? formatHijriDate({ ...h, open: unsettled }) : null;
+  // A day that may have been Eid can be logged once it is over: by then the person knows.
+  if (unsettled && !(unsettled === 'maybeEid' && ymd < fastDate()))
+    return { level: 'open', open: unsettled, recommended: [], cautions: [], hijriLabel };
   const day = fastingDay(h, date.getDay());
   if (day.level === 'ramadan')
     return { level: 'ramadan', recommended: [], cautions: [], hijriLabel };
@@ -489,7 +499,9 @@ export function getDayRuling(
   }
   return {
     level: 'normal',
-    recommended: day.recommended.map((id) => VOLUNTARY_BY_ID[id]!),
+    // No sunnah fast is named on a day that is or may be Eid where the person lives.
+    recommended:
+      inputs && mayBeEid(inputs, ymd) ? [] : day.recommended.map((id) => VOLUNTARY_BY_ID[id]!),
     cautions: day.cautions.map((id) => ({ id, info: dislikedById[id]! })),
     hijriLabel,
   };

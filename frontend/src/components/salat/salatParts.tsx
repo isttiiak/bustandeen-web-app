@@ -38,10 +38,12 @@ export const MIN_RAKAT = 2;
 /**
  * Whether tarawih belongs to now: the Islamic day (from Maghrib, with the country's moon
  * sighting or the person's own adjustment) is in Ramadan. So it shows from the first
- * night, the evening before 1 Ramadan, and not on Eid night.
+ * night, the evening before 1 Ramadan, and not on an announced Eid's night; the night of a possible
+ * 30th fast is still offered.
  */
 export function isRamadanNow(): boolean {
-  return getHijriToday()?.month === 9;
+  const h = getHijriToday();
+  return h?.month === 9 || h?.open === 'thirtieth';
 }
 
 /** The nafl kinds to offer. Tahajjud has its own card, by night; an older mark still shows. */

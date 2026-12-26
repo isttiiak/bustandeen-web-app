@@ -960,4 +960,209 @@ export const FEATURE_GUIDES: Guide[] = [
       },
     },
   },
+  {
+    slug: 'bangla-font',
+    parent: 'getting-started',
+    icon: 'leaf',
+    appPath: '/settings',
+    updated: '2026-12-27',
+    text: {
+      en: {
+        title: 'Choosing the Bangla font',
+        summary: 'Five ways to show Bangla text, with a sample of each.',
+        sections: [
+          {
+            heading: 'What it is for',
+            paragraphs: [
+              'Bangla text in the app is shown in Noto Sans. It is clear at small sizes, and its numbers all have the same width, so clocks and counters stay steady.',
+              'If another style is easier for your eyes, you can choose it. Only the look changes, never the words.',
+            ],
+          },
+          {
+            heading: 'Changing it',
+            paragraphs: ['You do not need to be signed in.'],
+            steps: [
+              'Open Settings and find Language at the top.',
+              'Tap Bangla font. The list opens, and each sample is drawn in its own font.',
+              'Tap the one you like. The whole app changes at once.',
+            ],
+          },
+          {
+            heading: 'The choices',
+            paragraphs: ['Try one for a day before you decide.'],
+            list: [
+              'Noto Sans: the default. Plain and even.',
+              'Tiro Bangla: like a printed book. It has no real bold, so headings look light.',
+              'Tiro Bangla + Noto Serif: the same book style, with a clear bold.',
+              'Anek Bangla: modern, with taller letters.',
+              'Google Sans: soft and a little heavier.',
+            ],
+          },
+          {
+            heading: 'Where it does not apply',
+            paragraphs: [
+              'Print sheets, share cards and the Rayhanah report always use Noto Sans, because their layout is fixed. This help site and the public pages use it too.',
+              'English and Arabic text do not change. The Quran reader has its own Arabic font setting.',
+            ],
+          },
+          {
+            heading: 'Common questions',
+            paragraphs: [
+              'Does it use more data? A font downloads the first time it is shown. Opening the list downloads all of them, about 0.6 MB in total.',
+              'Will my other devices change too? Yes, if you are signed in. Otherwise the choice stays in this browser.',
+              'How do I go back? Choose Noto Sans, the first one in the list.',
+            ],
+          },
+        ],
+        cta: 'Open Settings',
+      },
+      bn: {
+        title: 'বাংলা ফন্ট বেছে নেওয়া',
+        summary: 'বাংলা লেখা দেখার পাঁচটি ধরন, প্রতিটির নমুনাসহ।',
+        sections: [
+          {
+            heading: 'এটি কেন',
+            paragraphs: [
+              'অ্যাপের বাংলা লেখা Noto Sans ফন্টে দেখানো হয়। ছোট আকারেও এটি পরিষ্কার, আর এর সব সংখ্যার প্রস্থ সমান, তাই ঘড়ি ও কাউন্টার স্থির থাকে।',
+              'অন্য কোনো ধরন আপনার চোখে আরাম দিলে সেটি বেছে নিতে পারেন। শুধু দেখতে বদলায়, কথা কখনো বদলায় না।',
+            ],
+          },
+          {
+            heading: 'বদলানো',
+            paragraphs: ['এর জন্য সাইন ইন করতে হয় না।'],
+            steps: [
+              'সেটিংস খুলুন, ওপরেই ভাষা অংশটি পাবেন।',
+              'বাংলা ফন্ট চাপুন। তালিকা খুলবে, প্রতিটি নমুনা তার নিজের ফন্টে লেখা।',
+              'পছন্দেরটি চাপুন। পুরো অ্যাপ সঙ্গে সঙ্গে বদলে যাবে।',
+            ],
+          },
+          {
+            heading: 'কী কী আছে',
+            paragraphs: ['সিদ্ধান্ত নেওয়ার আগে একদিন ব্যবহার করে দেখুন।'],
+            list: [
+              'Noto Sans: ডিফল্ট। সাদামাটা ও সমান।',
+              'Tiro Bangla: ছাপা বইয়ের মতো। এর আসল বোল্ড নেই, তাই শিরোনাম হালকা দেখায়।',
+              'Tiro Bangla + Noto Serif: একই বইয়ের ধাঁচ, সঙ্গে স্পষ্ট বোল্ড।',
+              'Anek Bangla: আধুনিক, অক্ষর একটু লম্বা।',
+              'Google Sans: কোমল, একটু ভারী।',
+            ],
+          },
+          {
+            heading: 'যেখানে বদলায় না',
+            paragraphs: [
+              'প্রিন্ট শিট, শেয়ার কার্ড ও রায়হানাহ রিপোর্টে সবসময় Noto Sans থাকে, কারণ এগুলোর বিন্যাস নির্দিষ্ট। এই সাহায্যের সাইট ও পাবলিক পাতাগুলোতেও তাই।',
+              'ইংরেজি ও আরবি লেখা বদলায় না। কুরআন রিডারে আরবি ফন্টের আলাদা সেটিং আছে।',
+            ],
+          },
+          {
+            heading: 'সাধারণ প্রশ্ন',
+            paragraphs: [
+              'এতে কি বেশি ডেটা লাগে? কোনো ফন্ট প্রথমবার দেখানোর সময় ডাউনলোড হয়। তালিকা খুললে সবগুলো ডাউনলোড হয়, মোট প্রায় ০.৬ এমবি।',
+              'আমার অন্য ডিভাইসেও কি বদলাবে? সাইন ইন করা থাকলে হ্যাঁ। না থাকলে পছন্দটি শুধু এই ব্রাউজারে থাকে।',
+              'আগের মতো করব কীভাবে? তালিকার প্রথমটি, Noto Sans বেছে নিন।',
+            ],
+          },
+        ],
+        cta: 'সেটিংস খুলুন',
+      },
+    },
+  },
+  {
+    slug: 'arabic-font',
+    parent: 'quran-habit',
+    icon: 'book',
+    appPath: '/quran/read',
+    updated: '2026-12-27',
+    text: {
+      en: {
+        title: 'The Arabic font of the Quran',
+        summary: 'Two fonts for reading, both without the extra small mīm.',
+        sections: [
+          {
+            heading: 'What it is for',
+            paragraphs: [
+              'You can read the Quran in one of two Arabic fonts. Only the drawing of the letters changes. The text is always the Tanzil Uthmani text, unchanged.',
+            ],
+          },
+          {
+            heading: 'Changing it',
+            paragraphs: ['You do not need to be signed in.'],
+            steps: [
+              'Open the Quran reader and tap the settings button.',
+              'Find Arabic font and choose one. A sample is shown below it.',
+              'If the letters are too small, change the Arabic size under Text sizes.',
+            ],
+          },
+          {
+            heading: 'The two fonts',
+            paragraphs: ['Both download only when they are first shown.'],
+            list: [
+              'Clean: open and simple letters. This is the default.',
+              'Traditional: closer to a printed book.',
+            ],
+          },
+          {
+            heading: 'The extra small mīm',
+            paragraphs: [
+              'Many ordinary fonts draw a small mīm after some double vowel signs (tanwīn) where a printed Madinah muṣḥaf has none. It comes from how the text is stored in computers, not from the Quran.',
+              'We corrected this in both fonts. The small mīm that belongs there is still shown.',
+            ],
+          },
+          {
+            heading: 'Common questions',
+            paragraphs: [
+              'Where did Uthmani go? It drew the extra mīm too, so we removed it. If you had chosen it, you now see Traditional.',
+              'Do duas and adhkar change? No. This setting is for the Quran.',
+              'Will my other devices change too? Yes, if you are signed in.',
+              'I see something wrong. Please tell us through the feedback form, with the surah and āyah number.',
+            ],
+          },
+        ],
+        cta: 'Open the Quran',
+      },
+      bn: {
+        title: 'কুরআনের আরবি ফন্ট',
+        summary: 'পড়ার জন্য দুটি ফন্ট, কোনোটিতেই বাড়তি ছোট মীম নেই।',
+        sections: [
+          {
+            heading: 'এটি কেন',
+            paragraphs: [
+              'দুটি আরবি ফন্টের যেকোনো একটিতে কুরআন পড়তে পারেন। শুধু অক্ষরের আঁকা বদলায়। পাঠ সবসময় তানজিলের উসমানি পাঠ, অপরিবর্তিত।',
+            ],
+          },
+          {
+            heading: 'বদলানো',
+            paragraphs: ['এর জন্য সাইন ইন করতে হয় না।'],
+            steps: [
+              'কুরআন রিডার খুলে সেটিংস বোতাম চাপুন।',
+              'আরবি ফন্ট খুঁজে একটি বেছে নিন। নিচে নমুনা দেখা যাবে।',
+              'অক্ষর ছোট লাগলে লেখার আকার অংশে আরবির আকার বদলান।',
+            ],
+          },
+          {
+            heading: 'ফন্ট দুটি',
+            paragraphs: ['প্রথমবার দেখানোর সময়ই কেবল ডাউনলোড হয়।'],
+            list: ['পরিষ্কার: খোলা ও সহজ অক্ষর। এটিই ডিফল্ট।', 'ঐতিহ্যবাহী: ছাপা বইয়ের কাছাকাছি।'],
+          },
+          {
+            heading: 'বাড়তি ছোট মীম',
+            paragraphs: [
+              'অনেক সাধারণ ফন্ট কিছু তানউইনের পরে একটি ছোট মীম আঁকে, যা ছাপা মদিনা মুসহাফে সেখানে নেই। এটি আসে কম্পিউটারে লেখা রাখার নিয়ম থেকে, কুরআন থেকে নয়।',
+              'দুটি ফন্টেই আমরা এটি ঠিক করেছি। যেখানে ছোট মীম থাকার কথা, সেখানে তা আগের মতোই আছে।',
+            ],
+          },
+          {
+            heading: 'সাধারণ প্রশ্ন',
+            paragraphs: [
+              'উসমানি ফন্টটি কোথায় গেল? সেটিও বাড়তি মীম আঁকত, তাই সরানো হয়েছে। আপনি সেটি বেছে নিয়ে থাকলে এখন ঐতিহ্যবাহী ফন্টটি দেখবেন।',
+              'দুআ ও যিকিরের লেখাও কি বদলায়? না। এই সেটিং শুধু কুরআনের জন্য।',
+              'আমার অন্য ডিভাইসেও কি বদলাবে? সাইন ইন করা থাকলে হ্যাঁ।',
+              'কোনো ভুল চোখে পড়লে? সূরা ও আয়াত নম্বরসহ মতামত ফর্মে আমাদের জানান।',
+            ],
+          },
+        ],
+        cta: 'কুরআন খুলুন',
+      },
+    },
+  },
 ];

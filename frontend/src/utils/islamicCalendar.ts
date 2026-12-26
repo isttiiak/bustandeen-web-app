@@ -18,6 +18,8 @@ import {
 import i18n from '../i18n.js';
 import { specialDayIds } from './specialDayRules.js';
 import type { HijriInputs } from './calendarMonth.js';
+import { mayBeEid, moonOpen, openDay, type OpenDay } from './openDay.js';
+import { openHijriDay } from './openDayText.js';
 
 interface SpecialDayTodo {
   action: string;
@@ -641,6 +643,8 @@ export interface HijriDate {
   year: number;
   monthName: string;
   weekday: number; // 0=Sun, 5=Fri
+  /** Set on a day the moon has not settled yet: it is then written as both dates it may be. */
+  open?: OpenDay | null;
 }
 
 const HIJRI_MONTH_NAMES = [
@@ -797,9 +801,10 @@ export function formatHijriDate(h: HijriDate): string {
   const ah = i18n.t('hijriMonths.ah', { defaultValue: 'AH' });
   // useGrouping off: a year is "১৪৪৭", never "১,৪৪৭".
   const bnDigits = (n: number) => n.toLocaleString('bn', { useGrouping: false });
-  const day = lang === 'bn' ? bnDigits(h.day) : String(h.day);
-  const year = lang === 'bn' ? bnDigits(h.year) : String(h.year);
-  return `${day} ${monthName} ${year} ${ah}`;
+  const num = (n: number) => (lang === 'bn' ? bnDigits(n) : String(n));
+  const year = num(h.year);
+  if (h.open) return `${openHijriDay(h.open, i18n.t, num)} ${year} ${ah}`;
+  return `${num(h.day)} ${monthName} ${year} ${ah}`;
 }
 
 /**
@@ -823,16 +828,33 @@ export function isPostMaghrib(now: Date = new Date()): boolean {
  * For calendar/historical conversions, use getHijriDate(specificDate) instead.
  */
 export function getHijriToday(): HijriDate | null {
-  return getHijriDate(ymdNoon(getIslamicDay()));
+  const day = getIslamicDay();
+  const h = getHijriDate(ymdNoon(day));
+  return h && { ...h, open: openDay(readHijriInputs(), day) };
+}
+
+/** The Hijri date of a day a screen shows (YYYY-MM-DD): a day the moon has not settled names both dates it may be. */
+export function getHijriOfDay(ymd: string): HijriDate | null {
+  const h = getHijriDate(ymdNoon(ymd));
+  return h && { ...h, open: moonOpen(readHijriInputs(), getIslamicDay()).openOf(ymd) };
 }
 
 /** Returns all special days active today (Maghrib-aware) */
 export function getTodaySpecialDays(date?: Date): SpecialDayInfo[] {
+  const day = date ? localDay(date) : getIslamicDay();
   const h = date ? getHijriDate(date) : getHijriToday();
   // Weekly events must also shift at Maghrib: after Maghrib on Wed → Islamic Thu
   const weekday = date ? date.getDay() : weekdayOfYmd(getIslamicDay()); // 0=Sun, 5=Fri
 
+  // Never Eid before it is announced, nor a Monday or Thursday fast on a day that may be Eid.
+  const inputs = readHijriInputs();
+  const notYet = (id: string) =>
+    h !== null &&
+    ((id === 'eid_fitr' && openDay(inputs, day) !== null) ||
+      (id === 'fast_mon_thu' && mayBeEid(inputs, day)));
+
   return specialDayIds(h, weekday)
+    .filter((id) => !notYet(id))
     .map((id) => SPECIAL_DAYS.find((d) => d.id === id))
     .filter((d): d is SpecialDayInfo => d !== undefined);
 }

@@ -166,10 +166,11 @@
 }
 
 /* Typography: El Messiri (display) + Plus Jakarta Sans (body), self-hosted
-   (src/fonts.ts). Hind Siliguri carries Bangla: neither Latin face has
-   Bengali glyphs, so the browser takes them from the next face in line. */
+   (src/fonts.ts). --font-bangla (banglaFonts.css) carries Bangla: neither
+   Latin face has Bengali glyphs, so the browser takes them from the next
+   face in line. */
 body {
-  font-family: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', var(--font-bangla), system-ui, sans-serif;
 }
 
 h1,
@@ -179,7 +180,7 @@ h4,
 h5,
 h6,
 .font-display {
-  font-family: 'El Messiri', 'Hind Siliguri', system-ui, sans-serif;
+  font-family: 'El Messiri', var(--font-bangla), system-ui, sans-serif;
 }
 
 /* Smooth scrolling */
@@ -679,14 +680,14 @@ body {
   }
   [data-print-page] [data-ramadan-sheets] .rs-title {
     margin-top: 1mm;
-    font-family: 'El Messiri', 'Hind Siliguri', serif;
+    font-family: 'El Messiri', 'Noto Sans Bengali', serif;
     font-size: 18pt;
     font-weight: 700;
     line-height: 1.15;
     color: var(--rs-head) !important;
   }
   [data-print-page] [data-ramadan-sheets][lang='bn'] .rs-title {
-    font-family: 'Hind Siliguri', sans-serif;
+    font-family: 'Noto Sans Bengali', sans-serif;
     font-size: 17pt;
   }
   [data-print-page] [data-ramadan-sheets] .rs-place {

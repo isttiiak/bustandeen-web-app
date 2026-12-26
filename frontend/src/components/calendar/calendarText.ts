@@ -5,6 +5,8 @@ import type { CalendarDay, CalendarKind } from '../../utils/calendarMonth.js';
 import type { HijriYmd } from '../../utils/hijriOffset.js';
 import { formatLocaleDate } from '../../utils/localeDate.js';
 import { ymdNoon } from '@bustandeen/core';
+import type { MoonOpen, OpenDay } from '../../utils/openDay.js';
+import { openHijriDay, openNumbers } from '../../utils/openDayText.js';
 
 // Words and numbers of the Islamic calendar screen. The Bengali calendar is
 // always written in Bangla (digits and month names), in either app language.
@@ -35,9 +37,15 @@ export const hijriMonthName = (t: TFunction, month: number) => t(`hijriMonths.${
 export const inAnnouncedMonth = (d: CalendarDay): boolean =>
   d.record?.hijriYear === d.hijri.year && d.record.hijriMonth === d.hijri.month;
 
+/** "3 Jumādā al-Ūlā"; `open`: a day the moon has not settled names both dates it may be. */
+export const hijriDayMonth = (t: TFunction, h: HijriYmd, lang: Lang, open: OpenDay | null) =>
+  open
+    ? openHijriDay(open, t, (n) => num(n, lang))
+    : `${num(h.day, lang)} ${hijriMonthName(t, h.month)}`;
+
 /** "3 Jumādā al-Ūlā 1448 AH" in the app language. */
-export const hijriLabel = (t: TFunction, h: HijriYmd, lang: Lang) =>
-  `${num(h.day, lang)} ${hijriMonthName(t, h.month)} ${num(h.year, lang)} ${t('hijriMonths.ah')}`;
+export const hijriLabel = (t: TFunction, h: HijriYmd, lang: Lang, open: OpenDay | null) =>
+  `${hijriDayMonth(t, h, lang, open)} ${num(h.year, lang)} ${t('hijriMonths.ah')}`;
 
 /** "৩০ আশ্বিন ১৪৩৩ বঙ্গাব্দ" */
 export const bengaliLabel = (d: CalendarDay) =>
@@ -54,9 +62,15 @@ export const gregLong = (ymd: string) =>
 export const gregShort = (ymd: string) => gregLabel(ymd, { day: 'numeric', month: 'short' });
 
 /** The day's number in a calendar. */
-export function dayNumber(kind: CalendarKind, d: CalendarDay, lang: Lang): string {
+export function dayNumber(
+  kind: CalendarKind,
+  d: CalendarDay,
+  lang: Lang,
+  open: OpenDay | null = null
+): string {
   if (kind === 'greg') return num(Number(d.ymd.slice(8)), lang);
-  if (kind === 'hijri') return num(d.hijri.day, lang);
+  if (kind === 'hijri')
+    return open ? openNumbers(open, (n) => num(n, lang)) : num(d.hijri.day, lang);
   return bnDigits(d.bengali.day);
 }
 
@@ -106,9 +120,24 @@ export function monthSpan(
 }
 
 /** An event's name; `short` for a small box (holidays have short names). */
-export function eventName(e: CalendarEvent, t: TFunction, lang: Lang, short = false): string {
+function eventName(e: CalendarEvent, t: TFunction, lang: Lang, short = false): string {
   if (e.type === 'islamic') return t(`specialDays.${e.id}.name`);
   const item = e.type === 'holiday' ? e.holiday : e.day;
   if (short) return (lang === 'bn' ? item.shortBn : item.shortEn) ?? item[lang];
   return item[lang];
+}
+
+/** The name on a day, with "expected" on an Eid al-Fiṭr that is not announced yet. */
+export function eventTitle(
+  e: CalendarEvent,
+  ymd: string,
+  moon: MoonOpen,
+  t: TFunction,
+  lang: Lang,
+  short = false
+): string {
+  const name = eventName(e, t, lang, short);
+  return e.type === 'islamic' && e.id === 'eid_fitr' && moon.expected(ymd)
+    ? t('calendar.expectedName', { name })
+    : name;
 }

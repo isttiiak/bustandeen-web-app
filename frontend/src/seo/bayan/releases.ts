@@ -21,8 +21,8 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
-    version: '5.229.0',
-    date: '2026-12-26',
+    version: '5.233.0',
+    date: '2026-12-27',
     text: {
       en: {
         title: 'Four more Bangla translations of the Quran',
@@ -41,8 +41,8 @@ export const RELEASES: Release[] = [
     },
   },
   {
-    version: '5.228.4',
-    date: '2026-12-26',
+    version: '5.232.1',
+    date: '2026-12-27',
     text: {
       en: {
         title: 'Tafsir and transliteration from our own server',
@@ -54,6 +54,94 @@ export const RELEASES: Release[] = [
         title: 'তাফসীর ও উচ্চারণ এখন আমাদের সার্ভার থেকে',
         added: [
           'তাফসীর ও ল্যাটিন হরফের উচ্চারণ এখন আসে আমাদের সার্ভারের কপি থেকে, যা প্রতিদিন হালনাগাদ হয়। তাই কুরআন ফাউন্ডেশনের সংশোধন এক দিনের মধ্যে আপনার কাছে পৌঁছায়। লেখা আগের মতোই আছে।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.232.0',
+    date: '2026-12-27',
+    text: {
+      en: {
+        title: 'Hijri dates in Bangladesh, on time',
+        added: [
+          "Our team now gets a reminder on the evening of the moon sighting, so that Bangladesh's Hijri date is entered sooner. Nothing changes on your screens.",
+        ],
+      },
+      bn: {
+        title: 'বাংলাদেশের হিজরি তারিখ সময়মতো',
+        added: [
+          'চাঁদ দেখার সন্ধ্যায় আমাদের টিম এখন একটি রিমাইন্ডার পায়, যাতে বাংলাদেশের হিজরি তারিখ আরও দ্রুত যোগ করা যায়। আপনার স্ক্রিনে কিছু বদলায়নি।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.231.1',
+    date: '2026-12-27',
+    text: {
+      en: {
+        title: 'The end of Ramadan, shown correctly',
+        fixed: [
+          'The day after the 29th fast was shown as Eid before the moon was announced. It now says "30 Ramaḍān or 1 Shawwāl" and asks you to follow your local announcement.',
+          'On that day you can log a 30th fast on the Ramadan page. Once the announcement is in, the right date appears by itself.',
+        ],
+      },
+      bn: {
+        title: 'রমজানের শেষ দিন এখন ঠিকভাবে দেখা যায়',
+        fixed: [
+          'চাঁদ দেখার ঘোষণার আগেই ২৯তম রোজার পরের দিনটি ঈদ হিসেবে দেখানো হতো। এখন সেখানে "৩০ রমজান অথবা ১ শাওয়াল" লেখা থাকে এবং স্থানীয় ঘোষণা অনুসরণ করতে বলা হয়।',
+          'সেদিন রমজান পাতায় ৩০তম রোজা যোগ করা যায়। ঘোষণা যোগ হলে সঠিক তারিখ নিজে থেকেই দেখা যায়।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.231.0',
+    date: '2026-12-27',
+    text: {
+      en: {
+        title: 'Clearer Arabic in the Quran reader',
+        added: [
+          'The Quran reader has two corrected Arabic fonts, Clean and Traditional. The older Uthmani choice is gone; if you used it, you now see Traditional.',
+          'The Reference map is now called Sources & checks. Its numbers show how many references match their source, and how many are still being checked.',
+        ],
+        fixed: [
+          'An extra small mīm was drawn after some double vowel signs (tanwīn), where a printed Madinah muṣḥaf has none. The Quran text itself was right and has not changed.',
+        ],
+      },
+      bn: {
+        title: 'কুরআন রিডারে আরও পরিষ্কার আরবি',
+        added: [
+          'কুরআন রিডারে এখন দুটি সংশোধিত আরবি ফন্ট: পরিষ্কার ও ঐতিহ্যবাহী। আগের উসমানি ফন্টটি নেই; আপনি সেটি ব্যবহার করলে এখন ঐতিহ্যবাহী ফন্টটি দেখবেন।',
+          'রেফারেন্স ম্যাপের নতুন নাম উৎস ও যাচাই। কতগুলো রেফারেন্স সূত্রের সাথে মেলে আর কতগুলোর যাচাই চলছে, সংখ্যায় দেখা যায়।',
+        ],
+        fixed: [
+          'কিছু তানউইনের পরে একটি বাড়তি ছোট মীম আঁকা হতো, যা ছাপা মদিনা মুসহাফে সেখানে নেই। কুরআনের পাঠ ঠিকই ছিল, তা বদলায়নি।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.230.0',
+    date: '2026-12-27',
+    text: {
+      en: {
+        title: 'Clearer Bangla text, and a choice of font',
+        added: [
+          'You can choose the Bangla font: Noto Sans, Tiro Bangla, Tiro Bangla with a clear bold, Anek Bangla or Google Sans. It is in Settings, under Language.',
+        ],
+        fixed: [
+          'The Bangla ১ was drawn wrongly and looked almost like ০, so ১১ was hard to read. Bangla text now uses Noto Sans, where every number is clear.',
+        ],
+      },
+      bn: {
+        title: 'আরও পরিষ্কার বাংলা লেখা, আর ফন্ট বেছে নেওয়ার সুযোগ',
+        added: [
+          'এখন বাংলা ফন্ট বেছে নিতে পারবেন: Noto Sans, Tiro Bangla, স্পষ্ট বোল্ডসহ Tiro Bangla, Anek Bangla বা Google Sans। সেটিংসে ভাষা অংশে পাবেন।',
+        ],
+        fixed: [
+          'বাংলা ১ ভুলভাবে আঁকা ছিল, দেখতে প্রায় ০-এর মতো লাগত, তাই ১১ পড়া কঠিন হতো। এখন বাংলা লেখা Noto Sans ফন্টে, যেখানে সব সংখ্যা পরিষ্কার।',
         ],
       },
     },

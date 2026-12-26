@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useReducer, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useReducer, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -12,6 +12,7 @@ import { CARD, OPTION_OFF, OPTION_ON } from '../components/bustanStyles.js';
 import { ARABIC_STYLE, LibraryHero } from '../components/library/libraryParts.js';
 import MonthGrid, { EVENT_DOT } from '../components/calendar/MonthGrid.js';
 import { DayDetails, EventList } from '../components/calendar/CalendarLists.js';
+import { Fact, LegendItem } from '../components/calendar/calendarBits.js';
 import CalendarSettingsSheet from '../components/calendar/CalendarSettingsSheet.js';
 import DownloadSheet from '../components/calendar/DownloadSheet.js';
 import PrintSheets from '../components/calendar/print/PrintSheets.js';
@@ -27,9 +28,10 @@ import {
 import {
   HIJRI_MONTHS_AR,
   bengaliLabel,
-  eventName,
+  eventTitle,
   gregLong,
   gregShort,
+  hijriDayMonth,
   hijriLabel,
   hijriMonthName,
   inAnnouncedMonth,
@@ -70,6 +72,8 @@ import { countryName, loadZoneLookup, placeToday, readSavedPlace } from '@bustan
 import type { StoredLocation } from '../utils/geocode.js';
 import { autoHijriCountry } from '../utils/hijriCountry.js';
 import { addDays } from '../utils/hijriOffset.js';
+import { moonOpen } from '../utils/openDay.js';
+import { openNote } from '../utils/openDayText.js';
 import { HIJRI_COUNTRY_KEY, readHijriInputs, writeHijriInput } from '../utils/islamicCalendar.js';
 import { getIslamicDay } from '@bustandeen/core';
 import { calcPrayerTimesForDay, formatTime } from '@bustandeen/core';
@@ -100,6 +104,7 @@ export default function IslamicCalendar() {
 
   const day = calendarDays(readHijriInputs());
   const today = placeToday();
+  const moon = moonOpen(readHijriInputs(), today);
   const [anchor, setAnchor] = useState(today);
   const [selected, setSelected] = useState(today);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -145,7 +150,10 @@ export default function IslamicCalendar() {
     holidays: prefs.show.holidays,
     national: prefs.show.national,
   };
-  const eventsOf = (d: CalendarDay) => dayEvents(d, filters);
+  // No Monday or Thursday fast is named on a day that may be Eid.
+  const eventsWith = (d: CalendarDay, f: EventFilters) =>
+    dayEvents(d, moon.noFast(d.ymd) ? { ...f, monThu: false } : f);
+  const eventsOf = (d: CalendarDay) => eventsWith(d, filters);
 
   const todayDay = day(today);
   const todayEvents = eventsOf(todayDay);
@@ -210,6 +218,7 @@ export default function IslamicCalendar() {
   const islamicDay = getIslamicDay();
   const nowDay = day(islamicDay);
   const afterMaghrib = islamicDay > today;
+  const nowOpen = moon.openOf(islamicDay);
   const tomorrow = day(addDays(today, 1));
   const coming = next30[0];
   const heroSource =
@@ -229,7 +238,9 @@ export default function IslamicCalendar() {
   // The arch's "Next month": when the next Hijri month begins (its first
   // daytime date; it starts at Maghrib the evening before), and whether that
   // is announced, expected (can move a day with the moon) or plain Umm al-Qura.
-  const nextMonth = day(stepMonth(islamicDay, 'hijri', 1, day));
+  // On a possible 30th that is still Shawwāl, whatever the forecast calls today.
+  const monthNow = nowOpen === 'thirtieth' ? addDays(islamicDay, -1) : islamicDay;
+  const nextMonth = day(stepMonth(monthNow, 'hijri', 1, day));
   const nextMonthStatus: 'announced' | 'expected' | 'uq' = records.some(
     (r) =>
       r.country === country &&
@@ -303,10 +314,10 @@ export default function IslamicCalendar() {
   const dayLabel = (d: CalendarDay, events: CalendarEvent[]) =>
     [
       gregLong(d.ymd),
-      prefs.layers.includes('hijri') ? hijriLabel(t, d.hijri, lang) : '',
+      prefs.layers.includes('hijri') ? hijriLabel(t, d.hijri, lang, moon.openOf(d.ymd)) : '',
       prefs.layers.includes('bn') ? bengaliLabel(d) : '',
       prefs.weekend.includes(d.weekday) ? t('calendar.kind.weekend') : '',
-      ...events.map((e) => eventName(e, t, lang)),
+      ...events.map((e) => eventTitle(e, d.ymd, moon, t, lang)),
     ]
       .filter(Boolean)
       .join(', ');
@@ -341,10 +352,10 @@ export default function IslamicCalendar() {
         <div className="max-w-2xl mx-auto space-y-4 pb-10">
           <LibraryHero
             Icon={CalendarDaysIcon}
-            title={hijriOn ? hijriLabel(t, nowDay.hijri, lang) : gregLong(today)}
+            title={hijriOn ? hijriLabel(t, nowDay.hijri, lang, nowOpen) : gregLong(today)}
             subtitle={hijriOn ? gregLong(today) : ''}
           >
-            {hijriOn && (
+            {hijriOn && nowOpen !== 'thirtieth' && (
               <p lang="ar" dir="rtl" className="text-white/75 text-lg" style={ARABIC_STYLE}>
                 {HIJRI_MONTHS_AR[nowDay.hijri.month - 1]}
               </p>
@@ -391,7 +402,7 @@ export default function IslamicCalendar() {
                   </Fact>
                   {afterMaghrib ? (
                     <Fact label={t('calendar.changedLabel')} testId="calendar-change">
-                      {num(nowDay.hijri.day, lang)} {hijriMonthName(t, nowDay.hijri.month)}
+                      {hijriDayMonth(t, nowDay.hijri, lang, nowOpen)}
                       <span className="block text-xs font-medium text-white/70">
                         {maghrib
                           ? t('calendar.changedAt', { time: maghrib })
@@ -400,7 +411,7 @@ export default function IslamicCalendar() {
                     </Fact>
                   ) : (
                     <Fact label={t('calendar.changesLabel')} testId="calendar-change">
-                      {num(tomorrow.hijri.day, lang)} {hijriMonthName(t, tomorrow.hijri.month)}
+                      {hijriDayMonth(t, tomorrow.hijri, lang, moon.openOf(tomorrow.ymd))}
                       <span className="block text-xs font-medium text-white/70">
                         {maghrib
                           ? t('calendar.changesAt', { time: maghrib })
@@ -418,7 +429,7 @@ export default function IslamicCalendar() {
                     >
                       {t(`calendar.kind.${coming.event.type}`)}
                     </span>
-                    {eventName(coming.event, t, lang)}
+                    {eventTitle(coming.event, coming.day.ymd, moon, t, lang)}
                     <span className="block text-xs font-medium text-white/70">
                       {gregShort(coming.day.ymd)} ·{' '}
                       {t('calendar.inDays', {
@@ -433,6 +444,15 @@ export default function IslamicCalendar() {
               </Fact>
             </div>
           </LibraryHero>
+
+          {hijriOn && nowOpen && (
+            <p
+              className={`${CARD} px-4 py-3 text-sm font-semibold text-white leading-snug`}
+              data-testid="calendar-open-day"
+            >
+              {openNote(t, nowOpen)}
+            </p>
+          )}
 
           {todayEvents.length > 0 && (
             <button
@@ -450,8 +470,8 @@ export default function IslamicCalendar() {
                 {todayEvents
                   .map((e) =>
                     e.type === 'islamic'
-                      ? eventName(e, t, lang)
-                      : `${t(`calendar.kind.${e.type}`)}: ${eventName(e, t, lang)}`
+                      ? eventTitle(e, today, moon, t, lang)
+                      : `${t(`calendar.kind.${e.type}`)}: ${eventTitle(e, today, moon, t, lang)}`
                   )
                   .join(' · ')}
               </span>
@@ -516,6 +536,7 @@ export default function IslamicCalendar() {
             today={today}
             selected={selected}
             eventsOf={eventsOf}
+            moon={moon}
             dayLabel={dayLabel}
             title={monthTitle(grid, days[0]!, t, lang)}
             subtitles={others.map((k) => ({ kind: k, text: monthSpan(k, days, t, lang) }))}
@@ -546,6 +567,7 @@ export default function IslamicCalendar() {
             layers={prefs.layers}
             events={eventsOf(day(selected))}
             country={countryLabel}
+            moon={moon}
           />
 
           {emptyKey && (
@@ -560,6 +582,7 @@ export default function IslamicCalendar() {
                 today={today}
                 onPick={pick}
                 testId="calendar-this-month"
+                moon={moon}
               />
               {laterGroups.length > 0 && (
                 <EventList
@@ -571,6 +594,7 @@ export default function IslamicCalendar() {
                   today={today}
                   onPick={pick}
                   testId="calendar-next-months"
+                  moon={moon}
                 />
               )}
             </>
@@ -620,7 +644,8 @@ export default function IslamicCalendar() {
                 anchors={printMonths(printJob.at, printJob, day, downloadWindow(today, f.holidays))}
                 options={printJob}
                 day={day}
-                eventsOf={(d) => dayEvents(d, f)}
+                eventsOf={(d) => eventsWith(d, f)}
+                moon={moon}
                 weekStart={prefs.weekStart}
                 today={today}
                 countryLabel={countryLabel}
@@ -659,34 +684,3 @@ const KIND_TEXT: Record<CalendarEvent['type'], string> = {
 
 const dayDiff = (from: string, to: string) =>
   Math.round((Date.parse(`${to}T12:00:00Z`) - Date.parse(`${from}T12:00:00Z`)) / 86_400_000);
-
-function Fact({
-  label,
-  children,
-  wide,
-  testId,
-}: {
-  label: string;
-  children: ReactNode;
-  wide?: boolean;
-  testId?: string;
-}) {
-  return (
-    <div
-      className={`rounded-control border border-brand-border bg-brand-deep/70 px-3 py-2 ${wide ? 'col-span-2' : ''}`}
-      data-testid={testId}
-    >
-      <p className="text-[10px] font-bold uppercase tracking-wider text-white/60">{label}</p>
-      <div className="text-sm font-bold text-white leading-snug mt-0.5">{children}</div>
-    </div>
-  );
-}
-
-function LegendItem({ type, label }: { type: CalendarEvent['type']; label: string }) {
-  return (
-    <span className="inline-flex items-center gap-1.5">
-      <span aria-hidden="true" className={`w-2 h-2 ${EVENT_DOT[type]}`} />
-      {label}
-    </span>
-  );
-}

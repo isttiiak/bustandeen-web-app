@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import * as cronService from '../services/cron.service.js';
 import { runAdminMorning } from '../services/adminMorning.service.js';
+import { runMoonReminder } from '../services/moonReminder.service.js';
 import { sendWaitingCampaigns } from '../services/updateEmail.service.js';
 import { syncQuranTexts } from '../services/quranSync.service.js';
 
@@ -51,6 +52,25 @@ export const adminMorningHandler = async (
     next(err);
   }
 };
+
+const moonReminderHandler =
+  (slot: 'evening' | 'night') =>
+  async (_req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const result = await runMoonReminder(slot);
+      await cronService.recordCronRun(`moon-${slot}`, result);
+      res.status(result.ok ? 200 : 502).json({ ok: result.ok, detail: result.detail });
+    } catch (err) {
+      await cronService.recordCronRun(`moon-${slot}`, { ok: false, detail: 'It stopped halfway' });
+      next(err);
+    }
+  };
+
+/** GET /api/cron/moon-evening and /moon-night (Vercel Cron, daily at 19:00 and
+ *  21:00 in Bangladesh; Vercel calls at any minute within the hour). They email
+ *  only around the 29th of a Hijri month. 502 when an email could not be sent. */
+export const moonEveningHandler = moonReminderHandler('evening');
+export const moonNightHandler = moonReminderHandler('night');
 
 /** GET /api/cron/update-emails (Vercel Cron, daily at 10:00 in Bangladesh):
  *  finishes update emails whose sending stopped. Daily is the most the Hobby

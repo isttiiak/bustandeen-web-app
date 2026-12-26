@@ -31,6 +31,7 @@ import {
   onboardingMode,
 } from '../../utils/onboarding.js';
 import { excusedShownAs } from '../../hooks/useDiscreet.js';
+import { useHijriInputsVersion } from '../MoonSightingSync.js';
 
 /** Home's queries, its minute clock and everything derived from them. */
 export function useHomeData() {
@@ -144,12 +145,10 @@ export function useHomeData() {
   // must not keep the old day (audit M16).
   const islamicDay = getIslamicDay(prayerNow);
   const fastToday = fastDate(prayerNow);
-  // (each reads its day itself; the day here is what makes it read again)
-  const todaySpecialDays = useMemo(() => (islamicDay ? getTodaySpecialDays() : []), [islamicDay]);
-  const sadaqahVirtueDay = useMemo(
-    () => (islamicDay && fastToday ? getTodaySadaqahVirtueDay() : null),
-    [islamicDay, fastToday]
-  );
+  // (each reads its day and the moon records itself, on every draw: a new record changes them while Home stays open)
+  const moon = useHijriInputsVersion();
+  const todaySpecialDays = islamicDay ? getTodaySpecialDays() : [];
+  const sadaqahVirtueDay = islamicDay && fastToday ? getTodaySadaqahVirtueDay() : null;
 
   const prayerWidgetData = useMemo(() => {
     const stored = localStorage.getItem('bustandeen_location');
@@ -181,8 +180,8 @@ export function useHomeData() {
   const cycleActive = useCycleActive();
   const { data: cycleSummary } = useCycleSummary();
   // The whole ummah counts down to Ramadan — a small pill on the fasting card
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- recalculated when the date changes: getRamadanWindow reads it itself
-  const ramadan = useMemo(() => getRamadanWindow(), [fastToday]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- recalculated when the date or the moon records change: getRamadanWindow reads both itself
+  const ramadan = useMemo(() => getRamadanWindow(), [fastToday, moon]);
   // Friday specials — reuse the same minute tick that drives the prayer widget
   const isFridayToday = isFriday();
   const fridayHour = useMemo(
@@ -197,13 +196,9 @@ export function useHomeData() {
   const homeAdhkar = useUiStore((s) => s.homeAdhkar);
   const homeLayout =
     homeSpecialLayout === 'pills' && !prayerWidgetData ? 'strip' : homeSpecialLayout;
-  const highlights = useMemo(
-    () =>
-      orderHighlights(
-        todaySpecialDays.map((d) => d.id),
-        fridayHour
-      ),
-    [todaySpecialDays, fridayHour]
+  const highlights = orderHighlights(
+    todaySpecialDays.map((d) => d.id),
+    fridayHour
   );
   const archPills = homeLayout === 'pills' && highlights.length > 0;
   // Days already shown up top (strip rows or arch chips) are not repeated in
