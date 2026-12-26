@@ -24,7 +24,7 @@ export type NaflType = (typeof NAFL_TYPE_IDS)[number];
 /** How a traveller joined this prayer with its pair (Ẓuhr+ʿAṣr or
  * Maghrib+ʿIshā): taqdīm = both in the earlier prayer's time, ta'khīr = both
  * in the later one's. See frontend utils/musafir.ts for the evidence. */
-export const JAM_KINDS = ['taqdim', 'takhir'] as const;
+const JAM_KINDS = ['taqdim', 'takhir'] as const;
 export type JamKind = (typeof JAM_KINDS)[number];
 
 export const PRAYER_IDS = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'] as const;
