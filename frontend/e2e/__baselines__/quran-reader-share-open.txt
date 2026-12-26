@@ -119,7 +119,7 @@
             "1"
            <span class="text-white/50">
             "/"
-         <p class="leading-[2.1] text-reader-text" dir="rtl" lang="ar" style="font-size: 30px; font-family: Tahoma, "Segoe UI", "Noto Naskh Arabic", system-ui, sans-serif">
+         <p class="leading-[2.1] text-reader-text" dir="rtl" lang="ar" style="font-size: 30px; font-family: "Bustandeen Naskh", Tahoma, "Segoe UI", "Noto Naskh Arabic", serif">
           <span class="transition-colors duration-150 rounded px-0.5 cursor-default hover:bg-shade/15">
            "بِسْمِ"
           <span class="transition-colors duration-150 rounded px-0.5 cursor-default hover:bg-shade/15">
@@ -234,7 +234,7 @@
        <span style="color: rgb(16, 185, 129); background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 999px; padding: 6px 18px; font-size: 22px; font-weight: 800; line-height: 1.2">
         "1:1"
       <div style="position: relative; flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px; padding: 24px 0px; text-align: center; min-height: 0px; overflow: hidden">
-       <p dir="rtl" lang="ar" style="font-family: Tahoma, "Segoe UI", "Noto Naskh Arabic", system-ui, sans-serif; font-size: 52px; line-height: 1.9; color: rgb(241, 245, 249); margin: 0px">
+       <p dir="rtl" lang="ar" style="font-family: "Bustandeen Naskh", Tahoma, "Segoe UI", "Noto Naskh Arabic", serif; font-size: 52px; line-height: 1.9; color: rgb(241, 245, 249); margin: 0px">
         "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
        <div style="display: flex; flex-direction: column; gap: 14px; max-width: 860px">
         <p style="margin: 0px; display: -webkit-box; -webkit-line-clamp: 40; -webkit-box-orient: vertical; overflow: hidden; color: rgba(241, 245, 249, 0.8); font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 26px; line-height: 1.65">

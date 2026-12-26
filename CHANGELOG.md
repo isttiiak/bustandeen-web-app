@@ -2,6 +2,18 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.231.0 - Corrected Arabic fonts for the Quran reader, and Sources & checks - 2026-12-27
+
+### Fixed
+
+- **The reader drew a small meem that a printed mushaf does not have**, 6,643 times. Tanzil writes the sequential tanwin as a tanwin plus a small meem, and ordinary fonts draw both. `scripts/build-quran-fonts.py` makes corrected copies of Noto Naskh Arabic and Scheherazade New: the pair becomes the font's own sequential tanwin, and iqlab (339) one stroke plus the meem. It checks every ayah. The Quran text is not changed.
+- **References page**: the "Weak" filter missed 6 entries that the audit had also corrected, and no card said that 18 are still being checked. In Bangla its title in the top bar was in English.
+
+### Changed
+
+- **Arabic font setting**: Clean ('Bustandeen Naskh', 37 KB, default; it was the device's Tahoma) and Traditional ('Bustandeen Quran', 70 KB). The Uthmani choice (Amiri) is removed; a saved or synced `uthmani` shows as Traditional. The server still accepts it, because the phone app has it.
+- The Reference map is called **Sources & checks**, still at `/references`. Its cards: total, match the source, still being checked, checked by a person.
+
 ## v5.230.0 - Noto Sans Bengali, and a choice of Bangla font - 2026-12-27
 
 ### Fixed

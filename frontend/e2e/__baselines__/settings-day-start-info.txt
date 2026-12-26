@@ -929,7 +929,7 @@
        <span aria-hidden="true" class="text-white/60">
         "•"
        <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" data-discover="true" href="/references">
-        "References"
+        "Sources & checks"
        <span aria-hidden="true" class="text-white/60">
         "•"
        <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" data-discover="true" href="/privacy">
