@@ -82,11 +82,13 @@ export async function create(
       `The start date must be within ${MAX_RECORD_SHIFT} days of Umm al-Qura's 1st of that month.`
     );
   }
+  // $eq: these come from the request, so they can only ever be values.
+  const country = { $eq: input.country };
   const same = await MoonSighting.findOne({
     active: true,
-    country: input.country,
-    hijriYear: input.hijriYear,
-    hijriMonth: input.hijriMonth,
+    country,
+    hijriYear: { $eq: input.hijriYear },
+    hijriMonth: { $eq: input.hijriMonth },
   }).lean();
   if (same && !replaces) {
     throw new MoonSightingError(
@@ -99,7 +101,7 @@ export async function create(
   const next = nextHijriMonth(input.hijriYear, input.hijriMonth);
   const neighbours = await MoonSighting.find({
     active: true,
-    country: input.country,
+    country,
     $or: [
       { hijriYear: prev.year, hijriMonth: prev.month },
       { hijriYear: next.year, hijriMonth: next.month },
