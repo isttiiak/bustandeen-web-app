@@ -11,15 +11,19 @@ import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { translateReference } from '../../utils/localeReference.js';
 import { MEDALLION, formatGregorian, type Icon } from './ramadanShared.js';
 import { type RamadanWindow } from '../../utils/ramadan.js';
+import { openNote } from '../../utils/openDayText.js';
 
 export default function RamadanCountdown({
   window_,
   tabs,
   yearLabel,
+  maybeEid = false,
 }: {
   window_: RamadanWindow;
   tabs: ReactNode;
   yearLabel: string;
+  /** The day after a possible 30th: it may be Eid. */
+  maybeEid?: boolean;
 }) {
   const { t, i18n } = useTranslation();
   const startStr = window_.days[0]?.date;
@@ -63,6 +67,15 @@ export default function RamadanCountdown({
       <h1 className="sr-only">{t('ramadan.title')}</h1>
       <div className="max-w-2xl mx-auto px-4 pt-3">{tabs}</div>
       <div className="max-w-2xl mx-auto px-4 pt-4 pb-16 space-y-5">
+        {maybeEid && (
+          <p
+            className={`${CARD} p-4 flex items-start gap-3 text-sm font-semibold text-white leading-snug`}
+            data-testid="ramadan-maybe-eid"
+          >
+            <CrescentIcon className="w-5 h-5 shrink-0 text-brand-gold" aria-hidden="true" />
+            {openNote(t, 'maybeEid')}
+          </p>
+        )}
         {/* The screen's one arch: the countdown */}
         <motion.section
           initial={{ opacity: 0, y: 10 }}

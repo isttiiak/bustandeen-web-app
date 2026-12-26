@@ -4,7 +4,7 @@ import { qfGet, QfUnavailableError } from '../services/quranFoundation.client.js
 
 /**
  * READ-ONLY, no database: may our Quran Foundation account sync the pages of the muṣḥaf, and does
- * the copy pass our checks? (v5.233.0)
+ * the copy pass our checks? (v5.234.0)
  *
  *   npm run check:mushaf-sync
  *

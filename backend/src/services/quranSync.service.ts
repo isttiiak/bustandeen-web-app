@@ -32,10 +32,10 @@ interface Text {
 const text = (group: TextGroup, id: number): Text => ({ key: `${group}:${id}`, group, id });
 
 const TEXTS: readonly Text[] = [
-  text('mushafs', MUSHAF_ID),
   ...listTafsirEditions().map(({ id }) => text('tafsirs', id)),
   text('word_by_word_transliterations', 60),
   ...TRANSLATION_IDS.map((id) => text('translations', id)),
+  text('mushafs', MUSHAF_ID),
 ];
 
 /** A full tafsir is up to about 25 MB. */
@@ -201,8 +201,9 @@ function reasonOf(err: unknown): string {
 }
 
 /**
- * One run over all texts, the one that has waited longest first. A text that fails keeps its last
- * copy and does not stop the others. `ok` is false when a text is missing or has not been synced
+ * One run over all texts, the one that has waited longest first. The muṣḥaf is always last: were it
+ * to fail every night, it would else go first and take the time of the texts. A text that fails
+ * keeps its last copy and does not stop the others. `ok` is false when a text is missing or has not been synced
  * for more than a day; the admin is then told (opsAlert.service.ts).
  */
 export async function syncQuranTexts(): Promise<CronResult> {
@@ -212,7 +213,10 @@ export async function syncQuranTexts(): Promise<CronResult> {
     return new Map(states.map((s) => [s._id, s.syncedAt?.getTime() ?? 0]));
   };
   const before = await synced();
-  const order = [...TEXTS].sort((a, b) => (before.get(a.key) ?? 0) - (before.get(b.key) ?? 0));
+  const isMushaf = ({ group }: Text): number => Number(group === 'mushafs');
+  const order = [...TEXTS].sort(
+    (a, b) => isMushaf(a) - isMushaf(b) || (before.get(a.key) ?? 0) - (before.get(b.key) ?? 0)
+  );
 
   const notes: string[] = [];
   let changed = 0;

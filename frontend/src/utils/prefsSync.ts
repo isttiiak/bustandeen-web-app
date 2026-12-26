@@ -12,6 +12,7 @@
 import api from '../lib/api.js';
 import { useUiStore } from '../store/useUiStore.js';
 import i18n from '../i18n.js';
+import { applyBanglaFont, BANGLA_FONT_KEY } from './banglaFont.js';
 import { applyTheme, THEME_MODE_EVENT, THEME_MODE_KEY } from './theme.js';
 
 const SYNCED_KEYS: readonly string[] = [
@@ -78,6 +79,7 @@ const SYNCED_KEYS: readonly string[] = [
   'bustandeen_calendar_weekend',
   'bustandeen_calendar_show',
   'bustandeen_theme_mode',
+  'bustandeen_bangla_font',
 ];
 
 const SYNCED = new Set(SYNCED_KEYS);
@@ -209,6 +211,7 @@ export async function syncPrefsNow(): Promise<boolean> {
         changed = true;
         if (key === 'bustandeen_lang') langChanged = true;
         if (key === THEME_MODE_KEY) themeChanged = true;
+        if (key === BANGLA_FONT_KEY) applyBanglaFont();
       }
       ts[key] = remote.t;
     } else if (local !== null && (!remote || localT > remote.t)) {

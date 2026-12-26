@@ -12,7 +12,8 @@ export const listPublicHandler = async (
 ): Promise<void> => {
   try {
     const records = await moonSightingService.listActive();
-    res.set('Cache-Control', 'public, max-age=900, stale-while-revalidate=3600');
+    // Under 5 minutes: how often an open page asks while Eid is awaited.
+    res.set('Cache-Control', 'public, max-age=240');
     res.json({ ok: true, records });
   } catch (err) {
     next(err);
@@ -38,9 +39,12 @@ export const createHandler = async (
   next: NextFunction
 ): Promise<void> => {
   try {
-    const body = req.body as moonSightingService.NewMoonSighting;
-    const record = await moonSightingService.create(body, req.admin!.email);
-    await audit(req, 'moonSighting.create', 'MoonSighting', String(record._id), {
+    const { replaces, ...body } = req.body as moonSightingService.NewMoonSighting & {
+      replaces?: string;
+    };
+    const record = await moonSightingService.create(body, req.admin!.email, replaces);
+    const action = replaces ? 'moonSighting.replace' : 'moonSighting.create';
+    await audit(req, action, 'MoonSighting', String(record._id), {
       country: record.country,
       hijriYear: record.hijriYear,
       hijriMonth: record.hijriMonth,

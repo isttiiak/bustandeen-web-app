@@ -11,6 +11,8 @@ router.use(requireCronSecret);
 router.get('/rebuild', cronController.rebuildHandler);
 router.get('/email-check', cronController.emailCheckHandler);
 router.get('/admin-morning', cronController.adminMorningHandler);
+router.get('/moon-evening', cronController.moonEveningHandler);
+router.get('/moon-night', cronController.moonNightHandler);
 router.get('/update-emails', cronController.updateEmailsHandler);
 router.get('/quran-texts', cronController.quranTextsHandler);
 

@@ -301,7 +301,7 @@
       ],
       "codeNotes": 0,
       "files": [
-        "frontend/src/pages/FastingTracker.tsx",
+        "frontend/src/components/fasting/FastingRamadanDay.tsx",
         "frontend/src/utils/musafir.ts"
       ]
     },

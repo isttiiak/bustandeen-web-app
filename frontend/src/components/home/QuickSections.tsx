@@ -24,6 +24,8 @@ import { counterHref, getQuickZikr, type QuickZikr } from '../../utils/zikrQuick
 import { zikrDisplayName } from '../../utils/zikrLibrary.js';
 import { getDayRuling, VOLUNTARY_BY_ID } from '../../utils/fastingRules.js';
 import { quickFastPlan } from '../../utils/fastingQuick.js';
+import { openNote } from '../../utils/openDayText.js';
+import { useHijriInputsVersion } from '../MoonSightingSync.js';
 import { ymdNoon, fastDate } from '@bustandeen/core';
 import { celebrateSmall } from '../../utils/celebrate.js';
 import ZikrLogCountsModal from '../zikr/ZikrLogCountsModal.js';
@@ -281,7 +283,8 @@ export function FastingQuickCard({ excused }: { excused: boolean }) {
   const { data: summary } = useFastingSummary();
   const upsert = useUpsertFastingLog();
   const clear = useClearFastingLog();
-  const ruling = useMemo(() => getDayRuling(ymdNoon(date)), [date]);
+  useHijriInputsVersion(); // a new moon record changes the ruling while Home stays open
+  const ruling = getDayRuling(ymdNoon(date));
   const plan = quickFastPlan(ruling);
   const fasting = log?.status === 'intended' || log?.status === 'completed';
   const broke = log?.status === 'broken';
@@ -336,7 +339,19 @@ export function FastingQuickCard({ excused }: { excused: boolean }) {
             })
       }
     >
-      {excused ? null : plan.kind === 'haram' ? (
+      {excused ? null : plan.kind === 'open' ? (
+        <div className="mt-2.5" data-testid="home-fasting-open-day">
+          <p className="text-sm text-white font-semibold leading-snug">{openNote(t, plan.open)}</p>
+          {plan.open === 'thirtieth' && (
+            <Link
+              to="/ramadan"
+              className={`${BTN_SECONDARY} mt-3 w-full min-h-[44px] py-2 flex items-center justify-center`}
+            >
+              {t('home.quick.openRamadan', 'Open the Ramadan tracker')}
+            </Link>
+          )}
+        </div>
+      ) : plan.kind === 'haram' ? (
         <p className="mt-2.5 text-xs text-red-300 leading-snug">{plan.title}</p>
       ) : plan.kind === 'ramadan' ? (
         <Link

@@ -25,6 +25,7 @@ import { useAuthStore } from '../store/useAuthStore.js';
 import { useFastingHistory, useTarawihNights } from '../hooks/useFasting.js';
 import { useCycleSummary } from '../hooks/useCycle.js';
 import { getRamadanWindow } from '../utils/ramadan.js';
+import { useHijriInputsVersion } from '../components/MoonSightingSync.js';
 import { fastDate } from '@bustandeen/core';
 import { useDiscreet } from '../hooks/useDiscreet.js';
 
@@ -92,8 +93,9 @@ export default function RamadanAnalytics() {
   const { t, i18n } = useTranslation();
   const user = useAuthStore((s) => s.user);
   const today = fastDate();
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- recalculated when the date changes: getRamadanWindow reads it itself
-  const window_ = useMemo(() => getRamadanWindow(), [today]);
+  const moon = useHijriInputsVersion();
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- recalculated when the date or the moon records change: getRamadanWindow reads both itself
+  const window_ = useMemo(() => getRamadanWindow(), [today, moon]);
   const { data: history } = useFastingHistory(400, true);
   const { data: tarawihNights } = useTarawihNights();
   const { data: cycleSummary } = useCycleSummary();
@@ -116,7 +118,11 @@ export default function RamadanAnalytics() {
       return false;
     };
 
-    const days = window_.days.map((d) => {
+    // A 30th that may be Eid is no required day: it counts only once something is logged on it.
+    const counted = window_.days.filter(
+      (d) => d.date !== window_.possible30 || byDate.has(d.date) || nights.has(d.date)
+    );
+    const days = counted.map((d) => {
       const log = byDate.get(d.date);
       const excused = isExcused(d.date) && d.date <= today;
       return {

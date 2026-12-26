@@ -35,8 +35,7 @@ export function useReaderTafsir({
     lineHeight: tafsirIsBn ? 2.15 : 1.95,
     ...(tafsirIsBn
       ? {
-          fontFamily:
-            "'Noto Sans Bengali', 'Hind Siliguri', 'Bangla Sangam MN', 'Vrinda', sans-serif",
+          fontFamily: "var(--font-bangla), 'Bangla Sangam MN', 'Vrinda', sans-serif",
         }
       : {}),
   } as const;

@@ -12,7 +12,7 @@
 // attributed to him as scholarly teaching, never implied to be a ḥadīth
 // with its own authenticity grade.
 
-import { getTodaySpecialDays } from './islamicCalendar.js';
+import { getHijriToday, getTodaySpecialDays } from './islamicCalendar.js';
 import { getRamadanWindow } from './ramadan.js';
 
 interface SadaqahVirtueReference {
@@ -103,7 +103,8 @@ export function getTodaySadaqahVirtueDay(): SadaqahVirtueDay | null {
   if (specialIds.has('laylat_qadr')) return findDay('laylat_qadr');
   if (specialIds.has('arafah')) return findDay('arafah');
   if (specialIds.has('dhul_hijjah_first10')) return findDay('dhul_hijjah_first10');
-  if (getRamadanWindow().active) return findDay('ramadan');
+  // Not on a day (or its eve) that may be Eid.
+  if (getRamadanWindow().active && !getHijriToday()?.open) return findDay('ramadan');
   if (specialIds.has('friday')) return findDay('friday');
 
   return null;

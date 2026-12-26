@@ -329,6 +329,49 @@ describe('the runs after it', () => {
     expect(calls.sync[0].key).toBe('tafsirs:169');
   });
 
+  test('a muṣḥaf that fails every night always goes last, and the texts stay up to date', async () => {
+    onSync[MUSHAF] = page(['ROW_UPDATE']);
+    onCopy[MUSHAF] = () => {
+      now += 200_000; // it also takes all the time there is
+      return json({}, 500);
+    };
+    for (let night = 1; night <= 8; night += 1) {
+      const res = await nextRun();
+      expect(calls.sync).toHaveLength(ALL.length);
+      expect(calls.sync.at(-1).key).toBe(MUSHAF);
+      expect(res.body.detail).toBe(
+        `11 of 12 texts up to date, 0 changed; ${MUSHAF}: full copy: HTTP 500`
+      );
+      expect(res.status).toBe(night === 1 ? 200 : 502);
+    }
+    const states = await SyncedText.find({ _id: { $ne: MUSHAF } }).lean();
+    expect(states).toHaveLength(11);
+    for (const { syncedAt } of states) expect(now - syncedAt.getTime()).toBeLessThan(HOUR);
+    expect(await surahsStored(MUSHAF)).toBe(605);
+  });
+
+  test('the first night with the muṣḥaf, and it is refused: the 11 texts are not touched', async () => {
+    await Promise.all([
+      SyncedText.deleteOne({ _id: MUSHAF }),
+      SyncedTextSurah.deleteMany({ _id: /^mushafs/ }),
+    ]);
+    const versions = () =>
+      SyncedText.find({ _id: { $ne: MUSHAF } })
+        .select('version')
+        .sort('_id')
+        .lean();
+    const before = await versions();
+    onSync[MUSHAF] = page(['RESOURCE_CREATE']);
+    onCopy[MUSHAF] = () => json(copyOf(MUSHAF, []));
+    const res = await nextRun();
+    expect(res.status).toBe(502); // the admin is told at once
+    expect(res.body.detail).toBe(
+      `11 of 12 texts up to date, 0 changed; ${MUSHAF}: copy refused, 0 words on the pages, not 83665`
+    );
+    expect(await versions()).toEqual(before);
+    for (const key of ALL.filter((k) => k !== MUSHAF)) expect(await surahsStored(key)).toBe(114);
+  });
+
   test('two runs at once: the second leaves a text alone while the first has it', async () => {
     await SyncedText.updateOne(
       { _id: 'tafsirs:169' },

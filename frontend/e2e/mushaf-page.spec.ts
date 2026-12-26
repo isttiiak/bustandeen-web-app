@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 
-// The Page view as pages of the muṣḥaf (v5.233.0). Quran Foundation's pages and fonts may not be
+// The Page view as pages of the muṣḥaf (v5.234.0). Quran Foundation's pages and fonts may not be
 // in this repository: the codes here are made up, and one of the site's own fonts stands in.
 
 const assets = join(import.meta.dirname, '../dist/assets');

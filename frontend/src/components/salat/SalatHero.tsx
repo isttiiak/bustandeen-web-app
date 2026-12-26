@@ -5,7 +5,7 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
 import { FlowerIcon, LeafIcon, PrayerGlyph } from '../icons/IslamicIcons.js';
-import { getHijriDate, formatHijriDate } from '../../utils/islamicCalendar.js';
+import { getHijriOfDay, formatHijriDate } from '../../utils/islamicCalendar.js';
 import { formatLocaleDate, formatLocaleNumber } from '../../utils/localeDate.js';
 import { translateSalatName } from '@bustandeen/core';
 import type { PrayerStatus } from '../../hooks/useSalatLog.js';
@@ -43,7 +43,7 @@ export default function SalatHero({
 }: SalatHeroProps) {
   const { t } = useTranslation();
   const day = new Date(selectedDate + 'T12:00:00');
-  const hijri = getHijriDate(day);
+  const hijri = getHijriOfDay(selectedDate);
   const statusLabel = (s: PrayerStatus | 'excused') =>
     s === 'excused'
       ? t('salatTracker.excusedPrayer', 'Excused')

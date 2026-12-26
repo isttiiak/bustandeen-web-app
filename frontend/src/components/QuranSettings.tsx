@@ -292,26 +292,26 @@ export default function QuranSettings({ open, onClose }: { open: boolean; onClos
                 onChange={(next) => updateProfile.mutate({ translations: next })}
               />
 
-              {/* ── Arabic font — the "clean" default is the easiest to read ── */}
+              {/* ── Arabic font (utils/quranPrefs.ts) ── */}
               <div className="rounded-card border border-brand-border bg-brand-surface/50 shadow-elev-1 p-4 space-y-2">
                 <p className="text-white/80 text-xs font-bold">
                   {t('quranSettings.arabicFont', 'Arabic font')}
                 </p>
                 <select
-                  aria-label="Arabic font"
+                  aria-label={t('quranSettings.arabicFont', 'Arabic font')}
                   className="select select-sm w-full bg-shade/30 border-brand-border text-white rounded-control"
                   value={arabicFontId}
                   onChange={(e) => {
                     setArabicFontId(e.target.value);
                     setArabicFont(e.target.value);
                     updateProfile.mutate({
-                      arabicFont: e.target.value as 'clean' | 'naskh' | 'uthmani',
+                      arabicFont: e.target.value as 'clean' | 'naskh',
                     });
                   }}
                 >
                   {ARABIC_FONTS.map((f) => (
                     <option key={f.id} value={f.id}>
-                      {f.label}
+                      {t(`quranSettings.arabicFontName.${f.id}`, f.label)}
                     </option>
                   ))}
                 </select>

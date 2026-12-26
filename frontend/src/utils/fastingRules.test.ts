@@ -178,9 +178,10 @@ describe('getDayRuling: real calendar dates (Umm al-Qura, no override)', () => {
     expect(r.hijriLabel).toBeTruthy();
   });
 
-  it('the moon-sighting offset moves the ruling: with -1, 20 Mar 2026 is 30 Ramaḍān', () => {
+  it('the moon-sighting offset moves the ruling: with -1, 19 Mar 2026 is 29 Ramaḍān and 20 Mar is open', () => {
     localStorage.setItem('bustandeen_hijri_offset', '-1');
-    expect(getDayRuling(new Date('2026-03-20T12:00:00')).level).toBe('ramadan');
+    expect(getDayRuling(new Date('2026-03-19T12:00:00')).level).toBe('ramadan');
+    expect(getDayRuling(new Date('2026-03-20T12:00:00')).open).toBe('thirtieth');
     expect(getDayRuling(new Date('2026-03-21T12:00:00')).haram?.id).toBe('eid_fitr');
   });
 });
