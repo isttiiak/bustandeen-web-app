@@ -56,8 +56,12 @@ describe('Audit log filters (U8.6)', () => {
     if (mongo) await mongo.stop();
   });
 
-  const list = (query) =>
-    request(app).get('/api/admin/audit-log').query(query).set('X-Admin-Token', servant);
+  const list = ({ actor = '', ...query }) =>
+    request(app)
+      .get('/api/admin/audit-log')
+      .query(query)
+      .set('X-Admin-Token', servant)
+      .set('X-Admin-Search', encodeURIComponent(actor));
 
   test('only the Servant can read it', async () => {
     const res = await request(app).get('/api/admin/audit-log').set('X-Admin-Token', ansar);
@@ -85,5 +89,10 @@ describe('Audit log filters (U8.6)', () => {
     expect(res.body.total).toBe(2);
     const none = await list({ actor: 'ansar@audit.dev', area: 'zikr' });
     expect(none.body.total).toBe(0);
+  });
+
+  test('part of the address is enough, and it is never a pattern', async () => {
+    expect((await list({ actor: 'ansar' })).body.total).toBe(2);
+    expect((await list({ actor: '.*' })).body.total).toBe(0);
   });
 });

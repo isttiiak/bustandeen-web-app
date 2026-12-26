@@ -11,3 +11,8 @@ export function cameBackPercent(c: { cohort: number; returned: number }): number
   if (c.cohort <= 0) return null;
   return Math.round((c.returned / c.cohort) * 100);
 }
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+/** Whole days since the app was last opened, or since joining. */
+export const daysInactive = (lastActiveAt: string | null | undefined, createdAt: string): number =>
+  Math.max(0, Math.floor((Date.now() - new Date(lastActiveAt || createdAt).getTime()) / DAY_MS));

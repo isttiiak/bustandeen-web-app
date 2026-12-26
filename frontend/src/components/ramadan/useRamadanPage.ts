@@ -10,6 +10,7 @@ import {
 } from '../../hooks/useFasting.js';
 import { useCycleSummary } from '../../hooks/useCycle.js';
 import { useSalatLog } from '../../hooks/useSalatLog.js';
+import { useNaflDay } from '../../hooks/useNafl.js';
 import { useExcusedOn } from '../../hooks/useExcusedDays.js';
 import { useAnalytics } from '../../hooks/useAnalytics.js';
 import { useQuranSummary } from '../../hooks/useQuran.js';
@@ -187,6 +188,9 @@ export function useRamadanPage() {
   // Live numbers for the worship strip, pulled from the trackers the user
   // already fills in — nothing new to log, just nothing to go hunting for.
   const { data: salatLog } = useSalatLog(prayerDay);
+  // Nafl counts from Maghrib to Maghrib: tonight's belongs to tomorrow's fast.
+  const naflDay = night.date;
+  const { data: nafl } = useNaflDay(naflDay);
   const { data: zikrAnalytics } = useAnalytics(1);
   const { data: quranSummary } = useQuranSummary();
 
@@ -201,8 +205,8 @@ export function useRamadanPage() {
       return s === 'completed' || s === 'kaza';
     }).length;
 
-    const naflRakat = salatLog?.nafl?.completed ? (salatLog.nafl.rakat ?? 0) : 0;
-    const naflKinds = salatLog?.nafl?.types?.length ?? 0;
+    const naflRakat = nafl?.completed ? (nafl.rakat ?? 0) : 0;
+    const naflKinds = nafl?.types?.length ?? 0;
 
     const ayat = quranSummary?.todayAyat ?? 0;
     const goalAyat = quranSummary?.profile?.dailyGoalAyat ?? 0;
@@ -241,7 +245,7 @@ export function useRamadanPage() {
         hint: zikrGoal && zikrTotal >= zikrGoal ? t('ramadan.goalMet') : t('ramadan.tapToCount'),
       },
     };
-  }, [salatLog, salatExcused, discreet, prayerDay, zikrAnalytics, quranSummary, t]);
+  }, [salatLog, nafl, salatExcused, discreet, prayerDay, zikrAnalytics, quranSummary, t]);
 
   const logToday = (status: 'completed' | 'intended') => {
     if (!gate.canSave()) return;
@@ -280,6 +284,7 @@ export function useRamadanPage() {
     gate,
     today,
     prayerDay,
+    naflDay,
     window_,
     logsByDate,
     isExcused,

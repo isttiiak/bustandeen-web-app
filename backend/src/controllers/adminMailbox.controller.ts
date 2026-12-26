@@ -2,28 +2,14 @@ import { Request, Response, NextFunction } from 'express';
 import * as mailboxService from '../services/mailbox.service.js';
 import { getSyncStatus, syncMailbox } from '../services/mailboxSync.service.js';
 import { MailboxStatus } from '../models/MailboxMessage.js';
-import { logAdminAction } from '../services/adminAudit.service.js';
+import { audit } from '../utils/audit.js';
+import { handleServiceError } from '../utils/httpError.js';
 
 const paramString = (v: string | string[] | undefined): string =>
   (Array.isArray(v) ? v[0] : v) ?? '';
 
-const handleServiceError = (err: unknown, res: Response, next: NextFunction): void => {
-  const status = (err as { status?: number }).status;
-  if (status === 404 || status === 502) {
-    res.status(status).json({ ok: false, error: (err as Error).message });
-    return;
-  }
-  next(err);
-};
-
-const audit = (req: Request, action: string, id: string) =>
-  logAdminAction({
-    actorEmail: req.admin!.email,
-    actorRole: req.admin!.role,
-    action,
-    targetType: 'MailboxMessage',
-    targetId: id,
-  });
+const auditMailbox = (req: Request, action: string, id: string) =>
+  audit(req, action, 'MailboxMessage', id);
 
 export const listHandler = async (
   req: Request,
@@ -73,7 +59,7 @@ export const replyHandler = async (
       (req.body as { body: string }).body,
       req.admin!.email
     );
-    await audit(req, 'mailbox.reply', id);
+    await auditMailbox(req, 'mailbox.reply', id);
     res.json({ ok: true, message });
   } catch (err) {
     handleServiceError(err, res, next);
@@ -88,7 +74,7 @@ export const markRepliedExternalHandler = async (
   try {
     const id = paramString(req.params.id);
     const message = await mailboxService.markMailboxRepliedExternally(id, req.admin!.email);
-    await audit(req, 'mailbox.markRepliedExternal', id);
+    await auditMailbox(req, 'mailbox.markRepliedExternal', id);
     res.json({ ok: true, message });
   } catch (err) {
     handleServiceError(err, res, next);
@@ -103,7 +89,7 @@ export const archiveHandler = async (
   try {
     const id = paramString(req.params.id);
     const message = await mailboxService.archiveMailbox(id);
-    await audit(req, 'mailbox.archive', id);
+    await auditMailbox(req, 'mailbox.archive', id);
     res.json({ ok: true, message });
   } catch (err) {
     handleServiceError(err, res, next);
@@ -118,7 +104,7 @@ export const deleteHandler = async (
   try {
     const id = paramString(req.params.id);
     await mailboxService.deleteMailbox(id);
-    await audit(req, 'mailbox.delete', id);
+    await auditMailbox(req, 'mailbox.delete', id);
     res.json({ ok: true });
   } catch (err) {
     handleServiceError(err, res, next);

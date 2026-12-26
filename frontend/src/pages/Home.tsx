@@ -7,6 +7,7 @@ import {
   QuranQuickCard,
   ZikrQuickCard,
 } from '../components/home/QuickSections.js';
+import { HomeBirthdayCard } from '../components/home/HomeBirthdayCard.js';
 import { HomeCycleBanners } from '../components/home/HomeCycleBanners.js';
 import { HomeGoals } from '../components/home/HomeGoals.js';
 import { HomeLinks } from '../components/home/HomeLinks.js';
@@ -73,6 +74,7 @@ export default function Home() {
             fridayCountdown={fridayHour.countdown}
           />
         )}
+        <HomeBirthdayCard />
         {/* Every special-day card sits under the arch in every layout (the
             strip and the arch chips only shorten the days already named). */}
         <HomeSpecialBlock

@@ -9,6 +9,13 @@ import mongoose, { Document, Schema } from 'mongoose';
 type FeedbackKind = 'feedback' | 'contact';
 export type FeedbackStatus = 'open' | 'replied' | 'archived';
 
+/** An answer that was sent from the panel, as the person received it. */
+interface FeedbackReply {
+  body: string;
+  sentAt: Date;
+  sentBy: string;
+}
+
 export interface IFeedbackMessage extends Document {
   name: string;
   email: string;
@@ -17,7 +24,10 @@ export interface IFeedbackMessage extends Document {
   kind: FeedbackKind;
   userId: string | null;
   status: FeedbackStatus;
+  /** For the team only, never sent. */
   adminNote?: string | null;
+  /** Kept since v5.216.0; older answers are only in the mailbox. */
+  replies: FeedbackReply[];
   emailMessageId: string | null;
   repliedAt?: Date | null;
   repliedBy?: string | null;
@@ -38,6 +48,19 @@ const feedbackMessageSchema = new Schema<IFeedbackMessage>(
     userId: { type: String, default: null },
     status: { type: String, enum: ['open', 'replied', 'archived'], default: 'open', index: true },
     adminNote: { type: String, default: null, maxlength: 2000 },
+    replies: {
+      type: [
+        new Schema<FeedbackReply>(
+          {
+            body: { type: String, required: true },
+            sentAt: { type: Date, required: true },
+            sentBy: { type: String, required: true },
+          },
+          { _id: false }
+        ),
+      ],
+      default: [],
+    },
     emailMessageId: { type: String, default: null },
     repliedAt: { type: Date, default: null },
     repliedBy: { type: String, default: null },

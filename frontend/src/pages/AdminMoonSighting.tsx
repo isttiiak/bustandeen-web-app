@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { MoonIcon } from '@heroicons/react/24/outline';
 import AnimatedBackground from '../components/AnimatedBackground.js';
 import { BTN_PRIMARY, CARD } from '../components/bustanStyles.js';
-import { ADMIN_INPUT_SM, AdminHero, BTN_SMALL } from '../components/admin/adminParts.js';
+import { ADMIN_INPUT_SM, AdminTitle, BTN_SMALL } from '../components/admin/adminParts.js';
 import Seo from '../components/Seo.js';
 import {
   useAdminMoonSighting,
@@ -21,6 +21,8 @@ import {
   type HijriYmd,
   type MoonSightingRecord,
 } from '../utils/hijriOffset.js';
+import { askAdmin } from '../store/useAdminConfirmStore.js';
+import { QueryState } from '../components/admin/QueryState.js';
 
 const MONTHS = [
   'Muharram',
@@ -71,7 +73,8 @@ function errorMessage(err: unknown): string | null {
  */
 export default function AdminMoonSighting() {
   const { t } = useTranslation();
-  const { data: records, isLoading } = useAdminMoonSighting();
+  const recordsQuery = useAdminMoonSighting();
+  const records = recordsQuery.data;
   const create = useCreateMoonSighting();
   const deactivate = useDeactivateMoonSighting();
   const [form, setForm] = useState(() => {
@@ -85,7 +88,6 @@ export default function AdminMoonSighting() {
       sourceUrl: '',
     };
   });
-  const [confirmId, setConfirmId] = useState<string | null>(null);
 
   const shift = form.startDate ? recordShift(form) : null;
   const valid =
@@ -183,8 +185,8 @@ export default function AdminMoonSighting() {
         path="/admin/moon-sighting"
         index={false}
       />
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
-        <AdminHero
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+        <AdminTitle
           icon={MoonIcon}
           title={t('adminMoonSighting.pageTitle', 'Moon sighting')}
           subtitle={t(
@@ -329,76 +331,64 @@ export default function AdminMoonSighting() {
           <h2 className="font-display text-xl font-bold text-white">
             {t('adminMoonSighting.history', 'Records')}
           </h2>
-          {isLoading ? (
-            <p className="text-white/70 text-sm">Loading…</p>
-          ) : !records?.length ? (
-            <p className="text-white/70 text-sm">No records yet: every country uses Umm al-Qura.</p>
-          ) : (
-            records.map((r) => (
-              <div key={r._id} className={`${CARD} p-3 ${r.active ? '' : 'opacity-60'}`}>
-                <div className="flex flex-wrap items-center gap-2 text-sm text-white">
-                  <b>
-                    {countryName(r.country, 'en')} ({r.country})
-                  </b>
-                  <span>
-                    {MONTHS[r.hijriMonth - 1]} {r.hijriYear} began {r.startDate}
-                  </span>
-                  <span className="text-brand-gold">{shiftText(recordShift(r))}</span>
-                  {!r.active && <span className="text-xs text-white/70">(deactivated)</span>}
-                </div>
-                <p className="text-xs text-white/80 mt-1">{r.note}</p>
-                <p className="text-[11px] text-white/70 mt-1">
-                  Added by {r.createdBy}
-                  {r.deactivatedBy ? `, deactivated by ${r.deactivatedBy}` : ''}
-                  {r.sourceUrl && (
-                    <>
-                      {' · '}
-                      <a
-                        href={r.sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline text-brand-gold"
-                      >
-                        source
-                      </a>
-                    </>
-                  )}
-                </p>
-                {r.active &&
-                  (confirmId === r._id ? (
-                    <div className="flex gap-2 mt-2">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          deactivate.mutate(r._id, {
-                            onSuccess: (data) => setRebuild(data.rebuild ?? null),
-                            onSettled: () => setConfirmId(null),
-                          })
-                        }
-                        className={`${BTN_SMALL} min-h-[44px] text-red-300`}
-                      >
-                        Yes, deactivate
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setConfirmId(null)}
-                        className={`${BTN_SMALL} min-h-[44px]`}
-                      >
-                        Keep
-                      </button>
-                    </div>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setConfirmId(r._id)}
-                      className={`${BTN_SMALL} min-h-[44px] mt-2`}
-                    >
-                      Deactivate
-                    </button>
-                  ))}
+          <QueryState
+            query={recordsQuery}
+            what="the records"
+            empty={records?.length === 0 && 'No records yet: every country uses Umm al-Qura.'}
+          />
+          {records?.map((r) => (
+            <div key={r._id} className={`${CARD} p-3 ${r.active ? '' : 'opacity-60'}`}>
+              <div className="flex flex-wrap items-center gap-2 text-sm text-white">
+                <b>
+                  {countryName(r.country, 'en')} ({r.country})
+                </b>
+                <span>
+                  {MONTHS[r.hijriMonth - 1]} {r.hijriYear} began {r.startDate}
+                </span>
+                <span className="text-brand-gold">{shiftText(recordShift(r))}</span>
+                {!r.active && <span className="text-xs text-white/70">(deactivated)</span>}
               </div>
-            ))
-          )}
+              <p className="text-xs text-white/80 mt-1">{r.note}</p>
+              <p className="text-[11px] text-white/70 mt-1">
+                Added by {r.createdBy}
+                {r.deactivatedBy ? `, deactivated by ${r.deactivatedBy}` : ''}
+                {r.sourceUrl && (
+                  <>
+                    {' · '}
+                    <a
+                      href={r.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline text-brand-gold"
+                    >
+                      source
+                    </a>
+                  </>
+                )}
+              </p>
+              {r.active && (
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const yes = await askAdmin({
+                      title: 'Deactivate this record?',
+                      message: `The dates it set for ${r.country} no longer apply.`,
+                      confirmLabel: 'Deactivate',
+                      danger: true,
+                    });
+                    if (yes)
+                      deactivate.mutate(r._id, {
+                        onSuccess: (data) => setRebuild(data.rebuild ?? null),
+                      });
+                  }}
+                  disabled={deactivate.isPending}
+                  className={`${BTN_SMALL} min-h-[44px] mt-2`}
+                >
+                  Deactivate
+                </button>
+              )}
+            </div>
+          ))}
         </section>
       </div>
     </AnimatedBackground>

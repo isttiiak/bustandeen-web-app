@@ -1081,6 +1081,8 @@ export function getDemoResponse(
       ],
     };
   if (/\/api\/salat\/debt(\?|$)/.test(url)) return demoDebtNow();
+  if (url.includes('/api/salat/nafl/days'))
+    return { ok: true, days: [{ day: queryParam(url, 'from'), ...buildSalatLog().log.nafl }] };
   if (url.includes('/api/salat')) return buildSalatLog();
   if (url.includes('/api/fasting/summary')) return buildFastingSummary();
   if (url.includes('/api/fasting')) {
@@ -1127,9 +1129,10 @@ export function getDemoResponse(
       lastUpdated: new Date().toISOString(),
       quarterlyBreakdown: [],
     };
+  if (url.includes('/api/sadaqah/mine')) return { ok: true, donations: [], totalVerified: 0 };
   if (url.includes('/api/sadaqah/config'))
     return { ok: true, bkashNumber: null, nagadNumber: null, nagadEnabled: false };
-  if (url.includes('/api/announcements/active')) return { ok: true, announcement: null };
+  if (url.includes('/api/announcements/active')) return { ok: true, announcements: [] };
   if (url.includes('/api/auth/verify')) return { ok: true, user: getDemoUser('male') };
   if (url.includes('/api/user/me')) return { ok: true };
   return { ok: true };

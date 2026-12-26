@@ -1,6 +1,8 @@
 import { Request, Response, NextFunction } from 'express';
 import * as announcementService from '../services/announcement.service.js';
-import { logAdminAction } from '../services/adminAudit.service.js';
+import type { NewBanner } from '../services/announcement.service.js';
+import { audit } from '../utils/audit.js';
+import { handleServiceError } from '../utils/httpError.js';
 
 const paramString = (v: string | string[] | undefined): string =>
   (Array.isArray(v) ? v[0] : v) ?? '';
@@ -24,28 +26,36 @@ export const createHandler = async (
   next: NextFunction
 ): Promise<void> => {
   try {
-    const { title, body, expiresAt } = req.body as {
-      title: string;
-      body: string;
-      expiresAt?: Date;
-    };
     const announcement = await announcementService.createAnnouncement(
-      title,
-      body,
-      req.admin!.email,
-      expiresAt
+      req.body as NewBanner,
+      req.admin!.email
     );
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'announcement.create',
-      targetType: 'Announcement',
-      targetId: String(announcement._id),
-      metadata: { title },
+    await audit(req, 'announcement.create', 'Announcement', String(announcement._id), {
+      title: announcement.title,
     });
     res.status(201).json({ ok: true, announcement });
   } catch (err) {
     next(err);
+  }
+};
+
+export const updateHandler = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const id = paramString(req.params.id);
+    const announcement = await announcementService.updateAnnouncement(
+      id,
+      req.body as Omit<NewBanner, 'country'>
+    );
+    await audit(req, 'announcement.update', 'Announcement', id, {
+      title: announcement.title,
+    });
+    res.json({ ok: true, announcement });
+  } catch (err) {
+    handleServiceError(err, res, next);
   }
 };
 
@@ -57,20 +67,9 @@ export const deactivateHandler = async (
   try {
     const id = paramString(req.params.id);
     const announcement = await announcementService.deactivateAnnouncement(id);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'announcement.deactivate',
-      targetType: 'Announcement',
-      targetId: id,
-    });
+    await audit(req, 'announcement.deactivate', 'Announcement', id);
     res.json({ ok: true, announcement });
   } catch (err) {
-    const status = (err as { status?: number }).status;
-    if (status === 404) {
-      res.status(404).json({ ok: false, error: (err as Error).message });
-      return;
-    }
-    next(err);
+    handleServiceError(err, res, next);
   }
 };

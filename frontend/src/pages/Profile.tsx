@@ -141,7 +141,8 @@ export default function Profile() {
         lastName: profile.lastName || undefined,
         // The picture is saved on its own when it is chosen (choosePicture).
         gender: profile.gender || undefined,
-        birthDate: profile.birthDate || undefined,
+        // null, not undefined: "Clear" has to remove the date on the server too.
+        birthDate: profile.birthDate || (originalProfile?.birthDate ? null : undefined),
         occupation: profile.occupation || undefined,
         bio: profile.bio || undefined,
         city: profile.city || undefined,
@@ -388,6 +389,7 @@ export default function Profile() {
               handleCountryChange={handleCountryChange}
               isDirty={isDirty}
               profile={profile}
+              savedBirthDate={originalProfile?.birthDate ?? ''}
               saveError={saveError}
               saveProfile={saveProfile}
               saveSuccess={saveSuccess}

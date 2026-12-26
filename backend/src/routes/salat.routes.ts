@@ -5,6 +5,8 @@ import { idempotent } from '../middleware/idempotency.js';
 import {
   updatePrayerSchema,
   updateNaflSchema,
+  setNaflDaySchema,
+  getNaflDaysSchema,
   getTahajjudSchema,
   setTahajjudSchema,
   getSalatLogSchema,
@@ -34,6 +36,16 @@ router.patch('/prayer', requireAuth, validate(updatePrayerSchema), salatControll
 
 // PATCH /api/salat/nafl   — update nafl prayer entry
 router.patch('/nafl', requireAuth, validate(updateNaflSchema), salatController.updateNafl);
+
+// The nafl of a Hijri day (Maghrib to Maghrib), for the Ramadan page: set one day, read a range
+router.put(
+  '/nafl/day',
+  requireAuth,
+  validate(setNaflDaySchema),
+  idempotent(),
+  salatController.setNaflDay
+);
+router.get('/nafl/days', requireAuth, validate(getNaflDaysSchema), salatController.getNaflDays);
 
 // GET /api/salat/history
 router.get('/tahajjud', requireAuth, validate(getTahajjudSchema), salatController.getTahajjud);

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { clientToday } from './clientDay.js';
+import { clientToday, replayedClientToday } from './clientDay.js';
 import { ayahCountOf } from '../utils/surahAyahCounts.js';
 
 const surahNum = z.number().int().min(1).max(114);
@@ -15,9 +15,9 @@ export const hifzQueueSchema = z.object({
   body: z.object({}).optional(),
 });
 
-// The day the app says it is: the same believable-"today" rule as every other tracker
-// (a forged or wrong-clock date used to be taken as it came).
-const day = clientToday.optional();
+// The day a hifz write was made on. The app may queue it offline and send it days later, so
+// a past day is accepted, as for Quran reading; a day that has not come yet is refused.
+const day = replayedClientToday.optional();
 
 /** The ayah must exist: al-Fatiha has 7, so 1:8 is refused (the number alone allowed up to 286 anywhere). */
 const realAyah = (v: { surah: number; ayah: number }) => v.ayah <= ayahCountOf(v.surah);

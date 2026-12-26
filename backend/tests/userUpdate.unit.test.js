@@ -62,3 +62,35 @@ describe('userService.updateUser: aiEnabled actually persists', () => {
     expect(fromDb.aiEnabled).toBe(true);
   });
 });
+
+// Profile sent no birthDate at all after "Clear", so the old date stayed on the server.
+describe('birthDate can be cleared', () => {
+  const stored = async () => (await User.findOne({ uid: UID }).lean()).birthDate;
+
+  test('the schema keeps null, and still refuses a bad date', () => {
+    const cleared = updateUserSchema.safeParse({ body: { birthDate: null } });
+    expect(cleared.success).toBe(true);
+    expect(cleared.data.body.birthDate).toBeNull();
+    expect(updateUserSchema.safeParse({ body: { birthDate: '' } }).success).toBe(false);
+    expect(updateUserSchema.safeParse({ body: { birthDate: '2000-02-30' } }).success).toBe(false);
+  });
+
+  test('null removes the date and nothing else', async () => {
+    await userService.updateUser(UID, { birthDate: '1998-12-25', city: 'Dhaka' });
+    expect((await stored()).toISOString().slice(0, 10)).toBe('1998-12-25');
+    const updated = await userService.updateUser(UID, { birthDate: null, bio: 'hello' });
+    expect(updated.birthDate).toBeUndefined();
+    expect(updated.city).toBe('Dhaka');
+    expect(updated.bio).toBe('hello');
+    expect(await stored()).toBeUndefined();
+  });
+
+  test('an update that does not name it keeps the date', async () => {
+    await userService.updateUser(UID, { birthDate: '1998-12-25' });
+    await userService.updateUser(UID, { city: 'Sylhet' });
+    expect((await stored()).toISOString().slice(0, 10)).toBe('1998-12-25');
+    // and null on its own is a complete update
+    await userService.updateUser(UID, { birthDate: null });
+    expect(await stored()).toBeUndefined();
+  });
+});

@@ -32,6 +32,7 @@ export default function RamadanTracker() {
   const {
     gate,
     prayerDay,
+    naflDay,
     window_,
     salatExcused,
     nightDay,
@@ -76,6 +77,7 @@ export default function RamadanTracker() {
         {/* Salat + nafl, inline: no trip to /salat and back */}
         <RamadanSalatCard
           date={prayerDay}
+          naflDay={naflDay}
           excused={salatExcused.whole}
           excusedIds={salatExcused.prayers}
           tarawih={nightTarawih}

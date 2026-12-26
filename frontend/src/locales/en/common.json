@@ -17,6 +17,17 @@
     "bdOnlyNote": "Currently open to bKash donations from Bangladesh. More ways to give are on the way."
   },
   "sadaqahDonate": {
+    "englishHint": "Please use English letters, so it can appear on your receipt",
+    "historyLabel": "Keep this in my sadaqah history",
+    "historyNote": "It is linked to your account, and only you see your history. Leave it off and it is not linked. You can remove it later.",
+    "emailHint": "Enter a full email address, e.g. you@example.com",
+    "trxIdHint": "Only letters and numbers, at least 4",
+    "amountHint": "A whole amount from 10 to 25,000 BDT",
+    "dateHint": "Choose a date in the past year, up to today",
+    "numberUnavailable": "(the number could not be loaded: please reload the page, or write to sadaqah@bustandeen.com)",
+    "duplicate": "This Transaction ID has already been submitted.",
+    "checkDetails": "Some details were not accepted. Please check them and try again.",
+    "tooMany": "Too many submissions. Please try again in an hour.",
     "seoTitle": "Give Sadaqah",
     "seoDescription": "Submit your bKash sadaqah to Bustandeen, verified within 24-48 hours.",
     "submitFail": "Could not submit right now. Please check your connection and try again.",
@@ -43,12 +54,33 @@
     "messageLabel": "Message (optional)",
     "charCount": "{{count}} characters",
     "messagePlaceholder": "A du'a, a note, anything you'd like to add",
-    "showPubliclyLabel": "Show my name publicly (default: private)",
     "sending": "Submitting…",
     "submitLabel": "Submit",
     "disclaimer": "Once submitted, we will verify against our bKash records within 24-48 hours. May Allah accept."
   },
+  "sadaqahHistory": {
+    "title": "My sadaqah",
+    "intro": "Your own record. Only you can see it.",
+    "total": "Verified so far",
+    "amount": "{{amount}} BDT",
+    "pending": "Being checked",
+    "verified": "Verified",
+    "rejected": "Not matched",
+    "rejectedHelp": "We could not match this with our records. The email we sent you says what to check.",
+    "onBehalf": "On behalf of",
+    "receipt": "Receipt (PDF)",
+    "remove": "Remove from history",
+    "removeTitle": "Remove from your history?",
+    "removeMessage": "It will no longer be linked to your account, and you cannot add it back. Your sadaqah itself is not affected.",
+    "removeConfirm": "Remove",
+    "empty": "Nothing here yet. When you give, tick \"Keep this in my sadaqah history\" and it will appear here.",
+    "loadFailed": "Your record could not be loaded.",
+    "retry": "Try again",
+    "actionFailed": "That did not go through. Please try again."
+  },
   "sadaqahThankYou": {
+    "seeHistory": "See my sadaqah",
+    "historyFailed": "Your sadaqah was received, but it could not be added to your history because your sign-in had expired.",
     "seoTitle": "Thank You",
     "seoDescription": "Your sadaqah submission was received.",
     "title": "JazākAllāhu khayran",
@@ -71,29 +103,30 @@
   "sadaqahVirtue": {
     "friday": {
       "title": "It's Jumu'ah: a blessed day to give",
-      "desc": "Ibn al-Qayyim taught that charity on Friday carries the same extra merit over other days that charity in Ramadan carries over other months, and charity itself never decreases wealth."
+      "desc": "Ibn al-Qayyim taught that charity on Friday, compared with the other days of the week, is like charity in Ramadan compared with the other months. The Prophet ﷺ said that charity does not decrease wealth."
     },
     "ramadan": {
-      "title": "It's Ramadan: the most generous month",
-      "desc": "The Prophet ﷺ was already the most generous of people, and became even more generous every night of Ramadan."
+      "title": "It's Ramadan: a month of giving",
+      "desc": "The Prophet ﷺ was the most generous of people, and he was at his most generous in Ramadan."
     },
     "dhul_hijjah_first10": {
-      "title": "The first 10 days of Dhul Ḥijjah: give generously",
-      "desc": "No days are more beloved to Allah for righteous deeds than these ten, so charity given now is counted among the best deeds of the entire year."
+      "title": "The first 10 days of Dhul Ḥijjah: a time to give",
+      "desc": "In no other days are righteous deeds more beloved to Allah than in these ten, and charity is one of those deeds."
     },
     "arafah": {
-      "title": "Day of Arafah: the best day of the year",
-      "desc": "Arafah falls within the ten days most beloved to Allah for righteous deeds, so charity given today shares in that same virtue."
+      "title": "The Day of Arafah: a blessed day to give",
+      "desc": "Arafah is one of the ten days in which righteous deeds are most beloved to Allah, and charity is one of those deeds."
     },
     "laylat_qadr": {
-      "title": "Laylat al-Qadr: a night better than 1,000 months",
-      "desc": "Any charity given tonight is multiplied beyond a thousand months of ordinary worship."
+      "title": "An odd night of the last ten: seek Laylat al-Qadr",
+      "desc": "Nobody knows for certain which night it is. The Prophet ﷺ told us to seek it in the odd nights of the last ten of Ramadan. Laylat al-Qadr is better than a thousand months."
     }
   },
   "adminNotices": {
-    "sessionEnded": "Your admin session ended. Please sign in again."
+    "unavailable": "The server could not be reached. You are still signed in, so please try again in a moment."
   },
   "adminSadaqah": {
+    "emailSent": "Email sent.",
     "seoTitle": "Sadaqah Admin",
     "title": "Sadaqah Admin",
     "statPending": "Pending",
@@ -120,9 +153,6 @@
     "colAmount": "Amount",
     "colTrxId": "Trx ID",
     "colStatus": "Status",
-    "prevPage": "Prev",
-    "pageOf": "Page {{page}} of {{total}}",
-    "nextPage": "Next",
     "quarterlyTitle": "Quarterly breakdown",
     "noQuarters": "No quarters recorded yet.",
     "edit": "Edit",
@@ -368,6 +398,7 @@
     "time": "time",
     "today": "Today",
     "until": "until",
+    "learnMore": "Learn more",
     "seeDetails": "See details",
     "closePermanently": "Close permanently",
     "skipToContent": "Skip to main content",
@@ -563,7 +594,9 @@
     "broken": "Fast broken",
     "calendarLegend": "Tap any past day to view or log it.",
     "chainBrokenWarning": "Chain broken: an unexcused gap restarts the consecutive count. Log a fast today to start a new run. Consult a scholar about valid excuses.",
-    "ramadanQadaWarning": "Ramadan starts in <b>{{days}} days</b>, and you still have <b>{{count}} qada {{fastsWord}}</b> to make up.",
+    "ramadanQadaWarning": "Ramadan starts in <b>{{days}}</b>, and you still have <b>{{count}} qada {{fastsWord}}</b> to make up.",
+    "untilRamadan_one": "{{count, number}} day",
+    "untilRamadan_other": "{{count, number}} days",
     "qadaFastSingular": "fast",
     "qadaFastPlural": "fasts",
     "closeWarningAriaLabel": "Close warning",
@@ -1306,6 +1339,7 @@
     "friends": "Friends",
     "home": "Home",
     "myProfile": "My Profile",
+    "birthday": "Reflect",
     "prayerTimes": "Prayer Times",
     "privacy": "Privacy",
     "qibla": "Qibla Compass",
@@ -1473,13 +1507,13 @@
     "sources": {
       "title": "Where the religious content comes from",
       "body0": "Bustandeen shows Quran, hadith and related content from named sources. We do not write or change religious texts, and we do not publish rulings of our own.",
-      "body1": "Quran Foundation (Quran.com): Bustandeen uses the Quran Foundation APIs for content such as tafsir. Quran.com and QuranReflect are Quran Foundation projects. Our server fetches this content, so Quran Foundation never sees your device, your account or your worship records.",
+      "body1": "Quran Foundation (Quran.com): Bustandeen uses the Quran Foundation APIs for content such as tafsir and, in our phone app, recitations. Quran.com and QuranReflect are Quran Foundation projects. Our server fetches the tafsir, so Quran Foundation does not see your device when you read it. When you listen in the phone app, your phone loads the recitation straight from Quran Foundation, which then sees your IP address and which recording you play. It never gets your account or your worship records.",
       "body2": "sunnah.com: hadith text and references from sunnah.com are fetched by our server where an API is used, and every hadith is credited with its collection, number and grade. sunnah.com receives nothing about you.",
       "body3": "Islamic Network (alquran.cloud) gives Quran translations, transliteration and audio; mp3quran and EveryAyah give recitations. Where we use them, IRD Foundation (hadith and Islamic reference data), the King Fahd Glorious Quran Printing Complex (Quran text and fonts) and the Quranic Universal Library, QUL by Tarteel (Quran data sets) are credited on the References page. The Arabic Quran text built into the app is the Tanzil Project's Uthmani text.",
       "body4": "Your reading and worship records never go to these sources. Our server asks them for content only, with no account details, and the app keeps what it has loaded on your device. When your device loads a file straight from a source (such as audio), that source can see your IP address like any website, and its own privacy policy applies.",
       "body5": "Your worship records are religious data. You choose what to log, you can export or delete any part of it or your whole account at any time, and we never sell or share it, including with these sources. For privacy questions write to ansar@bustandeen.com or to Gazipur-1750, Dhaka, Bangladesh; we answer within 30 days."
     },
-    "lastUpdated": "Last updated: 15 December 2026",
+    "lastUpdated": "Last updated: 26 December 2026",
     "srTitle": "Privacy Policy, Bustandeen",
     "subtitle": "Short, honest, no legalese.",
     "whatWeStore": {
@@ -1489,16 +1523,28 @@
       "body2": "Timing details: when you count zikr (kept for 90 days, to power session history and the time-of-day chart) and your Quran sessions: start, end and active minutes, which surahs and āyāt you read or heard, and which āyah's tafsir you opened and for how long. These sessions are shown only to you, never to friends. In Quran settings you can keep only the time and the number of āyāt, or clear the details of past sessions. For a surah you have not finished, we keep the āyah you stopped at and how far you had read, so you can continue from there.",
       "body3": "Rayhanah Cycle data, if you use it: start and end dates, daily flow, symptom and mood notes, and the height and weight you choose to add. Notes and body stats are encrypted (AES-256-GCM) before they reach the database. Your personal notes on āyāt, if you write any, are encrypted the same way, are shown only to you, and leave with your data when you delete it. The time you spend writing them is part of your Quran session history.",
       "body4": "Friends: mutual connections, and the Noor scores worked out from your own activity.",
-      "body5": "Messages you send us: feedback and contact forms, zikr requests, and sadaqah donation details (optional name, email, phone, payment method, transaction ID, amount, date, message, and an IP address to prevent abuse).",
-      "body6": "The time you were last active, and the service emails we send: a welcome, replies to your messages, donation status, and occasionally a gentle note after a long break.",
-      "body7": "How long we keep logs: when our rate limits block a request, its IP address is kept for 30 days to spot abuse, then deleted automatically. The counters behind those limits keep only a scrambled (hashed) form of your IP address or account ID and disappear when their time window ends, after 24 hours at most. A failed email delivery (address and subject) is kept for 90 days. Security reports that browsers send when a page tries to load something our security policy does not allow are counted per day by website domain only (no page address, IP address or account) and deleted after 30 days. When the app runs into an error on your device, it sends a short report: the error message (with addresses, emails and long numbers removed), our code file and line, the type of page (never the address of a private page) and the app version. No account, IP address or device ID is kept with it; reports are counted per day and deleted after 30 days. Our server's request log keeps only failed requests, and only the kind of page, the result code and how long it took: no page address, IP address, browser or account. Server error logs never contain what you logged."
+      "body5": "Messages you send us: feedback and contact forms with our answers, zikr requests, and sadaqah donation details (optional name, email, phone, payment method, transaction ID, amount, date, message, and an IP address to prevent abuse). A donation is linked to your account only if you choose to keep it in your sadaqah history, and you can remove that link at any time.",
+      "body6": "The time you were last active, and the service emails we send: a welcome, replies to your messages, donation status, news about Bustandeen, and occasionally a gentle note after a long break. If you turn the last two off, we keep the date you did.",
+      "body7": "How long we keep logs: when our rate limits block a request, its IP address is kept for 30 days to spot abuse, then deleted automatically. The counters behind those limits keep only a scrambled (hashed) form of your IP address or account ID and disappear when their time window ends, after 24 hours at most. A failed email delivery (address and subject) is kept for 90 days. Security reports that browsers send when a page tries to load something our security policy does not allow are counted per day by website domain only (no page address, IP address or account) and deleted after 30 days. When the app runs into an error on your device, it sends a short report: the error message (with addresses, emails and long numbers removed), our code file and line, the type of page (never the address of a private page) and the app version. No account, IP address or device ID is kept with it; reports are counted per day and deleted after 30 days. Our server's request log keeps only failed requests, and only the kind of page, the result code and how long it took: no page address, IP address, browser or account. Server error logs never contain what you logged.",
+      "body8": "Your birth date, if you add it: we use it to show your age in Profile and in the Rayhanah report you download, and for one quiet card on Home on that day, which you can turn off. We send no email about it and friends never see it. Clear it in Profile and it is removed.",
+      "body9": "Your settings, if you are signed in, so they follow you to your other devices: language, appearance, discreet mode, units for height and weight, whether BMI is hidden, what Home shows, the zikr counter, prayer and calendar settings, how you read and listen to the Quran, the last place you read there, and whether place names may come from OpenStreetMap. A journey you start in Musafir is saved the same way, with your last 12 journeys: the dates and the destination, if you type one. That is only the words you type, never your location."
     },
     "deviceOnly": {
       "title": "Stays on your device only",
       "body0": "Your prayer-times location (latitude and longitude). It is used to calculate times on your device and is never sent to our servers. In the Bustandeen app for Android and iPhone, \"Use my location\" asks for your approximate location once, only when you tap it, and never in the background.",
       "body1": "Place names (showing your location as \"Dhaka, Bangladesh\", or finding a city you type) come from a city list inside the app by default, so nothing leaves your device. If you switch place names to OpenStreetMap, your location rounded to about 1 km, or the city you type, goes to OpenStreetMap's Nominatim service.",
-      "body2": "Preferences (language, units, discreet mode, hide BMI), cached Quran text, counts waiting to sync while you are offline, and your sign-in token.",
-      "body3": "A copy of your recent records (prayers, Quran, fasting, zikr), kept for up to a day so the app opens instantly, and wiped when you sign out. Rayhanah (cycle) data is never kept in this copy: it is fetched fresh each time."
+      "body2": "Cached Quran text, changes you made offline until they are sent, your sign-in token (our server checks it with each request and does not keep it), and a few choices that belong to one device, such as the reader's zoom and your answer about Google Analytics. Most other settings are saved to your account when you are signed in, as listed under What we store. If you are not signed in, they stay on your device too.",
+      "body3": "A copy of your recent records (prayers, Quran, fasting, zikr), kept for up to a day so the app opens instantly, and wiped when you sign out. Rayhanah (cycle) data is never kept in this copy: it is fetched fresh each time.",
+      "body4": "The two lines you can write on the birthday page. They are not sent to us, so they are not in your backup, and they are gone if you clear the site's data or delete your account."
+    },
+    "phoneApp": {
+      "title": "In our phone app",
+      "body0": "Location: the app asks for your approximate location, never your exact one, and only when you tap \"Use my location\" or \"Enable compass\". It never uses your location in the background and never sends it to us.",
+      "body1": "Qibla compass: while the Qibla page is open, the app reads the direction your phone is facing. It needs the location permission because your phone uses your location to find true north. The direction never leaves your phone.",
+      "body2": "Reminders: suhoor and iftar reminders are off until you turn one on. Your phone works out the times and shows the reminder itself. Our server does not send them, and which reminders you chose stays on that phone.",
+      "body3": "Exact alarms: on Android you can allow \"Alarms & reminders\" so that these reminders come on time. The app uses it for nothing else. If you say no, the reminders still come, but less exactly.",
+      "body4": "Listening: when you play the Quran, the sound goes on with the screen off and its buttons show on your lock screen. The app never uses the microphone. The recitation comes straight from Quran Foundation, as explained under Who handles your data.",
+      "body5": "Signing out: changes that were not sent yet, and your zikr counts, stay on that phone for your next sign-in. Deleting your account in the app removes them from it."
     },
     "friendsSee": {
       "title": "What friends can see",
@@ -1513,7 +1559,7 @@
       "title": "Services we rely on",
       "body0": "Only if you allow it, Google Analytics 4 counts page views (with IP anonymised). It is off by default: a banner asks once, Settings lets you change your mind at any time, and until you say yes nothing is loaded from Google and no cookie is set. It only sees general page addresses: private areas such as Rayhanah, Friends, Settings, Profile, Musafir, the sadaqah forms and sign-in links are never reported, and no worship data is ever sent to it.",
       "body1": "Firebase (Google) handles sign-in, Vercel hosts the app, and MongoDB Atlas stores the database.",
-      "body2": "The Arabic Quran text (from the Tanzil Project) is part of the app itself. Translations, tafsir and recitation audio come from quran.com, alquran.cloud, the Islamic Network, mp3quran and EveryAyah; flags come from flagcdn. Fonts are part of the app itself, so loading them contacts no one. Like any website, those services can see your IP address when your device loads their files."
+      "body2": "The Arabic Quran text (from the Tanzil Project) is part of the app itself. On our website, translations and recitations come from alquran.cloud, the Islamic Network, mp3quran and EveryAyah, and flags come from flagcdn. In our phone app, recitations come from Quran Foundation. Tafsir comes from quran.com through our server. Fonts are part of the app itself, so loading them contacts no one. Like any website, a service can see your IP address when your device loads files straight from it."
     },
     "dataFlow": {
       "title": "Who handles your data",
@@ -1535,8 +1581,8 @@
         },
         "firebase": {
           "name": "Firebase (Google)",
-          "why": "Sign-in.",
-          "receives": "Your email, and your name and photo if you sign in with Google. Photos are never uploaded."
+          "why": "Sign-in, and showing Google profile photos.",
+          "receives": "Your email, and your name and photo if you sign in with Google. Photos are never uploaded. Google sees your IP address when you sign in, and when your device loads a Google profile photo, yours or a friend's."
         },
         "ga": {
           "name": "Google Analytics 4",
@@ -1546,12 +1592,12 @@
         "zoho": {
           "name": "Zoho Mail",
           "why": "Sending our emails.",
-          "receives": "Your email address and the email we send you (welcome, password reset and email confirmation links, replies, donation status)."
+          "receives": "Your email address and the email we send you (welcome, password reset and email confirmation links, replies, donation status, updates)."
         },
         "quran": {
           "name": "alquran.cloud, Islamic Network, mp3quran, EveryAyah",
           "why": "Quran translations, transliteration and recitation.",
-          "receives": "Your IP address and which surah or āyah your device loads. Tafsir comes from quran.com through our server, so quran.com never sees you."
+          "receives": "On our website: your IP address and which surah or āyah your device loads. Tafsir comes from quran.com through our server, so quran.com does not see your device when you read it."
         },
         "flagcdn": {
           "name": "flagcdn",
@@ -1560,8 +1606,8 @@
         },
         "quranFoundation": {
           "name": "Quran Foundation (Quran.com)",
-          "why": "Tafsir and other Quran content, through our server.",
-          "receives": "Nothing about you. Our server asks for the content and your device is not contacted. See the privacy policy on quran.com."
+          "why": "Tafsir and other Quran content, through our server. In our phone app, also the recitations you listen to.",
+          "receives": "On our website, nothing about you: our server asks for the content and your device does not contact them. In our phone app, when you listen, your phone loads the recitation straight from their audio server (download.quranicaudio.com). Like any website, it sees your IP address, and it sees which recording you play. It never gets your account or your worship records. See the privacy policy on quran.com."
         },
         "sunnah": {
           "name": "sunnah.com",
@@ -1608,7 +1654,8 @@
       "body0": "Export everything as a JSON backup or Excel file from Settings.",
       "body1": "Delete any feature's data separately from the Settings danger zone.",
       "body2": "Delete your entire account at the bottom of Settings, or in the Android app under More, Account. Everything you logged is removed, and your login with it. Messages you sent us (feedback and zikr requests) are kept as anonymous notes without your name or email. Sadaqah donation records are kept for accountability, with the details you entered on the form, but no longer linked to your account; the network address saved with a donation is removed. Anyone who had added you as their partner no longer points to you. Rate-limit records keep your account ID until they expire after 30 days, and a log of admin actions keeps only that ID. Emails you sent us stay in our mailbox, with your name and address, only as long as we need them to help you or keep a record of your request. Write to us if you want them deleted.",
-      "body3": "Hide from friends or keep deeds secret, remove your saved height and weight, or use discreet mode, each with a tap."
+      "body3": "Hide from friends or keep deeds secret, remove your saved height and weight, or use discreet mode, each with a tap.",
+      "body4": "Stop update emails: turn them off in Settings, or with the link at the end of each one. Receipts, replies and sign-in emails are still sent."
     },
     "rights": {
       "title": "Your rights",
@@ -1631,7 +1678,7 @@
       "title": "Changes to this page",
       "body0": "We update this page whenever a feature changes what we collect, and refresh the date above. In November 2026 we removed the Naseeh AI companion, so nothing you record is sent to any AI service. This version replaces the one from July 2025, written before Rayhanah encryption, session history and hifz existed.",
       "body1": "When a change matters for you, we tell you with a notice on the website and in the app, and the date above changes.",
-      "body2": "This update (28 November 2026) adds where your data lives, your rights, the age rule and a link to each service's privacy policy."
+      "body2": "This update (26 December 2026) corrects which settings are saved to your account and which stay on your device, adds your birth date, and explains how our phone app uses location, the compass, reminders and recitations. The update of 28 November 2026 added where your data lives, your rights, the age rule and a link to each service's privacy policy."
     }
   },
   "profile": {
@@ -1835,6 +1882,7 @@
     "ayahNo": "Āyah {{n}} →",
     "browseDuas": "Browse duas →",
     "duaRef": "Quran {{ref}} · read with its story →",
+    "limitReached": "You have 500 saved, which is the most. Remove one to save another.",
     "noAyatHint": "While reading, tap the bookmark icon on any āyah that touches your heart. It will wait for you here, organized by surah.",
     "noAyatYet": "No saved āyāt yet",
     "noDuasHint": "On the Quran page, tap the bookmark on any duʿā from the Quran to keep it here.",
@@ -1987,7 +2035,11 @@
     "stop": "Stop",
     "surahRead": "You have read {{name}}",
     "viewTitle": "Reading view",
-    "view": { "one": "One āyah", "list": "List", "page": "Page" },
+    "view": {
+      "one": "One āyah",
+      "list": "List",
+      "page": "Page"
+    },
     "viewHint": {
       "one": "One āyah at a time, with Previous and Next.",
       "list": "Scroll through a surah, one āyah per row, with its pronunciation and meaning.",
@@ -2142,6 +2194,7 @@
     "dayFasted": "Day {{day}} fasted. Taqabbal Allāh!",
     "dayLabel": "Day {{day}}",
     "daysAway": "days away",
+    "dayAway": "day away",
     "dhikrToday": "Dhikr today",
     "excusedAutoQada": "{{count}} excused (auto-qaḍā)",
     "expectedAround": "Expected around {{date}}",
@@ -2411,7 +2464,7 @@
     "istihadaDefinition": "(irregular/non-menstrual bleeding) is bleeding that goes beyond the maximum period length (Ḥanafī: 10 days, majority: 15 days), or that occurs outside the normal menstrual pattern.",
     "istihadaLabel": "istiḥāḍa",
     "istihadaNote": "Bleeding beyond the maximum is usually",
-    "ramadanQadaWarning": "Ramadan starts in {{days, number}} days, and {{count, number}} still to go before then.",
+    "ramadanQadaWarning": "Ramadan starts in {{days}}, and {{count, number}} still to go before then.",
     "istihadaQ": "What is istiḥāḍa?",
     "istihadaResume": "prayer resumes with fresh wuḍū for each prayer",
     "istihadaTerm": "Istiḥāḍa",
@@ -3121,8 +3174,10 @@
     "highContrastDetail": "Stronger text and focus outlines",
     "hijriDefault": "Umm al-Qura",
     "hijriMinus": "−1 day",
+    "hijriMinus2": "−2 days",
     "hijriNote": "Bangladesh, India and Pakistan are often a day after Umm al-Qura",
     "hijriPlus": "+1 day",
+    "hijriPlus2": "+2 days",
     "hijriSection": "Hijri date adjustment",
     "hijriToday": "Today:",
     "hijriSubtitle": "Match your country's moon sighting. Affects special days and fasting rules everywhere",
@@ -3279,7 +3334,11 @@
         "intended": "Intended",
         "broken": "Broken"
       }
-    }
+    },
+    "emailSection": "Emails",
+    "emailUpdates": "Update emails",
+    "emailUpdatesDetail": "News about Bustandeen, and a gentle note after a long break. Receipts, replies and sign-in emails always reach you.",
+    "emailUpdatesFailed": "Could not save. Check your connection and try again."
   },
   "specialDays": {
     "arafah": {
@@ -3296,10 +3355,14 @@
         "2": {
           "grade": "Quran",
           "text": "\"Today I have perfected your religion for you...\" · Quran 5:3"
+        },
+        "3": {
+          "grade": "Ṣaḥīḥ",
+          "text": "On no day does Allah free more servants from the Fire than on the Day of Arafah · Ṣaḥīḥ Muslim 1348"
         }
       },
-      "shortDesc": "9th Dhul Ḥijjah: the best day of the year. Fasting expiates two years of sins.",
-      "significance": "The Day of Arafah is the best day in the whole year. On this day, millions of pilgrims stand on the plain of Arafah in the greatest act of worship. For those not on Ḥajj, the Prophet ﷺ strongly recommended fasting: it expiates the sins of the previous year and the coming year. Allah descends and boasts to His angels about the people of Arafah. This is also the day Islam was perfected.",
+      "shortDesc": "9th Dhul Ḥijjah: the day Allah frees the most servants from the Fire. Fasting expiates two years of sins.",
+      "significance": "There is no day on which Allah frees more servants from the Fire than the Day of Arafah. On this day, millions of pilgrims stand on the plain of Arafah in the greatest act of worship. For those not on Ḥajj, the Prophet ﷺ strongly recommended fasting: it expiates the sins of the previous year and the coming year. Allah descends and boasts to His angels about the people of Arafah. This is also the day Islam was perfected.",
       "todos": {
         "0": {
           "action": "Fast the Day of Arafah (9th Dhul Ḥijjah)",
@@ -4832,6 +4895,7 @@
     },
     "moonDependent": "depends on the moon",
     "heroAnnounced": "Announced in {{country}}",
+    "heroExpected": "Expected in {{country}}",
     "heroUq": "Umm al-Qura calendar",
     "heroManual": "Your adjustment",
     "changesLabel": "Date changes",
@@ -4851,6 +4915,7 @@
     "nightNote": "The night begins at Maghrib on {{eve}}.",
     "srcRecord": "{{month}} began on {{date}} in {{country}}, as announced.",
     "srcForecast": "{{month}} is expected: Umm al-Qura, shifted like {{country}}'s last announcement. It can change when the announcement comes.",
+    "srcThirtieth": "This day is expected: {{month}} may also end on the 29th. It can change when the next month is announced.",
     "srcNone": "Umm al-Qura calendar. No announcement entered for your country.",
     "srcManual": "Umm al-Qura with your own adjustment.",
     "holidaySource": "From the government's holiday list.",
@@ -5136,5 +5201,90 @@
     "colMood": "Mood",
     "foot": "From entries logged in the Bustandeen app. Averages and dates are estimates, not a diagnosis.",
     "pageOf": "{{n}} of {{total}}"
+  },
+  "unsubscribe": {
+    "askTitle": "Stop update emails?",
+    "askDesc": "You will no longer get news about Bustandeen or a note after a long break. Receipts, replies to your messages and sign-in emails still reach you.",
+    "turnOff": "Stop update emails",
+    "offTitle": "Update emails are off",
+    "offDesc": "We will not send you any more of them. You can change this any time, here or in Settings.",
+    "turnOn": "Turn them back on",
+    "onTitle": "Update emails are on",
+    "onDesc": "You will hear from us now and then. You can change this any time, here or in Settings.",
+    "invalidTitle": "This link does not work",
+    "invalidDesc": "It may have been cut off when it was copied. Sign in and turn update emails off in Settings, or reply to the email and we will do it for you.",
+    "openSettings": "Open Settings",
+    "failed": "Could not save. Check your connection and try again.",
+    "toApp": "Go to Bustandeen"
+  },
+  "birthday": {
+    "title": "Another year of life, alhamdulillah",
+    "today": "{{date}}. You are {{age}} today.",
+    "past": "{{date}}. You turned {{age}}.",
+    "note": "This date only reminds you how far you have come. Islam sets no special worship for it, and everything here is good on any day.",
+    "fromRef": "From {{ref}}",
+    "young": {
+      "title": "Your strong years",
+      "shade": "Seven kinds of people will have the shade of Allah on the Day when there is no other shade. One of them is a young person who grew up worshipping Him.",
+      "closer": "Allah says the deeds He loves most from us are the ones He made obligatory. Then, with extra good deeds, we keep coming closer until He loves us.",
+      "close": "Start where you are, even with one small habit."
+    },
+    "forty": {
+      "title": "A dua for the age of forty",
+      "dua": "My Lord, help me to be thankful for Your favours to me and my parents, and to do good that pleases You. Make my children righteous. I turn to You in repentance, and I am one of those who submit to You.",
+      "next": "In the next ayah there is good news for them: Allah accepts the good they did and overlooks their misdeeds."
+    },
+    "later": {
+      "title": "Your best deeds can still be ahead",
+      "revelation": "The Prophet ﷺ was forty when revelation first came to him.",
+      "itikaf": "He used to spend ten days of Ramadan in itikaf. In the last year of his life, he spent twenty.",
+      "umar": "Umar (RA) led the Muslims after he had passed forty. He is one of the ten who were promised Paradise.",
+      "umarRefFor": "The promise of Paradise",
+      "close": "Keep what you already do, and add a little more."
+    },
+    "thank": {
+      "title": "Thank Allah",
+      "meaning": "If you are thankful, I will surely give you more."
+    },
+    "parents": {
+      "title": "Dua for your parents",
+      "meaning": "My Lord, have mercy on them, as they raised me when I was small."
+    },
+    "look": {
+      "title": "Look back, look ahead",
+      "meaning": "Let every soul look to what it has sent ahead for tomorrow.",
+      "thanksLabel": "What am I thankful for from this year?",
+      "thanksHint": "A few words are enough",
+      "intentionLabel": "One good thing to keep doing this year",
+      "intentionHint": {
+        "young": "Small and steady, such as one page of Quran a day",
+        "forty": "A fresh start, such as every prayer on time",
+        "later": "A little more, such as two rakat before Fajr"
+      },
+      "private": "Stays on this device only. Clearing the site's data removes it.",
+      "saved": "Saved on this device",
+      "failed": "This browser did not let us save it.",
+      "save": "Save",
+      "longLife": "The Prophet ﷺ was asked who the best people are. He said: those who live long and do good deeds."
+    },
+    "sadaqah": "Give sadaqah",
+    "sadaqahSub": "Not a birthday charity. Just the sadaqah we give on any day.",
+    "why": {
+      "title": "Why is this page so quiet?",
+      "text": "Scholars differ on marking a birthday, and many say not to celebrate it. So there is no celebration here and no special worship, only a reminder to do good. You can turn it off at any time."
+    },
+    "off": "Turn off this reminder",
+    "on": "Turn the reminder back on",
+    "isOff": "The reminder is off. Home will not show it.",
+    "offToast": "Turned off. You can turn it on again in Profile.",
+    "homeSub": "Give thanks, and plan one good deed",
+    "setting": "Remind me quietly on this day",
+    "settingDetail": "One card on Home. No email, and friends never see it. Turn it off whenever you like.",
+    "settingOpen": "See the page",
+    "none": {
+      "title": "No birth date yet",
+      "text": "Add your birth date in Profile, and this page will be here for you.",
+      "open": "Open Profile"
+    }
   }
 }

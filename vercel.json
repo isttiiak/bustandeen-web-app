@@ -9,6 +9,9 @@
   "functions": {
     "api/index.ts": {
       "maxDuration": 30
+    },
+    "api/send.ts": {
+      "maxDuration": 300
     }
   },
   "crons": [
@@ -19,6 +22,14 @@
     {
       "path": "/api/cron/email-check",
       "schedule": "0 1 * * *"
+    },
+    {
+      "path": "/api/cron/admin-morning",
+      "schedule": "0 2 * * *"
+    },
+    {
+      "path": "/api/cron/update-emails",
+      "schedule": "0 4 * * *"
     }
   ],
   "redirects": [
@@ -123,6 +134,16 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/api/(admin/update-emails.*|cron/update-emails)",
+      "destination": "/api/send",
+      "missing": [
+        {
+          "type": "host",
+          "value": "bayan.bustandeen.com"
+        }
+      ]
+    },
     {
       "source": "/api/(.*)",
       "destination": "/api/index",

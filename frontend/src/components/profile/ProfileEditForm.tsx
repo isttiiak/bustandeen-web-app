@@ -10,6 +10,9 @@ import {
   IdentificationIcon,
   PencilSquareIcon,
 } from '@heroicons/react/24/outline';
+import { Link } from 'react-router';
+import Switch from '../Switch.js';
+import { useUiStore } from '../../store/useUiStore.js';
 import { FlowerIcon } from '../icons/IslamicIcons.js';
 import { BTN_PRIMARY, CARD, SECTION_TITLE } from '../bustanStyles.js';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
@@ -23,6 +26,8 @@ export interface ProfileEditFormProps {
   handleCountryChange: (country: string) => void;
   isDirty: boolean;
   profile: import('./profileParts.js').ProfileData;
+  /** The birth date as saved on the server, '' when there is none. */
+  savedBirthDate: string;
   saveError: string;
   saveProfile: () => Promise<void>;
   saveSuccess: boolean;
@@ -47,6 +52,7 @@ export default function ProfileEditForm({
   handleCountryChange,
   isDirty,
   profile,
+  savedBirthDate,
   saveError,
   saveProfile,
   saveSuccess,
@@ -54,6 +60,8 @@ export default function ProfileEditForm({
   setProfile,
 }: ProfileEditFormProps) {
   const { t } = useTranslation();
+  const birthdayReminder = useUiStore((s) => s.birthdayReminder);
+  const setBirthdayReminder = useUiStore((s) => s.setBirthdayReminder);
   return (
     <motion.section
       initial={{ opacity: 0, y: 16 }}
@@ -287,6 +295,36 @@ export default function ProfileEditForm({
             </p>
           )}
         </div>
+        {profile.birthDate && (
+          <div className="col-span-full">
+            <label className="flex min-h-[44px] cursor-pointer items-center justify-between gap-3">
+              <span className="min-w-0">
+                <span className="block text-white/80 text-sm font-semibold">
+                  {t('birthday.setting', 'Remind me quietly on this day')}
+                </span>
+                <span className="block text-white/70 text-xs leading-relaxed mt-0.5">
+                  {t(
+                    'birthday.settingDetail',
+                    'One card on Home. No email, and friends never see it. Turn it off whenever you like.'
+                  )}
+                </span>
+              </span>
+              <Switch
+                size="sm"
+                checked={birthdayReminder}
+                onChange={(e) => setBirthdayReminder(e.target.checked)}
+              />
+            </label>
+            {savedBirthDate && (
+              <Link
+                to="/birthday"
+                className="inline-flex min-h-[44px] items-center text-brand-emerald text-xs font-semibold underline underline-offset-2"
+              >
+                {t('birthday.settingOpen', 'See the page')}
+              </Link>
+            )}
+          </div>
+        )}
       </div>
 
       {saveError && (

@@ -1,8 +1,9 @@
 import type { ComponentType, ReactNode } from 'react';
 
-// T3.2 Admin pages (staff only, English only) in the Bustan Arch design: one
-// arch hero per screen, then theme cards. Shared so every admin page keeps the
-// same header, inputs and status pills in both themes.
+// T3.2 Admin pages (staff only, English only) in the Bustan Arch design: the
+// arch hero on Home, a compact title row on every other screen, then theme
+// cards. Shared so every admin page keeps the same header, inputs and status
+// pills in both themes.
 
 /** A compact text input/select for filters and inline forms. */
 export const ADMIN_INPUT_SM =
@@ -26,8 +27,8 @@ export const BTN_SMALL =
 export const BTN_DANGER =
   'inline-flex items-center justify-center gap-1.5 rounded-control px-3 py-1.5 text-xs font-bold text-red-400 bg-red-400/10 border border-red-400/30 hover:bg-red-400/15 transition-colors disabled:opacity-50 disabled:cursor-not-allowed';
 
-/** The one arch hero of an admin screen: icon, title, subtitle, extras. */
-export function AdminHero({
+/** The title row of every screen but Home: small, so the work starts high up. */
+export function AdminTitle({
   icon: Icon,
   title,
   subtitle,
@@ -39,15 +40,31 @@ export function AdminHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="rounded-arch border border-brand-border bg-gradient-to-b from-hero to-brand-deep shadow-hero px-6 pt-8 pb-5 sm:px-8 text-center">
-      <div className="w-12 h-12 mx-auto mb-3 rounded-full grid place-items-center bg-brand-emerald/10 border border-brand-emerald/30 text-brand-emerald">
-        <Icon className="w-6 h-6" aria-hidden="true" />
+    <header className="flex items-start gap-3">
+      <Icon className="w-6 h-6 mt-1 shrink-0 text-brand-emerald" aria-hidden="true" />
+      <div className="min-w-0">
+        <h1 className="font-display text-xl sm:text-2xl font-bold text-white leading-tight break-words">
+          {title}
+        </h1>
+        {subtitle && <div className="text-white/80 text-sm mt-1 leading-relaxed">{subtitle}</div>}
+        {children}
       </div>
+    </header>
+  );
+}
+
+/** The arch hero of Home: title and one line. */
+export function AdminHero({ title, subtitle }: { title: ReactNode; subtitle?: ReactNode }) {
+  return (
+    <section className="rounded-arch border border-brand-border bg-gradient-to-b from-hero to-brand-deep shadow-hero px-6 pt-8 pb-5 sm:px-8 text-center">
       <h1 className="font-display text-2xl sm:text-3xl font-bold text-white leading-tight">
         {title}
       </h1>
       {subtitle && <div className="text-white/80 text-sm mt-2 leading-relaxed">{subtitle}</div>}
-      {children}
     </section>
   );
 }
+
+/** Arabic large enough to check every vowel mark. */
+export const ARABIC_FONT = "text-xl leading-loose font-['Amiri','Scheherazade_New',serif]";
+export const ARABIC_TEXT = `${ARABIC_FONT} text-brand-emerald`;

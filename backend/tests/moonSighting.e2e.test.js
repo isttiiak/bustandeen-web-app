@@ -272,10 +272,31 @@ describe('Moon-sighting overrides (T4.1)', () => {
     const doc = await User.findOne({ uid: 'legacyZero' });
     expect(doc.hijriOffsetSet).toBe(false);
 
-    const bad = await asUser('legacyZero')(request(app).patch('/api/user/me')).send({
-      hijriOffset: 2,
-    });
-    expect(bad.status).toBe(400);
+    for (const hijriOffset of [3, -3, 1.5]) {
+      const bad = await asUser('legacyZero')(request(app).patch('/api/user/me')).send({
+        hijriOffset,
+      });
+      expect(bad.status).toBe(400);
+    }
+  });
+
+  test('two days either way is saved, and reading it never rewrites it (D42)', async () => {
+    for (const hijriOffset of [-2, 2]) {
+      const res = await asUser('legacyZero')(request(app).patch('/api/user/me')).send({
+        hijriOffset,
+      });
+      expect(res.status).toBe(200);
+      expect(res.body.user).toMatchObject({ hijriOffset, hijriManual: true });
+    }
+    await request(app)
+      .post('/api/auth/verify')
+      .send({ idToken: userTok('legacyZero') });
+    await asUser('legacyZero')(request(app).get('/api/user/me'));
+    // An older client that shows 2 as 0 saves its other settings without touching the choice
+    await asUser('legacyZero')(request(app).patch('/api/user/me')).send({ dayStartMode: 'fajr' });
+    const doc = await User.findOne({ uid: 'legacyZero' });
+    expect(doc.hijriOffset).toBe(2);
+    expect(doc.hijriOffsetSet).toBe(true);
   });
 
   test('the general Ansar can add and withdraw a record too, both audited (U8)', async () => {

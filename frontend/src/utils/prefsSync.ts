@@ -34,6 +34,7 @@ const SYNCED_KEYS: readonly string[] = [
   'bustandeen_hide_bmi',
   'bustandeen_home_special',
   'bustandeen_home_adhkar',
+  'bustandeen_birthday_reminder',
   'bustandeen_focus_habits',
   'bustandeen_home_timeline',
   'bustandeen_home_sections_off',

@@ -712,7 +712,7 @@
        "v"
        "<version>"
  <div class="fixed inset-0 z-[80] bg-black/70 backdrop-blur-sm grid place-items-center p-4" style="opacity: 1">
-  <div aria-modal="true" class="w-full max-w-xs rounded-card bg-brand-deep border border-red-400/25 shadow-elev-3 p-5 text-center" role="alertdialog" style="transform: none">
+  <div aria-label="Remove this journey?" aria-modal="true" class="w-full max-w-xs rounded-card bg-brand-deep border border-red-400/25 shadow-elev-3 p-5 text-center" role="alertdialog" style="transform: none">
    <div class="w-11 h-11 mx-auto mb-2 rounded-full grid place-items-center bg-red-500/10 text-red-400">
     <svg aria-hidden="true" class="w-6 h-6" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
      <path d="<413:79e5785c>" stroke-linecap="round" stroke-linejoin="round">

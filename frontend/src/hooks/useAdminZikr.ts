@@ -10,12 +10,12 @@ export interface AdminZikrRequestPage {
 }
 
 /** Newest first, 50 per page (the server's page size). */
-export function useAdminZikrRequests(status?: ZikrRequestStatus, page = 1) {
+export function useAdminZikrRequests(status?: ZikrRequestStatus, page = 1, id = '') {
   return useQuery<AdminZikrRequestPage>({
-    queryKey: ['admin', 'zikr-requests', status ?? 'all', page],
+    queryKey: ['admin', 'zikr-requests', status ?? 'all', page, id],
     queryFn: async () => {
       const res = await api.get<AdminZikrRequestPage>('/api/admin/zikr-requests', {
-        params: { status, page },
+        params: { status, page, id: id || undefined },
       });
       return res.data;
     },
@@ -74,6 +74,7 @@ export function useApproveZikrRequest() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['admin', 'zikr-requests'] });
       void queryClient.invalidateQueries({ queryKey: ['zikr', 'library', 'global'] });
+      void queryClient.invalidateQueries({ queryKey: ['admin', 'zikr-library'] });
     },
   });
 }
@@ -87,6 +88,7 @@ export function useReopenZikrRequest() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['admin', 'zikr-requests'] });
       void queryClient.invalidateQueries({ queryKey: ['zikr', 'library', 'global'] });
+      void queryClient.invalidateQueries({ queryKey: ['admin', 'zikr-library'] });
     },
   });
 }
@@ -150,6 +152,7 @@ export interface LibraryItemEditInput {
   sourceUrl?: string;
   grade?: string;
   virtue?: string;
+  category?: GlobalZikrCategory;
 }
 
 /** Servant-only — full-field edit of an already-published library item. */
@@ -169,6 +172,7 @@ export function useUpdateLibraryItem() {
 export function useDeleteLibraryItem() {
   const queryClient = useQueryClient();
   return useMutation({
+    meta: { success: 'Removed from the library.' },
     mutationFn: (id: string) => api.delete(`/api/admin/zikr-requests/library/${id}`),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['admin', 'zikr-library'] });

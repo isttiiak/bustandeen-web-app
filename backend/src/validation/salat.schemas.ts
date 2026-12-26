@@ -243,27 +243,67 @@ export const setTahajjudSchema = z.object({
   }),
 });
 
+const naflTypes = z
+  .array(
+    z.enum([
+      'tahajjud',
+      'ishraq',
+      'duha',
+      'awwabin',
+      'witr',
+      'tahiyyat_wudu',
+      'tahiyyat_masjid',
+      'hajat',
+      'istikharah',
+      'tarawih',
+    ])
+  )
+  .default([]);
+
+/** A prayer date (Fajr to Fajr) touches two Hijri days: its own date, and the next from Maghrib. */
+const onPrayerDate = (day: string, date: string): boolean => {
+  const next = new Date(Date.parse(`${date}T12:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+  return day === date || day === next;
+};
+const dayIssue = { message: 'day must be the prayer date or the next date', path: ['day'] };
+
 export const updateNaflSchema = z.object({
-  body: z.object({
-    completed: z.boolean(),
-    types: z
-      .array(
-        z.enum([
-          'tahajjud',
-          'ishraq',
-          'duha',
-          'awwabin',
-          'witr',
-          'tahiyyat_wudu',
-          'tahiyyat_masjid',
-          'hajat',
-          'istikharah',
-          'tarawih',
-        ])
-      )
-      .default([]),
-    rakat: z.number().int().min(2).max(200).default(2),
-    date: replayedClientToday.optional(),
-    completedAt: z.string().datetime().optional(),
-  }),
+  body: z
+    .object({
+      completed: z.boolean(),
+      types: naflTypes,
+      rakat: z.number().int().min(2).max(200).default(2),
+      date: replayedClientToday.optional(),
+      completedAt: z.string().datetime().optional(),
+      /** The Hijri day of the tap (from v5.214.0): where a kind it adds is counted. */
+      day: replayedClientToday.optional(),
+    })
+    .refine((b) => !b.day || (!!b.date && onPrayerDate(b.day, b.date)), dayIssue),
+});
+
+export const setNaflDaySchema = z.object({
+  body: z
+    .object({
+      /** The Hijri day, named by the date of its daylight. May be queued offline. */
+      day: replayedClientToday,
+      /** The prayer date of the tap. */
+      date: replayedClientToday,
+      completed: z.boolean(),
+      types: naflTypes,
+      rakat: z.number().int().min(2).max(200).default(2),
+      completedAt: z.string().datetime().optional(),
+    })
+    .refine((b) => onPrayerDate(b.day, b.date), dayIssue),
+});
+
+const DAY = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+const MAX_NAFL_DAYS = 62;
+export const getNaflDaysSchema = z.object({
+  query: z
+    .object({ from: DAY, to: DAY })
+    .refine(
+      (q) => q.from <= q.to && Date.parse(q.to) - Date.parse(q.from) < MAX_NAFL_DAYS * 86_400_000,
+      { message: `from must not be after to, at most ${MAX_NAFL_DAYS} days` }
+    ),
+  body: z.object({}).optional(),
 });

@@ -39,16 +39,15 @@ const sizes = (dir: string): Record<string, number> =>
 
 /** Pages over the limit (none of them part of P4-1), at their length today. */
 const PAGE_CAPS: Record<string, number> = {
-  'pages/FastingTracker.tsx': 944,
+  'pages/FastingTracker.tsx': 907,
   'pages/ZikrCounter.tsx': 873,
   'pages/IslamicCalendar.tsx': 692,
-  'pages/AdminZikrRequests.tsx': 672,
   'pages/QuranAnalytics.tsx': 612,
 };
 
 /** Components and hooks over the limit, at their length when this guard was added. */
 const PART_CAPS: Record<string, number> = {
-  'hooks/useSalatLog.ts': 817,
+  'hooks/useSalatLog.ts': 770,
   'components/calendar/DownloadSheet.tsx': 806,
   'components/Navbar.tsx': 622,
   'components/QuranSettings.tsx': 590,

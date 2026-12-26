@@ -106,6 +106,10 @@ export interface IUser extends Document {
    * 2 times, most recently 4 days ago" instead of re-drafting blind. */
   reengagementEmailSentAt?: Date | null;
   reengagementEmailCount: number;
+  /** When the person turned update and re-engagement emails off (Settings, the
+   * email's own link, or their mail app); null or absent = they get them.
+   * Service emails (receipts, replies, sign-in) never look at this. */
+  emailOptOutAt?: Date | null;
   /** Servant-only abuse control (adminUsers.service.ts) — blocks sign-in at
    * both requireAuth (every other authenticated route) and /api/auth/verify
    * itself. Never a substitute for account deletion: the account and its
@@ -175,7 +179,7 @@ const userSchema = new Schema(
       default: undefined,
     },
     birthDate: { type: Date },
-    hijriOffset: { type: Number, default: 0, min: -1, max: 1 },
+    hijriOffset: { type: Number, default: 0, min: -2, max: 2 },
     hijriOffsetSet: { type: Boolean },
     dayStartMode: {
       type: String,
@@ -190,6 +194,7 @@ const userSchema = new Schema(
     activeDay: { type: String, default: null },
     reengagementEmailSentAt: { type: Date, default: null },
     reengagementEmailCount: { type: Number, default: 0 },
+    emailOptOutAt: { type: Date, default: null },
     disabled: { type: Boolean, default: false },
     disabledAt: { type: Date, default: null },
     disabledReason: { type: String, default: null, maxlength: 500 },

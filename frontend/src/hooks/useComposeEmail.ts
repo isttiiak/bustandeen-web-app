@@ -13,6 +13,7 @@ export interface ComposeEmailInput {
 export function useSendComposedEmail() {
   const queryClient = useQueryClient();
   return useMutation({
+    meta: { showsError: true },
     mutationFn: async (input: ComposeEmailInput) => {
       await api.post('/api/admin/compose-email/send', input);
     },

@@ -48,8 +48,10 @@ export const submitDonationSchema = z.object({
       amount: amountField,
       transactionDate: transactionDateField,
       message: z.string().trim().max(500).optional(),
-      showNamePublicly: z.boolean().optional().default(false),
       isAnonymous: z.boolean().optional().default(false),
+      // Signed-in donors only: link this donation to the account, so it shows in
+      // their own history. Off unless they ask; then the donation stays unlinked.
+      saveToHistory: z.boolean().optional().default(false),
     })
     // Donor name is only optional when donating anonymously — this can't be
     // expressed as a plain per-field rule since it depends on isAnonymous.
@@ -64,7 +66,12 @@ export const adminListQuerySchema = z.object({
     status: z.enum(['pending', 'verified', 'rejected']).optional(),
     page: z.coerce.number().int().min(1).optional().default(1),
     limit: z.coerce.number().int().min(1).max(100).optional().default(20),
+    id: z.string().max(24).optional(),
   }),
+});
+
+export const exportDonationsSchema = z.object({
+  body: z.object({ status: z.enum(['pending', 'verified', 'rejected']).optional() }),
 });
 
 // Verify/reject now send a full, admin-edited email body (prefilled from a
@@ -98,8 +105,8 @@ export const publishQuarterlySchema = z.object({
   }),
 });
 
-export const donorEmailDraftQuerySchema = z.object({
-  query: z.object({ email: z.string().trim().email() }),
+export const donorEmailDraftSchema = z.object({
+  body: z.object({ email: z.string().trim().email() }),
 });
 
 export const donorEmailSendSchema = z.object({

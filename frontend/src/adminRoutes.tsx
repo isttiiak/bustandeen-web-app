@@ -3,6 +3,7 @@
 // was; admin.bustandeen.com/ itself redirects to /admin (vercel.json).
 import { lazy } from 'react';
 import { Navigate, Route, Routes } from 'react-router';
+import { PRACTICE } from './practice/practiceMode.js';
 import { AdminProtected, GeneralDomainProtected, ServantProtected } from './adminGuards.js';
 
 const AdminHome = lazy(() => import('./pages/AdminHome.js'));
@@ -11,12 +12,15 @@ const AdminZikrRequests = lazy(() => import('./pages/AdminZikrRequests.js'));
 const AdminUsers = lazy(() => import('./pages/AdminUsers.js'));
 const AdminUserDetail = lazy(() => import('./pages/AdminUserDetail.js'));
 const AdminAccounts = lazy(() => import('./pages/AdminAccounts.js'));
+const AdminMyAccount = lazy(() => import('./pages/AdminMyAccount.js'));
+const AdminInvite = lazy(() => import('./pages/AdminInvite.js'));
 const AdminFeedback = lazy(() => import('./pages/AdminFeedback.js'));
 const AdminAuditLog = lazy(() => import('./pages/AdminAuditLog.js'));
 const AdminOpsHealth = lazy(() => import('./pages/AdminOpsHealth.js'));
 const AdminBroadcast = lazy(() => import('./pages/AdminBroadcast.js'));
 const AdminMoonSighting = lazy(() => import('./pages/AdminMoonSighting.js'));
 const AdminComposeEmail = lazy(() => import('./pages/AdminComposeEmail.js'));
+const AdminGuide = lazy(() => import('./pages/AdminGuide.js'));
 const AdminReferences = lazy(() => import('./pages/AdminReferences.js'));
 
 export default function AdminRoutes() {
@@ -144,6 +148,25 @@ export default function AdminRoutes() {
           </AdminProtected>
         }
       />
+      <Route
+        path="/admin/account"
+        element={
+          // Practice mode has no account.
+          <AdminProtected>
+            {PRACTICE ? <Navigate to="/admin" replace /> : <AdminMyAccount />}
+          </AdminProtected>
+        }
+      />
+      <Route
+        path="/admin/guide"
+        element={
+          <AdminProtected>
+            <AdminGuide />
+          </AdminProtected>
+        }
+      />
+      {/* Not behind the gate: an invited person has no sign-in yet. */}
+      <Route path="/admin/invite" element={<AdminInvite />} />
       <Route path="*" element={<Navigate to="/admin" replace />} />
     </Routes>
   );

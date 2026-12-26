@@ -1,25 +1,25 @@
 import User from '../models/User.js';
 import UpdateEmailCampaign, {
+  CampaignState,
   IUpdateEmailCampaign,
   IUpdateEmailRecipient,
   NotSetMode,
+  UPDATE_EMAIL_MAX,
   UpdateEmailAudience,
 } from '../models/UpdateEmailCampaign.js';
 import { sendMail } from './email.service.js';
-import { toSimpleHtml } from './sadaqahEmail.templates.js';
+import { withUnsubscribe } from './emailUpdates.service.js';
 import { EMAIL_TAGLINE, SIGN_OFF } from './emailBrand.js';
+import { httpError } from '../utils/httpError.js';
 
-const httpError = (status: number, message: string): Error & { status: number } => {
-  const err = new Error(message) as Error & { status: number };
-  err.status = status;
-  return err;
-};
-
-/** Emails per request. Small on purpose: each is a real SMTP round trip, and a
- * serverless request has a hard time limit, so the admin page loops. */
+/** After this many, the accounts are asked again who may still be emailed. */
 const CHUNK_SIZE = 20;
 const MAX_RECIPIENTS = 2000;
 const SEND_CONCURRENCY = 4;
+/** One run stops here, so its last emails end before the function's 300 s. */
+const RUN_MS = 200_000;
+/** So many in a row is a mailbox that refuses, not a few wrong addresses. */
+const FAILURES_IN_A_ROW = 8;
 
 type Group = 'male' | 'female' | 'unset' | 'custom';
 
@@ -36,8 +36,11 @@ const groupOf = (gender?: string | null): Group =>
 const firstNameOf = (u: { firstName?: string | null; displayName?: string | null }): string =>
   (u.firstName?.trim() || u.displayName?.trim() || '').split(/\s+/)[0] ?? '';
 
+const REACHABLE = { disabled: { $ne: true }, email: { $exists: true, $ne: '' } };
+
+/** Accounts a group send may reach: open, and not opted out. */
 async function loadAudienceUsers(): Promise<AudienceUser[]> {
-  const rows = await User.find({ disabled: { $ne: true }, email: { $exists: true, $ne: '' } })
+  const rows = await User.find({ ...REACHABLE, emailOptOutAt: null })
     .select('uid email firstName displayName gender')
     .lean();
   return rows
@@ -58,14 +61,21 @@ export interface AudienceSummary {
    * to say"), listed so they can be picked one by one. Capped for the page. */
   notSetUsers: Array<{ uid: string; email: string; name: string }>;
   notSetListTruncated: boolean;
+  /** Turned update emails off, so in none of the counts above. */
+  optedOut: number;
   trailer: string;
+  /** The longest message that can be sent, closing lines included. */
+  maxLength: number;
   sender: string;
 }
 
 const NOT_SET_LIST_CAP = 300;
 
 export async function getAudienceSummary(): Promise<AudienceSummary> {
-  const users = await loadAudienceUsers();
+  const [users, optedOut] = await Promise.all([
+    loadAudienceUsers(),
+    User.countDocuments({ ...REACHABLE, emailOptOutAt: { $ne: null } }),
+  ]);
   const unset = users.filter((u) => u.group === 'unset');
   return {
     brothers: users.filter((u) => u.group === 'male').length,
@@ -75,7 +85,9 @@ export async function getAudienceSummary(): Promise<AudienceSummary> {
       .slice(0, NOT_SET_LIST_CAP)
       .map((u) => ({ uid: u.uid, email: u.email, name: u.name })),
     notSetListTruncated: unset.length > NOT_SET_LIST_CAP,
+    optedOut,
     trailer: SIGN_OFF,
+    maxLength: UPDATE_EMAIL_MAX,
     sender: 'ansar@bustandeen.com',
   };
 }
@@ -119,33 +131,74 @@ function normaliseEmails(emails: string[]): string[] {
   return [...new Set(emails.map((e) => e.trim().toLowerCase()).filter(Boolean))];
 }
 
+/** `uid` of a typed address that belongs to no account. */
+const NO_ACCOUNT = 'custom:';
+const OPTED_OUT = 'Turned update emails off';
+
+/** The accounts behind typed addresses, whatever the letter case. */
+async function accountsByEmail(
+  emails: string[]
+): Promise<Map<string, { uid: string; name: string; optedOut: boolean }>> {
+  const rows = await User.find({ email: { $in: emails } })
+    .collation({ locale: 'en', strength: 2 })
+    .select('uid email firstName displayName emailOptOutAt')
+    // Two accounts can share an address: the one that opted out comes last and wins.
+    .sort({ emailOptOutAt: 1 })
+    .lean();
+  return new Map(
+    rows.map((u) => [
+      u.email.toLowerCase(),
+      { uid: u.uid, name: firstNameOf(u), optedOut: !!u.emailOptOutAt },
+    ])
+  );
+}
+
 export async function createCampaign(
   input: CampaignInput,
-  createdBy: string
+  createdBy: string,
+  state: 'sending' | 'prepared'
 ): Promise<IUpdateEmailCampaign> {
-  const users = await loadAudienceUsers();
+  const body = withTrailer(input.body);
+  if (body.length > UPDATE_EMAIL_MAX) {
+    throw httpError(
+      400,
+      `The message is ${body.length - UPDATE_EMAIL_MAX} characters too long (the closing lines count too).`
+    );
+  }
   const custom = normaliseEmails(input.customEmails ?? []);
   if (custom.length > 0) {
-    // Special or test send: exactly these addresses. When one belongs to an
-    // account, its first name is kept only so the history reads well.
-    const byEmail = new Map(users.map((u) => [u.email.toLowerCase(), u]));
+    // Special or test send: exactly these addresses, except people who turned
+    // update emails off. When one belongs to an account, its first name is
+    // kept so the history reads well.
+    const byEmail = await accountsByEmail(custom);
+    const recipients = custom.map((email) => {
+      const account = byEmail.get(email);
+      return {
+        uid: account?.uid ?? `${NO_ACCOUNT}${email}`,
+        email,
+        name: account?.name ?? '',
+        group: 'custom' as const,
+        ...(account?.optedOut
+          ? { status: 'skipped' as const, error: OPTED_OUT }
+          : { status: 'pending' as const }),
+      };
+    });
+    if (!recipients.some((r) => r.status === 'pending')) {
+      throw httpError(400, 'Everyone on this list has turned update emails off.');
+    }
     return UpdateEmailCampaign.create({
       subject: input.subject,
-      body: withTrailer(input.body),
+      body,
       audience: 'custom',
       createdBy,
-      recipients: custom.map((email) => ({
-        uid: byEmail.get(email)?.uid ?? `custom:${email}`,
-        email,
-        name: byEmail.get(email)?.name ?? '',
-        group: 'custom',
-        status: 'pending',
-      })),
+      state,
+      recipients,
     });
   }
   if (!input.audience || !input.notSetMode) {
     throw httpError(400, 'Choose a group or enter custom recipients.');
   }
+  const users = await loadAudienceUsers();
   const recipients = selectRecipients(users, input.audience, input.notSetMode, input.selectedUids);
   if (recipients.length === 0) throw httpError(400, 'No recipients match this selection.');
   if (recipients.length > MAX_RECIPIENTS) {
@@ -153,91 +206,205 @@ export async function createCampaign(
   }
   return UpdateEmailCampaign.create({
     subject: input.subject,
-    body: withTrailer(input.body),
+    body,
     audience: input.audience,
     notSetMode: input.notSetMode,
     createdBy,
+    state,
     recipients: recipients.map((r) => ({ ...r, status: 'pending' })),
   });
 }
 
-/** Longer than one chunk can take (the function's maxDuration is 30 s), so a
- *  lease only expires on its own when the request holding it died. */
-const SEND_LEASE_MS = 60_000;
+/** Longer than a function can live (api/send.ts, 300 s), so a lease only
+ *  expires on its own when the request holding it died. */
+const SEND_LEASE_MS = 330_000;
 
 /** Takes the campaign's send lease, or returns null when another request
- *  holds it. Throws 404 when the campaign does not exist. */
-async function takeLease(id: string): Promise<IUpdateEmailCampaign | null> {
+ *  holds it or it is not in one of these states. */
+const takeLease = (
+  id: string,
+  states: (CampaignState | null)[]
+): Promise<IUpdateEmailCampaign | null> => {
   const now = new Date();
-  const campaign = await UpdateEmailCampaign.findOneAndUpdate(
-    { _id: id, $or: [{ sendingUntil: null }, { sendingUntil: { $lt: now } }] },
+  return UpdateEmailCampaign.findOneAndUpdate(
+    {
+      _id: { $eq: id },
+      state: { $in: states },
+      $or: [{ sendingUntil: null }, { sendingUntil: { $lt: now } }],
+    },
     { $set: { sendingUntil: new Date(now.getTime() + SEND_LEASE_MS) } },
     { returnDocument: 'after' }
   );
-  if (campaign) return campaign;
-  if (!(await UpdateEmailCampaign.exists({ _id: id }))) throw httpError(404, 'Campaign not found');
-  return null;
-}
+};
 
-/** The campaign as it stands, for a caller that could not take the lease. */
-async function current(id: string): Promise<IUpdateEmailCampaign> {
+/** The campaign as it stands. */
+export async function findCampaign(id: string): Promise<IUpdateEmailCampaign> {
   const campaign = await UpdateEmailCampaign.findById(id);
   if (!campaign) throw httpError(404, 'Campaign not found');
   return campaign;
 }
 
+/** Asks again right before sending: a send can be finished days after it began.
+ *  Anyone who opted out, was blocked or deleted their account since is skipped. */
+async function skipUnwilling(batch: IUpdateEmailRecipient[]): Promise<IUpdateEmailRecipient[]> {
+  const accounts = batch.filter((r) => !r.uid.startsWith(NO_ACCOUNT));
+  const rows = await User.find({ uid: { $in: accounts.map((r) => r.uid) } })
+    .select('uid disabled emailOptOutAt')
+    .lean();
+  const byUid = new Map(rows.map((u) => [u.uid, u]));
+  for (const r of accounts) {
+    const user = byUid.get(r.uid);
+    if (user && !user.disabled && !user.emailOptOutAt) continue;
+    r.status = 'skipped';
+    r.error = user?.emailOptOutAt ? OPTED_OUT : 'Account blocked or deleted';
+  }
+  return batch.filter((r) => r.status === 'pending');
+}
+
+const waiting = (c: IUpdateEmailCampaign) => c.recipients.filter((r) => r.status === 'pending');
+
 /**
- * Sends the next CHUNK_SIZE pending recipients. Safe to call repeatedly and
- * from two tabs at once: only the request holding the lease sends; any other
- * gets the campaign back with `busy: true` and nothing sent.
+ * Sends to everyone still waiting, until none is left, the team pauses or
+ * cancels it, or `budgetMs` is over. Safe to call at any time and twice at
+ * once: only the request holding the lease sends. What is left after the time
+ * is over is sent by the next call: the open panel page, or the daily job.
  */
-export async function sendNextChunk(
-  id: string
-): Promise<{ campaign: IUpdateEmailCampaign; busy: boolean }> {
-  const campaign = await takeLease(id);
-  if (!campaign) return { campaign: await current(id), busy: true };
+export async function sendCampaign(id: string, budgetMs = RUN_MS): Promise<void> {
+  const end = Date.now() + budgetMs;
+  const campaign = await takeLease(id, ['sending']);
+  if (!campaign) return;
+
+  const sendOne = async (r: IUpdateEmailRecipient): Promise<void> => {
+    // One shared message for everyone; only the unsubscribe link is personal.
+    const messageId = await sendMail({
+      to: r.email,
+      subject: campaign.subject,
+      ...withUnsubscribe(campaign.body, r.uid.startsWith(NO_ACCOUNT) ? null : r.uid),
+      from: 'ansar',
+    });
+    if (messageId) {
+      r.status = 'sent';
+      r.sentAt = new Date();
+      r.error = undefined;
+    } else {
+      r.status = 'failed';
+      r.error = 'Send failed (see System & ops health)';
+    }
+  };
+  const mayGoOn = async () =>
+    Date.now() < end &&
+    !!(await UpdateEmailCampaign.exists({ _id: campaign._id, state: 'sending' }));
+
+  let failures = 0;
+  const sendChunk = async (batch: IUpdateEmailRecipient[]): Promise<boolean> => {
+    for (let i = 0; i < batch.length; i += SEND_CONCURRENCY) {
+      if (!(await mayGoOn())) return false;
+      const group = batch.slice(i, i + SEND_CONCURRENCY);
+      await Promise.all(group.map(sendOne));
+      // Saved after every group: if this request dies, the next one can repeat
+      // at most the group in progress.
+      await campaign.save();
+      failures = group.every((r) => r.status === 'failed') ? failures + group.length : 0;
+      if (failures >= FAILURES_IN_A_ROW && waiting(campaign).length > 0) {
+        await UpdateEmailCampaign.updateOne(
+          { _id: campaign._id, state: 'sending' },
+          { $set: { state: 'paused', pausedReason: `${failures} emails in a row were refused.` } }
+        );
+        return false;
+      }
+    }
+    return true;
+  };
 
   try {
-    const batch = campaign.recipients.filter((r) => r.status === 'pending').slice(0, CHUNK_SIZE);
-    const sendOne = async (r: IUpdateEmailRecipient): Promise<void> => {
-      // One shared message for everyone: bulk updates address the whole community.
-      const text = campaign.body;
-      const messageId = await sendMail({
-        to: r.email,
-        subject: campaign.subject,
-        text,
-        html: toSimpleHtml(text),
-        from: 'ansar',
-      });
-      if (messageId) {
-        r.status = 'sent';
-        r.sentAt = new Date();
-        r.error = undefined;
-      } else {
-        r.status = 'failed';
-        r.error = 'Send failed (see System & ops health)';
-      }
-    };
-
-    for (let i = 0; i < batch.length; i += SEND_CONCURRENCY) {
-      await Promise.all(batch.slice(i, i + SEND_CONCURRENCY).map(sendOne));
+    let next = waiting(campaign).slice(0, CHUNK_SIZE);
+    while (next.length > 0 && (await sendChunk(await skipUnwilling(next)))) {
+      next = waiting(campaign).slice(0, CHUNK_SIZE);
     }
   } finally {
-    campaign.markModified('recipients');
     campaign.sendingUntil = null;
     await campaign.save();
   }
-  return { campaign, busy: false };
+  if (waiting(campaign).length === 0) {
+    await UpdateEmailCampaign.updateOne(
+      { _id: campaign._id, state: 'sending' },
+      { $set: { state: 'done' } }
+    );
+  }
 }
 
-/** Puts failed recipients back to pending. Refused (409) while a chunk is
- *  being sent, since that send saves the whole recipient list when it ends. */
+/** The daily job: finishes what a run could not. Only campaigns the team wants
+ *  sent; one from before v5.221.0 has no state and is left alone. */
+export async function sendWaitingCampaigns(): Promise<{ continued: number; left: number }> {
+  const end = Date.now() + RUN_MS;
+  const rows = await UpdateEmailCampaign.find({ state: 'sending' })
+    .sort({ createdAt: 1 })
+    .select('_id')
+    .lean();
+  for (const row of rows) {
+    if (Date.now() < end) await sendCampaign(row._id.toString(), end - Date.now());
+  }
+  return {
+    continued: rows.length,
+    left: await UpdateEmailCampaign.countDocuments({ state: 'sending' }),
+  };
+}
+
+/** Changes what the team wants, if it is in one of `from` and people wait. */
+async function setState(
+  id: string,
+  from: (CampaignState | null)[],
+  state: CampaignState,
+  refusal: string
+): Promise<IUpdateEmailCampaign> {
+  const campaign = await UpdateEmailCampaign.findOneAndUpdate(
+    { _id: { $eq: id }, state: { $in: from }, 'recipients.status': 'pending' },
+    { $set: { state, pausedReason: null } },
+    { returnDocument: 'after' }
+  );
+  if (campaign) return campaign;
+  await findCampaign(id);
+  throw httpError(409, refusal);
+}
+
+/** The emails being sent this second still go out; no others do. */
+export const pauseCampaign = (id: string) =>
+  setState(id, ['sending'], 'paused', 'This update is not being sent now.');
+
+/** What an Ansar prepared goes out, to the people chosen then. */
+export const sendPrepared = (id: string) =>
+  setState(id, ['prepared'], 'sending', 'This update was already sent or cancelled.');
+
+export const resumeCampaign = (id: string) =>
+  setState(id, ['paused', null], 'sending', 'This update cannot be resumed.');
+
+/** For good: nobody still waiting gets it. */
+export const cancelCampaign = (id: string) =>
+  setState(
+    id,
+    ['prepared', 'sending', 'paused', null],
+    'cancelled',
+    'This update cannot be cancelled now.'
+  );
+
+/** Puts failed recipients back to pending and lets it be sent again. Refused
+ *  while it is being sent, since that saves the whole recipient list. */
 export async function retryFailed(id: string): Promise<IUpdateEmailCampaign> {
-  const campaign = await takeLease(id);
-  if (!campaign) throw httpError(409, 'Sending is in progress. Try again in a minute.');
+  const campaign = await takeLease(id, ['sending', 'paused', 'done', null]);
+  if (!campaign) {
+    const { state } = await findCampaign(id);
+    throw httpError(
+      409,
+      state === 'cancelled'
+        ? 'This update was cancelled.'
+        : 'Sending is in progress. Try again in a few minutes.'
+    );
+  }
   for (const r of campaign.recipients) if (r.status === 'failed') r.status = 'pending';
   campaign.markModified('recipients');
   campaign.sendingUntil = null;
+  campaign.state = 'sending';
+  campaign.pausedReason = null;
   await campaign.save();
   return campaign;
 }
@@ -253,6 +420,11 @@ export interface CampaignSummary {
   sent: number;
   failed: number;
   pending: number;
+  skipped: number;
+  state: CampaignState;
+  pausedReason: string | null;
+  /** A request is sending it at this moment. */
+  working: boolean;
 }
 
 export const summarise = (c: IUpdateEmailCampaign): CampaignSummary => ({
@@ -266,6 +438,10 @@ export const summarise = (c: IUpdateEmailCampaign): CampaignSummary => ({
   sent: c.recipients.filter((r) => r.status === 'sent').length,
   failed: c.recipients.filter((r) => r.status === 'failed').length,
   pending: c.recipients.filter((r) => r.status === 'pending').length,
+  skipped: c.recipients.filter((r) => r.status === 'skipped').length,
+  state: waiting(c).length === 0 ? 'done' : (c.state ?? 'paused'),
+  pausedReason: c.pausedReason ?? null,
+  working: !!c.sendingUntil && c.sendingUntil > new Date(),
 });
 
 export async function listCampaigns(): Promise<CampaignSummary[]> {
@@ -276,7 +452,6 @@ export async function listCampaigns(): Promise<CampaignSummary[]> {
 export async function getCampaign(
   id: string
 ): Promise<{ summary: CampaignSummary; body: string; recipients: IUpdateEmailRecipient[] }> {
-  const c = await UpdateEmailCampaign.findById(id);
-  if (!c) throw httpError(404, 'Campaign not found');
+  const c = await findCampaign(id);
   return { summary: summarise(c), body: c.body, recipients: c.recipients };
 }

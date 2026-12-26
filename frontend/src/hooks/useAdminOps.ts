@@ -1,6 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 import api from '../lib/api.js';
 
+/** Ops health looks again every minute while it is open and in front. */
+const REFRESH_MS = 60_000;
+
 export interface SenderDiagnostics {
   configured: boolean;
   resolvedUser: string | null;
@@ -38,6 +41,7 @@ export function useOpsHealth() {
       return res.data;
     },
     staleTime: 15_000,
+    refetchInterval: REFRESH_MS,
   });
 }
 
@@ -56,6 +60,7 @@ export function useRateLimitHits() {
       return res.data.hits;
     },
     staleTime: 15_000,
+    refetchInterval: REFRESH_MS,
   });
 }
 
@@ -86,6 +91,7 @@ export function useStorageUsage() {
       return res.data;
     },
     staleTime: 60_000,
+    refetchInterval: REFRESH_MS,
   });
 }
 
@@ -116,6 +122,7 @@ export function useCspViolations() {
       return res.data;
     },
     staleTime: 60_000,
+    refetchInterval: REFRESH_MS,
   });
 }
 
@@ -147,5 +154,6 @@ export function useClientErrors() {
       return res.data;
     },
     staleTime: 60_000,
+    refetchInterval: REFRESH_MS,
   });
 }

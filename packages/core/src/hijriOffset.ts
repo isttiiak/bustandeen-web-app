@@ -63,8 +63,8 @@ export interface HijriInputs {
 
 const DAY = 86_400_000;
 
-/** The user's own offset (Settings): -1, 0 or +1. */
-export const clampOffset = (n: number): number => (n === -1 || n === 1 ? n : 0);
+/** The user's own offset (Settings): -2 to +2 whole days (-1 to +1 before core 0.13.0); anything else is 0. */
+export const clampOffset = (n: number): number => (Math.abs(n) === 1 || Math.abs(n) === 2 ? n : 0);
 
 export function addDays(day: string, n: number): string {
   return new Date(Date.parse(`${day}T12:00:00Z`) + n * DAY).toISOString().slice(0, 10);

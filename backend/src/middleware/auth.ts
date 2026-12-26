@@ -4,9 +4,11 @@ import {
   isFirebaseInitialized,
   decodeUnverifiedJwt,
 } from '../config/firebaseAdmin.js';
-import AdminAccount from '../models/AdminAccount.js';
+import AdminAccount, { type IAdminAccount } from '../models/AdminAccount.js';
 import { checkMfaProof } from '../utils/adminMfaProof.js';
 import { isAdminMfaRequired } from '../services/adminSetting.service.js';
+import { recordSignIn, relinkAdmin } from '../services/adminSignIn.service.js';
+import { logServerError } from '../lib/logger.js';
 
 type AdminMfaState = 'ok' | 'verify' | 'enroll';
 
@@ -56,56 +58,61 @@ export const isUnverifiedPasswordAccount = (decoded: {
   decoded.email_verified !== true &&
   decoded.firebase?.sign_in_provider === 'password';
 
+type AuthResult = { user: Request['user'] } | { status: number; error: string };
+
+/** Who a request's Bearer token belongs to, or why it cannot be accepted. */
+const authenticate = async (req: Request, allowUnverified: boolean): Promise<AuthResult> => {
+  try {
+    const authHeader = req.headers.authorization ?? '';
+    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : null;
+    if (!token) return { status: 401, error: 'Missing Bearer token' };
+
+    if (isFirebaseInitialized()) {
+      const decoded = await verifyFirebaseToken(token);
+      if (!allowUnverified && isUnverifiedPasswordAccount(decoded)) {
+        return { status: 403, error: 'email_not_verified' };
+      }
+      if (await isUserDisabled(decoded.uid)) return { status: 403, error: 'account_disabled' };
+      return { user: { ...(decoded as Record<string, unknown>), uid: decoded.uid } };
+    }
+
+    // Dev bypass: only in non-production environments
+    if (devAuthBypassAllowed()) {
+      const payload = decodeUnverifiedJwt(token);
+      // The unverified token is the request's own text: its uid must be a plain,
+      // non-empty string. An object such as {"$ne": null} would otherwise reach every
+      // query as a MongoDB operator (CodeQL js/sql-injection, triage 2026-11-28).
+      const uid = payload?.['uid'];
+      if (typeof uid !== 'string' || !uid) return { status: 401, error: 'Invalid token' };
+      if (await isUserDisabled(uid)) return { status: 403, error: 'account_disabled' };
+      // uid last, so nothing else in the token can replace it.
+      return { user: { ...payload, uid } };
+    }
+
+    return { status: 500, error: 'Auth not configured' };
+  } catch {
+    return { status: 401, error: 'Unauthorized' };
+  }
+};
+
 const makeRequireAuth =
   (allowUnverified: boolean) =>
   async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-    try {
-      const authHeader = req.headers.authorization ?? '';
-      const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : null;
-      if (!token) {
-        res.status(401).json({ ok: false, error: 'Missing Bearer token' });
-        return;
-      }
-
-      if (isFirebaseInitialized()) {
-        const decoded = await verifyFirebaseToken(token);
-        if (!allowUnverified && isUnverifiedPasswordAccount(decoded)) {
-          res.status(403).json({ ok: false, error: 'email_not_verified' });
-          return;
-        }
-        if (await isUserDisabled(decoded.uid)) {
-          res.status(403).json({ ok: false, error: 'account_disabled' });
-          return;
-        }
-        req.user = { ...(decoded as Record<string, unknown>), uid: decoded.uid };
-        return next();
-      }
-
-      // Dev bypass: only in non-production environments
-      if (devAuthBypassAllowed()) {
-        const payload = decodeUnverifiedJwt(token);
-        // The unverified token is the request's own text: its uid must be a plain,
-        // non-empty string. An object such as {"$ne": null} would otherwise reach every
-        // query as a MongoDB operator (CodeQL js/sql-injection, triage 2026-11-28).
-        const uid = payload?.['uid'];
-        if (typeof uid !== 'string' || !uid) {
-          res.status(401).json({ ok: false, error: 'Invalid token' });
-          return;
-        }
-        if (await isUserDisabled(uid)) {
-          res.status(403).json({ ok: false, error: 'account_disabled' });
-          return;
-        }
-        // uid last, so nothing else in the token can replace it.
-        req.user = { ...payload, uid };
-        return next();
-      }
-
-      res.status(500).json({ ok: false, error: 'Auth not configured' });
-    } catch {
-      res.status(401).json({ ok: false, error: 'Unauthorized' });
+    const result = await authenticate(req, allowUnverified);
+    if ('error' in result) {
+      res.status(result.status).json({ ok: false, error: result.error });
+      return;
     }
+    req.user = result.user;
+    next();
   };
+
+/** For a public route that offers a signed-in person something extra: the uid,
+ *  or null. It never refuses the request, so it must never guard anything. */
+export const signedInUid = async (req: Request): Promise<string | null> => {
+  const result = await authenticate(req, false);
+  return 'user' in result ? result.user.uid : null;
+};
 
 /** Every protected route: a signed-in user with a confirmed email. */
 export const requireAuth = makeRequireAuth(false);
@@ -159,6 +166,28 @@ export const isAdminEmail = (email: string | null | undefined): boolean => {
  * existing controller code that reads req.user.email for reviewedBy/
  * verifiedBy needs no changes).
  */
+/**
+ * Why Firebase refused an admin token. 'ended': a real sign-in that is over (revoked by a
+ * password reset, or expired). 'invalid': not a usable admin sign-in. 'unavailable': the token
+ * could not be checked at all, which says nothing about the admin and must never sign them out.
+ */
+export const adminTokenProblem = (err: unknown): 'ended' | 'invalid' | 'unavailable' => {
+  const { code, message } = (err ?? {}) as { code?: string; message?: string };
+  if (code === 'auth/id-token-revoked' || code === 'auth/id-token-expired') return 'ended';
+  if (code === 'auth/user-disabled' || code === 'auth/user-not-found') return 'invalid';
+  // Firebase Admin reports a failed download of Google's public keys as a bad argument too.
+  if (code === 'auth/argument-error' && !/fetching public keys/i.test(message ?? '')) {
+    return 'invalid';
+  }
+  return 'unavailable';
+};
+
+/** The database or Firebase did not answer: 503, so the panel keeps the admin signed in. */
+const adminUnavailable = (err: unknown, req: Request, res: Response): void => {
+  logServerError(err instanceof Error ? err : new Error(String(err)), req, 503);
+  res.status(503).json({ ok: false, error: 'admin_unavailable' });
+};
+
 const makeRequireAdminAuth =
   (requireMfa: boolean) =>
   async (req: Request, res: Response, next: NextFunction): Promise<void> => {
@@ -174,7 +203,21 @@ const makeRequireAdminAuth =
       let authTime: number | undefined;
       if (isFirebaseInitialized()) {
         // The admin panel is small and powerful: a revoked admin sign-in stops at once.
-        const decoded = await verifyFirebaseToken(token, true);
+        let decoded;
+        try {
+          decoded = await verifyFirebaseToken(token, true);
+        } catch (err) {
+          const problem = adminTokenProblem(err);
+          if (problem === 'unavailable') {
+            adminUnavailable(err, req, res);
+            return;
+          }
+          res.status(401).json({
+            ok: false,
+            error: problem === 'ended' ? 'admin_session_expired' : 'admin_session_required',
+          });
+          return;
+        }
         uid = decoded.uid;
         authTime = decoded.auth_time;
         if (decoded.email && decoded.email_verified) verifiedEmail = decoded.email.toLowerCase();
@@ -191,23 +234,15 @@ const makeRequireAdminAuth =
         return;
       }
 
-      let account = await AdminAccount.findOne({ firebaseUid: uid, active: true });
+      let account: IAdminAccount | null = await AdminAccount.findOne({
+        firebaseUid: uid,
+        active: true,
+      });
 
-      // Self-heal a stale link: someone deleted and recreated an admin's
-      // Firebase account (same email, new uid under the hood — Firebase never
-      // reuses uids). The OLD uid then matches nothing here even though the
-      // email is still a legitimate, verified admin identity. Re-point the
-      // existing (still-active) row at the new uid instead of locking the
-      // Servant/Ansar out until someone manually fixes the database — this is
-      // safe because `verifiedEmail` only comes from a Firebase-verified,
-      // email_verified token, never from the unverified dev-bypass path.
+      // Self-heal a stale link (see relinkAdmin). `verifiedEmail` only comes from
+      // a Firebase-verified, email_verified token, never from the dev bypass.
       if (!account && verifiedEmail) {
-        const staleMatch = await AdminAccount.findOne({ email: verifiedEmail, active: true });
-        if (staleMatch) {
-          staleMatch.firebaseUid = uid;
-          await staleMatch.save();
-          account = staleMatch;
-        }
+        account = await relinkAdmin(verifiedEmail, uid, authTime, req.headers['user-agent']);
       }
 
       if (!account) {
@@ -242,6 +277,11 @@ const makeRequireAdminAuth =
               })
             ? 'ok'
             : 'verify';
+      await recordSignIn(account, {
+        authTime,
+        userAgent: req.headers['user-agent'],
+        codeNeeded: mfa !== 'ok',
+      });
       if (requireMfa && mfa !== 'ok') {
         res.status(403).json({ ok: false, error: 'mfa_required', mfa });
         return;
@@ -257,10 +297,11 @@ const makeRequireAdminAuth =
         mfaEnrolled: !!account.totpSecretEnc,
       };
       req.user = { uid, email: account.email, isOwner: account.role === 'servant' };
-      next();
-    } catch {
-      res.status(401).json({ ok: false, error: 'admin_session_required' });
+    } catch (err) {
+      adminUnavailable(err, req, res);
+      return;
     }
+    next();
   };
 
 export const requireAdminAuth = makeRequireAdminAuth(true);
@@ -308,10 +349,11 @@ export const requireDomain =
   };
 
 /**
- * Admin-panel twin of requireRecentAuth below, for the irreversible Servant
- * actions (delete a user, a donation, an expense, a quarter or a library
- * item; add an admin; activate or deactivate one): the admin must have
- * entered their password in the last few minutes. The panel answers
+ * Admin-panel twin of requireRecentAuth below, for actions that cannot be
+ * taken back or that reach far (delete anything, disable a user, add or change
+ * an admin, start an email to many people; the full list is in
+ * tests/adminWriteAccess.e2e.test.js): the admin must have entered their
+ * password in the last few minutes. The panel answers
  * `admin_reauth_required` with a password prompt and repeats the request.
  * A token without auth_time (dev bypass) passes, like requireRecentAuth.
  * Must run after requireAdminAuth.

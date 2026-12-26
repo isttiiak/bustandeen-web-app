@@ -5,6 +5,11 @@ import { expect, test, type Page } from '@playwright/test';
 // the next page. The Salat page's code is replaced with a module that throws.
 
 test.beforeEach(async ({ context }) => {
+  // The app fetches the Salat page's code while idle. Its failure reloads the tab once
+  // (utils/staleChunkReload.ts), at any moment of the test: say that reload was used.
+  await context.addInitScript(() =>
+    sessionStorage.setItem('bustandeen_chunk_reloads', '["unknown"]')
+  );
   await context.route(
     (url) => url.hostname !== 'localhost',
     (route) => route.abort()

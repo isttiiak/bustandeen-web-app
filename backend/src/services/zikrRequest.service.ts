@@ -19,12 +19,7 @@ import {
   REJECTED_SUBJECT,
   toSimpleHtml,
 } from './zikrRequestEmail.templates.js';
-
-const httpError = (status: number, message: string): Error & { status: number } => {
-  const err = new Error(message) as Error & { status: number };
-  err.status = status;
-  return err;
-};
+import { httpError } from '../utils/httpError.js';
 
 /** Overridable so a future admin-team change doesn't need a code deploy. */
 const REVIEW_INBOX = process.env.ZIKR_REQUEST_REVIEW_EMAIL ?? 'ansar@bustandeen.com';
@@ -124,9 +119,10 @@ const ZIKR_REQUESTS_PAGE_SIZE = 50;
 export const listRequests = async (
   status: ZikrRequestStatus | undefined,
   page = 1,
-  limit = ZIKR_REQUESTS_PAGE_SIZE
+  limit = ZIKR_REQUESTS_PAGE_SIZE,
+  id?: string
 ): Promise<{ requests: IZikrRequest[]; total: number; page: number; limit: number }> => {
-  const filter = status ? { status } : {};
+  const filter = { ...(status && { status }), ...(id && { _id: { $eq: id } }) };
   const [requests, total] = await Promise.all([
     ZikrRequest.find(filter)
       .sort({ createdAt: -1 })
@@ -376,6 +372,7 @@ export interface LibraryItemEditInput {
   sourceUrl?: string;
   grade?: string;
   virtue?: string;
+  category?: GlobalZikrCategory;
 }
 
 /** Servant-only full-field edit — fixing a typo in a translation, correcting
@@ -395,7 +392,9 @@ export const updateLibraryItem = async (
 /** Servant-only — retires a duplicate/bad entry. Permanent; the request that
  * originally created it (if any) is left alone, only the published library
  * entry is removed. */
-export const deleteLibraryItem = async (id: string): Promise<void> => {
+/** Returns the name of what was deleted, for the audit log. */
+export const deleteLibraryItem = async (id: string): Promise<string> => {
   const result = await GlobalZikrLibraryItem.findByIdAndDelete(id);
   if (!result) throw httpError(404, 'Library item not found');
+  return result.name;
 };

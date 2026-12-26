@@ -67,17 +67,19 @@ export const updateUserSchema = z.object({
     firstName: z.string().max(100).optional(),
     lastName: z.string().max(100).optional(),
     gender: z.enum(['male', 'female', 'other', 'prefer_not_say']).optional(),
-    birthDate: z.string().date().optional(),
+    // null = cleared in Profile
+    birthDate: z.string().date().nullable().optional(),
     occupation: z.string().max(100).optional(),
     bio: z.string().max(250).optional(),
     city: z.string().max(100).optional(),
     country: z.string().max(100).optional(),
     // null = Automatic: follow the country's moon-sighting record (T4.1)
-    hijriOffset: z.number().int().min(-1).max(1).nullable().optional(),
+    hijriOffset: z.number().int().min(-2).max(2).nullable().optional(),
     dayStartMode: z.enum(['fajr', 'midnight', 'maghrib']).optional(),
     // The prayer date now, sent with a mode change by apps that store prayers by it.
     prayerDatesFrom: clientToday.optional(),
     aiEnabled: z.boolean().optional(),
+    emailUpdates: z.boolean().optional(),
     onboarded: z.literal(true).optional(),
   }),
 });

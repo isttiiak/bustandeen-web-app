@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import axios from 'axios';
 import api from '../lib/api.js';
 import { useAuthStore } from '../store/useAuthStore.js';
+import { forgetBirthdayNotes } from '../utils/birthday.js';
 import { salatToday } from '../utils/salatDay.js';
 
 export interface DBUserProfile {
@@ -22,6 +23,8 @@ export interface DBUserProfile {
   hijriManual?: boolean;
   dayStartMode?: 'fajr' | 'midnight' | 'maghrib';
   totalCount?: number;
+  /** false = no update or re-engagement emails (Settings, or the email's own link) */
+  emailUpdates?: boolean;
   /** T3.3 onboarding (utils/onboarding.ts onboardingMode). */
   onboardingRequired?: boolean;
   onboardedAt?: string | null;
@@ -41,7 +44,6 @@ export type ProfilePatch = Partial<
     | 'photoUrl'
     | 'avatarId'
     | 'gender'
-    | 'birthDate'
     | 'occupation'
     | 'bio'
     | 'city'
@@ -49,6 +51,8 @@ export type ProfilePatch = Partial<
     | 'dayStartMode'
   >
 > & {
+  /** YYYY-MM-DD, or null to remove it */
+  birthDate?: string | null;
   /** Finished, skipped or dismissed onboarding; the server keeps the first. */
   onboarded?: true;
   /** The user's own offset, or null = Automatic (country record, T4.1) */
@@ -127,13 +131,24 @@ export function useSetGender() {
   );
 }
 
+/** Turns update emails on or off. Fails at once when offline, so Settings can say so. */
+export function useSetEmailUpdates() {
+  return useUserMutation(
+    (emailUpdates: boolean) =>
+      api.patch<UserReply>('/api/user/me', { emailUpdates }).then((r) => r.data),
+    { networkMode: 'always' }
+  );
+}
+
 /** Deletes the signed-in account on the server (`DELETE /api/user/me`). The caller
  * reads `err.response.data.error` (`staff_account`, `reauth_required`) to explain a refusal. */
 export function useDeleteAccount() {
   return useMutation({
     networkMode: 'always',
     mutationFn: async () => {
+      const uid = useAuthStore.getState().user?.uid;
       await api.delete('/api/user/me');
+      if (uid) forgetBirthdayNotes(uid);
     },
   });
 }

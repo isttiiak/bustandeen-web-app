@@ -57,7 +57,7 @@ describe('Admin session limit and re-auth (U8.4)', () => {
       ['delete', `/api/admin/feedback/${new mongoose.Types.ObjectId()}`],
       ['delete', `/api/admin/feedback/mailbox/${new mongoose.Types.ObjectId()}`],
       ['delete', `/api/admin/zikr-requests/library/${new mongoose.Types.ObjectId()}`],
-      ['post', '/api/admin/accounts'],
+      ['post', '/api/admin/accounts/invites'],
       ['patch', `/api/admin/accounts/${new mongoose.Types.ObjectId()}/active`],
     ]) {
       const res = await request(app)[method](url).set('X-Admin-Token', token).send({});

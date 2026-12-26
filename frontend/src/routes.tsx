@@ -11,11 +11,13 @@ import AdminRedirect from './components/AdminRedirect.js';
 // and Profile/Settings are large; keep them out of the initial bundle.
 const ZikrAnalytics = lazy(() => import('./pages/ZikrAnalytics.js'));
 const Settings = lazy(() => import('./pages/Settings.js'));
+const BirthdayReflection = lazy(() => import('./pages/BirthdayReflection.js'));
 const Journey = lazy(() => import('./pages/Journey.js'));
 const Onboarding = lazy(() => import('./pages/Onboarding.js'));
 const AuthSignIn = lazy(() => import('./pages/AuthSignIn.js'));
 const AuthSignUp = lazy(() => import('./pages/AuthSignUp.js'));
 const AuthAction = lazy(() => import('./pages/AuthAction.js'));
+const Unsubscribe = lazy(() => import('./pages/Unsubscribe.js'));
 const AuthSignupComplete = lazy(() => import('./pages/AuthSignupComplete.js'));
 const Profile = lazy(() => import('./pages/Profile.js'));
 const SalatTracker = lazy(() => import('./pages/SalatTracker.js'));
@@ -54,6 +56,7 @@ const QuranBookmarks = lazy(() => import('./pages/QuranBookmarks.js'));
 const QuranHifz = lazy(() => import('./pages/QuranHifz.js'));
 const Sadaqah = lazy(() => import('./pages/Sadaqah.js'));
 const SadaqahDonate = lazy(() => import('./pages/SadaqahDonate.js'));
+const SadaqahHistory = lazy(() => import('./pages/SadaqahHistory.js'));
 const SadaqahThankYou = lazy(() => import('./pages/SadaqahThankYou.js'));
 const SadaqahVerify = lazy(() => import('./pages/SadaqahVerify.js'));
 
@@ -228,6 +231,14 @@ export default function AppRoutes({ revision }: { revision: number }) {
         }
       />
       <Route
+        path="/birthday"
+        element={
+          <Protected>
+            <BirthdayReflection />
+          </Protected>
+        }
+      />
+      <Route
         path="/settings"
         element={
           <Protected>
@@ -290,6 +301,14 @@ export default function AppRoutes({ revision }: { revision: number }) {
       <Route path="/sadaqah" element={<Sadaqah />} />
       <Route path="/sadaqah/donate" element={<SadaqahDonate />} />
       <Route path="/sadaqah/thank-you" element={<SadaqahThankYou />} />
+      <Route
+        path="/sadaqah/history"
+        element={
+          <Protected>
+            <SadaqahHistory />
+          </Protected>
+        }
+      />
       <Route path="/sadaqah/verify/:id" element={<SadaqahVerify />} />
       {/* The admin panel is its own site (admin.html, admin.bustandeen.com). */}
       <Route path="/admin/*" element={<AdminRedirect />} />
@@ -309,6 +328,7 @@ export default function AppRoutes({ revision }: { revision: number }) {
       <Route path="/login" element={<AuthSignIn />} />
       <Route path="/signup" element={<AuthSignUp />} />
       <Route path="/auth/action" element={<AuthAction />} />
+      <Route path="/unsubscribe" element={<Unsubscribe />} />
       <Route path="/signup/complete" element={<AuthSignupComplete />} />
       {/* Naseeh was retired 2026-11-28; old links and bookmarks land on Home. */}
       <Route path="/naseeh" element={<Navigate to="/" replace />} />

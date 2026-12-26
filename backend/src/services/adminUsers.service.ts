@@ -3,7 +3,7 @@ import { sendWelcomeEmail } from './welcomeEmail.service.js';
 import { welcomeEmail } from './welcomeEmail.templates.js';
 import { deleteAccount } from './user.service.js';
 import { WELCOME_BACKFILL_MAX } from '../validation/adminUsers.schemas.js';
-import { sendMail } from './email.service.js';
+import { sendMail, type SendMailOptions } from './email.service.js';
 import {
   excludeAdminUids,
   getAdminTagsByUid,
@@ -11,12 +11,9 @@ import {
   type AdminTag,
 } from './adminAccount.service.js';
 import { REENGAGEMENT_SUBJECT, reengagementDraft, toSimpleHtml } from './userEmail.templates.js';
-
-const httpError = (status: number, message: string): Error & { status: number } => {
-  const err = new Error(message) as Error & { status: number };
-  err.status = status;
-  return err;
-};
+import { withUnsubscribe } from './emailUpdates.service.js';
+import { httpError } from '../utils/httpError.js';
+import { wordsIn } from '../utils/adminSearch.js';
 
 // Welcome email became fully manual/admin-triggered on this date (see
 // auth.controller.ts — no more auto-send on first sign-in). The bulk
@@ -28,13 +25,14 @@ const httpError = (status: number, message: string): Error & { status: number } 
 const WELCOME_MANUAL_SINCE = new Date('2026-09-18T00:00:00.000Z');
 const MISSING_WELCOME_FILTER = {
   welcomeEmailSentAt: { $exists: false },
+  emailOptOutAt: null,
   // Genuinely old accounts predate `timestamps: true` too and may have no
   // createdAt at all — treat "missing createdAt" the same as "old enough".
   $or: [{ createdAt: { $exists: false } }, { createdAt: { $lt: WELCOME_MANUAL_SINCE } }],
 };
 
 const USER_LIST_FIELDS =
-  'uid email displayName firstName lastName gender country city createdAt lastActiveAt aiEnabled welcomeEmailSentAt disabled';
+  'uid email displayName firstName lastName gender country city createdAt lastActiveAt welcomeEmailSentAt disabled';
 
 export interface UserListResult {
   users: (Pick<
@@ -49,7 +47,6 @@ export interface UserListResult {
     | 'city'
     | 'createdAt'
     | 'lastActiveAt'
-    | 'aiEnabled'
     | 'welcomeEmailSentAt'
     | 'disabled'
   > & { admin: AdminTag | null })[];
@@ -58,53 +55,88 @@ export interface UserListResult {
   limit: number;
 }
 
-/**
- * Servant-only user directory — a simple paginated list with an optional
- * email/name search, not a full analytics view (that's future work, see
- * TODO-v3.md). Never returns anything encrypted or
- * otherwise sensitive beyond what's already shown in this field list.
- */
-const escapeRegex = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
 export type UserListSort = 'newest' | 'inactive';
 
 /** Narrows the directory: blocked accounts, staff logins, or accounts that
  *  have never been sent the welcome email. */
 export type UserListShow = 'all' | 'disabled' | 'staff' | 'neverWelcomed';
 
+/** As on the profile: brother, sister, or neither answered. */
+export type UserListGender = 'brother' | 'sister' | 'notSet';
+
+export interface UserListFilter {
+  /** Words in the email or a name, or one exact uid. */
+  search?: string;
+  show?: UserListShow;
+  gender?: UserListGender;
+  country?: string;
+  /** Joined at or after this moment. */
+  joinedFrom?: Date;
+  /** Joined before this moment. */
+  joinedBefore?: Date;
+  /** Not seen for at least this many days. */
+  inactiveDays?: number;
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const SEARCH_FIELDS = ['email', 'displayName', 'firstName', 'lastName'];
+
+const searchFilter = (search: string): Record<string, unknown> => ({
+  $or: [{ uid: { $eq: search } }, wordsIn(search, SEARCH_FIELDS)],
+});
+
+const userListQuery = async (filter: UserListFilter): Promise<Record<string, unknown>> => {
+  const { search, show, gender, country, joinedFrom, joinedBefore, inactiveDays } = filter;
+  const and: Record<string, unknown>[] = [];
+  if (search) and.push(searchFilter(search));
+  if (show === 'disabled') and.push({ disabled: true });
+  if (show === 'neverWelcomed') and.push({ welcomeEmailSentAt: null });
+  if (show === 'staff') and.push({ uid: { $in: [...(await getAdminTagsByUid()).keys()] } });
+  if (gender === 'brother') and.push({ gender: 'male' });
+  if (gender === 'sister') and.push({ gender: 'female' });
+  if (gender === 'notSet') and.push({ gender: { $nin: ['male', 'female'] } });
+  if (country) and.push({ country: { $eq: country } });
+  if (joinedFrom) and.push({ createdAt: { $gte: joinedFrom } });
+  if (joinedBefore) and.push({ createdAt: { $lt: joinedBefore } });
+  if (inactiveDays) {
+    // Someone never seen since they joined counts from the day they joined,
+    // as in the list's "Last active" column.
+    const since = new Date(Date.now() - inactiveDays * DAY_MS);
+    and.push({
+      $or: [{ lastActiveAt: { $lte: since } }, { lastActiveAt: null, createdAt: { $lte: since } }],
+    });
+  }
+  return and.length ? { $and: and } : {};
+};
+
+/**
+ * Servant-only user directory: a paginated list with search and filters, not
+ * a full analytics view. Never returns anything encrypted or otherwise
+ * sensitive beyond what's already shown in this field list.
+ */
 export const listUsers = async (
-  search: string | undefined,
+  filter: UserListFilter,
   page: number,
   limit: number,
-  sortBy: UserListSort = 'newest',
-  show: UserListShow = 'all'
+  sortBy: UserListSort = 'newest'
 ): Promise<UserListResult> => {
-  const filter: Record<string, unknown> = search
-    ? {
-        $or: [
-          { email: { $regex: escapeRegex(search), $options: 'i' } },
-          { displayName: { $regex: escapeRegex(search), $options: 'i' } },
-        ],
-      }
-    : {};
-  if (show === 'disabled') filter.disabled = true;
-  if (show === 'neverWelcomed') filter.welcomeEmailSentAt = null;
-  if (show === 'staff') filter.uid = { $in: [...(await getAdminTagsByUid()).keys()] };
+  const query = await userListQuery(filter);
   // 'inactive' sorts oldest-lastActiveAt-first — the least-recently-active
   // users surface at the top. Accounts with no lastActiveAt yet (never had a
   // real activity event since the field shipped) sort as missing/null, which
   // Mongo places first in ascending order — a reasonable default since
-  // "never recorded" is at least as stale as any recorded date.
+  // "never recorded" is at least as stale as any recorded date. _id settles
+  // ties, so nobody is on two pages or on none.
   const sort: Record<string, 1 | -1> =
-    sortBy === 'inactive' ? { lastActiveAt: 1 } : { createdAt: -1 };
+    sortBy === 'inactive' ? { lastActiveAt: 1, _id: 1 } : { createdAt: -1, _id: -1 };
 
   const [users, total, adminTags] = await Promise.all([
-    User.find(filter)
+    User.find(query)
       .select(USER_LIST_FIELDS)
       .sort(sort)
       .skip((page - 1) * limit)
       .limit(limit),
-    User.countDocuments(filter),
+    User.countDocuments(query),
     getAdminTagsByUid(),
   ]);
 
@@ -117,11 +149,17 @@ export const listUsers = async (
   };
 };
 
+/** The countries people have on their profile, for the directory's filter. */
+export const listUserCountries = async (): Promise<string[]> => {
+  const countries = (await User.distinct('country')) as (string | null)[];
+  return countries.filter((c): c is string => !!c).sort((a, b) => a.localeCompare(b));
+};
+
 export const countMissingWelcomeEmail = async (): Promise<number> =>
   User.countDocuments({ ...MISSING_WELCOME_FILTER, ...(await excludeAdminUids()) });
 
 const USER_DETAIL_FIELDS =
-  'uid email displayName firstName lastName gender country city createdAt lastActiveAt aiEnabled welcomeEmailSentAt reengagementEmailSentAt reengagementEmailCount totalCount salatResetDate disabled disabledAt disabledReason';
+  'uid email displayName firstName lastName gender country city createdAt lastActiveAt welcomeEmailSentAt reengagementEmailSentAt reengagementEmailCount emailOptOutAt totalCount salatResetDate disabled disabledAt disabledReason';
 
 export type UserDetail = Pick<
   IUser,
@@ -135,10 +173,10 @@ export type UserDetail = Pick<
   | 'city'
   | 'createdAt'
   | 'lastActiveAt'
-  | 'aiEnabled'
   | 'welcomeEmailSentAt'
   | 'reengagementEmailSentAt'
   | 'reengagementEmailCount'
+  | 'emailOptOutAt'
   | 'totalCount'
   | 'salatResetDate'
   | 'disabled'
@@ -173,6 +211,14 @@ export const getWelcomeDraft = async (uid: string): Promise<{ subject: string; b
   return { subject, body: text };
 };
 
+/** sendMail never throws and answers null when nothing went out. The admin
+ *  pressed Send, so a failure must reach them, before anything is stamped or
+ *  logged as sent. */
+const sendOrThrow = async (opts: SendMailOptions): Promise<void> => {
+  if (await sendMail(opts)) return;
+  throw httpError(502, 'The email was not sent. Check System & ops health, then try again.');
+};
+
 export const sendWelcomeEmailEdited = async (
   uid: string,
   subject: string,
@@ -182,7 +228,7 @@ export const sendWelcomeEmailEdited = async (
   const user = await User.findOne({ uid }).select('uid email');
   if (!user) throw httpError(404, 'User not found');
   if (!user.email) throw httpError(400, 'User has no email on file');
-  await sendMail({
+  await sendOrThrow({
     to: user.email,
     subject,
     text: body,
@@ -205,7 +251,7 @@ export const sendCustomEmail = async (
   const user = await User.findOne({ uid }).select('uid email');
   if (!user) throw httpError(404, 'User not found');
   if (!user.email) throw httpError(400, 'User has no email on file');
-  await sendMail({
+  await sendOrThrow({
     to: user.email,
     subject,
     text: body,
@@ -242,8 +288,6 @@ export const enableUser = async (uid: string): Promise<void> => {
   if (result.matchedCount === 0) throw httpError(404, 'User not found');
 };
 
-const DAY_MS = 24 * 60 * 60 * 1000;
-
 /** `lastActiveAt` (falling back to `createdAt` for accounts with no recorded
  * activity yet) is the "last active" proxy — see User.lastActiveAt's comment
  * for why this is a dedicated field rather than Mongoose's `updatedAt`. */
@@ -277,10 +321,16 @@ export const sendReengagementEmail = async (
   body: string
 ): Promise<void> => {
   if (!subject?.trim() || !body?.trim()) throw httpError(400, 'Subject and body are required');
-  const user = await User.findOne({ uid }).select('uid email');
+  const user = await User.findOne({ uid }).select('uid email emailOptOutAt');
   if (!user) throw httpError(404, 'User not found');
   if (!user.email) throw httpError(400, 'User has no email on file');
-  await sendMail({ to: user.email, subject, text: body, html: toSimpleHtml(body), from: 'ansar' });
+  if (user.emailOptOutAt) throw httpError(409, 'This person has turned these emails off.');
+  await sendOrThrow({
+    to: user.email,
+    subject,
+    ...withUnsubscribe(body, uid),
+    from: 'ansar',
+  });
   await User.updateOne(
     { uid },
     { $set: { reengagementEmailSentAt: new Date() }, $inc: { reengagementEmailCount: 1 } }
@@ -291,11 +341,12 @@ export const sendReengagementEmail = async (
  * that a user's own account-deletion flow already uses (user.service.ts) —
  * no separate deletion logic to keep in sync. Single-UID only, no bulk
  * variant, per TODO-v3.md's explicit note. */
-export const deleteUserByAdmin = async (uid: string): Promise<void> => {
-  const user = await User.findOne({ uid }).select('uid');
+export const deleteUserByAdmin = async (uid: string): Promise<{ joined: Date }> => {
+  const user = await User.findOne({ uid }).select('uid createdAt');
   if (!user) throw httpError(404, 'User not found');
   await refuseActiveAdmin(uid);
   await deleteAccount(uid);
+  return { joined: user.createdAt };
 };
 
 /**
@@ -309,18 +360,19 @@ export const deleteUserByAdmin = async (uid: string): Promise<void> => {
  */
 export const sendWelcomeBackfill = async (
   limit = WELCOME_BACKFILL_MAX
-): Promise<{ sent: number; remaining: number }> => {
+): Promise<{ sent: number; failed: number; remaining: number }> => {
   const users = await User.find({ ...MISSING_WELCOME_FILTER, ...(await excludeAdminUids()) })
     .select('uid email displayName')
     .limit(limit);
 
   let sent = 0;
+  let failed = 0;
   for (const u of users) {
     if (!u.email) continue;
-    await sendWelcomeEmail(u.uid, u.email, u.displayName || undefined);
-    sent++;
+    if (await sendWelcomeEmail(u.uid, u.email, u.displayName || undefined)) sent++;
+    else failed++;
   }
 
   const remaining = await countMissingWelcomeEmail();
-  return { sent, remaining };
+  return { sent, failed, remaining };
 };

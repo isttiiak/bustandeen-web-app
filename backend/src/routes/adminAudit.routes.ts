@@ -1,5 +1,6 @@
 import { Router } from 'express';
-import { requireAdminAuth, requireServant } from '../middleware/auth.js';
+import { requireAdminAuth, requireAdminRecentAuth, requireServant } from '../middleware/auth.js';
+import { auditLogHandler } from '../controllers/adminExport.controller.js';
 import * as adminAuditController from '../controllers/adminAudit.controller.js';
 
 const router = Router();
@@ -10,5 +11,6 @@ const router = Router();
 router.use(requireAdminAuth, requireServant);
 
 router.get('/', adminAuditController.listHandler);
+router.post('/export', requireAdminRecentAuth, auditLogHandler);
 
 export default router;

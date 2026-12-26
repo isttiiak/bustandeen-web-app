@@ -3,7 +3,7 @@ import * as announcementController from '../controllers/announcement.controller.
 
 const router = Router();
 
-// Public: every visitor (signed in or not) sees the same active banner.
+// Public: every visitor (signed in or not) gets the same answer.
 router.get('/active', announcementController.getActiveHandler);
 
 export default router;

@@ -1,16 +1,23 @@
 import { useState, FormEvent } from 'react';
-import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { KeyIcon } from '@heroicons/react/24/outline';
 import { PasswordField } from '../auth/authParts.js';
 import { BTN_PRIMARY, BTN_SECONDARY } from '../bustanStyles.js';
-import { useChangeAdminPassword } from '../../hooks/useAdminAuth.js';
+import AdminDialog from './AdminDialog.js';
+import { useChangeAdminPassword, useEndOtherAdminSessions } from '../../hooks/useAdminAuth.js';
+import { ADMIN_AUTH_MESSAGES, adminAuthProblem } from '../../utils/adminAuthProblem.js';
 import { ADMIN_PASSWORD_MIN, passwordProblem } from '../../utils/adminPassword.js';
+
+/** The buttons change when it worked; without this the focus would be lost. */
+const focusNow = (el: HTMLElement | null) => el?.focus();
 
 /** Change your own admin password (any admin). Other sign-ins end. */
 export default function AdminPasswordDialog({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation();
   const change = useChangeAdminPassword();
+  const endOthers = useEndOtherAdminSessions();
+  const othersEnded = change.data?.othersEnded || endOthers.isSuccess;
+  const failure = change.isError ? adminAuthProblem(change.error) : null;
   const [current, setCurrent] = useState('');
   const [next, setNext] = useState('');
   const [repeat, setRepeat] = useState('');
@@ -33,30 +40,49 @@ export default function AdminPasswordDialog({ onClose }: { onClose: () => void }
     change.mutate({ current, next });
   };
 
-  return createPortal(
-    <div className="fixed inset-0 z-[80] bg-black/60 grid place-items-center p-4">
-      <form
-        onSubmit={submit}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="admin-password-title"
-        className="w-full max-w-sm rounded-card bg-brand-deep border border-brand-border shadow-elev-3 p-5 space-y-3"
-      >
-        <div className="flex items-center gap-2">
-          <KeyIcon className="w-5 h-5 text-brand-gold" aria-hidden="true" />
-          <h3 id="admin-password-title" className="text-white font-bold text-base">
-            {t('adminPassword.title', 'Change your admin password')}
-          </h3>
-        </div>
+  return (
+    <AdminDialog
+      title={t('adminPassword.title', 'Change your admin password')}
+      icon={<KeyIcon className="w-5 h-5 text-brand-gold" aria-hidden="true" />}
+      onClose={onClose}
+    >
+      <form onSubmit={submit} className="space-y-3">
         {change.isSuccess ? (
           <>
-            <p role="status" className="text-brand-emerald text-sm">
-              {t(
-                'adminPassword.done',
-                'Password changed. Any other device signed in to the panel with this account has to sign in again.'
-              )}
-            </p>
+            {othersEnded ? (
+              <p role="status" className="text-brand-emerald text-sm">
+                {t(
+                  'adminPassword.done',
+                  'Password changed. Any other device signed in to the panel with this account has to sign in again.'
+                )}
+              </p>
+            ) : (
+              <>
+                <p role="alert" className="text-white/80 text-sm">
+                  {t(
+                    'adminPassword.othersNotEnded',
+                    'Password changed, and the new one works now. Your other sign-ins could not be ended, so another device may still be signed in.'
+                  )}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => endOthers.mutate()}
+                  disabled={endOthers.isPending}
+                  className={`${BTN_SECONDARY} w-full justify-center`}
+                >
+                  {endOthers.isPending
+                    ? '…'
+                    : t('adminPassword.endOthers', 'Try again to end them')}
+                </button>
+                {endOthers.isError && (
+                  <p role="alert" className="text-red-400 text-xs">
+                    {t('adminPassword.endOthersFailed', 'That did not work. Please try again.')}
+                  </p>
+                )}
+              </>
+            )}
             <button
+              ref={focusNow}
               type="button"
               onClick={onClose}
               className={`${BTN_PRIMARY} w-full justify-center`}
@@ -92,12 +118,14 @@ export default function AdminPasswordDialog({ onClose }: { onClose: () => void }
                 {messages[problem]}
               </p>
             )}
-            {change.isError && (
+            {failure && (
               <p role="alert" className="text-red-400 text-xs">
-                {t(
-                  'adminPassword.failed',
-                  'That did not work. Check your current password and try again.'
-                )}
+                {failure === 'wrong'
+                  ? t(
+                      'adminPassword.failed',
+                      'Your current password is not right. Your password was not changed.'
+                    )
+                  : ADMIN_AUTH_MESSAGES[failure]}
               </p>
             )}
             <div className="flex gap-2">
@@ -119,7 +147,6 @@ export default function AdminPasswordDialog({ onClose }: { onClose: () => void }
           </>
         )}
       </form>
-    </div>,
-    document.body
+    </AdminDialog>
   );
 }
