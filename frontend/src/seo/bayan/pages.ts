@@ -265,7 +265,7 @@ export const CREDITS: Record<BayanLang, Credit[]> = {
     { what: 'Country flags', who: 'Flagpedia (flagcdn.com)', href: 'https://flagpedia.net' },
     {
       what: 'Fonts',
-      who: 'El Messiri, Plus Jakarta Sans, Hind Siliguri, Amiri and Scheherazade New, under the SIL Open Font License',
+      who: 'El Messiri, Plus Jakarta Sans, Noto Sans Bengali, Noto Serif Bengali, Tiro Bangla, Anek Bangla, Google Sans, Amiri and Scheherazade New, under the SIL Open Font License',
     },
   ],
   bn: [
@@ -304,7 +304,7 @@ export const CREDITS: Record<BayanLang, Credit[]> = {
     { what: 'দেশের পতাকা', who: 'Flagpedia (flagcdn.com)', href: 'https://flagpedia.net' },
     {
       what: 'ফন্ট',
-      who: 'El Messiri, Plus Jakarta Sans, Hind Siliguri, Amiri ও Scheherazade New, SIL Open Font License-এর অধীনে',
+      who: 'El Messiri, Plus Jakarta Sans, Noto Sans Bengali, Noto Serif Bengali, Tiro Bangla, Anek Bangla, Google Sans, Amiri ও Scheherazade New, SIL Open Font License-এর অধীনে',
     },
   ],
 };

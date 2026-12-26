@@ -109,6 +109,15 @@
            "বাংলা (Bengali)"
          <p class="text-white/70 text-[11px] mt-3 leading-relaxed">
           "The whole app is available in English and বাংলা, and you can switch at any time. Quran and hadith references are never machine-translated."
+         <div class="mt-4 pt-4 border-t border-brand-border">
+          <button aria-expanded="false" class="w-full min-h-[44px] flex items-center gap-3 text-left" type="button">
+           <span class="flex-1 min-w-0">
+            <span class="block text-white font-bold text-sm">
+             "Bangla font"
+            <span class="block text-white/70 text-xs mt-0.5">
+             "Noto Sans"
+           <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
         <section class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-5 sm:p-6" style="opacity: 1; transform: none">
          <h2 class="font-display text-white font-bold text-base flex items-center gap-2">
           <svg aria-hidden="true" class="w-5 h-5 text-brand-info" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

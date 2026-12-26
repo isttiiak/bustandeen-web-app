@@ -77,6 +77,7 @@ export const SYNCED_PREF_KEYS: ReadonlySet<string> = new Set([
   'bustandeen_calendar_show',
   // Appearance (Settings: system / dark / light / daylight)
   'bustandeen_theme_mode',
+  'bustandeen_bangla_font',
 ]);
 
 type PrefEntry = { v: string; t: number };

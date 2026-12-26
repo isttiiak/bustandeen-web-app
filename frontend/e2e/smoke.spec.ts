@@ -118,12 +118,12 @@ test('fonts are self-hosted: Latin, Arabic and Bangla faces load from the site i
     await Promise.all([
       document.fonts.load('16px "Plus Jakarta Sans"', 'Bustandeen'),
       document.fonts.load('16px "Amiri"', 'سبحان الله'),
-      document.fonts.load('16px "Hind Siliguri"', 'বুস্তানদীন'),
+      document.fonts.load('16px "Noto Sans Bengali"', 'বুস্তানদীন'),
     ]);
     return {
       latin: document.fonts.check('16px "Plus Jakarta Sans"', 'Bustandeen'),
       arabic: document.fonts.check('16px "Amiri"', 'سبحان الله'),
-      bangla: document.fonts.check('16px "Hind Siliguri"', 'বুস্তানদীন'),
+      bangla: document.fonts.check('16px "Noto Sans Bengali"', 'বুস্তানদীন'),
     };
   });
   expect(loaded).toEqual({ latin: true, arabic: true, bangla: true });

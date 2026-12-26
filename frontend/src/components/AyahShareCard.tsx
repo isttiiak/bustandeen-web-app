@@ -40,7 +40,7 @@ const LATIN_STACK = "'Plus Jakarta Sans', system-ui, sans-serif";
 // Bengali conjuncts are visually denser and taller than Latin, so they get a
 // Bengali-first stack, a slightly larger size and a looser line height.
 const BENGALI_STACK =
-  "'Noto Sans Bengali', 'Hind Siliguri', 'Kalpurush', 'Nirmala UI', 'Plus Jakarta Sans', system-ui, sans-serif";
+  "'Noto Sans Bengali', 'Kalpurush', 'Nirmala UI', 'Plus Jakarta Sans', system-ui, sans-serif";
 
 /**
  * The card is a fixed frame that html-to-image captures as-is (no scroll or

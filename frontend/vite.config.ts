@@ -27,15 +27,14 @@ export const rootPkg = JSON.parse(
 /**
  * fontsource's per-subset files (`bengali-400.css`, `latin-400.css`...) have no
  * `unicode-range`, so the browser had to download a face to learn it lacks a
- * glyph: every emoji on an English page pulled in all three Hind Siliguri
- * weights (214 KB, audit PERF-01). This copies each subset's range from the
+ * glyph: every emoji on an English page pulled in three weights of the Bangla
+ * face of the time (214 KB, audit PERF-01). This copies each subset's range from the
  * package's per-weight file (`400.css`), which has them. Only the UI faces:
  * the Arabic faces (Amiri, Scheherazade New) are left exactly as they were,
  * because a range there would move the spaces in Quran text to another font.
  */
 export function fontsourceUnicodeRanges(): Plugin {
-  const file =
-    /@fontsource\/(hind-siliguri|plus-jakarta-sans|el-messiri)\/(bengali|latin|latin-ext)-(\d+)\.css$/;
+  const file = /@fontsource\/(plus-jakarta-sans|el-messiri)\/(latin|latin-ext)-(\d+)\.css$/;
   return {
     name: 'bustandeen:fontsource-unicode-ranges',
     enforce: 'pre',
