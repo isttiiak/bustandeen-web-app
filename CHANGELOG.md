@@ -2,7 +2,7 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
-## v5.227.2 - The "By Day of Week" chart shows its bars - 2026-12-26
+## v5.228.1 - The "By Day of Week" chart shows its bars - 2026-12-26
 
 ### Fixed
 
@@ -11,6 +11,29 @@ All notable changes to Ihsan are documented here. Format is loosely [Keep a Chan
 ### Tests
 
 - `weekday-bars.spec.ts` measures the bars in the browser: each is as tall as its percentage says.
+
+## v5.228.0 - Whole tafsir texts, from Quran Foundation - 2026-12-26
+
+Tafsir and a transliteration for the native app. The website's tafsir moves to the same source.
+
+### Added
+
+- **`GET /api/quran/transliteration?surah=`**: Quran Foundation's word-by-word transliteration, one line per āyah, for the native app. A surah with a missing word is refused (503), never shown with a hole. Their full-āyah one (resource 57) is not used: words run together in it.
+- **`GET /api/quran/tafsir/editions`**: the six editions with author or publisher, so that the app needs no new build when the list changes.
+- **`GET /api/quran/tafsir`** also says whether there is a text (`available`), which paragraphs are headings (`headings`), which āyāt the text covers (`verses`), the `author` and the `provider`. `cut` is always false.
+
+### Changed
+
+- **Tafsir comes from Quran Foundation's account API** instead of the public `api.quran.com`, and guests may ask for it (the website still offers it to signed-in people). It now needs the `QF_` keys with the permission `content.tafsirs.read`: without them it answers 503 `tafsir_unavailable` (it was 502). An āyah that does not exist is refused with 400.
+- One client for Quran Foundation (`quranFoundation.client.ts`), taken out of `recitation.service.ts`. Each permission has its own token and pause, so a missing one cannot stop recitations; a 429 stops all, because they count our address.
+
+### Fixed
+
+- **Long tafsir was cut at 12,000 characters without a word about it.** It is now shown whole. Paragraphs have an empty line between them, and a "<" in the text no longer swallows what follows.
+
+### Tests
+
+- `quranText.e2e.test.js` and `htmlToParagraphs.test.js`, against a fake Quran Foundation with made-up texts. `recitation.e2e.test.js` passes with only the name of its reset function changed.
 
 ## v5.227.1 - The Privacy page says exactly what is saved and what the phone app does - 2026-12-26
 

@@ -3,6 +3,7 @@ import { ayahCountOf } from '../utils/surahAyahCounts.js';
 import { QURAN_NOTE_MAX } from '../models/QuranNote.js';
 import { QURAN_SESSION_MODES } from '../models/QuranReadingSession.js';
 import { RECITER_KEYS } from '../services/recitation.service.js';
+import { isTafsirEdition } from '../services/quranText.service.js';
 import { clientToday, replayedClientToday } from './clientDay.js';
 
 /**
@@ -132,25 +133,34 @@ export const quranRangeSchema = z.object({
   body: z.object({}).optional(),
 });
 
+/** Digits only, so "" or "1e2" is not read as a number. */
+const digits = z
+  .string()
+  .regex(/^\d{1,4}$/)
+  .transform(Number);
+const surahInQuery = digits.pipe(z.number().int().min(1).max(114));
+
 export const quranTafsirSchema = z.object({
-  query: z.object({
-    surah: z.coerce.number().int().min(1).max(114),
-    ayah: z.coerce.number().int().min(1).max(286),
-    editionId: z.coerce.number().int(),
-  }),
+  query: z
+    .object({
+      surah: surahInQuery,
+      ayah: digits.pipe(z.number().int().min(1).max(286)),
+      editionId: digits.refine(isTafsirEdition, 'Unknown tafsir edition'),
+    })
+    .refine((q) => q.ayah <= ayahCountOf(q.surah), {
+      message: 'This surah has fewer āyāt',
+      path: ['ayah'],
+    }),
   body: z.object({}).optional(),
 });
 
-// GET /api/quran/recitation: digits only, so "" or "1e2" is not read as a surah
+export const quranTransliterationSchema = z.object({
+  query: z.object({ surah: surahInQuery }),
+  body: z.object({}).optional(),
+});
+
 export const quranRecitationSchema = z.object({
-  query: z.object({
-    reciter: z.enum(RECITER_KEYS),
-    surah: z
-      .string()
-      .regex(/^\d{1,3}$/)
-      .transform(Number)
-      .pipe(z.number().int().min(1).max(114)),
-  }),
+  query: z.object({ reciter: z.enum(RECITER_KEYS), surah: surahInQuery }),
   body: z.object({}).optional(),
 });
 

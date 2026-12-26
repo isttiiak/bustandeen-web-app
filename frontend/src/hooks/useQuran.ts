@@ -297,6 +297,7 @@ export function useResetKhatam() {
 }
 
 export interface TafsirResult {
+  /** The whole text, paragraphs separated by an empty line; the server never cuts it */
   text: string;
   resourceName: string;
   editionId: number;
@@ -304,7 +305,7 @@ export interface TafsirResult {
   url: string;
 }
 
-/** Authentic tafsir for an āyah (proxied from quran.com). */
+/** Authentic tafsir for an āyah (Quran Foundation, through our server). */
 export function useTafsir(surah: number, ayah: number, editionId: number, enabled = true) {
   const user = useAuthStore((s) => s.user);
   return useQuery({
