@@ -21,7 +21,7 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
-    version: '5.228.1',
+    version: '5.228.2',
     date: '2026-12-26',
     text: {
       en: {
@@ -36,6 +36,24 @@ export const RELEASES: Release[] = [
         fixed: [
           'ল্যাটিন হরফে লেখা উচ্চারণে ভুল ছিল: প্রায় ৩০টি আয়াতে শব্দ বাদ পড়েছিল বা দুবার এসেছিল। এখন এটি আসে কুরআন ফাউন্ডেশন (Quran.com) থেকে, যেখান থেকে আমাদের তাফসীরও আসে। এর বানান আগের চেয়ে আলাদা।',
           'এই উচ্চারণ দেখতে এখন ইন্টারনেট সংযোগ লাগে। এটি শুধু সহায়ক: সঠিক উচ্চারণের জন্য আরবি ও ক্বারীর তিলাওয়াত অনুসরণ করুন।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.228.1',
+    date: '2026-12-26',
+    text: {
+      en: {
+        title: 'The day-of-week chart shows its bars',
+        fixed: [
+          'In Salat analytics, the "By Day of Week" chart showed the percentages but no bars. The bars are back. Your numbers have not changed.',
+        ],
+      },
+      bn: {
+        title: 'সপ্তাহের দিনের চার্টে বার দেখা যায়',
+        fixed: [
+          'সালাত বিশ্লেষণ পাতায় সপ্তাহের দিন অনুযায়ী চার্টে শতাংশ দেখা যেত, কিন্তু বার দেখা যেত না। এখন বার দেখা যায়। আপনার হিসাব বদলায়নি।',
         ],
       },
     },

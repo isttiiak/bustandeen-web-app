@@ -208,7 +208,7 @@ interface AyahExtras {
 }
 
 /** The transliteration edition asked for together with the translations until
- * v5.228.1. It is damaged (see quranTransliteration.ts): never shown again. */
+ * v5.228.2. It is damaged (see quranTransliteration.ts): never shown again. */
 const OLD_TRANSLIT_EDITION = 'en.transliteration';
 
 /** Translations for one surah, from alquran.cloud, cached in IndexedDB. Older
