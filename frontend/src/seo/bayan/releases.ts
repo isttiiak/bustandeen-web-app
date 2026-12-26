@@ -21,6 +21,26 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.229.0',
+    date: '2026-12-26',
+    text: {
+      en: {
+        title: 'Four more Bangla translations of the Quran',
+        added: [
+          'Abu Bakr Zakaria, Taisirul Quran, Rawai Al-bayan and Mujibur Rahman are now in Quran settings, from Quran Foundation. The translation you read now stays as it is until you change it.',
+          'A new guide on Bayan explains how to choose a translation.',
+        ],
+      },
+      bn: {
+        title: 'কুরআনের আরও চারটি বাংলা অনুবাদ',
+        added: [
+          'কুরআন সেটিংসে এখন আবু বকর জাকারিয়া, তাইসীরুল কুরআন, রাওয়াই আল-বায়ান ও মুজিবুর রহমানের অনুবাদ আছে, কুরআন ফাউন্ডেশন থেকে। আপনি না বদলানো পর্যন্ত এখনকার অনুবাদই থাকবে।',
+          'অনুবাদ কীভাবে বেছে নেবেন, তা নিয়ে বায়ানে নতুন একটি গাইড আছে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.228.4',
     date: '2026-12-26',
     text: {

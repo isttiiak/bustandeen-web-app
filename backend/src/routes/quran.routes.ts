@@ -11,6 +11,7 @@ import {
   quranNoteSchema,
   quranHistorySchema,
   quranTafsirSchema,
+  quranTranslationSchema,
   quranTransliterationSchema,
   quranRecitationSchema,
   quranResumeSchema,
@@ -69,6 +70,9 @@ router.get(
   validate(quranTransliterationSchema),
   quranController.getTransliteration
 );
+
+// GET /api/quran/translation?id=&surah= — a surah in one of our Bangla translations
+router.get('/translation', validate(quranTranslationSchema), quranController.getTranslation);
 
 // GET /api/quran/recitation?reciter=&surah= — where a surah's audio is
 router.get('/recitation', validate(quranRecitationSchema), quranController.getRecitation);

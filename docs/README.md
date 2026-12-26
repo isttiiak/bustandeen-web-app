@@ -173,7 +173,7 @@ qibla, ramadan, duas, adhkar, utilities. Also `robots.txt` and `llms.txt`.
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
 | Firebase (`*.googleapis.com`, auth domain, Storage)    | Sign-in, profile photos                                                                    |
 | `www.googletagmanager.com`, `www.google-analytics.com` | GA4 page views, only after the visitor says yes (`utils/analyticsConsent.ts`)              |
-| `api.alquran.cloud`                                    | Surah list and translations                                                                |
+| `api.alquran.cloud`                                    | Surah list, the English and two Bangla translations                                        |
 | `cdn.islamic.network`, `server1x.mp3quran.net`         | Quran audio                                                                                |
 | `nominatim.openstreetmap.org`                          | Place names, only if the user picks OpenStreetMap (location rounded to ~1 km, audit T1.10) |
 | `flagcdn.com`                                          | Country flags on Friends / Profile                                                         |
@@ -199,9 +199,9 @@ npm run dev            # backend :5000 + frontend :5173 (the CORS allowlist expe
   `FIELD_ENCRYPTION_KEY`. macOS: port 5000 is AirPlay, use `PORT=5001`.
 - Optional, recitations and the daily sync of the Quran texts: `QF_CLIENT_ID`, `QF_CLIENT_SECRET` and `QF_ENV`
   (`production`, also when empty, or `prelive`) from the Quran Foundation developer app, with the permissions
-  `content.audio.read` and `content.sync.read`. The secret stays on the server. `/api/quran/tafsir` and
-  `/api/quran/transliteration` read the synced copy in the database, and `/api/quran/recitation` asks Quran Foundation (all
-  three are open to guests). Without a copy, or without the keys, they answer 503 (`tafsir_unavailable` and so on) and all
+  `content.audio.read` and `content.sync.read`. The secret stays on the server. `/api/quran/tafsir`,
+  `/api/quran/translation` and `/api/quran/transliteration` read the synced copy in the database, and `/api/quran/recitation` asks Quran Foundation (all
+  four are open to guests). Without a copy, or without the keys, they answer 503 (`tafsir_unavailable` and so on) and all
   else works. Vercel runs crons only in production, so a preview or a local database has no copy by itself.
 - `frontend/.env`: `VITE_BACKEND_URL` (local dev only; production calls `/api` same-origin) and `VITE_FIREBASE_*`.
 - The `.env` files are gitignored; copy them to each machine. Claude Code worktrees copy only `frontend/.env*`

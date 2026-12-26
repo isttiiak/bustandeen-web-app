@@ -16,7 +16,7 @@ import type { CronResult } from './cron.service.js';
 import { surahId } from './quranCopy.service.js';
 import { qfGet, QfUnavailableError } from './quranFoundation.client.js';
 import { BadCopyError, shapeCopy, type TextGroup } from './quranSync.shape.js';
-import { listTafsirEditions } from './quranText.service.js';
+import { listTafsirEditions, TRANSLATION_IDS } from './quranText.service.js';
 
 const zip = promisify(gzip);
 
@@ -32,8 +32,7 @@ const text = (group: TextGroup, id: number): Text => ({ key: `${group}:${id}`, g
 const TEXTS: readonly Text[] = [
   ...listTafsirEditions().map(({ id }) => text('tafsirs', id)),
   text('word_by_word_transliterations', 60),
-  // Bangla: Abu Bakr Zakaria, Taisirul Quran, Rawai Al-bayan, Mujibur Rahman
-  ...[213, 161, 162, 163].map((id) => text('translations', id)),
+  ...TRANSLATION_IDS.map((id) => text('translations', id)),
 ];
 
 /** A full tafsir is up to about 25 MB. */

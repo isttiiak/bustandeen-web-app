@@ -7,6 +7,7 @@ import {
 } from '../services/recitation.service.js';
 import {
   getTafsir as findTafsir,
+  getTranslation as findTranslation,
   getTransliteration as findTransliteration,
   listTafsirEditions,
 } from '../services/quranText.service.js';
@@ -301,7 +302,7 @@ export const getTimeOfDay = async (
  * The reason goes to the log only.
  */
 const answerFromQf = async (
-  what: 'recitation' | 'tafsir' | 'transliteration',
+  what: 'recitation' | 'tafsir' | 'translation' | 'transliteration',
   find: () => Promise<object>,
   res: Response,
   next: NextFunction
@@ -350,4 +351,10 @@ export const getTransliteration = (
 ): Promise<void> => {
   const { surah } = req.query as unknown as { surah: number };
   return answerFromQf('transliteration', () => findTransliteration(surah), res, next);
+};
+
+// GET /api/quran/translation?id=&surah= — a surah in one of our Bangla translations
+export const getTranslation = (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  const { id, surah } = req.query as unknown as { id: number; surah: number };
+  return answerFromQf('translation', () => findTranslation(id, surah), res, next);
 };

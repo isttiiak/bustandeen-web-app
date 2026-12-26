@@ -8,7 +8,7 @@ import type { useSignInGate } from '../SignInSheet.js';
 import { AyahActions } from './AyahActions.js';
 import { useAyahActions } from './useAyahActions.js';
 import type { QuranReaderState } from './useQuranReader.js';
-import { TranslitSource } from './TranslitSource.js';
+import { TranslationSource, TranslitSource } from './QfSource.js';
 
 /** The āyah and its meaning (the left pane in fullscreen), what can be done with
  * it, and Previous and Next. */
@@ -132,7 +132,8 @@ export function ReaderAyahPane({
               <a className="underline" href="https://tanzil.net" target="_blank" rel="noreferrer">
                 Tanzil
               </a>{' '}
-              · {editions.map(editionLabel).join(' · ')} ·{' '}
+              · {editions.map(editionLabel).join(' · ')}
+              <TranslationSource editions={editions} before=" · " /> ·{' '}
               {showTranslit && current.transliteration && (
                 <>
                   <TranslitSource /> ·{' '}

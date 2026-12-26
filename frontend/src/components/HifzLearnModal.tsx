@@ -11,7 +11,7 @@ import {
   type SurahMeta,
 } from '../utils/quranData.js';
 import { BTN_PRIMARY, BTN_SECONDARY } from './bustanStyles.js';
-import { TranslitSource } from './quran/TranslitSource.js';
+import { TranslationSource, TranslitSource } from './quran/QfSource.js';
 
 interface Props {
   surah: number;
@@ -152,6 +152,9 @@ export default function HifzLearnModal({
                     {tr}
                   </p>
                 ))}
+                <p className="text-white/70 text-[10px]">
+                  <TranslationSource editions={editions} />
+                </p>
               </div>
             </>
           )}
