@@ -42,9 +42,9 @@ const usedKeys = [
 
 describe('Settings screen', () => {
   it('finds the Settings files', () => {
-    // The page, eight other screens' files and the sixteen files of components/settings/
+    // The page, eight other screens' files and the seventeen files of components/settings/
     // (audit P4-1 split the page into them).
-    expect(Object.keys(files).length).toBe(25);
+    expect(Object.keys(files).length).toBe(26);
     expect(usedKeys.length).toBeGreaterThan(100);
   });
 

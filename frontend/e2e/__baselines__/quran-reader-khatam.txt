@@ -121,7 +121,7 @@
             "1"
            <span class="text-white/50">
             "/"
-         <p class="leading-[2.1] text-reader-text" dir="rtl" lang="ar" style="font-size: 30px; font-family: Tahoma, "Segoe UI", "Noto Naskh Arabic", system-ui, sans-serif">
+         <p class="leading-[2.1] text-reader-text" dir="rtl" lang="ar" style="font-size: 30px; font-family: "Bustandeen Naskh", Tahoma, "Segoe UI", "Noto Naskh Arabic", serif">
           <span class="transition-colors duration-150 rounded px-0.5 cursor-default hover:bg-shade/15">
            "بِسْمِ"
           <span class="transition-colors duration-150 rounded px-0.5 cursor-default hover:bg-shade/15">

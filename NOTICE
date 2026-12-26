@@ -24,9 +24,14 @@ below are NOT covered by it, or carry terms of their own.
    licence; all rights stay with their owners.
 
 4. Fonts
-   Plus Jakarta Sans, El Messiri, Amiri and Scheherazade New are used through
+   Plus Jakarta Sans, El Messiri, Amiri, Scheherazade New, Noto Sans Bengali,
+   Noto Serif Bengali, Tiro Bangla, Anek Bangla and Google Sans are used through
    the @fontsource packages under the SIL Open Font License 1.1 (see each
-   package's licence file in node_modules).
+   package's licence file in node_modules). Google Sans is a trademark of
+   Google LLC, which is not connected with Bustandeen.
+   The Quran reader uses modified copies of Noto Naskh Arabic and Scheherazade
+   New under other names (frontend/src/assets/fonts/README.md), also under the
+   SIL Open Font License 1.1.
 
 5. Dependencies
    Third-party packages keep their own licences (mainly MIT, Apache-2.0, ISC,
