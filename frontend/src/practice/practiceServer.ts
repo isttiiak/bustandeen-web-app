@@ -355,6 +355,8 @@ export function createPracticeServer(area: PracticeArea) {
         createdBy: ME,
         createdAt: now(),
       };
+      const old = find(db.moon, String(body.replaces));
+      if (old) Object.assign(old, { active: false, deactivatedBy: ME, deactivatedAt: now() });
       db.moon.unshift(record);
       return [200, { record, rebuild }];
     }

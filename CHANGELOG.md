@@ -2,6 +2,19 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.232.0 - The moon sighting is easier to enter on time - 2026-12-27
+
+### Added
+
+- **An evening reminder for admins.** Two daily jobs, `GET /api/cron/moon-evening` (13:00 UTC, 19:00 in Bangladesh) and `/moon-night` (15:00 UTC, 21:00), do nothing except around the 29th of a Hijri month. Every month: one email on the evening of the 29th with the two possible dates. For Ramadan, Shawwal and Dhul Hijjah: again at 21:00, then every morning and evening until the month is entered, also to an admin who turned the daily email off. One email per admin and slot (`AdminAccount.moonMailSlot`), because Vercel may call a job twice.
+- **The moon-sighting form offers the two possible dates**, counted from the month before, with nothing chosen in advance. "Another date" stays, but not one that gives a month 28 or 31 days. When the month before is missing, the form says so.
+- `POST /api/admin/moon-sighting` accepts an optional `replaces` (the id of the month's active record): the date is changed in one write, so devices are never without a record. The old one is kept, deactivated; the audit log has `moonSighting.replace`.
+
+### Fixed
+
+- The form suggested its month from Umm al-Qura, so on 9 January it would have offered Ramadan instead of Sha'ban. It now follows the country's last record.
+- The panel's reminder for Ramadan, Shawwal and Dhul Hijjah stopped about three days after the 29th. It now stays until the month is entered.
+
 ## v5.231.1 - No Eid before it is announced - 2026-12-27
 
 ### Fixed

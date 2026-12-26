@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.232.0',
+    date: '2026-12-27',
+    text: {
+      en: {
+        title: 'Hijri dates in Bangladesh, on time',
+        added: [
+          "Our team now gets a reminder on the evening of the moon sighting, so that Bangladesh's Hijri date is entered sooner. Nothing changes on your screens.",
+        ],
+      },
+      bn: {
+        title: 'বাংলাদেশের হিজরি তারিখ সময়মতো',
+        added: [
+          'চাঁদ দেখার সন্ধ্যায় আমাদের টিম এখন একটি রিমাইন্ডার পায়, যাতে বাংলাদেশের হিজরি তারিখ আরও দ্রুত যোগ করা যায়। আপনার স্ক্রিনে কিছু বদলায়নি।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.231.1',
     date: '2026-12-27',
     text: {

@@ -281,14 +281,15 @@ describe('the moon reminder (N14)', () => {
     expect(await awaitedMonth('2027-01-10')).toBeNull();
   });
 
-  test('without a recent record it counts from Umm al-Qura', async () => {
+  test('without a recent record it counts from Umm al-Qura, and an Eid month stays due', async () => {
     const { ummAlQura } = await import('../src/utils/hijri.js');
     const day = (n) => new Date(Date.UTC(2027, 2, 1 + n)).toISOString().slice(0, 10);
     for (let n = 0; n < 60; n++) {
       const h = ummAlQura(day(n));
       const due = await awaitedMonth(day(n));
-      if (h.day > 2 && h.day < 29) expect(due).toBeNull();
-      else expect(due.hijriMonth).toBe(h.day <= 2 ? h.month : (h.month % 12) + 1);
+      if (h.day >= 29) expect(due.hijriMonth).toBe((h.month % 12) + 1);
+      else if (h.day <= 2 || [9, 10, 12].includes(h.month)) expect(due.hijriMonth).toBe(h.month);
+      else expect(due).toBeNull();
     }
   });
 

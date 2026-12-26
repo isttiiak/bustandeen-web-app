@@ -92,6 +92,9 @@ describe('Vercel Cron jobs', () => {
     const vercel = JSON.parse(fs.readFileSync(new URL('../../vercel.json', import.meta.url)));
     expect(vercel.crons).toContainEqual({ path: '/api/cron/rebuild', schedule: '30 0 1 * *' });
     expect(vercel.crons).toContainEqual({ path: '/api/cron/email-check', schedule: '0 1 * * *' });
+    // 19:00 and 21:00 in Bangladesh
+    expect(vercel.crons).toContainEqual({ path: '/api/cron/moon-evening', schedule: '0 13 * * *' });
+    expect(vercel.crons).toContainEqual({ path: '/api/cron/moon-night', schedule: '0 15 * * *' });
     const wf = fs.readFileSync(
       new URL('../../.github/workflows/scheduled-rebuild.yml', import.meta.url),
       'utf8'
