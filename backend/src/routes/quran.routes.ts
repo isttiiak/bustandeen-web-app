@@ -11,6 +11,7 @@ import {
   quranNoteSchema,
   quranHistorySchema,
   quranTafsirSchema,
+  quranTransliterationSchema,
   quranRecitationSchema,
   quranResumeSchema,
   quranDuaBookmarkSchema,
@@ -53,12 +54,23 @@ router.get('/history', requireAuth, validate(quranHistorySchema), quranControlle
 // GET /api/quran/range?from=&to= — analytics window: daily units + read/listen time totals
 router.get('/range', requireAuth, validate(quranRangeSchema), quranController.getRange);
 
-// GET /api/quran/tafsir?surah=&ayah=&editionId= — authentic tafsir (quran.com)
-router.get('/tafsir', requireAuth, validate(quranTafsirSchema), quranController.getTafsir);
+// Content from Quran Foundation. No account needed: guests can read and listen, and the
+// answers hold nothing personal. The schemas let only our own editions and reciters, and
+// āyāt that exist, through to Quran Foundation.
+// GET /api/quran/tafsir/editions — the tafsirs we offer
+router.get('/tafsir/editions', quranController.getTafsirEditions);
 
-// GET /api/quran/recitation?reciter=&surah= — where a surah's audio is (Quran Foundation).
-// No account needed: guests can listen, and the answer holds nothing personal. The
-// schema lets only our 7 reciters x 114 surahs through to Quran Foundation.
+// GET /api/quran/tafsir?surah=&ayah=&editionId= — the whole tafsir of an āyah
+router.get('/tafsir', validate(quranTafsirSchema), quranController.getTafsir);
+
+// GET /api/quran/transliteration?surah= — a surah in Latin letters, one line per āyah
+router.get(
+  '/transliteration',
+  validate(quranTransliterationSchema),
+  quranController.getTransliteration
+);
+
+// GET /api/quran/recitation?reciter=&surah= — where a surah's audio is
 router.get('/recitation', validate(quranRecitationSchema), quranController.getRecitation);
 
 // POST /api/quran/session — periodic upsert of the in-progress reading session

@@ -3,9 +3,14 @@ import * as quranService from '../services/quran.service.js';
 import * as quranNoteService from '../services/quranNote.service.js';
 import {
   getRecitation as findRecitation,
-  RecitationUnavailableError,
   type ReciterKey,
 } from '../services/recitation.service.js';
+import {
+  getTafsir as findTafsir,
+  getTransliteration as findTransliteration,
+  listTafsirEditions,
+} from '../services/quranText.service.js';
+import { QfUnavailableError } from '../services/quranFoundation.client.js';
 import { runIdempotent } from '../middleware/idempotency.js';
 
 export const read = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
@@ -291,39 +296,58 @@ export const getTimeOfDay = async (
   }
 };
 
-// GET /api/quran/recitation?reciter=&surah= — where a surah's audio is (Quran Foundation)
-export const getRecitation = async (
-  req: Request,
+/**
+ * Answers with content from Quran Foundation, or 503 with a code the app has its own words for.
+ * The reason goes to the log only.
+ */
+const answerFromQf = async (
+  what: 'recitation' | 'tafsir' | 'transliteration',
+  find: () => Promise<object>,
   res: Response,
   next: NextFunction
 ): Promise<void> => {
   try {
-    const { reciter, surah } = req.query as unknown as { reciter: ReciterKey; surah: number };
-    res.json({ ok: true, ...(await findRecitation(reciter, surah)) });
+    res.json({ ok: true, ...(await find()) });
   } catch (err) {
-    if (!(err instanceof RecitationUnavailableError)) {
+    if (!(err instanceof QfUnavailableError)) {
       next(err);
       return;
     }
-    console.warn(JSON.stringify({ tag: 'recitation', reason: err.reason }));
-    res.status(503).json({ ok: false, error: err.message, code: err.code });
+    console.warn(JSON.stringify({ tag: what, reason: err.reason }));
+    res.status(503).json({
+      ok: false,
+      error: `This ${what} is not available right now`,
+      code: `${what}_unavailable`,
+    });
   }
 };
 
-// GET /api/quran/tafsir?surah=&ayah=&editionId= — authentic tafsir (quran.com)
-export const getTafsir = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-  try {
-    const surah = Number(req.query.surah);
-    const ayah = Number(req.query.ayah);
-    const editionId = Number(req.query.editionId);
-    const result = await quranService.getTafsir(surah, ayah, editionId);
-    res.json({ ok: true, ...result });
-  } catch (err) {
-    const status = (err as { status?: number }).status;
-    if (status) {
-      res.status(status).json({ ok: false, error: (err as Error).message });
-      return;
-    }
-    next(err);
-  }
+// GET /api/quran/recitation?reciter=&surah= — where a surah's audio is
+export const getRecitation = (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  const { reciter, surah } = req.query as unknown as { reciter: ReciterKey; surah: number };
+  return answerFromQf('recitation', () => findRecitation(reciter, surah), res, next);
+};
+
+// GET /api/quran/tafsir?surah=&ayah=&editionId= — the whole tafsir of an āyah
+export const getTafsir = (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  const { surah, ayah, editionId } = req.query as unknown as Record<
+    'surah' | 'ayah' | 'editionId',
+    number
+  >;
+  return answerFromQf('tafsir', () => findTafsir(surah, ayah, editionId), res, next);
+};
+
+// GET /api/quran/tafsir/editions — the tafsirs we offer
+export const getTafsirEditions = (_req: Request, res: Response): void => {
+  res.json({ ok: true, editions: listTafsirEditions() });
+};
+
+// GET /api/quran/transliteration?surah= — a surah in Latin letters, one line per āyah
+export const getTransliteration = (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  const { surah } = req.query as unknown as { surah: number };
+  return answerFromQf('transliteration', () => findTransliteration(surah), res, next);
 };

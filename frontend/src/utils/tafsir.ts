@@ -1,5 +1,6 @@
-﻿// Tafsir editions available in the reader — real scholarly tafsir sourced from
-// api.quran.com (proxied by our backend). Ids match the quran.com resource ids.
+﻿// Tafsir editions available in the reader — real scholarly tafsir from Quran
+// Foundation (quran.com), through our backend, whose own list
+// (backend quranText.service.ts) must stay the same; a backend test compares them.
 
 export interface TafsirEdition {
   id: number;
