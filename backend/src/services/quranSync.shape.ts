@@ -14,7 +14,7 @@ export class BadCopyError extends Error {}
 type Row = Record<string, unknown>;
 
 /** One tafsir text and the āyāt of this surah it explains. `html` is as QF wrote it. */
-interface TafsirEntry {
+export interface TafsirEntry {
   from: number;
   to: number;
   html: string;
