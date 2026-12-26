@@ -21,6 +21,26 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.231.1',
+    date: '2026-12-27',
+    text: {
+      en: {
+        title: 'The end of Ramadan, shown correctly',
+        fixed: [
+          'The day after the 29th fast was shown as Eid before the moon was announced. It now says "30 Ramaḍān or 1 Shawwāl" and asks you to follow your local announcement.',
+          'On that day you can log a 30th fast on the Ramadan page. Once the announcement is in, the right date appears by itself.',
+        ],
+      },
+      bn: {
+        title: 'রমজানের শেষ দিন এখন ঠিকভাবে দেখা যায়',
+        fixed: [
+          'চাঁদ দেখার ঘোষণার আগেই ২৯তম রোজার পরের দিনটি ঈদ হিসেবে দেখানো হতো। এখন সেখানে "৩০ রমজান অথবা ১ শাওয়াল" লেখা থাকে এবং স্থানীয় ঘোষণা অনুসরণ করতে বলা হয়।',
+          'সেদিন রমজান পাতায় ৩০তম রোজা যোগ করা যায়। ঘোষণা যোগ হলে সঠিক তারিখ নিজে থেকেই দেখা যায়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.228.3',
     date: '2026-12-26',
     text: {

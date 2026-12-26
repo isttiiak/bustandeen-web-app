@@ -199,9 +199,13 @@ describe("a fast's ruling is its own date's, before and after Maghrib", () => {
     expect(ruling(twelfth).recommended.map((r) => r.id)).not.toContain('ayyam_bid');
     expect(quickFastPlan(ruling(twelfth))).not.toMatchObject({ voluntaryKind: 'ayyam_bid' });
 
+    // The last sure fast, then the 30th that is only possible: neither changes at Maghrib.
     const last = lastDay();
+    const sure = new Date(Date.parse(`${last}T12:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
+    at(`${sure}T${time}:00+06:00`);
+    expect(ruling(sure).level).toBe('ramadan');
     at(`${last}T${time}:00+06:00`);
-    expect(ruling(last).level).toBe('ramadan');
+    expect(ruling(last)).toMatchObject({ level: 'open', open: 'thirtieth' });
   });
 
   it('the night is the same one the Ramadan page names, hour by hour', () => {

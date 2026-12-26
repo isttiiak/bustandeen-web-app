@@ -84,7 +84,7 @@
          <h2 class="font-display text-4xl font-bold text-white mt-1">
           "Day 13"
           <span class="text-white/70 text-lg font-semibold">
-           "of 29"
+           "of 29 or 30"
         <div class="text-left">
          <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="h-2.5 rounded-full bg-shade/30 overflow-hidden" role="progressbar">
           <div class="h-full rounded-full bg-brand-gold" style="width: 0%">
@@ -515,7 +515,7 @@
            "days of freedom"
           <span class="text-white/55 text-[10px] tabular-nums">
            "·"
-           "days 21-29"
+           "days 21-30"
           <span class="text-[9px] uppercase tracking-wide text-brand-gold border border-brand-gold/40 rounded px-1 py-px" title="The mercy / forgiveness / freedom split comes from a narration in Ibn Khuzaymah (1887) with a weak chain. The names are widely used to organise the month; treat them as a framing, not as a graded promise. The last ten's virtue is separately authentic (Bukhārī 2017).">
            "ḍaʿīf"
          <p class="text-brand-info text-[11px] -mt-1 mb-2">
@@ -599,6 +599,17 @@
             "Mon"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "Mar 8"
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-surface/60 border-brand-border text-white/80 border-dashed " title="Ramadan 30, Tuesday, March 9, 2027 · If Ramadan has 30 days">
+           <span class="text-base sm:text-lg font-bold leading-none tabular-nums">
+            "30"
+           <span class="text-[9px] leading-none opacity-90 font-semibold">
+            "Tue"
+           <span class="text-[9px] leading-none opacity-75 tabular-nums">
+            "Mar 9"
+        <p class="text-white/75 text-[11px] mt-2" data-testid="ramadan-possible-30">
+         "30"
+         ":"
+         "If Ramadan has 30 days"
         <div class="flex flex-wrap gap-x-4 gap-y-1.5 mt-4 text-[11px] text-white/75">
          <span class="inline-flex items-center gap-1">
           <svg aria-hidden="true" class="w-3.5 h-3.5 text-data-good" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

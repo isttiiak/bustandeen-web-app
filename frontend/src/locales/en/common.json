@@ -1054,7 +1054,8 @@
     "9": "Shawwāl",
     "10": "Dhul Qa'dah",
     "11": "Dhul Ḥijjah",
-    "ah": "AH"
+    "ah": "AH",
+    "or": "or"
   },
   "home": {
     "todayHighlights": "Today",
@@ -2232,6 +2233,10 @@
     "noneLoggedYet": "none logged yet",
     "oddNightSuffix": " · its night, an odd night of the last ten, begins at Maghrib the evening before",
     "ofDays": "of {{total}}",
+    "ofDaysOpen": "of {{a}} or {{b}}",
+    "possibleDay": "Possible day {{day}}",
+    "thirtiethOrEid": "Today is the 30th fast or Eid. Follow your local moon announcement.",
+    "maybeEid": "Today may be Eid al-Fiṭr. Follow your local moon announcement.",
     "open": "Open",
     "prepareHeart": "Prepare your heart",
     "quranToday": "Quran today",
@@ -5014,6 +5019,7 @@
     "changedNoPlace": "at Maghrib",
     "holidaysMissing": "Government holidays for {{years}} are not published yet.",
     "moonNote": "Dates that depend on the moon may differ by a day; follow your local announcement.",
+    "expectedName": "{{name}} (expected)",
     "sHolidaySources": "Source",
     "dOneMonth": "One month",
     "dMonthPick": "Month",

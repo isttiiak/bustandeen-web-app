@@ -84,7 +84,7 @@ describe('Moon-sighting overrides (T4.1)', () => {
     const res = await request(app).get('/api/calendar/moon-sighting');
     expect(res.status).toBe(200);
     expect(res.body.records).toEqual([]);
-    expect(res.headers['cache-control']).toMatch(/max-age/);
+    expect(res.headers['cache-control']).toBe('public, max-age=240');
   });
 
   test('the sadaqah Ansar cannot add a record, and nobody signed out can', async () => {

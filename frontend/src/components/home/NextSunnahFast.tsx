@@ -1,4 +1,3 @@
-import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   addDaysYmd,
@@ -10,6 +9,7 @@ import {
 import { isFridayAlone, nextSunnahFast } from '../../utils/fastingQuick.js';
 import { VOLUNTARY_BY_ID } from '../../utils/fastingRules.js';
 import { formatLocaleDate } from '../../utils/localeDate.js';
+import { useHijriInputsVersion } from '../MoonSightingSync.js';
 
 /** Home's "Next sunnah fast" line, with the Fasting page's note when it is a Friday that would be fasted by itself. */
 export default function NextSunnahFast({
@@ -21,7 +21,8 @@ export default function NextSunnahFast({
   todayStatus: string | undefined;
 }) {
   const { t } = useTranslation();
-  const next = useMemo(() => {
+  useHijriInputsVersion(); // a new moon record changes the day while Home stays open
+  const next = (() => {
     const n = nextSunnahFast(ymdNoon(date));
     if (!n) return null;
     let times: { sehri: Date; maghrib: Date } | null = null;
@@ -36,7 +37,7 @@ export default function NextSunnahFast({
       times = null;
     }
     return { ...n, times };
-  }, [date]);
+  })();
   if (!next) return null;
 
   const isTomorrow = deviceYmd(next.date) === addDaysYmd(date, 1);

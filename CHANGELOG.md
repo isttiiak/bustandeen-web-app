@@ -2,6 +2,19 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.231.1 - No Eid before it is announced - 2026-12-27
+
+### Fixed
+
+- **The day after the 29th fast was shown as Eid al-Fitr until Shawwal was entered**: fasting was called haram and the 30th fast could not be logged. The same rule as in the native app now applies (`utils/openDay.ts`): until the record is there, that day is "30 Ramadan or 1 Shawwal", on Home, Fasting, Ramadan, its analytics, Salat, Prayer times, the calendar and its prints. It also applies to a person's own Hijri number and in countries without records.
+- The day after that may still be Eid, so no sunnah fast is suggested on it. The next sunnah fast on Home skips both days.
+- The Ramadan page keeps a possible 30th day that can be logged, and tarawih on the night before it. No suhoor is counted down to when the next day may be Eid.
+- An open page follows a new moon record without being opened again. On such a day the records are asked for every 5 minutes. Browsers keep the answer for 4 minutes instead of 15.
+
+### Known
+
+- A 30th fast that was not logged on the day itself cannot be added later, as before.
+
 ## v5.228.3 - Our own synced copy of Quran Foundation's texts - 2026-12-26
 
 ### Added

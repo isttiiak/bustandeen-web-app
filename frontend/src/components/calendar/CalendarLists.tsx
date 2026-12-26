@@ -5,13 +5,15 @@ import { CARD } from '../bustanStyles.js';
 import type { CalendarEvent } from '../../utils/calendarEvents.js';
 import type { CalendarDay, CalendarKind } from '../../utils/calendarMonth.js';
 import { addDaysYmd } from '@bustandeen/core';
+import type { MoonOpen } from '../../utils/openDay.js';
 import { EVENT_DOT } from './MonthGrid.js';
 import {
   bengaliLabel,
-  eventName,
+  eventTitle,
   gregLabel,
   gregLong,
   gregShort,
+  hijriDayMonth,
   hijriLabel,
   hijriMonthName,
   inAnnouncedMonth,
@@ -30,7 +32,7 @@ const eveOf = (ymd: string) =>
   gregLabel(addDaysYmd(ymd, -1), { weekday: 'long', day: 'numeric', month: 'short' });
 
 /** One event under a day: name, kind, and for Islamic days a link to its page. */
-function EventLine({ e, ymd }: { e: CalendarEvent; ymd: string }) {
+function EventLine({ e, ymd, moon }: { e: CalendarEvent; ymd: string; moon: MoonOpen }) {
   const { t, i18n } = useTranslation();
   const lang: Lang = i18n.language === 'bn' ? 'bn' : 'en';
   const detail = [t(`calendar.kind.${e.type}`)];
@@ -42,7 +44,9 @@ function EventLine({ e, ymd }: { e: CalendarEvent; ymd: string }) {
     <>
       <Mark type={e.type} />
       <span className="flex-1 min-w-0">
-        <span className="block text-sm font-semibold text-white">{eventName(e, t, lang)}</span>
+        <span className="block text-sm font-semibold text-white">
+          {eventTitle(e, ymd, moon, t, lang)}
+        </span>
         <span className="block text-xs text-white/70">{detail.join(' · ')}</span>
         {e.type === 'islamic' && e.night && (
           <span className="block text-xs text-white/70">
@@ -78,13 +82,16 @@ export function DayDetails({
   layers,
   events,
   country,
+  moon,
 }: {
   day: CalendarDay;
   isToday: boolean;
   layers: readonly CalendarKind[];
   events: CalendarEvent[];
   country: string;
+  moon: MoonOpen;
 }) {
+  const open = moon.openOf(day.ymd);
   const { t, i18n } = useTranslation();
   const lang: Lang = i18n.language === 'bn' ? 'bn' : 'en';
   const month = `${hijriMonthName(t, day.hijri.month)} ${num(day.hijri.year, lang)}`;
@@ -115,7 +122,7 @@ export function DayDetails({
               {k === 'greg'
                 ? gregLong(day.ymd)
                 : k === 'hijri'
-                  ? hijriLabel(t, day.hijri, lang)
+                  ? hijriLabel(t, day.hijri, lang, open)
                   : bengaliLabel(day)}
             </dd>
           </div>
@@ -124,14 +131,14 @@ export function DayDetails({
       {events.length > 0 && (
         <ul className="divide-y divide-brand-border">
           {events.map((e, i) => (
-            <EventLine key={i} e={e} ymd={day.ymd} />
+            <EventLine key={i} e={e} ymd={day.ymd} moon={moon} />
           ))}
         </ul>
       )}
       {layers.includes('hijri') && (
         <p className="text-xs text-white/70 leading-relaxed">
           {t('calendar.maghribNote', {
-            date: `${num(day.hijri.day, lang)} ${hijriMonthName(t, day.hijri.month)}`,
+            date: hijriDayMonth(t, day.hijri, lang, open),
             eve: eveOf(day.ymd),
           })}{' '}
           {source}
@@ -157,6 +164,7 @@ export function EventList({
   today,
   onPick,
   testId,
+  moon,
 }: {
   title: string;
   subtitle: string;
@@ -168,6 +176,7 @@ export function EventList({
   today: string;
   onPick: (ymd: string) => void;
   testId: string;
+  moon: MoonOpen;
 }) {
   const { t, i18n } = useTranslation();
   const lang: Lang = i18n.language === 'bn' ? 'bn' : 'en';
@@ -209,13 +218,13 @@ export function EventList({
                     </span>
                     <span className="min-w-0">
                       <span className="block text-sm font-semibold text-white">
-                        {eventName(event, t, lang)}
+                        {eventTitle(event, day.ymd, moon, t, lang)}
                       </span>
                       <span className="flex items-center gap-1.5 text-xs text-white/70">
                         <Mark type={event.type} />
                         {t(`calendar.kind.${event.type}`)}
                         {' · '}
-                        {num(day.hijri.day, lang)} {hijriMonthName(t, day.hijri.month)}
+                        {hijriDayMonth(t, day.hijri, lang, moon.openOf(day.ymd))}
                       </span>
                     </span>
                     {showWhen && daysUntil(day.ymd) > 0 && (

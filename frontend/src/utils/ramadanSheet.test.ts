@@ -165,7 +165,14 @@ describe('buildRamadanSheet', () => {
   it('no Ramadan, no sheet', () => {
     expect(
       buildRamadanSheet(
-        { active: false, todayNumber: null, days: [], daysUntil: 0, hijriYear: null },
+        {
+          active: false,
+          todayNumber: null,
+          days: [],
+          daysUntil: 0,
+          hijriYear: null,
+          possible30: null,
+        },
         { latitude: 24.05, longitude: 90.98 }
       )
     ).toBeNull();

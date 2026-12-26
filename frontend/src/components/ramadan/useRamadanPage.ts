@@ -20,6 +20,7 @@ import { salatToday } from '../../utils/salatDay.js';
 import { celebrateFast } from '../../utils/celebrate.js';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { useSignInGate } from '../SignInSheet.js';
+import { useHijriInputsVersion } from '../MoonSightingSync.js';
 
 import { ASHRA_META, type WorshipId } from './ramadanShared.js';
 import { excusedShownAs, useDiscreet } from '../../hooks/useDiscreet.js';
@@ -33,8 +34,13 @@ export function useRamadanPage() {
   const today = fastDate();
   // The prayers' row: not the day setting (utils/salatDay.ts).
   const prayerDay = salatToday();
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- recalculated when the date changes: getRamadanWindow reads it itself
-  const window_ = useMemo(() => getRamadanWindow(), [today]);
+  const moon = useHijriInputsVersion();
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- recalculated when the date or the moon records change: getRamadanWindow reads both itself
+  const window_ = useMemo(() => getRamadanWindow(), [today, moon]);
+  // Until Shawwāl is announced the 30th is only possible: its day and its night say so.
+  const onThe30th = window_.possible30 === today;
+  const totalDays =
+    window_.possible30 && !onThe30th ? window_.days.length - 1 : window_.days.length;
 
   const { data: history } = useFastingHistory(90, true);
   const { data: cycleSummary } = useCycleSummary();
@@ -141,6 +147,11 @@ export function useRamadanPage() {
     }
   }, [nowMinute, today]);
   const nightDay = window_.days.find((d) => d.date === night.date) ?? null;
+  const nightOnly30 = !!nightDay && nightDay.date === window_.possible30;
+  // After Maghrib, tomorrow's suhoor is counted down to only when tomorrow is known to be a fast.
+  const tomorrow = addDaysYmd(today, 1);
+  const tomorrowIsFast =
+    tomorrow !== window_.possible30 && window_.days.some((d) => d.date === tomorrow);
 
   /** Where we are in the fasting day: counting down to suhoor closing (before
    * the end of sehri) or to iftar (between it and Maghrib). Null after Maghrib — the
@@ -175,7 +186,7 @@ export function useRamadanPage() {
     // After Maghrib the fast is done, but the pill must NOT disappear for the
     // rest of the night — that is the stretch when people are planning suhoor.
     // Roll over to TOMORROW's end of sehri (recomputed, since dawn drifts daily).
-    if (tomorrowSehri) {
+    if (tomorrowSehri && tomorrowIsFast) {
       return {
         phase: 'suhoor' as const,
         label: fmt(tomorrowSehri.getTime() - now),
@@ -183,7 +194,7 @@ export function useRamadanPage() {
       };
     }
     return null;
-  }, [prayerTimes, tomorrowSehri, nowTs]);
+  }, [prayerTimes, tomorrowSehri, tomorrowIsFast, nowTs]);
 
   // Live numbers for the worship strip, pulled from the trackers the user
   // already fills in — nothing new to log, just nothing to go hunting for.
@@ -277,7 +288,7 @@ export function useRamadanPage() {
   const nightNo = nightDay?.dayNumber ?? dayNo;
   const tonightOdd =
     night.isNight && nightDay && nightDay.isLastTen && nightDay.isOdd ? nightDay.dayNumber : null;
-  const fastedPct = Math.round((fastedCount / Math.max(1, window_.days.length)) * 100);
+  const fastedPct = Math.round((fastedCount / Math.max(1, totalDays)) * 100);
   const ClockGlyph = fastClock?.phase === 'suhoor' ? FajrIcon : MaghribIcon;
 
   return {
@@ -286,6 +297,9 @@ export function useRamadanPage() {
     prayerDay,
     naflDay,
     window_,
+    onThe30th,
+    totalDays,
+    nightOnly30,
     logsByDate,
     isExcused,
     excusedToday,
