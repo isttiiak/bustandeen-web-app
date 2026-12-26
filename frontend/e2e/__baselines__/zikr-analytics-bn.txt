@@ -146,43 +146,43 @@
               <p class="flex justify-center leading-none mb-0.5 h-3">
                <svg aria-hidden="true" aria-label="goal met" class="w-3 h-3 text-data-good" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path d="<21:2edcb7cd>" stroke-linecap="round" stroke-linejoin="round">
-              <div class="w-full rounded-t-sm " style="height: 28px; background: rgb(var(--c-data-good) / 0.85); transform: none; transform-origin: 50% 100% 0px">
+              <div class="w-full rounded-t-sm " style="height: 28px; background: rgb(var(--c-data-good) / 0.85); transform-origin: 50% 100% 0px; transform: none">
               <p class="text-[9px] text-center mt-0.5 text-white/70">
                "শু"
              <div class="tooltip flex-1" data-tip="শনি ১০ অক্টো: ১,২৯২ zikr (258% of goal)">
               <p class="flex justify-center leading-none mb-0.5 h-3">
                <svg aria-hidden="true" aria-label="goal met" class="w-3 h-3 text-data-good" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path d="<21:2edcb7cd>" stroke-linecap="round" stroke-linejoin="round">
-              <div class="w-full rounded-t-sm " style="height: 28px; background: rgb(var(--c-data-good) / 0.85); transform: none; transform-origin: 50% 100% 0px">
+              <div class="w-full rounded-t-sm " style="height: 28px; background: rgb(var(--c-data-good) / 0.85); transform-origin: 50% 100% 0px; transform: none">
               <p class="text-[9px] text-center mt-0.5 text-white/70">
                "শ"
              <div class="tooltip flex-1" data-tip="রবি ১১ অক্টো: ৪৩২ zikr (86% of goal) - in progress">
               <p class="flex justify-center leading-none mb-0.5 h-3">
-              <div class="w-full rounded-t-sm " style="height: 25px; background: rgb(var(--c-data-good) / 0.45); transform: none; transform-origin: 50% 100% 0px">
+              <div class="w-full rounded-t-sm " style="height: 25px; background: rgb(var(--c-data-good) / 0.45); transform-origin: 50% 100% 0px; transform: none">
               <p class="text-[9px] text-center mt-0.5 text-white/70">
                "র"
              <div class="tooltip flex-1" data-tip="সোম ১২ অক্টো: ১,২৫৮ zikr (252% of goal)">
               <p class="flex justify-center leading-none mb-0.5 h-3">
                <svg aria-hidden="true" aria-label="goal met" class="w-3 h-3 text-data-good" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path d="<21:2edcb7cd>" stroke-linecap="round" stroke-linejoin="round">
-              <div class="w-full rounded-t-sm " style="height: 28px; background: rgb(var(--c-data-good) / 0.85); transform: none; transform-origin: 50% 100% 0px">
+              <div class="w-full rounded-t-sm " style="height: 28px; background: rgb(var(--c-data-good) / 0.85); transform-origin: 50% 100% 0px; transform: none">
               <p class="text-[9px] text-center mt-0.5 text-white/70">
                "সো"
              <div class="tooltip flex-1" data-tip="মঙ্গল ১৩ অক্টো: ৬২৬ zikr (125% of goal)">
               <p class="flex justify-center leading-none mb-0.5 h-3">
                <svg aria-hidden="true" aria-label="goal met" class="w-3 h-3 text-data-good" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path d="<21:2edcb7cd>" stroke-linecap="round" stroke-linejoin="round">
-              <div class="w-full rounded-t-sm " style="height: 28px; background: rgb(var(--c-data-good) / 0.85); transform: none; transform-origin: 50% 100% 0px">
+              <div class="w-full rounded-t-sm " style="height: 28px; background: rgb(var(--c-data-good) / 0.85); transform-origin: 50% 100% 0px; transform: none">
               <p class="text-[9px] text-center mt-0.5 text-white/70">
                "ম"
              <div class="tooltip flex-1" data-tip="বুধ ১৪ অক্টো: ২৪৬ zikr (49% of goal) - in progress">
               <p class="flex justify-center leading-none mb-0.5 h-3">
-              <div class="w-full rounded-t-sm " style="height: 18px; background: rgb(var(--c-data-mid) / 0.6); transform: none; transform-origin: 50% 100% 0px">
+              <div class="w-full rounded-t-sm " style="height: 18px; background: rgb(var(--c-data-mid) / 0.6); transform-origin: 50% 100% 0px; transform: none">
               <p class="text-[9px] text-center mt-0.5 text-white/70">
                "বু"
              <div class="tooltip flex-1" data-tip="বৃহস্পতি ১৫ অক্টো: ০ zikr (0% of goal) - in progress">
               <p class="flex justify-center leading-none mb-0.5 h-3">
-              <div class="w-full rounded-t-sm ring-1 ring-white/40" style="height: 8px; background: var(--track); transform: none; transform-origin: 50% 100% 0px">
+              <div class="w-full rounded-t-sm ring-1 ring-white/40" style="height: 8px; background: var(--track); transform-origin: 50% 100% 0px; transform: none">
               <p class="text-[9px] text-center mt-0.5 text-white font-bold">
                "বৃ"
             <div class="flex items-center gap-2 mt-1.5 flex-wrap">
@@ -234,7 +234,7 @@
             <div class="relative w-28 h-28 sm:w-32 sm:h-32">
              <svg aria-hidden="true" class="w-full h-full -rotate-90" viewBox="0 0 120 120">
               <circle class="text-track" cx="60" cy="60" fill="none" r="50" stroke="currentColor" stroke-width="8">
-              <circle class="text-data-mid" cx="60" cy="60" fill="none" r="50" stroke="currentColor" stroke-dasharray="314.1592653589793" stroke-dashoffset="314.1592653589793" stroke-linecap="round" stroke-width="8">
+              <circle class="text-data-mid" cx="60" cy="60" fill="none" r="50" stroke="currentColor" stroke-dasharray="314.1592653589793" stroke-dashoffset="314.1592653589793" stroke-linecap="round" stroke-width="8" style="stroke-dashoffset: 314.159">
              <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
               <div class="font-display text-4xl sm:text-5xl font-bold leading-none tabular-nums">
                "০"
