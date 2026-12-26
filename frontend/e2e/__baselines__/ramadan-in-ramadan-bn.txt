@@ -84,7 +84,7 @@
          <h2 class="font-display text-4xl font-bold text-white mt-1">
           "দিন ১৩"
           <span class="text-white/70 text-lg font-semibold">
-           "২৯-এর মধ্যে"
+           "২৯ বা ৩০-এর মধ্যে"
         <div class="mx-auto inline-flex items-center gap-2.5 pl-3 pr-4 py-2 rounded-full border shadow-elev-1 bg-brand-deep border-brand-gold/50" title="ইফতার ০৫:৫৯ PM-এ">
          <svg aria-hidden="true" class="w-5 h-5 text-brand-gold" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
           <path d="<62:a39a7253>">
@@ -534,7 +534,7 @@
            "মুক্তির দিন"
           <span class="text-white/55 text-[10px] tabular-nums">
            "·"
-           "দিন ২১-২৯"
+           "দিন ২১-৩০"
           <span class="text-[9px] uppercase tracking-wide text-brand-gold border border-brand-gold/40 rounded px-1 py-px" title="রহমত/মাগফিরাত/নাজাতের এই বিভাজন ইবনে খুযাইমাহ (১৮৮৭)-এর একটি দুর্বল সনদের বর্ণনা থেকে এসেছে। নামগুলো মাসটিকে সাজাতে ব্যাপকভাবে ব্যবহৃত হয়; এগুলোকে একটি কাঠামো হিসেবে দেখুন, কোনো মানসম্মত প্রতিশ্রুতি হিসেবে নয়। শেষ দশের ফযীলত আলাদাভাবে বিশুদ্ধ (বুখারী ২০১৭)।">
            "যঈফ"
          <p class="text-brand-info text-[11px] -mt-1 mb-2">
@@ -618,6 +618,17 @@
             "সোম"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "৮ মার্চ"
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-surface/60 border-brand-border text-white/80 border-dashed " title="রামাদান ৩০, মঙ্গলবার, ৯ মার্চ, ২০২৭ · রমজান ৩০ দিনের হলে">
+           <span class="text-base sm:text-lg font-bold leading-none tabular-nums">
+            "৩০"
+           <span class="text-[9px] leading-none opacity-90 font-semibold">
+            "মঙ্গল"
+           <span class="text-[9px] leading-none opacity-75 tabular-nums">
+            "৯ মার্চ"
+        <p class="text-white/75 text-[11px] mt-2" data-testid="ramadan-possible-30">
+         "৩০"
+         ":"
+         "রমজান ৩০ দিনের হলে"
         <div class="flex flex-wrap gap-x-4 gap-y-1.5 mt-4 text-[11px] text-white/75">
          <span class="inline-flex items-center gap-1">
           <svg aria-hidden="true" class="w-3.5 h-3.5 text-data-good" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -726,7 +737,7 @@
        <span aria-hidden="true" class="text-white/60">
         "•"
        <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" data-discover="true" href="/references">
-        "রেফারেন্স"
+        "উৎস ও যাচাই"
        <span aria-hidden="true" class="text-white/60">
         "•"
        <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" data-discover="true" href="/privacy">

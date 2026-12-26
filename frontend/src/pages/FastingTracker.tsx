@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useNavigate } from 'react-router';
+import { Link } from 'react-router';
 import { m as motion, AnimatePresence } from 'framer-motion';
 import toast from 'react-hot-toast';
 import AnimatedBackground from '../components/AnimatedBackground.js';
@@ -14,7 +14,6 @@ import ExcusedCard from '../components/ExcusedCard.js';
 import ConfirmDialog from '../components/ConfirmDialog.js';
 import Seo from '../components/Seo.js';
 import {
-  ArrowTopRightOnSquareIcon,
   CalendarDaysIcon,
   CheckIcon,
   ChevronDownIcon,
@@ -54,9 +53,10 @@ import {
 } from '../utils/fastingRules.js';
 import { calcPrayerTimesForDay, formatTime, fastDate } from '@bustandeen/core';
 import { formatLocaleDate } from '../utils/localeDate.js';
-import { translateReference } from '../utils/localeReference.js';
 import MusafirBanner from '../components/MusafirBanner.js';
 import { useMusafir } from '../utils/musafir.js';
+import { getHijriOfDay } from '../utils/islamicCalendar.js';
+import { useHijriInputsVersion } from '../components/MoonSightingSync.js';
 import { salatToday } from '../utils/salatDay.js';
 import {
   offsetDate,
@@ -70,6 +70,8 @@ import FastingMakruhModal from '../components/fasting/FastingMakruhModal.js';
 import FastingSettingsSheet from '../components/fasting/FastingSettingsSheet.js';
 import FastingTypeSheet from '../components/fasting/FastingTypeSheet.js';
 import FastingHaramDay from '../components/fasting/FastingHaramDay.js';
+import FastingRamadanDay from '../components/fasting/FastingRamadanDay.js';
+import FastingOpenDay from '../components/fasting/FastingOpenDay.js';
 import FastingLearn from '../components/fasting/FastingLearn.js';
 import FastingProgressChips from '../components/fasting/FastingProgressChips.js';
 import FastingWeekStrip from '../components/fasting/FastingWeekStrip.js';
@@ -80,9 +82,8 @@ import RamadanQadaWarning from '../components/fasting/RamadanQadaWarning.js';
 
 export default function FastingTracker() {
   const musafir = useMusafir();
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const cycleActive = useCycleActive();
-  const navigate = useNavigate();
   const { user } = useAuthStore();
 
   const today = fastDate();
@@ -97,7 +98,8 @@ export default function FastingTracker() {
   const isFuture = selectedDate > today;
 
   const dateObj = useMemo(() => new Date(selectedDate + 'T12:00:00'), [selectedDate]);
-  const ruling = useMemo(() => getDayRuling(dateObj), [dateObj]);
+  useHijriInputsVersion(); // a new moon record changes the ruling while the page stays open
+  const ruling = getDayRuling(dateObj);
 
   const dayLog = useFastingLog(selectedDate);
   const log = dayLog.data;
@@ -179,7 +181,9 @@ export default function FastingTracker() {
 
   // ── Count today's intention once iftar (maghrib) has passed ────────────────
   useCountIntention(
-    selectedDate === today && ruling.level !== 'haram' ? dayLog : { ...dayLog, data: null },
+    selectedDate === today && ruling.level !== 'haram' && ruling.level !== 'open'
+      ? dayLog
+      : { ...dayLog, data: null },
     today,
     dayTimes?.maghrib ?? null,
     upsertFast
@@ -441,7 +445,7 @@ export default function FastingTracker() {
 
                 {/* Active obligation countdowns: one capsule per activated type.
                     Tap to log the day against that obligation. */}
-                {debtCapsules.length > 0 && (
+                {debtCapsules.length > 0 && ruling.level !== 'open' && (
                   <div className="flex justify-center gap-1.5 flex-wrap">
                     {debtCapsules.map((c) => {
                       const remaining = Math.max(0, c.target - c.done);
@@ -511,36 +515,17 @@ export default function FastingTracker() {
                 )}
 
                 {/* State display */}
-                {ruling.level === 'haram' && ruling.haram ? (
+                {ruling.level === 'open' && ruling.open ? (
+                  <FastingOpenDay
+                    open={ruling.open}
+                    isToday={selectedDate === today}
+                    hijriYear={getHijriOfDay(selectedDate)?.year ?? null}
+                    onRemove={log ? handleClear : null}
+                  />
+                ) : ruling.level === 'haram' && ruling.haram ? (
                   <FastingHaramDay haram={ruling.haram} onRemove={log ? handleClear : null} />
                 ) : ruling.level === 'ramadan' ? (
-                  <div className="space-y-3 py-1">
-                    <span className="mx-auto w-16 h-16 rounded-full grid place-items-center bg-brand-gold/10 border border-brand-gold/40 text-brand-gold">
-                      <CrescentIcon className="w-8 h-8" />
-                    </span>
-                    <p className="font-display text-brand-gold font-bold text-xl">
-                      {t('fasting.ramadanMubarak', 'Ramaḍān Mubārak!')}
-                    </p>
-                    <p className="text-white/80 text-sm leading-relaxed max-w-sm mx-auto">
-                      {t(
-                        'fasting.ramadanHomeDesc',
-                        'This blessed month has its own home: the 30-day tracker with suhoor & iftar times, tarawih nights and Laylat al-Qadr.'
-                      )}
-                    </p>
-                    <button className={BTN_PRIMARY} onClick={() => navigate('/ramadan')}>
-                      <CrescentIcon className="w-4 h-4" />
-                      {t('fasting.openRamadanTracker', 'Open the Ramadan tracker')}
-                    </button>
-                    <a
-                      href="https://quran.com/2/185"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-1 text-brand-gold text-[11px] underline underline-offset-2"
-                    >
-                      {translateReference('Quran 2:185', i18n.language)}
-                      <ArrowTopRightOnSquareIcon className="w-3 h-3" aria-hidden="true" />
-                    </a>
-                  </div>
+                  <FastingRamadanDay />
                 ) : log ? (
                   /* ── Logged state ── */
                   <AnimatePresence mode="wait">
@@ -685,7 +670,7 @@ export default function FastingTracker() {
                 )}
 
                 {/* Suhoor / iftar strip */}
-                {dayTimes && ruling.level !== 'haram' && (
+                {dayTimes && ruling.level !== 'haram' && ruling.level !== 'open' && (
                   <div className="flex items-center justify-center gap-5 pt-3 border-t border-brand-border text-xs">
                     <span className="inline-flex items-center gap-1.5 text-white/70">
                       <FajrIcon className="w-4 h-4 text-brand-info" />

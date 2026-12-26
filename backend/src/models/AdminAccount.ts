@@ -65,6 +65,8 @@ export interface IAdminAccount extends Document {
   /** The day (Bangladesh, YYYY-MM-DD) of the last digest and ops alert. */
   digestDay?: string | null;
   opsAlertDay?: string | null;
+  /** The last moon reminder: the day and which of its emails ('2027-03-09 night'). */
+  moonMailSlot?: string | null;
 }
 
 const AdminAccountSchema = new Schema<IAdminAccount>({
@@ -93,6 +95,7 @@ const AdminAccountSchema = new Schema<IAdminAccount>({
   },
   digestDay: { type: String, default: null },
   opsAlertDay: { type: String, default: null },
+  moonMailSlot: { type: String, default: null },
 });
 
 export default mongoose.model<IAdminAccount>('AdminAccount', AdminAccountSchema);

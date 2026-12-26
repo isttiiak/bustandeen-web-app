@@ -1,0 +1,23 @@
+/*
+ * The two Quran reader fonts (utils/quranPrefs.ts). Made by
+ * scripts/build-quran-fonts.py from Noto Naskh Arabic and Scheherazade New
+ * (SIL OFL 1.1, src/assets/fonts/README.md): Tanzil's sequential tanwin is
+ * drawn as a tanwin, without the extra small meem that ordinary fonts add.
+ * The text itself is never changed. No unicode-range: it would move the spaces
+ * of an ayah to another font. Each downloads only when text uses it.
+ */
+@font-face {
+  font-family: 'Bustandeen Naskh';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('../assets/fonts/bustandeen-naskh.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Bustandeen Quran';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('../assets/fonts/bustandeen-quran.woff2') format('woff2');
+}

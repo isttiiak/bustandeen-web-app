@@ -43,9 +43,12 @@ describe('hijriDayOf', () => {
     expect(hijriDayOf('2027-03-11')).toEqual({ year: 1448, month: 10, day: 1, certain: true });
   });
 
-  it("the person's own offset is certain", () => {
+  it("the person's own offset is certain, but not for the 30th fast or Eid until it is announced", () => {
     store.setItem('bustandeen_hijri_manual', '1');
     store.setItem('bustandeen_hijri_offset', '-1');
+    expect(hijriDayOf('2027-05-17')).toEqual({ year: 1448, month: 12, day: 10, certain: true });
+    expect(hijriDayOf('2027-03-10')).toEqual({ year: 1448, month: 10, day: 1, certain: false });
+    store.setItem(MOON_SIGHTING_KEY, JSON.stringify([rec(9, '2027-02-09'), rec(10, '2027-03-10')]));
     expect(hijriDayOf('2027-03-10')).toEqual({ year: 1448, month: 10, day: 1, certain: true });
   });
 });

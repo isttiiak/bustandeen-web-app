@@ -51,7 +51,7 @@ const DESK_FALLBACK: Record<DeskResult, string> = {
   verified: 'Desk check: matches the source',
   corrected: 'Desk check: corrected in this audit',
   weak: 'Weak narration, shown as weak',
-  unverified: 'Desk check incomplete',
+  unverified: 'Still being checked',
 };
 
 const MANUAL_FALLBACK: Record<ManualStatus, string> = {

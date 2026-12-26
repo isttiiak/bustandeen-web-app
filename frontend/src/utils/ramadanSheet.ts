@@ -58,7 +58,10 @@ function sheetRow(place: SavedPlace, date: string, fast: number): RamadanSheetRo
 /** The sheet of `window`'s Ramadan at `place`, or null without a Ramadan. */
 export function buildRamadanSheet(window: RamadanWindow, place: SavedPlace): RamadanSheet | null {
   if (window.hijriYear == null || window.days.length === 0) return null;
-  const rows = window.days.map((d) => sheetRow(place, d.date, d.dayNumber));
+  // A 30th that is only possible is the sheet's own marked row, not one of the sure ones.
+  const rows = window.days
+    .filter((d) => d.date !== window.possible30)
+    .map((d) => sheetRow(place, d.date, d.dayNumber));
   let possible30: RamadanSheetRow | null = null;
   const last = rows[rows.length - 1]!;
   if (rows.length === 29) {

@@ -54,6 +54,7 @@ const ACTION_LABELS: Record<string, string> = {
   'mailbox.archive': 'Archived mailbox message',
   'mailbox.delete': 'Deleted mailbox message',
   'moonSighting.create': 'Added a moon sighting',
+  'moonSighting.replace': 'Changed a moon sighting',
   'moonSighting.deactivate': 'Withdrew a moon sighting',
   'donation.reopen': 'Reopened a decided donation',
   'zikrRequest.reopen': 'Reopened a decided zikr request',

@@ -3,6 +3,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
 import { useTranslation } from 'react-i18next';
 import { CARD } from '../bustanStyles.js';
 import type { CalendarEvent } from '../../utils/calendarEvents.js';
+import type { MoonOpen } from '../../utils/openDay.js';
 import {
   leadingBlanks,
   weekdayOrder,
@@ -40,6 +41,7 @@ export interface MonthGridProps {
   today: string;
   selected: string;
   eventsOf: (d: CalendarDay) => CalendarEvent[];
+  moon: MoonOpen;
   dayLabel: (d: CalendarDay, events: CalendarEvent[]) => string;
   title: string;
   subtitles: { kind: CalendarKind; text: string }[];
@@ -146,7 +148,7 @@ export default function MonthGrid(p: MonthGridProps) {
                 }`}
                 data-hijri-main={p.grid === 'hijri' || undefined}
               >
-                {dayNumber(p.grid, d, lang)}
+                {dayNumber(p.grid, d, lang, p.moon.openOf(d.ymd))}
               </span>
               {p.others.map((k) => (
                 <span
@@ -158,10 +160,10 @@ export default function MonthGrid(p: MonthGridProps) {
                     <span
                       className={`px-1 rounded-full ${k === 'hijri' ? 'bg-brand-gold/15' : 'bg-brand-surface'}`}
                     >
-                      {dayNumber(k, d, lang)}
+                      {dayNumber(k, d, lang, p.moon.openOf(d.ymd))}
                     </span>
                   ) : (
-                    dayNumber(k, d, lang)
+                    dayNumber(k, d, lang, p.moon.openOf(d.ymd))
                   )}
                 </span>
               ))}

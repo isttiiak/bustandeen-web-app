@@ -39,6 +39,12 @@ export interface ManualCheck {
   note?: string;
 }
 
+/** Graded weak by every scholar cited, or by some of them. `desk` alone misses the
+ * weak ones whose number or grade the audit also corrected. */
+export function gradedWeak(r: Pick<ReferenceEntry, 'desk' | 'grade'>): boolean {
+  return r.desk === 'weak' || /ḍaʿīf|weak/i.test(r.grade ?? '');
+}
+
 export interface MappedReference extends ReferenceEntry {
   /** Where people see it: screen, section and item, with a link. */
   places: RefPlace[];

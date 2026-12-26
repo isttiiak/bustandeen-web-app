@@ -11,7 +11,7 @@ const EMAILS: { name: keyof AdminEmailChoices; label: string; hint: string }[] =
   {
     name: 'digest',
     label: 'What waits for me, once a day',
-    hint: 'Between 8 and 9 in the morning, Bangladesh time. Nothing is sent when nothing waits.',
+    hint: 'Between 8 and 9 in the morning, Bangladesh time. Nothing is sent when nothing waits. The moon reminder on the 29th comes too; for Ramadan, Shawwal and Dhul Hijjah it is always sent.',
   },
   {
     name: 'newDonation',

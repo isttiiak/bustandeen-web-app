@@ -9,30 +9,29 @@ export interface ArabicFont {
   stack: string;
 }
 
-/** Order matters — first is the default. Tahoma's Arabic glyphs are famously
- * clear on every OS; the mushaf-style faces load from Google Fonts. */
+/** Order matters: the first is the default. Both are corrected copies of known
+ * fonts (styles/quranFonts.css). The ids are the ones already saved on devices
+ * and in the profile, so nobody has to choose again. */
 export const ARABIC_FONTS: ArabicFont[] = [
   {
     id: 'clean',
     label: 'Clean: easiest to read (default)',
-    stack: "Tahoma, 'Segoe UI', 'Noto Naskh Arabic', system-ui, sans-serif",
+    stack: "'Bustandeen Naskh', Tahoma, 'Segoe UI', 'Noto Naskh Arabic', serif",
   },
   {
     id: 'naskh',
-    label: 'Naskh: traditional print',
-    stack: "'Scheherazade New', 'Noto Naskh Arabic', 'Times New Roman', serif",
-  },
-  {
-    id: 'uthmani',
-    label: 'Uthmani: muṣḥaf calligraphy',
-    stack: "'Amiri', 'Scheherazade New', serif",
+    label: 'Traditional: like a printed book',
+    stack: "'Bustandeen Quran', 'Noto Naskh Arabic', 'Times New Roman', serif",
   },
 ];
 
 const FONT_KEY = 'bustandeen_arabic_font';
 
 export function getArabicFont(): ArabicFont {
-  const id = localStorage.getItem(FONT_KEY);
+  const saved = localStorage.getItem(FONT_KEY);
+  // 'uthmani' (Amiri) was removed on 2026-12-27. The phone app still has it, so a
+  // synced profile can bring it back: it shows as the traditional one here.
+  const id = saved === 'uthmani' ? 'naskh' : saved;
   return ARABIC_FONTS.find((f) => f.id === id) ?? ARABIC_FONTS[0]!;
 }
 export function setArabicFont(id: string): void {

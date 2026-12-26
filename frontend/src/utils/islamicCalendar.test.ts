@@ -295,7 +295,7 @@ describe('Maghrib-aware "today"', () => {
 
 describe('getTodaySpecialDays', () => {
   it.each<[string, string[]]>([
-    ['2026-03-20', ['friday', 'eid_fitr']], // 1 Shawwāl, Friday
+    ['2026-03-20', ['friday']], // 1 Shawwāl by Umm al-Qura, Friday: Eid is not announced, so it is not named
     ['2026-05-26', ['arafah']], // 9 Dhul Ḥijjah, Tuesday
     ['2026-05-27', ['eid_adha']], // 10 Dhul Ḥijjah, Wednesday
     ['2026-05-25', ['fast_mon_thu', 'dhul_hijjah_first10']], // 8 Dhul Ḥijjah, Monday
@@ -350,7 +350,7 @@ describe('getTodaySpecialDays', () => {
     const maghrib = getMaghribTime(noon('2026-03-19'))!;
     vi.useFakeTimers();
     vi.setSystemTime(new Date(maghrib.getTime() + 60_000)); // Thu evening, 30 Ramaḍān
-    expect(ids()).toEqual(['friday', 'eid_fitr']);
+    expect(ids()).toEqual(['friday']); // Eid is not named before it is announced (openDayScreens.test.ts)
   });
 
   it('still returns weekly days when the Hijri date is unavailable', async () => {
