@@ -10,7 +10,6 @@ import { useResetKhatam } from '../hooks/useQuran.js';
 import ConfirmDialog from './ConfirmDialog.js';
 import FreshStart from './FreshStart.js';
 import { useQuranSummary, useUpdateQuranProfile } from '../hooks/useQuran.js';
-import { TRANSLATIONS, saveTranslationChoice, selectedTranslations } from '../utils/quranData.js';
 import {
   ARABIC_FONTS,
   getArabicFont,
@@ -29,6 +28,7 @@ import { ReciterSettings } from './quran/ReciterSettings.js';
 import { RecitationSpeedSettings } from './quran/RecitationSpeedSettings.js';
 import { ReaderPlaybackSettings } from './quran/ReaderPlaybackSettings.js';
 import { SettingsToggleCard } from './quran/SettingsToggleCard.js';
+import { TranslationSettings } from './quran/TranslationSettings.js';
 import { SessionDetailsSettings } from './quran/SessionDetailsSettings.js';
 
 /** FontKind → the PATCH /api/quran/profile field it syncs to. */
@@ -104,7 +104,6 @@ export default function QuranSettings({ open, onClose }: { open: boolean; onClos
 
   const savedGoal = summary?.profile.dailyGoalAyat ?? 0;
   const [goal, setGoal] = useState<number>(savedGoal);
-  const [translations, setTranslations] = useState<string[]>(selectedTranslations);
   const [arabicFontId, setArabicFontId] = useState(() => getArabicFont().id);
   const [translit, setTranslit] = useState(translitEnabled);
   const [listenCounts, setListenCounts] = useState(listenCountsAsAyat);
@@ -114,14 +113,6 @@ export default function QuranSettings({ open, onClose }: { open: boolean; onClos
     translit: getFontPx('translit'),
     tafsir: getFontPx('tafsir'),
   });
-
-  // The default translation follows the app's language, and a choice made on
-  // another device may have arrived: re-read whenever the drawer opens.
-  useEffect(() => {
-    if (open) {
-      setTranslations(selectedTranslations());
-    }
-  }, [open]);
 
   // Keep the local goal field in sync when the drawer (re)opens with fresh data
   useEffect(() => {
@@ -142,34 +133,7 @@ export default function QuranSettings({ open, onClose }: { open: boolean; onClos
     };
   }, []);
 
-  const primary = translations[0] ?? 'en.sahih';
-  const secondary = translations[1] ?? 'none';
   const goalDirty = goal !== savedGoal;
-
-  // Every field below saves the instant it changes — no separate "save
-  // reading settings" button. persistTranslations keeps localStorage in
-  // sync with whatever selectedTranslations() will read back next time.
-  const persistTranslations = (next: string[]) => {
-    saveTranslationChoice(next);
-    updateProfile.mutate({ translations: next });
-  };
-
-  const setPrimary = (id: string) => {
-    setTranslations((prev) => {
-      const sec = prev[1] && prev[1] !== id ? [prev[1]] : [];
-      const next = [id, ...sec];
-      persistTranslations(next);
-      return next;
-    });
-  };
-  const setSecondary = (id: string) => {
-    setTranslations((prev) => {
-      const next =
-        id === 'none' || id === prev[0] ? [prev[0] ?? 'en.sahih'] : [prev[0] ?? 'en.sahih', id];
-      persistTranslations(next);
-      return next;
-    });
-  };
 
   // Dedicated goal save (its own button — Istiak's spec). 0 = no goal.
   const saveGoal = () => {
@@ -323,51 +287,10 @@ export default function QuranSettings({ open, onClose }: { open: boolean; onClos
 
               <RecitationSpeedSettings open={open} />
 
-              <div className="space-y-2.5">
-                <p className="text-white/80 text-xs font-bold">
-                  {t('quranSettings.translationsLabel', 'Translations')}{' '}
-                  <span className="text-white/70 font-normal">
-                    {t('quranSettings.translationsHint', '(up to two shown together)')}
-                  </span>
-                </p>
-                <div>
-                  <label className="text-white/70 text-[10px] font-bold" htmlFor="q-tr1">
-                    {t('quranSettings.primary', 'Primary')}
-                  </label>
-                  <select
-                    id="q-tr1"
-                    className="select select-sm w-full mt-1 bg-shade/30 border-brand-border text-white rounded-control"
-                    value={primary}
-                    onChange={(e) => setPrimary(e.target.value)}
-                  >
-                    {TRANSLATIONS.map((tr) => (
-                      <option key={tr.id} value={tr.id}>
-                        {tr.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="text-white/70 text-[10px] font-bold" htmlFor="q-tr2">
-                    {t('quranSettings.secondary', 'Second (optional)')}
-                  </label>
-                  <select
-                    id="q-tr2"
-                    className="select select-sm w-full mt-1 bg-shade/30 border-brand-border text-white rounded-control"
-                    value={secondary}
-                    onChange={(e) => setSecondary(e.target.value)}
-                  >
-                    <option value="none">
-                      {t('quranSettings.noneTranslation', 'None, one translation only')}
-                    </option>
-                    {TRANSLATIONS.filter((tr) => tr.id !== primary).map((tr) => (
-                      <option key={tr.id} value={tr.id}>
-                        {tr.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
+              <TranslationSettings
+                open={open}
+                onChange={(next) => updateProfile.mutate({ translations: next })}
+              />
 
               {/* ── Arabic font — the "clean" default is the easiest to read ── */}
               <div className="rounded-card border border-brand-border bg-brand-surface/50 shadow-elev-1 p-4 space-y-2">

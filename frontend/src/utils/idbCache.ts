@@ -46,6 +46,23 @@ export async function idbGet<T>(key: string): Promise<T | undefined> {
   }
 }
 
+/** Every key that begins with `prefix`. */
+export async function idbKeys(prefix: string): Promise<string[]> {
+  try {
+    const db = await openDb();
+    return await new Promise<string[]>((resolve, reject) => {
+      const req = db
+        .transaction(STORE_NAME, 'readonly')
+        .objectStore(STORE_NAME)
+        .getAllKeys(IDBKeyRange.bound(prefix, `${prefix}\uffff`));
+      req.onsuccess = () => resolve(req.result as string[]);
+      req.onerror = () => reject(req.error);
+    });
+  } catch {
+    return [];
+  }
+}
+
 export async function idbSet(key: string, value: unknown): Promise<void> {
   try {
     const db = await openDb();

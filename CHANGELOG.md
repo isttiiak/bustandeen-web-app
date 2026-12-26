@@ -2,6 +2,15 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.229.0 - Four Bangla translations from Quran Foundation - 2026-12-26
+
+### Added
+
+- **Quran settings and share cards offer four more Bangla translations**: Abu Bakr Zakaria (213), Taisirul Quran (161), Rawai Al-bayan (162) and Mujibur Rahman (163). Khan and Hoque stay, Khan stays the default for Bangla, and nobody's choice changes.
+- `GET /api/quran/translation?id=&surah=`, open to guests, reads our synced copy: one text per āyah, only markup removed. Other ids are refused, and without a copy it answers 503 (`translation_unavailable`).
+- The website keeps an opened surah in IndexedDB (`utils/quranTranslationQf.ts`), asks again after a day and deletes copies not renewed for 7 days. A text that our server has no more is removed from the device too.
+- One line in Quran settings explains the numbers in Zakaria's translation. Quran Foundation is credited where these translations are shown, except on share cards. Bayan guide `quran-translations`, Privacy page, credits and references updated.
+
 ## v5.228.4 - Tafsir and transliteration come from our synced copy - 2026-12-26
 
 ### Changed

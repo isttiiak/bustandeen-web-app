@@ -382,6 +382,109 @@ export const FEATURE_GUIDES: Guide[] = [
     },
   },
   {
+    slug: 'quran-translations',
+    parent: 'quran-habit',
+    icon: 'book',
+    appPath: '/quran',
+    updated: '2026-12-26',
+    text: {
+      en: {
+        title: 'Choosing a translation',
+        summary: 'Six Bangla translations and one English. Read one, or two together.',
+        sections: [
+          {
+            heading: 'Changing the translation',
+            paragraphs: ['Your choice stays until you change it, also when you switch language.'],
+            steps: [
+              'Open Quran settings with the gear icon in the Quran section.',
+              'Under Translations, choose the first one in Primary.',
+              'If you want two together, choose another in Second.',
+              'It is saved at once. The reader shows your choice under each āyah in the One āyah and List views.',
+            ],
+          },
+          {
+            heading: 'The translations',
+            paragraphs: ['You can choose from these:'],
+            list: [
+              'English: Ṣaḥīḥ International',
+              'Bangla: Muhiuddin Khan. This is the first choice when the app is in Bangla.',
+              'Bangla: Zohurul Hoque',
+              'Bangla: Abu Bakr Zakaria',
+              'Bangla: Taisirul Quran (Tawheed Publication)',
+              'Bangla: Rawai Al-bayan (Bayaan Foundation)',
+              'Bangla: Mujibur Rahman (Darussalaam Publication)',
+            ],
+          },
+          {
+            heading: 'Numbers in brackets',
+            paragraphs: [
+              "Abu Bakr Zakaria's translation has numbers such as [১]. They point to the notes in his tafsir, which you can choose in the tafsir panel. They are not part of the āyah.",
+            ],
+          },
+          {
+            heading: 'Without internet',
+            paragraphs: [
+              'A surah you have opened stays on your device and opens without a connection. The last four come from Quran Foundation. They are renewed when you are online, so corrections reach you. A copy not renewed for a week is removed the next time you read online.',
+            ],
+          },
+        ],
+        note: {
+          after: 1,
+          bold: 'A translation carries the meaning, not the Quran itself.',
+          text: ' Translators choose different words. If something is unclear, read a tafsir or ask a scholar.',
+        },
+        cta: 'Open the Quran',
+      },
+      bn: {
+        title: 'অনুবাদ বেছে নেওয়া',
+        summary: 'ছয়টি বাংলা ও একটি ইংরেজি অনুবাদ। একটি পড়ুন, বা দুটি একসাথে।',
+        sections: [
+          {
+            heading: 'অনুবাদ বদলানো',
+            paragraphs: ['আপনি না বদলানো পর্যন্ত পছন্দটি থাকে, অ্যাপের ভাষা বদলালেও।'],
+            steps: [
+              'কুরআন অংশে গিয়ার আইকন চেপে কুরআন সেটিংস খুলুন।',
+              'অনুবাদসমূহের নিচে প্রাথমিক ঘরে প্রথমটি বেছে নিন।',
+              'দুটি একসাথে চাইলে দ্বিতীয় ঘরে আরেকটি বেছে নিন।',
+              'সাথে সাথেই সেভ হয়। এক আয়াত ও তালিকায় প্রতিটি আয়াতের নিচে আপনার পছন্দের অনুবাদ দেখা যাবে।',
+            ],
+          },
+          {
+            heading: 'অনুবাদগুলো',
+            paragraphs: ['এগুলো থেকে বেছে নিতে পারেন:'],
+            list: [
+              'ইংরেজি: Ṣaḥīḥ International',
+              'বাংলা: মুহিউদ্দীন খান। অ্যাপ বাংলায় থাকলে শুরুতে এটিই থাকে।',
+              'বাংলা: জহুরুল হক',
+              'বাংলা: আবু বকর জাকারিয়া',
+              'বাংলা: তাইসীরুল কুরআন (তাওহীদ পাবলিকেশন)',
+              'বাংলা: রাওয়াই আল-বায়ান (বায়ান ফাউন্ডেশন)',
+              'বাংলা: মুজিবুর রহমান (দারুসসালাম পাবলিকেশন)',
+            ],
+          },
+          {
+            heading: 'বন্ধনীর সংখ্যা',
+            paragraphs: [
+              'আবু বকর জাকারিয়ার অনুবাদে [১]-এর মতো সংখ্যা আছে। এগুলো তাঁর তাফসীরের টীকার নম্বর। তাফসীর অংশে সেই তাফসীর বেছে নিতে পারেন। সংখ্যাগুলো আয়াতের অংশ নয়।',
+            ],
+          },
+          {
+            heading: 'ইন্টারনেট ছাড়া',
+            paragraphs: [
+              'যে সূরা একবার খুলেছেন তা আপনার ডিভাইসে থাকে এবং সংযোগ ছাড়াই খোলে। শেষ চারটি আসে কুরআন ফাউন্ডেশন থেকে। অনলাইনে থাকলে এগুলো হালনাগাদ হয়, তাই সংশোধন আপনার কাছে পৌঁছায়। এক সপ্তাহ হালনাগাদ না হলে, পরের বার অনলাইনে পড়ার সময় সেই কপি মুছে যায়।',
+            ],
+          },
+        ],
+        note: {
+          after: 1,
+          bold: 'অনুবাদ কুরআনের অর্থ তুলে ধরে, এটি নিজে কুরআন নয়।',
+          text: ' অনুবাদকেরা ভিন্ন ভিন্ন শব্দ বেছে নেন। কিছু অস্পষ্ট লাগলে তাফসীর পড়ুন বা আলেমকে জিজ্ঞেস করুন।',
+        },
+        cta: 'কুরআন খুলুন',
+      },
+    },
+  },
+  {
     slug: 'notes-on-ayat',
     parent: 'quran-habit',
     icon: 'book',

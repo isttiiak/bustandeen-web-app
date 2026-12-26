@@ -24,6 +24,8 @@ vi.mock('./idbCache.js', () => ({
     store.set(key, value);
     return Promise.resolve();
   },
+  idbKeys: (prefix: string) =>
+    Promise.resolve([...store.keys()].filter((key) => key.startsWith(prefix))),
   idbRemove: (key: string) => {
     store.delete(key);
     return Promise.resolve();
@@ -200,6 +202,78 @@ describe('loadSurahText', () => {
     serverAnswer = lines(3);
     expect((await loadSurahText(108, ['en.sahih'], true))[0]?.transliteration).toBe('line 1');
     expect(serverCalls).toHaveLength(wrong.length + 1);
+  });
+
+  describe('a translation from Quran Foundation', () => {
+    const DAY = 24 * 60 * 60 * 1000;
+    const key = (surah: number, id = 'qf.213') => `bustandeen_quran_qf_${id}_${surah}`;
+    const saved = (days: number, count = 3) => ({
+      at: Date.now() - days * DAY,
+      ayat: Array.from({ length: count }, (_, i) => `saved ${i + 1}`),
+    });
+    const first = async (eds = ['qf.213']) => (await loadSurahText(108, eds))[0]?.translations;
+
+    beforeEach(() => {
+      serverAnswer = lines(3);
+    });
+
+    it('comes from our server, beside one from the API, in the chosen order', async () => {
+      expect(await first(['qf.213', 'en.sahih'])).toEqual(['line 1', 'en.sahih 1']);
+      expect(await first(['bn.bengali', 'qf.213'])).toEqual(['bn.bengali 1', 'line 1']);
+      expect(serverCalls).toHaveLength(1);
+      expect(serverCalls[0]).toMatch(/\/api\/quran\/translation\?id=213&surah=108$/);
+      expect(apiCalls.join()).not.toContain('qf.');
+    });
+
+    it('two of them ask alquran.cloud nothing', async () => {
+      expect(await first(['qf.161', 'qf.162'])).toEqual(['line 1', 'line 1']);
+      expect(apiCalls).toEqual([]);
+    });
+
+    it('is kept on the device and renewed after a day', async () => {
+      store.set(key(108), saved(0.9));
+      expect(await first()).toEqual(['saved 1']);
+      expect(serverCalls).toHaveLength(0);
+      store.set(key(108), saved(1.1));
+      expect(await first()).toEqual(['line 1']);
+      expect(store.get(key(108))).toMatchObject({ ayat: ['line 1', 'line 2', 'line 3'] });
+    });
+
+    it('opens from the device when there is no answer, or a broken one', async () => {
+      store.set(key(108), saved(20));
+      const wrong: Array<() => Response | Promise<Response>> = [
+        () => Promise.reject(new TypeError('Failed to fetch')),
+        () => new Response('<!doctype html>', { status: 502 }),
+        () => Response.json({ ok: false }, { status: 500 }),
+        lines(2),
+      ];
+      for (const answer of wrong) {
+        serverAnswer = answer;
+        expect(await first()).toEqual(['saved 1']);
+      }
+    });
+
+    it('leaves the device when our server has it no more', async () => {
+      store.set(key(108), saved(2));
+      serverAnswer = () =>
+        Response.json({ ok: false, code: 'translation_unavailable' }, { status: 503 });
+      const ayat = await loadSurahText(108, ['qf.213']);
+      expect(ayat.map((a) => a.translations)).toEqual([[''], [''], ['']]);
+      expect(ayat[0]?.arabic).toBeTruthy();
+      expect(store.has(key(108))).toBe(false);
+    });
+
+    it('once a visit, copies not renewed for 7 days are deleted', async () => {
+      vi.resetModules();
+      const fresh = await import('./quranData.js');
+      store.set(key(1), saved(8, 7));
+      store.set(key(103), saved(6));
+      store.set('bustandeen_surah_extras_1_en.sahih_v1', 'another');
+      await fresh.loadSurahText(108, ['qf.213']);
+      await vi.waitFor(() => expect(store.has(key(1))).toBe(false));
+      expect(store.has(key(103))).toBe(true);
+      expect(store.has('bustandeen_surah_extras_1_en.sahih_v1')).toBe(true);
+    });
   });
 
   it('does not let a slow answer hold up the Arabic', async () => {
