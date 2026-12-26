@@ -8,17 +8,11 @@ import { useAdminStore } from '../store/useAdminStore.js';
 import { useAdminReauthStore } from '../store/useAdminReauthStore.js';
 import { clearAdminMfaProof, getAdminMfaProof } from './adminMfa.js';
 import { isDeadSignIn } from '../utils/adminAuthProblem.js';
+import { API_BASE } from './apiBase.js';
 import { getDemoResponse } from '../utils/demoData.js';
 import { isDeviceDateError, notifyDeviceDateWrong } from '../utils/deviceDate.js';
 
-/**
- * Backend origin. In production the API lives on the SAME Vercel deployment
- * (/api/* serverless function), so this is empty — same-origin requests, no
- * CORS, no separate cold host. VITE_BACKEND_URL still overrides it (local dev
- * or a split deployment); in dev it falls back to the local backend port.
- */
-export const API_BASE: string =
-  import.meta.env.VITE_BACKEND_URL ?? (import.meta.env.DEV ? 'http://localhost:5001' : '');
+export { API_BASE };
 
 const api = axios.create({ baseURL: API_BASE });
 

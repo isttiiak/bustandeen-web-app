@@ -2,6 +2,22 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.228.1 - The transliteration comes from Quran Foundation - 2026-12-26
+
+### Fixed
+
+- **The transliteration line had words missing or repeated.** alquran.cloud's `en.transliteration`, compared with Tanzil's, is damaged in about 30 āyāt: 17:2 stops halfway, 37:60 has other words, 13:23 repeats a phrase, and there are many small slips ("udal" for "hudal" in 2:2). surahquran.com has the same edition with the same damage in 17:2 and 37:60, so there was nothing to mend it from. The reader, share cards and hifz now show Quran Foundation's word-by-word one, the same as the native app, through `GET /api/quran/transliteration` (`utils/quranTransliteration.ts`).
+- Copies kept in the browser with the old line give up their translations and are deleted.
+
+### Changed
+
+- The line is kept in memory only (Quran Foundation's terms), so it needs a connection. The Arabic and the saved translations still open offline, and the Arabic waits 5 seconds for it at most.
+- Its source is named where it is shown, except on share cards. The settings text says it is only an aid. Privacy page, Bayan credits and references updated.
+
+### Known
+
+- Quran Foundation's text drops some doubled letters, in about 2% of the words compared (both names of Allah at the start of 2:255, for example). We show it unchanged.
+
 ## v5.228.0 - Whole tafsir texts, from Quran Foundation - 2026-12-26
 
 Tafsir and a transliteration for the native app. The website's tafsir moves to the same source.

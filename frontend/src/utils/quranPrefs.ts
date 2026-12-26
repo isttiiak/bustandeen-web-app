@@ -1,7 +1,7 @@
 ﻿// Reader typography preferences (Istiak's spec, v4.9):
 // - selectable Arabic font, with the EASIEST-to-read one as default
 // - free-range px sliders for arabic / translation / transliteration / tafsir
-// - optional transliteration line (free source: alquran.cloud en.transliteration)
+// - optional transliteration line (Quran Foundation, through our server)
 
 export interface ArabicFont {
   id: string;

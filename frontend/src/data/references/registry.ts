@@ -2688,18 +2688,19 @@ export const REFERENCES: ReferenceEntry[] = [
     kind: 'data',
     citation: 'Quran Foundation (Quran.com), word-by-word transliteration',
     url: 'https://quran.com',
-    purpose: 'Phone app, Quran reader: the line in Latin letters. Not shown on the website.',
+    purpose:
+      'Quran reader, share cards and hifz, on the website and in the phone app: the line in Latin letters.',
     desk: 'unverified',
     deskNote:
-      'Quran Foundation names no author. A person should read some surahs before the app shows it.',
+      'Shown unchanged. Quran Foundation names no author. Some doubled letters are missing (for example in 2:255), found 2026-12-26: to be reported to them, and read by a person.',
     match: ['Word-by-word transliteration'],
   },
   {
     id: 'data:alquran-cloud',
     kind: 'data',
-    citation: 'Al Quran Cloud (translations, transliteration)',
+    citation: 'Al Quran Cloud (translations)',
     url: 'https://alquran.cloud',
-    purpose: 'Quran reader: English and Bangla translations and the transliteration line.',
+    purpose: 'Quran reader: English and Bangla translations.',
     desk: 'verified',
     match: ['api.alquran.cloud'],
   },

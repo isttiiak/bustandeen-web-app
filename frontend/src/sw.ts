@@ -147,7 +147,7 @@ function startWorker(): void {
     })
   );
 
-  // Translations, transliteration + surah meta (immutable content) — cache-first, 30 days
+  // Translations + surah meta (immutable content) — cache-first, 30 days
   registerRoute(
     ({ url }) => url.origin === 'https://api.alquran.cloud',
     new CacheFirst({
