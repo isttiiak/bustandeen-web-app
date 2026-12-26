@@ -60,4 +60,4 @@ export type ReportPage = Op[];
 export type Measure = (s: string, style: Style) => number;
 
 export const font = (s: Style) =>
-  `${s.weight ?? 400} ${s.size}px ${s.display ? "'El Messiri', " : ''}'Plus Jakarta Sans', 'Hind Siliguri', sans-serif`;
+  `${s.weight ?? 400} ${s.size}px ${s.display ? "'El Messiri', " : ''}'Plus Jakarta Sans', 'Noto Sans Bengali', sans-serif`;

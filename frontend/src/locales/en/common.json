@@ -860,7 +860,7 @@
     "terms": "Terms",
     "status": "Status",
     "help": "Help & updates",
-    "references": "References"
+    "references": "Sources & checks"
   },
   "friends": {
     "nudge": {
@@ -1373,7 +1373,7 @@
     "terms": "Terms",
     "themeToDark": "Switch to dark",
     "themeToLight": "Switch to light",
-    "references": "References"
+    "references": "Sources & checks"
   },
   "navbar": {
     "openAccountMenu": "Open account menu"
@@ -2118,6 +2118,10 @@
     "autoNextDesc": "When an āyah ends, open the next one and recite it. Turn off to stay on the āyah and read its meaning or tafsir; the next one plays when you open it.",
     "autoNextTitle": "Move to the next āyah",
     "arabicFont": "Arabic font",
+    "arabicFontName": {
+      "clean": "Clean: easiest to read (default)",
+      "naskh": "Traditional: like a printed book"
+    },
     "textSource": "Arabic text: Tanzil Project, Uthmani version 1.1, unchanged. Updates at <1>tanzil.net</1>.",
     "close": "Close settings",
     "custom": "Custom",
@@ -3191,6 +3195,9 @@
     "languageBengali": "বাংলা (Bengali)",
     "languageEnglish": "English",
     "languageNote": "The whole app is available in English and বাংলা, and you can switch at any time. Quran and hadith references are never machine-translated.",
+    "banglaFont": "Bangla font",
+    "banglaFontDefault": "default",
+    "banglaFontNote": "For Bangla text in the app. Print sheets and share cards always use Noto Sans.",
     "languageSubtitle": "Choose the app's language: English or বাংলা",
     "locationNotSet": "Not set. Choose one on the Prayer Times page",
     "locationSet": "{{name}}, stored only in this browser",
@@ -5056,21 +5063,21 @@
     "nextMayMove": "May move by a day with the moon sighting"
   },
   "references": {
-    "seoTitle": "Reference map: every source Bustandeen cites",
+    "seoTitle": "Sources & checks: every reference in Bustandeen",
     "seoDescription": "Every Quran verse, hadith, scholarly work and data source in Bustandeen, what it is used for, where it appears, and how it was checked.",
-    "title": "Reference map",
+    "title": "Sources & checks",
     "intro": "Every Quran verse, hadith, scholarly work and data source Bustandeen relies on: what it is used for, where it shows in the app, and how it was checked.",
     "stat": {
       "total": "References",
-      "corrected": "Corrected in the audit",
-      "weak": "Weak, shown as weak",
-      "manual": "Checked by hand"
+      "matches": "Match the source",
+      "open": "Still being checked",
+      "manual": "Checked by a person"
     },
     "howTitle": "How each reference is checked",
     "deskLabel": "Desk check",
     "deskText": "the hadith number was opened and its text and grade compared with what the app says; Quran citations were compared with quran.com and the bundled Tanzil text. Wrong numbers, grades and wordings were corrected. A desk check is not a scholar’s review.",
     "apiLabel": "sunnah.com API check",
-    "apiText": "every hadith from the six books, Ḥiṣn al-Muslim and at-Targhīb was looked up again through the official sunnah.com API, and its English, Arabic and grades (with who graded them) were read beside what the app shows and what it uses the hadith for. Mistakes were fixed; what still needs a source or a scholar is marked \"Desk check incomplete\" with a note. Bangla wording was not part of this check.",
+    "apiText": "every hadith from the six books, Ḥiṣn al-Muslim and at-Targhīb was looked up again through the official sunnah.com API, and its English, Arabic and grades (with who graded them) were read beside what the app shows and what it uses the hadith for. Mistakes were fixed; what still needs a source or a scholar is marked \"Still being checked\" with a note. Bangla wording was not part of this check.",
     "manualLabel": "Manual check",
     "manualText": "a person opens the source, or asks a scholar, and marks the reference. These marks are added slowly and on purpose; until then a reference shows \"Manual check: not yet\".",
     "dataNote": "Citations, purposes and grades are kept in English so they match the sources word for word.",
@@ -5078,7 +5085,7 @@
     "help": {
       "title": "Help us check the references",
       "intro": "Bustandeen is open source, and so is this list. Anyone can check a reference: you do not need to be a scholar to see whether a number, a wording or a grade matches its source.",
-      "step1": "Pick a reference below. \"Desk check incomplete\" and \"Manual check: not yet\" are good places to start.",
+      "step1": "Pick a reference below. \"Still being checked\" and \"Manual check: not yet\" are good places to start.",
       "step2": "Open its source (the link on the card) and compare the number, the wording and the grade with what the app shows.",
       "step3": "Tell us what you found, even if everything matches: on GitHub, or through the feedback form if you have no GitHub account.",
       "credit": "When a check is accepted, the reference is marked \"Checked at the source\" with your GitHub username, if you agree to be named. Corrections are made by a person, one by one, and religious wording is only changed from the source itself.",
@@ -5105,10 +5112,10 @@
     "status": {
       "all": "Any check status",
       "needsManual": "Waiting for a manual check",
-      "manual": "Checked by hand",
+      "manual": "Checked by a person",
       "corrected": "Corrected in the audit",
-      "weak": "Weak narrations",
-      "unverified": "Desk check incomplete"
+      "weak": "Graded weak, by all or some scholars",
+      "unverified": "Still being checked"
     },
     "showing": "Showing {{shown}} of {{total}}",
     "grade": "Grade",
@@ -5117,7 +5124,7 @@
       "verified": "Desk check: matches the source",
       "corrected": "Desk check: corrected in this audit",
       "weak": "Weak narration, shown as weak",
-      "unverified": "Desk check incomplete"
+      "unverified": "Still being checked"
     },
     "apiChip": "sunnah.com API check",
     "manual": {

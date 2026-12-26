@@ -10,7 +10,11 @@
     "e2e/*.ts"
   ],
   "project": ["src/**/*.{ts,tsx}", "scripts/**/*.mjs", "e2e/**/*.ts"],
-  "ignoreDependencies": ["baseline-browser-mapping"],
+  "ignoreDependencies": [
+    "baseline-browser-mapping",
+    "@fontsource/tiro-bangla",
+    "@fontsource-variable/.*"
+  ],
   "ignoreIssues": {
     "src/hooks/useSalatLog.ts": ["exports"],
     "src/seo/utils/calc.ts": ["exports"]
