@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.228.1',
+    date: '2026-12-26',
+    text: {
+      en: {
+        title: 'The day-of-week chart shows its bars',
+        fixed: [
+          'In Salat analytics, the "By Day of Week" chart showed the percentages but no bars. The bars are back. Your numbers have not changed.',
+        ],
+      },
+      bn: {
+        title: 'সপ্তাহের দিনের চার্টে বার দেখা যায়',
+        fixed: [
+          'সালাত বিশ্লেষণ পাতায় সপ্তাহের দিন অনুযায়ী চার্টে শতাংশ দেখা যেত, কিন্তু বার দেখা যেত না। এখন বার দেখা যায়। আপনার হিসাব বদলায়নি।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.228.0',
     date: '2026-12-26',
     text: {

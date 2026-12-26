@@ -517,46 +517,53 @@
             <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
              <path d="<152:ad11e729>" stroke-linecap="round" stroke-linejoin="round">
           <div class="flex items-end justify-between gap-2 h-24">
-           <div class="flex-1 flex flex-col items-center gap-1 tooltip" data-tip="Fri: 71%">
+           <div class="flex-1 h-full flex flex-col items-center gap-1 tooltip" data-tip="Fri: 71%">
             <span class="text-[10px] font-bold text-white/70 h-3 leading-none">
              "71%"
-            <div class="w-full rounded-t-[4px] bg-brand-emerald" style="opacity: 0.855; height: 71%">
+            <div class="flex-1 w-full flex items-end">
+             <div class="w-full rounded-t-[4px] bg-brand-emerald" style="opacity: 0.855; height: 71%">
             <span class="text-[10px] text-white/70">
              "Fri"
-           <div class="flex-1 flex flex-col items-center gap-1 tooltip" data-tip="Sat: 71%">
+           <div class="flex-1 h-full flex flex-col items-center gap-1 tooltip" data-tip="Sat: 71%">
             <span class="text-[10px] font-bold text-white/70 h-3 leading-none">
              "71%"
-            <div class="w-full rounded-t-[4px] bg-brand-emerald" style="opacity: 0.855; height: 71%">
+            <div class="flex-1 w-full flex items-end">
+             <div class="w-full rounded-t-[4px] bg-brand-emerald" style="opacity: 0.855; height: 71%">
             <span class="text-[10px] text-white/70">
              "Sat"
-           <div class="flex-1 flex flex-col items-center gap-1 tooltip" data-tip="Sun: 57%">
+           <div class="flex-1 h-full flex flex-col items-center gap-1 tooltip" data-tip="Sun: 57%">
             <span class="text-[10px] font-bold text-white/70 h-3 leading-none">
              "57%"
-            <div class="w-full rounded-t-[4px] bg-brand-emerald" style="opacity: 0.785; height: 57%">
+            <div class="flex-1 w-full flex items-end">
+             <div class="w-full rounded-t-[4px] bg-brand-emerald" style="opacity: 0.785; height: 57%">
             <span class="text-[10px] text-white/70">
              "Sun"
-           <div class="flex-1 flex flex-col items-center gap-1 tooltip" data-tip="Mon: 57%">
+           <div class="flex-1 h-full flex flex-col items-center gap-1 tooltip" data-tip="Mon: 57%">
             <span class="text-[10px] font-bold text-white/70 h-3 leading-none">
              "57%"
-            <div class="w-full rounded-t-[4px] bg-brand-emerald" style="opacity: 0.785; height: 57%">
+            <div class="flex-1 w-full flex items-end">
+             <div class="w-full rounded-t-[4px] bg-brand-emerald" style="opacity: 0.785; height: 57%">
             <span class="text-[10px] text-white/70">
              "Mon"
-           <div class="flex-1 flex flex-col items-center gap-1 tooltip" data-tip="Tue: 71%">
+           <div class="flex-1 h-full flex flex-col items-center gap-1 tooltip" data-tip="Tue: 71%">
             <span class="text-[10px] font-bold text-white/70 h-3 leading-none">
              "71%"
-            <div class="w-full rounded-t-[4px] bg-brand-emerald" style="opacity: 0.855; height: 71%">
+            <div class="flex-1 w-full flex items-end">
+             <div class="w-full rounded-t-[4px] bg-brand-emerald" style="opacity: 0.855; height: 71%">
             <span class="text-[10px] text-white/70">
              "Tue"
-           <div class="flex-1 flex flex-col items-center gap-1 tooltip" data-tip="Wed: 71%">
+           <div class="flex-1 h-full flex flex-col items-center gap-1 tooltip" data-tip="Wed: 71%">
             <span class="text-[10px] font-bold text-white/70 h-3 leading-none">
              "71%"
-            <div class="w-full rounded-t-[4px] bg-brand-emerald" style="opacity: 0.855; height: 71%">
+            <div class="flex-1 w-full flex items-end">
+             <div class="w-full rounded-t-[4px] bg-brand-emerald" style="opacity: 0.855; height: 71%">
             <span class="text-[10px] text-white/70">
              "Wed"
-           <div class="flex-1 flex flex-col items-center gap-1 tooltip" data-tip="Thu: 86%">
+           <div class="flex-1 h-full flex flex-col items-center gap-1 tooltip" data-tip="Thu: 86%">
             <span class="text-[10px] font-bold text-white/70 h-3 leading-none">
              "86%"
-            <div class="w-full rounded-t-[4px] bg-brand-emerald" style="opacity: 0.93; height: 86%">
+            <div class="flex-1 w-full flex items-end">
+             <div class="w-full rounded-t-[4px] bg-brand-emerald" style="opacity: 0.93; height: 86%">
             <span class="text-[10px] text-white/70">
              "Thu"
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">

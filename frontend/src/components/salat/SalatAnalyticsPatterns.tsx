@@ -52,19 +52,22 @@ export function SalatWeekdayCard({
                 return (
                   <div
                     key={jsDay}
-                    className="flex-1 flex flex-col items-center gap-1 tooltip"
+                    className="flex-1 h-full flex flex-col items-center gap-1 tooltip"
                     data-tip={`${DAY_LABELS[idx]}: ${formatLocaleNumber(pct)}%`}
                   >
                     <span className="text-[10px] font-bold text-white/70 h-3 leading-none">
                       {w.total > 0 ? `${formatLocaleNumber(pct)}%` : ''}
                     </span>
-                    <motion.div
-                      initial={{ height: 0 }}
-                      animate={{ height: `${h}%` }}
-                      transition={{ duration: 0.5, ease: 'easeOut' }}
-                      className="w-full rounded-t-[4px] bg-brand-emerald"
-                      style={{ opacity: w.total > 0 ? 0.5 + (pct / 100) * 0.5 : 0.15 }}
-                    />
+                    {/* The bar's % height needs a definite box, else no bar draws. */}
+                    <div className="flex-1 w-full flex items-end">
+                      <motion.div
+                        initial={{ height: 0 }}
+                        animate={{ height: `${h}%` }}
+                        transition={{ duration: 0.5, ease: 'easeOut' }}
+                        className="w-full rounded-t-[4px] bg-brand-emerald"
+                        style={{ opacity: w.total > 0 ? 0.5 + (pct / 100) * 0.5 : 0.15 }}
+                      />
+                    </div>
                     <span className="text-[10px] text-white/70">{DAY_LABELS[idx]}</span>
                   </div>
                 );

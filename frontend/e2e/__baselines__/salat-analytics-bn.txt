@@ -482,46 +482,53 @@
             <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
              <path d="<152:ad11e729>" stroke-linecap="round" stroke-linejoin="round">
           <div class="flex items-end justify-between gap-2 h-24">
-           <div class="flex-1 flex flex-col items-center gap-1 tooltip" data-tip="শুক্র: ৭১%">
+           <div class="flex-1 h-full flex flex-col items-center gap-1 tooltip" data-tip="শুক্র: ৭১%">
             <span class="text-[10px] font-bold text-white/70 h-3 leading-none">
              "৭১%"
-            <div class="w-full rounded-t-[4px] bg-brand-emerald" style="opacity: 0.855; height: 71%">
+            <div class="flex-1 w-full flex items-end">
+             <div class="w-full rounded-t-[4px] bg-brand-emerald" style="opacity: 0.855; height: 71%">
             <span class="text-[10px] text-white/70">
              "শুক্র"
-           <div class="flex-1 flex flex-col items-center gap-1 tooltip" data-tip="শনি: ৭১%">
+           <div class="flex-1 h-full flex flex-col items-center gap-1 tooltip" data-tip="শনি: ৭১%">
             <span class="text-[10px] font-bold text-white/70 h-3 leading-none">
              "৭১%"
-            <div class="w-full rounded-t-[4px] bg-brand-emerald" style="opacity: 0.855; height: 71%">
+            <div class="flex-1 w-full flex items-end">
+             <div class="w-full rounded-t-[4px] bg-brand-emerald" style="opacity: 0.855; height: 71%">
             <span class="text-[10px] text-white/70">
              "শনি"
-           <div class="flex-1 flex flex-col items-center gap-1 tooltip" data-tip="রবি: ৫৭%">
+           <div class="flex-1 h-full flex flex-col items-center gap-1 tooltip" data-tip="রবি: ৫৭%">
             <span class="text-[10px] font-bold text-white/70 h-3 leading-none">
              "৫৭%"
-            <div class="w-full rounded-t-[4px] bg-brand-emerald" style="opacity: 0.785; height: 57%">
+            <div class="flex-1 w-full flex items-end">
+             <div class="w-full rounded-t-[4px] bg-brand-emerald" style="opacity: 0.785; height: 57%">
             <span class="text-[10px] text-white/70">
              "রবি"
-           <div class="flex-1 flex flex-col items-center gap-1 tooltip" data-tip="সোম: ৫৭%">
+           <div class="flex-1 h-full flex flex-col items-center gap-1 tooltip" data-tip="সোম: ৫৭%">
             <span class="text-[10px] font-bold text-white/70 h-3 leading-none">
              "৫৭%"
-            <div class="w-full rounded-t-[4px] bg-brand-emerald" style="opacity: 0.785; height: 57%">
+            <div class="flex-1 w-full flex items-end">
+             <div class="w-full rounded-t-[4px] bg-brand-emerald" style="opacity: 0.785; height: 57%">
             <span class="text-[10px] text-white/70">
              "সোম"
-           <div class="flex-1 flex flex-col items-center gap-1 tooltip" data-tip="মঙ্গল: ৭১%">
+           <div class="flex-1 h-full flex flex-col items-center gap-1 tooltip" data-tip="মঙ্গল: ৭১%">
             <span class="text-[10px] font-bold text-white/70 h-3 leading-none">
              "৭১%"
-            <div class="w-full rounded-t-[4px] bg-brand-emerald" style="opacity: 0.855; height: 71%">
+            <div class="flex-1 w-full flex items-end">
+             <div class="w-full rounded-t-[4px] bg-brand-emerald" style="opacity: 0.855; height: 71%">
             <span class="text-[10px] text-white/70">
              "মঙ্গল"
-           <div class="flex-1 flex flex-col items-center gap-1 tooltip" data-tip="বুধ: ৭১%">
+           <div class="flex-1 h-full flex flex-col items-center gap-1 tooltip" data-tip="বুধ: ৭১%">
             <span class="text-[10px] font-bold text-white/70 h-3 leading-none">
              "৭১%"
-            <div class="w-full rounded-t-[4px] bg-brand-emerald" style="opacity: 0.855; height: 71%">
+            <div class="flex-1 w-full flex items-end">
+             <div class="w-full rounded-t-[4px] bg-brand-emerald" style="opacity: 0.855; height: 71%">
             <span class="text-[10px] text-white/70">
              "বুধ"
-           <div class="flex-1 flex flex-col items-center gap-1 tooltip" data-tip="বৃহঃ: ৮৬%">
+           <div class="flex-1 h-full flex flex-col items-center gap-1 tooltip" data-tip="বৃহঃ: ৮৬%">
             <span class="text-[10px] font-bold text-white/70 h-3 leading-none">
              "৮৬%"
-            <div class="w-full rounded-t-[4px] bg-brand-emerald" style="opacity: 0.93; height: 86%">
+            <div class="flex-1 w-full flex items-end">
+             <div class="w-full rounded-t-[4px] bg-brand-emerald" style="opacity: 0.93; height: 86%">
             <span class="text-[10px] text-white/70">
              "বৃহঃ"
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
