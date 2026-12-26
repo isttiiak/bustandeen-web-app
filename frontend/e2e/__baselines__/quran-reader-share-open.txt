@@ -326,6 +326,14 @@
        "Bengali: মুহিউদ্দীন খান"
       <button aria-pressed="false" class="px-2.5 py-1 rounded-control text-[11px] font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40">
        "Bengali: জহুরুল হক"
+      <button aria-pressed="false" class="px-2.5 py-1 rounded-control text-[11px] font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40">
+       "Bengali: আবু বকর জাকারিয়া"
+      <button aria-pressed="false" class="px-2.5 py-1 rounded-control text-[11px] font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40">
+       "Bengali: তাইসীরুল কুরআন"
+      <button aria-pressed="false" class="px-2.5 py-1 rounded-control text-[11px] font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40">
+       "Bengali: রাওয়াই আল-বায়ান"
+      <button aria-pressed="false" class="px-2.5 py-1 rounded-control text-[11px] font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40">
+       "Bengali: মুজিবুর রহমান"
     <label class="flex items-center gap-2 text-white/70 text-xs font-bold cursor-pointer">
      <input class="checkbox checkbox-xs checkbox-success" type="checkbox" checked=false>
      "Include transliteration"

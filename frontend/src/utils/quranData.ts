@@ -1,7 +1,8 @@
 ﻿// Quran text + metadata loaders. The Arabic is the bundled Tanzil Uthmani
 // text (public/quran/uthmani/, audit T2.6); surah metadata and translations
 // come from the free alquran.cloud API, cached hard in IndexedDB so each is
-// fetched exactly once ever. The transliteration: quranTransliteration.ts.
+// fetched exactly once ever. From our server: the transliteration
+// (quranTransliteration.ts) and more Bangla translations (quranTranslationQf.ts).
 //
 // This used to live in localStorage, but a full Quran cache (114 surahs ×
 // translation-edition combos, 50-500 KB each) routinely approached or
@@ -13,6 +14,7 @@ import { SURAH_AYAH_COUNTS } from './surahAyahCounts.js';
 import { SURAH_NAMES_BN } from './surahNamesBn.js';
 import { SURAH_MEANINGS_BN } from './surahMeaningsBn.js';
 import { mendTranslation } from './translationFixes.js';
+import { isQfTranslation, loadQfTranslation } from './quranTranslationQf.js';
 import { loadTransliteration } from './quranTransliteration.js';
 import { idbGet, idbRemove, idbSet } from './idbCache.js';
 
@@ -51,6 +53,10 @@ export const TRANSLATIONS = [
   { id: 'en.sahih', label: 'English: Ṣaḥīḥ International' },
   { id: 'bn.bengali', label: 'Bengali: মুহিউদ্দীন খান' },
   { id: 'bn.hoque', label: 'Bengali: জহুরুল হক' },
+  { id: 'qf.213', label: 'Bengali: আবু বকর জাকারিয়া' },
+  { id: 'qf.161', label: 'Bengali: তাইসীরুল কুরআন' },
+  { id: 'qf.162', label: 'Bengali: রাওয়াই আল-বায়ান' },
+  { id: 'qf.163', label: 'Bengali: মুজিবুর রহমান' },
 ] as const;
 
 /** Surah display name in the app's current language — the Bengali table is a
@@ -272,16 +278,22 @@ export async function loadSurahText(
 ): Promise<AyahText[]> {
   const eds = (editions?.length ? editions : selectedTranslations()).slice(0, 2);
 
-  const [text, extras, translit] = await Promise.all([
+  const count = SURAH_AYAH_COUNTS[surah] ?? 0;
+  const fromApi = eds.filter((id) => !isQfTranslation(id));
+
+  const [text, extras, fromQf, translit] = await Promise.all([
     loadTanzilSurah(surah),
-    loadAyahExtras(surah, eds).catch(() => undefined),
-    withTranslit ? loadTransliteration(surah, SURAH_AYAH_COUNTS[surah] ?? 0) : undefined,
+    fromApi.length ? loadAyahExtras(surah, fromApi).catch(() => undefined) : undefined,
+    Promise.all(eds.map((id) => (isQfTranslation(id) ? loadQfTranslation(id, surah, count) : []))),
+    withTranslit ? loadTransliteration(surah, count) : undefined,
   ]);
   return arabicOf(text).map((a, i) => ({
     ...a,
     // Mended here and not when saving, so copies already on a device are too.
     translations: eds.map((id, e) =>
-      mendTranslation(id, surah, i + 1, extras?.[i]?.translations[e] ?? '')
+      isQfTranslation(id)
+        ? (fromQf[e]?.[i] ?? '')
+        : mendTranslation(id, surah, i + 1, extras?.[i]?.translations[fromApi.indexOf(id)] ?? '')
     ),
     ...(withTranslit ? { transliteration: translit?.[i] ?? '' } : {}),
   }));

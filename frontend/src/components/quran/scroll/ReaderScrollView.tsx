@@ -20,7 +20,7 @@ import { TafsirSheet } from './TafsirSheet.js';
 import { useScrollAudio } from './useScrollAudio.js';
 import { HEADER_PX, useScrollPlace, type ScrollSpot } from './useScrollPlace.js';
 import { useScrollSections } from './useScrollSections.js';
-import { TranslitSource } from '../TranslitSource.js';
+import { TranslationSource, TranslitSource } from '../QfSource.js';
 
 const same = (a: ScrollSpot | null, b: ScrollSpot | null) =>
   !!a && !!b && a.surah === b.surah && a.idx === b.idx;
@@ -301,6 +301,7 @@ export function ReaderScrollView({
                     Tanzil
                   </a>
                   {view === 'list' && editions.map((e) => ` · ${editionLabel(e)}`).join('')}
+                  {view === 'list' && <TranslationSource editions={editions} before=" · " />}
                   {view === 'list' && showTranslit && ayat[0]?.transliteration && (
                     <>
                       {' · '}

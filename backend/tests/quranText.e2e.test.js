@@ -8,7 +8,7 @@ import app from '../src/app.js';
 import SyncedText from '../src/models/SyncedText.js';
 import SyncedTextSurah from '../src/models/SyncedTextSurah.js';
 
-// Tafsir and transliteration are read from our copy of Quran Foundation's texts. How the copy
+// Tafsir, transliteration and translations are read from our copy of Quran Foundation's texts. How the copy
 // comes to be is tested in quranSync.e2e.test.js. Their texts may not be in this public
 // repository, so every text here is made up.
 
@@ -237,5 +237,58 @@ describe('transliteration', () => {
 
   test.each([[{}], [{ surah: 0 }], [{ surah: 115 }], [{ surah: 'x' }]])('400 for %j', async (q) => {
     expect((await get('transliteration', q)).status).toBe(400);
+  });
+});
+
+describe('translations', () => {
+  const lines = Array.from({ length: 7 }, (_, i) => ({ text: `অনুবাদ ${i + 1}` }));
+
+  test('the whole answer, one text per āyah, without its markup and nothing else changed', async () => {
+    await keep('translations:213', 1, [
+      { text: 'এক <b>দুই</b><sup foot_note="9">১</sup> তিন [২]', notes: ['made up'] },
+      ...lines.slice(1),
+    ]);
+    const res = await get('translation', { id: 213, surah: 1 });
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({
+      ok: true,
+      id: 213,
+      surah: 1,
+      ayat: ['এক দুই[১] তিন [২]', ...lines.slice(1).map((l) => l.text)],
+      name: 'Dr. Abu Bakr Muhammad Zakaria',
+      author: 'Dr. Abu Bakr Muhammad Zakaria',
+      language: 'bn',
+      url: 'https://quran.com/1',
+      provider: 'Quran Foundation',
+    });
+  });
+
+  test('every one the website offers can be read, and no other', async () => {
+    const source = readFileSync(
+      new URL('../../frontend/src/utils/quranData.ts', import.meta.url),
+      'utf8'
+    );
+    const ids = [...source.matchAll(/id: 'qf\.(\d+)'/g)].map((m) => Number(m[1]));
+    expect(ids).toEqual([213, 161, 162, 163]);
+    for (const id of ids) {
+      await keep(`translations:${id}`, 1, lines);
+      const { body } = await get('translation', { id, surah: 1 });
+      expect(body).toMatchObject({ ok: true, id, ayat: lines.map((l) => l.text) });
+      expect(body.author).toBeTruthy();
+    }
+  });
+
+  test('503 without a copy', async () => {
+    expectUnavailable(await get('translation', { id: 161, surah: 1 }), 'translation');
+  });
+
+  test.each([
+    [{ surah: 1 }],
+    [{ id: 161 }],
+    [{ id: 131, surah: 1 }],
+    [{ id: '161/../57', surah: 1 }],
+    [{ id: 161, surah: 115 }],
+  ])('400 for %j', async (q) => {
+    expect((await get('translation', q)).status).toBe(400);
   });
 });

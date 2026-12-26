@@ -90,3 +90,37 @@ test('the surah list is /quran/read, and the old /quran/browse still opens it', 
   await page.goto('/quran/read/112');
   await expect(page.getByText(firstAyah, { exact: true })).toBeVisible();
 });
+
+test('a translation from Quran Foundation: chosen in settings, credited, kept on the device', async ({
+  page,
+  context,
+}) => {
+  // Our server's answer. Made-up lines: the real text may not be in this repository.
+  let asked = 0;
+  await context.route('**/api/quran/translation?**', (route) => {
+    asked += 1;
+    expect(new URL(route.request().url()).search).toBe('?id=213&surah=112');
+    return route.fulfill({
+      json: { ok: true, ayat: ['লাইন এক [১]', 'লাইন দুই', 'লাইন তিন', 'লাইন চার'] },
+    });
+  });
+  await enterDemo(page);
+  await go(page, '/quran/read/112');
+  await expect(page.getByText(firstAyah, { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Quran settings' }).click();
+  await page.locator('#q-tr1').selectOption('qf.213');
+  await expect(page.getByText(/They belong to the notes in his tafsir/)).toBeVisible();
+  await page.getByRole('button', { name: 'Close settings' }).click();
+
+  await expect(page.getByText('লাইন এক [১]')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Translation: Quran Foundation' })).toHaveAttribute(
+    'href',
+    'https://quran.com'
+  );
+
+  // The next visit within a day is served from the device.
+  await go(page, '/zikr');
+  await go(page, '/quran/read/112');
+  await expect(page.getByText('লাইন এক [১]')).toBeVisible();
+  expect(asked).toBe(1);
+});

@@ -19,7 +19,7 @@ export interface TafsirEntry {
   to: number;
   html: string;
 }
-interface TranslationEntry {
+export interface TranslationEntry {
   text: string;
   /** Footnotes as QF sends them; left out when there are none */
   notes?: unknown[];

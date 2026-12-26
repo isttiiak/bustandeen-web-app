@@ -7458,6 +7458,46 @@
       ]
     },
     {
+      "id": "data:qf-translations",
+      "kind": "data",
+      "citation": "Bangla translations from Quran Foundation (Quran.com): Dr. Abu Bakr Muhammad Zakaria, Taisirul Quran (Tawheed Publication), Rawai Al-bayan (Bayaan Foundation) and Sheikh Mujibur Rahman (Darussalaam Publication)",
+      "url": "https://quran.com",
+      "purpose": "Quran reader, share cards and hifz on the website: choices in Quran settings.",
+      "desk": "unverified",
+      "deskNote": "Shown unchanged. On 2026-12-26 a computer check found every āyah there and no damaged letters. Nobody has compared them with the printed books yet.",
+      "match": [
+        "Taisirul Quran",
+        "Rawai Al-bayan"
+      ],
+      "places": [
+        {
+          "page": "bayan",
+          "section": "Credits and How we calculate",
+          "sectionBn": "কৃতজ্ঞতা ও হিসাব পদ্ধতি",
+          "text": "Taisirul Quran"
+        },
+        {
+          "page": "bayan",
+          "section": "What's new (release notes)",
+          "sectionBn": "নতুন কী (রিলিজ নোট)",
+          "item": "Four more Bangla translations of the Quran",
+          "text": "Taisirul Quran"
+        },
+        {
+          "page": "quranReader",
+          "section": "Tafsīr panel",
+          "sectionBn": "তাফসীর প্যানেল",
+          "text": "Taisirul Quran"
+        }
+      ],
+      "codeNotes": 0,
+      "files": [
+        "backend/src/services/quranText.service.ts",
+        "frontend/src/seo/bayan/featureGuides.ts",
+        "frontend/src/seo/bayan/releases.ts"
+      ]
+    },
+    {
       "id": "data:alquran-cloud",
       "kind": "data",
       "citation": "Al Quran Cloud (translations)",

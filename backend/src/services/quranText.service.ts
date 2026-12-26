@@ -1,13 +1,14 @@
 /**
- * Tafsir and transliteration from Quran Foundation (QF), for the reader on the website and in
- * the native app. The texts are scholars' own: never AI, never shortened, no word changed.
+ * Tafsir, transliteration and translations from Quran Foundation (QF), for the reader on the
+ * website and in the native app. The texts are scholars' own: never AI, never shortened, no word
+ * changed.
  * They are read from our private copy, which is synced daily (quranSync.service.ts). QF's terms
  * forbid them in this public repository, tests included.
  */
 import { htmlToParagraphs } from '../utils/htmlToParagraphs.js';
 import { readSurah } from './quranCopy.service.js';
 import { QfUnavailableError } from './quranFoundation.client.js';
-import type { TafsirEntry } from './quranSync.shape.js';
+import type { TafsirEntry, TranslationEntry } from './quranSync.shape.js';
 
 const PROVIDER = 'Quran Foundation';
 
@@ -126,6 +127,45 @@ export async function getTafsir(surah: number, ayah: number, editionId: number):
     headings,
     verses: Array.from({ length: to - from + 1 }, (_, i) => `${surah}:${from + i}`),
     author: edition.author,
+    provider: PROVIDER,
+  };
+}
+
+/** Bangla translations, in the order they are offered. Ids, names and publishers are QF's (its
+ *  resources/translations list, 2026-12-26). */
+const TRANSLATIONS = [
+  { id: 213, name: 'Dr. Abu Bakr Muhammad Zakaria', author: 'Dr. Abu Bakr Muhammad Zakaria' },
+  { id: 161, name: 'Taisirul Quran', author: 'Tawheed Publication' },
+  { id: 162, name: 'Rawai Al-bayan', author: 'Bayaan Foundation' },
+  { id: 163, name: 'Sheikh Mujibur Rahman', author: 'Darussalaam Publication' },
+] as const;
+
+export const TRANSLATION_IDS: readonly number[] = TRANSLATIONS.map(({ id }) => id);
+
+interface Translation {
+  id: number;
+  surah: number;
+  /** One text per āyah; the first is āyah 1 */
+  ayat: string[];
+  name: string;
+  author: string;
+  language: 'bn';
+  url: string;
+  provider: string;
+}
+
+/** A surah in one of our translations. Throws `QfUnavailableError` when there is no copy. */
+export async function getTranslation(id: number, surah: number): Promise<Translation> {
+  const edition = TRANSLATIONS.find((t) => t.id === id);
+  if (!edition) throw new QfUnavailableError('unknown translation');
+  const entries = await readSurah<TranslationEntry[]>(`translations:${id}`, surah);
+  return {
+    ...edition,
+    surah,
+    // Only markup goes, never a word.
+    ayat: entries.map(({ text }) => htmlToParagraphs(text).paragraphs.join('\n')),
+    language: 'bn',
+    url: `https://quran.com/${surah}`,
     provider: PROVIDER,
   };
 }

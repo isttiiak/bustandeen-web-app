@@ -2696,6 +2696,18 @@ export const REFERENCES: ReferenceEntry[] = [
     match: ['Word-by-word transliteration'],
   },
   {
+    id: 'data:qf-translations',
+    kind: 'data',
+    citation:
+      'Bangla translations from Quran Foundation (Quran.com): Dr. Abu Bakr Muhammad Zakaria, Taisirul Quran (Tawheed Publication), Rawai Al-bayan (Bayaan Foundation) and Sheikh Mujibur Rahman (Darussalaam Publication)',
+    url: 'https://quran.com',
+    purpose: 'Quran reader, share cards and hifz on the website: choices in Quran settings.',
+    desk: 'unverified',
+    deskNote:
+      'Shown unchanged. On 2026-12-26 a computer check found every āyah there and no damaged letters. Nobody has compared them with the printed books yet.',
+    match: ['Taisirul Quran', 'Rawai Al-bayan'],
+  },
+  {
     id: 'data:alquran-cloud',
     kind: 'data',
     citation: 'Al Quran Cloud (translations)',

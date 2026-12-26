@@ -1989,6 +1989,34 @@
       "frontend/src/seo/locales/ramadanSheet.ts"
     ]
   },
+  "data:qf-translations": {
+    "places": [
+      {
+        "page": "bayan",
+        "section": "Credits and How we calculate",
+        "sectionBn": "কৃতজ্ঞতা ও হিসাব পদ্ধতি",
+        "text": "Taisirul Quran"
+      },
+      {
+        "page": "bayan",
+        "section": "What's new (release notes)",
+        "sectionBn": "নতুন কী (রিলিজ নোট)",
+        "item": "Four more Bangla translations of the Quran",
+        "text": "Taisirul Quran"
+      },
+      {
+        "page": "quranReader",
+        "section": "Tafsīr panel",
+        "sectionBn": "তাফসীর প্যানেল",
+        "text": "Taisirul Quran"
+      }
+    ],
+    "files": [
+      "backend/src/services/quranText.service.ts",
+      "frontend/src/seo/bayan/featureGuides.ts",
+      "frontend/src/seo/bayan/releases.ts"
+    ]
+  },
   "data:qf-transliteration": {
     "places": [
       {

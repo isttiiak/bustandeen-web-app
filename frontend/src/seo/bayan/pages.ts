@@ -232,7 +232,7 @@ export const CREDITS: Record<BayanLang, Credit[]> = {
       href: 'https://tanzil.net',
     },
     {
-      what: 'Translations',
+      what: 'Other translations',
       who: 'Al Quran Cloud and Islamic Network',
       href: 'https://alquran.cloud',
     },
@@ -247,7 +247,7 @@ export const CREDITS: Record<BayanLang, Credit[]> = {
       href: 'https://mp3quran.net',
     },
     {
-      what: 'Tafsir and transliteration',
+      what: 'Tafsir, transliteration and four Bangla translations',
       who: 'Quran Foundation (Quran.com)',
       href: 'https://quran.com',
     },
@@ -275,7 +275,7 @@ export const CREDITS: Record<BayanLang, Credit[]> = {
       href: 'https://tanzil.net',
     },
     {
-      what: 'অনুবাদ',
+      what: 'অন্যান্য অনুবাদ',
       who: 'Al Quran Cloud ও Islamic Network',
       href: 'https://alquran.cloud',
     },
@@ -289,7 +289,11 @@ export const CREDITS: Record<BayanLang, Credit[]> = {
       who: 'mp3quran.net ও Islamic Network',
       href: 'https://mp3quran.net',
     },
-    { what: 'তাফসীর ও উচ্চারণ', who: 'Quran Foundation (Quran.com)', href: 'https://quran.com' },
+    {
+      what: 'তাফসীর, উচ্চারণ ও চারটি বাংলা অনুবাদ',
+      who: 'Quran Foundation (Quran.com)',
+      href: 'https://quran.com',
+    },
     { what: 'হাদিসের সূত্র', who: 'sunnah.com', href: 'https://sunnah.com' },
     {
       what: 'নামাযের সময়',

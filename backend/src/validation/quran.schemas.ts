@@ -3,7 +3,7 @@ import { ayahCountOf } from '../utils/surahAyahCounts.js';
 import { QURAN_NOTE_MAX } from '../models/QuranNote.js';
 import { QURAN_SESSION_MODES } from '../models/QuranReadingSession.js';
 import { RECITER_KEYS } from '../services/recitation.service.js';
-import { isTafsirEdition } from '../services/quranText.service.js';
+import { isTafsirEdition, TRANSLATION_IDS } from '../services/quranText.service.js';
 import { clientToday, replayedClientToday } from './clientDay.js';
 
 /**
@@ -151,6 +151,14 @@ export const quranTafsirSchema = z.object({
       message: 'This surah has fewer āyāt',
       path: ['ayah'],
     }),
+  body: z.object({}).optional(),
+});
+
+export const quranTranslationSchema = z.object({
+  query: z.object({
+    id: digits.refine((id) => TRANSLATION_IDS.includes(id), 'Unknown translation'),
+    surah: surahInQuery,
+  }),
   body: z.object({}).optional(),
 });
 
