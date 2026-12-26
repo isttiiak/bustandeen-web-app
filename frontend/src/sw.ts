@@ -183,6 +183,24 @@ function startWorker(): void {
     })
   );
 
+  // The fonts of the muṣḥaf pages (utils/mushafFont.ts), one file per page of about 85 KB. Kept
+  // apart from the site's own fonts below, which they would push out: an opened page then opens
+  // offline. A month, as Quran Foundation corrects a font at times.
+  registerRoute(
+    ({ url }) => url.pathname === '/api/quran/mushaf/font',
+    new CacheFirst({
+      cacheName: 'mushaf-fonts',
+      plugins: [
+        new ExpirationPlugin({
+          maxEntries: 620,
+          maxAgeSeconds: 30 * 24 * 60 * 60,
+          purgeOnQuotaError: true,
+        }),
+        new CacheableResponsePlugin({ statuses: [200] }),
+      ],
+    })
+  );
+
   // Self-hosted fonts (src/fonts.ts). Not precached: the browser fetches only
   // the faces and scripts a page actually uses (each @font-face has a
   // unicode-range), and the file names are content-hashed, so cache-first is

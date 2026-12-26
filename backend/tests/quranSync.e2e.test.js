@@ -9,6 +9,7 @@ import CronRun from '../src/models/CronRun.js';
 import SyncedText from '../src/models/SyncedText.js';
 import SyncedTextSurah from '../src/models/SyncedTextSurah.js';
 import { resetQfForTests } from '../src/services/quranFoundation.client.js';
+import { mushafRows } from './helpers/mushafRows.js';
 import { SURAH_AYAH_COUNTS } from '../src/utils/surahAyahCounts.js';
 
 // Quran Foundation is mocked throughout: no test here makes a real call. Its texts may not be
@@ -19,7 +20,9 @@ const ID = 'test-client-id';
 const SECRET = 'test-client-secret';
 const HOUR = 3600_000;
 const TRANSLIT = 'word_by_word_transliterations:60';
+const MUSHAF = 'mushafs:19';
 const ALL = [
+  MUSHAF,
   ...[169, 168, 817, 164, 165, 166].map((id) => `tafsirs:${id}`),
   TRANSLIT,
   ...[213, 161, 162, 163].map((id) => `translations:${id}`),
@@ -70,7 +73,12 @@ const wordRows = () => {
   return rows;
 };
 const rowsOf = (group) =>
-  group === 'tafsirs' ? tafsirRows() : group === 'translations' ? translationRows() : wordRows();
+  ({
+    tafsirs: tafsirRows,
+    translations: translationRows,
+    word_by_word_transliterations: wordRows,
+    mushafs: mushafRows,
+  })[group]();
 const copyOf = (key, records) => {
   const [group, id] = key.split(':');
   return { resource_group: group, resource_id: Number(id), records: records ?? rowsOf(group) };
@@ -135,7 +143,7 @@ beforeEach(async () => {
 afterEach(async () => {
   // Neither a key, nor a checkpoint, nor a text may reach the log or the admin's page.
   const seen = JSON.stringify([logged.map((spy) => spy.mock.calls), await CronRun.find().lean()]);
-  for (const secret of [ID, SECRET, 'secret-token', 'meaning ', '<p>']) {
+  for (const secret of [ID, SECRET, 'secret-token', 'meaning ', '<p>', 'code-']) {
     expect(seen).not.toContain(secret);
   }
   globalThis.fetch = realFetch;
@@ -165,12 +173,15 @@ describe('the first run', () => {
   test('stores every text whole, and says so', async () => {
     const res = await run();
     expect(res.status).toBe(200);
-    expect(res.body).toEqual({ ok: true, detail: '11 of 11 texts up to date, 11 changed' });
+    expect(res.body).toEqual({ ok: true, detail: '12 of 12 texts up to date, 12 changed' });
     expect(calls.copy.sort()).toEqual([...ALL].sort());
     for (const { query } of calls.sync) expect(query.bootstrap).toBe('true');
     expect(calls.token).toEqual(['grant_type=client_credentials&scope=content.sync.read']);
 
-    for (const key of ALL) expect(await surahsStored(key)).toBe(114);
+    for (const key of ALL) {
+      // A muṣḥaf: its 604 pages, and where they begin
+      expect(await surahsStored(key)).toBe(key === MUSHAF ? 605 : 114);
+    }
     expect(await stored('tafsirs:169', 2)).toEqual([{ from: 1, to: 286, html: '<p>tafsir 2</p>' }]);
     const meaning = await stored('translations:213', 1);
     expect(meaning).toHaveLength(7);
@@ -211,7 +222,7 @@ describe('the runs after it', () => {
     onSync['tafsirs:169'] = page([], { next_sync_token: 'secret-token-2+/' });
     const before = await SyncedText.findById('tafsirs:169').lean();
     const res = await nextRun();
-    expect(res.body.detail).toBe('11 of 11 texts up to date, 0 changed');
+    expect(res.body.detail).toBe('12 of 12 texts up to date, 0 changed');
     expect(calls.copy).toEqual([]);
     expect(calls.sync[0].query).toEqual({
       resources: calls.sync[0].key,
@@ -233,7 +244,7 @@ describe('the runs after it', () => {
       onCopy['translations:213'] = () =>
         json(copyOf('translations:213', translationRows('meaning corrected')));
       const res = await nextRun();
-      expect(res.body.detail).toBe('11 of 11 texts up to date, 1 changed');
+      expect(res.body.detail).toBe('12 of 12 texts up to date, 1 changed');
       expect(calls.copy).toEqual(['translations:213']);
       expect((await stored('translations:213', 1))[0].text).toBe('meaning corrected 1:1');
       expect(await surahsStored('translations:213')).toBe(114);
@@ -306,7 +317,7 @@ describe('the runs after it', () => {
     // One bad day is not worth an alarm.
     expect(res.status).toBe(200);
     expect(res.body.detail).toBe(
-      '10 of 11 texts up to date, 0 changed; tafsirs:169: full copy: HTTP 500'
+      '11 of 12 texts up to date, 0 changed; tafsirs:169: full copy: HTTP 500'
     );
     expect(await SyncedText.findById('tafsirs:169').lean()).toEqual(before);
     expect(await surahsStored('tafsirs:169')).toBe(114);
@@ -327,7 +338,7 @@ describe('the runs after it', () => {
     expect(res.body.detail).toContain('tafsirs:169: another run has it');
     expect(calls.sync.map(({ key }) => key)).not.toContain('tafsirs:169');
     // A run that died does not hold it for ever.
-    expect((await nextRun()).body.detail).toBe('11 of 11 texts up to date, 0 changed');
+    expect((await nextRun()).body.detail).toBe('12 of 12 texts up to date, 0 changed');
   });
 
   test('what a run that died has left behind goes with the next copy', async () => {
@@ -346,7 +357,7 @@ describe('the runs after it', () => {
     await SyncedText.updateOne({ _id: 'tafsirs:169' }, { syncedAt: new Date(0) });
     const res = await nextRun();
     expect(calls.sync).toHaveLength(1);
-    expect(res.body.detail).toContain('1 of 11 texts up to date');
+    expect(res.body.detail).toContain('1 of 12 texts up to date');
     expect(res.body.detail).toContain('no time left');
   });
 });

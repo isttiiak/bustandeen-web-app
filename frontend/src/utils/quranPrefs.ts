@@ -95,6 +95,28 @@ export function setReaderView(view: ReaderView): void {
   localStorage.setItem(VIEW_KEY, view);
 }
 
+const PAGE_LOOK_KEY = 'bustandeen_quran_page_look';
+
+/** The Page view: our own text (as until v5.233.0), or the pages of the muṣḥaf. */
+export type PageLook = 'text' | 'mushaf';
+
+export function getPageLook(): PageLook {
+  return localStorage.getItem(PAGE_LOOK_KEY) === 'mushaf' ? 'mushaf' : 'text';
+}
+export function setPageLook(look: PageLook): void {
+  localStorage.setItem(PAGE_LOOK_KEY, look);
+}
+
+const TAJWID_KEY = 'bustandeen_quran_tajwid';
+
+/** The tajwīd colours on the muṣḥaf pages: on unless turned off. */
+export function tajwidColours(): boolean {
+  return localStorage.getItem(TAJWID_KEY) !== '0';
+}
+export function setTajwidColours(on: boolean): void {
+  localStorage.setItem(TAJWID_KEY, on ? '1' : '0');
+}
+
 // ── Listening → ayat counting toggle ────────────────────────────────────────
 
 const LISTEN_COUNTS_KEY = 'bustandeen_quran_listen_counts';

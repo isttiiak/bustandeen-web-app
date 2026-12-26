@@ -1,5 +1,6 @@
 /**
- * Our private copy of Quran Foundation's (QF) tafsirs, translations and transliteration, kept
+ * Our private copy of Quran Foundation's (QF) tafsirs, translations, transliteration and
+ * muṣḥaf pages, kept
  * current through their Content Sync. Their terms allow keeping these texts, and showing them on
  * a website, only when they are synced at least every 7 days; a Vercel Cron does it daily.
  * Docs: https://api-docs.quran.foundation/docs/tutorials/content-sync/client-flow/
@@ -16,6 +17,7 @@ import type { CronResult } from './cron.service.js';
 import { surahId } from './quranCopy.service.js';
 import { qfGet, QfUnavailableError } from './quranFoundation.client.js';
 import { BadCopyError, shapeCopy, type TextGroup } from './quranSync.shape.js';
+import { MUSHAF_ID } from './quranMushaf.service.js';
 import { listTafsirEditions, TRANSLATION_IDS } from './quranText.service.js';
 
 const zip = promisify(gzip);
@@ -30,6 +32,7 @@ interface Text {
 const text = (group: TextGroup, id: number): Text => ({ key: `${group}:${id}`, group, id });
 
 const TEXTS: readonly Text[] = [
+  text('mushafs', MUSHAF_ID),
   ...listTafsirEditions().map(({ id }) => text('tafsirs', id)),
   text('word_by_word_transliterations', 60),
   ...TRANSLATION_IDS.map((id) => text('translations', id)),

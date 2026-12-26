@@ -1,17 +1,17 @@
 /**
- * Turns a full copy from Quran Foundation ("snapshot") into what we keep, one entry per surah.
+ * Turns a full copy from Quran Foundation ("snapshot") into what we keep, one entry per surah
+ * (for a muṣḥaf, one per page: quranMushaf.shape.ts).
  * The words are never touched. A copy with anything missing or strange is refused whole, so that
  * the copy we already have stays in use.
  * Docs: https://api-docs.quran.foundation/docs/tutorials/content-sync/full-copies-and-recovery/
  */
 import { SURAH_AYAH_COUNTS } from '../utils/surahAyahCounts.js';
+import { BadCopyError, type Row } from './quranCopy.error.js';
+import { mushafPages, type MushafIndex, type MushafLine } from './quranMushaf.shape.js';
 
-export type TextGroup = 'tafsirs' | 'translations' | 'word_by_word_transliterations';
+export { BadCopyError };
 
-/** A full copy that we do not trust. The message is for our log: never put a text in it. */
-export class BadCopyError extends Error {}
-
-type Row = Record<string, unknown>;
+export type TextGroup = 'tafsirs' | 'translations' | 'word_by_word_transliterations' | 'mushafs';
 
 /** One tafsir text and the āyāt of this surah it explains. `html` is as QF wrote it. */
 export interface TafsirEntry {
@@ -26,6 +26,8 @@ export interface TranslationEntry {
 }
 /** Tafsir: its texts in order. The others: one entry per āyah, the first is āyah 1. */
 type SurahContent = TafsirEntry[] | TranslationEntry[] | string[];
+/** Of a muṣḥaf: the lines of a page; under 0, where the pages begin. */
+type PageContent = MushafLine[] | MushafIndex;
 
 const SURAHS = Array.from({ length: 114 }, (_, i) => i + 1);
 
@@ -127,14 +129,19 @@ function transliteration(rows: Row[]): Map<number, string[]> {
   });
 }
 
-const SHAPES: Record<TextGroup, (rows: Row[]) => Map<number, SurahContent>> = {
+const SHAPES: Record<TextGroup, (rows: Row[]) => Map<number, SurahContent | PageContent>> = {
   tafsirs: tafsir,
   translations: translation,
   word_by_word_transliterations: transliteration,
+  mushafs: (rows) => mushafPages(rows, VERSES, WORDS_IN_QURAN),
 };
 
-/** What we keep of each surah. Throws `BadCopyError` when the copy is not whole. */
-export function shapeCopy(group: TextGroup, id: number, body: unknown): Map<number, SurahContent> {
+/** What we keep of each surah (muṣḥaf: page). Throws `BadCopyError` when the copy is not whole. */
+export function shapeCopy(
+  group: TextGroup,
+  id: number,
+  body: unknown
+): Map<number, SurahContent | PageContent> {
   const copy = body as { resource_group?: unknown; resource_id?: unknown; records?: unknown };
   if (copy.resource_group !== group || Number(copy.resource_id) !== id) {
     throw new BadCopyError('this is another text');

@@ -247,7 +247,7 @@ export const CREDITS: Record<BayanLang, Credit[]> = {
       href: 'https://mp3quran.net',
     },
     {
-      what: 'Tafsir, transliteration and four Bangla translations',
+      what: 'Tafsir, transliteration, four Bangla translations, and the muṣḥaf pages with their fonts and tajwid colours',
       who: 'Quran Foundation (Quran.com)',
       href: 'https://quran.com',
     },
@@ -290,7 +290,7 @@ export const CREDITS: Record<BayanLang, Credit[]> = {
       href: 'https://mp3quran.net',
     },
     {
-      what: 'তাফসীর, উচ্চারণ ও চারটি বাংলা অনুবাদ',
+      what: 'তাফসীর, উচ্চারণ, চারটি বাংলা অনুবাদ, এবং মুসহাফের পৃষ্ঠা, তার ফন্ট ও তাজবীদের রং',
       who: 'Quran Foundation (Quran.com)',
       href: 'https://quran.com',
     },
