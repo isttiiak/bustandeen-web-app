@@ -146,6 +146,11 @@
       "labelBn": "আমাদের সম্পর্কে",
       "path": "/about"
     },
+    "birthday": {
+      "label": "Birthday page",
+      "labelBn": "জন্মদিনের পাতা",
+      "path": "/birthday"
+    },
     "bayan": {
       "label": "Bayān help site (Credits, How we calculate)",
       "labelBn": "বায়ান হেল্প সাইট (কৃতজ্ঞতা, হিসাব পদ্ধতি)"
@@ -636,6 +641,28 @@
       ]
     },
     {
+      "id": "quran:14:7",
+      "kind": "quran",
+      "citation": "Quran 14:7",
+      "url": "https://quran.com/14/7",
+      "grade": "Quran",
+      "purpose": "Birthday page: thankfulness brings more.",
+      "desk": "verified",
+      "deskDate": "2026-12-26",
+      "places": [
+        {
+          "page": "birthday",
+          "section": "Reminder on your birth date",
+          "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+          "text": "Quran 14:7"
+        }
+      ],
+      "codeNotes": 0,
+      "files": [
+        "frontend/src/data/birthday.ts"
+      ]
+    },
+    {
       "id": "quran:14:35-41",
       "kind": "quran",
       "citation": "Quran 14:35–41",
@@ -658,6 +685,28 @@
       "codeNotes": 0,
       "files": [
         "frontend/src/utils/quranMeta.ts"
+      ]
+    },
+    {
+      "id": "quran:17:24",
+      "kind": "quran",
+      "citation": "Quran 17:24",
+      "url": "https://quran.com/17/24",
+      "grade": "Quran",
+      "purpose": "Birthday page: the duʿā for one’s parents.",
+      "desk": "verified",
+      "deskDate": "2026-12-26",
+      "places": [
+        {
+          "page": "birthday",
+          "section": "Reminder on your birth date",
+          "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+          "text": "Quran 17:24"
+        }
+      ],
+      "codeNotes": 0,
+      "files": [
+        "frontend/src/data/birthday.ts"
       ]
     },
     {
@@ -905,6 +954,51 @@
       ]
     },
     {
+      "id": "quran:46:15",
+      "kind": "quran",
+      "citation": "Quran 46:15",
+      "url": "https://quran.com/46/15",
+      "grade": "Quran",
+      "purpose": "Birthday page at forty: the duʿā for that age.",
+      "desk": "verified",
+      "deskDate": "2026-12-26",
+      "places": [
+        {
+          "page": "birthday",
+          "section": "Reminder on your birth date",
+          "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+          "text": "Quran 46:15"
+        }
+      ],
+      "codeNotes": 0,
+      "files": [
+        "frontend/src/data/birthday.ts",
+        "frontend/src/utils/birthday.ts"
+      ]
+    },
+    {
+      "id": "quran:46:16",
+      "kind": "quran",
+      "citation": "Quran 46:16",
+      "url": "https://quran.com/46/16",
+      "grade": "Quran",
+      "purpose": "Birthday page at forty: the good news in the next āyah.",
+      "desk": "verified",
+      "deskDate": "2026-12-26",
+      "places": [
+        {
+          "page": "birthday",
+          "section": "Reminder on your birth date",
+          "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+          "text": "Quran 46:16"
+        }
+      ],
+      "codeNotes": 0,
+      "files": [
+        "frontend/src/data/birthday.ts"
+      ]
+    },
+    {
       "id": "quran:50:39",
       "kind": "quran",
       "citation": "Quran 50:39",
@@ -945,6 +1039,28 @@
       "codeNotes": 0,
       "files": [
         "frontend/src/utils/postSalatQuran.ts"
+      ]
+    },
+    {
+      "id": "quran:59:18",
+      "kind": "quran",
+      "citation": "Quran 59:18",
+      "url": "https://quran.com/59/18",
+      "grade": "Quran",
+      "purpose": "Birthday page: look to what you have sent ahead.",
+      "desk": "verified",
+      "deskDate": "2026-12-26",
+      "places": [
+        {
+          "page": "birthday",
+          "section": "Reminder on your birth date",
+          "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+          "text": "Quran 59:18"
+        }
+      ],
+      "codeNotes": 0,
+      "files": [
+        "frontend/src/data/birthday.ts"
       ]
     },
     {
@@ -1110,7 +1226,7 @@
           "page": "sadaqah",
           "section": "Blessed days to give",
           "sectionBn": "দানের বরকতময় দিন",
-          "item": "Laylat al-Qadr: a night better than 1,000 months",
+          "item": "An odd night of the last ten: seek Laylat al-Qadr",
           "text": "Quran 97:3"
         }
       ],
@@ -1744,7 +1860,7 @@
           "page": "sadaqah",
           "section": "Blessed days to give",
           "sectionBn": "দানের বরকতময় দিন",
-          "item": "It's Ramadan: the most generous month",
+          "item": "It's Ramadan: a month of giving",
           "text": "Ṣaḥīḥ al-Bukhārī 6"
         }
       ],
@@ -2124,6 +2240,28 @@
         "frontend/src/locales/en/common.json"
       ],
       "apiCheck": "2026-12-02"
+    },
+    {
+      "id": "bukhari:660",
+      "kind": "hadith",
+      "citation": "Ṣaḥīḥ al-Bukhārī 660",
+      "url": "https://sunnah.com/bukhari:660",
+      "grade": "Ṣaḥīḥ",
+      "purpose": "Birthday page under forty: a young person who grew up in worship is among the seven in the shade.",
+      "desk": "verified",
+      "deskDate": "2026-12-26",
+      "places": [
+        {
+          "page": "birthday",
+          "section": "Reminder on your birth date",
+          "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+          "text": "Ṣaḥīḥ al-Bukhārī 660"
+        }
+      ],
+      "codeNotes": 0,
+      "files": [
+        "frontend/src/data/birthday.ts"
+      ]
     },
     {
       "id": "bukhari:879",
@@ -3233,6 +3371,13 @@
           "section": "Printable Ramadan sheet notes",
           "sectionBn": "প্রিন্টযোগ্য রমজান শিটের নোট",
           "text": "Bukhari 2017"
+        },
+        {
+          "page": "sadaqah",
+          "section": "Blessed days to give",
+          "sectionBn": "দানের বরকতময় দিন",
+          "item": "An odd night of the last ten: seek Laylat al-Qadr",
+          "text": "Ṣaḥīḥ al-Bukhārī 2017"
         }
       ],
       "codeNotes": 0,
@@ -3243,7 +3388,8 @@
         "frontend/src/locales/en/common.json",
         "frontend/src/seo/locales/ramadanSheet.ts",
         "frontend/src/utils/islamicCalendar.ts",
-        "frontend/src/utils/ramadan.ts"
+        "frontend/src/utils/ramadan.ts",
+        "frontend/src/utils/sadaqahVirtueDays.ts"
       ],
       "apiCheck": "2026-12-02"
     },
@@ -3270,6 +3416,28 @@
         "frontend/src/pages/RamadanAnalytics.tsx"
       ],
       "apiCheck": "2026-12-02"
+    },
+    {
+      "id": "bukhari:2044",
+      "kind": "hadith",
+      "citation": "Ṣaḥīḥ al-Bukhārī 2044",
+      "url": "https://sunnah.com/bukhari:2044",
+      "grade": "Ṣaḥīḥ",
+      "purpose": "Birthday page after forty: twenty days of iʿtikāf in the last year of his life ﷺ.",
+      "desk": "verified",
+      "deskDate": "2026-12-26",
+      "places": [
+        {
+          "page": "birthday",
+          "section": "Reminder on your birth date",
+          "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+          "text": "Ṣaḥīḥ al-Bukhārī 2044"
+        }
+      ],
+      "codeNotes": 0,
+      "files": [
+        "frontend/src/data/birthday.ts"
+      ]
     },
     {
       "id": "bukhari:2311",
@@ -3487,6 +3655,28 @@
       "apiCheck": "2026-12-02"
     },
     {
+      "id": "bukhari:3851",
+      "kind": "hadith",
+      "citation": "Ṣaḥīḥ al-Bukhārī 3851",
+      "url": "https://sunnah.com/bukhari:3851",
+      "grade": "Ṣaḥīḥ",
+      "purpose": "Birthday page after forty: the Prophet ﷺ was forty when revelation came.",
+      "desk": "verified",
+      "deskDate": "2026-12-26",
+      "places": [
+        {
+          "page": "birthday",
+          "section": "Reminder on your birth date",
+          "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+          "text": "Ṣaḥīḥ al-Bukhārī 3851"
+        }
+      ],
+      "codeNotes": 0,
+      "files": [
+        "frontend/src/data/birthday.ts"
+      ]
+    },
+    {
       "id": "bukhari:4205",
       "kind": "hadith",
       "citation": "Ṣaḥīḥ al-Bukhārī 4205",
@@ -3642,12 +3832,6 @@
           "text": "Ṣaḥīḥ al-Bukhārī 6306"
         },
         {
-          "page": "admin",
-          "section": "Zikr requests: example reference",
-          "sectionBn": "যিকিরের অনুরোধ: উদাহরণ রেফারেন্স",
-          "text": "Bukhari 6306"
-        },
-        {
           "page": "duas",
           "section": "Duʿā by situation",
           "sectionBn": "পরিস্থিতি অনুযায়ী দুআ",
@@ -3672,7 +3856,6 @@
       "codeNotes": 0,
       "files": [
         "frontend/src/components/cycle/rayhanahShared.ts",
-        "frontend/src/pages/AdminZikrRequests.tsx",
         "frontend/src/seo/content/adhkar.ts",
         "frontend/src/seo/content/duas.ts",
         "frontend/src/utils/zikrLibrary.ts"
@@ -3893,6 +4076,28 @@
         "backend/src/services/welcomeEmail.templates.ts"
       ],
       "apiCheck": "2026-12-02"
+    },
+    {
+      "id": "bukhari:6502",
+      "kind": "hadith",
+      "citation": "Ṣaḥīḥ al-Bukhārī 6502",
+      "url": "https://sunnah.com/bukhari:6502",
+      "grade": "Ṣaḥīḥ",
+      "purpose": "Birthday page under forty: obligatory deeds first, then extra deeds until Allah loves the servant.",
+      "desk": "verified",
+      "deskDate": "2026-12-26",
+      "places": [
+        {
+          "page": "birthday",
+          "section": "Reminder on your birth date",
+          "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+          "text": "Ṣaḥīḥ al-Bukhārī 6502"
+        }
+      ],
+      "codeNotes": 0,
+      "files": [
+        "frontend/src/data/birthday.ts"
+      ]
     },
     {
       "id": "bukhari:6682",
@@ -5484,6 +5689,30 @@
       "apiCheck": "2026-12-02"
     },
     {
+      "id": "muslim:1348",
+      "kind": "hadith",
+      "citation": "Ṣaḥīḥ Muslim 1348",
+      "url": "https://sunnah.com/muslim:1348",
+      "grade": "Ṣaḥīḥ",
+      "purpose": "On no day does Allah free more servants from the Fire than on the Day of ʿArafah.",
+      "desk": "verified",
+      "places": [
+        {
+          "page": "calendar",
+          "path": "/special-day/arafah",
+          "section": "References",
+          "sectionBn": "রেফারেন্স",
+          "item": "Day of Arafah",
+          "text": "Ṣaḥīḥ Muslim 1348"
+        }
+      ],
+      "codeNotes": 0,
+      "files": [
+        "frontend/src/locales/en/common.json",
+        "frontend/src/utils/islamicCalendar.ts"
+      ]
+    },
+    {
       "id": "muslim:1966",
       "kind": "hadith",
       "citation": "Ṣaḥīḥ Muslim 1966",
@@ -6238,14 +6467,14 @@
           "page": "sadaqah",
           "section": "Blessed days to give",
           "sectionBn": "দানের বরকতময় দিন",
-          "item": "Day of Arafah: the best day of the year",
+          "item": "The Day of Arafah: a blessed day to give",
           "text": "Jāmiʿ al-Tirmidhī 757"
         },
         {
           "page": "sadaqah",
           "section": "Blessed days to give",
           "sectionBn": "দানের বরকতময় দিন",
-          "item": "The first 10 days of Dhul Ḥijjah: give generously",
+          "item": "The first 10 days of Dhul Ḥijjah: a time to give",
           "text": "Jāmiʿ al-Tirmidhī 757"
         }
       ],
@@ -6328,6 +6557,28 @@
         "frontend/src/utils/quranMeta.ts"
       ],
       "apiCheck": "2026-12-02"
+    },
+    {
+      "id": "tirmidhi:2329",
+      "kind": "hadith",
+      "citation": "Jāmiʿ at-Tirmidhī 2329",
+      "url": "https://sunnah.com/tirmidhi:2329",
+      "grade": "Ṣaḥīḥ (al-Albānī); ḥasan (Zubair ʿAlī Zaʾī)",
+      "purpose": "Birthday page: the best of people live long and do good.",
+      "desk": "verified",
+      "deskDate": "2026-12-26",
+      "places": [
+        {
+          "page": "birthday",
+          "section": "Reminder on your birth date",
+          "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+          "text": "Jāmiʿ at-Tirmidhī 2329"
+        }
+      ],
+      "codeNotes": 0,
+      "files": [
+        "frontend/src/data/birthday.ts"
+      ]
     },
     {
       "id": "tirmidhi:2891",
@@ -6737,6 +6988,29 @@
         "frontend/src/utils/islamicCalendar.ts"
       ],
       "apiCheck": "2026-12-02"
+    },
+    {
+      "id": "tirmidhi:3747",
+      "kind": "hadith",
+      "citation": "Jāmiʿ at-Tirmidhī 3747",
+      "url": "https://sunnah.com/tirmidhi:3747",
+      "grade": "Ṣaḥīḥ (al-Albānī)",
+      "purpose": "Birthday page after forty: ʿUmar (RA) is among the ten promised Paradise.",
+      "desk": "verified",
+      "deskNote": "It covers the promise of Paradise only. That he led after forty is from his age at death, 63 (Muslim 2348), after about ten years of leading.",
+      "deskDate": "2026-12-26",
+      "places": [
+        {
+          "page": "birthday",
+          "section": "Reminder on your birth date",
+          "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+          "text": "Jāmiʿ at-Tirmidhī 3747"
+        }
+      ],
+      "codeNotes": 0,
+      "files": [
+        "frontend/src/data/birthday.ts"
+      ]
     },
     {
       "id": "scholar:ibn-al-mundhir-ijma",
@@ -7265,6 +7539,13 @@
           "section": "What's new (release notes)",
           "sectionBn": "নতুন কী (রিলিজ নোট)",
           "item": "Clearer Ramadan calendars",
+          "text": "Umm al-Qura calendar"
+        },
+        {
+          "page": "bayan",
+          "section": "What's new (release notes)",
+          "sectionBn": "নতুন কী (রিলিজ নোট)",
+          "item": "Move the Hijri date by up to two days",
           "text": "Umm al-Qura calendar"
         },
         {

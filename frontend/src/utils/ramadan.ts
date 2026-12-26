@@ -1,5 +1,5 @@
 // Ramadan window resolution — fully client-side via getHijriDate (umalqura +
-// the user's ±1 day moon-sighting adjustment), consistent with every other
+// the user's ±2 day moon-sighting adjustment), consistent with every other
 // hijri-dependent feature (CLAUDE.md convention).
 import { getHijriDate, type HijriDaySource } from './islamicCalendar.js';
 import { fastDate, ramadanWindow, ymdNoon, type RamadanWindow } from '@bustandeen/core';

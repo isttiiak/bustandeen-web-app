@@ -36,6 +36,7 @@ const PRIVATE_PREFIXES = [
   '/cycle',
   '/connect',
   '/sadaqah/donate',
+  '/sadaqah/history',
   '/sadaqah/thank-you',
   '/sadaqah/verify',
   '/admin',
@@ -43,8 +44,10 @@ const PRIVATE_PREFIXES = [
   '/musafir',
   '/naseeh',
   '/profile',
+  '/birthday',
   '/settings',
   '/friends',
+  '/unsubscribe',
 ];
 
 /** Dynamic app segments collapsed to their route pattern. */

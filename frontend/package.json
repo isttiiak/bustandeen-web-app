@@ -1,6 +1,6 @@
 {
   "name": "bustandeen-frontend",
-  "version": "5.208.2",
+  "version": "5.227.1",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -73,7 +73,7 @@
     "sharp": "^0.35.6",
     "tailwindcss": "^3.4.19",
     "typescript": "^7.0.2",
-    "vite": "^8.3.4",
+    "vite": "^8.3.8",
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.0.3",
     "workbox-cacheable-response": "^7.4.1",

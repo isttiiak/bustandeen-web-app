@@ -1,5 +1,7 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import api from '../lib/api.js';
+import { searchHeader } from '../utils/adminSearch.js';
+import { downloadBlob } from '../utils/pdfFile.js';
 import type {
   Donation,
   DonationStatsResponse,
@@ -25,15 +27,23 @@ interface AllDonationsResult {
   limit: number;
 }
 
-export function useAllDonations(status: DonationStatus | undefined, page: number, limit = 20) {
+/** One donation (`id`, a link from the audit log), or a list with a status and
+ *  what was typed to find it. */
+export function useAllDonations(
+  { status, search = '', id = '' }: { status?: DonationStatus; search?: string; id?: string },
+  page: number,
+  limit = 20
+) {
   return useQuery<AllDonationsResult>({
-    queryKey: ['admin', 'sadaqah', 'all', status ?? 'any', page, limit],
+    queryKey: ['admin', 'sadaqah', 'all', status ?? 'any', search, id, page, limit],
     queryFn: async () => {
       const res = await api.get<AllDonationsResult>('/api/admin/sadaqah/all', {
-        params: { status, page, limit },
+        params: { status, id: id || undefined, page, limit },
+        headers: searchHeader(search),
       });
       return res.data;
     },
+    placeholderData: keepPreviousData,
   });
 }
 
@@ -125,12 +135,7 @@ export function useDownloadReceipt() {
       const res = await api.get<Blob>(`/api/admin/sadaqah/${id}/receipt`, {
         responseType: 'blob',
       });
-      const url = URL.createObjectURL(res.data);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `Bustandeen-Sadaqah-Receipt-${id.slice(-6).toUpperCase()}.pdf`;
-      a.click();
-      URL.revokeObjectURL(url);
+      downloadBlob(res.data, `Bustandeen-Sadaqah-Receipt-${id.slice(-6).toUpperCase()}.pdf`);
     },
   });
 }
@@ -272,9 +277,9 @@ export function useDonorAnalytics(enabled = true) {
 export function useDonorEmailDraft() {
   return useMutation({
     mutationFn: async (email: string) => {
-      const res = await api.get<{ subject: string; body: string }>(
+      const res = await api.post<{ subject: string; body: string }>(
         '/api/admin/sadaqah/donor-email-draft',
-        { params: { email } }
+        { email }
       );
       return res.data;
     },

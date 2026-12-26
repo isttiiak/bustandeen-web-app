@@ -108,6 +108,7 @@ const AXE_ROUTES = [
   '/qibla',
   '/ramadan',
   '/profile',
+  '/birthday',
   '/about',
   '/privacy',
   '/delete-account',

@@ -148,12 +148,13 @@ export const updateNafl = async (
   next: NextFunction
 ): Promise<void> => {
   try {
-    const { completed, types, rakat, date, completedAt } = req.body as {
+    const { completed, types, rakat, date, completedAt, day } = req.body as {
       completed: boolean;
       types: NaflType[];
       rakat: number;
       date?: string;
       completedAt?: string;
+      day?: string;
     };
     const log = await salatService.updateNafl(
       req.user.uid,
@@ -161,9 +162,41 @@ export const updateNafl = async (
       types,
       rakat,
       date,
-      completedAt
+      completedAt,
+      day
     );
     res.json({ ok: true, log });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const setNaflDay = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const b = req.body as salatService.NaflDayInput;
+    const day = String(b.day);
+    const uid = req.user.uid;
+    await salatService.setNaflDay(uid, { ...b, day, date: String(b.date) });
+    const days = await salatService.getNaflDays(uid, day, day);
+    res.json({ ok: true, day, nafl: days[0] ?? null });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const getNaflDays = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const { from, to } = req.query;
+    const days = await salatService.getNaflDays(req.user.uid, String(from), String(to));
+    res.json({ ok: true, days });
   } catch (err) {
     next(err);
   }

@@ -3,6 +3,7 @@ import { CHROME, type SeoLang } from '../locales/chrome.js';
 import Layout from '../components/Layout.js';
 import JsonLd, { breadcrumbJsonLd } from '../components/JsonLd.js';
 import { toHijri, hijriToGregorian, type HijriDate } from '../utils/calc.js';
+import { clampOffset } from '../../utils/hijriOffset.js';
 
 const LOCALE_BY_LANG: Record<SeoLang, string> = { en: 'en-US', bn: 'bn-BD', ar: 'ar-SA' };
 const HIJRI_MONTHS: Record<SeoLang, string[]> = {
@@ -56,15 +57,14 @@ const HIJRI_MONTHS: Record<SeoLang, string[]> = {
 // wrapped in try/catch: during SSR (react-dom/server, no `localStorage`) this
 // throws and falls back to 0, same pattern used throughout the codebase.
 const HIJRI_ADJUSTMENT_KEY = 'bustandeen_hijri_offset';
-function readStoredAdjustment(): -1 | 0 | 1 {
+function readStoredAdjustment(): number {
   try {
-    const raw = parseInt(localStorage.getItem(HIJRI_ADJUSTMENT_KEY) ?? '0', 10);
-    return raw === -1 || raw === 1 ? raw : 0;
+    return clampOffset(parseInt(localStorage.getItem(HIJRI_ADJUSTMENT_KEY) ?? '0', 10));
   } catch {
     return 0;
   }
 }
-function writeStoredAdjustment(value: -1 | 0 | 1): void {
+function writeStoredAdjustment(value: number): void {
   try {
     localStorage.setItem(HIJRI_ADJUSTMENT_KEY, String(value));
   } catch {
@@ -90,13 +90,13 @@ export default function HijriConverterPage({ lang, buildDate }: Props) {
   const locale = LOCALE_BY_LANG[lang];
   const todayHijri = toHijri(buildDate);
 
-  const [adjustment, setAdjustment] = useState<-1 | 0 | 1>(() => readStoredAdjustment());
+  const [adjustment, setAdjustment] = useState(readStoredAdjustment);
   const [gregorianInput, setGregorianInput] = useState(() => todayIsoDate());
   const [hijriDay, setHijriDay] = useState(todayHijri.day);
   const [hijriMonth, setHijriMonth] = useState(todayHijri.month);
   const [hijriYear, setHijriYear] = useState(todayHijri.year);
 
-  const applyAdjustment = (value: -1 | 0 | 1) => {
+  const applyAdjustment = (value: number) => {
     setAdjustment(value);
     writeStoredAdjustment(value);
   };
@@ -124,20 +124,20 @@ export default function HijriConverterPage({ lang, buildDate }: Props) {
       <h1 className="text-2xl sm:text-3xl font-black text-[#f1f5f9]">{t.hijri.title}</h1>
       <p className="text-[#94a3b8] mt-2">{t.hijri.subtitle}</p>
 
-      {/* Region / moon-sighting adjustment — same ±1 day convention as the
+      {/* Region / moon-sighting adjustment — same choices (up to ±2 days) as the
           in-app Settings page, since Hijri month start can genuinely differ
           by a day between regions depending on local moon-sighting. */}
       <div className="mt-6 rounded-2xl border border-[#1e2d42] bg-[#0d1520] p-4">
         <p className="text-xs uppercase tracking-widest text-[#94a3b8] mb-2">
           {t.hijri.adjustmentLabel}
         </p>
-        <div className="flex gap-2">
-          {([-1, 0, 1] as const).map((v) => (
+        <div className="grid grid-cols-4 gap-2">
+          {[0, -2, -1, 1, 2].map((v) => (
             <button
               key={v}
               type="button"
               onClick={() => applyAdjustment(v)}
-              className={`flex-1 rounded-lg px-3 py-2 text-sm font-bold ${
+              className={`${v === 0 ? 'col-span-4' : ''} rounded-lg px-3 py-2 text-sm font-bold ${
                 adjustment === v
                   ? 'bg-[#10b981] text-[#080c12]'
                   : 'bg-[#141e2e] border border-[#1e2d42] text-[#94a3b8]'

@@ -8,7 +8,7 @@ import {
   XMarkIcon,
 } from '@heroicons/react/24/outline';
 import Seo from '../components/Seo.js';
-import { AdminHero } from '../components/admin/adminParts.js';
+import { AdminTitle, BTN_SMALL } from '../components/admin/adminParts.js';
 import {
   useOpsHealth,
   useRateLimitHits,
@@ -21,6 +21,8 @@ import {
   type SenderDiagnostics,
   type StorageUsage,
 } from '../hooks/useAdminOps.js';
+import { opsProblems } from '../utils/opsProblems.js';
+import { QueryState } from '../components/admin/QueryState.js';
 
 function StatusPill({ ok, label }: { ok: boolean; label: string }) {
   return (
@@ -296,6 +298,8 @@ function CspSection({ report }: { report: CspViolationReport }) {
 const CRON_LABELS: Record<string, string> = {
   rebuild: 'Monthly rebuild (1st, 06:30 BD)',
   'email-check': 'Email login check (daily, 07:00 BD)',
+  'admin-morning': 'Emails to the admins (daily, 08:00 BD)',
+  'update-emails': 'Unfinished update emails (daily, 10:00 BD)',
 };
 
 function CronSection({ runs }: { runs: CronRunSummary[] }) {
@@ -341,13 +345,81 @@ function CronSection({ runs }: { runs: CronRunSummary[] }) {
   );
 }
 
+/** One answer at the top, how old it is, and a way to look again. */
+function Overall({
+  checks,
+  problems,
+}: {
+  checks: {
+    isPending: boolean;
+    isError: boolean;
+    isFetching: boolean;
+    dataUpdatedAt: number;
+    refetch: () => Promise<unknown>;
+  }[];
+  problems: string[];
+}) {
+  const failed = checks.filter((c) => c.isError).length;
+  // A check that did not come through is no good news.
+  const all = failed
+    ? [`${failed} of ${checks.length} checks could not be loaded.`, ...problems]
+    : problems;
+  const loading = checks.some((c) => c.isPending);
+  const oldest = Math.min(...checks.map((c) => c.dataUpdatedAt));
+  const busy = checks.some((c) => c.isFetching);
+  const bad = all.length > 0;
+  return (
+    <section
+      aria-label="Overall status"
+      className={`rounded-card border p-4 shadow-elev-2 flex flex-wrap items-start justify-between gap-3 ${
+        bad ? 'border-red-400/40 bg-red-400/5' : 'border-brand-border bg-brand-deep'
+      }`}
+    >
+      <div role="status" className="min-w-0 space-y-1">
+        <p className={`font-bold ${bad ? 'text-red-400' : 'text-white'}`}>
+          {bad ? 'Needs a look' : loading ? 'Checking…' : 'Everything works'}
+        </p>
+        {bad && (
+          <ul className="list-disc pl-5 text-sm text-white/80">
+            {all.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+      <div className="flex items-center gap-3">
+        <p className="text-xs text-white/70">
+          {oldest > 0 && `Checked at ${new Date(oldest).toLocaleTimeString()}. `}
+          Looks again every minute.
+        </p>
+        <button
+          type="button"
+          onClick={() => checks.forEach((c) => void c.refetch())}
+          disabled={busy}
+          className={BTN_SMALL}
+        >
+          Refresh
+        </button>
+      </div>
+    </section>
+  );
+}
+
 export default function AdminOpsHealth() {
   const { t } = useTranslation();
-  const { data: health, isLoading } = useOpsHealth();
-  const { data: hits } = useRateLimitHits();
-  const { data: storage } = useStorageUsage();
-  const { data: csp } = useCspViolations();
-  const { data: appErrors } = useClientErrors();
+  // Each part loads and fails on its own: this page is opened when something
+  // is already wrong, so one failing check must not hide the others.
+  const healthQuery = useOpsHealth();
+  const hitsQuery = useRateLimitHits();
+  const storageQuery = useStorageUsage();
+  const cspQuery = useCspViolations();
+  const errorsQuery = useClientErrors();
+  const health = healthQuery.data;
+  const hits = hitsQuery.data;
+  const storage = storageQuery.data;
+  const csp = cspQuery.data;
+  const appErrors = errorsQuery.data;
+  const checks = [healthQuery, hitsQuery, storageQuery, cspQuery, errorsQuery];
 
   // Defensive against a stale cached frontend bundle briefly calling into an
   // API response shape it wasn't built against (this page's response shape
@@ -365,10 +437,16 @@ export default function AdminOpsHealth() {
         path="/admin/ops-health"
         index={false}
       />
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
-        <AdminHero icon={HeartIcon} title={t('adminOpsHealth.title', 'System & ops health')} />
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+        <AdminTitle
+          icon={HeartIcon}
+          title={t('adminOpsHealth.title', 'Ops health')}
+          subtitle={t('adminOpsHealth.subtitle', 'Email, database and sign-in status.')}
+        />
 
-        {isLoading && <p className="text-white/70 text-sm">{t('common.loading', 'Loading…')}</p>}
+        <Overall checks={checks} problems={opsProblems({ health, storage, errors: appErrors })} />
+
+        <QueryState query={healthQuery} what="the system status and email senders" />
 
         {health && (
           <>
@@ -435,79 +513,84 @@ export default function AdminOpsHealth() {
             </div>
 
             {health.cronRuns && <CronSection runs={health.cronRuns} />}
-
-            {storage?.collections && <StorageSection storage={storage} />}
-
-            {appErrors?.daily && <ClientErrorSection report={appErrors} />}
-            {csp?.daily && <CspSection report={csp} />}
-
-            <div className="grid lg:grid-cols-2 gap-6">
-              <section className="space-y-2">
-                <h2 className="font-bold text-sm uppercase tracking-widest text-white/80">
-                  {t('adminOpsHealth.emailFailures', 'Recent email send failures')}
-                </h2>
-                <div className={`${CARD} p-4`}>
-                  {recentEmailFailures.length === 0 && (
-                    <p className="text-white/70 text-sm">
-                      {t('adminOpsHealth.noFailures', 'No failures recorded.')}
-                    </p>
-                  )}
-                  <div className="space-y-2">
-                    {recentEmailFailures.map((f, i) => (
-                      <div
-                        key={i}
-                        className="border-b border-brand-border/60 pb-2 last:border-0 last:pb-0"
-                      >
-                        <p className="text-white/70 text-xs">
-                          <span className="font-bold">{f.sender}</span> to {f.to} · {f.subject}
-                        </p>
-                        <p className="text-red-400 text-xs font-mono mt-0.5">{f.error}</p>
-                        <p className="text-white/70 text-[10px] mt-0.5">
-                          {new Date(f.createdAt).toLocaleString()}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </section>
-
-              <section className="space-y-2">
-                <h2 className="font-bold text-sm uppercase tracking-widest text-white/80">
-                  {t('adminOpsHealth.rateLimits', 'Rate-limit hits (last 24h)')}
-                </h2>
-                <div className={`${CARD} p-4`}>
-                  {(!hits || hits.length === 0) && (
-                    <p className="text-white/70 text-sm">
-                      {t(
-                        'adminOpsHealth.noRateLimitHits',
-                        'Nothing throttled in the last 24 hours.'
-                      )}
-                    </p>
-                  )}
-                  <div className="space-y-2">
-                    {hits?.map((h, i) => (
-                      <div
-                        key={i}
-                        className="flex items-center justify-between gap-3 border-b border-brand-border/60 pb-2 last:border-0 last:pb-0"
-                      >
-                        <div className="min-w-0">
-                          <p className="text-white/70 text-xs font-bold">{h.limiterName}</p>
-                          <p className="text-white/70 text-[11px] font-mono truncate">{h.path}</p>
-                        </div>
-                        <div className="text-right shrink-0">
-                          <p className="text-brand-gold text-sm font-bold">{h.count}</p>
-                          <p className="text-white/70 text-[10px]">
-                            {new Date(h.lastHit).toLocaleTimeString()}
-                          </p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </section>
-            </div>
           </>
         )}
+
+        <QueryState query={storageQuery} what="the database storage" />
+        {storage?.collections && <StorageSection storage={storage} />}
+
+        <QueryState query={errorsQuery} what="the app errors" />
+        {appErrors?.daily && <ClientErrorSection report={appErrors} />}
+        <QueryState query={cspQuery} what="the CSP reports" />
+        {csp?.daily && <CspSection report={csp} />}
+
+        <div className="grid lg:grid-cols-2 gap-6">
+          {health && (
+            <section className="space-y-2">
+              <h2 className="font-bold text-sm uppercase tracking-widest text-white/80">
+                {t('adminOpsHealth.emailFailures', 'Recent email send failures')}
+              </h2>
+              <div className={`${CARD} p-4`}>
+                {recentEmailFailures.length === 0 && (
+                  <p className="text-white/70 text-sm">
+                    {t('adminOpsHealth.noFailures', 'No failures recorded.')}
+                  </p>
+                )}
+                <div className="space-y-2">
+                  {recentEmailFailures.map((f, i) => (
+                    <div
+                      key={i}
+                      className="border-b border-brand-border/60 pb-2 last:border-0 last:pb-0"
+                    >
+                      <p className="text-white/70 text-xs">
+                        <span className="font-bold">{f.sender}</span> to {f.to} · {f.subject}
+                      </p>
+                      <p className="text-red-400 text-xs font-mono mt-0.5">{f.error}</p>
+                      <p className="text-white/70 text-[10px] mt-0.5">
+                        {new Date(f.createdAt).toLocaleString()}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
+          <section className="space-y-2">
+            <h2 className="font-bold text-sm uppercase tracking-widest text-white/80">
+              {t('adminOpsHealth.rateLimits', 'Rate-limit hits (last 24h)')}
+            </h2>
+            <div className={`${CARD} p-4`}>
+              <QueryState
+                query={hitsQuery}
+                what="the rate-limit hits"
+                empty={
+                  hits?.length === 0 &&
+                  t('adminOpsHealth.noRateLimitHits', 'Nothing throttled in the last 24 hours.')
+                }
+              />
+              <div className="space-y-2">
+                {hits?.map((h, i) => (
+                  <div
+                    key={i}
+                    className="flex items-center justify-between gap-3 border-b border-brand-border/60 pb-2 last:border-0 last:pb-0"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-white/70 text-xs font-bold">{h.limiterName}</p>
+                      <p className="text-white/70 text-[11px] font-mono truncate">{h.path}</p>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <p className="text-brand-gold text-sm font-bold">{h.count}</p>
+                      <p className="text-white/70 text-[10px]">
+                        {new Date(h.lastHit).toLocaleTimeString()}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        </div>
       </div>
     </AnimatedBackground>
   );

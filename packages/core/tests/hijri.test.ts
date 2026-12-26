@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  clampOffset,
   resolveHijriDay,
   resolveHijriToday,
   ummAlQura,
@@ -84,7 +85,7 @@ describe('the Hijri date, as recorded on the website', () => {
   });
 
   it('gives every recorded day in every case', () => {
-    expect(fixture.resolve).toHaveLength(16);
+    expect(fixture.resolve).toHaveLength(18);
     for (const c of fixture.resolve) {
       expect(c.days).toHaveLength(181);
       for (const [day, ...recorded] of c.days) {
@@ -122,6 +123,29 @@ describe('the Hijri date, as recorded on the website', () => {
     expect([...days]).toEqual(['2027-02-07', '2027-02-08', '2027-02-09', '2027-02-10']);
     const first = late.rows.find((r) => r[4] === 1 && r[3] === 9);
     expect(first && new Date(first[0]).toISOString()).toBe('2027-02-08T12:00:00.000Z');
+  });
+});
+
+describe("the person's own offset (core 0.13.0: up to two days)", () => {
+  const own = (day: string, userOffset: number) =>
+    resolveHijriDay({ manual: true, userOffset, country: 'BD', records: [], day });
+
+  it('keeps -2 to +2 and reads anything else as no shift', () => {
+    expect([-2, -1, 0, 1, 2].map(clampOffset)).toEqual([-2, -1, 0, 1, 2]);
+    for (const n of [-3, 3, 1.5, -0.5, NaN, Infinity]) expect(clampOffset(n), String(n)).toBe(0);
+  });
+
+  it('moves 1 Ramadan and Eid 1448 by two days either way, and is certain', () => {
+    // Umm al-Qura: 1 Ramadan = 8 Feb 2027, 1 Shawwal = 9 Mar 2027 (a Ramadan of 29 days)
+    const first = { year: 1448, month: 9, day: 1 };
+    const eid = { year: 1448, month: 10, day: 1 };
+    expect(own('2027-02-10', -2)).toMatchObject({ hijri: first, offset: -2, certain: true });
+    expect(own('2027-02-06', 2)).toMatchObject({ hijri: first, offset: 2, certain: true });
+    expect(own('2027-03-11', -2).hijri).toEqual(eid);
+    expect(own('2027-03-07', 2).hijri).toEqual(eid);
+    // The day before each: 30 Sha'ban (a month of 30) and 29 Ramadan (a month of 29)
+    expect(own('2027-02-09', -2).hijri).toEqual({ year: 1448, month: 8, day: 30 });
+    expect(own('2027-03-10', -2).hijri).toEqual({ year: 1448, month: 9, day: 29 });
   });
 });
 

@@ -13,7 +13,13 @@
 //     on the website's Fasting page (VOLUNTARY_META).
 // Ramaḍān itself is logged by the Ramadan tracker, so its days are `ramadan`, never ordinary.
 
-import { addDays, daysBetween, type HijriYmd } from './hijriOffset.js';
+import {
+  addDays,
+  daysBetween,
+  resolveHijriDay,
+  type HijriInputs,
+  type HijriYmd,
+} from './hijriOffset.js';
 
 export type HaramFastId = 'eid_fitr' | 'eid_adha' | 'tashriq';
 export type RecommendedFastId =
@@ -44,6 +50,29 @@ export function haramFast(hijri: { month: number; day: number }): HaramFastId | 
   if (month === 12 && day === 10) return 'eid_adha';
   if (month === 12 && day >= 11 && day <= 13) return 'tashriq';
   return null;
+}
+
+/**
+ * The ḥarām days (YYYY-MM-DD) that the country's own announcements fix, oldest first: 1 Shawwāl of an announced
+ * Shawwāl, 10 to 13 Dhul Ḥijjah of an announced Dhul Ḥijjah. A fast logged on one before the announcement does not
+ * count. Empty for the person's own offset: it is set for now and says nothing about a past year's Eid.
+ */
+export function announcedHaramDays(inputs: HijriInputs): string[] {
+  if (inputs.manual) return [];
+  return inputs.records
+    .filter((r) => r.country === inputs.country)
+    .flatMap((r) =>
+      r.hijriMonth === 10
+        ? [r.startDate]
+        : r.hijriMonth === 12
+          ? [9, 10, 11, 12].map((n) => addDays(r.startDate, n))
+          : []
+    )
+    .filter((day) => {
+      const h = resolveHijriDay({ ...inputs, day });
+      return h.certain && haramFast(h.hijri) !== null;
+    })
+    .sort();
 }
 
 /**

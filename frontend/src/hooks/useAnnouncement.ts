@@ -1,25 +1,18 @@
 import { useQuery } from '@tanstack/react-query';
 import api from '../lib/api.js';
+import type { Banner } from '../utils/banners.js';
 
-export interface ActiveAnnouncement {
-  id: string;
-  title: string;
-  body: string;
+export async function fetchBanners(): Promise<Banner[]> {
+  const res = await api.get<{ announcements?: Banner[] }>('/api/announcements/active');
+  // React Query rejects undefined; a missing field means no banner.
+  return res.data.announcements ?? [];
 }
 
-export async function fetchActiveAnnouncement(): Promise<ActiveAnnouncement | null> {
-  const res = await api.get<{ announcement?: ActiveAnnouncement | null }>(
-    '/api/announcements/active'
-  );
-  // React Query rejects undefined; a missing field means no announcement.
-  return res.data.announcement ?? null;
-}
-
-/** Public — no auth needed, safe for guests. */
-export function useActiveAnnouncement() {
-  return useQuery<ActiveAnnouncement | null>({
-    queryKey: ['announcement', 'active'],
-    queryFn: fetchActiveAnnouncement,
+/** Public, no auth needed: every live banner, whoever it is for. */
+export function useBanners() {
+  return useQuery<Banner[]>({
+    queryKey: ['announcement', 'live'],
+    queryFn: fetchBanners,
     staleTime: 5 * 60_000,
   });
 }

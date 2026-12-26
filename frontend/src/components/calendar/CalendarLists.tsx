@@ -14,6 +14,7 @@ import {
   gregShort,
   hijriLabel,
   hijriMonthName,
+  inAnnouncedMonth,
   num,
   type Lang,
 } from './calendarText.js';
@@ -92,10 +93,10 @@ export function DayDetails({
       ? t('calendar.srcManual')
       : day.hijriSource === 'none'
         ? t('calendar.srcNone')
-        : day.record &&
-            day.record.hijriYear === day.hijri.year &&
-            day.record.hijriMonth === day.hijri.month
-          ? t('calendar.srcRecord', { month, date: gregShort(day.record.startDate), country })
+        : day.record && inAnnouncedMonth(day)
+          ? day.certain
+            ? t('calendar.srcRecord', { month, date: gregShort(day.record.startDate), country })
+            : t('calendar.srcThirtieth', { month })
           : t('calendar.srcForecast', { month, country });
 
   return (

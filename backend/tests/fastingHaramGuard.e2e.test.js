@@ -108,4 +108,70 @@ describe('Fasting: ḥarām days', () => {
     expect(res.status).toBe(400);
     expect(res.body.code).toBeUndefined();
   });
+
+  // Eid announced after the fast was logged (owner, 2026-12-24): the fast stays, and counts towards nothing.
+  describe('a fast logged before its day was announced as Eid', () => {
+    const EID = '2027-03-11'; // a Thursday
+    const other = fakeJwt({ uid: 'h2', email: 'h2@test.dev', name: 'H2' });
+    const as = (r) => r.set('Authorization', `Bearer ${other}`);
+    const log = (body) => as(request(app).put('/api/fasting/log')).send(body);
+    const summary = async (query) =>
+      (await as(request(app).get(`/api/fasting/summary?today=2027-03-16&${query}`))).body;
+    const statusOn = async (date) =>
+      (await as(request(app).get(`/api/fasting?date=${date}`))).body.log?.status;
+
+    test('an intention there is not completed; one on the day before is', async () => {
+      await log({ date: '2027-03-10', category: 'qada', status: 'intended' });
+      await log({ date: EID, category: 'qada', status: 'intended' });
+      const s = await summary(`haram=${EID}`);
+      expect(s.qadaCompleted).toBe(1);
+      expect(await statusOn('2027-03-10')).toBe('completed');
+      expect(await statusOn(EID)).toBe('intended');
+    });
+
+    test('a completed one counts in no total, make-up or vow, and is not removed', async () => {
+      await log({ date: EID, category: 'qada', status: 'completed' });
+      const before = await summary('');
+      expect([before.qadaCompleted, before.stats.total, before.stats.thisMonth]).toEqual([2, 2, 2]);
+      const s = await summary(`haram=${EID},2027-05-18`);
+      expect([s.qadaCompleted, s.stats.total, s.stats.thisMonth, s.stats.last30]).toEqual([
+        1, 1, 1, 1,
+      ]);
+      expect(s.recentLogs.map((l) => l.date)).toContain(EID);
+      expect(await statusOn(EID)).toBe('completed');
+
+      const vow = await as(request(app).post('/api/fasting/vows')).send({
+        title: 'v',
+        targetDays: 3,
+      });
+      const vowId = vow.body.profile.vows[0]._id;
+      await log({ date: EID, category: 'nadhr', vowId, status: 'completed' });
+      expect((await summary('')).profile.vows[0].completed).toBe(1);
+      expect((await summary(`haram=${EID}`)).profile.vows[0].completed).toBe(0);
+    });
+
+    test('the Monday and Thursday streak steps over it', async () => {
+      for (const date of ['2027-03-08', EID, '2027-03-15']) {
+        await log({ date, category: 'voluntary', voluntaryKind: 'mon_thu', status: 'completed' });
+      }
+      expect((await summary('')).stats.monThuStreak).toBe(3);
+      const { stats } = await summary(`haram=${EID}`);
+      expect([stats.monThuStreak, stats.bestMonThuStreak, stats.voluntaryTotal]).toEqual([2, 2, 2]);
+    });
+
+    test('a kaffarah run treats a logged Eid as it always treated one with nothing logged', async () => {
+      for (const date of ['2027-03-12', EID, '2027-03-13', '2027-03-14', '2027-03-15']) {
+        await log({ date, category: 'kaffarah', status: 'completed' });
+      }
+      const logged = (await summary(`haram=${EID}`)).kaffarah;
+      await as(request(app).delete(`/api/fasting/log?date=${EID}`));
+      expect((await summary('')).kaffarah).toEqual(logged);
+      expect(logged).toEqual({ completed: 4, currentRun: 4, runStale: false });
+    });
+
+    test('a malformed list is refused', async () => {
+      const res = await as(request(app).get('/api/fasting/summary?haram=eid'));
+      expect(res.status).toBe(400);
+    });
+  });
 });

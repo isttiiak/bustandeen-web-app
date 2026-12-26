@@ -1,141 +1,54 @@
 import { useEffect, useMemo, useState } from 'react';
-import ConfirmDialog from './ConfirmDialog.js';
+import { askAdmin } from '../store/useAdminConfirmStore.js';
+import { useAdminStore } from '../store/useAdminStore.js';
+import { useAdminDraft } from '../store/useAdminDraftStore.js';
 import {
   useUpdateEmailAudience,
   useUpdateEmailCampaigns,
-  useUpdateEmailCampaign,
   useSendUpdateEmail,
-  useRetryFailedUpdateEmail,
   type NotSetMode,
   type UpdateAudience,
-  type UpdateEmailCampaignSummary,
 } from '../hooks/useAdminUpdateEmails.js';
-import { ADMIN_INPUT_SM, BTN_SMALL } from './admin/adminParts.js';
+import { recipientsText, updateTextKey } from '../utils/updateAudience.js';
+import { ADMIN_INPUT_SM } from './admin/adminParts.js';
+import { EmailPreview } from './admin/EmailPreview.js';
+import { UpdateRecipients } from './admin/UpdateRecipients.js';
+import UpdateEmailRow, { errorText } from './admin/UpdateEmailRow.js';
 import { BTN_PRIMARY, CARD } from './bustanStyles.js';
+import { QueryState } from './admin/QueryState.js';
 
-const AUDIENCE_LABEL: Record<UpdateAudience, string> = {
-  brother: 'Brothers',
-  sister: 'Sisters',
-  all: 'All (brothers + sisters)',
-  custom: 'Custom recipients',
-};
-
-const NOT_SET_LABEL: Record<NotSetMode, string> = {
-  include: 'included',
-  skip: 'skipped',
-  selected: 'picked by hand',
-};
-
-function CampaignRow({ c }: { c: UpdateEmailCampaignSummary }) {
-  const [open, setOpen] = useState(false);
-  const detail = useUpdateEmailCampaign(open ? c._id : null);
-  const [progress, setProgress] = useState<UpdateEmailCampaignSummary | null>(null);
-  const retry = useRetryFailedUpdateEmail(setProgress);
-  const shown = progress ?? c;
-
-  return (
-    <div className="border-b border-brand-border/60 pb-3 last:border-0 last:pb-0">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="text-white font-bold text-sm">{c.subject}</p>
-          <p className="text-white/70 text-xs">
-            {AUDIENCE_LABEL[c.audience]}
-            {c.notSetMode ? `, not-set accounts ${NOT_SET_LABEL[c.notSetMode]}` : ''}
-          </p>
-          <p className="text-white/70 text-[10px] mt-0.5">
-            {new Date(c.createdAt).toLocaleString()} by {c.createdBy}
-          </p>
-        </div>
-        <div className="text-right shrink-0">
-          <p className="text-xs font-bold text-brand-emerald">
-            {shown.sent}/{shown.total} sent
-          </p>
-          {shown.failed > 0 && <p className="text-[11px] text-red-300">{shown.failed} failed</p>}
-        </div>
-      </div>
-      <div className="flex gap-2 mt-2">
-        <button onClick={() => setOpen((v) => !v)} className={BTN_SMALL}>
-          {open ? 'Hide recipients' : 'See recipients'}
-        </button>
-        {shown.failed > 0 && (
-          <button
-            onClick={() => retry.mutate(c._id)}
-            disabled={retry.isPending}
-            className={BTN_SMALL}
-          >
-            {retry.isPending ? 'Retrying…' : 'Retry failed'}
-          </button>
-        )}
-      </div>
-      {retry.isError && (
-        <p role="alert" className="mt-1 text-[11px] text-red-300">
-          {(retry.error as { response?: { data?: { error?: string } } }).response?.data?.error ??
-            'Retry did not start. Try again in a minute.'}
-        </p>
-      )}
-      {open && (
-        <div className="mt-2 rounded-control bg-shade/20 p-3 space-y-2">
-          {detail.isLoading && <p className="text-white/70 text-xs">Loading…</p>}
-          {detail.data && (
-            <>
-              <pre className="whitespace-pre-wrap text-white/70 text-[11px] leading-relaxed font-sans max-h-40 overflow-y-auto">
-                {detail.data.body}
-              </pre>
-              <ul className="max-h-56 overflow-y-auto divide-y divide-white/5">
-                {detail.data.recipients.map((r) => (
-                  <li key={r.uid} className="flex items-center justify-between gap-2 py-1 text-xs">
-                    <span className="text-white/70 truncate">
-                      {r.name || '(no name)'} <span className="text-white/70">{r.email}</span>
-                    </span>
-                    <span
-                      className={
-                        r.status === 'sent'
-                          ? 'text-brand-emerald'
-                          : r.status === 'failed'
-                            ? 'text-red-300'
-                            : 'text-white/70'
-                      }
-                    >
-                      {r.status}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-        </div>
-      )}
-    </div>
-  );
-}
+const NOT_TESTED: string[] = [];
+/** Every message starts from the greeting and the closing lines. */
+const blank = (trailer: string) => `Assalamu alaikum, Bustandeen family,\n\n\n\n${trailer}`;
 
 export default function AdminUpdateEmails() {
-  const { data: audience, isLoading: audienceLoading } = useUpdateEmailAudience();
-  const { data: campaigns } = useUpdateEmailCampaigns();
+  const isServant = useAdminStore((s) => s.role) === 'servant';
+  const audienceQuery = useUpdateEmailAudience();
+  const audience = audienceQuery.data;
+  const campaignsQuery = useUpdateEmailCampaigns();
+  const campaigns = campaignsQuery.data;
 
   // Either a group (brothers / sisters / all) or a custom list of addresses.
-  const [mode, setMode] = useState<'group' | 'custom'>('group');
-  const [aud, setAud] = useState<Exclude<UpdateAudience, 'custom'>>('all');
+  const [mode, setMode] = useAdminDraft<'group' | 'custom'>('update-mode', 'group');
+  // Never chosen beforehand, and not kept with the text: a test must not go to
+  // everyone because the page was opened again.
+  const [aud, setAud] = useState<Exclude<UpdateAudience, 'custom'> | null>(null);
+  // The texts that went out as a test since the panel was opened.
+  const [tested, setTested] = useAdminDraft('update-tested', NOT_TESTED);
+  const addTested = () => setTested((list) => [...list, updateTextKey(subject, body)]);
   const [notSetMode, setNotSetMode] = useState<NotSetMode>('skip');
   const [selected, setSelected] = useState<Set<string>>(new Set());
-  const [customText, setCustomText] = useState('');
-  const [subject, setSubject] = useState('');
-  const [body, setBody] = useState('');
-  const [confirmOpen, setConfirmOpen] = useState(false);
-  const [progress, setProgress] = useState<UpdateEmailCampaignSummary | null>(null);
+  const [customText, setCustomText] = useAdminDraft('update-to', '');
+  const [subject, setSubject] = useAdminDraft('update-subject', '');
+  const [body, setBody] = useAdminDraft('update-body', '');
   const [error, setError] = useState('');
-  const send = useSendUpdateEmail(setProgress);
+  const send = useSendUpdateEmail();
 
   const trailer = audience?.trailer ?? '';
 
   // Start every message from the standard greeting and closing lines.
   useEffect(() => {
-    if (trailer && !body)
-      setBody(`Assalamu alaikum, Bustandeen family,
-
-
-
-${trailer}`);
+    if (trailer && !body) setBody(blank(trailer));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only seed the empty form once the trailer has loaded
   }, [trailer]);
 
@@ -151,7 +64,7 @@ ${trailer}`);
 
   const recipientCount = useMemo(() => {
     if (mode === 'custom') return validEmails.length;
-    if (!audience) return 0;
+    if (!audience || !aud) return 0;
     const base =
       aud === 'brother'
         ? audience.brothers
@@ -163,25 +76,59 @@ ${trailer}`);
     return base + extra;
   }, [mode, validEmails, audience, aud, notSetMode, selected]);
 
-  const toggle = (uid: string) =>
-    setSelected((prev) => {
-      const next = new Set(prev);
-      if (next.has(uid)) next.delete(uid);
-      else next.add(uid);
-      return next;
-    });
+  // What is really sent: the server adds the closing lines when they are missing.
+  const typed = body.trim();
+  const tagline = trailer.split('\n').pop() ?? '';
+  const length = typed.length + (tagline && !typed.endsWith(tagline) ? trailer.length + 2 : 0);
+  const over = audience ? length - audience.maxLength : 0;
 
   const canSend =
+    !!audience &&
+    over <= 0 &&
     !!subject.trim() &&
     !!body.trim() &&
     recipientCount > 0 &&
     !(mode === 'custom' && invalidEmails.length > 0) &&
     !send.isPending;
 
+  const askToSend = async () => {
+    const people =
+      mode === 'custom' || !aud
+        ? recipientsText({ mode: 'custom', total: recipientCount })
+        : recipientsText({
+            mode: 'group',
+            group: aud,
+            notSetMode,
+            notSet: notSetMode === 'include' ? (audience?.notSet ?? 0) : selected.size,
+            total: recipientCount,
+          });
+    if (isServant && mode === 'group' && !tested.includes(updateTextKey(subject, body))) {
+      const untested = await askAdmin({
+        title: 'Send it without a test?',
+        message: `This exact text was not sent as a test since you opened the panel. It is for ${people}. To test it first, use Preview and test, or Custom recipients.`,
+        confirmLabel: 'Go on without a test',
+        danger: true,
+      });
+      if (!untested) return;
+    }
+    const yes = await askAdmin(
+      isServant
+        ? {
+            title: 'Send this update?',
+            message: `It will be emailed from ${audience?.sender ?? 'ansar@bustandeen.com'} to ${people}. You can pause it, but an email that went out cannot be taken back.`,
+            confirmLabel: 'Send',
+          }
+        : {
+            title: 'Save this update for the Servant?',
+            message: `It is for ${people}. Nothing is emailed until the Servant sends it. The text cannot be changed after this, only cancelled.`,
+            confirmLabel: 'Save it',
+          }
+    );
+    if (yes) doSend();
+  };
+
   const doSend = () => {
-    setConfirmOpen(false);
     setError('');
-    setProgress(null);
     send.mutate(
       {
         subject: subject.trim(),
@@ -189,22 +136,35 @@ ${trailer}`);
         ...(mode === 'custom'
           ? { customEmails: validEmails }
           : {
-              audience: aud,
+              audience: aud ?? undefined,
               notSetMode,
               selectedUids: notSetMode === 'selected' ? [...selected] : undefined,
             }),
       },
       {
+        onSuccess: () => {
+          // The group has it. A custom list is often a test before that, so its text stays.
+          if (mode === 'custom') {
+            addTested();
+            return;
+          }
+          setAud(null);
+          setSelected(new Set());
+          setNotSetMode('skip');
+          setSubject('');
+          setBody(blank(trailer));
+        },
         onError: (err) => {
-          const msg = (err as { response?: { data?: { error?: string } } })?.response?.data?.error;
-          setError(msg ?? 'Sending stopped. Check the history below, then retry the failed ones.');
+          setError(
+            errorText(
+              err,
+              'It may not have started. Look at the history below before you try again.'
+            )
+          );
         },
       }
     );
   };
-
-  const radio =
-    'flex items-center gap-2 px-3 py-2 rounded-control border text-sm cursor-pointer transition-colors';
 
   return (
     <div className="space-y-6">
@@ -212,168 +172,28 @@ ${trailer}`);
         Sends an update email from{' '}
         <b className="text-white/70">{audience?.sender ?? 'ansar@bustandeen.com'}</b> to the
         accounts you choose. Choose a group or type custom addresses (handy for a test send), then
-        write the message. Everyone receives the same text.
+        write the message. Everyone receives the same text, with their own link to stop these emails
+        added at the end.{!isServant && ' You prepare it; only the Servant can send it.'}
       </p>
 
       <div className={`${CARD} p-4 space-y-4`}>
-        <div className="flex gap-2">
-          {(
-            [
-              ['group', 'Choose a group'],
-              ['custom', 'Custom recipients'],
-            ] as const
-          ).map(([m, label]) => (
-            <button
-              key={m}
-              onClick={() => setMode(m)}
-              className={`px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${
-                mode === m
-                  ? 'bg-brand-emerald/20 border-brand-emerald/40 text-brand-emerald'
-                  : 'bg-brand-surface/50 border-brand-border text-white/70 hover:text-white'
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-
-        {mode === 'custom' && (
-          <div>
-            <textarea
-              value={customText}
-              onChange={(e) => setCustomText(e.target.value)}
-              rows={3}
-              placeholder="name@example.com, another@example.com"
-              aria-label="Recipient emails"
-              className={`${ADMIN_INPUT_SM} w-full`}
-            />
-            <p className="text-[11px] mt-1 text-white/70">
-              Separate addresses with commas. {validEmails.length} valid
-              {invalidEmails.length > 0 && (
-                <span className="text-red-300">
-                  {' '}
-                  · not an email: {invalidEmails.slice(0, 5).join(', ')}
-                </span>
-              )}
-            </p>
-          </div>
-        )}
-
-        {mode === 'group' && (
-          <>
-            <div>
-              <p className="text-white/70 text-[11px] font-bold uppercase tracking-wide mb-1.5">
-                Send to
-              </p>
-              <div className="grid sm:grid-cols-3 gap-2">
-                {(['brother', 'sister', 'all'] as const).map((a) => (
-                  <label
-                    key={a}
-                    className={`${radio} ${aud === a ? 'border-brand-emerald/50 bg-brand-emerald/15 text-white' : 'border-brand-border text-white/70'}`}
-                  >
-                    <input
-                      type="radio"
-                      name="audience"
-                      checked={aud === a}
-                      onChange={() => setAud(a)}
-                      className="radio radio-xs"
-                    />
-                    <span>
-                      {a === 'brother' ? 'Brothers' : a === 'sister' ? 'Sisters' : 'All'}
-                      {audience && (
-                        <span className="text-white/70">
-                          {' '}
-                          (
-                          {a === 'brother'
-                            ? audience.brothers
-                            : a === 'sister'
-                              ? audience.sisters
-                              : audience.brothers + audience.sisters}
-                          )
-                        </span>
-                      )}
-                    </span>
-                  </label>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <p className="text-white/70 text-[11px] font-bold uppercase tracking-wide mb-1.5">
-                Accounts with no brother/sister set{audience ? ` (${audience.notSet})` : ''}
-              </p>
-              <div className="grid sm:grid-cols-3 gap-2">
-                {(
-                  [
-                    ['skip', 'Skip them'],
-                    ['include', 'Include all'],
-                    ['selected', 'Choose from the list'],
-                  ] as const
-                ).map(([m, label]) => (
-                  <label
-                    key={m}
-                    className={`${radio} ${notSetMode === m ? 'border-brand-emerald/50 bg-brand-emerald/15 text-white' : 'border-brand-border text-white/70'}`}
-                  >
-                    <input
-                      type="radio"
-                      name="notset"
-                      checked={notSetMode === m}
-                      onChange={() => setNotSetMode(m)}
-                      className="radio radio-xs"
-                    />
-                    <span>{label}</span>
-                  </label>
-                ))}
-              </div>
-              {notSetMode === 'selected' && audience && (
-                <div className="mt-2 rounded-control border border-brand-border bg-shade/20 p-3 space-y-2">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-white/70">{selected.size} selected</span>
-                    <span className="flex gap-3">
-                      <button
-                        className="text-brand-emerald"
-                        onClick={() => setSelected(new Set(audience.notSetUsers.map((u) => u.uid)))}
-                      >
-                        Select all
-                      </button>
-                      <button className="text-white/70" onClick={() => setSelected(new Set())}>
-                        None
-                      </button>
-                    </span>
-                  </div>
-                  {audience.notSetUsers.length === 0 ? (
-                    <p className="text-white/70 text-xs">Everyone has a gender set.</p>
-                  ) : (
-                    <ul className="max-h-56 overflow-y-auto divide-y divide-white/5">
-                      {audience.notSetUsers.map((u) => (
-                        <li key={u.uid}>
-                          <label className="flex items-center gap-2 py-1.5 text-xs cursor-pointer">
-                            <input
-                              type="checkbox"
-                              className="w-4 h-4 accent-brand-emerald"
-                              checked={selected.has(u.uid)}
-                              onChange={() => toggle(u.uid)}
-                            />
-                            <span className="text-white/70 truncate">
-                              {u.name || '(no name)'}{' '}
-                              <span className="text-white/70">{u.email}</span>
-                            </span>
-                          </label>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  {audience.notSetListTruncated && (
-                    <p className="text-white/70 text-[11px]">
-                      Showing the first {audience.notSetUsers.length}. Use Include all to reach
-                      everyone.
-                    </p>
-                  )}
-                </div>
-              )}
-            </div>
-          </>
-        )}
+        <UpdateRecipients
+          {...{
+            audience,
+            mode,
+            setMode,
+            aud,
+            setAud,
+            notSetMode,
+            setNotSetMode,
+            selected,
+            setSelected,
+            customText,
+            setCustomText,
+            validEmails,
+            invalidEmails,
+          }}
+        />
 
         <div className="space-y-2">
           <input
@@ -390,58 +210,60 @@ ${trailer}`);
             rows={14}
             placeholder="Message"
             aria-label="Message"
+            aria-describedby="update-email-length"
             className={`${ADMIN_INPUT_SM} w-full leading-relaxed`}
           />
+          {audience && (
+            <p
+              id="update-email-length"
+              className={`text-[11px] ${over > 0 ? 'text-red-300' : 'text-white/70'}`}
+            >
+              {length.toLocaleString('en')} of {audience.maxLength.toLocaleString('en')} characters,
+              closing lines included
+              {over > 0 ? `. Shorten it by ${over.toLocaleString('en')}.` : ''}
+            </p>
+          )}
         </div>
 
         <div className="flex items-center justify-between gap-3 flex-wrap">
-          <p className="text-white/70 text-xs">
-            {audienceLoading
-              ? 'Counting…'
-              : `${recipientCount} recipient${recipientCount === 1 ? '' : 's'}`}
-          </p>
-          <button onClick={() => setConfirmOpen(true)} disabled={!canSend} className={BTN_PRIMARY}>
-            {send.isPending ? 'Sending…' : 'Send update'}
+          <QueryState query={audienceQuery} what="the recipients" />
+          {audience && (
+            <p className="text-white/70 text-xs">
+              {mode === 'group' && !aud
+                ? 'Choose who gets it'
+                : `${recipientCount} recipient${recipientCount === 1 ? '' : 's'}`}
+              {audience.optedOut > 0 &&
+                `. ${audience.optedOut} turned update emails off and will not get it.`}
+            </p>
+          )}
+          <EmailPreview kind="update" subject={subject} body={body} onTested={addTested} />
+          <button onClick={askToSend} disabled={!canSend} className={BTN_PRIMARY}>
+            {send.isPending ? 'Saving…' : isServant ? 'Send update' : 'Save for the Servant'}
           </button>
         </div>
 
-        {(send.isPending || progress) && progress && (
-          <div className="rounded-control bg-shade/20 p-3 text-xs space-y-1.5">
-            <div className="h-1.5 rounded-full bg-brand-border overflow-hidden">
-              <div
-                className="h-full bg-brand-emerald transition-all"
-                style={{ width: `${((progress.sent + progress.failed) / progress.total) * 100}%` }}
-              />
-            </div>
-            <p className="text-white/70">
-              {progress.sent} sent, {progress.failed} failed, {progress.pending} to go
-              {progress.pending === 0 && !send.isPending ? '. Done.' : ''}
-            </p>
-          </div>
-        )}
+        <p role="status" className="text-sm text-white/80">
+          {send.isSuccess &&
+            (isServant
+              ? 'It is being sent. You can close this page; the progress is below.'
+              : 'Saved below. Tell the Servant: it goes out when they send it.')}
+        </p>
         {error && <p className="text-red-300 text-xs">{error}</p>}
       </div>
 
       <section className="space-y-3">
         <h2 className="text-white/80 font-bold text-sm uppercase tracking-widest">Sent updates</h2>
         <div className={`${CARD} p-4 space-y-3`}>
-          {campaigns?.length === 0 && (
-            <p className="text-white/70 text-sm">No update emails sent yet.</p>
-          )}
+          <QueryState
+            query={campaignsQuery}
+            what="the sent updates"
+            empty={campaigns?.length === 0 && 'No update emails sent yet.'}
+          />
           {campaigns?.map((c) => (
-            <CampaignRow key={c._id} c={c} />
+            <UpdateEmailRow key={c._id} c={c} />
           ))}
         </div>
       </section>
-
-      <ConfirmDialog
-        open={confirmOpen}
-        title="Send this update?"
-        message={`It will be emailed from ${audience?.sender ?? 'ansar@bustandeen.com'} to ${recipientCount} account${recipientCount === 1 ? '' : 's'}. This cannot be undone.`}
-        confirmLabel="Send"
-        onConfirm={doSend}
-        onCancel={() => setConfirmOpen(false)}
-      />
     </div>
   );
 }

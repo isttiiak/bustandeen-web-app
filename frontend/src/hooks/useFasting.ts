@@ -2,10 +2,11 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 import i18n from '../i18n.js';
 import api from '../lib/api.js';
-import { OfflineQueuedError, sendOrQueue } from '../utils/syncOutbox.js';
+import { OfflineQueuedError, peekSyncOutbox, sendOrQueue } from '../utils/syncOutbox.js';
 import { useAuthStore } from '../store/useAuthStore.js';
 import type { FastingCategory, FastingStatus, VoluntaryKind } from '../utils/fastingRules.js';
-import { fastDate } from '@bustandeen/core';
+import { announcedHaramDays, fastDate } from '@bustandeen/core';
+import { readHijriInputs } from '../utils/islamicCalendar.js';
 import { hijriDayOf, isHaramDayRefusal } from '../utils/fastingHijriDay.js';
 
 export interface FastingLog {
@@ -67,11 +68,13 @@ export function useFastingLog(date: string) {
 export function useFastingSummary() {
   const user = useAuthStore((s) => s.user);
   const today = fastDate();
+  // A fast on an announced Eid counts towards nothing. The latest 100 days: 20 years of them.
+  const haram = announcedHaramDays(readHijriInputs()).slice(-100).join(',');
   return useQuery({
-    queryKey: ['fasting', 'summary', today],
+    queryKey: ['fasting', 'summary', today, ...(haram ? [haram] : [])],
     queryFn: async () => {
       const { data } = await api.get<FastingSummary & { ok: boolean }>(
-        `/api/fasting/summary?today=${today}`
+        `/api/fasting/summary?today=${today}${haram && `&haram=${haram}`}`
       );
       return data;
     },
@@ -104,6 +107,12 @@ const offlineToast = () =>
     }
   );
 
+const fastKey = (date: string) => `fasting:log:${date}`;
+
+/** A change to this day's fast is still waiting to reach the server. */
+export const isFastQueued = (date: string): boolean =>
+  peekSyncOutbox().some((op) => op.key === fastKey(date));
+
 // Both writes carry the day's full end state, so offline they coalesce per
 // date: the last one for a day is the one that syncs (a clear after a log
 // replaces it). networkMode 'always' lets an offline write reach the outbox
@@ -118,7 +127,7 @@ export function useUpsertFastingLog() {
         method: 'put',
         url: '/api/fasting/log',
         body: { ...vars, hijriDay: hijriDayOf(vars.date) },
-        key: `fasting:log:${vars.date}`,
+        key: fastKey(vars.date),
         coalesce: 'replace',
       });
       return data.log;
@@ -127,23 +136,29 @@ export function useUpsertFastingLog() {
       const key = ['fasting', 'log', vars.date];
       await qc.cancelQueries({ queryKey: key });
       const previous = qc.getQueryData<FastingLog | null>(key);
-      qc.setQueryData<FastingLog | null>(key, (old) => ({
-        _id: old?._id ?? '',
-        userId: old?.userId ?? '',
-        date: vars.date,
-        category: vars.category,
-        voluntaryKind: vars.voluntaryKind,
-        vowId: vars.vowId,
-        status: vars.status,
-        hijri: vars.hijri,
-        note: vars.note,
-      }));
-      return { previous, key };
+      const readAt = qc.getQueryState(key)?.dataUpdatedAt;
+      // updatedAt 0: a tap is not a read, so useCountIntention waits for the server's answer.
+      qc.setQueryData<FastingLog | null>(
+        key,
+        (old) => ({
+          _id: old?._id ?? '',
+          userId: old?.userId ?? '',
+          date: vars.date,
+          category: vars.category,
+          voluntaryKind: vars.voluntaryKind,
+          vowId: vars.vowId,
+          status: vars.status,
+          hijri: vars.hijri,
+          note: vars.note,
+        }),
+        { updatedAt: 0 }
+      );
+      return { previous, readAt, key };
     },
     onError: (e, _v, ctx) => {
       if (e instanceof OfflineQueuedError) return offlineToast(); // keep the optimistic state
       // Roll back AND tell the user — a silent revert looks like a broken button
-      if (ctx) qc.setQueryData(ctx.key, ctx.previous);
+      if (ctx) qc.setQueryData(ctx.key, ctx.previous, { updatedAt: ctx.readAt });
       toast.error(
         isHaramDayRefusal(e)
           ? i18n.t(
@@ -226,7 +241,7 @@ export function useClearFastingLog() {
         tracker: 'fasting',
         method: 'delete',
         url: `/api/fasting/log?date=${date}`,
-        key: `fasting:log:${date}`,
+        key: fastKey(date),
         coalesce: 'replace',
       });
       return date;
@@ -235,12 +250,13 @@ export function useClearFastingLog() {
       const key = ['fasting', 'log', date];
       await qc.cancelQueries({ queryKey: key });
       const previous = qc.getQueryData<FastingLog | null>(key);
+      const readAt = qc.getQueryState(key)?.dataUpdatedAt;
       qc.setQueryData<FastingLog | null>(key, null);
-      return { previous, key };
+      return { previous, readAt, key };
     },
     onError: (e, _v, ctx) => {
       if (e instanceof OfflineQueuedError) return offlineToast();
-      if (ctx) qc.setQueryData(ctx.key, ctx.previous);
+      if (ctx) qc.setQueryData(ctx.key, ctx.previous, { updatedAt: ctx.readAt });
       toast.error(
         i18n.t('fasting.toast.clearFail', 'Could not remove the log. Please try again.'),
         { id: 'fasting-clear' }

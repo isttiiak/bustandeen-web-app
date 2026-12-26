@@ -8,16 +8,18 @@ import {
 import { validate } from '../middleware/validate.js';
 import {
   adminListQuerySchema,
+  exportDonationsSchema,
   verifyDonationSchema,
   rejectDonationSchema,
   emailDraftQuerySchema,
   quarterlyParamSchema,
   publishQuarterlySchema,
-  donorEmailDraftQuerySchema,
+  donorEmailDraftSchema,
   donorEmailSendSchema,
   addExpenseSchema,
   donationIdParamSchema,
 } from '../validation/sadaqah.schemas.js';
+import * as adminExportController from '../controllers/adminExport.controller.js';
 import * as adminSadaqahController from '../controllers/adminSadaqah.controller.js';
 
 const router = Router();
@@ -63,10 +65,12 @@ router.delete(
 // Financial cross-referencing (which donors are engaged app users, repeat
 // patterns, month-over-month trend) — owner-only per TODO-v3.md.
 router.get('/donor-analytics', requireServant, adminSadaqahController.donorAnalyticsHandler);
-router.get(
+// A POST, though it changes nothing: the donor's address stays out of the URL,
+// which servers write to their logs.
+router.post(
   '/donor-email-draft',
   requireServant,
-  validate(donorEmailDraftQuerySchema),
+  validate(donorEmailDraftSchema),
   adminSadaqahController.donorEmailDraftHandler
 );
 router.post(
@@ -74,6 +78,21 @@ router.post(
   requireServant,
   validate(donorEmailSendSchema),
   adminSadaqahController.donorEmailSendHandler
+);
+
+// A file with every donor's name, email and phone number, or the costs (N12).
+router.post(
+  '/export',
+  requireServant,
+  requireAdminRecentAuth,
+  validate(exportDonationsSchema),
+  adminExportController.donationsHandler
+);
+router.post(
+  '/expenses/export',
+  requireServant,
+  requireAdminRecentAuth,
+  adminExportController.expensesHandler
 );
 
 router.get('/expenses', adminSadaqahController.listExpensesHandler);

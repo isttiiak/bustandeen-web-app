@@ -3,7 +3,7 @@ import { requireAdminAuth, requireAdminRecentAuth, requireServant } from '../mid
 import * as adminUsersController from '../controllers/adminUsers.controller.js';
 import { validate } from '../middleware/validate.js';
 import {
-  adminUserDisableSchema,
+  adminUserReasonSchema,
   adminUserEmailSchema,
   adminUserParamSchema,
   welcomeBackfillSchema,
@@ -16,6 +16,7 @@ const router = Router();
 router.use(requireAdminAuth, requireServant);
 
 router.get('/', adminUsersController.listHandler);
+router.get('/countries', adminUsersController.countriesHandler);
 router.get('/welcome-backfill', adminUsersController.welcomeBackfillStatusHandler);
 router.post(
   '/welcome-backfill',
@@ -23,6 +24,7 @@ router.post(
   adminUsersController.welcomeBackfillSendHandler
 );
 router.get('/:uid', validate(adminUserParamSchema), adminUsersController.detailHandler);
+router.get('/:uid/timeline', validate(adminUserParamSchema), adminUsersController.timelineHandler);
 router.get('/:uid/welcome-draft', adminUsersController.welcomeDraftHandler);
 router.post(
   '/:uid/welcome-send',
@@ -40,10 +42,20 @@ router.post(
   validate(adminUserEmailSchema),
   adminUsersController.customEmailSendHandler
 );
-router.post('/:uid/disable', validate(adminUserDisableSchema), adminUsersController.disableHandler);
+router.post(
+  '/:uid/disable',
+  requireAdminRecentAuth,
+  validate(adminUserReasonSchema),
+  adminUsersController.disableHandler
+);
 router.post('/:uid/enable', adminUsersController.enableHandler);
 // Single-UID only, explicit confirm required client-side — no bulk-delete
 // variant, per TODO-v3.md's explicit note.
-router.delete('/:uid', requireAdminRecentAuth, adminUsersController.deleteUserHandler);
+router.delete(
+  '/:uid',
+  requireAdminRecentAuth,
+  validate(adminUserReasonSchema),
+  adminUsersController.deleteUserHandler
+);
 
 export default router;

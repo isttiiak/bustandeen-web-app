@@ -21,6 +21,670 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.227.1',
+    date: '2026-12-26',
+    text: {
+      en: {
+        title: 'A more exact privacy page',
+        added: [
+          'The Privacy page has a new part about our phone app, which we are still building: how it uses your location, the compass, reminders and recitations.',
+        ],
+        fixed: [
+          'The Privacy page said that settings such as language and discreet mode stay only on your device. If you are signed in, most settings are saved to your account so they follow you to your other devices. The page now says so and lists them. What we save has not changed.',
+          'It now also says when Google and Quran Foundation can see your IP address.',
+        ],
+      },
+      bn: {
+        title: 'আরও নির্ভুল গোপনীয়তা পাতা',
+        added: [
+          'গোপনীয়তা পাতায় আমাদের ফোনের অ্যাপ নিয়ে একটি নতুন অংশ যোগ হয়েছে। অ্যাপটি এখনো তৈরি হচ্ছে। এটি আপনার অবস্থান, কম্পাস, রিমাইন্ডার ও তিলাওয়াত কীভাবে ব্যবহার করে, তা সেখানে লেখা আছে।',
+        ],
+        fixed: [
+          'গোপনীয়তা পাতায় লেখা ছিল, ভাষা ও গোপন মোডের মতো সেটিংস শুধু আপনার ডিভাইসেই থাকে। আসলে সাইন ইন করা থাকলে বেশির ভাগ সেটিংস আপনার অ্যাকাউন্টে রাখা হয়, যাতে আপনার অন্য ডিভাইসেও একই থাকে। পাতায় এখন তা তালিকাসহ লেখা আছে। আমরা যা সংরক্ষণ করি, তা বদলায়নি।',
+          'Google ও কুরআন ফাউন্ডেশন কখন আপনার আইপি ঠিকানা দেখতে পায়, তা-ও এখন লেখা আছে।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.227.0',
+    date: '2026-12-26',
+    text: {
+      en: {
+        title: 'A quiet reminder on your birth date',
+        added: [
+          'If your birth date is in your Profile, Home shows one quiet card on that day. It opens a page to thank Allah, make dua for your parents and plan one good deed. It is not a celebration.',
+          'It is on by default. Turn it off on the card, on the page or in Profile, under Birth Date.',
+        ],
+        fixed: [
+          'Clear beside Birth Date in Profile now really removes the date.',
+          'In some countries the age in Profile changed one day too early.',
+        ],
+      },
+      bn: {
+        title: 'জন্ম তারিখে একটি নীরব রিমাইন্ডার',
+        added: [
+          'প্রোফাইলে জন্ম তারিখ দেওয়া থাকলে ওই দিন হোমে একটি নীরব কার্ড দেখা যাবে। কার্ডটি খুললে একটি পাতা পাবেন: আল্লাহর শুকরিয়া, মা-বাবার জন্য দুআ, আর একটি ভালো কাজের নিয়ত। এটি কোনো উদযাপন নয়।',
+          'এটি শুরু থেকেই চালু থাকে। কার্ডে, পাতায় বা প্রোফাইলে জন্ম তারিখের নিচে বন্ধ করতে পারবেন।',
+        ],
+        fixed: [
+          'প্রোফাইলে জন্ম তারিখের পাশের "মুছুন" এখন তারিখটি সত্যিই মুছে দেয়।',
+          'কিছু দেশে প্রোফাইলে বয়স এক দিন আগেই বদলে যেত।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.226.0',
+    date: '2026-12-25',
+    text: {
+      en: {
+        title: 'Getting ready for recitation in the Android app',
+        added: [
+          'Our server is getting ready to play recitations from Quran Foundation in the Android app we are building. Listening on the website works as before.',
+        ],
+      },
+      bn: {
+        title: 'অ্যান্ড্রয়েড অ্যাপে তিলাওয়াতের প্রস্তুতি',
+        added: [
+          'আমরা যে অ্যান্ড্রয়েড অ্যাপ তৈরি করছি, সেখানে Quran Foundation-এর তিলাওয়াত শোনানোর জন্য আমাদের সার্ভার প্রস্তুত হচ্ছে। ওয়েবসাইটে তিলাওয়াত শোনা আগের মতোই চলবে।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.225.0',
+    date: '2026-12-25',
+    text: {
+      en: {
+        title: 'More care with the emails we send you',
+        added: [
+          'Our team now checks an update email twice before it goes to everyone, so you do not get a test by mistake.',
+        ],
+        fixed: [
+          'When we write to thank a donor, their email address no longer appears in our server records of visited addresses.',
+        ],
+      },
+      bn: {
+        title: 'আপনাকে পাঠানো ইমেইলে আরও যত্ন',
+        added: [
+          'সবার কাছে কোনো ইমেইল পাঠানোর আগে আমাদের দল এখন দুবার যাচাই করে, যাতে ভুল করে কোনো পরীক্ষামূলক ইমেইল আপনার কাছে না যায়।',
+        ],
+        fixed: [
+          'দাতাকে ধন্যবাদ জানিয়ে লেখার সময় তাঁর ইমেইল ঠিকানা আর আমাদের সার্ভারের ঠিকানা দেখার রেকর্ডে থাকে না।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.224.0',
+    date: '2026-12-25',
+    text: {
+      en: {
+        title: 'Save up to 500 āyāt and 500 duas',
+        added: [
+          'You can now save up to 500 āyāt and 500 duas from the Quran, instead of 100. If a list is full, we tell you. Before, saving one more āyah quietly removed your oldest one.',
+          'Our server is ready for the Android app we are building: an āyah or dua you save there, or a hifz review you do, while offline can be sent later and still count on the right day.',
+        ],
+      },
+      bn: {
+        title: '৫০০টি আয়াত ও ৫০০টি দুআ সংরক্ষণ করুন',
+        added: [
+          'এখন আপনি কুরআনের ৫০০টি আয়াত ও ৫০০টি দুআ সংরক্ষণ করতে পারবেন, আগে ছিল ১০০টি। তালিকা পূর্ণ হলে আমরা আপনাকে জানাব। আগে আরেকটি আয়াত সংরক্ষণ করলে সবচেয়ে পুরোনোটি নীরবে মুছে যেত।',
+          'আমরা যে অ্যান্ড্রয়েড অ্যাপ তৈরি করছি, আমাদের সার্ভার এখন তার জন্য প্রস্তুত: ইন্টারনেট ছাড়া সেখানে সংরক্ষণ করা আয়াত বা দুআ এবং হিফজের পুনরাবৃত্তি পরে পাঠানো যাবে, আর হিসাব হবে সঠিক দিনেই।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.223.0',
+    date: '2026-12-25',
+    text: {
+      en: {
+        title: 'Better training for the people who help you',
+        added: [
+          'Those who check donations and answer your messages can now practise with made-up data first. Nothing changes for you in the app.',
+        ],
+      },
+      bn: {
+        title: 'যাঁরা আপনাকে সাহায্য করেন, তাঁদের জন্য আরও ভালো প্রশিক্ষণ',
+        added: [
+          'যাঁরা দান যাচাই করেন ও আপনার বার্তার উত্তর দেন, তাঁরা এখন আগে কাল্পনিক তথ্য দিয়ে অনুশীলন করতে পারেন। অ্যাপে আপনার জন্য কিছুই বদলায়নি।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.222.0',
+    date: '2026-12-25',
+    text: {
+      en: {
+        title: 'More care before we email you',
+        added: [
+          'An update email to our users now goes out only after a final check by the person responsible.',
+        ],
+      },
+      bn: {
+        title: 'আপনাকে ইমেইল পাঠানোর আগে আরও যত্ন',
+        added: [
+          'ব্যবহারকারীদের কাছে আপডেট ইমেইল এখন দায়িত্বপ্রাপ্ত ব্যক্তির শেষ যাচাইয়ের পরেই পাঠানো হয়।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.221.0',
+    date: '2026-12-25',
+    text: {
+      en: {
+        title: 'Announcements in your language, for your country',
+        added: [
+          'An announcement at the top of the app can now be in Bangla too, and can have a link to read more.',
+          'An announcement can be for one country only. Your device decides if it is for you; your country is not sent to us.',
+        ],
+      },
+      bn: {
+        title: 'আপনার ভাষায়, আপনার দেশের জন্য ঘোষণা',
+        added: [
+          'অ্যাপের উপরের ঘোষণা এখন বাংলাতেও দেখা যাবে, আর বিস্তারিত পড়ার লিংকও থাকতে পারে।',
+          'কোনো ঘোষণা শুধু একটি দেশের জন্যও হতে পারে। সেটি আপনার জন্য কি না, তা আপনার ডিভাইসই ঠিক করে; আপনার দেশের নাম আমাদের কাছে পাঠানো হয় না।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.220.0',
+    date: '2026-12-25',
+    text: {
+      en: {
+        title: 'Getting ready for the Android app',
+        added: [
+          'We are building a Bustandeen app for Android. Our server can now tell that app when it needs an update. Nothing changes for you on the website.',
+        ],
+      },
+      bn: {
+        title: 'অ্যান্ড্রয়েড অ্যাপের প্রস্তুতি',
+        added: [
+          'আমরা অ্যান্ড্রয়েডের জন্য Bustandeen অ্যাপ তৈরি করছি। অ্যাপটি কখন আপডেট করা দরকার, আমাদের সার্ভার এখন তা জানাতে পারে। ওয়েবসাইটে আপনার জন্য কিছুই বদলায়নি।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.219.0',
+    date: '2026-12-25',
+    text: {
+      en: {
+        title: 'Donations are easier for us to check',
+        added: [
+          'Our team can now compare the donations that are waiting with the bKash or Nagad statement in one step. A person still confirms every donation.',
+          'When you write to us, we find your earlier messages and requests faster.',
+        ],
+      },
+      bn: {
+        title: 'দান যাচাই করা এখন আমাদের জন্য আরও সহজ',
+        added: [
+          'আমাদের দল এখন অপেক্ষায় থাকা দানগুলো বিকাশ বা নগদের স্টেটমেন্টের সঙ্গে একবারেই মিলিয়ে দেখতে পারে। প্রতিটি দান এখনও একজন মানুষই নিশ্চিত করেন।',
+          'আপনি আমাদের লিখলে আপনার আগের বার্তা ও অনুরোধ আমরা এখন আরও দ্রুত খুঁজে পাই।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.218.0',
+    date: '2026-12-25',
+    text: {
+      en: {
+        title: 'Safer accounts for the team that helps you',
+        added: [
+          'The people who answer your messages and check donations now choose their own password from the start, and can sign out of every device at once.',
+        ],
+      },
+      bn: {
+        title: 'যাঁরা আপনাকে সাহায্য করেন, তাঁদের অ্যাকাউন্ট এখন আরও নিরাপদ',
+        added: [
+          'যাঁরা আপনার বার্তার উত্তর দেন ও দান যাচাই করেন, তাঁরা এখন শুরু থেকেই নিজের পাসওয়ার্ড নিজে ঠিক করেন, আর একবারেই সব ডিভাইস থেকে সাইন আউট করতে পারেন।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.217.0',
+    date: '2026-12-25',
+    text: {
+      en: {
+        title: 'Your donation or message waits less',
+        added: [
+          'Our team now gets a reminder every morning when a donation, a zikr request or a message is waiting.',
+          "We are also reminded to enter Bangladesh's moon-sighting announcement, so the Hijri date in the app follows it sooner.",
+        ],
+      },
+      bn: {
+        title: 'আপনার দান বা বার্তার জন্য অপেক্ষা এখন কম',
+        added: [
+          'কোনো দান, জিকিরের অনুরোধ বা বার্তা অপেক্ষায় থাকলে আমাদের দল এখন প্রতিদিন সকালে তা মনে করিয়ে দেওয়া ইমেইল পায়।',
+          'বাংলাদেশের চাঁদ দেখার ঘোষণা যোগ করার কথাও আমাদের মনে করিয়ে দেওয়া হয়, তাই অ্যাপের হিজরি তারিখ আরও দ্রুত ঘোষণা অনুযায়ী ঠিক হয়।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.216.0',
+    date: '2026-12-25',
+    text: {
+      en: {
+        title: 'Clearer answers when you write to us',
+        added: [
+          'When you write to us, our team now sees what we already answered, so you do not have to explain it twice.',
+          'The backup of your data now also has our answers to your messages.',
+          'Announcements at the top of the page are easier to read, and we can correct a mistake in one right away.',
+        ],
+      },
+      bn: {
+        title: 'আমাদের লিখলে উত্তর এখন আরও গোছানো',
+        added: [
+          'আপনি আমাদের লিখলে আমাদের দল এখন আগের উত্তরগুলোও দেখতে পায়, তাই একই কথা দুবার বুঝিয়ে বলতে হয় না।',
+          'আপনার তথ্যের ব্যাকআপে এখন আপনার বার্তার জবাবে আমাদের উত্তরও থাকে।',
+          'পেজের উপরের ঘোষণা এখন পড়তে আরও সহজ, আর তাতে কোনো ভুল থাকলে আমরা সঙ্গে সঙ্গে ঠিক করতে পারি।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.215.0',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'We find your account faster when you ask for help',
+        added: [
+          'Our team can find an account by first name, last name or country, and sees which emails you were already sent, so you do not get the same one twice.',
+        ],
+      },
+      bn: {
+        title: 'সাহায্য চাইলে আমরা এখন আপনার অ্যাকাউন্ট আরও দ্রুত খুঁজে পাই',
+        added: [
+          'আমাদের দল এখন নামের প্রথম বা শেষ অংশ কিংবা দেশ দিয়ে অ্যাকাউন্ট খুঁজতে পারে। আপনাকে আগে কোন ইমেইল পাঠানো হয়েছে তাও দেখা যায়, যাতে একই ইমেইল দুবার না যায়।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.214.0',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Nafl in Ramadan, from Maghrib to Maghrib',
+        added: [
+          'The Ramadan page now counts your nafl prayers by the Islamic day, from one Maghrib to the next. Nafl on the first night of Ramadan counts, and nafl after the last Maghrib of the month does not.',
+          'Because of this, the nafl card on the Ramadan page starts fresh at Maghrib. What you marked earlier is still on the Salat page.',
+        ],
+        fixed: [
+          'Nafl marked offline before and after Maghrib is now all kept when you are back online.',
+        ],
+      },
+      bn: {
+        title: 'রমজানের নফল, মাগরিব থেকে মাগরিব',
+        added: [
+          'রমজানের পাতায় নফল নামাজ এখন ইসলামি দিন অনুযায়ী গোনা হয়, এক মাগরিব থেকে পরের মাগরিব পর্যন্ত। রমজানের প্রথম রাতের নফল গোনা হয়, আর মাসের শেষ মাগরিবের পরের নফল গোনা হয় না।',
+          'তাই রমজানের পাতায় নফলের কার্ড মাগরিবে নতুন করে শুরু হয়। আগে যা চিহ্নিত করেছেন, তা সালাতের পাতায় থেকে যায়।',
+        ],
+        fixed: ['অফলাইনে মাগরিবের আগে ও পরে চিহ্নিত করা নফল এখন অনলাইনে ফিরলে সবই থাকে।'],
+      },
+    },
+  },
+  {
+    version: '5.213.0',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Your messages and requests are easier for us to see',
+        added: [
+          'Our team now sees every open message, zikr request and donation in one list, the one that has waited longest first.',
+        ],
+      },
+      bn: {
+        title: 'আপনার বার্তা ও অনুরোধ এখন আমাদের চোখে সহজে পড়ে',
+        added: [
+          'আমাদের দল এখন সব নতুন বার্তা, যিকিরের অনুরোধ ও সদাকা একটি তালিকায় দেখে। যেটি সবচেয়ে বেশি দিন অপেক্ষায় আছে, সেটি সবার আগে।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.212.2',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'A fast on an announced Eid is not counted',
+        fixed: [
+          'If your country announces Eid for a day you had already logged a fast on, that fast is no longer counted in your totals, make-up fasts or vows. It stays in your history until you remove it.',
+        ],
+      },
+      bn: {
+        title: 'ঘোষিত ঈদের দিনের রোজা আর গণনায় আসে না',
+        fixed: [
+          'রোজা লগ করার পর আপনার দেশে সেদিন ঈদ ঘোষণা হলে, সেই রোজা আর মোট সংখ্যা, কাজা বা মানতের হিসাবে ধরা হয় না। আপনি না মোছা পর্যন্ত সেটি ইতিহাসে থেকে যায়।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.212.1',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Fasting and calendar fixes',
+        fixed: [
+          'Today\'s intended fast is counted after Maghrib only once your latest record has loaded, so a fast you broke or removed on another device stays that way. Without a connection, tap "I completed it!".',
+          'If Eid is announced after you logged a fast for that day, you can now remove it on the Fasting page.',
+          'The Islamic calendar says "Expected" for the 30th of a month until the next month is announced.',
+        ],
+      },
+      bn: {
+        title: 'রোজা ও ক্যালেন্ডারের কিছু সংশোধন',
+        fixed: [
+          'আজকের নিয়ত করা রোজা এখন মাগরিবের পর আপনার সর্বশেষ তথ্য আসার পরই সম্পন্ন হিসেবে গণনা হয়। তাই অন্য ডিভাইসে ভাঙা বা মুছে ফেলা রোজা তেমনই থাকে। ইন্টারনেট না থাকলে নিজে সম্পন্ন হিসেবে চিহ্নিত করুন।',
+          'কোনো দিনের রোজা লগ করার পর সেদিন ঈদ ঘোষণা হলে, এখন রোজার পাতা থেকেই সেটি মুছে ফেলা যায়।',
+          'পরের মাসের ঘোষণা না আসা পর্যন্ত ইসলামি ক্যালেন্ডারে মাসের ৩০ তারিখের পাশে "সম্ভাব্য" লেখা থাকে।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.212.0',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Easier tools for the team that answers you',
+        added: [
+          'When someone on our team is writing you a reply and their session ends, the reply is no longer lost. They sign in again and carry on.',
+        ],
+        fixed: [
+          'Our team now sees a clear question before anything is deleted or published, so mistakes are less likely.',
+        ],
+      },
+      bn: {
+        title: 'যাঁরা আপনাকে উত্তর দেন, তাঁদের কাজ আরও সহজ',
+        added: [
+          'আমাদের দলের কেউ আপনাকে উত্তর লেখার সময় তাঁর সেশন শেষ হয়ে গেলে লেখাটি আর হারায় না। আবার সাইন ইন করে সেখান থেকেই লিখতে পারেন।',
+        ],
+        fixed: [
+          'কিছু মুছে ফেলা বা প্রকাশ করার আগে আমাদের দল এখন একটি পরিষ্কার প্রশ্ন দেখে, তাই ভুলের সম্ভাবনা কম।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.211.0',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'You choose whether we send you news',
+        added: [
+          'Update emails now end with a link to stop them. One tap on the page it opens is enough, without signing in.',
+          'Settings has a new Emails part with a switch for update emails. Receipts, replies and sign-in emails always reach you.',
+          'A guide to the emails we send: Emails from Bustandeen.',
+        ],
+      },
+      bn: {
+        title: 'আমাদের খবর পাবেন কি না, আপনিই ঠিক করুন',
+        added: [
+          'খবরাখবরের ইমেইলের শেষে এখন তা বন্ধ করার লিঙ্ক থাকে। যে পাতা খোলে সেখানে একবার চাপলেই হয়, সাইন ইন করতে হয় না।',
+          'সেটিংসে নতুন ইমেইল অংশে খবরাখবরের ইমেইলের একটি সুইচ আছে। রসিদ, উত্তর ও সাইন-ইনের ইমেইল সব সময়ই পাবেন।',
+          'আমাদের পাঠানো ইমেইল নিয়ে একটি গাইড: Bustandeen-এর ইমেইল।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.210.8',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Better care of your details behind the scenes',
+        added: [
+          "When someone on our team opens a person's account details, that is now recorded, so it is always clear who looked and when.",
+        ],
+        fixed: [
+          'Our own records no longer keep the full email address of a donor we write to.',
+          'Screen readers now say what an "are you sure?" question is about.',
+        ],
+      },
+      bn: {
+        title: 'আড়ালে আপনার তথ্যের আরও যত্ন',
+        added: [
+          'আমাদের দলের কেউ কারও অ্যাকাউন্টের তথ্য খুললে এখন তা লিখে রাখা হয়, তাই কে কখন দেখেছেন তা সব সময় পরিষ্কার থাকে।',
+        ],
+        fixed: [
+          'আমরা যে দাতাকে ইমেইল লিখি, তাঁর পুরো ইমেইল ঠিকানা আর আমাদের নিজস্ব রেকর্ডে রাখা হয় না।',
+          '"আপনি কি নিশ্চিত?" ধরনের প্রশ্ন কী নিয়ে, স্ক্রিন রিডার এখন তা বলে দেয়।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.210.7',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Clearer credit for checked references',
+        added: [
+          'When our team marks a reference as checked, it now always carries the name of the person or scholar who checked it.',
+        ],
+        fixed: [
+          'Our team now sees every message you send, with the longest waiting first.',
+          'A new notice at the top of the site can no longer remove the old one if it fails to save.',
+        ],
+      },
+      bn: {
+        title: 'যাচাই করা রেফারেন্সে যাচাইকারীর নাম আরও স্পষ্ট',
+        added: [
+          'আমাদের দল কোনো রেফারেন্স যাচাই করা হয়েছে বলে চিহ্নিত করলে এখন সব সময় যিনি যাচাই করেছেন, তাঁর বা সেই আলেমের নাম থাকে।',
+        ],
+        fixed: [
+          'আপনাদের পাঠানো প্রতিটি বার্তা এখন আমাদের দল দেখতে পায়, যেটি সবচেয়ে বেশি সময় অপেক্ষায় আছে সেটি আগে।',
+          'সাইটের ওপরের নতুন কোনো ঘোষণা সংরক্ষণ না হলে আগেরটি আর মুছে যায় না।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.210.6',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Home reminds you not to fast a Friday by itself',
+        fixed: [
+          'When Home suggests a Friday for your next sunnah fast, it now shows the same note as the Fasting page: join it with Thursday or Saturday.',
+        ],
+      },
+      bn: {
+        title: 'শুধু শুক্রবার রোজা রাখার বিষয়ে হোমে এখন মনে করিয়ে দেওয়া হয়',
+        fixed: [
+          'পরবর্তী সুন্নাহ রোজা হিসেবে হোম শুক্রবার দেখালে এখন রোজার পাতার মতোই লেখা থাকে: এর সাথে বৃহস্পতি বা শনিবার যোগ করুন।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.210.4',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'The calendar says "expected" until a month is announced',
+        fixed: [
+          'At the top of the Islamic calendar, a month that has not been announced in your country yet now says "Expected". Before, it said "Announced" too early. The dates are the same.',
+        ],
+      },
+      bn: {
+        title: 'ঘোষণার আগে ক্যালেন্ডারে এখন "সম্ভাব্য" লেখা থাকে',
+        fixed: [
+          'আপনার দেশে যে মাসের ঘোষণা এখনো আসেনি, ইসলামি ক্যালেন্ডারের উপরে সেটির পাশে এখন "সম্ভাব্য" লেখা থাকে। আগে সেখানেও "ঘোষিত" লেখা থাকত। তারিখ আগের মতোই আছে।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.210.3',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'The calendar joins the shared rules',
+        added: [
+          "The Islamic calendar's months, the Bengali date and the days marked on it now sit in the shared home for the website and the coming phone app, so both will show the same. Everything on the calendar is the same as before.",
+        ],
+      },
+      bn: {
+        title: 'ক্যালেন্ডারের নিয়ম এক জায়গায়',
+        added: [
+          'ইসলামি ক্যালেন্ডারের মাস, বাংলা তারিখ আর ক্যালেন্ডারে চিহ্নিত দিনগুলোর নিয়ম এখন ওয়েবসাইট ও আসন্ন মোবাইল অ্যাপের জন্য একই জায়গায় রাখা হয়েছে, তাই দুটোতেই একই দেখাবে। ক্যালেন্ডারে সবকিছু আগের মতোই আছে।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.210.2',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Behind the scenes: our team sees problems sooner',
+        fixed: [
+          'When something did not load or save in the tools our team uses, they were often not told. Now they see it at once, so your messages and requests are less likely to be missed.',
+        ],
+      },
+      bn: {
+        title: 'পর্দার আড়ালে: সমস্যা এখন আরও আগে চোখে পড়ে',
+        fixed: [
+          'আমাদের দলের কাজের পাতায় কিছু লোড বা সংরক্ষণ না হলে আগে অনেক সময় তা বোঝা যেত না। এখন সঙ্গে সঙ্গে জানা যায়, তাই আপনার বার্তা বা অনুরোধ চোখ এড়িয়ে যাওয়ার আশঙ্কা কম।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.210.1',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Behind the scenes: more reliable emails from our team',
+        fixed: [
+          'When an email from our team could not be sent, we were not always told. Now we see it at once and can send it again. An update email that stops halfway can also be finished.',
+        ],
+      },
+      bn: {
+        title: 'পর্দার আড়ালে: আমাদের দলের ইমেইল আরও নির্ভরযোগ্য',
+        fixed: [
+          'আমাদের দলের কোনো ইমেইল পাঠানো না গেলে আগে তা সবসময় জানা যেত না। এখন সঙ্গে সঙ্গে জানা যায় এবং আবার পাঠানো যায়। আপডেটের ইমেইল মাঝপথে থেমে গেলে বাকিদেরও পাঠানো যায়।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.210.0',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'My sadaqah, and a better receipt',
+        added: [
+          'If you are signed in, you can choose to keep a donation in your own sadaqah history: see where it stands, download its receipt again, or remove it. It is off unless you tick the box.',
+          'The sadaqah receipt now carries the Bustandeen logo.',
+        ],
+        fixed: [
+          'The donate form tells you which detail needs fixing, and accepts a bKash number with +880 or spaces.',
+          'Just after midnight, the donate form no longer starts with the date of the day before.',
+          'The sadaqah cards on Home now say only what their sources say. On the odd nights of late Ramadan, the card no longer says that tonight is Laylat al-Qadr, but to seek it.',
+          'The Day of Arafah page now gives its virtue from Sahih Muslim, instead of calling it the best day of the year.',
+        ],
+        removed: ['The "Show my name publicly" box. Donor names were never shown anywhere.'],
+      },
+      bn: {
+        title: 'আমার সদকা, আর আরও ভালো রসিদ',
+        added: [
+          'সাইন ইন করা থাকলে চাইলে দানটি নিজের সদকার তালিকায় রাখতে পারেন: কী অবস্থায় আছে দেখা, রসিদ আবার ডাউনলোড করা, বা সরিয়ে দেওয়া যায়। টিক না দিলে এটি বন্ধ থাকে।',
+          'সদকার রসিদে এখন Bustandeen-এর লোগো আছে।',
+        ],
+        fixed: [
+          'কোন তথ্যটি ঠিক করতে হবে, দানের ফর্ম এখন তা বলে দেয়। বিকাশ নম্বরে +880 বা ফাঁকা জায়গা থাকলেও চলে।',
+          'মধ্যরাতের ঠিক পরে দানের ফর্মে আর আগের দিনের তারিখ বসানো থাকে না।',
+          'হোমের সদকার কার্ডগুলো এখন শুধু সূত্রে যা আছে তাই বলে। রমাদানের শেষ দশকের বেজোড় রাতে কার্ডটি আর বলে না যে আজই লাইলাতুল কদর, বরং তা তালাশ করতে বলে।',
+          'আরাফাহর দিনের পাতায় এখন "বছরের সর্বশ্রেষ্ঠ দিন" না বলে সহীহ মুসলিমে বর্ণিত ফযীলতটি দেওয়া আছে।',
+        ],
+        removed: ['"আমার নাম প্রকাশ্যে দেখান" ঘরটি। দাতাদের নাম কখনোই কোথাও দেখানো হতো না।'],
+      },
+    },
+  },
+  {
+    version: '5.209.2',
+    date: '2026-12-24',
+    text: {
+      en: {
+        title: 'Behind the scenes: a steadier team sign-in',
+        fixed: [
+          'Signing in to the tools our team uses to answer your messages and requests is now more reliable. Nothing changes for you in the app, and your data is not affected.',
+        ],
+      },
+      bn: {
+        title: 'পর্দার আড়ালে: দলের সাইন ইন আরও নির্ভরযোগ্য',
+        fixed: [
+          'আপনার বার্তা ও অনুরোধের উত্তর দিতে আমাদের দল যে টুল ব্যবহার করে, তাতে সাইন ইন করা এখন আরও নির্ভরযোগ্য। অ্যাপে আপনার জন্য কিছুই বদলায়নি, আপনার তথ্যেও কোনো প্রভাব পড়ে না।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.209.1',
+    date: '2026-12-23',
+    text: {
+      en: {
+        title: 'Intended fasts on Rayhanah days',
+        fixed: [
+          'If you intended a fast and your days began, that fast is no longer counted as completed on its own. If a fast on the first or last day did stand, you can mark it completed yourself.',
+        ],
+      },
+      bn: {
+        title: 'রায়হানাহর দিনে নিয়ত করা রোজা',
+        fixed: [
+          'রোজার নিয়ত করার পর আপনার দিনগুলো শুরু হলে সেই রোজা আর নিজে থেকে সম্পন্ন হিসেবে গণনা হয় না। প্রথম বা শেষ দিনের রোজাটি হয়ে থাকলে আপনি নিজেই সেটি সম্পন্ন হিসেবে চিহ্নিত করতে পারবেন।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.209.0',
+    date: '2026-12-23',
+    text: {
+      en: {
+        title: 'Move the Hijri date by up to two days',
+        added: [
+          'You can now set the Hijri date up to two days before or after the Umm al-Qura calendar, in Settings, in the calendar and in the Hijri date converter. Before, it was one day. Automatic still follows the moon sighting announced in your country, and your own choice always comes first.',
+        ],
+      },
+      bn: {
+        title: 'হিজরি তারিখ দুই দিন পর্যন্ত সমন্বয় করুন',
+        added: [
+          'এখন সেটিংস, ক্যালেন্ডার ও হিজরি তারিখ রূপান্তরের পাতায় হিজরি তারিখ উম্মুল কুরা ক্যালেন্ডারের দুই দিন আগে বা পরে পর্যন্ত ঠিক করা যায়। আগে এক দিন পর্যন্ত করা যেত। স্বয়ংক্রিয় থাকলে আগের মতোই আপনার দেশের চাঁদ দেখার ঘোষণা অনুসরণ করে, আর আপনার নিজের বাছাই সবসময় অগ্রাধিকার পায়।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.208.3',
+    date: '2026-12-23',
+    text: {
+      en: {
+        title: 'One day until Ramadan',
+        fixed: [
+          'On the last day before Ramadan, the countdown and the make-up fast reminders now say "1 day" instead of "1 days".',
+        ],
+      },
+      bn: {
+        title: 'রমজানের আগের দিনের লেখা',
+        fixed: [
+          'রমজানের আগের দিন ইংরেজি পাতায় দিনের সংখ্যাটি এখন ঠিকভাবে লেখা হয়। বাংলা রিমাইন্ডারে রমজান বানানও এক করা হয়েছে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.208.2',
     date: '2026-12-15',
     text: {

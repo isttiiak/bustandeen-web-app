@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { layoutCycleReport } from '../components/cycle/cycleReportPages.js';
 import i18n from '../i18n.js';
 import {
-  ageInYears,
   buildCycleCsv,
   buildCycleReport,
   pickCycles,
@@ -10,6 +9,7 @@ import {
   reportItemsWithData,
   type ReportItem,
 } from './cycleReport.js';
+import { ageInYears } from './birthday.js';
 import type { CycleHistory } from './cycleStats.js';
 import { buildPdf } from './pdfFile.js';
 

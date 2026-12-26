@@ -85,6 +85,14 @@ function getRing(): KeyRing {
   return ring;
 }
 
+/** Keys for signing something else, derived (HKDF) from every configured key,
+ *  the current one first. `label` keeps each use apart from the others. */
+export function deriveKeys(label: string): Buffer[] {
+  return getRing().all.map(({ key }) =>
+    Buffer.from(crypto.hkdfSync('sha256', key, Buffer.alloc(0), label, 32))
+  );
+}
+
 /**
  * What a value is bound to: its field and the row it belongs to, e.g.
  * fieldContext('cycleDay', userId, '2026-03-01'). The same call must be made

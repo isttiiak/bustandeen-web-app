@@ -11,6 +11,7 @@ import {
   quranNoteSchema,
   quranHistorySchema,
   quranTafsirSchema,
+  quranRecitationSchema,
   quranResumeSchema,
   quranDuaBookmarkSchema,
   quranSessionSaveSchema,
@@ -34,7 +35,7 @@ router.post(
   quranController.readAyat
 );
 
-// POST /api/quran/bookmark — toggle a saved ayah
+// POST /api/quran/bookmark — toggle a saved ayah, or set it with `saved`
 router.post(
   '/bookmark',
   requireAuth,
@@ -54,6 +55,11 @@ router.get('/range', requireAuth, validate(quranRangeSchema), quranController.ge
 
 // GET /api/quran/tafsir?surah=&ayah=&editionId= — authentic tafsir (quran.com)
 router.get('/tafsir', requireAuth, validate(quranTafsirSchema), quranController.getTafsir);
+
+// GET /api/quran/recitation?reciter=&surah= — where a surah's audio is (Quran Foundation).
+// No account needed: guests can listen, and the answer holds nothing personal. The
+// schema lets only our 7 reciters x 114 surahs through to Quran Foundation.
+router.get('/recitation', validate(quranRecitationSchema), quranController.getRecitation);
 
 // POST /api/quran/session — periodic upsert of the in-progress reading session
 router.post('/session', requireAuth, validate(quranSessionSaveSchema), quranController.saveSession);
@@ -86,7 +92,7 @@ router.patch('/profile', requireAuth, validate(quranProfileSchema), quranControl
 // PUT /api/quran/resume — per-surah reader position (cross-device continue)
 router.put('/resume', requireAuth, validate(quranResumeSchema), quranController.setResume);
 
-// POST /api/quran/dua-bookmark — toggle a curated dua in the saved list
+// POST /api/quran/dua-bookmark — toggle a curated dua in the saved list, or set it with `saved`
 router.post(
   '/dua-bookmark',
   requireAuth,

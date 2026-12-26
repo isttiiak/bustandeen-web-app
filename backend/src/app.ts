@@ -28,6 +28,9 @@ import adminAccountRoutes from './routes/adminAccount.routes.js';
 import adminAuditRoutes from './routes/adminAudit.routes.js';
 import adminFeedbackRoutes from './routes/adminFeedback.routes.js';
 import adminMailboxRoutes from './routes/adminMailbox.routes.js';
+import replyTemplateRoutes from './routes/replyTemplate.routes.js';
+import emailPreviewRoutes from './routes/emailPreview.routes.js';
+import adminSearchRoutes from './routes/adminSearch.routes.js';
 import adminStatsRoutes from './routes/adminStats.routes.js';
 import adminOpsRoutes from './routes/adminOps.routes.js';
 import adminAnnouncementRoutes from './routes/adminAnnouncement.routes.js';
@@ -38,6 +41,8 @@ import updateEmailRoutes from './routes/updateEmail.routes.js';
 import composeEmailRoutes from './routes/composeEmail.routes.js';
 import cspReportRoutes from './routes/cspReport.routes.js';
 import clientErrorRoutes from './routes/clientError.routes.js';
+import emailUpdatesRoutes from './routes/emailUpdates.routes.js';
+import appConfigRoutes from './routes/appConfig.routes.js';
 import cronRoutes from './routes/cron.routes.js';
 import * as healthController from './controllers/health.controller.js';
 import { generalLimiter, authLimiter, zikrLimiter } from './middleware/rateLimiter.js';
@@ -122,6 +127,7 @@ app.use((req, res, next) =>
       'Authorization',
       'X-Admin-Token',
       'X-Admin-MFA',
+      'X-Admin-Search',
       'X-Client-Op-Id',
     ],
     optionsSuccessStatus: 204,
@@ -132,6 +138,12 @@ app.use((req, res, next) =>
 // visitor's general API allowance, so they are mounted before it.
 app.use('/api/csp-report', cspReportRoutes);
 app.use('/api/client-errors', clientErrorRoutes);
+// Mail apps unsubscribe many people from one address, so this has its own limit too.
+app.use('/api/email', emailUpdatesRoutes);
+// The native app's update check. Many phones in Bangladesh share one carrier address, so it must
+// not count toward the general limit. It has no limit of its own either: the answer is a constant,
+// and refusing a call (which is logged to the database) would cost more than answering it.
+app.use('/api/app', appConfigRoutes);
 
 // Apply general rate limiter globally
 app.use(generalLimiter);
@@ -211,12 +223,15 @@ app.use('/api/admin/audit-log', adminAuditRoutes);
 app.use('/api/admin/feedback/mailbox', adminMailboxRoutes);
 app.use('/api/admin/feedback', adminFeedbackRoutes);
 app.use('/api/admin/stats', adminStatsRoutes);
+app.use('/api/admin/search', adminSearchRoutes);
 app.use('/api/admin/ops', adminOpsRoutes);
 app.use('/api/admin/announcements', adminAnnouncementRoutes);
 app.use('/api/admin/moon-sighting', adminMoonSightingRoutes);
 app.use('/api/admin/references', adminReferenceCheckRoutes);
 app.use('/api/admin/compose-email', composeEmailRoutes);
 app.use('/api/admin/update-emails', updateEmailRoutes);
+app.use('/api/admin/reply-templates', replyTemplateRoutes);
+app.use('/api/admin/email-preview', emailPreviewRoutes);
 
 // 404 handler
 app.use((_req: Request, res: Response) => {

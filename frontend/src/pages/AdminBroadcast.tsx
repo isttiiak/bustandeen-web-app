@@ -1,13 +1,15 @@
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MegaphoneIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import { countryName } from '@bustandeen/core';
+import { MegaphoneIcon } from '@heroicons/react/24/outline';
 import AnimatedBackground from '../components/AnimatedBackground.js';
-import { BTN_PRIMARY, CARD, OPTION_OFF, OPTION_ON } from '../components/bustanStyles.js';
+import { CARD, OPTION_OFF, OPTION_ON } from '../components/bustanStyles.js';
 import {
-  ADMIN_INPUT_SM,
-  AdminHero,
+  AdminTitle,
   BTN_SMALL,
   OPTION_CHIP,
+  PILL_EMERALD,
+  PILL_GOLD,
 } from '../components/admin/adminParts.js';
 import Seo from '../components/Seo.js';
 import AdminUpdateEmails from '../components/AdminUpdateEmails.js';
@@ -16,51 +18,69 @@ import {
   useAdminAnnouncements,
   useCreateAnnouncement,
   useDeactivateAnnouncement,
+  useUpdateAnnouncement,
 } from '../hooks/useAdminAnnouncements.js';
+import { askAdmin } from '../store/useAdminConfirmStore.js';
+import { useAdminDraft } from '../store/useAdminDraftStore.js';
+import {
+  EMPTY_BANNER,
+  bannerStatus,
+  formOf,
+  inputOf,
+  type BannerForm,
+} from '../utils/bannerForm.js';
+import { BannerEditor } from '../components/admin/BannerEditor.js';
+import { QueryState } from '../components/admin/QueryState.js';
 
 export default function AdminBroadcast() {
   const { t } = useTranslation();
-  const { data: announcements, isLoading } = useAdminAnnouncements();
+  const historyQuery = useAdminAnnouncements();
+  const announcements = historyQuery.data;
   const create = useCreateAnnouncement();
+  const update = useUpdateAnnouncement();
   const deactivate = useDeactivateAnnouncement();
-  const [form, setForm] = useState({ title: '', body: '' });
+  const [form, setForm] = useAdminDraft('banner', EMPTY_BANNER);
   const [tab, setTab] = useState<'banner' | 'email'>('banner');
   const titleRef = useRef<HTMLInputElement>(null);
   const [reopened, setReopened] = useState(false);
+  /** The banner being corrected; null while a new one is written. */
+  const [editing, setEditing] = useAdminDraft<string | null>('banner-editing', null);
+  const status = (a: AdminAnnouncement) => bannerStatus(a, announcements ?? []);
+  const corrected = editing ? announcements?.find((a) => a._id === editing) : undefined;
+  const mode = !editing ? 'new' : corrected && status(corrected) === 'waiting' ? 'waiting' : 'live';
 
-  // "Reopen as new": copy an earlier banner into the form so it can be edited and published again.
-  // The old row stays as it is; publishing creates a new banner and switches the active one off.
-  const reopen = (a: AdminAnnouncement) => {
-    setForm({ title: a.title, body: a.body });
-    setReopened(true);
+  const clearForm = () => {
+    setForm(EMPTY_BANNER);
+    setReopened(false);
+    setEditing(null);
+  };
+  const write = (next: BannerForm, id: string | null) => {
+    setForm(next);
+    setEditing(id);
+    setReopened(!id);
     titleRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     titleRef.current?.focus();
   };
 
-  const stop = (a: AdminAnnouncement) => {
-    if (
-      window.confirm(
-        t(
-          'adminBroadcast.deactivateConfirm',
-          'Deactivate "{{title}}"? Visitors stop seeing it right away.',
-          { title: a.title }
-        )
-      )
-    )
-      deactivate.mutate(a._id);
+  // "Reopen as new": copies an earlier banner, without its dates, to publish
+  // it again. The old row stays as it is.
+  const reopen = (a: AdminAnnouncement) => write({ ...formOf(a), starts: '', ends: '' }, null);
+
+  const stop = async (a: AdminAnnouncement) => {
+    const waiting = status(a) === 'waiting';
+    const yes = await askAdmin({
+      title: waiting ? `Do not show "${a.title}"?` : `Deactivate "${a.title}"?`,
+      message: waiting ? 'It will not start.' : 'Visitors stop seeing it right away.',
+      confirmLabel: waiting ? 'Do not show it' : 'Deactivate',
+      danger: true,
+    });
+    if (yes) deactivate.mutate(a._id);
   };
 
-  const publish = () => {
-    if (!form.title.trim() || !form.body.trim()) return;
-    create.mutate(
-      { title: form.title.trim(), body: form.body.trim() },
-      {
-        onSuccess: () => {
-          setForm({ title: '', body: '' });
-          setReopened(false);
-        },
-      }
-    );
+  const save = () => {
+    const input = inputOf(form);
+    if (editing) update.mutate({ id: editing, ...input }, { onSuccess: clearForm });
+    else create.mutate({ ...input, country: form.country || null }, { onSuccess: clearForm });
   };
 
   return (
@@ -71,8 +91,8 @@ export default function AdminBroadcast() {
         path="/admin/broadcast"
         index={false}
       />
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
-        <AdminHero
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+        <AdminTitle
           icon={MegaphoneIcon}
           title={t('adminBroadcast.pageTitle', 'Broadcast')}
           subtitle={t(
@@ -107,83 +127,48 @@ export default function AdminBroadcast() {
                 {t('adminBroadcast.title', 'Broadcast announcement')}
               </h2>
               <p className="text-sm text-white/80 mt-1">
-                {t(
-                  'adminBroadcast.subtitle',
-                  'Shows a banner at the top of every page on the public site (bustandeen.com), for signed-in and guest visitors alike. It never appears inside the admin panel. Only one can be active at a time; publishing a new one replaces it. Crossing it hides it only until the next reload; after three crossings it rests for 24 hours and then returns. Visitors can open the full text and choose "Close permanently", which removes it for good on that device (their own browser remembers, nothing is sent back to us).'
-                )}
+                Shown at the top of every page of the app, to guests too, never in this panel. A
+                visitor sees one banner: the last started that is for everyone or for their country.
+                A new one replaces the one before it for the same people. Their device compares the
+                country, it is not sent to us. Closing a banner hides it until the next visit, and
+                after three times for 24 hours. &quot;Close permanently&quot; is under See details.
               </p>
             </div>
 
-            <div className={`${CARD} p-4 space-y-3`}>
-              {reopened && (
-                <p className="text-white/80 text-xs">
-                  {t(
-                    'adminBroadcast.reopenedNote',
-                    'Copied from an earlier banner. Change what you need, then Publish: the new banner replaces the active one.'
-                  )}
-                </p>
-              )}
-              <input
-                ref={titleRef}
-                value={form.title}
-                onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
-                placeholder={t('adminBroadcast.titlePlaceholder', 'e.g. Ramadan hours changed')}
-                aria-label={t('adminBroadcast.titleLabel', 'Banner title')}
-                className={`${ADMIN_INPUT_SM} w-full`}
-              />
-              <textarea
-                value={form.body}
-                onChange={(e) => setForm((f) => ({ ...f, body: e.target.value }))}
-                rows={3}
-                aria-label={t('adminBroadcast.bodyLabel', 'Banner details')}
-                placeholder={t(
-                  'adminBroadcast.bodyPlaceholder',
-                  'Details shown next to the title…'
-                )}
-                className={`${ADMIN_INPUT_SM} w-full`}
-              />
-
-              {(form.title.trim() || form.body.trim()) && (
-                <div>
-                  <p className="text-white/70 text-[10px] uppercase tracking-wide font-bold mb-1.5">
-                    {t(
-                      'adminBroadcast.previewLabel',
-                      'Live preview: how it appears on the public site'
-                    )}
-                  </p>
-                  <div className="flex items-center justify-center gap-3 px-4 py-2 bg-brand-emerald/15 border border-brand-emerald/20 rounded-control text-sm">
-                    <span className="text-white/90 font-semibold truncate">
-                      {form.title.trim() ||
-                        t('adminBroadcast.titlePlaceholder', 'e.g. Ramadan hours changed')}
-                    </span>
-                    <span className="text-white/70 truncate">{form.body.trim()}</span>
-                    <XMarkIcon className="w-4 h-4 text-white/70 shrink-0" />
-                  </div>
-                </div>
-              )}
-
-              <button
-                onClick={publish}
-                disabled={!form.title.trim() || !form.body.trim() || create.isPending}
-                className={BTN_PRIMARY}
-              >
-                {create.isPending ? '…' : t('adminBroadcast.publish', 'Publish')}
-              </button>
-            </div>
+            <BannerEditor
+              // Its messages belong to the banner in the form.
+              key={editing ?? 'new'}
+              form={form}
+              onChange={(change) => setForm((f) => ({ ...f, ...change }))}
+              mode={mode}
+              note={
+                mode === 'live'
+                  ? 'You are correcting the banner that is on the site now. People who closed it will not see it again; for that, publish a new one.'
+                  : mode === 'waiting'
+                    ? 'You are correcting a banner that has not started yet.'
+                    : reopened
+                      ? 'Copied from an earlier banner. Change what you need, then publish it.'
+                      : undefined
+              }
+              titleRef={titleRef}
+              pending={create.isPending || update.isPending}
+              onSave={save}
+              onCancel={clearForm}
+            />
 
             <section className="space-y-3">
               <h2 className="font-bold text-sm uppercase tracking-widest text-white/80">
                 {t('adminBroadcast.history', 'History')}
               </h2>
               <div className={`${CARD} p-4 space-y-2`}>
-                {isLoading && (
-                  <p className="text-white/70 text-sm">{t('common.loading', 'Loading…')}</p>
-                )}
-                {!isLoading && announcements?.length === 0 && (
-                  <p className="text-white/70 text-sm">
-                    {t('adminBroadcast.empty', 'Nothing published yet.')}
-                  </p>
-                )}
+                <QueryState
+                  query={historyQuery}
+                  what="the banners"
+                  empty={
+                    announcements?.length === 0 &&
+                    t('adminBroadcast.empty', 'Nothing published yet.')
+                  }
+                />
                 {announcements?.map((a) => (
                   <div
                     key={a._id}
@@ -192,24 +177,34 @@ export default function AdminBroadcast() {
                     <div className="min-w-0">
                       <p className="text-white font-bold text-sm">
                         {a.title}{' '}
-                        {a.active && (
-                          <span className="text-brand-emerald text-[10px] font-bold uppercase tracking-wide ml-1">
-                            {t('adminBroadcast.active', 'active')}
+                        {status(a) !== 'over' && (
+                          <span className={status(a) === 'live' ? PILL_EMERALD : PILL_GOLD}>
+                            {status(a) === 'live' ? 'Active' : 'Starts later'}
                           </span>
                         )}
                       </p>
                       <p className="text-white/70 text-xs truncate">{a.body}</p>
-                      <p className="text-white/70 text-[10px] mt-0.5">
+                      <p className="text-white/70 text-xs mt-0.5 break-words">
                         {new Date(a.createdAt).toLocaleString()}, {a.createdBy}
+                        {`, for ${a.country ? countryName(a.country, 'en') : 'everyone'}`}
+                        {a.startsAt && `, starts ${new Date(a.startsAt).toLocaleString()}`}
+                        {a.expiresAt && `, ends ${new Date(a.expiresAt).toLocaleString()}`}
+                        {a.titleBn && ', with Bangla'}
+                        {a.link && `, link ${a.link}`}
                       </p>
                     </div>
-                    <div className="flex gap-2 shrink-0">
+                    <div className="flex flex-wrap justify-end gap-2 shrink-0 max-w-[50%]">
                       <button onClick={() => reopen(a)} className={BTN_SMALL}>
                         {t('adminBroadcast.reopen', 'Reopen as new')}
                       </button>
-                      {a.active && (
+                      {status(a) !== 'over' && (
+                        <button onClick={() => write(formOf(a), a._id)} className={BTN_SMALL}>
+                          Edit
+                        </button>
+                      )}
+                      {status(a) !== 'over' && (
                         <button onClick={() => stop(a)} className={BTN_SMALL}>
-                          {t('adminBroadcast.deactivate', 'Deactivate')}
+                          {status(a) === 'waiting' ? 'Do not show' : 'Deactivate'}
                         </button>
                       )}
                     </div>

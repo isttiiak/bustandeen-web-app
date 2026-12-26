@@ -1,22 +1,15 @@
 import { Request, Response, NextFunction } from 'express';
 import * as sadaqahService from '../services/sadaqah.service.js';
 import * as adminDonorAnalyticsService from '../services/adminDonorAnalytics.service.js';
-import { logAdminAction } from '../services/adminAudit.service.js';
+import { adminSearch, queryId } from '../utils/adminSearch.js';
+import { audit, isoDate } from '../utils/audit.js';
+import { handleServiceError } from '../utils/httpError.js';
 
 // req.params values are typed string | string[] (Express 5) — none of these
 // routes use repeated-param patterns, so just take the first value, matching
 // the same normalization zikr.controller.ts's removeTypeHandler already does.
 const paramString = (v: string | string[] | undefined): string =>
   (Array.isArray(v) ? v[0] : v) ?? '';
-
-const handleServiceError = (err: unknown, res: Response, next: NextFunction): void => {
-  const status = (err as { status?: number }).status;
-  if (status === 404 || status === 409) {
-    res.status(status).json({ ok: false, error: (err as Error).message });
-    return;
-  }
-  next(err);
-};
 
 export const listPendingHandler = async (
   _req: Request,
@@ -43,7 +36,11 @@ export const listAllHandler = async (
     // the same for its own zod-coerced query params.
     const page = req.query.page ? Number(req.query.page) : 1;
     const limit = req.query.limit ? Number(req.query.limit) : 20;
-    const result = await sadaqahService.listAll(status, page, limit);
+    const result = await sadaqahService.listAll(
+      { status, search: adminSearch(req), id: queryId(req.query.id) },
+      page,
+      limit
+    );
     res.json({ ok: true, ...result });
   } catch (err) {
     next(err);
@@ -96,14 +93,13 @@ export const verifyHandler = async (
       emailBody,
       'sadaqah'
     );
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'donation.verify',
-      targetType: 'Donation',
-      targetId: id,
-      metadata: emailSent ? undefined : { emailFailed: true },
-    });
+    await audit(
+      req,
+      'donation.verify',
+      'Donation',
+      id,
+      emailSent ? undefined : { emailFailed: true }
+    );
     res.json({ ok: true, donation, emailSent });
   } catch (err) {
     handleServiceError(err, res, next);
@@ -124,14 +120,13 @@ export const rejectHandler = async (
       emailBody,
       'sadaqah'
     );
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'donation.reject',
-      targetType: 'Donation',
-      targetId: id,
-      metadata: emailSent ? undefined : { emailFailed: true },
-    });
+    await audit(
+      req,
+      'donation.reject',
+      'Donation',
+      id,
+      emailSent ? undefined : { emailFailed: true }
+    );
     res.json({ ok: true, donation, emailSent });
   } catch (err) {
     handleServiceError(err, res, next);
@@ -145,13 +140,14 @@ export const deleteDonationHandler = async (
 ): Promise<void> => {
   try {
     const id = paramString(req.params.id);
-    await sadaqahService.deleteDonation(id, req.admin!.email);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'donation.delete',
-      targetType: 'Donation',
-      targetId: id,
+    const { amount, status, transactionDate } = await sadaqahService.deleteDonation(
+      id,
+      req.admin!.email
+    );
+    await audit(req, 'donation.delete', 'Donation', id, {
+      amount,
+      status,
+      date: isoDate(transactionDate),
     });
     res.json({ ok: true });
   } catch (err) {
@@ -191,14 +187,7 @@ export const addExpenseHandler = async (
       description,
       req.user.email ?? ''
     );
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'expense.add',
-      targetType: 'SadaqahExpense',
-      targetId: String(expense._id),
-      metadata: { amount, description },
-    });
+    await audit(req, 'expense.add', 'SadaqahExpense', String(expense._id), { amount, description });
     res.json({ ok: true, expense });
   } catch (err) {
     next(err);
@@ -212,13 +201,11 @@ export const deleteExpenseHandler = async (
 ): Promise<void> => {
   try {
     const id = paramString(req.params.id);
-    await sadaqahService.deleteExpense(id);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'expense.delete',
-      targetType: 'SadaqahExpense',
-      targetId: id,
+    const { amount, date, description } = await sadaqahService.deleteExpense(id);
+    await audit(req, 'expense.delete', 'SadaqahExpense', id, {
+      amount,
+      date: isoDate(date),
+      description,
     });
     res.json({ ok: true });
   } catch (err) {
@@ -262,13 +249,7 @@ export const publishQuarterlyHandler = async (
     const quarter = paramString(req.params.quarter);
     const { notes } = req.body as { notes?: string };
     const stats = await sadaqahService.publishQuarterly(quarter, notes);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'quarterly.publish',
-      targetType: 'DonationStats',
-      targetId: quarter,
-    });
+    await audit(req, 'quarterly.publish', 'DonationStats', quarter);
     res.json({ ok: true, stats });
   } catch (err) {
     next(err);
@@ -283,13 +264,7 @@ export const unpublishQuarterlyHandler = async (
   try {
     const quarter = paramString(req.params.quarter);
     const stats = await sadaqahService.unpublishQuarterly(quarter);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'quarterly.unpublish',
-      targetType: 'DonationStats',
-      targetId: quarter,
-    });
+    await audit(req, 'quarterly.unpublish', 'DonationStats', quarter);
     res.json({ ok: true, stats });
   } catch (err) {
     handleServiceError(err, res, next);
@@ -315,7 +290,7 @@ export const donorEmailDraftHandler = async (
   next: NextFunction
 ): Promise<void> => {
   try {
-    const email = typeof req.query.email === 'string' ? req.query.email : '';
+    const { email } = req.body as { email: string };
     const draft = await adminDonorAnalyticsService.getDonorEmailDraft(email);
     res.json({ ok: true, ...draft });
   } catch (err) {
@@ -331,13 +306,12 @@ export const donorEmailSendHandler = async (
   try {
     const { email, subject, body } = req.body as { email: string; subject: string; body: string };
     await adminDonorAnalyticsService.sendDonorEmail(email, subject, body);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'donor.email',
-      targetType: 'Donation',
-      targetId: email,
-    });
+    await audit(
+      req,
+      'donor.email',
+      'Donation',
+      await adminDonorAnalyticsService.donorAuditTarget(email)
+    );
     res.json({ ok: true });
   } catch (err) {
     handleServiceError(err, res, next);
@@ -352,13 +326,7 @@ export const deleteQuarterlyHandler = async (
   try {
     const quarter = paramString(req.params.quarter);
     const stats = await sadaqahService.deleteQuarterly(quarter);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'quarterly.delete',
-      targetType: 'DonationStats',
-      targetId: quarter,
-    });
+    await audit(req, 'quarterly.delete', 'DonationStats', quarter);
     res.json({ ok: true, stats });
   } catch (err) {
     next(err);
@@ -374,14 +342,7 @@ export const reopenDonationHandler = async (
   try {
     const id = paramString(req.params.id);
     const { donation, from } = await sadaqahService.reopenDonation(id);
-    await logAdminAction({
-      actorEmail: req.admin!.email,
-      actorRole: req.admin!.role,
-      action: 'donation.reopen',
-      targetType: 'Donation',
-      targetId: id,
-      metadata: { from, amount: donation.amount },
-    });
+    await audit(req, 'donation.reopen', 'Donation', id, { from, amount: donation.amount });
     res.json({ ok: true, donation });
   } catch (err) {
     handleServiceError(err, res, next);

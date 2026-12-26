@@ -32,7 +32,7 @@ import CycleDay from '../models/CycleDay.js';
 import CycleProfile from '../models/CycleProfile.js';
 import SocialProfile, { VISIBILITIES } from '../models/SocialProfile.js';
 import FeedbackMessage from '../models/FeedbackMessage.js';
-import Donation from '../models/Donation.js';
+import Donation, { donorEmailIs } from '../models/Donation.js';
 import { getPrefs, SYNCED_PREF_KEYS } from './userPrefs.service.js';
 import { getOrCreateProfile as getOrCreateSocialProfile } from './social.service.js';
 import { BACKUP_V2, importV2, type BackupFileV2 } from './backupV2.service.js';
@@ -94,7 +94,7 @@ export async function exportBackup(uid: string): Promise<PlainDoc> {
   const email = user?.email;
   // A donation belongs to the account either by sign-in at submit time or by
   // the email typed into the form (guests donate without an account).
-  const donationFilter = { $or: [{ userId: uid }, ...(email ? [{ email }] : [])] };
+  const donationFilter = { $or: [{ userId: uid }, ...(email ? [donorEmailIs(email)] : [])] };
 
   const [
     prefs,
@@ -275,8 +275,10 @@ export async function exportBackup(uid: string): Promise<PlainDoc> {
         : null,
       zikrLibraryRequests: cleanAll(zikrRequests),
       messagesToUs: cleanAll(feedback).map((f) => {
-        const { adminNote, ipAddress, ...rest } = f;
-        return rest;
+        // Our answers are theirs to keep; which admin wrote them is not.
+        const { adminNote, ipAddress, repliedBy, replies, ...rest } = f;
+        const ours = (replies ?? []) as { body: string; sentAt: Date }[];
+        return { ...rest, replies: ours.map(({ body, sentAt }) => ({ body, sentAt })) };
       }),
       sadaqahSubmissions: cleanAll(donations).map((d) => {
         // The reviewer's notes and the mail-threading id stay internal.

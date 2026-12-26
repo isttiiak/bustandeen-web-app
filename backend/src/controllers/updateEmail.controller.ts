@@ -1,7 +1,10 @@
 import { Request, Response, NextFunction } from 'express';
 import * as updateEmailService from '../services/updateEmail.service.js';
 import type { CampaignInput } from '../services/updateEmail.service.js';
-import { logAdminAction } from '../services/adminAudit.service.js';
+import type { IUpdateEmailCampaign } from '../models/UpdateEmailCampaign.js';
+import { audit } from '../utils/audit.js';
+import { inBackground } from '../utils/background.js';
+import { handleServiceError } from '../utils/httpError.js';
 
 const idParam = (req: Request): string => {
   const v = req.params['id'];
@@ -14,12 +17,7 @@ const handle =
     try {
       await fn(req, res);
     } catch (err) {
-      const status = (err as { status?: number }).status;
-      if (status === 400 || status === 404 || status === 409) {
-        res.status(status).json({ ok: false, error: (err as Error).message });
-        return;
-      }
-      next(err);
+      handleServiceError(err, res, next);
     }
   };
 
@@ -35,43 +33,69 @@ export const getHandler = handle(async (req, res) => {
   res.json({ ok: true, ...(await updateEmailService.getCampaign(idParam(req))) });
 });
 
-/** Creates the campaign and sends the first chunk; the page keeps calling
- * /continue until nothing is pending. */
+/** Answers at once; the server goes on sending when the page is closed. */
+const answerAndSend = (res: Response, campaign: IUpdateEmailCampaign): void => {
+  inBackground('Update email', updateEmailService.sendCampaign(campaign._id.toString()));
+  res.json({ ok: true, campaign: updateEmailService.summarise(campaign) });
+};
+
+const record = (req: Request, action: string, c: IUpdateEmailCampaign, recipients: number) =>
+  audit(req, action, 'UpdateEmailCampaign', c._id.toString(), { subject: c.subject, recipients });
+
+/** The Servant's goes out at once. An Ansar's waits for the Servant (owner
+ *  decision D2): an email to everyone cannot be taken back. */
 export const createHandler = handle(async (req, res) => {
+  const state = req.admin!.role === 'servant' ? 'sending' : 'prepared';
   const campaign = await updateEmailService.createCampaign(
     req.body as CampaignInput,
-    req.admin!.email
+    req.admin!.email,
+    state
   );
-  const { campaign: sent } = await updateEmailService.sendNextChunk(campaign._id.toString());
-  await logAdminAction({
-    actorEmail: req.admin!.email,
-    actorRole: req.admin!.role,
-    action: 'email.update.send',
-    targetType: 'UpdateEmailCampaign',
-    targetId: campaign._id.toString(),
-    metadata: { subject: campaign.subject, recipients: campaign.recipients.length },
-  });
-  res.json({ ok: true, campaign: updateEmailService.summarise(sent) });
+  if (state === 'prepared') {
+    await record(req, 'email.update.prepare', campaign, campaign.recipients.length);
+    res.json({ ok: true, campaign: updateEmailService.summarise(campaign) });
+    return;
+  }
+  // Before the first email, so a send that breaks off is still in the audit log.
+  await record(req, 'email.update.send', campaign, campaign.recipients.length);
+  answerAndSend(res, campaign);
 });
 
+/** The open page asks for this when nobody is sending a campaign that should
+ *  be: a run ends after some minutes. Not logged, it is the same send. */
 export const continueHandler = handle(async (req, res) => {
-  const { campaign, busy } = await updateEmailService.sendNextChunk(idParam(req));
-  // busy: another tab or request is sending this campaign's next chunk.
-  res.json({ ok: true, campaign: updateEmailService.summarise(campaign), busy });
+  answerAndSend(res, await updateEmailService.findCampaign(idParam(req)));
 });
 
-/** Logged: it sends the campaign again to everyone it failed for. The
- *  /continue calls that follow are the same send and are not logged one by one. */
+const pending = (c: IUpdateEmailCampaign) => updateEmailService.summarise(c).pending;
+
+export const pauseHandler = handle(async (req, res) => {
+  const campaign = await updateEmailService.pauseCampaign(idParam(req));
+  await record(req, 'email.update.pause', campaign, pending(campaign));
+  res.json({ ok: true, campaign: updateEmailService.summarise(campaign) });
+});
+
+export const cancelHandler = handle(async (req, res) => {
+  const campaign = await updateEmailService.cancelCampaign(idParam(req));
+  await record(req, 'email.update.cancel', campaign, pending(campaign));
+  res.json({ ok: true, campaign: updateEmailService.summarise(campaign) });
+});
+
+export const sendHandler = handle(async (req, res) => {
+  const campaign = await updateEmailService.sendPrepared(idParam(req));
+  await record(req, 'email.update.send', campaign, pending(campaign));
+  answerAndSend(res, campaign);
+});
+
+export const resumeHandler = handle(async (req, res) => {
+  const campaign = await updateEmailService.resumeCampaign(idParam(req));
+  await record(req, 'email.update.resume', campaign, pending(campaign));
+  answerAndSend(res, campaign);
+});
+
+/** Logged: it sends the campaign again to everyone it failed for. */
 export const retryHandler = handle(async (req, res) => {
   const campaign = await updateEmailService.retryFailed(idParam(req));
-  const summary = updateEmailService.summarise(campaign);
-  await logAdminAction({
-    actorEmail: req.admin!.email,
-    actorRole: req.admin!.role,
-    action: 'email.update.retry',
-    targetType: 'UpdateEmailCampaign',
-    targetId: summary._id,
-    metadata: { subject: summary.subject, recipients: summary.pending },
-  });
-  res.json({ ok: true, campaign: summary });
+  await record(req, 'email.update.retry', campaign, pending(campaign));
+  answerAndSend(res, campaign);
 });

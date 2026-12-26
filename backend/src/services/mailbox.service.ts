@@ -1,12 +1,7 @@
 import MailboxMessage, { IMailboxMessage, MailboxStatus } from '../models/MailboxMessage.js';
 import { sendMail } from './email.service.js';
 import { toSimpleHtml } from './sadaqahEmail.templates.js';
-
-const httpError = (status: number, message: string): Error & { status: number } => {
-  const err = new Error(message) as Error & { status: number };
-  err.status = status;
-  return err;
-};
+import { httpError } from '../utils/httpError.js';
 
 export interface MailboxListResult {
   messages: IMailboxMessage[];

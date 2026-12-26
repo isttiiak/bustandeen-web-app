@@ -49,9 +49,13 @@ export default function RayhanahFastingMakeup({
           <CrescentIcon className="w-4 h-4 shrink-0" />
           {t(
             'rayhanah.ramadanQadaWarning',
-            'Ramadan starts in {{days, number}} days, and {{count, number}} still to go before then.',
+            'Ramadan starts in {{days}}, and {{count, number}} still to go before then.',
             {
-              days: ramadanWindow.daysUntil,
+              days: t('fasting.untilRamadan', {
+                count: ramadanWindow.daysUntil,
+                defaultValue_one: '{{count, number}} day',
+                defaultValue_other: '{{count, number}} days',
+              }),
               count: qadaRemaining,
             }
           )}

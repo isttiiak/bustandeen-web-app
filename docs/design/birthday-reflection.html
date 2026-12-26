@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Birthday reflection prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri&family=El+Messiri:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Static sketch, not app code. Colours, radii and shadows are the app's own tokens
+         (styles/global.css). Arabic: excerpts copied by script from public/quran/uthmani
+         (Tanzil v1.1), never typed by hand. */
+      :root {
+        --void: 14 13 10;
+        --deep: 26 24 18;
+        --surface: 33 31 22;
+        --border: 58 52 37;
+        --sage: 122 158 110;
+        --sage-dim: 90 122 80;
+        --gold: 201 169 110;
+        --ink: 255 255 255;
+        --shade: 0 0 0;
+        --hero: 42 38 23;
+        --elev-1: 0 1px 0 rgb(0 0 0 / 0.4);
+        --elev-2: 0 10px 26px -14px rgb(0 0 0 / 0.75);
+        --elev-hero:
+          0 18px 40px -14px rgb(0 0 0 / 0.95), 0 0 0 1px rgb(201 169 110 / 0.16),
+          0 8px 30px -10px rgb(201 169 110 / 0.12);
+        color-scheme: dark;
+      }
+      [data-theme='light'] {
+        --void: 237 239 226;
+        --deep: 248 248 239;
+        --surface: 226 231 211;
+        --border: 198 206 176;
+        --sage: 54 81 46;
+        --sage-dim: 58 86 50;
+        --gold: 95 74 24;
+        --ink: 31 36 24;
+        --shade: 120 135 100;
+        --hero: 217 227 198;
+        --elev-1: 0 1px 2px rgb(40 50 25 / 0.14), 0 1px 0 rgb(40 50 25 / 0.06);
+        --elev-2: 0 12px 26px -10px rgb(40 50 25 / 0.42);
+        --elev-hero: 0 18px 36px -12px rgb(40 50 25 / 0.5);
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: rgb(var(--void));
+        color: rgb(var(--ink));
+        font:
+          400 14px/1.6 'Plus Jakarta Sans',
+          'Hind Siliguri',
+          system-ui,
+          sans-serif;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: 'El Messiri', 'Hind Siliguri', serif;
+        font-weight: 700;
+        line-height: 1.3;
+        text-wrap: balance;
+      }
+      button,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 2px solid rgb(var(--gold));
+        outline-offset: 2px;
+      }
+      svg {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+      }
+
+      /* Prototype controls (not part of the design) */
+      .bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 16px;
+        border-bottom: 1px solid rgb(var(--border));
+      }
+      .seg {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .seg span {
+        font-size: 12px;
+        opacity: 0.75;
+        margin-right: 4px;
+      }
+      .seg button {
+        min-height: 44px;
+        padding: 0 14px;
+        border: 1px solid rgb(var(--border));
+        border-radius: 12px;
+        background: rgb(var(--deep));
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .seg button[aria-pressed='true'] {
+        border-color: rgb(var(--sage));
+        background: rgb(var(--sage) / 0.14);
+      }
+
+      .stage {
+        display: grid;
+        grid-template-columns: minmax(0, 400px) minmax(0, 340px);
+        gap: 40px;
+        justify-content: center;
+        align-items: start;
+        padding: 28px 16px 48px;
+      }
+      @media (max-width: 800px) {
+        .stage {
+          grid-template-columns: minmax(0, 400px);
+          gap: 28px;
+        }
+      }
+      .side {
+        display: grid;
+        gap: 24px;
+      }
+      .label {
+        font-size: 12px;
+        opacity: 0.75;
+        margin-bottom: 8px;
+      }
+
+      .screen {
+        display: grid;
+        gap: 14px;
+      }
+      .card {
+        border: 1px solid rgb(var(--border));
+        border-radius: 20px;
+        background: rgb(var(--deep));
+        box-shadow: var(--elev-2);
+        padding: 18px;
+      }
+      .hero {
+        border: 1px solid rgb(var(--border));
+        border-radius: 50% 50% 20px 20px / 72px 72px 20px 20px;
+        background: linear-gradient(rgb(var(--hero)), rgb(var(--deep)));
+        box-shadow: var(--elev-hero);
+        padding: 40px 22px 24px;
+        text-align: center;
+      }
+      .medal {
+        width: 56px;
+        height: 56px;
+        margin: 0 auto 12px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        color: rgb(var(--gold));
+        background: rgb(var(--gold) / 0.1);
+        border: 1px solid rgb(var(--gold) / 0.3);
+      }
+      .hero h1 {
+        font-size: 27px;
+      }
+      .hero .date {
+        margin-top: 8px;
+        font-size: 13px;
+        opacity: 0.78;
+      }
+      .note {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid rgb(var(--border));
+        font-size: 13.5px;
+      }
+      .card h2 {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 17px;
+      }
+      .card h2 svg {
+        color: rgb(var(--gold));
+      }
+      .ar {
+        margin: 12px 0 8px;
+        font:
+          400 25px/2.05 'Amiri',
+          'Scheherazade New',
+          serif;
+        text-align: center;
+      }
+      .mean {
+        font-size: 14px;
+        opacity: 0.88;
+      }
+      .ref {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        margin-bottom: -10px;
+        font-size: 12px;
+        color: rgb(var(--gold));
+        text-underline-offset: 2px;
+      }
+      .item {
+        margin-top: 14px;
+      }
+      .close {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid rgb(var(--border));
+        font-weight: 600;
+      }
+      .field {
+        display: block;
+        margin-top: 12px;
+      }
+      .field span {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      textarea {
+        display: block;
+        width: 100%;
+        min-height: 68px;
+        resize: vertical;
+        padding: 10px 12px;
+        border: 1px solid rgb(var(--border));
+        border-radius: 12px;
+        background: rgb(var(--shade) / 0.18);
+      }
+      textarea::placeholder {
+        color: rgb(var(--ink) / 0.6);
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 12px;
+      }
+      .private {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        opacity: 0.78;
+      }
+      .btn {
+        min-height: 44px;
+        padding: 0 18px;
+        border: 0;
+        border-radius: 12px;
+        background: rgb(var(--sage-dim));
+        color: #fff;
+        font-weight: 700;
+        box-shadow: var(--elev-1);
+      }
+      .link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        min-height: 56px;
+        padding: 12px 16px;
+        text-align: left;
+        text-decoration: none;
+        border: 1px solid rgb(var(--border));
+        border-radius: 20px;
+        background: rgb(var(--deep));
+        box-shadow: var(--elev-1);
+      }
+      .link > svg:first-child {
+        color: rgb(var(--gold));
+      }
+      .link > svg:last-child {
+        opacity: 0.5;
+      }
+      .link div {
+        flex: 1;
+        min-width: 0;
+      }
+      .link b {
+        display: block;
+        line-height: 1.4;
+      }
+      .link small {
+        font-size: 12px;
+        opacity: 0.75;
+      }
+      details {
+        font-size: 13px;
+      }
+      summary {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        font-weight: 600;
+        opacity: 0.85;
+      }
+      summary::after {
+        content: '';
+        width: 7px;
+        height: 7px;
+        margin: -3px 0 0 10px;
+        border: solid currentColor;
+        border-width: 0 1.6px 1.6px 0;
+        transform: rotate(45deg);
+      }
+      details[open] summary::after {
+        margin-top: 4px;
+        transform: rotate(225deg);
+      }
+      details p {
+        opacity: 0.85;
+      }
+      .off {
+        min-height: 44px;
+        border: 0;
+        background: none;
+        font-size: 13px;
+        font-weight: 600;
+        opacity: 0.8;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      /* Profile switch: a real checkbox behind the drawn track */
+      .setting {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid rgb(var(--border));
+        cursor: pointer;
+      }
+      .setting div {
+        flex: 1;
+      }
+      .setting b {
+        display: block;
+        font-weight: 600;
+      }
+      .setting small {
+        display: block;
+        font-size: 12px;
+        opacity: 0.78;
+        line-height: 1.5;
+        margin-top: 2px;
+      }
+      .sw {
+        position: relative;
+        width: 44px;
+        height: 24px;
+        flex: none;
+        margin-top: 2px;
+      }
+      .sw input {
+        position: absolute;
+        left: 0;
+        top: -10px;
+        width: 44px;
+        height: 44px;
+        margin: 0;
+        opacity: 0;
+        z-index: 1;
+        cursor: pointer;
+      }
+      .sw i {
+        position: absolute;
+        inset: 0;
+        border: 1px solid rgb(var(--border));
+        border-radius: 99px;
+        background: rgb(var(--surface));
+        transition: background 0.15s;
+      }
+      .sw i::after {
+        content: '';
+        position: absolute;
+        left: 2px;
+        top: 2px;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: rgb(var(--ink) / 0.6);
+        transition: transform 0.15s;
+      }
+      .sw input:checked + i {
+        background: rgb(var(--sage));
+        border-color: rgb(var(--sage));
+      }
+      .sw input:checked + i::after {
+        transform: translateX(20px);
+        background: #fff;
+      }
+      .sw input:focus-visible + i {
+        outline: 2px solid rgb(var(--gold));
+        outline-offset: 2px;
+      }
+      .date-box {
+        margin-top: 6px;
+        padding: 10px 12px;
+        border: 1px solid rgb(var(--border));
+        border-radius: 12px;
+        background: rgb(var(--shade) / 0.18);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bar" role="group" aria-label="Prototype controls">
+      <div class="seg" data-set="theme">
+        <span>Theme</span><button data-v="dark">Dark</button><button data-v="light">Light</button>
+      </div>
+      <div class="seg" data-set="lang">
+        <span>Language</span><button data-v="en">English</button
+        ><button data-v="bn" lang="bn">বাংলা</button>
+      </div>
+      <div class="seg" data-set="age">
+        <span>Age</span><button data-v="28">28</button><button data-v="40">40</button
+        ><button data-v="55">55</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <main class="screen">
+        <section class="hero">
+          <div class="medal">
+            <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 20C4 10 10 4 20 4c0 10-6 16-16 16z" />
+              <path d="M4 20 14 10" />
+            </svg>
+          </div>
+          <h1 data-t="title"></h1>
+          <p class="date" data-t="date"></p>
+          <p class="note" data-t="note"></p>
+        </section>
+
+        <section class="card" data-stage="28">
+          <h2>
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="6.5" y="6.5" width="11" height="11" />
+              <rect x="6.5" y="6.5" width="11" height="11" transform="rotate(45 12 12)" /></svg
+            ><span data-t="youngH"></span>
+          </h2>
+          <div class="item">
+            <p class="mean" data-t="young1"></p>
+            <a
+              class="ref"
+              href="https://sunnah.com/bukhari:660"
+              target="_blank"
+              rel="noreferrer"
+              data-t="young1R"
+            ></a>
+          </div>
+          <div class="item">
+            <p class="mean" data-t="young2"></p>
+            <a
+              class="ref"
+              href="https://sunnah.com/bukhari:6502"
+              target="_blank"
+              rel="noreferrer"
+              data-t="young2R"
+            ></a>
+          </div>
+          <p class="close" data-t="youngEnd"></p>
+        </section>
+        <section class="card" data-stage="55">
+          <h2>
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="6.5" y="6.5" width="11" height="11" />
+              <rect x="6.5" y="6.5" width="11" height="11" transform="rotate(45 12 12)" /></svg
+            ><span data-t="laterH"></span>
+          </h2>
+          <div class="item">
+            <p class="mean" data-t="later1"></p>
+            <a
+              class="ref"
+              href="https://sunnah.com/bukhari:3851"
+              target="_blank"
+              rel="noreferrer"
+              data-t="later1R"
+            ></a>
+          </div>
+          <div class="item">
+            <p class="mean" data-t="later2"></p>
+            <a
+              class="ref"
+              href="https://sunnah.com/bukhari:2044"
+              target="_blank"
+              rel="noreferrer"
+              data-t="later2R"
+            ></a>
+          </div>
+          <div class="item">
+            <p class="mean" data-t="later3"></p>
+            <a
+              class="ref"
+              href="https://sunnah.com/tirmidhi:3747"
+              target="_blank"
+              rel="noreferrer"
+              data-t="later3R"
+            ></a>
+          </div>
+          <p class="close" data-t="laterEnd"></p>
+        </section>
+        <section class="card" data-stage="40">
+          <h2>
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="6.5" y="6.5" width="11" height="11" />
+              <rect x="6.5" y="6.5" width="11" height="11" transform="rotate(45 12 12)" /></svg
+            ><span data-t="fortyH"></span>
+          </h2>
+          <p class="ar" lang="ar" dir="rtl">
+            رَبِّ أَوْزِعْنِىٓ أَنْ أَشْكُرَ نِعْمَتَكَ ٱلَّتِىٓ أَنْعَمْتَ عَلَىَّ وَعَلَىٰ وَٰلِدَىَّ وَأَنْ أَعْمَلَ صَٰلِحًۭا تَرْضَىٰهُ وَأَصْلِحْ لِى فِى ذُرِّيَّتِىٓ ۖ
+            إِنِّى تُبْتُ إِلَيْكَ وَإِنِّى مِنَ ٱلْمُسْلِمِينَ
+          </p>
+          <p class="mean" data-t="fortyM"></p>
+          <a
+            class="ref"
+            href="https://quran.com/46/15"
+            target="_blank"
+            rel="noreferrer"
+            data-t="fortyR"
+          ></a>
+          <div class="item">
+            <p class="mean" data-t="forty2"></p>
+            <a
+              class="ref"
+              href="https://quran.com/46/16"
+              target="_blank"
+              rel="noreferrer"
+              data-t="forty2R"
+            ></a>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 20C4 10 10 4 20 4c0 10-6 16-16 16z" />
+              <path d="M4 20 14 10" /></svg
+            ><span data-t="thankH"></span>
+          </h2>
+          <p class="ar" lang="ar" dir="rtl">لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ</p>
+          <p class="mean" data-t="thankM"></p>
+          <a
+            class="ref"
+            href="https://quran.com/14/7"
+            target="_blank"
+            rel="noreferrer"
+            data-t="thankR"
+          ></a>
+        </section>
+
+        <section class="card">
+          <h2>
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M10.5 20.5 6.8 18a3 3 0 0 1-1.3-2.5V8.5a1.3 1.3 0 0 1 2.6 0V13M8.1 11V6a1.3 1.3 0 0 1 2.6 0v8.5"
+              />
+              <path
+                d="M13.5 20.5l3.7-2.5a3 3 0 0 0 1.3-2.5V8.5a1.3 1.3 0 0 0-2.6 0V13M15.9 11V6a1.3 1.3 0 0 0-2.6 0v8.5"
+              /></svg
+            ><span data-t="parentsH"></span>
+          </h2>
+          <p class="ar" lang="ar" dir="rtl">رَّبِّ ٱرْحَمْهُمَا كَمَا رَبَّيَانِى صَغِيرًۭا</p>
+          <p class="mean" data-t="parentsM"></p>
+          <a
+            class="ref"
+            href="https://quran.com/17/24"
+            target="_blank"
+            rel="noreferrer"
+            data-t="parentsR"
+          ></a>
+        </section>
+
+        <section class="card">
+          <h2>
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.5" />
+              <path d="M12 7.5V12l3 2" /></svg
+            ><span data-t="lookH"></span>
+          </h2>
+          <p class="ar" lang="ar" dir="rtl">وَلْتَنظُرْ نَفْسٌۭ مَّا قَدَّمَتْ لِغَدٍۢ</p>
+          <p class="mean" data-t="lookM"></p>
+          <a
+            class="ref"
+            href="https://quran.com/59/18"
+            target="_blank"
+            rel="noreferrer"
+            data-t="lookR"
+          ></a>
+          <label class="field"
+            ><span data-t="lookQ"></span><textarea data-p="lookP"></textarea>
+          </label>
+          <label class="field"
+            ><span data-t="intentQ"></span><textarea data-p="intentP"></textarea>
+          </label>
+          <div class="row">
+            <span class="private" role="status"
+              ><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="9" rx="2" />
+                <path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg
+              ><span id="saved" data-t="private"></span
+            ></span>
+            <button class="btn" id="save" data-t="save"></button>
+          </div>
+          <p class="mean" style="margin-top: 16px" data-t="lifeM"></p>
+          <a
+            class="ref"
+            href="https://sunnah.com/tirmidhi:2329"
+            target="_blank"
+            rel="noreferrer"
+            data-t="lifeR"
+          ></a>
+        </section>
+
+        <a class="link" href="#" data-stop>
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.4 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"
+            />
+          </svg>
+          <div><b data-t="sadaqah"></b><small data-t="sadaqahSub"></small></div>
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m9 5 7 7-7 7" />
+          </svg>
+        </a>
+
+        <details>
+          <summary data-t="whyH"></summary>
+          <p data-t="whyM"></p>
+        </details>
+        <button class="off" data-t="off" id="off"></button>
+      </main>
+
+      <aside class="side">
+        <div>
+          <p class="label" data-t="sideHome"></p>
+          <a class="link" id="homeCard" href="#" data-stop>
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 20C4 10 10 4 20 4c0 10-6 16-16 16z" />
+              <path d="M4 20 14 10" />
+            </svg>
+            <div><b data-t="title"></b><small data-t="homeSub"></small></div>
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m9 5 7 7-7 7" />
+            </svg>
+          </a>
+          <button class="off" id="homeTurnOff" data-t="homeTurnOff"></button>
+          <p id="homeOff" class="mean" data-t="homeOff" hidden></p>
+        </div>
+        <div>
+          <p class="label" data-t="sideProfile"></p>
+          <div class="card">
+            <b style="font-size: 13px" data-t="birth"></b>
+            <div class="date-box" data-t="birthV"></div>
+            <label class="setting">
+              <div><b data-t="setH"></b><small data-t="setM"></small></div>
+              <span class="sw"><input type="checkbox" role="switch" id="sw" checked /><i></i></span>
+            </label>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <script>
+      const T = {
+        en: {
+          title: 'Another year of life, alhamdulillah',
+          date: {
+            28: 'Friday, 25 December. You are 28 today.',
+            40: 'Friday, 25 December. You are 40 today.',
+            55: 'Friday, 25 December. You are 55 today.',
+          },
+          note: 'This date only reminds you how far you have come. Islam sets no special worship for it, and everything here is good on any day.',
+          youngH: 'Your strong years',
+          young1:
+            'Seven kinds of people will have the shade of Allah on the Day when there is no other shade. One of them is a young person who grew up worshipping Him.',
+          young1R: 'Sahih al-Bukhari 660',
+          young2:
+            'Allah says the deeds He loves most from us are the ones He made obligatory. Then, with extra good deeds, we keep coming closer until He loves us.',
+          young2R: 'Sahih al-Bukhari 6502',
+          youngEnd: 'Start where you are, even with one small habit.',
+          laterH: 'Your best deeds can still be ahead',
+          later1: 'The Prophet ﷺ was forty when revelation first came to him.',
+          later1R: 'Sahih al-Bukhari 3851',
+          later2:
+            'He used to spend ten days of Ramadan in itikaf. In the last year of his life, he spent twenty.',
+          later2R: 'Sahih al-Bukhari 2044',
+          later3:
+            'Umar (RA) led the Muslims after he had passed forty. He is one of the ten who were promised Paradise.',
+          later3R: 'Paradise: Jami at-Tirmidhi 3747, sahih',
+          laterEnd: 'Keep what you already do, and add a little more.',
+          forty2:
+            'In the next ayah there is good news for them: Allah accepts the good they did and overlooks their misdeeds.',
+          forty2R: 'From Quran 46:16',
+          fortyH: 'A dua for the age of forty',
+          fortyM:
+            'My Lord, help me to be thankful for Your favours to me and my parents, and to do good that pleases You. Make my children righteous. I turn to You in repentance, and I am one of those who submit to You.',
+          fortyR: 'From Quran 46:15',
+          thankH: 'Thank Allah',
+          thankM: 'If you are thankful, I will surely give you more.',
+          thankR: 'From Quran 14:7',
+          parentsH: 'Dua for your parents',
+          parentsM: 'My Lord, have mercy on them, as they raised me when I was small.',
+          parentsR: 'From Quran 17:24',
+          lookH: 'Look back, look ahead',
+          lookM: 'Let every soul look to what it has sent ahead for tomorrow.',
+          lookR: 'From Quran 59:18',
+          lookQ: 'What am I thankful for from this year?',
+          lookP: 'A few words are enough',
+          intentQ: 'One good thing to keep doing this year',
+          intentP: {
+            28: 'Small and steady, such as one page of Quran a day',
+            40: 'A fresh start, such as every prayer on time',
+            55: 'A little more, such as two rakat before Fajr',
+          },
+          private: 'Stays on this phone',
+          saved: 'Saved on this phone',
+          save: 'Save',
+          lifeM:
+            'The Prophet ﷺ was asked who the best people are. He said: those who live long and do good deeds.',
+          lifeR: 'Jami at-Tirmidhi 2329, hasan',
+          sadaqah: 'Give sadaqah',
+          sadaqahSub: 'Not a birthday charity. Just the sadaqah we give on any day.',
+          whyH: 'Why is this page so quiet?',
+          whyM: 'Scholars differ on marking a birthday, and many say not to celebrate it. So there is no celebration here and no special worship, only a reminder to do good. You can turn it off at any time.',
+          off: 'Turn off this reminder',
+          sideHome: 'On Home, that day only',
+          homeTurnOff: 'Turn off',
+          homeSub: 'Give thanks, and plan one good deed',
+          homeOff: 'The reminder is off, so Home shows nothing.',
+          sideProfile: 'In Profile, under Birth Date',
+          birth: 'Birth Date',
+          birthV: { 28: '25 December 1998', 40: '25 December 1986', 55: '25 December 1971' },
+          setH: 'Remind me quietly on this day',
+          setM: 'One card on Home. No email, and friends never see it. Turn it off whenever you like.',
+        },
+        bn: {
+          title: 'জীবনের আরও একটি বছর, আলহামদুলিল্লাহ',
+          date: {
+            28: 'শুক্রবার, ২৫ ডিসেম্বর। আজ আপনার বয়স ২৮ বছর।',
+            40: 'শুক্রবার, ২৫ ডিসেম্বর। আজ আপনার বয়স ৪০ বছর।',
+            55: 'শুক্রবার, ২৫ ডিসেম্বর। আজ আপনার বয়স ৫৫ বছর।',
+          },
+          note: 'এই তারিখ শুধু মনে করিয়ে দেয়, আপনি কতটা পথ এসেছেন। এর জন্য ইসলামে আলাদা কোনো ইবাদত নেই, আর এখানের সবকিছু যেকোনো দিনই ভালো।',
+          youngH: 'আপনার শক্তির বছরগুলো',
+          young1:
+            'যেদিন আল্লাহর ছায়া ছাড়া আর কোনো ছায়া থাকবে না, সেদিন সাত ধরনের মানুষ তাঁর ছায়া পাবে। তাদের একজন সেই তরুণ, যে আল্লাহর ইবাদতে বেড়ে উঠেছে।',
+          young1R: 'সহিহ বুখারি ৬৬০',
+          young2:
+            'আল্লাহ বলেন, তাঁর কাছে সবচেয়ে প্রিয় আমল হলো যা তিনি ফরজ করেছেন। এরপর নফল আমলের মাধ্যমে বান্দা তাঁর কাছে আসতে থাকে, একসময় তিনি তাকে ভালোবাসেন।',
+          young2R: 'সহিহ বুখারি ৬৫০২',
+          youngEnd: 'যেখানে আছেন সেখান থেকেই শুরু করুন, ছোট একটি অভ্যাস দিয়ে হলেও।',
+          laterH: 'আপনার সেরা আমল এখনো সামনে থাকতে পারে',
+          later1: 'নবী ﷺ-এর কাছে যখন প্রথম ওহি আসে, তখন তাঁর বয়স চল্লিশ।',
+          later1R: 'সহিহ বুখারি ৩৮৫১',
+          later2: 'তিনি রমজানে দশ দিন ইতিকাফ করতেন। জীবনের শেষ বছরে করেছেন বিশ দিন।',
+          later2R: 'সহিহ বুখারি ২০৪৪',
+          later3:
+            'উমর (রা.) চল্লিশ পেরোনোর পর মুসলিমদের নেতৃত্ব দিয়েছেন। তিনি জান্নাতের সুসংবাদ পাওয়া দশজনের একজন।',
+          later3R: 'জান্নাতের সুসংবাদ: জামে তিরমিজি ৩৭৪৭, সহিহ',
+          laterEnd: 'যা করছেন তা ধরে রাখুন, সঙ্গে আরেকটু যোগ করুন।',
+          forty2:
+            'পরের আয়াতেই তাদের জন্য সুসংবাদ আছে: আল্লাহ তাদের ভালো কাজ কবুল করেন এবং ভুলগুলো ক্ষমা করেন।',
+          forty2R: 'কুরআন ৪৬:১৬ থেকে',
+          fortyH: 'চল্লিশ বছর বয়সের দোয়া',
+          fortyM:
+            'হে আমার রব, আমাকে তাওফিক দিন, যেন আমাকে ও আমার মা-বাবাকে দেওয়া আপনার নিয়ামতের শুকরিয়া আদায় করি এবং এমন সৎকাজ করি যা আপনি পছন্দ করেন। আমার সন্তানদের নেককার করুন। আমি আপনার কাছে তওবা করলাম, আর আমি আপনার অনুগতদের একজন।',
+          fortyR: 'কুরআন ৪৬:১৫ থেকে',
+          thankH: 'আল্লাহর শুকরিয়া',
+          thankM: 'তোমরা কৃতজ্ঞ হলে আমি অবশ্যই তোমাদের আরও বাড়িয়ে দেব।',
+          thankR: 'কুরআন ১৪:৭ থেকে',
+          parentsH: 'মা-বাবার জন্য দোয়া',
+          parentsM: 'হে আমার রব, তাঁদের প্রতি দয়া করুন, যেমন তাঁরা ছোটবেলায় আমাকে লালন-পালন করেছেন।',
+          parentsR: 'কুরআন ১৭:২৪ থেকে',
+          lookH: 'ফিরে দেখা, সামনে দেখা',
+          lookM: 'প্রত্যেকে যেন ভেবে দেখে, আগামীকালের জন্য সে কী আগে পাঠিয়েছে।',
+          lookR: 'কুরআন ৫৯:১৮ থেকে',
+          lookQ: 'এই বছরের কোন জিনিসের জন্য আমি কৃতজ্ঞ?',
+          lookP: 'অল্প কয়েকটি কথাই যথেষ্ট',
+          intentQ: 'এ বছর নিয়মিত করার মতো একটি ভালো কাজ',
+          intentP: {
+            28: 'ছোট কিন্তু নিয়মিত, যেমন দিনে এক পৃষ্ঠা কুরআন',
+            40: 'নতুন করে শুরু, যেমন প্রতি নামাজ সময়মতো',
+            55: 'আরেকটু বেশি, যেমন ফজরের আগে দুই রাকাত',
+          },
+          private: 'শুধু এই ফোনেই থাকে',
+          saved: 'এই ফোনে রাখা হয়েছে',
+          save: 'সেভ করুন',
+          lifeM: 'নবী ﷺ-কে জিজ্ঞেস করা হলো, সেরা মানুষ কে? তিনি বললেন: যার জীবন দীর্ঘ এবং আমল সুন্দর।',
+          lifeR: 'জামে তিরমিজি ২৩২৯, হাসান',
+          sadaqah: 'সদকা করুন',
+          sadaqahSub: 'জন্মদিনের জন্য নয়। যেকোনো দিনের মতোই সাধারণ সদকা।',
+          whyH: 'এই পাতাটি এত সাদামাটা কেন?',
+          whyM: 'জন্মদিন পালন নিয়ে আলেমদের মতভেদ আছে, অনেকেই তা উদযাপন করতে নিষেধ করেন। তাই এখানে কোনো উদযাপন বা বিশেষ ইবাদত নেই, শুধু ভালো কাজের কথা মনে করিয়ে দেওয়া। যেকোনো সময় এটি বন্ধ করতে পারেন।',
+          off: 'এই রিমাইন্ডার বন্ধ করুন',
+          sideHome: 'হোমে, শুধু ওই দিন',
+          homeTurnOff: 'বন্ধ করুন',
+          homeSub: 'শুকরিয়া, আর একটি ভালো কাজের নিয়ত',
+          homeOff: 'রিমাইন্ডার বন্ধ, তাই হোমে কিছু দেখা যাবে না।',
+          sideProfile: 'প্রোফাইলে, জন্মতারিখের নিচে',
+          birth: 'জন্মতারিখ',
+          birthV: { 28: '২৫ ডিসেম্বর ১৯৯৮', 40: '২৫ ডিসেম্বর ১৯৮৬', 55: '২৫ ডিসেম্বর ১৯৭১' },
+          setH: 'এই দিনে আমাকে নীরবে মনে করিয়ে দিন',
+          setM: 'হোমে একটি কার্ড। কোনো ইমেইল নয়, বন্ধুরাও দেখবে না। যখন ইচ্ছা বন্ধ করতে পারেন।',
+        },
+      };
+      const state = { theme: 'dark', lang: 'en', age: '28' };
+      const $ = (s) => document.querySelector(s);
+      const all = (s) => document.querySelectorAll(s);
+      const text = (k) => {
+        const v = T[state.lang][k];
+        return typeof v === 'string' ? v : v[state.age];
+      };
+      function draw() {
+        document.documentElement.dataset.theme = state.theme;
+        document.documentElement.lang = state.lang;
+        all('[data-t]').forEach((el) => (el.textContent = text(el.dataset.t)));
+        all('[data-p]').forEach((el) => (el.placeholder = text(el.dataset.p)));
+        all('[data-set]').forEach((g) =>
+          g
+            .querySelectorAll('button')
+            .forEach((b) =>
+              b.setAttribute('aria-pressed', String(b.dataset.v === state[g.dataset.set]))
+            )
+        );
+        all('[data-stage]').forEach((el) => (el.hidden = el.dataset.stage !== state.age));
+        $('#homeTurnOff').hidden = !$('#sw').checked;
+        $('#homeCard').hidden = !$('#sw').checked;
+        $('#homeOff').hidden = $('#sw').checked;
+      }
+      all('[data-set] button').forEach((b) =>
+        b.addEventListener('click', () => {
+          state[b.closest('[data-set]').dataset.set] = b.dataset.v;
+          draw();
+        })
+      );
+      $('#sw').addEventListener('change', draw);
+      all('#off, #homeTurnOff').forEach((b) =>
+        b.addEventListener('click', () => {
+          $('#sw').checked = false;
+          draw();
+        })
+      );
+      // The sketch stores nothing; it only shows the message.
+      $('#save').addEventListener('click', () => ($('#saved').textContent = text('saved')));
+      all('[data-stop]').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
+      draw();
+    </script>
+  </body>
+</html>

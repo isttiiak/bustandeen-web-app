@@ -1,3 +1,4 @@
+import { ageInYears } from './birthday.js';
 import { computeCycleStats, daysBetween, type CycleHistory } from './cycleStats.js';
 import { computeBmi, bmiCategory } from './bodyStats.js';
 
@@ -41,16 +42,6 @@ export function pickCycles(history: CycleHistory, count: ReportRange): CycleHist
     logs: logs.filter((l) => l.startDate >= from),
     days: days.filter((d) => d.date >= from),
   };
-}
-
-export function ageInYears(birthDate: string | null | undefined, today: string): number | null {
-  const birth = birthDate?.slice(0, 10);
-  if (!birth || !/^\d{4}-\d{2}-\d{2}$/.test(birth)) return null;
-  const years =
-    Number(today.slice(0, 4)) -
-    Number(birth.slice(0, 4)) -
-    (today.slice(5) < birth.slice(5) ? 1 : 0);
-  return years >= 0 && years < 130 ? years : null;
 }
 
 export interface ReportPerson {

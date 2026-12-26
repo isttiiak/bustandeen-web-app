@@ -25,6 +25,7 @@ vi.mock('../hooks/useFasting.js', () => ({
 }));
 vi.mock('../hooks/useCycle.js', () => ({ useCycleSummary: () => ({ data: undefined }) }));
 vi.mock('../hooks/useSalatLog.js', () => ({ useSalatLog: () => ({ data: undefined }) }));
+vi.mock('../hooks/useNafl.js', () => ({ useNaflDay: () => ({ data: undefined }) }));
 vi.mock('../hooks/useAnalytics.js', () => ({ useAnalytics: () => ({ data: undefined }) }));
 vi.mock('../hooks/useQuran.js', () => ({ useQuranSummary: () => ({ data: undefined }) }));
 vi.mock('../components/SignInSheet.js', () => ({ useSignInGate: () => ({ canSave: () => true }) }));
@@ -112,7 +113,9 @@ describe.each(MODES)('Ramadan in %s mode', (mode) => {
   ])('at %s the night is %s, and marking it makes no fast', (iso, night) => {
     at(iso);
     expect(nightDate()).toBe(night);
-    renderHook(() => useRamadanPage()).result.current.toggleTarawih();
+    const page = renderHook(() => useRamadanPage()).result.current;
+    expect(page.naflDay).toBe(night); // nafl count by the same Hijri day (P7-06)
+    page.toggleTarawih();
     expect(h.tarawih).toEqual([{ night, tarawih: true }]);
     expect(h.upserts).toEqual([]);
   });

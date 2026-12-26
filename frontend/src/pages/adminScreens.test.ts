@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import layout from '../components/AdminLayout.tsx?raw';
+import adminMenu from '../components/admin/AdminMenu.tsx?raw';
+import adminNav from '../components/admin/adminNav.ts?raw';
 import gate from '../components/AdminGate.tsx?raw';
 import home from './AdminHome.tsx?raw';
 import users from './AdminUsers.tsx?raw';
@@ -9,6 +11,13 @@ import auditLog from './AdminAuditLog.tsx?raw';
 import feedback from './AdminFeedback.tsx?raw';
 import broadcast from './AdminBroadcast.tsx?raw';
 import references from './AdminReferences.tsx?raw';
+import zikrRequestCard from '../components/admin/ZikrRequestCard.tsx?raw';
+import zikrLibrary from '../components/admin/ZikrLibrary.tsx?raw';
+import userEmails from '../components/admin/UserEmails.tsx?raw';
+import userAccess from '../components/admin/UserAccess.tsx?raw';
+import updateRecipients from '../components/admin/UpdateRecipients.tsx?raw';
+import guide from './AdminGuide.tsx?raw';
+import practiceBanner from '../practice/PracticeBanner.tsx?raw';
 import compose from './AdminComposeEmail.tsx?raw';
 import zikrRequests from './AdminZikrRequests.tsx?raw';
 import sadaqah from './AdminSadaqah.tsx?raw';
@@ -21,14 +30,48 @@ import sadaqahAnalytics from '../components/admin/sadaqah/AnalyticsTab.tsx?raw';
 import sadaqahUtils from '../components/admin/sadaqah/adminSadaqahUtils.ts?raw';
 import opsHealth from './AdminOpsHealth.tsx?raw';
 import updateEmails from '../components/AdminUpdateEmails.tsx?raw';
+import fieldError from '../components/admin/FieldError.tsx?raw';
+import queryState from '../components/admin/QueryState.tsx?raw';
+import adminPager from '../components/admin/AdminPager.tsx?raw';
+import bannerPreview from '../components/admin/BannerPreview.tsx?raw';
+import categorySelect from '../components/admin/CategorySelect.tsx?raw';
+import choice from '../components/admin/Choice.tsx?raw';
+import copyButton from '../components/admin/CopyButton.tsx?raw';
+import areaPicker from '../components/admin/AreaPicker.tsx?raw';
+import backupCodes from '../components/admin/BackupCodes.tsx?raw';
+import inviteAnsar from '../components/admin/InviteAnsar.tsx?raw';
+import nameForm from '../components/admin/NameForm.tsx?raw';
+import ownMfaDialog from '../components/admin/OwnMfaDialog.tsx?raw';
+import myAccount from './AdminMyAccount.tsx?raw';
+import invitePage from './AdminInvite.tsx?raw';
+import emailChoices from '../components/admin/EmailChoices.tsx?raw';
+import emailPreview from '../components/admin/EmailPreview.tsx?raw';
+import feedbackCard from '../components/admin/FeedbackCard.tsx?raw';
+import oneEntryNote from '../components/admin/OneEntryNote.tsx?raw';
+import replyTemplates from '../components/admin/ReplyTemplates.tsx?raw';
+import libraryItemRow from '../components/admin/LibraryItemRow.tsx?raw';
+import zikrEntryFields from '../components/admin/ZikrEntryFields.tsx?raw';
+import updateEmailRow from '../components/admin/UpdateEmailRow.tsx?raw';
 import reauthDialog from '../components/admin/AdminReauthDialog.tsx?raw';
 import passwordDialog from '../components/admin/AdminPasswordDialog.tsx?raw';
 import dailyActivity from '../components/admin/DailyActivityPanel.tsx?raw';
+import adminTable from '../components/admin/AdminTable.tsx?raw';
+import deleteUserDialog from '../components/admin/DeleteUserDialog.tsx?raw';
+import userTimeline from '../components/admin/UserTimeline.tsx?raw';
+import bannerEditor from '../components/admin/BannerEditor.tsx?raw';
+import exportButton from '../components/admin/ExportButton.tsx?raw';
+import adminSearchBox from '../components/admin/AdminSearch.tsx?raw';
+import statementMatch from '../components/admin/sadaqah/StatementMatch.tsx?raw';
+import adminDialog from '../components/admin/AdminDialog.tsx?raw';
+import adminConfirm from '../components/admin/AdminConfirm.tsx?raw';
+import forgotPassword from '../components/admin/AdminForgotPassword.tsx?raw';
+import sessionEnding from '../components/admin/AdminSessionEnding.tsx?raw';
+import moonSighting from './AdminMoonSighting.tsx?raw';
 import mfaStep from '../components/admin/AdminMfaStep.tsx?raw';
 import founderMailbox from '../components/FounderMailbox.tsx?raw';
 
-// T3.2 Admin pages (staff only, English only): one arch hero per screen via
-// AdminHero, shared card/button classes, SVG icons, readable ink (no ink
+// T3.2 Admin pages (staff only, English only): the arch hero on Home, a compact
+// AdminTitle elsewhere (E6), shared card/button classes, SVG icons, readable ink (no ink
 // below /70), theme tokens and no em dashes in the visible copy. Every
 // admin page and shared admin component is listed here.
 const DASH_OR_EMOJI = /—|\p{Extended_Pictographic}|[✓✔←→↗]/u;
@@ -36,6 +79,12 @@ const stripComments = (src: string) => src.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm,
 
 const FILES: Record<string, string> = {
   AdminLayout: layout,
+  AdminMenu: adminMenu,
+  adminNav,
+  AdminDialog: adminDialog,
+  AdminConfirm: adminConfirm,
+  AdminForgotPassword: forgotPassword,
+  AdminSessionEnding: sessionEnding,
   AdminGate: gate,
   AdminHome: home,
   AdminUsers: users,
@@ -48,6 +97,35 @@ const FILES: Record<string, string> = {
   AdminComposeEmail: compose,
   AdminZikrRequests: zikrRequests,
   AdminUpdateEmails: updateEmails,
+  UpdateEmailRow: updateEmailRow,
+  FieldError: fieldError,
+  QueryState: queryState,
+  AdminPager: adminPager,
+  AdminTable: adminTable,
+  DeleteUserDialog: deleteUserDialog,
+  UserTimeline: userTimeline,
+  BannerEditor: bannerEditor,
+  ExportButton: exportButton,
+  AdminSearch: adminSearchBox,
+  StatementMatch: statementMatch,
+  LibraryItemRow: libraryItemRow,
+  BannerPreview: bannerPreview,
+  CategorySelect: categorySelect,
+  Choice: choice,
+  CopyButton: copyButton,
+  EmailChoices: emailChoices,
+  AreaPicker: areaPicker,
+  BackupCodes: backupCodes,
+  InviteAnsar: inviteAnsar,
+  NameForm: nameForm,
+  OwnMfaDialog: ownMfaDialog,
+  AdminMyAccount: myAccount,
+  AdminInvite: invitePage,
+  EmailPreview: emailPreview,
+  FeedbackCard: feedbackCard,
+  OneEntryNote: oneEntryNote,
+  ReplyTemplates: replyTemplates,
+  ZikrEntryFields: zikrEntryFields,
   AdminSadaqah: sadaqah,
   // The Sadaqah admin tabs, cut out of the page (audit P4-1).
   AdminSadaqahPendingCard: sadaqahPending,
@@ -63,11 +141,19 @@ const FILES: Record<string, string> = {
   DailyActivityPanel: dailyActivity,
   AdminMfaStep: mfaStep,
   FounderMailbox: founderMailbox,
+  AdminGuide: guide,
+  PracticeBanner: practiceBanner,
+  ZikrRequestCard: zikrRequestCard,
+  ZikrLibrary: zikrLibrary,
+  UserEmails: userEmails,
+  UserAccess: userAccess,
+  UpdateRecipients: updateRecipients,
 };
 const SCREENS: Record<string, string> = {
   AdminHome: home,
   AdminUsers: users,
   AdminUserDetail: userDetail,
+  AdminMyAccount: myAccount,
   AdminAccounts: accounts,
   AdminAuditLog: auditLog,
   AdminFeedback: feedback,
@@ -77,6 +163,8 @@ const SCREENS: Record<string, string> = {
   AdminZikrRequests: zikrRequests,
   AdminSadaqah: sadaqah,
   AdminOpsHealth: opsHealth,
+  AdminMoonSighting: moonSighting,
+  AdminGuide: guide,
 };
 
 describe('admin screens', () => {
@@ -89,8 +177,10 @@ describe('admin screens', () => {
     expect(src).not.toMatch(/className="(card|btn)\b|\bbtn btn-/);
   });
 
-  it.each(Object.entries(SCREENS))('%s: one AdminHero', (_n, code) => {
-    expect(code.match(/<AdminHero\b/g)).toHaveLength(1);
+  it.each(Object.entries(SCREENS))('%s: one title', (name, code) => {
+    expect(code.match(/<Admin(Hero|Title)\b/g)).toEqual([
+      name === 'AdminHome' ? '<AdminHero' : '<AdminTitle',
+    ]);
   });
 });
 
@@ -98,38 +188,50 @@ describe('admin screens', () => {
 // nothing" but came pre-filled, so a rejection email went out by default.
 describe('zikr request reject email', () => {
   it('starts blank; the draft is only fetched for Approve or on purpose', () => {
-    const start = zikrRequests.slice(
-      zikrRequests.indexOf('const startReview'),
-      zikrRequests.indexOf('const cancel')
+    const start = zikrRequestCard.slice(
+      zikrRequestCard.indexOf('const startReview'),
+      zikrRequestCard.indexOf('const cancel')
     );
     expect(start).toMatch(/if \(type === 'approving'\) loadDraft\('approved'\)/);
     expect(start).not.toMatch(/'rejected'/);
-    expect(zikrRequests).toMatch(/onClick=\{\(\) => loadDraft\('rejected'\)\}/);
-    expect(zikrRequests).toContain('Reject without email');
+    expect(zikrRequestCard).toMatch(/onClick=\{\(\) => loadDraft\('rejected'\)\}/);
+    expect(zikrRequestCard).toContain('Reject without email');
   });
 });
 
 // Reference checks (v5.193.0): clearing a public mark asks first.
 describe('reference checks', () => {
   it('Clear goes through the confirm dialog, never straight from the select', () => {
-    expect(references).toMatch(/else if \(m\) setToClear\(r\)/);
+    expect(references).toMatch(/if \(m\) void askToClear\(r\)/);
     expect(references).not.toMatch(/onChange=\{[^}]*clear\.mutate/);
-    expect(references).toContain('<ConfirmDialog');
+    expect(references).toMatch(/if \(yes\) clear\.mutate/);
   });
 });
 
 // Audit P2-8: the irreversible or public-facing admin buttons ask first, and a past banner can be
 // reopened as a new, editable one.
 describe('admin confirmations and reopen', () => {
+  // One dialog for every question (E5): Escape, focus and a phone screen work the same in all.
+  it.each([...Object.entries(FILES), ['AdminMoonSighting', moonSighting] as const])(
+    '%s uses the panel dialog: no browser prompt, no "click again"',
+    (_n, code) => {
+      const text = stripComments(code);
+      expect(text).not.toMatch(/window\.confirm|[^.\w]confirm\(\s*[t'"`]|<ConfirmDialog/);
+      expect(text).not.toMatch(/click again/i);
+      if (code !== adminDialog) expect(text).not.toMatch(/aria-modal|createPortal/);
+    }
+  );
+
   it('broadcast: Deactivate asks first, never calls the mutation straight from the click', () => {
     expect(broadcast).not.toMatch(/onClick=\{\(\) => deactivate\.mutate/);
-    expect(broadcast).toMatch(/window\.confirm\(/);
+    expect(broadcast).toMatch(/if \(yes\) deactivate\.mutate/);
     expect(broadcast).toMatch(/onClick=\{\(\) => stop\(a\)\}/);
   });
 
   it('broadcast: Reopen as new copies the old text into the form and publishes as a new banner', () => {
     expect(broadcast).toContain('Reopen as new');
-    expect(broadcast).toMatch(/setForm\(\{ title: a\.title, body: a\.body \}\)/);
+    // As a new one (null), and never with the old dates.
+    expect(broadcast).toMatch(/write\(\{ \.\.\.formOf\(a\), starts: '', ends: '' \}, null\)/);
     expect(broadcast).toMatch(/onClick=\{\(\) => reopen\(a\)\}/);
   });
 
@@ -140,8 +242,7 @@ describe('admin confirmations and reopen', () => {
     );
     for (const handler of ['confirmPublish', 'publishListed', 'unpublishListed', 'deleteListed']) {
       const body = sadaqahQuarterly.slice(sadaqahQuarterly.indexOf(`const ${handler} =`));
-      expect(body.slice(0, 400), handler).toMatch(/ask\(/);
+      expect(body.slice(0, 400), handler).toMatch(/await ask(Admin|ToPublish)\(/);
     }
-    expect(sadaqahQuarterly).toMatch(/window\.confirm\(/);
   });
 });

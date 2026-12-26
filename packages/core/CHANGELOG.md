@@ -3,6 +3,53 @@
 Core has its own version. A change in a rule's result is at least a minor version and is listed under
 "Rule changes" with its source.
 
+## 0.16.0
+
+### Added
+
+- `announcedHaramDays(inputs)`: the dates of Eid and Tashrīq that the country's announcements fix, from its own
+  records, for leaving a fast logged there before the announcement out of the counts (owner, 2026-12-24). Same rule
+  as `haramFast` on a `certain` day. No existing answer changes.
+
+## 0.15.0
+
+### Added
+
+- `CalendarDay.certain`, the value `resolveHijriDay` already gives (since 0.12.0): false for a forecast day. An
+  announced month's own record also covers its 30th before the next month is announced, so `record` alone could not
+  tell that the month may still end on the 29th. No date changes, and the golden vectors are the same.
+
+## 0.14.0
+
+### Moved, rule unchanged
+
+- `calendarMonth.ts`: `calendarDays` (a day with its weekday and its Gregorian, Hijri and Bengali dates), `monthDays`,
+  `stepMonth`, `weekdayOrder`, `leadingBlanks`, `calendarWindow`, `monthInWindow` (the website's `calendarMonth.ts`).
+- `bengaliCalendar.ts`: `bengaliDate`, `bengaliMonthLength`, the Bangladesh national calendar as Bangla Academy revised
+  it in 2019 (1 Boishakh is 14 April). Month names and Bangla digits stay with each client.
+- `calendarEvents.ts`: `dayEvents` and `upcomingEvents`. A country's holiday lists and national days are now passed in
+  (`CountryDays`, or null); the website's `calendarEvents.ts` passes its curated ones. Content stays with each client.
+
+### Golden vectors
+
+- `fixtures/calendar.json`, recorded from the website v5.210.0 before the move: Bengali dates (January 2026 to April
+  2028, plus the century leap-year cases) and month lengths; every day from October 2026 to April 2027 and every Hijri
+  month from January 2026 to February 2028 in five Hijri settings; Gregorian and Bengali months; the grid helpers;
+  the events of 2026 and 2027 under eight filters.
+
+## 0.13.0
+
+### Rule changes
+
+- `clampOffset`, and so the person's own offset in `resolveHijriDay`, keeps -2 to +2 (was -1 to +1; 2 read as 0). Why:
+  a country can announce a month two days from Umm al-Qura, which its records could already express but the person's
+  own choice could not (owner, 2026-12-23, D42). Every answer for -1, 0, +1 and Automatic is unchanged. A client on an
+  older core shows a stored 2 as plain Umm al-Qura until it updates.
+
+### Golden vectors
+
+- `fixtures/hijri.json`: new cases "user -2" and "user +2"; "user offset out of range" now holds 3 (was 2).
+
 ## 0.12.0
 
 ### Rule changes

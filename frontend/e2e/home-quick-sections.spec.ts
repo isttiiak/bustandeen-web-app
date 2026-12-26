@@ -187,6 +187,19 @@ test('Fasting: on a lone Friday Yes opens the Fasting page instead', async ({ pa
   await expect(page).toHaveURL(/\/fasting$/);
 });
 
+test('Fasting: a suggested Friday says not to fast it alone, until Thursday is fasted too', async ({
+  page,
+}) => {
+  // Friday 2027-05-07 is 1 Dhul Ḥijjah.
+  await demoHomeAt(page, '2027-05-06T09:00:00+06:00');
+  const card = page.getByTestId('quick-fasting');
+  await expect(card).toContainText('Next sunnah fast: Friday');
+  const note = card.getByTestId('friday-alone-note');
+  await expect(note).toContainText('Do not fast Friday by itself');
+  await card.getByRole('button', { name: 'Yes' }).click();
+  await expect(note).toHaveCount(0);
+});
+
 test('Settings lists the sections in order with switches', async ({ page }) => {
   await demoHomeAt(page, '2026-10-15T20:00:00+06:00');
   await page.evaluate(() => {

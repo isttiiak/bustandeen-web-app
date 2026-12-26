@@ -76,6 +76,8 @@ export interface ClientUser {
   hijriManual: boolean;
   dayStartMode: IUser['dayStartMode'];
   aiEnabled: boolean;
+  /** false = no update or re-engagement emails */
+  emailUpdates: boolean;
   onboardingRequired: boolean;
   onboardedAt: Date | null;
   totalCount: number;
@@ -115,6 +117,7 @@ export function toClientUser(user: IUser): ClientUser {
     hijriManual: hijriIsManual(user),
     dayStartMode: user.dayStartMode,
     aiEnabled: user.aiEnabled,
+    emailUpdates: !user.emailOptOutAt,
     onboardingRequired: user.onboardingRequired === true,
     onboardedAt: user.onboardedAt ?? null,
     totalCount: user.totalCount,
@@ -132,7 +135,8 @@ export interface UserUpdateFields {
   photoUrl?: string;
   avatarId?: AvatarId | null;
   gender?: 'male' | 'female' | 'other' | 'prefer_not_say';
-  birthDate?: Date | string;
+  /** null removes it */
+  birthDate?: Date | string | null;
   firstName?: string;
   lastName?: string;
   occupation?: string;
@@ -144,6 +148,8 @@ export interface UserUpdateFields {
   dayStartMode?: 'fajr' | 'midnight' | 'maghrib';
   prayerDatesFrom?: string;
   aiEnabled?: boolean;
+  /** Update and re-engagement emails: false turns them off. */
+  emailUpdates?: boolean;
   /** true = onboarding finished, skipped or dismissed. Only the first one is
    * recorded; it can't be un-set (the flow stays reachable from Settings). */
   onboarded?: true;
@@ -204,7 +210,8 @@ export async function setPrimaryEmail(uid: string, email: string): Promise<IUser
  * donations stay as money records without the account link, broadcast
  * recipient lists lose the uid, name and email. RateLimitHit keeps the uid
  * until its 30-day TTL (abuse checks); AdminAuditLog keeps the bare uid as the
- * target of past admin actions.
+ * target of past admin actions and, when an admin deleted the account, its join
+ * date and the admin's reason.
  */
 export async function deleteAccount(uid: string): Promise<void> {
   await purgeAccountData(uid);
@@ -258,7 +265,17 @@ export async function purgeAccountData(uid: string): Promise<void> {
     // Admin records that are kept, unlinked from the person.
     FeedbackMessage.updateMany(
       { userId: uid },
-      { $set: { userId: null, name: DELETED_ACCOUNT_NAME, email: '', ipAddress: null } }
+      {
+        $set: {
+          userId: null,
+          name: DELETED_ACCOUNT_NAME,
+          email: '',
+          ipAddress: null,
+          // The team's own words about the person, and answers that name them.
+          adminNote: null,
+          replies: [],
+        },
+      }
     ),
     ZikrRequest.updateMany(
       { userId: uid },
@@ -354,7 +371,8 @@ export async function updateUser(uid: string, fields: UserUpdateFields): Promise
     unset.avatarId = '';
   }
   if (fields.gender !== undefined) updates.gender = fields.gender;
-  if (fields.birthDate !== undefined) updates.birthDate = new Date(fields.birthDate);
+  if (fields.birthDate === null) unset.birthDate = '';
+  else if (fields.birthDate !== undefined) updates.birthDate = new Date(fields.birthDate);
   if (fields.firstName !== undefined) updates.firstName = fields.firstName;
   if (fields.lastName !== undefined) updates.lastName = fields.lastName;
   if (fields.occupation !== undefined) updates.occupation = fields.occupation;
@@ -372,6 +390,8 @@ export async function updateUser(uid: string, fields: UserUpdateFields): Promise
       await noteModeChange(uid, fields.dayStartMode, fields.prayerDatesFrom);
   }
   if (fields.aiEnabled !== undefined) updates.aiEnabled = fields.aiEnabled;
+  if (fields.emailUpdates !== undefined)
+    updates.emailOptOutAt = fields.emailUpdates ? null : new Date();
   if (fields.onboarded) {
     // Separate conditional write so a repeat call keeps the first timestamp.
     await User.updateOne({ uid, onboardedAt: null }, { $set: { onboardedAt: new Date() } });

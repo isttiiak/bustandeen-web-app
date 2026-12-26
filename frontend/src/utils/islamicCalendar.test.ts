@@ -20,7 +20,7 @@ import {
 import { getMaghribTime } from '@bustandeen/core';
 import { MemoryStorage } from '../test/memoryStorage.js';
 
-// Audit T2.1. The rules: Hijri dates follow Umm al-Qura plus the user's ±1 day
+// Audit T2.1. The rules: Hijri dates follow Umm al-Qura plus the user's ±2 day
 // moon-sighting offset; the Islamic day (and so "today's" Hijri date, special
 // days and Jumuʿah) advances at Maghrib, not midnight.
 //
@@ -100,7 +100,9 @@ describe('Hijri adjustment setting', () => {
     [-1, -1],
     [0, 0],
     [1, 1],
-    [2, 0],
+    [2, 2],
+    [-2, -2],
+    [3, 0],
     [-5, 0],
   ])('setHijriAdjustment(%i) stores %i', (input, stored) => {
     setHijriAdjustment(input);
@@ -144,6 +146,19 @@ describe('moon-sighting override (T4.1)', () => {
     expect(getHijriOffsetSource(day)).toMatchObject({ offset: 1, source: 'manual' });
     store.setItem('bustandeen_hijri_offset', '0');
     expect(getHijriOffsetSource(day)).toMatchObject({ offset: -1, source: 'country' });
+  });
+
+  it('two days either way is kept, from Settings and from the server (D42)', () => {
+    const day = noon('2027-02-20');
+    for (const days of [-2, 2]) {
+      setHijriAdjustment(days);
+      expect(getHijriOffsetSource(day)).toMatchObject({ offset: days, source: 'manual' });
+      setHijriAutomatic();
+      syncHijriFromServer(days, true);
+      expect(getHijriOffsetSource(day)).toMatchObject({ offset: days, source: 'manual' });
+    }
+    setHijriAdjustment(3);
+    expect(getHijriAdjustment(day)).toBe(0);
   });
 
   it('Settings: picking an offset is manual, Automatic follows the record', () => {

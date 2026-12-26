@@ -51,6 +51,7 @@ export default function ConfirmDialog({
             className="w-full max-w-xs rounded-card bg-brand-deep border border-red-400/25 shadow-elev-3 p-5 text-center"
             onClick={(e) => e.stopPropagation()}
             role="alertdialog"
+            aria-label={title}
             aria-modal="true"
           >
             <div className="w-11 h-11 mx-auto mb-2 rounded-full grid place-items-center bg-red-500/10 text-red-400">

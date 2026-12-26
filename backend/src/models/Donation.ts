@@ -10,8 +10,10 @@ export interface IDonation extends Document {
   amount: number;
   transactionDate: Date;
   message: string | null;
+  /** No longer asked for (v5.210.0): no page ever showed donor names. Kept for old records. */
   showNamePublicly: boolean;
   isAnonymous: boolean;
+  /** Set only when a signed-in donor chose to keep the donation in their history. */
   userId: string | null;
   status: 'pending' | 'verified' | 'rejected';
   verifiedAt: Date | null;
@@ -95,6 +97,7 @@ donationSchema.pre(
     'findOneAndUpdate',
     'findOneAndDelete',
     'countDocuments',
+    'distinct',
     'updateOne',
     'updateMany',
     'deleteOne',
@@ -106,6 +109,11 @@ donationSchema.pre('aggregate', function () {
   if (!(this.options as { withDeleted?: boolean } | undefined)?.withDeleted) {
     this.pipeline().unshift({ $match: { deletedAt: null } });
   }
+});
+
+/** Matches a donor's email whatever its case: it is stored as the donor typed it. */
+export const donorEmailIs = (email: string): Record<string, unknown> => ({
+  $expr: { $eq: [{ $toLower: '$email' }, email.trim().toLowerCase()] },
 });
 
 export default mongoose.model<IDonation>('Donation', donationSchema);

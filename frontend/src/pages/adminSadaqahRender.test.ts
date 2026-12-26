@@ -2,6 +2,7 @@ import { createElement, type ReactElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { I18nextProvider, initReactI18next } from 'react-i18next';
 import { createInstance } from 'i18next';
+import { MemoryRouter } from 'react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
@@ -105,13 +106,13 @@ const ALL = [
 
 function seedSubmissions(qc: QueryClient) {
   qc.setQueryData(['admin', 'sadaqah', 'pending'], PENDING);
-  qc.setQueryData(['admin', 'sadaqah', 'all', 'verified', 1, 100], {
+  qc.setQueryData(['admin', 'sadaqah', 'all', 'verified', '', '', 1, 100], {
     donations: [ALL[2]],
     total: 1,
     page: 1,
     limit: 100,
   });
-  qc.setQueryData(['admin', 'sadaqah', 'all', 'any', 1, 20], {
+  qc.setQueryData(['admin', 'sadaqah', 'all', 'any', '', '', 1, 20], {
     donations: ALL,
     total: 45,
     page: 1,
@@ -198,7 +199,15 @@ function render(
   for (const s of seed) s(qc);
   session.role = role;
   const html = renderToString(
-    createElement(I18nextProvider, { i18n }, createElement(QueryClientProvider, { client: qc }, el))
+    createElement(
+      MemoryRouter,
+      null,
+      createElement(
+        I18nextProvider,
+        { i18n },
+        createElement(QueryClientProvider, { client: qc }, el)
+      )
+    )
   );
   // One tag per line, so a baseline diff points at the node.
   return html.replace(/></g, '>\n<') + '\n';

@@ -920,6 +920,13 @@
         "section": "Printable Ramadan sheet notes",
         "sectionBn": "প্রিন্টযোগ্য রমজান শিটের নোট",
         "text": "Bukhari 2017"
+      },
+      {
+        "page": "sadaqah",
+        "section": "Blessed days to give",
+        "sectionBn": "দানের বরকতময় দিন",
+        "item": "An odd night of the last ten: seek Laylat al-Qadr",
+        "text": "Ṣaḥīḥ al-Bukhārī 2017"
       }
     ],
     "files": [
@@ -929,7 +936,8 @@
       "frontend/src/locales/en/common.json",
       "frontend/src/seo/locales/ramadanSheet.ts",
       "frontend/src/utils/islamicCalendar.ts",
-      "frontend/src/utils/ramadan.ts"
+      "frontend/src/utils/ramadan.ts",
+      "frontend/src/utils/sadaqahVirtueDays.ts"
     ]
   },
   "bukhari:2024": {
@@ -943,6 +951,19 @@
     ],
     "files": [
       "frontend/src/pages/RamadanAnalytics.tsx"
+    ]
+  },
+  "bukhari:2044": {
+    "places": [
+      {
+        "page": "birthday",
+        "section": "Reminder on your birth date",
+        "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+        "text": "Ṣaḥīḥ al-Bukhārī 2044"
+      }
+    ],
+    "files": [
+      "frontend/src/data/birthday.ts"
     ]
   },
   "bukhari:2311": {
@@ -1194,6 +1215,19 @@
       "frontend/src/hooks/useSalatLog.ts"
     ]
   },
+  "bukhari:3851": {
+    "places": [
+      {
+        "page": "birthday",
+        "section": "Reminder on your birth date",
+        "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+        "text": "Ṣaḥīḥ al-Bukhārī 3851"
+      }
+    ],
+    "files": [
+      "frontend/src/data/birthday.ts"
+    ]
+  },
   "bukhari:4205": {
     "places": [
       {
@@ -1358,7 +1392,7 @@
         "page": "sadaqah",
         "section": "Blessed days to give",
         "sectionBn": "দানের বরকতময় দিন",
-        "item": "It's Ramadan: the most generous month",
+        "item": "It's Ramadan: a month of giving",
         "text": "Ṣaḥīḥ al-Bukhārī 6"
       }
     ],
@@ -1389,12 +1423,6 @@
         "text": "Ṣaḥīḥ al-Bukhārī 6306"
       },
       {
-        "page": "admin",
-        "section": "Zikr requests: example reference",
-        "sectionBn": "যিকিরের অনুরোধ: উদাহরণ রেফারেন্স",
-        "text": "Bukhari 6306"
-      },
-      {
         "page": "duas",
         "section": "Duʿā by situation",
         "sectionBn": "পরিস্থিতি অনুযায়ী দুআ",
@@ -1418,7 +1446,6 @@
     ],
     "files": [
       "frontend/src/components/cycle/rayhanahShared.ts",
-      "frontend/src/pages/AdminZikrRequests.tsx",
       "frontend/src/seo/content/adhkar.ts",
       "frontend/src/seo/content/duas.ts",
       "frontend/src/utils/zikrLibrary.ts"
@@ -1575,6 +1602,32 @@
     ],
     "files": [
       "backend/src/services/welcomeEmail.templates.ts"
+    ]
+  },
+  "bukhari:6502": {
+    "places": [
+      {
+        "page": "birthday",
+        "section": "Reminder on your birth date",
+        "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+        "text": "Ṣaḥīḥ al-Bukhārī 6502"
+      }
+    ],
+    "files": [
+      "frontend/src/data/birthday.ts"
+    ]
+  },
+  "bukhari:660": {
+    "places": [
+      {
+        "page": "birthday",
+        "section": "Reminder on your birth date",
+        "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+        "text": "Ṣaḥīḥ al-Bukhārī 660"
+      }
+    ],
+    "files": [
+      "frontend/src/data/birthday.ts"
     ]
   },
   "bukhari:6682": {
@@ -2042,6 +2095,13 @@
         "section": "What's new (release notes)",
         "sectionBn": "নতুন কী (রিলিজ নোট)",
         "item": "Clearer Ramadan calendars",
+        "text": "Umm al-Qura calendar"
+      },
+      {
+        "page": "bayan",
+        "section": "What's new (release notes)",
+        "sectionBn": "নতুন কী (রিলিজ নোট)",
+        "item": "Move the Hijri date by up to two days",
         "text": "Umm al-Qura calendar"
       },
       {
@@ -2554,6 +2614,22 @@
     "files": [
       "frontend/src/seo/content/duas.ts",
       "frontend/src/utils/musafir.ts"
+    ]
+  },
+  "muslim:1348": {
+    "places": [
+      {
+        "page": "calendar",
+        "path": "/special-day/arafah",
+        "section": "References",
+        "sectionBn": "রেফারেন্স",
+        "item": "Day of Arafah",
+        "text": "Ṣaḥīḥ Muslim 1348"
+      }
+    ],
+    "files": [
+      "frontend/src/locales/en/common.json",
+      "frontend/src/utils/islamicCalendar.ts"
     ]
   },
   "muslim:1966": {
@@ -3459,6 +3535,32 @@
       "frontend/src/utils/quranMeta.ts"
     ]
   },
+  "quran:14:7": {
+    "places": [
+      {
+        "page": "birthday",
+        "section": "Reminder on your birth date",
+        "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+        "text": "Quran 14:7"
+      }
+    ],
+    "files": [
+      "frontend/src/data/birthday.ts"
+    ]
+  },
+  "quran:17:24": {
+    "places": [
+      {
+        "page": "birthday",
+        "section": "Reminder on your birth date",
+        "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+        "text": "Quran 17:24"
+      }
+    ],
+    "files": [
+      "frontend/src/data/birthday.ts"
+    ]
+  },
   "quran:18:9-26": {
     "places": [
       {
@@ -3825,6 +3927,33 @@
       "frontend/src/utils/quranMeta.ts"
     ]
   },
+  "quran:46:15": {
+    "places": [
+      {
+        "page": "birthday",
+        "section": "Reminder on your birth date",
+        "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+        "text": "Quran 46:15"
+      }
+    ],
+    "files": [
+      "frontend/src/data/birthday.ts",
+      "frontend/src/utils/birthday.ts"
+    ]
+  },
+  "quran:46:16": {
+    "places": [
+      {
+        "page": "birthday",
+        "section": "Reminder on your birth date",
+        "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+        "text": "Quran 46:16"
+      }
+    ],
+    "files": [
+      "frontend/src/data/birthday.ts"
+    ]
+  },
   "quran:4:101": {
     "places": [
       {
@@ -3864,6 +3993,19 @@
     ],
     "files": [
       "frontend/src/utils/postSalatQuran.ts"
+    ]
+  },
+  "quran:59:18": {
+    "places": [
+      {
+        "page": "birthday",
+        "section": "Reminder on your birth date",
+        "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+        "text": "Quran 59:18"
+      }
+    ],
+    "files": [
+      "frontend/src/data/birthday.ts"
     ]
   },
   "quran:5:3": {
@@ -4055,7 +4197,7 @@
         "page": "sadaqah",
         "section": "Blessed days to give",
         "sectionBn": "দানের বরকতময় দিন",
-        "item": "Laylat al-Qadr: a night better than 1,000 months",
+        "item": "An odd night of the last ten: seek Laylat al-Qadr",
         "text": "Quran 97:3"
       }
     ],
@@ -4210,6 +4352,19 @@
     ],
     "files": [
       "frontend/src/utils/quranMeta.ts"
+    ]
+  },
+  "tirmidhi:2329": {
+    "places": [
+      {
+        "page": "birthday",
+        "section": "Reminder on your birth date",
+        "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+        "text": "Jāmiʿ at-Tirmidhī 2329"
+      }
+    ],
+    "files": [
+      "frontend/src/data/birthday.ts"
     ]
   },
   "tirmidhi:2891": {
@@ -4474,6 +4629,19 @@
       "frontend/src/utils/islamicCalendar.ts"
     ]
   },
+  "tirmidhi:3747": {
+    "places": [
+      {
+        "page": "birthday",
+        "section": "Reminder on your birth date",
+        "sectionBn": "জন্ম তারিখের রিমাইন্ডার",
+        "text": "Jāmiʿ at-Tirmidhī 3747"
+      }
+    ],
+    "files": [
+      "frontend/src/data/birthday.ts"
+    ]
+  },
   "tirmidhi:415": {
     "places": [
       {
@@ -4641,14 +4809,14 @@
         "page": "sadaqah",
         "section": "Blessed days to give",
         "sectionBn": "দানের বরকতময় দিন",
-        "item": "Day of Arafah: the best day of the year",
+        "item": "The Day of Arafah: a blessed day to give",
         "text": "Jāmiʿ al-Tirmidhī 757"
       },
       {
         "page": "sadaqah",
         "section": "Blessed days to give",
         "sectionBn": "দানের বরকতময় দিন",
-        "item": "The first 10 days of Dhul Ḥijjah: give generously",
+        "item": "The first 10 days of Dhul Ḥijjah: a time to give",
         "text": "Jāmiʿ al-Tirmidhī 757"
       }
     ],

@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import {
   ArrowDownTrayIcon,
+  BellAlertIcon,
   BookOpenIcon,
   DevicePhoneMobileIcon,
   EyeSlashIcon,
@@ -25,15 +26,16 @@ import { CARD } from '../components/bustanStyles.js';
 type HeroIcon = typeof LockClosedIcon;
 
 const SECTION_KEYS: { Icon: HeroIcon; key: string; bodyCount: number }[] = [
-  { Icon: ArrowDownTrayIcon, key: 'whatWeStore', bodyCount: 8 },
+  { Icon: ArrowDownTrayIcon, key: 'whatWeStore', bodyCount: 10 },
   { Icon: EyeSlashIcon, key: 'sensitive', bodyCount: 1 },
-  { Icon: DevicePhoneMobileIcon, key: 'deviceOnly', bodyCount: 4 },
+  { Icon: DevicePhoneMobileIcon, key: 'deviceOnly', bodyCount: 5 },
+  { Icon: BellAlertIcon, key: 'phoneApp', bodyCount: 6 },
   { Icon: UsersIcon, key: 'friendsSee', bodyCount: 6 },
   { Icon: GlobeAltIcon, key: 'thirdParty', bodyCount: 3 },
   { Icon: GlobeAsiaAustraliaIcon, key: 'whereData', bodyCount: 2 },
   { Icon: BookOpenIcon, key: 'sources', bodyCount: 6 },
   { Icon: NoSymbolIcon, key: 'neverDo', bodyCount: 5 },
-  { Icon: TrashIcon, key: 'yourControl', bodyCount: 4 },
+  { Icon: TrashIcon, key: 'yourControl', bodyCount: 5 },
   { Icon: ScaleIcon, key: 'rights', bodyCount: 2 },
   { Icon: ShieldCheckIcon, key: 'protected', bodyCount: 5 },
   { Icon: UserIcon, key: 'children', bodyCount: 1 },

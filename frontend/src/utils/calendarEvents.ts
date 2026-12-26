@@ -1,9 +1,15 @@
-// What happens on a calendar day (Library calendar): Islamic days, government
-// holidays and national days, in that priority order (the day box shows the
-// first ones, the "This month" list shows them all). Pure: names of Islamic
-// days come from i18n (`specialDays.<id>.name`) in the screen, holiday and
-// national-day names from the curated data.
+// What happens on a calendar day (Library calendar). The rules (which events,
+// in which order) live in @bustandeen/core (calendarEvents.ts) since core
+// 0.14.0, shared with the native app; this file adds the website's curated
+// holidays and national days. Names of Islamic days come from i18n
+// (`specialDays.<id>.name`) in the screen, the others from the curated data.
 
+import {
+  dayEvents as coreDayEvents,
+  upcomingEvents as coreUpcomingEvents,
+  type CalendarEvent as CoreCalendarEvent,
+  type CalendarEventFilters,
+} from '@bustandeen/core';
 import {
   BD_HOLIDAY_YEARS,
   BD_NATIONAL_DAYS,
@@ -13,30 +19,12 @@ import {
 } from '../data/calendar/bd.js';
 import { NATIONAL_DAYS } from '../data/calendar/nationalDays.js';
 import type { CalendarDay } from './calendarMonth.js';
-import {
-  NIGHT_SPECIAL_DAYS,
-  RECURRING_SPECIAL_DAYS,
-  specialDayIds,
-  type SpecialDayId,
-} from './specialDayRules.js';
 
-export type CalendarEvent =
-  | { type: 'islamic'; id: SpecialDayId; night: boolean; recurring: boolean }
-  | { type: 'holiday'; holiday: Holiday }
-  | { type: 'national'; day: NationalDay };
+export type CalendarEvent = CoreCalendarEvent<Holiday, NationalDay>;
 
-export interface EventFilters {
+export interface EventFilters extends CalendarEventFilters {
   /** ISO country of the calendar (profile, else saved place); holidays and national days need one. */
   country: string | null;
-  islamic: boolean;
-  holidays: boolean;
-  national: boolean;
-  /** Monday and Thursday fasts (off unless asked for: they mark most weeks twice). */
-  monThu?: boolean;
-  /** The White Days, 13 to 15 of each Hijri month (on unless turned off). */
-  whiteDays?: boolean;
-  /** Fridays (off unless asked for: the grid already shades the weekend). */
-  fridays?: boolean;
 }
 
 interface CountryCalendar {
@@ -55,17 +43,8 @@ const COUNTRY_CALENDARS: Readonly<Record<string, CountryCalendar>> = {
   BD: { holidays: BD_HOLIDAY_YEARS, national: BD_NATIONAL_DAYS },
 };
 
-// The grid shades Fridays as the weekend and Monday/Thursday fasts are weekly:
-// as events they would mark most days, so the calendar leaves them out unless
-// a download asks for them (EventFilters.fridays / monThu).
-const shown = (id: SpecialDayId, f: EventFilters) =>
-  id === 'friday'
-    ? !!f.fridays
-    : id === 'fast_mon_thu'
-      ? !!f.monThu
-      : id === 'ayyam_al_bid'
-        ? f.whiteDays !== false
-        : true;
+const localDays = (country: string | null): CountryCalendar | null =>
+  (country && COUNTRY_CALENDARS[country]) || null;
 
 /** Whether a country has curated government holiday lists. */
 export const hasHolidays = (country: string | null) => holidayYears(country).length > 0;
@@ -104,60 +83,16 @@ export function holidaySources(
     .flatMap((y) => y.sources.map((s) => ({ year: y.year, ...s })));
 }
 
-/**
- * A day's events, Islamic first (yearly days before the ones that come every
- * month or week), then government holidays, then national days.
- */
-export function dayEvents(day: CalendarDay, filters: EventFilters): CalendarEvent[] {
-  const out: CalendarEvent[] = [];
-  if (filters.islamic) {
-    const ids = specialDayIds(day.hijri, day.weekday).filter((id) => shown(id, filters));
-    const yearly = ids.filter((id) => !RECURRING_SPECIAL_DAYS.has(id));
-    for (const id of [...yearly, ...ids.filter((id) => RECURRING_SPECIAL_DAYS.has(id)).reverse()]) {
-      out.push({
-        type: 'islamic',
-        id,
-        night: NIGHT_SPECIAL_DAYS.has(id),
-        recurring: RECURRING_SPECIAL_DAYS.has(id),
-      });
-    }
-  }
-  const local = filters.country ? COUNTRY_CALENDARS[filters.country] : undefined;
-  if (local && filters.holidays) {
-    const year = local.holidays.find((y) => y.year === Number(day.ymd.slice(0, 4)));
-    for (const holiday of year?.holidays ?? []) {
-      if (holiday.date === day.ymd) out.push({ type: 'holiday', holiday });
-    }
-  }
-  if (local && filters.national) {
-    const md = day.ymd.slice(5);
-    for (const nd of local.national)
-      if (nd.monthDay === md) out.push({ type: 'national', day: nd });
-  }
-  return out;
-}
+/** A day's events: Islamic, then government holidays, then national days. */
+export const dayEvents = (day: CalendarDay, filters: EventFilters): CalendarEvent[] =>
+  coreDayEvents(day, filters, localDays(filters.country));
 
-/**
- * Events in the `days` given (e.g. the next 30), without the ones that come
- * every month (Ayyam al-Bid); the first ten days of Dhul Hijjah count once,
- * on the 1st.
- */
-export function upcomingEvents(
+/** Events in the `days` given (e.g. the next 30), without the weekly and monthly ones. */
+export const upcomingEvents = (
   days: readonly CalendarDay[],
   filters: EventFilters
-): { day: CalendarDay; event: CalendarEvent }[] {
-  const out: { day: CalendarDay; event: CalendarEvent }[] = [];
-  for (const day of days) {
-    for (const event of dayEvents(day, filters)) {
-      if (event.type === 'islamic' && event.recurring) continue;
-      if (event.type === 'islamic' && event.id === 'dhul_hijjah_first10' && day.hijri.day !== 1) {
-        continue;
-      }
-      out.push({ day, event });
-    }
-  }
-  return out;
-}
+): { day: CalendarDay; event: CalendarEvent }[] =>
+  coreUpcomingEvents(days, filters, localDays(filters.country));
 
 /** Whether a day is a government holiday (its number is shown in the holiday colour). */
 export const isHoliday = (events: readonly CalendarEvent[]) =>

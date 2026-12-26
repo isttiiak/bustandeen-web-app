@@ -1,30 +1,25 @@
-import { useState, FormEvent } from 'react';
+import { useState } from 'react';
 import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 import AnimatedBackground from '../components/AnimatedBackground.js';
-import { PlusIcon, ShieldCheckIcon } from '@heroicons/react/24/outline';
+import { ShieldCheckIcon } from '@heroicons/react/24/outline';
 import Seo from '../components/Seo.js';
+import { askAdmin } from '../store/useAdminConfirmStore.js';
 import {
   ADMIN_INPUT_SM,
-  AdminHero,
+  AdminTitle,
   BTN_DANGER,
   BTN_SMALL,
-  OPTION_CHIP,
   PILL_EMERALD,
   PILL_GOLD,
   PILL_MUTED,
 } from '../components/admin/adminParts.js';
-import {
-  BTN_PRIMARY,
-  BTN_SECONDARY,
-  CARD,
-  OPTION_OFF,
-  OPTION_ON,
-} from '../components/bustanStyles.js';
+import { AdminTable } from '../components/admin/AdminTable.js';
+import { CARD } from '../components/bustanStyles.js';
 import { useAdminStore } from '../store/useAdminStore.js';
 import {
   useAdminAccounts,
-  useCreateAdminAccount,
+  useRenameAdminAccount,
   useSetAdminAccountActive,
   useSetAdminAccountDomain,
   useSendAdminPasswordReset,
@@ -32,150 +27,11 @@ import {
   useAdminMfaPolicy,
   useSetAdminMfaPolicy,
   AdminAccountListItem,
-  type AdminFirebaseLink,
 } from '../hooks/useAdminAccounts.js';
 import type { AnsarDomain } from '../store/useAdminStore.js';
-
-function AddAnsarForm() {
-  const { t } = useTranslation();
-  const create = useCreateAdminAccount();
-  const [form, setForm] = useState({ email: '', password: '', displayName: '' });
-  const [ansarDomain, setAnsarDomain] = useState<'sadaqah' | 'general'>('general');
-  const [open, setOpen] = useState(false);
-  const [linkNotice, setLinkNotice] = useState<{ email: string; link: AdminFirebaseLink } | null>(
-    null
-  );
-
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!form.email || form.password.length < 8) return;
-    const email = form.email.trim().toLowerCase();
-    create.mutate(
-      { ...form, role: 'ansar', ansarDomain },
-      {
-        onSuccess: (data) => {
-          setLinkNotice(
-            data.firebase === 'linked' || data.firebase === 'reclaimed'
-              ? { email, link: data.firebase }
-              : null
-          );
-          setForm({ email: '', password: '', displayName: '' });
-          setAnsarDomain('general');
-          setOpen(false);
-        },
-      }
-    );
-  };
-
-  if (!open) {
-    return (
-      <div className="space-y-2">
-        {linkNotice && (
-          <p role="status" className="text-xs text-white/80 max-w-sm">
-            {linkNotice.link === 'linked'
-              ? t(
-                  'adminAccounts.linkedExisting',
-                  '{{email}} already had a verified Bustandeen account. It is now an Ansar and signs in to the panel with that account’s own password, not the one typed here.',
-                  { email: linkNotice.email }
-                )
-              : t(
-                  'adminAccounts.reclaimedExisting',
-                  '{{email}} had an unverified Bustandeen account. Its password is now the one typed here and any old sign-ins were ended.',
-                  { email: linkNotice.email }
-                )}
-          </p>
-        )}
-        <button
-          onClick={() => {
-            setLinkNotice(null);
-            setOpen(true);
-          }}
-          className={BTN_PRIMARY}
-        >
-          <PlusIcon className="w-4 h-4" aria-hidden="true" />
-          {t('adminAccounts.addAnsar', 'Add Ansar')}
-        </button>
-      </div>
-    );
-  }
-
-  return (
-    <form
-      onSubmit={submit}
-      className="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4 space-y-3 max-w-sm"
-    >
-      <input
-        type="email"
-        required
-        value={form.email}
-        onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-        placeholder={t('adminAccounts.emailPlaceholder', 'Ansar email')}
-        aria-label={t('adminAccounts.emailPlaceholder', 'Ansar email')}
-        className={`${ADMIN_INPUT_SM} w-full`}
-      />
-      <input
-        value={form.displayName}
-        onChange={(e) => setForm((f) => ({ ...f, displayName: e.target.value }))}
-        placeholder={t('adminAccounts.namePlaceholder', 'Display name (optional)')}
-        aria-label={t('adminAccounts.namePlaceholder', 'Display name (optional)')}
-        className={`${ADMIN_INPUT_SM} w-full`}
-      />
-      <input
-        type="password"
-        required
-        minLength={8}
-        value={form.password}
-        onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))}
-        placeholder={t('adminAccounts.passwordPlaceholder', 'Temporary password (min 8 chars)')}
-        aria-label={t('adminAccounts.passwordPlaceholder', 'Temporary password (min 8 chars)')}
-        className={`${ADMIN_INPUT_SM} w-full`}
-      />
-      <div>
-        <p className="text-xs text-white/70 mb-1">
-          {t('adminAccounts.domainLabel', 'Which area does this Ansar manage?')}
-        </p>
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={() => setAnsarDomain('general')}
-            aria-pressed={ansarDomain === 'general'}
-            className={`${OPTION_CHIP} flex-1 justify-center ${ansarDomain === 'general' ? OPTION_ON : OPTION_OFF}`}
-          >
-            {t('adminAccounts.domainGeneral', 'General (zikr review, etc.)')}
-          </button>
-          <button
-            type="button"
-            onClick={() => setAnsarDomain('sadaqah')}
-            aria-pressed={ansarDomain === 'sadaqah'}
-            className={`${OPTION_CHIP} flex-1 justify-center ${ansarDomain === 'sadaqah' ? OPTION_ON : OPTION_OFF}`}
-          >
-            {t('adminAccounts.domainSadaqah', 'Sadaqah only')}
-          </button>
-        </div>
-      </div>
-      {create.isError && (
-        <p className="text-red-400 text-xs">
-          {t(
-            'adminAccounts.createError',
-            'Could not create this account. The email may already exist.'
-          )}
-        </p>
-      )}
-      <div className="flex gap-2">
-        <button type="submit" disabled={create.isPending} className={BTN_PRIMARY}>
-          {create.isPending ? (
-            <span className="loading loading-spinner loading-xs" aria-label="Creating" />
-          ) : (
-            t('adminAccounts.create', 'Create')
-          )}
-        </button>
-        <button type="button" onClick={() => setOpen(false)} className={BTN_SECONDARY}>
-          {t('adminAccounts.cancel', 'Cancel')}
-        </button>
-      </div>
-    </form>
-  );
-}
+import { InviteAnsar } from '../components/admin/InviteAnsar.js';
+import { NameForm } from '../components/admin/NameForm.js';
+import { QueryState } from '../components/admin/QueryState.js';
 
 /**
  * T1.4: one switch for every admin. Off (the launch default) = password only,
@@ -186,30 +42,31 @@ function TwoStepCard({ accounts }: { accounts: AdminAccountListItem[] | undefine
   const { t } = useTranslation();
   const myEmail = useAdminStore((s) => s.email);
   const startMfaSetup = useAdminStore((s) => s.startMfaSetup);
-  const { data: policy } = useAdminMfaPolicy();
+  const policyQuery = useAdminMfaPolicy();
+  const policy = policyQuery.data;
   const setPolicy = useSetAdminMfaPolicy();
   const on = policy?.mfaRequired ?? false;
   const me = accounts?.find((a) => a.email === myEmail);
   const notSetUp = accounts?.filter((a) => a.active && !a.mfaEnabled).map((a) => a.email) ?? [];
 
-  const toggle = () => {
-    const ok = window.confirm(
+  const toggle = async () => {
+    const yes = await askAdmin(
       on
-        ? t(
-            'adminAccounts.twoStepOffConfirm',
-            'Turn two-step sign-in off for every admin? A password alone will open the panel until you turn it back on.'
-          )
-        : me?.mfaEnabled
-          ? t(
-              'adminAccounts.twoStepOnConfirm',
-              'Turn two-step sign-in on for every admin? Each one needs their authenticator code at the next sign-in, and anyone without one sets it up first.'
-            )
-          : t(
-              'adminAccounts.twoStepOnSetupConfirm',
-              'Turn two-step sign-in on for every admin? You have no authenticator yet, so you set one up straight after this.'
-            )
+        ? {
+            title: 'Turn two-step sign-in off for every admin?',
+            message: 'A password alone will open the panel until you turn it back on.',
+            confirmLabel: 'Turn off',
+            danger: true,
+          }
+        : {
+            title: 'Turn two-step sign-in on for every admin?',
+            message: me?.mfaEnabled
+              ? 'Each one needs their authenticator code at the next sign-in, and anyone without one sets it up first.'
+              : 'You have no authenticator yet, so you set one up straight after this.',
+            confirmLabel: 'Turn on',
+          }
     );
-    if (ok) setPolicy.mutate(!on);
+    if (yes) setPolicy.mutate(!on);
   };
 
   return (
@@ -218,21 +75,26 @@ function TwoStepCard({ accounts }: { accounts: AdminAccountListItem[] | undefine
         <div className="space-y-1">
           <h2 id="two-step-title" className="font-display text-white font-bold text-base">
             {t('adminAccounts.twoStepTitle', 'Two-step sign-in')}{' '}
-            <span className={on ? PILL_EMERALD : PILL_MUTED}>
-              {on ? t('adminAccounts.twoStepOn', 'On') : t('adminAccounts.twoStepOff', 'Off')}
-            </span>
+            {policy && (
+              <span className={on ? PILL_EMERALD : PILL_MUTED}>
+                {on ? t('adminAccounts.twoStepOn', 'On') : t('adminAccounts.twoStepOff', 'Off')}
+              </span>
+            )}
           </h2>
-          <p className="text-sm text-white/80">
-            {on
-              ? t(
-                  'adminAccounts.twoStepOnText',
-                  'Every admin enters a code from their authenticator app after the password.'
-                )
-              : t(
-                  'adminAccounts.twoStepOffText',
-                  'Admins sign in with the password only. Turn it on before the panel is used by others.'
-                )}
-          </p>
+          <QueryState query={policyQuery} what="the two-step setting" />
+          {policy && (
+            <p className="text-sm text-white/80">
+              {on
+                ? t(
+                    'adminAccounts.twoStepOnText',
+                    'Every admin enters a code from their authenticator app after the password.'
+                  )
+                : t(
+                    'adminAccounts.twoStepOffText',
+                    'Admins sign in with the password only. Turn it on before the panel is used by others.'
+                  )}
+            </p>
+          )}
         </div>
         <button
           type="button"
@@ -256,7 +118,7 @@ function TwoStepCard({ accounts }: { accounts: AdminAccountListItem[] | undefine
           })}
         </p>
       )}
-      {me && !me.mfaEnabled && !on && (
+      {policy && me && !me.mfaEnabled && !on && (
         <button type="button" onClick={startMfaSetup} className={BTN_SMALL}>
           {t('adminAccounts.setUpMine', 'Set up my authenticator now')}
         </button>
@@ -277,12 +139,76 @@ function AccountRow({ account }: { account: AdminAccountListItem }) {
   const setDomain = useSetAdminAccountDomain();
   const sendReset = useSendAdminPasswordReset();
   const resetMfa = useResetAdminMfa();
+  const rename = useRenameAdminAccount();
+  const [naming, setNaming] = useState(false);
   const isSelf = account.email === myEmail;
+  const who = account.displayName ? `${account.displayName} (${account.email})` : account.email;
+
+  const changeActive = async () => {
+    const yes = await askAdmin(
+      account.active
+        ? {
+            title: 'Deactivate this admin?',
+            message: `${who} loses access to the panel at once, on every device. You can reactivate them later.`,
+            confirmLabel: 'Deactivate',
+            danger: true,
+          }
+        : {
+            title: 'Reactivate this admin?',
+            message: `${who} can use the panel again after signing in.`,
+            confirmLabel: 'Reactivate',
+          }
+    );
+    if (yes) setActive.mutate({ id: account.id, active: !account.active });
+  };
+
+  // The select keeps showing the current area until the answer is yes.
+  const changeArea = async (ansarDomain: AnsarDomain) => {
+    const yes = await askAdmin({
+      title: 'Change what they manage?',
+      message:
+        ansarDomain === 'sadaqah'
+          ? `${who} will review donations and expenses, and no longer see zikr requests, feedback and announcements.`
+          : `${who} will handle zikr requests, feedback and announcements, and no longer see donations and expenses.`,
+      confirmLabel: 'Change area',
+    });
+    if (yes) setDomain.mutate({ id: account.id, ansarDomain });
+  };
+
+  const removeAuthenticator = async () => {
+    const yes = await askAdmin({
+      title: 'Turn off their authenticator?',
+      message: `${who} sets up a new one at their next sign-in. Do this only if they lost their phone.`,
+      confirmLabel: 'Turn off',
+      danger: true,
+    });
+    if (yes) resetMfa.mutate(account.id);
+  };
 
   return (
     <tr className="border-b border-brand-border/60 last:border-0">
-      <td className="px-3 py-2 text-white/80">{account.email}</td>
-      <td className="px-3 py-2">
+      <td className="px-3 py-2 text-white/80">
+        {account.displayName && !naming && (
+          <span className="block font-bold text-white">{account.displayName}</span>
+        )}
+        <span className="break-all">{account.email}</span>
+        {naming && (
+          <div className="mt-2">
+            <NameForm
+              label={`Name of ${account.email}`}
+              start={account.displayName ?? ''}
+              busy={rename.isPending}
+              onSave={(displayName) =>
+                rename.mutate(
+                  { id: account.id, displayName },
+                  { onSuccess: () => setNaming(false) }
+                )
+              }
+            />
+          </div>
+        )}
+      </td>
+      <td data-label="Role" className="px-3 py-2">
         <span
           className={`${account.role === 'servant' ? PILL_GOLD : PILL_EMERALD} uppercase tracking-wide`}
         >
@@ -291,13 +217,11 @@ function AccountRow({ account }: { account: AdminAccountListItem }) {
             : t('adminGate.ansar', 'Ansar')}
         </span>
       </td>
-      <td className="px-3 py-2">
+      <td data-label="Domain" className="px-3 py-2">
         {account.role === 'ansar' ? (
           <select
             value={account.ansarDomain ?? 'general'}
-            onChange={(e) =>
-              setDomain.mutate({ id: account.id, ansarDomain: e.target.value as AnsarDomain })
-            }
+            onChange={(e) => void changeArea(e.target.value as AnsarDomain)}
             disabled={setDomain.isPending}
             aria-label={t('adminAccounts.colDomain', 'Domain')}
             className={`${ADMIN_INPUT_SM} !py-1 text-xs disabled:opacity-50`}
@@ -311,24 +235,32 @@ function AccountRow({ account }: { account: AdminAccountListItem }) {
           </span>
         )}
       </td>
-      <td className="px-3 py-2 text-white/70">
+      <td data-label="Status" className="px-3 py-2 text-white/70">
         {account.active
           ? t('adminAccounts.active', 'Active')
           : t('adminAccounts.inactive', 'Deactivated')}
       </td>
-      <td className="px-3 py-2 text-white/70">
+      <td data-label="Authenticator" className="px-3 py-2 text-white/70">
         {account.mfaEnabled
           ? t('adminAccounts.mfaOn', 'On')
           : t('adminAccounts.mfaOff', 'Not set up')}
       </td>
-      <td className="px-3 py-2 text-white/70">
-        {account.lastLoginAt ? new Date(account.lastLoginAt).toLocaleString() : '-'}
+      <td data-label="Last active" className="px-3 py-2 text-white/70">
+        {account.lastActiveAt ? new Date(account.lastActiveAt).toLocaleString() : '-'}
       </td>
       <td className="px-3 py-2">
         {!isSelf && (
           <div className="flex flex-wrap items-center gap-2">
             <button
-              onClick={() => setActive.mutate({ id: account.id, active: !account.active })}
+              type="button"
+              onClick={() => setNaming((on) => !on)}
+              aria-expanded={naming}
+              className={BTN_SMALL}
+            >
+              {naming ? 'Close name' : 'Edit name'}
+            </button>
+            <button
+              onClick={changeActive}
               disabled={setActive.isPending}
               className={account.active ? BTN_DANGER : BTN_SMALL}
             >
@@ -352,18 +284,7 @@ function AccountRow({ account }: { account: AdminAccountListItem }) {
             )}
             {account.mfaEnabled && (
               <button
-                onClick={() => {
-                  if (
-                    window.confirm(
-                      t(
-                        'adminAccounts.resetMfaConfirm',
-                        'Turn off their authenticator? They set up a new one at their next sign-in. Do this only if they lost their phone.'
-                      )
-                    )
-                  ) {
-                    resetMfa.mutate(account.id);
-                  }
-                }}
+                onClick={removeAuthenticator}
                 disabled={resetMfa.isPending}
                 className={BTN_SMALL}
                 title={t(
@@ -393,9 +314,20 @@ function AccountRow({ account }: { account: AdminAccountListItem }) {
   );
 }
 
+const COLUMNS = [
+  { label: 'Email' },
+  { label: 'Role' },
+  { label: 'Domain' },
+  { label: 'Status' },
+  { label: 'Authenticator' },
+  { label: 'Last active' },
+  {},
+];
+
 export default function AdminAccounts() {
   const { t } = useTranslation();
-  const { data: accounts, isLoading } = useAdminAccounts();
+  const query = useAdminAccounts();
+  const accounts = query.data;
 
   return (
     <AnimatedBackground variant="dark">
@@ -405,46 +337,27 @@ export default function AdminAccounts() {
         path="/admin/accounts"
         index={false}
       />
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
-        <AdminHero
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+        <AdminTitle
           icon={ShieldCheckIcon}
-          title={t('adminAccounts.title', 'Manage Ansars')}
+          title={t('adminAccounts.title', 'Ansars')}
           subtitle={t(
             'adminAccounts.subtitle',
-            'Servant-only. Add a new Ansar, change which area they manage, or revoke an existing one. Every change takes effect immediately.'
+            'Servant-only. Invite an Ansar, change what they manage, or end their access. Every change takes effect immediately.'
           )}
         />
 
         <TwoStepCard accounts={accounts} />
 
-        <AddAnsarForm />
+        <InviteAnsar />
 
-        <div className="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="text-left text-white/70 text-xs uppercase tracking-wide border-b border-brand-border">
-                <th className="px-3 py-2">{t('adminAccounts.colEmail', 'Email')}</th>
-                <th className="px-3 py-2">{t('adminAccounts.colRole', 'Role')}</th>
-                <th className="px-3 py-2">{t('adminAccounts.colDomain', 'Domain')}</th>
-                <th className="px-3 py-2">{t('adminAccounts.colStatus', 'Status')}</th>
-                <th className="px-3 py-2">{t('adminAccounts.colMfa', 'Authenticator')}</th>
-                <th className="px-3 py-2">{t('adminAccounts.colLastLogin', 'Last login')}</th>
-                <th className="px-3 py-2" />
-              </tr>
-            </thead>
-            <tbody>
-              {isLoading && (
-                <tr>
-                  <td colSpan={7} className="text-center text-white/70 py-6">
-                    {t('common.loading', 'Loading…')}
-                  </td>
-                </tr>
-              )}
-              {accounts?.map((a) => (
-                <AccountRow key={a.id} account={a} />
-              ))}
-            </tbody>
-          </table>
+        <div className="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 overflow-hidden">
+          <AdminTable label="Admin accounts" columns={COLUMNS}>
+            <QueryState query={query} what="the accounts" colSpan={7} />
+            {accounts?.map((a) => (
+              <AccountRow key={a.id} account={a} />
+            ))}
+          </AdminTable>
         </div>
       </div>
     </AnimatedBackground>

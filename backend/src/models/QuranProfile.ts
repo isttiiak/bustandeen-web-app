@@ -35,7 +35,7 @@ export interface IQuranProfile extends Document {
   /** Times each surah has been read to the end ("1".."114") — powers the
    * "top surahs" list (completions, not raw ayat). */
   surahCounts: Map<string, number>;
-  /** Saved ayat [{surah, ayah}] — capped at 100 */
+  /** Saved ayat [{surah, ayah}] — capped at 500 (BOOKMARK_LIMIT) */
   bookmarks: Array<{ surah: number; ayah: number }>;
   /** Reading/display preferences — server-side so they're consistent across
    * devices, mirroring readerPos's own rationale above. Defaults here match

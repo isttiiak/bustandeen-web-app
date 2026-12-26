@@ -3,16 +3,40 @@ import { m as motion } from 'framer-motion';
 import toast from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
 import { BTN_PRIMARY, CARD } from '../../bustanStyles.js';
-import { BTN_DANGER, BTN_SMALL } from '../adminParts.js';
+import {
+  BTN_DANGER,
+  BTN_SMALL,
+  PILL_EMERALD,
+  PILL_GOLD,
+  PILL_MUTED,
+  PILL_RED,
+} from '../adminParts.js';
 import {
   useEmailDraft,
   useRejectDonation,
   useVerifyDonation,
 } from '../../../hooks/useAdminSadaqah.js';
 import type { Donation } from '../../../types/api.js';
-import { donorLabel } from './adminSadaqahUtils.js';
+import type { StatementMatch } from '../../../utils/statement.js';
+import { waitingTime } from '../../../utils/adminWaiting.js';
+import { CopyButton } from '../CopyButton.js';
+import { donorLabel, pendingCardId } from './adminSadaqahUtils.js';
 
-export function PendingCard({ donation }: { donation: Donation }) {
+const MATCH: Record<StatementMatch['kind'], { text: string; pill: string }> = {
+  match: { text: 'On the statement, same amount', pill: PILL_EMERALD },
+  amount: { text: 'On the statement, different amount', pill: PILL_RED },
+  several: { text: 'More than once on the statement', pill: PILL_RED },
+  missing: { text: 'Not on the statement', pill: PILL_GOLD },
+};
+
+export function PendingCard({
+  donation,
+  match,
+}: {
+  donation: Donation;
+  /** What the opened statement says about it, if one is open. */
+  match?: StatementMatch | undefined;
+}) {
   const { t } = useTranslation();
   const draft = useEmailDraft();
   const verify = useVerifyDonation();
@@ -38,8 +62,10 @@ export function PendingCard({ donation }: { donation: Donation }) {
     // The status change always goes through regardless of the email — this
     // only warns the admin that the donor was never actually notified, so
     // they know to follow up (see sadaqah.service.ts's DonationActionResult).
-    const warnIfEmailFailed = (res: { emailSent: boolean }) => {
-      if (!res.emailSent) {
+    const afterDecision = (res: { emailSent: boolean }) => {
+      if (res.emailSent) {
+        toast.success(t('adminSadaqah.saved', 'Saved.'));
+      } else {
         toast.error(
           t(
             'adminSadaqah.emailFailedWarning',
@@ -49,14 +75,17 @@ export function PendingCard({ donation }: { donation: Donation }) {
       }
     };
     if (mode === 'verified')
-      verify.mutate({ id: donation._id, emailBody }, { onSuccess: warnIfEmailFailed });
+      verify.mutate({ id: donation._id, emailBody }, { onSuccess: afterDecision });
     if (mode === 'rejected')
-      reject.mutate({ id: donation._id, emailBody }, { onSuccess: warnIfEmailFailed });
+      reject.mutate({ id: donation._id, emailBody }, { onSuccess: afterDecision });
   };
+  const wait = waitingTime(donation.createdAt);
   const sending = verify.isPending || reject.isPending;
 
   return (
     <motion.div
+      id={pendingCardId(donation._id)}
+      tabIndex={-1}
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       className={`${CARD} p-4 space-y-3`}
@@ -73,18 +102,28 @@ export function PendingCard({ donation }: { donation: Donation }) {
             )}
           </p>
           <p className="text-white/70 text-xs mt-0.5">
-            {donation.email} · {donation.phone}
+            <span className="break-all">{donation.email}</span>
+          </p>
+          <p className="text-white/70 text-xs flex items-center">
+            {donation.phone}
+            <CopyButton text={donation.phone} what="phone number" />
           </p>
         </div>
-        <p className="text-brand-gold font-bold text-lg shrink-0">
-          {donation.amount.toLocaleString()} <span className="text-xs">BDT</span>
-        </p>
+        <div className="shrink-0 text-right">
+          <p className="text-brand-gold font-bold text-lg">
+            {donation.amount.toLocaleString()} <span className="text-xs">BDT</span>
+          </p>
+          <span className={wait.level === 'new' ? PILL_MUTED : PILL_GOLD}>Waiting {wait.text}</span>
+        </div>
       </div>
 
       <div className="grid grid-cols-2 gap-2 text-xs">
         <div className="rounded-control bg-shade/20 px-3 py-2">
           <p className="text-white/70">{t('adminSadaqah.trxId', 'Transaction ID')}</p>
-          <p className="text-white font-mono font-bold">{donation.transactionId}</p>
+          <p className="text-white font-mono font-bold flex items-center justify-between break-all">
+            {donation.transactionId}
+            <CopyButton text={donation.transactionId} what="transaction ID" />
+          </p>
         </div>
         <div className="rounded-control bg-shade/20 px-3 py-2">
           <p className="text-white/70">
@@ -94,8 +133,22 @@ export function PendingCard({ donation }: { donation: Donation }) {
             {donation.paymentMethod === 'bkash' ? 'bKash' : 'Nagad'} ·{' '}
             {donation.transactionDate.slice(0, 10)}
           </p>
+          <p className="text-white/70 mt-0.5">
+            Submitted {new Date(donation.createdAt).toLocaleString()}
+          </p>
         </div>
       </div>
+
+      {match && (
+        <div className="space-y-1 text-xs">
+          <span className={MATCH[match.kind].pill}>{MATCH[match.kind].text}</span>
+          {match.rows.map((row, i) => (
+            <p key={i} className="text-white/70 break-words">
+              {row}
+            </p>
+          ))}
+        </div>
+      )}
 
       {donation.message && (
         <p className="text-white/70 text-xs italic border-l-2 border-brand-border pl-3">

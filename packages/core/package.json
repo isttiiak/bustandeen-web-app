@@ -1,6 +1,6 @@
 {
   "name": "@bustandeen/core",
-  "version": "0.12.0",
+  "version": "0.16.0",
   "description": "Bustandeen's prayer-time, day and fiqh rules, shared by the website and the native app",
   "private": true,
   "type": "module",
@@ -30,7 +30,7 @@
     "@types/node": "26.6.6",
     "adhan": "4.4.6",
     "typescript": "7.0.2",
-    "vite": "8.3.4",
+    "vite": "8.3.8",
     "vitest": "5.1.1"
   }
 }

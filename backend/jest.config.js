@@ -17,6 +17,11 @@ export default {
   verbose: true,
   // Increase default timeout to accommodate mongodb-memory-server binary download/startup
   testTimeout: 120000,
+  // One worker, restarted once it passes 1.5 GB. A bare `npx jest` started 9
+  // workers at about 3 GB each and froze a 16 GB Mac; the npm test script has
+  // the same limits.
+  maxWorkers: 1,
+  workerIdleMemoryLimit: '1536MB',
   // Global setup after env is ready
   setupFilesAfterEnv: ['<rootDir>/tests/setupTests.js'],
 };

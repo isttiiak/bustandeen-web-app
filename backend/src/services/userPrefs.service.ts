@@ -29,6 +29,7 @@ export const SYNCED_PREF_KEYS: ReadonlySet<string> = new Set([
   'bustandeen_hide_bmi',
   'bustandeen_home_special',
   'bustandeen_home_adhkar',
+  'bustandeen_birthday_reminder',
   // Onboarding (T3.3): the habits chosen in the first-run setup
   'bustandeen_focus_habits',
   'bustandeen_home_timeline',

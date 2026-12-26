@@ -57,13 +57,14 @@ export const updateUserHandler = async (
       dayStartMode,
       prayerDatesFrom,
       aiEnabled,
+      emailUpdates,
       onboarded,
     } = req.body as {
       displayName?: string;
       photoUrl?: string;
       avatarId?: AvatarId | null;
       gender?: 'male' | 'female' | 'other' | 'prefer_not_say';
-      birthDate?: string;
+      birthDate?: string | null;
       firstName?: string;
       lastName?: string;
       occupation?: string;
@@ -74,6 +75,7 @@ export const updateUserHandler = async (
       dayStartMode?: 'fajr' | 'midnight' | 'maghrib';
       prayerDatesFrom?: string;
       aiEnabled?: boolean;
+      emailUpdates?: boolean;
       onboarded?: true;
     };
 
@@ -93,6 +95,7 @@ export const updateUserHandler = async (
       dayStartMode,
       prayerDatesFrom,
       aiEnabled,
+      emailUpdates,
       onboarded,
     });
 

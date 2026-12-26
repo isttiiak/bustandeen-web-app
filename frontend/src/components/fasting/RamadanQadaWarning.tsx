@@ -29,14 +29,18 @@ export default function RamadanQadaWarning({
             <Trans
               i18nKey="fasting.ramadanQadaWarning"
               values={{
-                days: ramadanWindow.daysUntil,
+                days: t('fasting.untilRamadan', {
+                  count: ramadanWindow.daysUntil,
+                  defaultValue_one: '{{count, number}} day',
+                  defaultValue_other: '{{count, number}} days',
+                }),
                 count: qadaRemaining,
                 fastsWord:
                   qadaRemaining === 1
                     ? t('fasting.qadaFastSingular', 'fast')
                     : t('fasting.qadaFastPlural', 'fasts'),
               }}
-              defaults="Ramadan starts in <b>{{days}} days</b>, and you still have <b>{{count}} qada {{fastsWord}}</b> to make up."
+              defaults="Ramadan starts in <b>{{days}}</b>, and you still have <b>{{count}} qada {{fastsWord}}</b> to make up."
               components={{ b: <span className="text-brand-gold font-bold" /> }}
             />
           </p>

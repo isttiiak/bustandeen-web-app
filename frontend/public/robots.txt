@@ -1,8 +1,10 @@
 User-agent: *
 Allow: /
 Disallow: /auth/
+Disallow: /unsubscribe
 Disallow: /settings
 Disallow: /profile
+Disallow: /birthday
 Disallow: /quran
 Disallow: /friends
 Disallow: /cycle

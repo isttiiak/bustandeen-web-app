@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin panel: navigation and Home (sketch)</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* PR 8 sketch (admin audit E3, E4, E6, E7, E8, N1). Static mock with made-up
+         data, not app code. Colours are the app's --c-* tokens. */
+      .t-dark {
+        --void: 14 13 10;
+        --deep: 26 24 18;
+        --surface: 33 31 22;
+        --border: 58 52 37;
+        --em: 122 158 110;
+        --gold: 201 169 110;
+        --ink: 255 255 255;
+        --hero: 42 38 23;
+        --red: 252 165 165;
+      }
+      .t-light {
+        --void: 237 239 226;
+        --deep: 248 248 239;
+        --surface: 226 231 211;
+        --border: 198 206 176;
+        --em: 54 81 46;
+        --gold: 95 74 24;
+        --ink: 31 36 24;
+        --hero: 217 227 198;
+        --red: 155 28 28;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 16px;
+        background: rgb(var(--surface));
+        color: rgb(var(--ink));
+        font:
+          14px/1.5 'Plus Jakarta Sans',
+          system-ui,
+          sans-serif;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: 'El Messiri', serif;
+        margin: 0;
+        line-height: 1.25;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        text-align: left;
+      }
+      button:focus-visible {
+        outline: 2px solid rgb(var(--gold));
+        outline-offset: 2px;
+      }
+      svg {
+        width: 18px;
+        height: 18px;
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        align-items: center;
+        margin: 0 auto 14px;
+        max-width: 1240px;
+      }
+      .controls div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        align-items: center;
+      }
+      .controls button {
+        padding: 6px 12px;
+        border: 1px solid rgb(var(--ink) / 0.35);
+        border-radius: 12px;
+      }
+      .controls button[aria-pressed='true'] {
+        background: rgb(var(--em) / 0.25);
+        border-color: rgb(var(--em));
+        font-weight: 600;
+      }
+      .stage {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        align-items: flex-start;
+        max-width: 1240px;
+        margin: 0 auto;
+      }
+      .frame {
+        background: rgb(var(--void));
+        border: 1px solid rgb(var(--border));
+        border-radius: 16px;
+        overflow: hidden;
+        position: relative;
+      }
+      .desk {
+        flex: 1 1 780px;
+        min-width: 0;
+        display: grid;
+        grid-template-columns: 216px minmax(0, 1fr);
+        min-height: 760px;
+      }
+      .phone {
+        width: 375px;
+        max-width: 100%;
+        height: 760px;
+        flex: none;
+        overflow-y: auto;
+      }
+      .side {
+        background: rgb(var(--deep));
+        border-right: 1px solid rgb(var(--border));
+        padding: 14px 10px;
+        display: flex;
+        flex-direction: column;
+      }
+      .brand {
+        font:
+          700 16px 'El Messiri',
+          serif;
+        color: rgb(var(--gold));
+        padding: 0 10px 10px;
+      }
+      .group {
+        font-size: 11px;
+        color: rgb(var(--ink) / 0.78);
+        padding: 12px 10px 3px;
+      }
+      .nav {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+        width: 100%;
+        padding: 8px 10px;
+        border-radius: 12px;
+        color: rgb(var(--ink) / 0.85);
+        font-weight: 500;
+      }
+      .nav:hover {
+        background: rgb(var(--surface));
+      }
+      .nav[aria-current='page'] {
+        background: rgb(var(--em) / 0.18);
+        color: rgb(var(--em));
+        font-weight: 700;
+      }
+      .nav b {
+        margin-left: auto;
+        min-width: 22px;
+        text-align: center;
+        font-size: 12px;
+        padding: 0 6px;
+        border-radius: 99px;
+        background: rgb(var(--gold) / 0.2);
+        color: rgb(var(--gold));
+      }
+      .me {
+        margin-top: auto;
+        padding-top: 12px;
+        font-size: 12px;
+      }
+      .me p {
+        margin: 0;
+        padding: 10px 10px 4px;
+        border-top: 1px solid rgb(var(--border));
+        overflow-wrap: anywhere;
+      }
+      .role {
+        color: rgb(var(--gold));
+        font-weight: 700;
+      }
+      .top {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 4px 6px 4px 14px;
+        background: rgb(var(--deep));
+        border-bottom: 1px solid rgb(var(--border));
+      }
+      .top .brand {
+        padding: 0;
+      }
+      .menu {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
+        padding: 0 10px;
+      }
+      .menu i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgb(var(--gold));
+      }
+      .phone .side {
+        border: 0;
+        min-height: 706px;
+      }
+      .phone .nav {
+        min-height: 44px;
+      }
+      main {
+        padding: 20px;
+        display: grid;
+        gap: 18px;
+        align-content: start;
+        min-width: 0;
+      }
+      .phone main {
+        padding: 14px;
+      }
+      .hero {
+        text-align: center;
+        padding: 20px 16px 16px;
+        border: 1px solid rgb(var(--border));
+        border-radius: 90px 90px 20px 20px;
+        background: linear-gradient(rgb(var(--hero)), rgb(var(--deep)));
+      }
+      .hero h1 {
+        font-size: 24px;
+      }
+      .hero p,
+      .title p {
+        margin: 4px 0 0;
+        color: rgb(var(--ink) / 0.82);
+      }
+      .title {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .title svg {
+        width: 24px;
+        height: 24px;
+        color: rgb(var(--em));
+      }
+      .title h1 {
+        font-size: 22px;
+      }
+      .card {
+        background: rgb(var(--deep));
+        border: 1px solid rgb(var(--border));
+        border-radius: 20px;
+        overflow: hidden;
+      }
+      .head {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 16px 10px;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 0 16px 12px;
+      }
+      .chips button {
+        border: 1px solid rgb(var(--border));
+        border-radius: 99px;
+        padding: 5px 12px;
+        font-size: 13px;
+      }
+      .phone .chips button {
+        min-height: 44px;
+      }
+      .chips button[aria-pressed='true'] {
+        background: rgb(var(--em) / 0.2);
+        border-color: rgb(var(--em));
+        font-weight: 600;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 20px minmax(0, 1fr) auto;
+        gap: 12px;
+        align-items: center;
+        width: 100%;
+        padding: 11px 16px;
+        border-top: 1px solid rgb(var(--border));
+      }
+      .row:hover {
+        background: rgb(var(--surface));
+      }
+      .row strong {
+        display: block;
+        font-weight: 600;
+      }
+      .row small {
+        display: block;
+        font-size: 12px;
+        color: rgb(var(--ink) / 0.78);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .wait {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 3px 9px;
+        border-radius: 99px;
+        white-space: nowrap;
+        background: rgb(var(--surface));
+      }
+      .wait.day {
+        background: rgb(var(--gold) / 0.2);
+        color: rgb(var(--gold));
+      }
+      .wait.late {
+        background: rgb(var(--red) / 0.16);
+        color: rgb(var(--red));
+      }
+      .tiles {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 10px;
+      }
+      .tile {
+        padding: 13px 15px;
+        border-radius: 20px;
+        background: rgb(var(--deep));
+        border: 1px solid rgb(var(--border));
+      }
+      button.tile:hover {
+        border-color: rgb(var(--em));
+      }
+      .tile b {
+        display: block;
+        font:
+          700 22px 'El Messiri',
+          serif;
+      }
+      .tile span {
+        font-size: 12px;
+        color: rgb(var(--ink) / 0.82);
+      }
+      .link {
+        color: rgb(var(--em));
+        font-weight: 600;
+      }
+      .ph {
+        padding: 26px 16px;
+        text-align: center;
+        color: rgb(var(--ink) / 0.78);
+      }
+    </style>
+  </head>
+  <body class="t-dark">
+    <div class="controls">
+      <div id="roles" role="group" aria-label="Signed in as"></div>
+      <div id="themes" role="group" aria-label="Theme"></div>
+    </div>
+    <div class="stage">
+      <div class="frame desk" id="desk"></div>
+      <div class="frame phone" id="phone"></div>
+    </div>
+    <script>
+      const P = {
+        home: 'M3 11l9-8 9 8M5 10v10h14V10',
+        cash: 'M2 6h20v12H2zM12 9a3 3 0 100 6 3 3 0 000-6',
+        inbox: 'M3 13l3-8h12l3 8v6H3zM3 13h5l1 3h6l1-3h5',
+        mail: 'M3 5h18v14H3zM3 6l9 7 9-7',
+        book: 'M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v14',
+        users:
+          'M9 11a4 4 0 100-8 4 4 0 000 8M2 21c0-9 14-9 14 0M16 3a4 4 0 010 8M22 21c0-4-2-6-5-6',
+        shield: 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4',
+        horn: 'M3 10v4h4l10 5V5L7 10zM20 9v6',
+        send: 'M3 11l18-8-7 18-3-7z',
+        moon: 'M20 14A8 8 0 1110 4a7 7 0 0010 10',
+        list: 'M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1',
+        heart: 'M12 20C-4 10 6 0 12 8c6-8 16 2 0 12',
+        menu: 'M4 7h16M4 12h16M4 17h16',
+        close: 'M6 6l12 12M18 6L6 18',
+        key: 'M15 9a4 4 0 11-4-4 4 4 0 014 4zM14 12l7 7M18 16l2-2',
+        out: 'M10 4H4v16h6M9 12h12M17 8l4 4-4 4',
+        ext: 'M14 4h6v6M20 4L10 14M18 14v6H4V6h6',
+      };
+      const svg = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+      // [id, icon, label, who may open it, one line for the compact title]
+      const G = [
+        [
+          'Review',
+          [
+            ['sadaqah', 'cash', 'Sadaqah', 'SD', 'Donations, expenses and quarterly totals.'],
+            ['zikr', 'inbox', 'Zikr requests', 'SG', 'Approve or decline what people suggest.'],
+            ['feedback', 'mail', 'Feedback', 'SG', 'Read and answer messages.'],
+            ['refs', 'book', 'Reference checks', 'SG', 'Mark a citation as checked.'],
+          ],
+        ],
+        [
+          'People',
+          [
+            ['users', 'users', 'Users', 'S', 'Find a person and see their account.'],
+            ['ansars', 'shield', 'Ansars', 'S', 'Add an Ansar or change their area.'],
+          ],
+        ],
+        [
+          'Messages',
+          [
+            ['broadcast', 'horn', 'Broadcast', 'SG', 'Banner and update emails.'],
+            ['compose', 'send', 'Compose email', 'S', 'One email to one address.'],
+          ],
+        ],
+        ['Site', [['moon', 'moon', 'Moon sighting', 'SG', 'Shift the Hijri date for a country.']]],
+        [
+          'System',
+          [
+            ['audit', 'list', 'Audit log', 'S', 'Who did what, and when.'],
+            ['health', 'heart', 'Ops health', 'S', 'Email, database and sign-in status.'],
+          ],
+        ],
+      ];
+      const ROLES = { S: 'Servant', G: 'Ansar, general', D: 'Ansar, sadaqah' };
+      const INBOX = [
+        ['feedback', 'Feedback: a problem', 'The Asr time looks wrong in my city', 101],
+        ['sadaqah', 'Donation of ৳500', 'bKash, waiting for a check', 52],
+        ['zikr', 'Zikr request: Ya Latif', 'Looks like one that already exists', 30],
+        ['feedback', 'Contact message', 'Can I move my data to a new account?', 7],
+        ['sadaqah', 'Donation of ৳1,000', 'bKash, waiting for a check', 2],
+      ];
+      const LOG = [
+        ['Verified a donation', 'servant@example.com', '12 min ago'],
+        ['Answered feedback', 'ansar@example.com', '1 h ago'],
+        ['Approved a zikr request', 'ansar@example.com', '3 h ago'],
+        ["Changed an Ansar's area", 'servant@example.com', 'yesterday'],
+        ['Published a banner', 'servant@example.com', '2 days ago'],
+      ];
+      const s = { role: 'S', theme: 'dark', page: 'home', menu: false, only: 'all' };
+      const may = (w) => w.includes(s.role);
+      const items = G.flatMap((g) => g[1]);
+      const inbox = () => INBOX.filter((r) => may(items.find((i) => i[0] === r[0])[3]));
+      const count = (id) => inbox().filter((r) => r[0] === id).length;
+      const wait = (h) =>
+        `<span class="wait ${h >= 72 ? 'late' : h >= 24 ? 'day' : ''}">${h >= 48 ? Math.floor(h / 24) + ' days' : h >= 24 ? '1 day' : h + ' h'}</span>`;
+      const nav = (id, icon, label, n) =>
+        `<button class="nav" data-go="${id}" ${s.page === id ? 'aria-current="page"' : ''}>${svg(icon)}${label}${n ? `<b aria-label="${n} waiting">${n}</b>` : ''}</button>`;
+      const side = (phone) => `<nav class="side" aria-label="Admin">
+        ${phone ? '' : '<div class="brand">Bustandeen Admin</div>'}
+        ${nav('home', 'home', 'Home')}
+        ${G.map(([name, list]) => {
+          const mine = list.filter((i) => may(i[3]));
+          return mine.length
+            ? `<div class="group">${name}</div>${mine.map((i) => nav(i[0], i[1], i[2], count(i[0]))).join('')}`
+            : '';
+        }).join('')}
+        <div class="me"><p>name@example.com<br /><span class="role">${ROLES[s.role]}</span></p>
+        <button class="nav">${svg('ext')}Public site</button>
+        <button class="nav">${svg('key')}Change password</button>
+        <button class="nav">${svg('out')}Log out</button></div></nav>`;
+      const home = () => {
+        const all = inbox();
+        const kinds = items.filter((i) => count(i[0]));
+        const rows = all.filter((r) => s.only === 'all' || r[0] === s.only);
+        const chip = (id, label, n) =>
+          `<button data-only="${id}" aria-pressed="${s.only === id}">${label} ${n}</button>`;
+        const tile = (n, label, go) =>
+          go
+            ? `<button class="tile" data-go="${go}"><b>${n}</b><span>${label}</span></button>`
+            : `<div class="tile"><b>${n}</b><span>${label}</span></div>`;
+        return `<section class="hero"><h1>Admin overview</h1><p>${all.length} waiting, the oldest for ${Math.floor(all[0][3] / 24)} days.</p></section>
+        <section class="card"><div class="head"><h2>Waiting for you</h2><small>Oldest first</small></div>
+        ${kinds.length > 1 ? `<div class="chips">${chip('all', 'All', all.length)}${kinds.map((i) => chip(i[0], i[2], count(i[0]))).join('')}</div>` : ''}
+        ${rows.map((r) => `<button class="row" data-go="${r[0]}">${svg(items.find((i) => i[0] === r[0])[1])}<span><strong>${r[1]}</strong><small>${r[2]}</small></span>${wait(r[3])}</button>`).join('')}</section>
+        ${
+          s.role === 'S'
+            ? `<section class="tiles">${tile('1,248', 'Users', 'users')}${tile('37', 'New this week', 'users')}${tile('৳84,500', 'Verified donations', 'sadaqah')}${tile('212', 'Opened the app today')}</section>
+        <section class="card"><div class="head"><h2>Recent admin activity</h2><button class="link" data-go="audit">Open audit log</button></div>
+        ${LOG.map((l) => `<div class="row">${svg('list')}<span><strong>${l[0]}</strong><small>${l[1]}</small></span><small>${l[2]}</small></div>`).join('')}</section>
+        <section class="card"><div class="ph">Who uses the app, sign-ups per week and daily activity stay here as they are now.</div></section>`
+            : ''
+        }`;
+      };
+      const inner = () => {
+        const i = items.find((x) => x[0] === s.page);
+        return `<div class="title">${svg(i[1])}<div><h1>${i[2]}</h1><p>${i[4]}</p></div></div><section class="card"><div class="ph">The page starts here, right under its title. Its content does not change.</div></section>`;
+      };
+      const groupHtml = (id, key, map) =>
+        (document.getElementById(id).innerHTML = Object.entries(map)
+          .map(
+            ([k, v]) =>
+              `<button data-set="${key}:${k}" aria-pressed="${s[key] === k}">${v}</button>`
+          )
+          .join(''));
+      function draw() {
+        document.body.className = 't-' + s.theme;
+        groupHtml('roles', 'role', ROLES);
+        groupHtml('themes', 'theme', { dark: 'Dark', light: 'Light' });
+        const main = `<main>${s.page === 'home' ? home() : inner()}</main>`;
+        document.getElementById('desk').innerHTML = side(false) + main;
+        document.getElementById('phone').innerHTML =
+          `<header class="top"><span class="brand">Bustandeen Admin</span><button class="menu" data-menu aria-expanded="${s.menu}">${inbox().length && !s.menu ? '<i></i>' : ''}${svg(s.menu ? 'close' : 'menu')}${s.menu ? 'Close' : 'Menu'}</button></header>` +
+          (s.menu ? side(true) : main);
+      }
+      document.addEventListener('click', (e) => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        const d = b.dataset;
+        if (d.set) {
+          const [k, v] = d.set.split(':');
+          s[k] = v;
+          if (k === 'role') Object.assign(s, { page: 'home', only: 'all' });
+        } else if ('menu' in d) s.menu = !s.menu;
+        else if (d.go) Object.assign(s, { page: d.go, menu: false });
+        else if (d.only) s.only = d.only;
+        else return;
+        draw();
+      });
+      draw();
+    </script>
+  </body>
+</html>
