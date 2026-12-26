@@ -475,3 +475,49 @@ describe('what is kept of each text', () => {
     });
   });
 });
+
+describe('with the rest of the API', () => {
+  const recitation = () =>
+    request(app).get('/api/quran/recitation').query({ reciter: 'alafasy', surah: 1 });
+  const audio = () =>
+    json({ audio_file: { chapter_id: 1, audio_url: 'https://download.quranicaudio.com/1.mp3' } });
+  const answerAudio = () => {
+    const others = globalThis.fetch;
+    globalThis.fetch = jest.fn(async (address, init) =>
+      /chapter_recitations|reciters/.test(address) ? audio() : others(address, init)
+    );
+  };
+
+  test('what the sync stores is what readers get', async () => {
+    await run();
+    const tafsir = await request(app)
+      .get('/api/quran/tafsir')
+      .query({ surah: 2, ayah: 255, editionId: 169 });
+    expect(tafsir.body).toMatchObject({ available: true, text: 'tafsir 2' });
+    expect(tafsir.body.verses).toHaveLength(286);
+    const translit = await request(app).get('/api/quran/transliteration').query({ surah: 1 });
+    expect(translit.body.ayat).toEqual(Array.from({ length: 7 }, () => 'w1'));
+  });
+
+  test('without the sync permission recitations still work', async () => {
+    answerAudio();
+    const others = globalThis.fetch;
+    globalThis.fetch = jest.fn(async (address, init) =>
+      String(init?.body).includes('content.sync.read')
+        ? json({ error: 'invalid_scope' }, 400)
+        : others(address, init)
+    );
+    expect((await run()).status).toBe(502);
+    expect((await recitation()).status).toBe(200);
+  });
+
+  test('a 429 stops both: QF counts our address', async () => {
+    answerAudio();
+    for (const key of ALL) onSync[key] = () => json({}, 429);
+    await run();
+    expect(calls.sync).toHaveLength(1);
+    expect((await recitation()).status).toBe(503);
+    now += 120_000;
+    expect((await recitation()).status).toBe(200);
+  });
+});

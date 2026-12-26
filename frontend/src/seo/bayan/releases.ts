@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.228.4',
+    date: '2026-12-26',
+    text: {
+      en: {
+        title: 'Tafsir and transliteration from our own server',
+        added: [
+          'Tafsir and the line in Latin letters now come from a copy on our server that is updated every day, so corrections by Quran Foundation reach you within a day. The texts are the same as before.',
+        ],
+      },
+      bn: {
+        title: 'তাফসীর ও উচ্চারণ এখন আমাদের সার্ভার থেকে',
+        added: [
+          'তাফসীর ও ল্যাটিন হরফের উচ্চারণ এখন আসে আমাদের সার্ভারের কপি থেকে, যা প্রতিদিন হালনাগাদ হয়। তাই কুরআন ফাউন্ডেশনের সংশোধন এক দিনের মধ্যে আপনার কাছে পৌঁছায়। লেখা আগের মতোই আছে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.228.3',
     date: '2026-12-26',
     text: {

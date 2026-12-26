@@ -2,6 +2,15 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.228.4 - Tafsir and transliteration come from our synced copy - 2026-12-26
+
+### Changed
+
+- **`GET /api/quran/tafsir` and `/api/quran/transliteration` read our synced copy** instead of asking Quran Foundation when a reader opens something. Same addresses and same answers, so the website and the phone app need no change. A correction by Quran Foundation reaches readers within a day.
+- A tafsir text that explains several āyāt is now found by its range. An āyah that stands in more than one text gets all of them.
+- Without a copy (local development, previews) both answer 503, as they did without the keys. Recitations still ask Quran Foundation directly.
+- The permissions `content.tafsirs.read` and `content.quran.read` are no longer used.
+
 ## v5.228.3 - Our own synced copy of Quran Foundation's texts - 2026-12-26
 
 ### Added

@@ -1,7 +1,6 @@
 /**
  * The one way our server asks Quran Foundation (QF) for content: keys, tokens, pauses after
- * failures and a short memory. Used by recitation.service.ts, quranText.service.ts and
- * quranSync.service.ts.
+ * failures and a short memory. Used by recitation.service.ts and quranSync.service.ts.
  *
  * QF wants a client secret, so apps ask us and never QF's API. QF's terms allow keeping an
  * answer for a week at most, unless it came through Content Sync.
@@ -9,8 +8,7 @@
  */
 
 /** Each permission has its own token, so one we do not hold cannot stop the others. */
-type QfScope =
-  'content.audio.read' | 'content.tafsirs.read' | 'content.quran.read' | 'content.sync.read';
+type QfScope = 'content.audio.read' | 'content.sync.read';
 
 /** QF cannot answer right now. What the person sees is up to the controller. */
 export class QfUnavailableError extends Error {
