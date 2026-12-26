@@ -72,4 +72,27 @@ describe('About, Privacy, Delete account and Feedback screens', () => {
       expect(bad).toEqual([]);
     }
   );
+
+  it.each([
+    ['en', en.privacy],
+    ['bn', bn.privacy],
+  ])('%s: Privacy shows every line written for each section', (_lang, privacy) => {
+    const page = files['./Privacy.tsx'] ?? '';
+    const shown = [...page.matchAll(/key: '(\w+)', bodyCount: (\d+)/g)];
+    expect(shown.length).toBeGreaterThan(10);
+    for (const [, key = '', count] of shown) {
+      const section = (privacy as Tree)[key] as Tree;
+      const lines = Object.keys(section).filter((k) => /^body\d+$/.test(k));
+      expect([key, lines.length]).toEqual([key, Number(count)]);
+    }
+  });
+
+  it.each([
+    ['en', en.privacy],
+    ['bn', bn.privacy],
+  ])('%s: "This update (date)" on Privacy is the last-updated date', (_lang, privacy) => {
+    const date = privacy.lastUpdated.split(': ')[1] ?? '';
+    expect(date).not.toBe('');
+    expect(privacy.changes.body2).toContain(`(${date})`);
+  });
 });

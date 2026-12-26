@@ -21,6 +21,32 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.227.1',
+    date: '2026-12-26',
+    text: {
+      en: {
+        title: 'A more exact privacy page',
+        added: [
+          'The Privacy page has a new part about our phone app, which we are still building: how it uses your location, the compass, reminders and recitations.',
+        ],
+        fixed: [
+          'The Privacy page said that settings such as language and discreet mode stay only on your device. If you are signed in, most settings are saved to your account so they follow you to your other devices. The page now says so and lists them. What we save has not changed.',
+          'It now also says when Google and Quran Foundation can see your IP address.',
+        ],
+      },
+      bn: {
+        title: 'আরও নির্ভুল গোপনীয়তা পাতা',
+        added: [
+          'গোপনীয়তা পাতায় আমাদের ফোনের অ্যাপ নিয়ে একটি নতুন অংশ যোগ হয়েছে। অ্যাপটি এখনো তৈরি হচ্ছে। এটি আপনার অবস্থান, কম্পাস, রিমাইন্ডার ও তিলাওয়াত কীভাবে ব্যবহার করে, তা সেখানে লেখা আছে।',
+        ],
+        fixed: [
+          'গোপনীয়তা পাতায় লেখা ছিল, ভাষা ও গোপন মোডের মতো সেটিংস শুধু আপনার ডিভাইসেই থাকে। আসলে সাইন ইন করা থাকলে বেশির ভাগ সেটিংস আপনার অ্যাকাউন্টে রাখা হয়, যাতে আপনার অন্য ডিভাইসেও একই থাকে। পাতায় এখন তা তালিকাসহ লেখা আছে। আমরা যা সংরক্ষণ করি, তা বদলায়নি।',
+          'Google ও কুরআন ফাউন্ডেশন কখন আপনার আইপি ঠিকানা দেখতে পায়, তা-ও এখন লেখা আছে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.227.0',
     date: '2026-12-26',
     text: {
