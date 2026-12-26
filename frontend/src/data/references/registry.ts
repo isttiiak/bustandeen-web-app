@@ -2674,10 +2674,25 @@ export const REFERENCES: ReferenceEntry[] = [
   {
     id: 'data:tafsir',
     kind: 'data',
-    citation: 'Tafsīr Ibn Kathīr (abridged), Abu Bakr Zakaria (Bangla)',
-    purpose: 'Quran reader: tafsīr panel.',
+    citation:
+      'Tafsīr from Quran Foundation (Quran.com): Ibn Kathīr (abridged), Maʿārif al-Qurʾān and Tazkirul Quran in English; Ibn Kathīr, Ahsanul Bayaan and Abu Bakr Zakaria in Bangla',
+    url: 'https://quran.com',
+    purpose: 'Quran reader: tafsīr panel, on the website and in the phone app.',
     desk: 'verified',
-    match: ['Ibn Kathir (Abridged)', 'Abu Bakr Zakaria (Bangla)'],
+    deskNote:
+      'Checked 2026-12-26: the six editions, their ids and their authors or publishers are as Quran Foundation lists them. The texts are shown whole and unchanged.',
+    match: ['Ibn Kathir (Abridged)', 'bn-tafsir-abu-bakr-zakaria'],
+  },
+  {
+    id: 'data:qf-transliteration',
+    kind: 'data',
+    citation: 'Quran Foundation (Quran.com), word-by-word transliteration',
+    url: 'https://quran.com',
+    purpose: 'Phone app, Quran reader: the line in Latin letters. Not shown on the website.',
+    desk: 'unverified',
+    deskNote:
+      'Quran Foundation names no author. A person should read some surahs before the app shows it.',
+    match: ['Word-by-word transliteration'],
   },
   {
     id: 'data:alquran-cloud',

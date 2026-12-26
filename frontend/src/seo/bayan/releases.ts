@@ -21,6 +21,30 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.228.0',
+    date: '2026-12-26',
+    text: {
+      en: {
+        title: 'Tafsir is shown in full',
+        added: [
+          'Our server is getting ready to show tafsir and transliteration in the Android app we are building.',
+        ],
+        fixed: [
+          'In the Quran reader, a long tafsir stopped partway without telling you. You now get the whole text, with clear space between paragraphs.',
+        ],
+      },
+      bn: {
+        title: 'তাফসীর এখন পুরোটা দেখা যায়',
+        added: [
+          'আমরা যে অ্যান্ড্রয়েড অ্যাপ তৈরি করছি, সেখানে তাফসীর ও উচ্চারণ দেখানোর জন্য আমাদের সার্ভার প্রস্তুত হচ্ছে।',
+        ],
+        fixed: [
+          'কুরআন রিডারে লম্বা তাফসীর মাঝপথে থেমে যেত, আর তা জানানোও হতো না। এখন পুরো লেখাটি পাবেন, অনুচ্ছেদগুলোর মাঝে স্পষ্ট ফাঁকাসহ।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.227.1',
     date: '2026-12-26',
     text: {

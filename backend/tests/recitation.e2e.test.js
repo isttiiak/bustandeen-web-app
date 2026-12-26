@@ -4,7 +4,8 @@ import request from 'supertest';
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import app from '../src/app.js';
-import { RECITER_KEYS, resetRecitationsForTests } from '../src/services/recitation.service.js';
+import { RECITER_KEYS } from '../src/services/recitation.service.js';
+import { resetQfForTests } from '../src/services/quranFoundation.client.js';
 
 // Quran Foundation is mocked throughout: no test here makes a real call.
 
@@ -53,7 +54,7 @@ afterAll(async () => {
 });
 
 beforeEach(() => {
-  resetRecitationsForTests();
+  resetQfForTests();
   process.env.QF_CLIENT_ID = ID;
   process.env.QF_CLIENT_SECRET = SECRET;
   process.env.QF_ENV = 'production';
@@ -128,7 +129,7 @@ describe('contract', () => {
     await ask();
     expect(calls.token[0].url).toContain('https://prelive-oauth2.quran.foundation/');
     expect(calls.audio[0].url).toContain('https://apis-prelive.quran.foundation/');
-    resetRecitationsForTests();
+    resetQfForTests();
     process.env.QF_ENV = '';
     await ask();
     expect(calls.audio[1].url).toContain('https://apis.quran.foundation/');
@@ -397,7 +398,7 @@ describe('QF fails', () => {
 
 describe('the audio address', () => {
   const answer = async (audio_url) => {
-    resetRecitationsForTests();
+    resetQfForTests();
     onAudio = () => json({ audio_file: audioFile({ audio_url }) });
     return ask();
   };

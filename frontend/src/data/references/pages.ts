@@ -339,7 +339,7 @@ const FILE_RULES: [RegExp, Rule][] = [
     r('fasting', 'Server rule: kaffārah', 'সার্ভারের নিয়ম: কাফফারা'),
   ],
   [
-    /backend\/src\/services\/quran\.service\.ts$/,
+    /backend\/src\/services\/quranText\.service\.ts$/,
     r('quranReader', 'Tafsīr panel', 'তাফসীর প্যানেল'),
   ],
   [/backend\/src\/services\/salat\.service\.ts$/, r('salat', 'Server rule', 'সার্ভারের নিয়ম')],

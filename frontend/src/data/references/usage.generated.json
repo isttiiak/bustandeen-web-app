@@ -1989,6 +1989,20 @@
       "frontend/src/seo/locales/ramadanSheet.ts"
     ]
   },
+  "data:qf-transliteration": {
+    "places": [
+      {
+        "page": "quranReader",
+        "section": "Tafsīr panel",
+        "sectionBn": "তাফসীর প্যানেল",
+        "item": "Word-by-word transliteration",
+        "text": "Word-by-word transliteration"
+      }
+    ],
+    "files": [
+      "backend/src/services/quranText.service.ts"
+    ]
+  },
   "data:quran-audio": {
     "places": [
       {
@@ -2020,7 +2034,16 @@
       {
         "page": "quranReader",
         "section": "Tafsīr panel",
-        "sectionBn": "তাফসীর প্যানেল"
+        "sectionBn": "তাফসীর প্যানেল",
+        "item": "Ibn Kathir (Abridged)",
+        "text": "bn-tafsir-abu-bakr-zakaria"
+      },
+      {
+        "page": "quranReader",
+        "section": "Tafsīr panel",
+        "sectionBn": "তাফসীর প্যানেল",
+        "item": "তাফসীর আবু বকর জাকারিয়া",
+        "text": "bn-tafsir-abu-bakr-zakaria"
       },
       {
         "page": "quranReader",
@@ -2029,7 +2052,7 @@
       }
     ],
     "files": [
-      "backend/src/services/quran.service.ts",
+      "backend/src/services/quranText.service.ts",
       "frontend/src/utils/tafsir.ts"
     ]
   },

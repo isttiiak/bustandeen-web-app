@@ -246,7 +246,7 @@ export const CREDITS: Record<BayanLang, Credit[]> = {
       who: 'mp3quran.net and Islamic Network',
       href: 'https://mp3quran.net',
     },
-    { what: 'Tafsir', who: 'Quran.com', href: 'https://quran.com' },
+    { what: 'Tafsir', who: 'Quran Foundation (Quran.com)', href: 'https://quran.com' },
     { what: 'Hadith references', who: 'sunnah.com', href: 'https://sunnah.com' },
     {
       what: 'Prayer times',
@@ -285,7 +285,7 @@ export const CREDITS: Record<BayanLang, Credit[]> = {
       who: 'mp3quran.net ও Islamic Network',
       href: 'https://mp3quran.net',
     },
-    { what: 'তাফসীর', who: 'Quran.com', href: 'https://quran.com' },
+    { what: 'তাফসীর', who: 'Quran Foundation (Quran.com)', href: 'https://quran.com' },
     { what: 'হাদিসের সূত্র', who: 'sunnah.com', href: 'https://sunnah.com' },
     {
       what: 'নামাযের সময়',
