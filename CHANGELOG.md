@@ -2,6 +2,16 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.227.2 - The "By Day of Week" chart shows its bars - 2026-12-26
+
+### Fixed
+
+- **Salat analytics, "By Day of Week"**: the percentages showed but no bar drew, because each bar's % height sat in a column without a height. Same cause and fix as "Completed fasts per month" on the fasting page. The numbers did not change.
+
+### Tests
+
+- `weekday-bars.spec.ts` measures the bars in the browser: each is as tall as its percentage says.
+
 ## v5.227.1 - The Privacy page says exactly what is saved and what the phone app does - 2026-12-26
 
 Task WEB-01 of the native app, recheck of 2026-12-26. Wording only: what is collected did not change.
