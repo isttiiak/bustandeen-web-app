@@ -964,4 +964,102 @@ export const FEATURE_GUIDES: Guide[] = [
       },
     },
   },
+  {
+    slug: 'arabic-font',
+    parent: 'quran-habit',
+    icon: 'book',
+    appPath: '/quran/read',
+    updated: '2026-12-27',
+    text: {
+      en: {
+        title: 'The Arabic font of the Quran',
+        summary: 'Two fonts for reading, both without the extra small mīm.',
+        sections: [
+          {
+            heading: 'What it is for',
+            paragraphs: [
+              'You can read the Quran in one of two Arabic fonts. Only the drawing of the letters changes. The text is always the Tanzil Uthmani text, unchanged.',
+            ],
+          },
+          {
+            heading: 'Changing it',
+            paragraphs: ['You do not need to be signed in.'],
+            steps: [
+              'Open the Quran reader and tap the settings button.',
+              'Find Arabic font and choose one. A sample is shown below it.',
+              'If the letters are too small, change the Arabic size under Text sizes.',
+            ],
+          },
+          {
+            heading: 'The two fonts',
+            paragraphs: ['Both download only when they are first shown.'],
+            list: [
+              'Clean: open and simple letters. This is the default.',
+              'Traditional: closer to a printed book.',
+            ],
+          },
+          {
+            heading: 'The extra small mīm',
+            paragraphs: [
+              'Many ordinary fonts draw a small mīm after some double vowel signs (tanwīn) where a printed Madinah muṣḥaf has none. It comes from how the text is stored in computers, not from the Quran.',
+              'We corrected this in both fonts. The small mīm that belongs there is still shown.',
+            ],
+          },
+          {
+            heading: 'Common questions',
+            paragraphs: [
+              'Where did Uthmani go? It drew the extra mīm too, so we removed it. If you had chosen it, you now see Traditional.',
+              'Do duas and adhkar change? No. This setting is for the Quran.',
+              'Will my other devices change too? Yes, if you are signed in.',
+              'I see something wrong. Please tell us through the feedback form, with the surah and āyah number.',
+            ],
+          },
+        ],
+        cta: 'Open the Quran',
+      },
+      bn: {
+        title: 'কুরআনের আরবি ফন্ট',
+        summary: 'পড়ার জন্য দুটি ফন্ট, কোনোটিতেই বাড়তি ছোট মীম নেই।',
+        sections: [
+          {
+            heading: 'এটি কেন',
+            paragraphs: [
+              'দুটি আরবি ফন্টের যেকোনো একটিতে কুরআন পড়তে পারেন। শুধু অক্ষরের আঁকা বদলায়। পাঠ সবসময় তানজিলের উসমানি পাঠ, অপরিবর্তিত।',
+            ],
+          },
+          {
+            heading: 'বদলানো',
+            paragraphs: ['এর জন্য সাইন ইন করতে হয় না।'],
+            steps: [
+              'কুরআন রিডার খুলে সেটিংস বোতাম চাপুন।',
+              'আরবি ফন্ট খুঁজে একটি বেছে নিন। নিচে নমুনা দেখা যাবে।',
+              'অক্ষর ছোট লাগলে লেখার আকার অংশে আরবির আকার বদলান।',
+            ],
+          },
+          {
+            heading: 'ফন্ট দুটি',
+            paragraphs: ['প্রথমবার দেখানোর সময়ই কেবল ডাউনলোড হয়।'],
+            list: ['পরিষ্কার: খোলা ও সহজ অক্ষর। এটিই ডিফল্ট।', 'ঐতিহ্যবাহী: ছাপা বইয়ের কাছাকাছি।'],
+          },
+          {
+            heading: 'বাড়তি ছোট মীম',
+            paragraphs: [
+              'অনেক সাধারণ ফন্ট কিছু তানউইনের পরে একটি ছোট মীম আঁকে, যা ছাপা মদিনা মুসহাফে সেখানে নেই। এটি আসে কম্পিউটারে লেখা রাখার নিয়ম থেকে, কুরআন থেকে নয়।',
+              'দুটি ফন্টেই আমরা এটি ঠিক করেছি। যেখানে ছোট মীম থাকার কথা, সেখানে তা আগের মতোই আছে।',
+            ],
+          },
+          {
+            heading: 'সাধারণ প্রশ্ন',
+            paragraphs: [
+              'উসমানি ফন্টটি কোথায় গেল? সেটিও বাড়তি মীম আঁকত, তাই সরানো হয়েছে। আপনি সেটি বেছে নিয়ে থাকলে এখন ঐতিহ্যবাহী ফন্টটি দেখবেন।',
+              'দুআ ও যিকিরের লেখাও কি বদলায়? না। এই সেটিং শুধু কুরআনের জন্য।',
+              'আমার অন্য ডিভাইসেও কি বদলাবে? সাইন ইন করা থাকলে হ্যাঁ।',
+              'কোনো ভুল চোখে পড়লে? সূরা ও আয়াত নম্বরসহ মতামত ফর্মে আমাদের জানান।',
+            ],
+          },
+        ],
+        cta: 'কুরআন খুলুন',
+      },
+    },
+  },
 ];

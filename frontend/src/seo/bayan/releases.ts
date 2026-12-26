@@ -21,6 +21,32 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.231.0',
+    date: '2026-12-27',
+    text: {
+      en: {
+        title: 'Clearer Arabic in the Quran reader',
+        added: [
+          'The Quran reader has two corrected Arabic fonts, Clean and Traditional. The older Uthmani choice is gone; if you used it, you now see Traditional.',
+          'The Reference map is now called Sources & checks. Its numbers show how many references match their source, and how many are still being checked.',
+        ],
+        fixed: [
+          'An extra small mīm was drawn after some double vowel signs (tanwīn), where a printed Madinah muṣḥaf has none. The Quran text itself was right and has not changed.',
+        ],
+      },
+      bn: {
+        title: 'কুরআন রিডারে আরও পরিষ্কার আরবি',
+        added: [
+          'কুরআন রিডারে এখন দুটি সংশোধিত আরবি ফন্ট: পরিষ্কার ও ঐতিহ্যবাহী। আগের উসমানি ফন্টটি নেই; আপনি সেটি ব্যবহার করলে এখন ঐতিহ্যবাহী ফন্টটি দেখবেন।',
+          'রেফারেন্স ম্যাপের নতুন নাম উৎস ও যাচাই। কতগুলো রেফারেন্স সূত্রের সাথে মেলে আর কতগুলোর যাচাই চলছে, সংখ্যায় দেখা যায়।',
+        ],
+        fixed: [
+          'কিছু তানউইনের পরে একটি বাড়তি ছোট মীম আঁকা হতো, যা ছাপা মদিনা মুসহাফে সেখানে নেই। কুরআনের পাঠ ঠিকই ছিল, তা বদলায়নি।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.230.0',
     date: '2026-12-27',
     text: {

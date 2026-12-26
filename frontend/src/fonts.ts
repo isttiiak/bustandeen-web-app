@@ -8,7 +8,9 @@
 // unicode-range; vite.config.ts (fontsourceUnicodeRanges) adds it for the UI
 // faces, so an emoji no longer makes the browser download a Bangla face:
 // - Plus Jakarta Sans (body) and El Messiri (headings): Latin + Latin Extended.
-// - Amiri and Scheherazade New: Arabic only (Quran, duʿā and dhikr text).
+// - Amiri and Scheherazade New: Arabic only (duʿā and dhikr text).
+// - The Quran reader: src/styles/quranFonts.css, our corrected copies of Noto
+//   Naskh Arabic and Scheherazade New.
 // - Bangla: src/styles/banglaFonts.css, Bengali only. Noto Sans Bengali is the
 //   default; the others download only for someone who picks them in Settings.
 //   The body and heading stacks list the Bangla face after the Latin one, so
@@ -41,3 +43,4 @@ import '@fontsource/scheherazade-new/arabic-400.css';
 import '@fontsource/scheherazade-new/arabic-500.css';
 
 import './styles/banglaFonts.css';
+import './styles/quranFonts.css';

@@ -16,7 +16,7 @@ import ReferenceCard, { KIND_KEYS } from '../components/references/ReferenceCard
 import { BTN_SECONDARY, CARD, OPTION_OFF, OPTION_ON, TILE } from '../components/bustanStyles.js';
 import { DESK_CHECK, type RefKind } from '../data/references/registry.js';
 import { API_CHECK } from '../data/references/apiCheck.js';
-import { CONTRIBUTE, mappedReferences } from '../data/references/referenceExport.js';
+import { CONTRIBUTE, gradedWeak, mappedReferences } from '../data/references/referenceExport.js';
 import { useReferenceChecks } from '../hooks/useReferenceChecks.js';
 import { REF_PAGES } from '../data/references/pages.js';
 
@@ -48,8 +48,9 @@ export default function References() {
   const stats = useMemo(
     () => ({
       total: ALL.length,
-      corrected: ALL.filter((r) => r.desk === 'corrected').length,
-      weak: ALL.filter((r) => r.desk === 'weak').length,
+      // Corrected and weak ones count as matching: the app now says what the source says.
+      matches: ALL.filter((r) => r.desk !== 'unverified').length,
+      open: ALL.filter((r) => r.desk === 'unverified').length,
       manual: ALL.filter((r) => r.manual && r.manual.status !== 'needs-correction').length,
     }),
     [ALL]
@@ -62,7 +63,7 @@ export default function References() {
       if (status === 'needsManual' && r.manual) return false;
       if (status === 'manual' && !r.manual) return false;
       if (status === 'corrected' && r.desk !== 'corrected') return false;
-      if (status === 'weak' && r.desk !== 'weak') return false;
+      if (status === 'weak' && !gradedWeak(r)) return false;
       if (status === 'unverified' && r.desk !== 'unverified') return false;
       if (!q) return true;
       const pages = r.places
@@ -82,7 +83,7 @@ export default function References() {
   return (
     <AnimatedBackground variant="dark">
       <Seo
-        title={t('references.seoTitle', 'Reference map: every source Bustandeen cites')}
+        title={t('references.seoTitle', 'Sources & checks: every reference in Bustandeen')}
         description={t(
           'references.seoDescription',
           'Every Quran verse, hadith, scholarly work and data source in Bustandeen, what it is used for, where it appears, and how it was checked.'
@@ -96,7 +97,7 @@ export default function References() {
               <BookOpenIcon className="w-7 h-7 text-brand-gold" aria-hidden="true" />
             </div>
             <h1 className="font-display text-3xl font-bold text-white">
-              {t('references.title', 'Reference map')}
+              {t('references.title', 'Sources & checks')}
             </h1>
             <p className="text-white/80 text-sm leading-relaxed max-w-xl mx-auto">
               {t(
@@ -110,9 +111,9 @@ export default function References() {
             {(
               [
                 ['total', stats.total, 'References'],
-                ['corrected', stats.corrected, 'Corrected in the audit'],
-                ['weak', stats.weak, 'Weak, shown as weak'],
-                ['manual', stats.manual, 'Checked by hand'],
+                ['matches', stats.matches, 'Match the source'],
+                ['open', stats.open, 'Still being checked'],
+                ['manual', stats.manual, 'Checked by a person'],
               ] as const
             ).map(([key, n, fallback]) => (
               <div key={key} className={TILE}>
@@ -143,7 +144,7 @@ export default function References() {
               </span>{' '}
               {t(
                 'references.apiText',
-                'every hadith from the six books, Ḥiṣn al-Muslim and at-Targhīb was looked up again through the official sunnah.com API, and its English, Arabic and grades (with who graded them) were read beside what the app shows and what it uses the hadith for. Mistakes were fixed; what still needs a source or a scholar is marked "Desk check incomplete" with a note. Bangla wording was not part of this check.'
+                'every hadith from the six books, Ḥiṣn al-Muslim and at-Targhīb was looked up again through the official sunnah.com API, and its English, Arabic and grades (with who graded them) were read beside what the app shows and what it uses the hadith for. Mistakes were fixed; what still needs a source or a scholar is marked "Still being checked" with a note. Bangla wording was not part of this check.'
               )}
             </p>
             <p>
@@ -188,7 +189,7 @@ export default function References() {
               <li>
                 {t(
                   'references.help.step1',
-                  'Pick a reference below. "Desk check incomplete" and "Manual check: not yet" are good places to start.'
+                  'Pick a reference below. "Still being checked" and "Manual check: not yet" are good places to start.'
                 )}
               </li>
               <li>
@@ -275,13 +276,15 @@ export default function References() {
               <option value="needsManual">
                 {t('references.status.needsManual', 'Waiting for a manual check')}
               </option>
-              <option value="manual">{t('references.status.manual', 'Checked by hand')}</option>
+              <option value="manual">{t('references.status.manual', 'Checked by a person')}</option>
               <option value="corrected">
                 {t('references.status.corrected', 'Corrected in the audit')}
               </option>
-              <option value="weak">{t('references.status.weak', 'Weak narrations')}</option>
+              <option value="weak">
+                {t('references.status.weak', 'Graded weak, by all or some scholars')}
+              </option>
               <option value="unverified">
-                {t('references.status.unverified', 'Desk check incomplete')}
+                {t('references.status.unverified', 'Still being checked')}
               </option>
             </select>
             <p className="text-white/70 text-xs" aria-live="polite">
@@ -298,7 +301,7 @@ export default function References() {
             ))}
           </ul>
 
-          <ReportReference variant="card" what="Reference map" />
+          <ReportReference variant="card" what="Sources & checks" />
         </div>
       </div>
     </AnimatedBackground>
