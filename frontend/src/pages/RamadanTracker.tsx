@@ -11,6 +11,8 @@ import RamadanLastTen from '../components/ramadan/RamadanLastTen.js';
 import RamadanMonthGrid from '../components/ramadan/RamadanMonthGrid.js';
 import RamadanWorshipStrip from '../components/ramadan/RamadanWorshipStrip.js';
 import { useRamadanPage } from '../components/ramadan/useRamadanPage.js';
+import { formatLocaleNumber } from '../utils/localeDate.js';
+import { getHijriOfDay } from '../utils/islamicCalendar.js';
 
 /**
  * Dedicated Ramadan tracker (v3.1) — the month gets its own home:
@@ -45,6 +47,16 @@ export default function RamadanTracker() {
     yearLabel,
   } = page;
 
+  // The night's number, and that a 30th night comes only if Ramadan has 30 days.
+  const tarawihNight = nightDay
+    ? [
+        t('ramadanSalat.tarawihNight', 'Night {{night}} of Ramadan', {
+          night: formatLocaleNumber(nightDay.dayNumber),
+        }),
+        ...(page.nightOnly30 ? [t('ramadan.sheetPossible30')] : []),
+      ].join(' · ')
+    : undefined;
+
   const tabs = (
     <TabNav
       items={[
@@ -56,7 +68,14 @@ export default function RamadanTracker() {
 
   // ────────────────────────── COUNTDOWN MODE ──────────────────────────
   if (!window_.active) {
-    return <RamadanCountdown window_={window_} tabs={tabs} yearLabel={yearLabel} />;
+    return (
+      <RamadanCountdown
+        window_={window_}
+        tabs={tabs}
+        yearLabel={yearLabel}
+        maybeEid={getHijriOfDay(page.today)?.open === 'maybeEid'}
+      />
+    );
   }
 
   // ────────────────────────── LIVE MODE ──────────────────────────
@@ -81,7 +100,7 @@ export default function RamadanTracker() {
           excused={salatExcused.whole}
           excusedIds={salatExcused.prayers}
           tarawih={nightTarawih}
-          tarawihNight={nightDay?.dayNumber}
+          tarawihNight={tarawihNight}
           onToggleTarawih={nightDay ? toggleTarawih : undefined}
           canSave={gate.canSave}
         />

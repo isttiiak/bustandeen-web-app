@@ -1,17 +1,29 @@
 // Ramadan window resolution — fully client-side via getHijriDate (umalqura +
 // the user's ±2 day moon-sighting adjustment), consistent with every other
 // hijri-dependent feature (CLAUDE.md convention).
-import { getHijriDate, type HijriDaySource } from './islamicCalendar.js';
-import { fastDate, ramadanWindow, ymdNoon, type RamadanWindow } from '@bustandeen/core';
+import { getHijriDate, readHijriInputs, type HijriDaySource } from './islamicCalendar.js';
+import { openRamadan, type OpenRamadan } from './openDay.js';
+import { fastDate } from '@bustandeen/core';
 
-export type { RamadanWindow } from '@bustandeen/core';
+/** Core's window, with the 30th that is only possible until Shawwāl is announced (utils/openDay.ts). */
+export type RamadanWindow = OpenRamadan;
 
 /**
  * Resolve the current Ramadan (if we're inside it) or the next one: core's ramadanWindow
  * (@bustandeen/core fasting.ts) from the fast date, with the person's Hijri settings.
  */
 export function getRamadanWindow(): RamadanWindow {
-  const w = ramadanWindow(fastDate(), (day) => getHijriDate(ymdNoon(day)));
+  // No Islamic calendar in this browser: no window, as before.
+  if (!getHijriDate())
+    return {
+      active: false,
+      todayNumber: null,
+      days: [],
+      daysUntil: 0,
+      hijriYear: null,
+      possible30: null,
+    };
+  const w = openRamadan(fastDate(), readHijriInputs());
 
   // DEV/PREVIEW ONLY: `?preview=live` pretends we are inside Ramadan so the
   // live tracker can be designed and reviewed outside the month. It never

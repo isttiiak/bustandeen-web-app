@@ -9,6 +9,7 @@ import {
   type CalendarKind,
   type DayResolver,
 } from '../../../utils/calendarMonth.js';
+import type { MoonOpen } from '../../../utils/openDay.js';
 import {
   boxEvents,
   dayMarks,
@@ -24,7 +25,7 @@ import {
 import { BENGALI_MONTHS, bnDigits } from '../../../utils/bengaliCalendar.js';
 import {
   dayNumber,
-  eventName,
+  eventTitle,
   gregLabel,
   gregShort,
   hijriMonthName,
@@ -44,6 +45,7 @@ interface SheetProps {
   options: PrintOptions;
   day: DayResolver;
   eventsOf: (d: CalendarDay) => CalendarEvent[];
+  moon: MoonOpen;
   weekStart: number;
   today: string;
   countryLabel: string;
@@ -121,13 +123,13 @@ function MonthSheet(p: SheetProps & { anchor: string; style: { width: number; he
   const rows = (lead + days.length + trail) / 7;
 
   const corner = (k: CalendarKind, d: CalendarDay) =>
-    isMonthStart(k, d) && k !== 'greg' ? (
+    isMonthStart(k, d) && k !== 'greg' && !(k === 'hijri' && p.moon.openOf(d.ymd)) ? (
       <span className={`pc-mk ${isBn(k)}`}>
         {dayNumber(k, d, lang)}{' '}
         {k === 'hijri' ? hijriMonthName(t, d.hijri.month) : BENGALI_MONTHS[d.bengali.month - 1]}
       </span>
     ) : (
-      <span className={isBn(k)}>{dayNumber(k, d, lang)}</span>
+      <span className={isBn(k)}>{dayNumber(k, d, lang, p.moon.openOf(d.ymd))}</span>
     );
 
   const list = monthListEvents(days, p.eventsOf);
@@ -135,7 +137,8 @@ function MonthSheet(p: SheetProps & { anchor: string; style: { width: number; he
   const blank = p.options.inside === 'blank';
   // Every Friday is Jumu'ah: the column header says it once.
   const jumuah = repeats.some((r) => r.id === 'friday');
-  const dateOf = (d: CalendarDay) => (c1 === 'greg' ? gregShort(d.ymd) : dayNumber(c1, d, lang));
+  const dateOf = (d: CalendarDay) =>
+    c1 === 'greg' ? gregShort(d.ymd) : dayNumber(c1, d, lang, p.moon.openOf(d.ymd));
   const missing = p.missingYears(days);
   // Nothing listed at all: no "This month" block. It says "no holidays" only
   // when government holidays are listed.
@@ -200,7 +203,9 @@ function MonthSheet(p: SheetProps & { anchor: string; style: { width: number; he
                 className={`pc-c ${weekend.includes(d.weekday) ? 'pc-we' : ''} ${holiday ? 'pc-hol' : ''}`}
                 data-print-day={d.ymd}
               >
-                <span className={`pc-n1 ${bigClass(c1)}`}>{dayNumber(c1, d, lang)}</span>
+                <span className={`pc-n1 ${bigClass(c1)}`}>
+                  {dayNumber(c1, d, lang, p.moon.openOf(d.ymd))}
+                </span>
                 {/* The second calendar top right, the day's signs under it. */}
                 {(c2 || signs) && (
                   <span className="pc-n2">
@@ -214,7 +219,7 @@ function MonthSheet(p: SheetProps & { anchor: string; style: { width: number; he
                   <div className="pc-evs">
                     {shown.map((e, i) => (
                       <div key={i} className={`pc-ev pc-${e.type}`}>
-                        {eventName(e, t, lang, true)}
+                        {eventTitle(e, d.ymd, p.moon, t, lang, true)}
                       </div>
                     ))}
                     {more > 0 && (
@@ -248,7 +253,7 @@ function MonthSheet(p: SheetProps & { anchor: string; style: { width: number; he
                     <i className={`pc-sw pc-${event.type}`} />
                     <b>{dateOf(day)}</b>
                     <span>
-                      {eventName(event, t, lang)}
+                      {eventTitle(event, day.ymd, p.moon, t, lang)}
                       {span && ` (${num(span[0], lang)}-${num(span[1], lang)})`}
                     </span>
                   </li>
@@ -376,8 +381,12 @@ function YearGlance(p: SheetProps & { style: { width: number; height: number } }
                       p.eventsOf(d).some((e) => e.type === 'holiday') ? 'pc-h' : ''
                     } ${bigClass(main)}`}
                   >
-                    {dayNumber(main, d, lang)}
-                    {sub && <small className={isBn(sub)}>{dayNumber(sub, d, lang)}</small>}
+                    {dayNumber(main, d, lang, p.moon.openOf(d.ymd))}
+                    {sub && (
+                      <small className={isBn(sub)}>
+                        {dayNumber(sub, d, lang, p.moon.openOf(d.ymd))}
+                      </small>
+                    )}
                   </span>
                 ))}
               </div>

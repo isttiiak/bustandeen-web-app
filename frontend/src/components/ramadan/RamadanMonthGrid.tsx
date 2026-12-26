@@ -69,6 +69,7 @@ export default function RamadanMonthGrid({ page }: { page: RamadanPage }) {
                 const isPast = d.date < today;
                 const isToday = d.date === today;
                 const oddNight = d.isLastTen && d.isOdd;
+                const possible = d.date === window_.possible30;
                 let Face: Icon | null = null;
                 let cls = 'bg-brand-surface/60 border-brand-border text-white/80';
                 if (excused && d.date <= today) {
@@ -91,14 +92,17 @@ export default function RamadanMonthGrid({ page }: { page: RamadanPage }) {
                 return (
                   <div
                     key={d.date}
-                    title={t('ramadan.dayCellTitle', {
-                      day: d.dayNumber,
-                      date: formatGregorian(d.date),
-                      oddNightNote: oddNight ? t('ramadan.oddNightSuffix') : '',
-                    })}
+                    title={[
+                      t('ramadan.dayCellTitle', {
+                        day: d.dayNumber,
+                        date: formatGregorian(d.date),
+                        oddNightNote: oddNight ? t('ramadan.oddNightSuffix') : '',
+                      }),
+                      ...(possible ? [t('ramadan.sheetPossible30')] : []),
+                    ].join(' · ')}
                     className={[
                       'relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5',
-                      cls,
+                      possible ? `${cls} border-dashed` : cls,
                       isToday ? 'ring-2 ring-brand-gold ring-offset-1 ring-offset-brand-deep' : '',
                     ].join(' ')}
                   >
@@ -138,6 +142,12 @@ export default function RamadanMonthGrid({ page }: { page: RamadanPage }) {
           </div>
         );
       })}
+
+      {window_.possible30 && (
+        <p className="text-white/75 text-[11px] mt-2" data-testid="ramadan-possible-30">
+          {formatLocaleNumber(30)}: {t('ramadan.sheetPossible30')}
+        </p>
+      )}
 
       <div className="flex flex-wrap gap-x-4 gap-y-1.5 mt-4 text-[11px] text-white/75">
         {(

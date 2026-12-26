@@ -1,15 +1,9 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getDayRuling } from './fastingRules.js';
-import { resolveHijriDay } from '@bustandeen/core';
-import { getRamadanWindow } from './ramadan.js';
+import { ramadanWindow, resolveHijriDay } from '@bustandeen/core';
 import { specialDayIds } from './specialDayRules.js';
-import {
-  HIJRI_COUNTRY_KEY,
-  MOON_SIGHTING_KEY,
-  type HijriDate,
-  type MoonSightingRecord,
-} from './islamicCalendar.js';
+import { type HijriDate, type MoonSightingRecord } from './islamicCalendar.js';
 import { MemoryStorage } from '../test/memoryStorage.js';
 
 // Every answer of v5.208.0 for which fasting day it is, the special days and the Ramadan window, recorded before the
@@ -18,7 +12,7 @@ import { MemoryStorage } from '../test/memoryStorage.js';
 //   day: getDayRuling for no Hijri date and every Hijri month and day (1 to 30), on every weekday.
 //     [hijriMonth, hijriDay, weekday, level, haram id, recommended ids, caution ids]
 //   special: specialDayIds on the same grid. [hijriMonth, hijriDay, weekday, ids]
-//   ramadan: getRamadanWindow at noon on every day from 15 Dec 2026 to 15 Apr 2027 (no saved place, a phone in
+//   ramadan: core's ramadanWindow (the website adds a possible 30th to it: openDay.test.ts) at noon on every day from 15 Dec 2026 to 15 Apr 2027 (no saved place, a phone in
 //     Asia/Dhaka), for each Hijri setting. [fast date, active, today's number, first date, days, days until, year]
 //     The window's days are consecutive dates numbered from 1, odd when the number is odd, last ten from 21.
 //   certain (new in core 0.12.0, not on the website before): resolveHijriDay for every day from 1 Feb to 15 Mar 2027
@@ -88,14 +82,6 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-function store_(c: Case) {
-  store.clear();
-  store.setItem('bustandeen_hijri_offset', String(c.userOffset));
-  store.setItem('bustandeen_hijri_manual', c.manual ? '1' : '0');
-  if (c.country) store.setItem(HIJRI_COUNTRY_KEY, c.country);
-  store.setItem(MOON_SIGHTING_KEY, JSON.stringify(c.records));
-}
-
 function record() {
   const grid: [number | null, number | null][] = [[null, null]];
   for (let m = 1; m <= 12; m++) for (let d = 1; d <= 30; d++) grid.push([m, d]);
@@ -122,10 +108,7 @@ function record() {
   const ramadan = CASES.map((c) => {
     const rows: unknown[] = [];
     for (let today = RAMADAN_FROM; today <= RAMADAN_TO; today = nextDay(today)) {
-      store_(c);
-      vi.useFakeTimers({ now: new Date(`${today}T12:00:00`) });
-      const w = getRamadanWindow();
-      vi.useRealTimers();
+      const w = ramadanWindow(today, (day) => resolveHijriDay({ ...c, day }).hijri);
       // The days are consecutive and numbered from 1 (checked here, recorded as first date and length).
       w.days.forEach((x, i) => {
         expect(x.dayNumber).toBe(i + 1);
