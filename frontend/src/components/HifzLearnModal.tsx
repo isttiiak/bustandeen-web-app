@@ -11,6 +11,7 @@ import {
   type SurahMeta,
 } from '../utils/quranData.js';
 import { BTN_PRIMARY, BTN_SECONDARY } from './bustanStyles.js';
+import { TranslitSource } from './quran/TranslitSource.js';
 
 interface Props {
   surah: number;
@@ -137,6 +138,9 @@ export default function HifzLearnModal({
               {ayat.transliteration && (
                 <p className="text-brand-gold italic text-sm leading-relaxed">
                   {ayat.transliteration}
+                  <span className="block mt-1 not-italic text-white/70 text-[10px]">
+                    <TranslitSource />
+                  </span>
                 </p>
               )}
               <div className="space-y-2 border-t border-brand-border pt-3">

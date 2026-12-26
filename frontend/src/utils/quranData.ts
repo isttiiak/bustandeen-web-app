@@ -1,7 +1,7 @@
 ﻿// Quran text + metadata loaders. The Arabic is the bundled Tanzil Uthmani
-// text (public/quran/uthmani/, audit T2.6); surah metadata, translations and
-// transliteration come from the free alquran.cloud API, cached hard in
-// IndexedDB so each is fetched exactly once ever.
+// text (public/quran/uthmani/, audit T2.6); surah metadata and translations
+// come from the free alquran.cloud API, cached hard in IndexedDB so each is
+// fetched exactly once ever. The transliteration: quranTransliteration.ts.
 //
 // This used to live in localStorage, but a full Quran cache (114 surahs ×
 // translation-edition combos, 50-500 KB each) routinely approached or
@@ -9,9 +9,11 @@
 // also shares — writes would silently fail once full. IndexedDB has a much
 // larger practical quota and doesn't block the main thread on large reads.
 
+import { SURAH_AYAH_COUNTS } from './surahAyahCounts.js';
 import { SURAH_NAMES_BN } from './surahNamesBn.js';
 import { SURAH_MEANINGS_BN } from './surahMeaningsBn.js';
 import { mendTranslation } from './translationFixes.js';
+import { loadTransliteration } from './quranTransliteration.js';
 import { idbGet, idbRemove, idbSet } from './idbCache.js';
 
 export interface SurahMeta {
@@ -31,7 +33,7 @@ export interface AyahText {
   arabic: string;
   /** Translation texts in the same order as the requested edition ids */
   translations: string[];
-  /** Latin pronunciation (alquran.cloud en.transliteration) — present only
+  /** Latin pronunciation (Quran Foundation, word by word) — present only
    * when the reader has transliteration enabled */
   transliteration?: string;
   /** On a surah's first āyah: the basmala `arabic` opens with, when it is not
@@ -170,8 +172,6 @@ export async function loadSurahList(): Promise<SurahMeta[]> {
   return list;
 }
 
-const TRANSLIT_EDITION = 'en.transliteration';
-
 /** One surah of the bundled Tanzil Uthmani text (audit T2.6), written by
  * scripts/build-quran-text.mjs from data/tanzil/quran-uthmani.xml. The ayah
  * strings are Tanzil's, verbatim: never edit, trim or normalise them. */
@@ -205,41 +205,42 @@ export function arabicAyahs(s: TanzilSurah): string[] {
 
 interface AyahExtras {
   translations: string[];
-  transliteration?: string;
 }
 
-/** Translations (+ transliteration) for one surah, from alquran.cloud,
- * cached in IndexedDB. Before v5.78.0 the Arabic came from the same request
- * and was cached alongside (`bustandeen_surah_text_*_v2`); those entries'
- * translations are reused so nobody downloads them again. */
-async function loadAyahExtras(surah: number, all: string[], withTranslit: boolean) {
-  const key = `bustandeen_surah_extras_${surah}_${all.join('+')}_v1`;
+/** The transliteration edition asked for together with the translations until
+ * v5.228.2. It is damaged (see quranTransliteration.ts): never shown again. */
+const OLD_TRANSLIT_EDITION = 'en.transliteration';
+
+/** Translations for one surah, from alquran.cloud, cached in IndexedDB. Older
+ * copies are reused so nobody downloads them again: those kept together with
+ * the old transliteration, and those from before v5.78.0, when the Arabic came
+ * from the same request (`bustandeen_surah_text_*_v2`). Only their translations
+ * are taken over; the old copies are deleted. */
+async function loadAyahExtras(surah: number, eds: string[]): Promise<AyahExtras[]> {
+  const extrasKey = (ids: string[]) => `bustandeen_surah_extras_${surah}_${ids.join('+')}_v1`;
+  const textKey = (ids: string[]) => `bustandeen_surah_text_${surah}_${ids.join('+')}_v2`;
+  const withOldTranslit = [...eds, OLD_TRANSLIT_EDITION];
+  const key = extrasKey(eds);
   const cached = await idbGet<AyahExtras[]>(key);
   if (cached) return cached;
 
-  const legacyKey = `bustandeen_surah_text_${surah}_${all.join('+')}_v2`;
-  const legacy =
-    (await idbGet<AyahText[]>(legacyKey)) ?? migrateFromLocalStorage<AyahText[]>(legacyKey);
-  if (legacy) {
-    const extras = legacy.map(({ translations, transliteration }) => ({
-      translations,
-      ...(transliteration !== undefined ? { transliteration } : {}),
-    }));
+  for (const oldKey of [extrasKey(withOldTranslit), textKey(eds), textKey(withOldTranslit)]) {
+    const old =
+      (await idbGet<AyahExtras[]>(oldKey)) ?? migrateFromLocalStorage<AyahExtras[]>(oldKey);
+    if (!old) continue;
+    const extras = old.map(({ translations }) => ({ translations }));
     await idbSet(key, extras);
-    void idbRemove(legacyKey);
+    void idbRemove(oldKey);
     return extras;
   }
 
-  const res = await fetch(`https://api.alquran.cloud/v1/surah/${surah}/editions/${all.join(',')}`);
+  const res = await fetch(`https://api.alquran.cloud/v1/surah/${surah}/editions/${eds.join(',')}`);
   if (!res.ok) throw new Error(`Translations ${surah}: HTTP ${res.status}`);
   const data = (await res.json()) as {
     data: Array<{ ayahs: Array<{ text: string }> }>;
   };
-  const trs = withTranslit ? data.data.slice(0, -1) : data.data;
-  const translit = withTranslit ? data.data[data.data.length - 1] : undefined;
   const extras: AyahExtras[] = (data.data[0]?.ayahs ?? []).map((_, i) => ({
-    translations: trs.map((tr) => tr?.ayahs?.[i]?.text ?? ''),
-    ...(translit ? { transliteration: translit.ayahs?.[i]?.text ?? '' } : {}),
+    translations: data.data.map((tr) => tr?.ayahs?.[i]?.text ?? ''),
   }));
   await idbSet(key, extras);
   return extras;
@@ -260,24 +261,21 @@ export async function loadSurahArabic(surah: number): Promise<AyahText[]> {
 }
 
 /** Arabic (Uthmani, bundled Tanzil text) + the selected translations (1–2)
- * for one surah, plus the free transliteration edition when requested
- * (pronunciation aid). If the translations can't be fetched (offline and not
- * cached yet) the Arabic still loads, with empty translations; the next open
- * tries again. */
+ * for one surah, plus the transliteration when requested (pronunciation aid).
+ * If the translations can't be fetched (offline and not cached yet) the Arabic
+ * still loads, with empty translations; the next open tries again. The same
+ * goes for the transliteration, which is not kept for offline. */
 export async function loadSurahText(
   surah: number,
   editions?: string[],
   withTranslit = false
 ): Promise<AyahText[]> {
   const eds = (editions?.length ? editions : selectedTranslations()).slice(0, 2);
-  const all = withTranslit ? [...eds, TRANSLIT_EDITION] : eds;
 
-  const [text, extras] = await Promise.all([
+  const [text, extras, translit] = await Promise.all([
     loadTanzilSurah(surah),
-    loadAyahExtras(surah, all, withTranslit)
-      // Offline, a surah kept before the pronunciation was on still has its meaning
-      .catch(() => (withTranslit ? loadAyahExtras(surah, eds, false) : undefined))
-      .catch(() => undefined),
+    loadAyahExtras(surah, eds).catch(() => undefined),
+    withTranslit ? loadTransliteration(surah, SURAH_AYAH_COUNTS[surah] ?? 0) : undefined,
   ]);
   return arabicOf(text).map((a, i) => ({
     ...a,
@@ -285,7 +283,7 @@ export async function loadSurahText(
     translations: eds.map((id, e) =>
       mendTranslation(id, surah, i + 1, extras?.[i]?.translations[e] ?? '')
     ),
-    ...(withTranslit ? { transliteration: extras?.[i]?.transliteration ?? '' } : {}),
+    ...(withTranslit ? { transliteration: translit?.[i] ?? '' } : {}),
   }));
 }
 

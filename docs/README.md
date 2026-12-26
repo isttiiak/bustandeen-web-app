@@ -173,14 +173,14 @@ qibla, ramadan, duas, adhkar, utilities. Also `robots.txt` and `llms.txt`.
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
 | Firebase (`*.googleapis.com`, auth domain, Storage)    | Sign-in, profile photos                                                                    |
 | `www.googletagmanager.com`, `www.google-analytics.com` | GA4 page views, only after the visitor says yes (`utils/analyticsConsent.ts`)              |
-| `api.alquran.cloud`                                    | Quran text                                                                                 |
+| `api.alquran.cloud`                                    | Surah list and translations                                                                |
 | `cdn.islamic.network`, `server1x.mp3quran.net`         | Quran audio                                                                                |
 | `nominatim.openstreetmap.org`                          | Place names, only if the user picks OpenStreetMap (location rounded to ~1 km, audit T1.10) |
 | `flagcdn.com`                                          | Country flags on Friends / Profile                                                         |
 
 Fonts are self-hosted (`frontend/src/fonts.ts`, audit T2.7); no font requests leave the site.
 
-The backend talks to MongoDB Atlas, Firebase Admin, Quran Foundation (`services/quranFoundation.client.ts`: tafsir, and for the native app where a surah's audio is and a transliteration), and Zoho SMTP/IMAP. Every browser-facing origin is listed in the privacy page (`/privacy`); add one there
+The backend talks to MongoDB Atlas, Firebase Admin, Quran Foundation (`services/quranFoundation.client.ts`: tafsir and transliteration, and for the native app where a surah's audio is), and Zoho SMTP/IMAP. Every browser-facing origin is listed in the privacy page (`/privacy`); add one there
 before adding it here.
 
 ## 7. Local development

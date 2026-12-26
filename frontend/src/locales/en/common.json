@@ -1507,9 +1507,9 @@
     "sources": {
       "title": "Where the religious content comes from",
       "body0": "Bustandeen shows Quran, hadith and related content from named sources. We do not write or change religious texts, and we do not publish rulings of our own.",
-      "body1": "Quran Foundation (Quran.com): Bustandeen uses the Quran Foundation APIs for content such as tafsir and, in our phone app, recitations. Quran.com and QuranReflect are Quran Foundation projects. Our server fetches the tafsir, so Quran Foundation does not see your device when you read it. When you listen in the phone app, your phone loads the recitation straight from Quran Foundation, which then sees your IP address and which recording you play. It never gets your account or your worship records.",
+      "body1": "Quran Foundation (Quran.com): Bustandeen uses the Quran Foundation APIs for content such as tafsir, transliteration and, in our phone app, recitations. Quran.com and QuranReflect are Quran Foundation projects. Our server fetches the tafsir and the transliteration, so Quran Foundation does not see your device when you read them. When you listen in the phone app, your phone loads the recitation straight from Quran Foundation, which then sees your IP address and which recording you play. It never gets your account or your worship records.",
       "body2": "sunnah.com: hadith text and references from sunnah.com are fetched by our server where an API is used, and every hadith is credited with its collection, number and grade. sunnah.com receives nothing about you.",
-      "body3": "Islamic Network (alquran.cloud) gives Quran translations, transliteration and audio; mp3quran and EveryAyah give recitations. Where we use them, IRD Foundation (hadith and Islamic reference data), the King Fahd Glorious Quran Printing Complex (Quran text and fonts) and the Quranic Universal Library, QUL by Tarteel (Quran data sets) are credited on the References page. The Arabic Quran text built into the app is the Tanzil Project's Uthmani text.",
+      "body3": "Islamic Network (alquran.cloud) gives Quran translations and audio; mp3quran and EveryAyah give recitations. Where we use them, IRD Foundation (hadith and Islamic reference data), the King Fahd Glorious Quran Printing Complex (Quran text and fonts) and the Quranic Universal Library, QUL by Tarteel (Quran data sets) are credited on the References page. The Arabic Quran text built into the app is the Tanzil Project's Uthmani text.",
       "body4": "Your reading and worship records never go to these sources. Our server asks them for content only, with no account details, and the app keeps what it has loaded on your device. When your device loads a file straight from a source (such as audio), that source can see your IP address like any website, and its own privacy policy applies.",
       "body5": "Your worship records are religious data. You choose what to log, you can export or delete any part of it or your whole account at any time, and we never sell or share it, including with these sources. For privacy questions write to ansar@bustandeen.com or to Gazipur-1750, Dhaka, Bangladesh; we answer within 30 days."
     },
@@ -1559,7 +1559,7 @@
       "title": "Services we rely on",
       "body0": "Only if you allow it, Google Analytics 4 counts page views (with IP anonymised). It is off by default: a banner asks once, Settings lets you change your mind at any time, and until you say yes nothing is loaded from Google and no cookie is set. It only sees general page addresses: private areas such as Rayhanah, Friends, Settings, Profile, Musafir, the sadaqah forms and sign-in links are never reported, and no worship data is ever sent to it.",
       "body1": "Firebase (Google) handles sign-in, Vercel hosts the app, and MongoDB Atlas stores the database.",
-      "body2": "The Arabic Quran text (from the Tanzil Project) is part of the app itself. On our website, translations and recitations come from alquran.cloud, the Islamic Network, mp3quran and EveryAyah, and flags come from flagcdn. In our phone app, recitations come from Quran Foundation. Tafsir comes from quran.com through our server. Fonts are part of the app itself, so loading them contacts no one. Like any website, a service can see your IP address when your device loads files straight from it."
+      "body2": "The Arabic Quran text (from the Tanzil Project) is part of the app itself. On our website, translations and recitations come from alquran.cloud, the Islamic Network, mp3quran and EveryAyah, and flags come from flagcdn. In our phone app, recitations come from Quran Foundation. Tafsir and transliteration come from quran.com through our server. Fonts are part of the app itself, so loading them contacts no one. Like any website, a service can see your IP address when your device loads files straight from it."
     },
     "dataFlow": {
       "title": "Who handles your data",
@@ -1596,8 +1596,8 @@
         },
         "quran": {
           "name": "alquran.cloud, Islamic Network, mp3quran, EveryAyah",
-          "why": "Quran translations, transliteration and recitation.",
-          "receives": "On our website: your IP address and which surah or āyah your device loads. Tafsir comes from quran.com through our server, so quran.com does not see your device when you read it."
+          "why": "Quran translations and recitation.",
+          "receives": "On our website: your IP address and which surah or āyah your device loads. Tafsir and transliteration come from quran.com through our server, so quran.com does not see your device when you read them."
         },
         "flagcdn": {
           "name": "flagcdn",
@@ -1606,7 +1606,7 @@
         },
         "quranFoundation": {
           "name": "Quran Foundation (Quran.com)",
-          "why": "Tafsir and other Quran content, through our server. In our phone app, also the recitations you listen to.",
+          "why": "Tafsir, transliteration and other Quran content, through our server. In our phone app, also the recitations you listen to.",
           "receives": "On our website, nothing about you: our server asks for the content and your device does not contact them. In our phone app, when you listen, your phone loads the recitation straight from their audio server (download.quranicaudio.com). Like any website, it sees your IP address, and it sees which recording you play. It never gets your account or your worship records. See the privacy policy on quran.com."
         },
         "sunnah": {
@@ -2095,6 +2095,7 @@
     "tafsir": "Tafsir",
     "tafsirBengali": "বাংলা (Bengali)",
     "tafsirEdition": "Tafsir edition",
+    "translitSource": "Transliteration: Quran Foundation",
     "tafsirEnglish": "English",
     "tafsirLoadErrorLong": "Couldn't load this tafsir. Check your connection or try another edition.",
     "tafsirLoadErrorShort": "Couldn't load this tafsir. Try another edition.",
@@ -2164,7 +2165,7 @@
     },
     "translationsHint": "(up to two shown together)",
     "translationsLabel": "Translations",
-    "translitDesc": "Latin pronunciation under the Arabic, in the One āyah and List views.",
+    "translitDesc": "Latin letters under the Arabic, in the One āyah and List views. Needs a connection. It is only an aid: for the exact sounds, follow the Arabic and a reciter.",
     "translitTitle": "Transliteration",
     "yesReset": "Yes, reset",
     "sessionDetailsTitle": "Keep session details",

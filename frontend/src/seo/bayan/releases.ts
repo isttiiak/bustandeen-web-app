@@ -21,6 +21,26 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.228.2',
+    date: '2026-12-26',
+    text: {
+      en: {
+        title: 'A better transliteration in the Quran reader',
+        fixed: [
+          'The line in Latin letters had mistakes: in about 30 āyāt, words were missing or repeated. It now comes from Quran Foundation (Quran.com), the same source as our tafsir. It is spelled differently from before.',
+          'This line now needs an internet connection. It is only an aid: for the exact sounds, follow the Arabic and a reciter.',
+        ],
+      },
+      bn: {
+        title: 'কুরআন রিডারে আরও ভালো উচ্চারণ',
+        fixed: [
+          'ল্যাটিন হরফে লেখা উচ্চারণে ভুল ছিল: প্রায় ৩০টি আয়াতে শব্দ বাদ পড়েছিল বা দুবার এসেছিল। এখন এটি আসে কুরআন ফাউন্ডেশন (Quran.com) থেকে, যেখান থেকে আমাদের তাফসীরও আসে। এর বানান আগের চেয়ে আলাদা।',
+          'এই উচ্চারণ দেখতে এখন ইন্টারনেট সংযোগ লাগে। এটি শুধু সহায়ক: সঠিক উচ্চারণের জন্য আরবি ও ক্বারীর তিলাওয়াত অনুসরণ করুন।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.228.1',
     date: '2026-12-26',
     text: {

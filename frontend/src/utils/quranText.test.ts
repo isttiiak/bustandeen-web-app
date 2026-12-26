@@ -122,16 +122,27 @@ describe('arabicAyahs', () => {
 
 describe('loadSurahText', () => {
   let apiUp = true;
+  let serverAnswer: () => Response | Promise<Response>;
+  const serverCalls: string[] = [];
+  /** Our server's answer for a surah with `count` āyāt; made-up lines */
+  const lines = (count: number) => () =>
+    Response.json({ ok: true, ayat: Array.from({ length: count }, (_, i) => `line ${i + 1}`) });
   const apiCalls: string[] = [];
 
   beforeEach(() => {
     store.clear();
     apiCalls.length = 0;
     apiUp = true;
+    serverCalls.length = 0;
+    serverAnswer = lines(4);
     vi.stubGlobal('fetch', (input: string) => {
       const local = /^\/quran\/uthmani\/(\d+)\.json$/.exec(input);
       if (local) {
         return Promise.resolve(new Response(rawSurah(Number(local[1]))));
+      }
+      if (input.includes('/api/quran/')) {
+        serverCalls.push(input);
+        return Promise.resolve().then(serverAnswer);
       }
       apiCalls.push(input);
       if (!apiUp) return Promise.reject(new TypeError('Failed to fetch'));
@@ -145,19 +156,89 @@ describe('loadSurahText', () => {
   });
   afterEach(() => vi.unstubAllGlobals());
 
-  it('takes the Arabic from the bundle and only translations from the API', async () => {
+  it('takes the Arabic from the bundle, translations from the API, transliteration from our server', async () => {
     const ayat = await loadSurahText(112, ['en.sahih', 'bn.bengali'], true);
     expect(apiCalls).toEqual([
-      'https://api.alquran.cloud/v1/surah/112/editions/en.sahih,bn.bengali,en.transliteration',
+      'https://api.alquran.cloud/v1/surah/112/editions/en.sahih,bn.bengali',
     ]);
+    expect(serverCalls).toHaveLength(1);
+    expect(serverCalls[0]).toMatch(/\/api\/quran\/transliteration\?surah=112$/);
     expect(ayat).toHaveLength(4);
     expect(ayat[1]).toEqual({
       numberInSurah: 2,
       number: 6223,
       arabic: surahFile(112).ayahs[1],
       translations: ['en.sahih 2', 'bn.bengali 2'],
-      transliteration: 'en.transliteration 2',
+      transliteration: 'line 2',
     });
+  });
+
+  it('keeps the transliteration in memory only, and asks for a surah once', async () => {
+    serverAnswer = lines(3);
+    await loadSurahText(103, ['en.sahih'], true);
+    const again = await loadSurahText(103, ['en.sahih'], true);
+    expect(again[2]?.transliteration).toBe('line 3');
+    expect(serverCalls).toHaveLength(1);
+    expect(JSON.stringify([...store])).not.toContain('line 3');
+  });
+
+  it('shows no transliteration unless it is whole, and asks again next time', async () => {
+    const wrong: Array<() => Response | Promise<Response>> = [
+      lines(2), // al-Kawthar has 3 āyāt
+      () => Response.json({ ok: true, ayat: ['line 1', ' ', 'line 3'] }),
+      () => Response.json({ ok: false, code: 'transliteration_unavailable' }, { status: 503 }),
+      () => new Response('<!doctype html>'),
+      () => Promise.reject(new TypeError('Failed to fetch')),
+    ];
+    for (const answer of wrong) {
+      serverAnswer = answer;
+      const ayat = await loadSurahText(108, ['en.sahih'], true);
+      expect(ayat.map((a) => a.transliteration)).toEqual(['', '', '']);
+      expect(ayat[1]?.translations).toEqual(['en.sahih 2']);
+      expect(ayat[1]?.arabic).toBe(surahFile(108).ayahs[1]);
+    }
+    serverAnswer = lines(3);
+    expect((await loadSurahText(108, ['en.sahih'], true))[0]?.transliteration).toBe('line 1');
+    expect(serverCalls).toHaveLength(wrong.length + 1);
+  });
+
+  it('does not let a slow answer hold up the Arabic', async () => {
+    vi.useFakeTimers();
+    try {
+      vi.stubGlobal('fetch', (input: string, init?: RequestInit) =>
+        input.startsWith('/quran/uthmani/')
+          ? Promise.resolve(new Response(rawSurah(110)))
+          : new Promise((_, reject) => {
+              if (!init?.signal) reject(new TypeError('Failed to fetch'));
+              init?.signal?.addEventListener('abort', () => reject(new Error('aborted')));
+            })
+      );
+      const loading = loadSurahText(110, ['en.sahih'], true);
+      await vi.advanceTimersByTimeAsync(5000);
+      expect((await loading).map((a) => a.arabic)).toEqual(arabicAyahs(surahFile(110)));
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it.each([
+    'bustandeen_surah_extras_114_en.sahih+en.transliteration_v1',
+    'bustandeen_surah_text_114_en.sahih+en.transliteration_v2',
+  ])('takes only the translations from an old copy (%s) and deletes it', async (oldKey) => {
+    store.set(
+      oldKey,
+      surahFile(114).ayahs.map((_, i) => ({
+        translations: [`saved ${i + 1}`],
+        transliteration: 'old damaged line',
+      }))
+    );
+    serverAnswer = () => new Response(null, { status: 503 });
+    const ayat = await loadSurahText(114, ['en.sahih'], true);
+    expect(apiCalls).toEqual([]);
+    expect(ayat[5]?.translations).toEqual(['saved 6']);
+    expect(ayat[5]?.transliteration).toBe('');
+    expect(store.has(oldKey)).toBe(false);
+    expect(JSON.stringify([...store])).not.toContain('old damaged line');
   });
 
   it('caches the translations: the second open makes no API call', async () => {
