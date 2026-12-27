@@ -240,8 +240,8 @@ export default function AuthSignIn() {
       <SigningInOverlay show={signingIn} />
       <AuthHero
         icon={<CrescentIcon className="w-7 h-7" />}
-        title={t('authSignIn.welcomeBack', 'Welcome Back')}
-        subtitle={t('authSignIn.subtitle', 'Log in to continue your spiritual journey')}
+        title={t('authSignIn.welcomeBack', 'Welcome back')}
+        subtitle={t('authSignIn.subtitle', 'Log in and pick up where you left off')}
       />
       <AuthCard>
         <button type="button" className={GOOGLE_BTN} onClick={onGoogle} disabled={loading}>

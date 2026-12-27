@@ -13,8 +13,8 @@
      "সংরক্ষণ করতে সাইন আপ →"
    <nav aria-label="প্রধান" class="sticky top-0 z-40 bg-brand-deep/70 backdrop-blur-md backdrop-saturate-150 border-b border-brand-border/60 shadow-elev-1">
     <div class="flex items-center h-14 px-2 sm:px-4 gap-1 sm:gap-2">
-     <div class="flex items-center gap-0.5 flex-shrink-0 min-w-0">
-      <a class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl hover:bg-white/10 hover:shadow-hover transition-all group" data-discover="true" href="/">
+     <div class="flex items-center gap-0.5 min-w-0 flex-1">
+      <a class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl hover:bg-white/10 hover:shadow-hover transition-all group shrink-0" data-discover="true" href="/">
        <svg aria-label="Bustandeen" class="w-6 h-6 flex-shrink-0" role="img" viewBox="0 0 512 512">
         <defs>
          <lineargradient id="id2" x1="0" x2="1" y1="0" y2="1">
@@ -47,7 +47,7 @@
          <svg aria-hidden="true" class="inline w-3.5 h-3.5 -mt-0.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path d="<234:521fdc1c>" stroke-linecap="round" stroke-linejoin="round">
          "হোম"
-     <div class="flex-1 flex justify-center items-center overflow-hidden px-1">
+     <div class="hidden justify-center items-center overflow-hidden px-1">
      <div class="flex items-center gap-0.5 flex-shrink-0">
       <button aria-label="লাইট মোডে যান" class="flex items-center justify-center w-8 h-8 rounded-xl border border-brand-border/60 bg-brand-deep/60 hover:shadow-hover text-white/80 hover:text-white hover:bg-white/10 transition-all" title="লাইট মোডে যান" type="button">
        <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -73,9 +73,9 @@
        <div class="max-w-2xl mx-auto flex items-center gap-2">
         <div class="flex-1 min-w-0">
          <div class="flex gap-1 rounded-control p-1 border border-brand-border bg-shade/10 max-w-xs">
-          <a class="flex-1 text-center text-xs py-1.5 whitespace-nowrap px-3 rounded-lg text-white/60 font-semibold hover:text-white hover:bg-brand-deep/60 transition-colors" data-discover="true" href="/cycle">
+          <a class="flex-1 inline-flex items-center justify-center text-center text-xs min-h-[44px] sm:min-h-[36px] whitespace-nowrap px-3 rounded-lg text-white/75 font-semibold hover:text-white hover:bg-brand-deep/60 transition-colors" data-discover="true" href="/cycle">
            "চক্র"
-          <span aria-current="page" class="flex-1 text-center text-xs py-1.5 whitespace-nowrap px-3 rounded-lg bg-brand-deep text-white font-bold shadow-elev-1">
+          <span aria-current="page" class="flex-1 inline-flex items-center justify-center text-center text-xs min-h-[44px] sm:min-h-[36px] whitespace-nowrap px-3 rounded-lg bg-brand-emerald-dim text-on-color font-bold shadow-elev-1">
            "বিশ্লেষণ"
         <button aria-label="সেটিংস" class="shrink-0 p-2 rounded-control border border-brand-border bg-brand-deep shadow-elev-1 text-white/70 hover:text-brand-pink hover:border-brand-pink/40 transition-colors" title="সেটিংস">
          <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -97,7 +97,7 @@
          <p class="font-display text-2xl font-bold text-brand-pink">
           "৭"
          <p class="text-white/70 text-[10px] font-bold uppercase mt-1">
-          "গড় ঋতুস্রাব দিন"
+          "মাসিক গড়ে কত দিন"
         <div class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4 text-center">
          <p class="text-sm font-bold mt-1.5 text-brand-emerald">
           "অত্যন্ত নিয়মিত"
@@ -194,7 +194,7 @@
           <circle cx="12" cy="12" r="1.6">
          "প্রত্যাশিত সময়সীমা"
         <p class="text-white/70 text-xs mt-0.5 leading-relaxed">
-         "গড় চক্র ± পরিবর্তনশীলতা: এটি একটি সময়সীমা, প্রতিশ্রুতি নয়। আপনার শরীরই সত্য নির্ধারণ করে।"
+         "গড় চক্র, কয়েক দিন এদিক-সেদিকসহ। এটি একটি সম্ভাব্য সময়, নিশ্চিত কিছু নয়। আপনার শরীর যা বলে সেটিই আসল।"
         <div class="mt-3 space-y-2">
          <div class="flex items-center gap-3 rounded-control bg-brand-pink/10 border border-brand-pink/40 px-4 py-2.5" style="opacity: 1; transform: none">
           <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-pink" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
@@ -248,7 +248,7 @@
           <path d="<11:81e625cc>">
          "গর্ভধারণের উপযুক্ত সময়"
         <p class="text-white/70 text-xs mt-0.5 leading-relaxed">
-         "পরবর্তী মাসিকের আনুমানিক ১৪ দিন আগে ডিম্বস্ফোটন অনুমান করা হয়। উর্বর সময়সীমা এর চারপাশে প্রায় ৫ দিন বিস্তৃত।"
+         "পরের মাসিকের আনুমানিক ১৪ দিন আগে ডিম্বস্ফোটন ধরা হয়। তার আগে-পরে প্রায় ৫ দিন গর্ভধারণের সম্ভাবনা বেশি।"
         <div class="mt-3 space-y-2">
          <div class="flex items-center gap-3 rounded-control bg-brand-info/10 border border-brand-info/40 px-4 py-2.5" style="opacity: 1; transform: none">
           <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-info" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
@@ -284,7 +284,7 @@
            <p class="text-white/70 text-[10px]">
             "ডিম্বস্ফোটন আনুমানিক ১৮ নভে, ২০২৬-এর আশেপাশে"
         <p class="text-white/70 text-[11px] mt-3 leading-relaxed">
-         "এগুলো আপনার চক্রের ইতিহাসের উপর ভিত্তি করে অনুমান, চিকিৎসা পরামর্শ নয়। প্রকৃত ডিম্বস্ফোটনের দিন ভিন্ন হতে পারে। সুনির্দিষ্ট ট্র্যাকিংয়ের জন্য একজন স্বাস্থ্যসেবা পেশাদারের সাথে পরামর্শ করুন।"
+         "এগুলো আপনার আগের চক্র থেকে করা অনুমান, চিকিৎসা পরামর্শ নয়। আসল দিন আলাদা হতে পারে। নিশ্চিত জানতে ডাক্তারের পরামর্শ নিন।"
        <section class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-5">
         <h2 class="font-display text-white font-bold text-base flex items-center gap-2 mb-3">
          <svg aria-hidden="true" class="w-5 h-5 text-brand-pink" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -381,20 +381,20 @@
            "১ দিন"
         <div>
          <p class="text-white/70 text-[11px] font-bold uppercase tracking-wide mb-1.5">
-          "প্রবাহের মিশ্রণ"
+          "রক্তপ্রবাহ কেমন ছিল"
          <div class="flex h-3 rounded-full overflow-hidden">
           <div class="bg-brand-pink/60" style="width: 40%">
           <div class="bg-brand-pink/70" style="width: 40%">
           <div class="bg-brand-pink-dim/80" style="width: 20%">
          <p class="text-white/70 text-[10px] mt-1">
-          "২ হালকা · ২ মাঝারি · ১ ভারী"
+          "২ হালকা · ২ মাঝারি · ১ বেশি"
        <section class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-5">
         <h2 class="font-display text-white font-bold text-base flex items-center gap-2">
          <svg aria-hidden="true" class="w-5 h-5 text-brand-gold" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
           <path d="<48:f4c03581>">
          "রোজার কাযা"
         <p class="text-white/70 text-xs mt-0.5 leading-relaxed">
-         "চক্রের সময় বাদ পড়া রামাদানের রোজা পরে কাযা করা হয়"
+         "মাসিকের কারণে বাদ পড়া রমযানের রোজা পরে কাযা করতে হয়"
          "("
          <a class="underline" href="https://sunnah.com/muslim:335" rel="noreferrer" target="_blank">
           "মুসলিম ৩৩৫"
@@ -437,7 +437,7 @@
           <button class="inline-flex items-center gap-1.5 min-h-[44px] rounded-control px-3 text-sm font-bold border border-brand-pink/50 bg-brand-pink/10 text-brand-pink hover:bg-brand-pink/20 transition-colors">
            <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<22:6e48e65f>" stroke-linecap="round" stroke-linejoin="round">
-           "অতীতের মাসিক লগ করুন"
+           "আগের মাসিক যোগ করুন"
         <div class="space-y-1.5">
          <div class="flex items-center gap-3 rounded-control border border-brand-border bg-brand-surface/50 px-3 py-2 text-xs">
           <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-brand-pink" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
@@ -455,10 +455,10 @@
             "·"
             "৭"
             "d"
-          <button aria-label="এন্ট্রি সম্পাদনা করুন" class="p-1 text-white/70 hover:text-brand-pink">
+          <button aria-label="বদলান" class="p-1 text-white/70 hover:text-brand-pink">
            <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<256:398848a9>" stroke-linecap="round" stroke-linejoin="round">
-          <button aria-label="এন্ট্রি মুছুন" class="p-1 text-white/70 hover:text-red-300">
+          <button aria-label="মুছে ফেলুন" class="p-1 text-white/70 hover:text-red-300">
            <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<413:79e5785c>" stroke-linecap="round" stroke-linejoin="round">
          <div class="flex items-center gap-3 rounded-control border border-brand-border bg-brand-surface/50 px-3 py-2 text-xs">
@@ -477,10 +477,10 @@
             "·"
             "৭"
             "d"
-          <button aria-label="এন্ট্রি সম্পাদনা করুন" class="p-1 text-white/70 hover:text-brand-pink">
+          <button aria-label="বদলান" class="p-1 text-white/70 hover:text-brand-pink">
            <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<256:398848a9>" stroke-linecap="round" stroke-linejoin="round">
-          <button aria-label="এন্ট্রি মুছুন" class="p-1 text-white/70 hover:text-red-300">
+          <button aria-label="মুছে ফেলুন" class="p-1 text-white/70 hover:text-red-300">
            <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<413:79e5785c>" stroke-linecap="round" stroke-linejoin="round">
          <div class="flex items-center gap-3 rounded-control border border-brand-border bg-brand-surface/50 px-3 py-2 text-xs">
@@ -499,10 +499,10 @@
             "·"
             "৭"
             "d"
-          <button aria-label="এন্ট্রি সম্পাদনা করুন" class="p-1 text-white/70 hover:text-brand-pink">
+          <button aria-label="বদলান" class="p-1 text-white/70 hover:text-brand-pink">
            <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<256:398848a9>" stroke-linecap="round" stroke-linejoin="round">
-          <button aria-label="এন্ট্রি মুছুন" class="p-1 text-white/70 hover:text-red-300">
+          <button aria-label="মুছে ফেলুন" class="p-1 text-white/70 hover:text-red-300">
            <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<413:79e5785c>" stroke-linecap="round" stroke-linejoin="round">
          <div class="flex items-center gap-3 rounded-control border border-brand-border bg-brand-surface/50 px-3 py-2 text-xs">
@@ -521,64 +521,70 @@
             "·"
             "৬"
             "d"
-          <button aria-label="এন্ট্রি সম্পাদনা করুন" class="p-1 text-white/70 hover:text-brand-pink">
+          <button aria-label="বদলান" class="p-1 text-white/70 hover:text-brand-pink">
            <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<256:398848a9>" stroke-linecap="round" stroke-linejoin="round">
-          <button aria-label="এন্ট্রি মুছুন" class="p-1 text-white/70 hover:text-red-300">
+          <button aria-label="মুছে ফেলুন" class="p-1 text-white/70 hover:text-red-300">
            <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<413:79e5785c>" stroke-linecap="round" stroke-linejoin="round">
         <p class="text-white/70 text-[11px] mt-3 leading-relaxed">
-         "শুধু অনুমান। এগুলো আপনাকে প্রস্তুত হতে সাহায্য করে, কখনো আপনাকে সংজ্ঞায়িত করে না। রক্তক্ষরণের ধরন নিয়ে দুশ্চিন্তা হলে ডাক্তারের সাথে কথা বলুন; অস্বাভাবিক রক্তক্ষরণের ফিকহের জন্য চক্র পৃষ্ঠায় ইস্তিহাযার নোট দেখুন।"
-   <footer class="bg-brand-deep text-white border-t border-brand-border mt-auto">
-    <div class="footer footer-center p-6 sm:p-8">
-     <div class="flex flex-col items-center gap-3">
-      <div class="flex items-center gap-2 text-sm sm:text-base">
-       <span>
-        "ভালোবাসায় তৈরি"
-       <svg aria-hidden="true" class="w-4 h-4 text-red-300" data-slot="icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path d="<384:b0396863>">
-       <span>
-        "উম্মাহর জন্য"
-      <nav aria-label="ফুটার" class="flex flex-wrap justify-center items-center gap-x-3 gap-y-1.5 text-xs">
-       <a class="inline-flex items-center text-white/60 hover:text-brand-emerald underline underline-offset-2 transition-colors" data-discover="true" href="/feedback">
-        "মতামত ও যোগাযোগ"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-brand-gold underline underline-offset-2 transition-colors" data-discover="true" href="/about">
+         "এগুলো শুধু অনুমান, আগে থেকে প্রস্তুত থাকতে সাহায্য করে। রক্তস্রাবের ধরন নিয়ে দুশ্চিন্তা হলে ডাক্তারের সাথে কথা বলুন। অস্বাভাবিক রক্তস্রাবের মাসআলা জানতে চক্রের পৃষ্ঠায় ইস্তিহাযার নোট দেখুন।"
+   <footer class="mt-auto border-t border-brand-border bg-brand-deep text-white text-xs print:hidden">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+     <div class="flex flex-col items-center sm:flex-row sm:justify-between gap-x-6">
+      <p class="flex items-center gap-2 py-1.5 font-display text-sm text-white/85 text-center sm:text-start">
+       <svg aria-hidden="true" class="w-5 h-5 shrink-0" viewBox="0 0 512 512">
+        <defs>
+         <lineargradient id="id5" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" style="stop-color: var(--logo-moon-1)">
+          <stop offset="1" style="stop-color: var(--logo-moon-2)">
+         <lineargradient id="id6" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" style="stop-color: var(--logo-star-1)">
+          <stop offset="1" style="stop-color: var(--logo-star-2)">
+        <g transform="translate(-8 -4)">
+         <path d="<32:15a35a5e>" fill="none" stroke-linecap="round" stroke-width="12" style="stroke: var(--logo-leaf)">
+         <path d="<65:992db646>" fill="url(#bmr1-moon)">
+         <path d="<57:9a50a3b4>" style="fill: var(--logo-leaf)">
+         <path d="<57:673f977d>" style="fill: var(--logo-leaf-warm)">
+         <g>
+          <g style="fill: var(--logo-petal-a)">
+           <circle cx="296.7" cy="303.9" r="14">
+           <circle cx="311.6" cy="314.8" r="14">
+           <circle cx="305.9" cy="332.3" r="14">
+           <circle cx="287.5" cy="332.3" r="14">
+           <circle cx="281.8" cy="314.8" r="14">
+          <circle cx="296.7" cy="319.6" r="9.5" style="fill: var(--logo-flower-centre)">
+         <path d="<71:93e0361f>" fill="url(#bmr1-star)">
+       "দ্বীনের বাগান, প্রতিদিন একটু একটু যত্নে।"
+      <nav aria-label="ফুটার" class="flex flex-wrap justify-center">
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/about">
         "সম্পর্কে"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" data-discover="true" href="/references">
-        "উৎস ও যাচাই"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" data-discover="true" href="/privacy">
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/references">
+        "তথ্যসূত্র"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" href="https://bayan.bustandeen.com/bn/home">
+        "সাহায্য"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/privacy">
         "গোপনীয়তা"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" data-discover="true" href="/terms">
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/terms">
         "শর্তাবলি"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" href="https://bayan.bustandeen.com/bn/home">
-        "সাহায্য ও আপডেট"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" href="https://status.bustandeen.com" rel="noopener noreferrer" target="_blank">
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/feedback">
+        "মতামত"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" href="https://status.bustandeen.com" rel="noopener noreferrer" target="_blank">
         "স্ট্যাটাস"
-      <p class="text-xs sm:text-sm text-white/70">
-       "Bustandeen"
-      <div class="flex gap-4 text-xs opacity-70">
-       <span>
-        "অবাণিজ্যিক"
-       <span>
-        "•"
-       <span>
-        "ফ্রি · বিজ্ঞাপনমুক্ত · ওপেন-সোর্স"
-       <span>
-        "•"
-       <span>
-        "আপনার ডেটা আপনার"
-      <p class="text-[10px] text-white/60 tabular-nums">
-       "v"
+     <div class="flex flex-col items-center sm:flex-row sm:justify-between gap-x-6 text-white/70">
+      <p class="flex flex-wrap items-center justify-center">
+       <span class="pe-1">
+        "আমাদের আরও কিছু"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors font-semibold" href="https://pencekeep.bustandeen.com" rel="noopener noreferrer" target="_blank">
+        "Pencekeep"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors font-semibold" href="https://foldline.bustandeen.com" rel="noopener noreferrer" target="_blank">
+        "Foldline"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors font-semibold" href="https://www.facebook.com/people/Bustandeen/61595283584027/" rel="noopener noreferrer" target="_blank">
+        "ফেসবুক"
+      <p class="tabular-nums text-center pb-1 sm:pb-0">
+       "©"
+       "২০২৬"
+       "Bustandeen ·"
+       "ফ্রি, বিজ্ঞাপন নেই, ওপেন সোর্স"
+       "· v"
        "<version>"

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { formatLocaleNumber } from '../../utils/localeDate.js';
+import { formatHourOfDay, formatLocaleNumber } from '../../utils/localeDate.js';
 
 /**
  * "When during the day do I count most?" — a plain-SVG bar chart, same
@@ -19,12 +19,6 @@ interface TimeOfDayChartProps {
 const VB_W = 720;
 const VB_H = 220;
 const PAD = { top: 12, right: 8, bottom: 24, left: 8 };
-
-function hourLabel(h: number): string {
-  const period = h < 12 ? 'AM' : 'PM';
-  const display = h % 12 === 0 ? 12 : h % 12;
-  return `${display}${period}`;
-}
 
 export default function TimeOfDayChart({ data }: TimeOfDayChartProps) {
   const { t } = useTranslation();
@@ -69,7 +63,7 @@ export default function TimeOfDayChart({ data }: TimeOfDayChartProps) {
         <div className="flex items-baseline justify-end gap-3 mb-2 h-4">
           {active && (
             <p className="text-xs text-white/70 tabular-nums">
-              <span className="text-white/70">{hourLabel(active.hour)}</span>{' '}
+              <span className="text-white/70">{formatHourOfDay(active.hour)}</span>{' '}
               <span className="font-bold text-white">{formatLocaleNumber(active.total)}</span>
             </p>
           )}
@@ -118,7 +112,7 @@ export default function TimeOfDayChart({ data }: TimeOfDayChartProps) {
                 className="fill-white/70"
                 style={{ fontSize: 11 }}
               >
-                {hourLabel(b.hour)}
+                {formatHourOfDay(b.hour, true)}
               </text>
             ) : null
           )}

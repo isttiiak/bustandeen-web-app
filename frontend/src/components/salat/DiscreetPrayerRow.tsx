@@ -16,7 +16,7 @@ function NameAndGlyph({ id, name, tone }: { id: string; name: string; tone: stri
   return (
     <>
       <span
-        className={`w-10 h-10 shrink-0 rounded-full border border-brand-border flex items-center justify-center ${tone}`}
+        className={`w-10 h-10 max-[359px]:hidden shrink-0 rounded-full border border-brand-border flex items-center justify-center ${tone}`}
       >
         <PrayerGlyph id={id} className="w-5 h-5" />
       </span>
@@ -62,7 +62,7 @@ export function DiscreetDoneRow({
         className={`${ROW} ${style.bg} ${style.border}`}
       >
         <NameAndGlyph id={id} name={name} tone={style.text} />
-        <span className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-control text-xs font-bold border bg-brand-emerald/10 border-brand-emerald text-brand-emerald">
+        <span className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-control text-xs font-bold border bg-brand-emerald-dim border-brand-emerald-dim text-on-color shadow-elev-1">
           <CheckIcon className="w-3.5 h-3.5" aria-hidden="true" />
           {t('salatTracker.done', 'Done')}
         </span>

@@ -47,7 +47,7 @@ export default function FloatingActions() {
         onClick={goTop}
         aria-label={t('common.goToTop')}
         title={t('common.goToTop')}
-        className="pointer-events-auto w-11 h-11 rounded-full grid place-items-center bg-brand-deep text-white border border-brand-border shadow-elev-2 hover:border-brand-emerald hover:text-brand-emerald transition-colors"
+        className="pointer-events-auto w-11 h-11 rounded-full grid place-items-center bg-brand-deep/80 backdrop-blur-md text-white border border-brand-border shadow-elev-2 hover:border-brand-emerald hover:text-brand-emerald transition-colors"
       >
         <ArrowUpIcon className="w-5 h-5" />
       </button>

@@ -1,6 +1,6 @@
 // Strings for the Bangladesh district timetables (audit T4.4): English and
 // Bangla only (these pages have no Arabic version). Prayer names follow the
-// app's spelling (যুহর, ইশা); Hijri month names are the app's own
+// app's spelling (যুহর, এশা); Hijri month names are the app's own
 // (locales/{en,bn}/common.json hijriMonths).
 import { bnOf } from './chrome.js';
 import { BD_TZ, type YearMonth } from '../utils/monthTable.js';
@@ -110,7 +110,7 @@ export const MONTHLY: Record<MonthlyLang, MonthlyStrings> = {
     heading: (d) => `${d} জেলার নামাজের সময়সূচি`,
     title: (d, m) => `${d} জেলার নামাজের সময়সূচি, ${m}`,
     description: (d, m) =>
-      `${m} মাসে ${d} জেলার প্রতিদিনের ফজর, সূর্যোদয়, যুহর, আসর, মাগরিব ও ইশার সময়। করাচি পদ্ধতি ও হানাফি আসর, বাংলাদেশের বেশিরভাগ মসজিদ যা অনুসরণ করে।`,
+      `${m} মাসে ${d} জেলার প্রতিদিনের ফজর, সূর্যোদয়, যুহর, আসর, মাগরিব ও এশার সময়। করাচি পদ্ধতি ও হানাফি আসর, বাংলাদেশের বেশিরভাগ মসজিদ যা অনুসরণ করে।`,
     division: (v) => `${v} বিভাগ`,
     districtCrumb: (d) => `${d} জেলা`,
     columns: {
@@ -120,7 +120,7 @@ export const MONTHLY: Record<MonthlyLang, MonthlyStrings> = {
       dhuhr: 'যুহর',
       asr: 'আসর',
       maghrib: 'মাগরিব',
-      isha: 'ইশা',
+      isha: 'এশা',
     },
     caption: (d, m) => `${d}, ${m}: প্রতিদিনের নামাজের সময়`,
     prevMonth: (m) => `আগের মাস: ${m}`,
@@ -142,7 +142,7 @@ export const MONTHLY: Record<MonthlyLang, MonthlyStrings> = {
       'যুলহিজ্জাহ',
     ],
     hijriEra: 'হিজরি',
-    methodNote: 'করাচি পদ্ধতি (ফজর ও ইশা ১৮°) ও হানাফি আসর, বাংলাদেশের বেশিরভাগ মসজিদ যা অনুসরণ করে।',
+    methodNote: 'করাচি পদ্ধতি (ফজর ও এশা ১৮°) ও হানাফি আসর, বাংলাদেশের বেশিরভাগ মসজিদ যা অনুসরণ করে।',
     mosqueNote: [
       'সেহরি শেষ হয় ফজরের ৩ মিনিট আগে; ইফতার সূর্যাস্তের ৩ মিনিট পরে; ',
       'ইসলামিক ফাউন্ডেশন বাংলাদেশ',
@@ -156,7 +156,7 @@ export const MONTHLY: Record<MonthlyLang, MonthlyStrings> = {
     monthlyCta: (d) => `${bnOf(d)} মাসিক নামাজের সময়সূচি`,
     indexTitle: 'বাংলাদেশের ৬৪ জেলার নামাজের সময়সূচি',
     indexHeading: 'বাংলাদেশের ৬৪ জেলার নামাজের সময়সূচি',
-    indexSubheading: 'আপনার জেলা বেছে নিন: ফজর, সূর্যোদয়, যুহর, আসর, মাগরিব ও ইশার মাসিক সময়সূচি।',
+    indexSubheading: 'আপনার জেলা বেছে নিন: ফজর, সূর্যোদয়, যুহর, আসর, মাগরিব ও এশার মাসিক সময়সূচি।',
   },
 };
 

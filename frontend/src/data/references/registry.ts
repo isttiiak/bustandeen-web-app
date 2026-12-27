@@ -2661,6 +2661,32 @@ export const REFERENCES: ReferenceEntry[] = [
     match: ['export type AsrMadhab'],
   },
   {
+    id: 'fiqh:witr-ruling',
+    kind: 'fiqh',
+    citation: 'Ruling of the Witr prayer, by madhab',
+    url: 'https://www.islamweb.net/en/fatwa/469702/',
+    purpose:
+      'Salat tracker: Witr is wājib according to Abū Ḥanīfa, and a confirmed sunnah (sunnah muʾakkadah) in the Mālikī, Shāfiʿī and Ḥanbalī schools.',
+    desk: 'unverified',
+    deskNote:
+      'The card only reminds; the ruling is kept here (owner, 2026-12-27). School positions as summarised on Islamweb. Scholar check recommended.',
+    deskDate: '2026-12-27',
+    match: ["'salatTracker.witrReminderTitle'"],
+  },
+  {
+    id: 'fiqh:eid-prayer-ruling',
+    kind: 'fiqh',
+    citation: 'Ruling of the Eid prayer, by madhab',
+    url: 'https://islamqa.info/en/answers/48983',
+    purpose:
+      'Eid al-Fiṭr and Eid al-Aḍḥā: the Eid prayer is wājib (Ḥanafī), a confirmed sunnah (Mālikī, Shāfiʿī) or a communal duty, farḍ kifāyah (Ḥanbalī).',
+    desk: 'unverified',
+    deskNote:
+      'The day pages only invite to the prayer; the ruling is kept here (owner, 2026-12-27). School positions as summarised on IslamQA. Scholar check recommended.',
+    deskDate: '2026-12-27',
+    match: ["action: 'Attend Eid prayer in congregation'"],
+  },
+  {
     id: 'data:tanzil',
     kind: 'data',
     citation: 'Tanzil Quran text (Uthmani, v1.1)',

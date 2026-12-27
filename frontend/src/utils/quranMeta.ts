@@ -20,7 +20,7 @@ export const SPECIAL_SURAHS: SpecialSurah[] = [
     name: 'Al-Mulk',
     emoji: '👑',
     note: 'Thirty verses that intercede for their reciter until he is forgiven.',
-    noteBn: 'ত্রিশটি আয়াত যা তেলাওয়াতকারীর জন্য সুপারিশ করে, যতক্ষণ না তাকে ক্ষমা করা হয়।',
+    noteBn: 'ত্রিশটি আয়াত যা তিলাওয়াতকারীর জন্য সুপারিশ করে, যতক্ষণ না তাকে ক্ষমা করা হয়।',
     ref: { text: 'Tirmidhī 2891 (ḥasan)', url: 'https://sunnah.com/tirmidhi:2891' },
   },
   {
@@ -28,7 +28,7 @@ export const SPECIAL_SURAHS: SpecialSurah[] = [
     name: 'Al-Kahf',
     emoji: '🕯️',
     note: 'Its first ten verses are a protection from the Dajjāl; beloved on Fridays.',
-    noteBn: 'এর প্রথম দশ আয়াত দাজ্জাল থেকে সুরক্ষা; জুমার দিন প্রিয় তেলাওয়াত।',
+    noteBn: 'এর প্রথম দশ আয়াত দাজ্জাল থেকে সুরক্ষা; জুমুআর দিন প্রিয় তিলাওয়াত।',
     ref: { text: 'Muslim 809', url: 'https://sunnah.com/muslim:809' },
   },
   {
@@ -36,7 +36,7 @@ export const SPECIAL_SURAHS: SpecialSurah[] = [
     name: 'Al-Baqarah',
     emoji: '🏰',
     note: 'Shayṭān flees the home in which Sūrat al-Baqarah is recited.',
-    noteBn: 'যে ঘরে সূরা আল-বাকারা তেলাওয়াত করা হয়, শয়তান সেই ঘর থেকে পালিয়ে যায়।',
+    noteBn: 'যে ঘরে সূরা আল-বাকারা তিলাওয়াত করা হয়, শয়তান সেই ঘর থেকে পালিয়ে যায়।',
     ref: { text: 'Muslim 780', url: 'https://sunnah.com/muslim:780' },
   },
   {
@@ -44,7 +44,7 @@ export const SPECIAL_SURAHS: SpecialSurah[] = [
     name: 'Yā-Sīn',
     emoji: '💛',
     note: 'A beloved recitation for reflection on revelation and resurrection.',
-    noteBn: 'প্রত্যাদেশ ও পুনরুত্থান নিয়ে চিন্তার জন্য একটি প্রিয় তেলাওয়াত।',
+    noteBn: 'প্রত্যাদেশ ও পুনরুত্থান নিয়ে চিন্তার জন্য একটি প্রিয় তিলাওয়াত।',
   },
   {
     surah: 55,
@@ -65,7 +65,7 @@ export const SPECIAL_SURAHS: SpecialSurah[] = [
     name: 'As-Sajdah',
     emoji: '🌙',
     note: 'The Prophet ﷺ would not sleep until he recited it with al-Mulk.',
-    noteBn: 'নবী ﷺ আল-মুলকের সাথে এটি তেলাওয়াত না করে ঘুমাতেন না।',
+    noteBn: 'নবী ﷺ আল-মুলকের সাথে এটি তিলাওয়াত না করে ঘুমাতেন না।',
     // Graders differ: owner's decision (2026-11-28) is to show both.
     ref: {
       text: 'Tirmidhī 2892 (ṣaḥīḥ: al-Albānī; ḍaʿīf: Darussalam)',
@@ -98,7 +98,7 @@ export const AYAH_BUNDLES: AyahBundle[] = [
     toAyah: 255,
     virtue:
       'The greatest āyah in the Book of Allah; recited at night, a guardian remains with you.',
-    virtueBn: 'আল্লাহর কিতাবের সর্বশ্রেষ্ঠ আয়াত; রাতে তেলাওয়াত করলে একজন রক্ষক তোমার সাথে থাকে।',
+    virtueBn: 'আল্লাহর কিতাবের সর্বশ্রেষ্ঠ আয়াত; রাতে তিলাওয়াত করলে একজন রক্ষক তোমার সাথে থাকে।',
     ref: { text: 'Muslim 810 · Bukhārī 2311', url: 'https://sunnah.com/muslim:810' },
   },
   {
@@ -110,7 +110,7 @@ export const AYAH_BUNDLES: AyahBundle[] = [
     fromAyah: 285,
     toAyah: 286,
     virtue: 'Whoever recites the last two verses of al-Baqarah at night — they suffice him.',
-    virtueBn: 'যে ব্যক্তি রাতে সূরা আল-বাকারার শেষ দুই আয়াত তেলাওয়াত করে — তা তার জন্য যথেষ্ট হয়ে যায়।',
+    virtueBn: 'যে ব্যক্তি রাতে সূরা আল-বাকারার শেষ দুই আয়াত তিলাওয়াত করে — তা তার জন্য যথেষ্ট হয়ে যায়।',
     ref: { text: 'Bukhārī 5009', url: 'https://sunnah.com/bukhari:5009' },
   },
   {
@@ -135,7 +135,7 @@ export const AYAH_BUNDLES: AyahBundle[] = [
     toAyah: 24,
     virtue:
       'The names of Allah gathered. The narration on reciting them morning and evening is weak.',
-    virtueBn: 'আল্লাহর নামসমূহ একত্রিত। সকাল ও সন্ধ্যায় তেলাওয়াতের বর্ণনাটি দুর্বল।',
+    virtueBn: 'আল্লাহর নামসমূহ একত্রিত। সকাল ও সন্ধ্যায় তিলাওয়াতের বর্ণনাটি দুর্বল।',
     ref: { text: 'Tirmidhī 2922 (ḍaʿīf)', url: 'https://sunnah.com/tirmidhi:2922' },
   },
 ];
@@ -172,7 +172,7 @@ export const QURANIC_DUAS: QuranicDua[] = [
     context: {
       text: 'Anas (ra) said this "Rabbanā ātinā…" was the supplication the Prophet ﷺ made MOST often — one line that gathers both worlds and protection from the Fire.',
       textBn:
-        'আনাস (রা) বলেছেন, "রব্বানা আতিনা…" ছিল নবী ﷺ-এর সবচেয়ে বেশি পঠিত দু\'আ — একটি লাইনে দুই জাহানের কল্যাণ ও জাহান্নাম থেকে সুরক্ষা একত্রিত।',
+        'আনাস (রা) বলেছেন, "রব্বানা আতিনা…" ছিল নবী ﷺ-এর সবচেয়ে বেশি পঠিত দোয়া — একটি লাইনে দুই জাহানের কল্যাণ ও জাহান্নাম থেকে সুরক্ষা একত্রিত।',
       ref: { text: 'Bukhārī 6389', url: 'https://sunnah.com/bukhari:6389' },
     },
   },
@@ -187,7 +187,7 @@ export const QURANIC_DUAS: QuranicDua[] = [
     context: {
       text: 'The duʿā of those firm in knowledge (ar-rāsikhūna fil-ʿilm) — asking Allah not to let the heart swerve after He has guided it. The Prophet ﷺ often said "O Turner of the hearts, keep my heart firm upon Your religion", the same meaning.',
       textBn:
-        'জ্ঞানে দৃঢ়প্রতিষ্ঠিতদের (আর-রাসিখূনা ফিল-ইলম) দু\'আ — আল্লাহর কাছে প্রার্থনা যেন হিদায়াতের পর হৃদয় বিচ্যুত না হয়। নবী ﷺ প্রায়ই একই অর্থে বলতেন, "হে অন্তরসমূহের পরিবর্তনকারী, আমার অন্তরকে তোমার দ্বীনের উপর দৃঢ় রাখো"।',
+        'জ্ঞানে দৃঢ়প্রতিষ্ঠিতদের (আর-রাসিখূনা ফিল-ইলম) দোয়া — আল্লাহর কাছে প্রার্থনা যেন হিদায়াতের পর হৃদয় বিচ্যুত না হয়। নবী ﷺ প্রায়ই একই অর্থে বলতেন, "হে অন্তরসমূহের পরিবর্তনকারী, আমার অন্তরকে তোমার দ্বীনের উপর দৃঢ় রাখো"।',
       ref: { text: 'Quran 3:7-8 · cf. Tirmidhī 2140', url: 'https://quran.com/3/8' },
     },
   },
@@ -198,7 +198,7 @@ export const QURANIC_DUAS: QuranicDua[] = [
     toAyah: 23,
     emoji: '🤲',
     title: 'The duʿā of Ādam — forgive us',
-    titleBn: "আদম (আ)-এর দু'আ — আমাদের ক্ষমা করুন",
+    titleBn: 'আদম (আ)-এর দোয়া — আমাদের ক্ষমা করুন',
     context: {
       text: 'The very first istighfār of mankind: the words Ādam and Ḥawwā said after the slip in the Garden — and with them Allah turned to them in mercy (2:37).',
       textBn:
@@ -217,7 +217,7 @@ export const QURANIC_DUAS: QuranicDua[] = [
     context: {
       text: 'Ibrāhīm (as), in old age after being granted Ismāʿīl and Isḥāq, asks that he AND his descendants remain establishers of salat — a duʿā for generations you will never meet.',
       textBn:
-        "ইবরাহীম (আ), বার্ধক্যে ইসমাঈল ও ইসহাক লাভের পর, প্রার্থনা করেন যেন তিনি ও তাঁর বংশধররা সালাত কায়েমকারী থাকেন — এমন প্রজন্মের জন্য দু'আ যাদের সাথে তোমার কখনো দেখা হবে না।",
+        'ইবরাহীম (আ), বার্ধক্যে ইসমাঈল ও ইসহাক লাভের পর, প্রার্থনা করেন যেন তিনি ও তাঁর বংশধররা সালাত কায়েমকারী থাকেন — এমন প্রজন্মের জন্য দোয়া যাদের সাথে তোমার কখনো দেখা হবে না।',
       ref: { text: 'Quran 14:35-41', url: 'https://quran.com/14/40' },
     },
   },
@@ -232,7 +232,7 @@ export const QURANIC_DUAS: QuranicDua[] = [
     context: {
       text: 'Said by the young believers of the Cave as they fled a tyrant with nothing but their faith — Allah answered with a miracle that lasted three centuries.',
       textBn:
-        "গুহার তরুণ মুমিনরা যখন শুধু ঈমান সম্বল করে এক অত্যাচারীর কাছ থেকে পালিয়েছিলেন তখন এই দু'আ বলেছিলেন — আল্লাহ তিন শতাব্দী স্থায়ী এক মুজিজা দিয়ে সাড়া দিয়েছিলেন।",
+        'গুহার তরুণ মুমিনরা যখন শুধু ঈমান সম্বল করে এক অত্যাচারীর কাছ থেকে পালিয়েছিলেন তখন এই দোয়া বলেছিলেন — আল্লাহ তিন শতাব্দী স্থায়ী এক মুজিজা দিয়ে সাড়া দিয়েছিলেন।',
       ref: { text: 'Quran 18:9-26', url: 'https://quran.com/18/10' },
     },
   },
@@ -247,7 +247,7 @@ export const QURANIC_DUAS: QuranicDua[] = [
     context: {
       text: 'Mūsā (as) said this when commanded to face Firʿawn — the duʿā before any daunting task, speech or confrontation.',
       textBn:
-        "ফিরআউনের মুখোমুখি হওয়ার নির্দেশ পেয়ে মূসা (আ) এই দু'আ বলেছিলেন — যেকোনো কঠিন কাজ, বক্তৃতা বা মুখোমুখি হওয়ার আগের দু'আ।",
+        'ফিরআউনের মুখোমুখি হওয়ার নির্দেশ পেয়ে মূসা (আ) এই দোয়া বলেছিলেন — যেকোনো কঠিন কাজ, বক্তৃতা বা মুখোমুখি হওয়ার আগের দোয়া।',
       ref: { text: 'Quran 20:24-36', url: 'https://quran.com/20/25' },
     },
   },
@@ -277,7 +277,7 @@ export const QURANIC_DUAS: QuranicDua[] = [
     context: {
       text: 'The call of Dhun-Nūn (Yūnus) from inside the whale. The Prophet ﷺ said: no Muslim ever supplicates with it for anything except that Allah answers him.',
       textBn:
-        "মাছের পেট থেকে যুন-নূন (ইউনুস)-এর আহ্বান। নবী ﷺ বলেছেন: কোনো মুসলিম যখনই এটি দিয়ে দু'আ করে, আল্লাহ তার উত্তর দেন।",
+        'মাছের পেট থেকে যুন-নূন (ইউনুস)-এর আহ্বান। নবী ﷺ বলেছেন: কোনো মুসলিম যখনই এটি দিয়ে দোয়া করে, আল্লাহ তার উত্তর দেন।',
       ref: { text: 'Tirmidhī 3505 (ṣaḥīḥ)', url: 'https://sunnah.com/tirmidhi:3505' },
     },
   },
@@ -366,7 +366,7 @@ export const QURANIC_DUAS: QuranicDua[] = [
     context: {
       text: "Said by Ṭālūt's small band of believers as they faced Jālūt's army — the duʿā of standing firm when outnumbered.",
       textBn:
-        "তালূতের ক্ষুদ্র মুমিন বাহিনী জালূতের সেনাবাহিনীর মুখোমুখি হয়ে এই দু'আ বলেছিল — সংখ্যায় কম হলেও অবিচল থাকার দু'আ।",
+        'তালূতের ক্ষুদ্র মুমিন বাহিনী জালূতের সেনাবাহিনীর মুখোমুখি হয়ে এই দোয়া বলেছিল — সংখ্যায় কম হলেও অবিচল থাকার দোয়া।',
       ref: { text: 'Quran 2:249-251', url: 'https://quran.com/2/250' },
     },
   },

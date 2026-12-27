@@ -10,14 +10,18 @@ export interface TabNavItem {
   onClick?: () => void;
 }
 
-/** Segmented control classes, shared with QuranTabNav. A raised paper pill on
- * a sage-tinted track in light; a lifted dark pill on a darker track in dark
- * (plain `bg-white/x` was grey ink on paper). */
+/** Segmented control classes, shared with QuranTabNav: the room we are in is a
+ * solid sage pill, the others are quiet words on the track. */
 export const SEGMENT = {
   track: 'flex gap-1 rounded-control p-1 border border-brand-border bg-shade/10',
-  active: 'rounded-lg bg-brand-deep text-white font-bold shadow-elev-1',
-  idle: 'rounded-lg text-white/60 font-semibold hover:text-white hover:bg-brand-deep/60 transition-colors',
+  active: 'rounded-lg bg-brand-emerald-dim text-on-color font-bold shadow-elev-1',
+  idle: 'rounded-lg text-white/75 font-semibold hover:text-white hover:bg-brand-deep/60 transition-colors',
 };
+
+/** Centred both ways: 44px tall on phones (audit T3.5); a plain
+ * inline-block left its word at the top. */
+const PILL =
+  'flex-1 inline-flex items-center justify-center text-center text-xs min-h-[44px] sm:min-h-[36px] whitespace-nowrap px-3';
 
 /**
  * The Counter/Analytics (or Tracker/Analytics) pill switcher used at the top
@@ -29,27 +33,15 @@ export default function TabNav({ items }: { items: TabNavItem[] }) {
     <div className={`${SEGMENT.track} max-w-xs`}>
       {items.map((item) =>
         item.active ? (
-          <span
-            key={item.label}
-            aria-current="page"
-            className={`flex-1 text-center text-xs py-1.5 whitespace-nowrap px-3 ${SEGMENT.active}`}
-          >
+          <span key={item.label} aria-current="page" className={`${PILL} ${SEGMENT.active}`}>
             {item.label}
           </span>
         ) : item.onClick ? (
-          <button
-            key={item.label}
-            onClick={item.onClick}
-            className={`flex-1 text-center text-xs py-1.5 whitespace-nowrap px-3 ${SEGMENT.idle}`}
-          >
+          <button key={item.label} onClick={item.onClick} className={`${PILL} ${SEGMENT.idle}`}>
             {item.label}
           </button>
         ) : (
-          <Link
-            key={item.label}
-            to={item.to}
-            className={`flex-1 text-center text-xs py-1.5 whitespace-nowrap px-3 ${SEGMENT.idle}`}
-          >
+          <Link key={item.label} to={item.to} className={`${PILL} ${SEGMENT.idle}`}>
             {item.label}
           </Link>
         )

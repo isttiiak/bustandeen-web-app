@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import en from '../locales/en/common.json';
 import bn from '../locales/bn/common.json';
 import navbar from '../components/Navbar.tsx?raw';
+import pageKeys from '../utils/pageKeys.ts?raw';
 import { CHROME } from '../seo/locales/chrome.js';
 import { DUAS } from '../seo/content/duas.js';
 import { MORNING_ADHKAR, EVENING_ADHKAR } from '../seo/content/adhkar.js';
@@ -74,7 +75,7 @@ describe('Library screens', () => {
       '/library/zakat-calculator',
       '/library/calendar',
     ]) {
-      const entries = navbar.split(`'${path}'`).length - 1;
+      const entries = (navbar + pageKeys).split(`'${path}'`).length - 1;
       expect(entries, path).toBe(3); // PAGE_KEYS, PAGE_META, PARENT_ROUTES
     }
   });

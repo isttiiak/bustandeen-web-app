@@ -13,8 +13,8 @@
      "সংরক্ষণ করতে সাইন আপ →"
    <nav aria-label="প্রধান" class="sticky top-0 z-40 bg-brand-deep/70 backdrop-blur-md backdrop-saturate-150 border-b border-brand-border/60 shadow-elev-1">
     <div class="flex items-center h-14 px-2 sm:px-4 gap-1 sm:gap-2">
-     <div class="flex items-center gap-0.5 flex-shrink-0 min-w-0">
-      <a class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl hover:bg-white/10 hover:shadow-hover transition-all group" data-discover="true" href="/">
+     <div class="flex items-center gap-0.5 min-w-0 flex-1">
+      <a class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl hover:bg-white/10 hover:shadow-hover transition-all group shrink-0" data-discover="true" href="/">
        <svg aria-label="Bustandeen" class="w-6 h-6 flex-shrink-0" role="img" viewBox="0 0 512 512">
         <defs>
          <lineargradient id="id2" x1="0" x2="1" y1="0" y2="1">
@@ -47,7 +47,7 @@
          <svg aria-hidden="true" class="inline w-3.5 h-3.5 -mt-0.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path d="<234:521fdc1c>" stroke-linecap="round" stroke-linejoin="round">
          "হোম"
-     <div class="flex-1 flex justify-center items-center overflow-hidden px-1">
+     <div class="hidden justify-center items-center overflow-hidden px-1">
      <div class="flex items-center gap-0.5 flex-shrink-0">
       <button aria-label="লাইট মোডে যান" class="flex items-center justify-center w-8 h-8 rounded-xl border border-brand-border/60 bg-brand-deep/60 hover:shadow-hover text-white/80 hover:text-white hover:bg-white/10 transition-all" title="লাইট মোডে যান" type="button">
        <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -68,12 +68,12 @@
       <div class="absolute inset-0 opacity-[0.015]" style="background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px); background-size: 50px 50px">
      <div class="relative z-10">
       <h1 class="sr-only">
-       "রমজান"
+       "রমযান"
       <div class="max-w-2xl mx-auto px-4 pt-3">
        <div class="flex gap-1 rounded-control p-1 border border-brand-border bg-shade/10 max-w-xs">
-        <span aria-current="page" class="flex-1 text-center text-xs py-1.5 whitespace-nowrap px-3 rounded-lg bg-brand-deep text-white font-bold shadow-elev-1">
+        <span aria-current="page" class="flex-1 inline-flex items-center justify-center text-center text-xs min-h-[44px] sm:min-h-[36px] whitespace-nowrap px-3 rounded-lg bg-brand-emerald-dim text-on-color font-bold shadow-elev-1">
          "ট্র্যাকার"
-        <a class="flex-1 text-center text-xs py-1.5 whitespace-nowrap px-3 rounded-lg text-white/60 font-semibold hover:text-white hover:bg-brand-deep/60 transition-colors" data-discover="true" href="/ramadan/analytics">
+        <a class="flex-1 inline-flex items-center justify-center text-center text-xs min-h-[44px] sm:min-h-[36px] whitespace-nowrap px-3 rounded-lg text-white/75 font-semibold hover:text-white hover:bg-brand-deep/60 transition-colors" data-discover="true" href="/ramadan/analytics">
          "বিশ্লেষণ"
       <div class="max-w-2xl mx-auto px-4 pt-4 pb-16 space-y-5">
        <section class="rounded-arch border border-brand-border bg-gradient-to-b from-hero to-brand-deep shadow-hero px-5 pt-10 pb-6 text-center space-y-2" style="opacity: 1; transform: none">
@@ -81,7 +81,7 @@
          <svg aria-hidden="true" class="w-8 h-8" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
           <path d="<48:f4c03581>">
         <p class="text-brand-gold text-xs font-bold uppercase tracking-widest pt-1">
-         "রমজান ১৪৪৮"
+         "রমযান ১৪৪৮"
          "হিজরি"
         <h2 class="font-display text-5xl font-bold text-white tabular-nums">
          "১১৬"
@@ -92,17 +92,17 @@
         <p class="text-white/70 text-xs max-w-md mx-auto leading-snug">
          "উম্মুল কুরা ক্যালেন্ডার অনুযায়ী। শুরুর তারিখ আপনার এলাকার চাঁদ দেখার ওপর নির্ভর করে।"
         <p class="text-white/85 text-sm pt-2 leading-relaxed max-w-md mx-auto">
-         "দরজাগুলো আপনার জন্য খোলে"
+         "জান্নাতের দরজা খোলা"
          <br>
-         <a class="inline-block mt-1 text-brand-gold text-[11px] underline underline-offset-2" href="https://sunnah.com/muslim:1079a" rel="noreferrer" target="_blank">
+         <a class="inline-flex items-center mt-1 text-brand-gold text-[11px] underline underline-offset-2" href="https://sunnah.com/muslim:1079a" rel="noreferrer" target="_blank">
           "সহীহ মুসলিম ১০৭৯a"
        <section class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-5 space-y-3" data-testid="ramadan-sheet-card">
         <h2 class="font-display text-white font-bold text-base flex items-center gap-2">
          <svg aria-hidden="true" class="w-5 h-5 text-brand-gold" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
           <path d="<48:f4c03581>">
-         "রমজানের সময়সূচি"
+         "রমযানের সময়সূচি"
         <p class="text-white/75 text-sm leading-snug">
-         "Dhaka-এর প্রতিটি রোজার সেহরি ও ইফতার, এক পাতার A4-এ: সময়সূচি, চেকলিস্টসহ সময়সূচি, অথবা রমজান চেকলিস্ট।"
+         "Dhaka-এর প্রতিটি রোজার সাহরি ও ইফতার, এক পাতার A4-এ: সময়সূচি, চেকলিস্টসহ সময়সূচি, অথবা রমযান চেকলিস্ট।"
         <section aria-labelledby="id5" class="print:hidden rounded-card border border-brand-border bg-brand-deep p-4 shadow-elev-1 " data-sheet-downloads="">
          <h2 class="font-display text-base font-bold text-white" id="id5">
           "এই রমজান প্রিন্ট করুন"
@@ -120,7 +120,7 @@
              <path d="<43:4ae5b46a>">
             "সময়সূচি + চেকলিস্ট"
            <span class="text-xs font-normal opacity-80">
-            "একই সময়, সঙ্গে নামাজ, তারাবীহ, কুরআন ও নফলের ঘর।"
+            "একই সময়, সঙ্গে নামাজ, তারাবি, কুরআন ও নফলের ঘর।"
           <button class="flex min-h-11 flex-col items-start gap-1 rounded-control px-3 py-2.5 text-start text-sm font-bold border border-brand-border text-white" data-sheet-print="checklist" type="button">
            <span class="inline-flex items-center gap-2">
             <svg aria-hidden="true" class="h-4 w-4 flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -149,7 +149,7 @@
            <path d="<167:bedeb2e8>" stroke-linecap="round" stroke-linejoin="round">
           <span class="flex-1 text-white/85 leading-snug">
            <a class="after:absolute after:inset-0 after:content-['']" data-discover="true" href="/fasting">
-            "কাযা মুছুন"
+            "কাযা আদায় করুন"
           <span aria-hidden="true" class="flex items-center gap-0.5 text-brand-gold text-xs font-bold shrink-0">
            "খুলুন"
            <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -159,7 +159,7 @@
            <path d="<48:f4c03581>">
           <span class="flex-1 text-white/85 leading-snug">
            <a class="after:absolute after:inset-0 after:content-['']" data-discover="true" href="/fasting">
-            "শা'বানের রোযায় প্রস্তুতি নিন, কুরআন বাড়ান, এবং নিয়্যত নবায়ন করুন।"
+            "শাবানের রোজায় প্রস্তুতি নিন, কুরআন বাড়ান, এবং নিয়্যত নবায়ন করুন।"
            <a class="relative z-10 text-brand-gold underline underline-offset-2" href="https://sunnah.com/bukhari:1969" rel="noreferrer" target="_blank">
             "বুখারী ১৯৬৯"
           <span aria-hidden="true" class="flex items-center gap-0.5 text-brand-gold text-xs font-bold shrink-0">
@@ -181,79 +181,85 @@
          <svg aria-hidden="true" class="w-5 h-5 text-brand-gold" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
           <rect height="11" width="11" x="6.5" y="6.5">
           <rect height="11" transform="rotate(45 12 12)" width="11" x="6.5" y="6.5">
-         "এই মাসকে অন্য সব মাস থেকে অতুলনীয় কী করে?"
+         "এই মাস কেন আর সব মাসের চেয়ে আলাদা?"
         <ul class="space-y-3">
          <li class="flex gap-2.5 text-sm text-white/80 leading-relaxed">
           <span aria-hidden="true" class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-gold shrink-0">
           <span>
-           ""রমজান শুরু হলে জান্নাতের দরজাগুলো খুলে দেওয়া হয়, জাহান্নামের দরজাগুলো বন্ধ করে দেওয়া হয়, এবং শয়তানদের শৃঙ্খলিত করা হয়।""
+           ""রমযান শুরু হলে জান্নাতের দরজাগুলো খুলে দেওয়া হয়, জাহান্নামের দরজাগুলো বন্ধ করে দেওয়া হয়, এবং শয়তানদের শৃঙ্খলিত করা হয়।""
            <br>
-           <a class="inline-block mt-1 text-brand-gold text-[11px] underline underline-offset-2" href="https://sunnah.com/muslim:1079a" rel="noreferrer" target="_blank">
+           <a class="inline-flex items-center mt-1 text-brand-gold text-[11px] underline underline-offset-2" href="https://sunnah.com/muslim:1079a" rel="noreferrer" target="_blank">
             "মুসলিম ১০৭৯a"
          <li class="flex gap-2.5 text-sm text-white/80 leading-relaxed">
           <span aria-hidden="true" class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-gold shrink-0">
           <span>
-           "ক্বদরের রাত"
+           "কদরের রাত"
            <br>
-           <a class="inline-block mt-1 text-brand-gold text-[11px] underline underline-offset-2" href="https://quran.com/97/3" rel="noreferrer" target="_blank">
+           <a class="inline-flex items-center mt-1 text-brand-gold text-[11px] underline underline-offset-2" href="https://quran.com/97/3" rel="noreferrer" target="_blank">
             "কুরআন ৯৭:৩"
          <li class="flex gap-2.5 text-sm text-white/80 leading-relaxed">
           <span aria-hidden="true" class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-gold shrink-0">
           <span>
-           ""যে ব্যক্তি ঈমান ও সাওয়াবের আশায় লাইলাতুল ক্বদরে দাঁড়ায়, তার পূর্ববর্তী সব গুনাহ মাফ করে দেওয়া হয়।""
+           ""যে ব্যক্তি ঈমান ও সওয়াবের আশায় লাইলাতুল কদরে দাঁড়ায়, তার পূর্ববর্তী সব গুনাহ মাফ করে দেওয়া হয়।""
            <br>
-           <a class="inline-block mt-1 text-brand-gold text-[11px] underline underline-offset-2" href="https://sunnah.com/bukhari:1901" rel="noreferrer" target="_blank">
+           <a class="inline-flex items-center mt-1 text-brand-gold text-[11px] underline underline-offset-2" href="https://sunnah.com/bukhari:1901" rel="noreferrer" target="_blank">
             "বুখারী ১৯০১"
-   <footer class="bg-brand-deep text-white border-t border-brand-border mt-auto">
-    <div class="footer footer-center p-6 sm:p-8">
-     <div class="flex flex-col items-center gap-3">
-      <div class="flex items-center gap-2 text-sm sm:text-base">
-       <span>
-        "ভালোবাসায় তৈরি"
-       <svg aria-hidden="true" class="w-4 h-4 text-red-300" data-slot="icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path d="<384:b0396863>">
-       <span>
-        "উম্মাহর জন্য"
-      <nav aria-label="ফুটার" class="flex flex-wrap justify-center items-center gap-x-3 gap-y-1.5 text-xs">
-       <a class="inline-flex items-center text-white/60 hover:text-brand-emerald underline underline-offset-2 transition-colors" data-discover="true" href="/feedback">
-        "মতামত ও যোগাযোগ"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-brand-gold underline underline-offset-2 transition-colors" data-discover="true" href="/about">
+   <footer class="mt-auto border-t border-brand-border bg-brand-deep text-white text-xs print:hidden">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+     <div class="flex flex-col items-center sm:flex-row sm:justify-between gap-x-6">
+      <p class="flex items-center gap-2 py-1.5 font-display text-sm text-white/85 text-center sm:text-start">
+       <svg aria-hidden="true" class="w-5 h-5 shrink-0" viewBox="0 0 512 512">
+        <defs>
+         <lineargradient id="id7" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" style="stop-color: var(--logo-moon-1)">
+          <stop offset="1" style="stop-color: var(--logo-moon-2)">
+         <lineargradient id="id8" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" style="stop-color: var(--logo-star-1)">
+          <stop offset="1" style="stop-color: var(--logo-star-2)">
+        <g transform="translate(-8 -4)">
+         <path d="<32:15a35a5e>" fill="none" stroke-linecap="round" stroke-width="12" style="stroke: var(--logo-leaf)">
+         <path d="<65:992db646>" fill="url(#bmr1-moon)">
+         <path d="<57:9a50a3b4>" style="fill: var(--logo-leaf)">
+         <path d="<57:673f977d>" style="fill: var(--logo-leaf-warm)">
+         <g>
+          <g style="fill: var(--logo-petal-a)">
+           <circle cx="296.7" cy="303.9" r="14">
+           <circle cx="311.6" cy="314.8" r="14">
+           <circle cx="305.9" cy="332.3" r="14">
+           <circle cx="287.5" cy="332.3" r="14">
+           <circle cx="281.8" cy="314.8" r="14">
+          <circle cx="296.7" cy="319.6" r="9.5" style="fill: var(--logo-flower-centre)">
+         <path d="<71:93e0361f>" fill="url(#bmr1-star)">
+       "দ্বীনের বাগান, প্রতিদিন একটু একটু যত্নে।"
+      <nav aria-label="ফুটার" class="flex flex-wrap justify-center">
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/about">
         "সম্পর্কে"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" data-discover="true" href="/references">
-        "উৎস ও যাচাই"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" data-discover="true" href="/privacy">
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/references">
+        "তথ্যসূত্র"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" href="https://bayan.bustandeen.com/bn/home">
+        "সাহায্য"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/privacy">
         "গোপনীয়তা"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" data-discover="true" href="/terms">
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/terms">
         "শর্তাবলি"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" href="https://bayan.bustandeen.com/bn/home">
-        "সাহায্য ও আপডেট"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" href="https://status.bustandeen.com" rel="noopener noreferrer" target="_blank">
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/feedback">
+        "মতামত"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" href="https://status.bustandeen.com" rel="noopener noreferrer" target="_blank">
         "স্ট্যাটাস"
-      <p class="text-xs sm:text-sm text-white/70">
-       "Bustandeen"
-      <div class="flex gap-4 text-xs opacity-70">
-       <span>
-        "অবাণিজ্যিক"
-       <span>
-        "•"
-       <span>
-        "ফ্রি · বিজ্ঞাপনমুক্ত · ওপেন-সোর্স"
-       <span>
-        "•"
-       <span>
-        "আপনার ডেটা আপনার"
-      <p class="text-[10px] text-white/60 tabular-nums">
-       "v"
+     <div class="flex flex-col items-center sm:flex-row sm:justify-between gap-x-6 text-white/70">
+      <p class="flex flex-wrap items-center justify-center">
+       <span class="pe-1">
+        "আমাদের আরও কিছু"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors font-semibold" href="https://pencekeep.bustandeen.com" rel="noopener noreferrer" target="_blank">
+        "Pencekeep"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors font-semibold" href="https://foldline.bustandeen.com" rel="noopener noreferrer" target="_blank">
+        "Foldline"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors font-semibold" href="https://www.facebook.com/people/Bustandeen/61595283584027/" rel="noopener noreferrer" target="_blank">
+        "ফেসবুক"
+      <p class="tabular-nums text-center pb-1 sm:pb-0">
+       "©"
+       "২০২৬"
+       "Bustandeen ·"
+       "ফ্রি, বিজ্ঞাপন নেই, ওপেন সোর্স"
+       "· v"
        "<version>"

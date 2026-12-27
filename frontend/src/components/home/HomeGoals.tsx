@@ -109,7 +109,7 @@ export function HomeGoals({ home }: { home: HomeState }) {
       stats: {
         label: t('home.today'),
         value: quranSummary
-          ? `${formatLocaleNumber(quranSummary.todayAyat)}/${formatLocaleNumber(quranSummary.profile.dailyGoalAyat)} āyāt`
+          ? `${formatLocaleNumber(quranSummary.todayAyat)}/${formatLocaleNumber(quranSummary.profile.dailyGoalAyat)} ${t('home.quick.ayat', 'āyāt')}`
           : '-',
       },
       link: '/quran',

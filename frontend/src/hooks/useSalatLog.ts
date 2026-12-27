@@ -168,7 +168,7 @@ export const NAFL_TYPE_META: NaflTypeMeta[] = [
     fullNote:
       "Highly recommended (wājib in Ḥanafī school). Prayed after Isha, before Fajr. Usually 3 rak'ahs with Qunūt du'a.",
     fullNoteBn:
-      "অত্যন্ত গুরুত্বপূর্ণ (হানাফী মাযহাবে ওয়াজিব)। এশার পর, ফজরের আগে পড়া হয়। সাধারণত কুনূত দু'আসহ ৩ রাকাত।",
+      'অত্যন্ত গুরুত্বপূর্ণ (হানাফী মাযহাবে ওয়াজিব)। এশার পর, ফজরের আগে পড়া হয়। সাধারণত কুনূত দোয়াসহ ৩ রাকাত।',
     hadith: '"Make Witr the last of your night prayers." — Ṣaḥīḥ al-Bukhārī 998',
     hadithBn: '"তোমাদের রাতের নামাযের শেষে বিতর পড়ো।" — সহীহ বুখারী ৯৯৮',
     hadithUrl: 'https://sunnah.com/bukhari:998',
@@ -244,11 +244,11 @@ export const NAFL_TYPE_META: NaflTypeMeta[] = [
     arabic: 'التراويح',
     emoji: '🌙',
     shortNote: 'Ramadan night prayers',
-    shortNoteBn: 'রমজানের রাতের নামায',
+    shortNoteBn: 'রমযানের রাতের নামায',
     fullNote:
       '8 or 20 rak\'ahs after Isha in Ramadan. "Whoever prays in Ramadan with faith and seeking reward, his past sins are forgiven."',
     fullNoteBn:
-      'রমজানে এশার পর ৮ অথবা ২০ রাকাত। "যে ব্যক্তি ঈমানসহ ও সওয়াবের আশায় রমজানে নামায পড়ে, তার অতীতের গুনাহ ক্ষমা করে দেওয়া হয়।"',
+      'রমযানে এশার পর ৮ অথবা ২০ রাকাত। "যে ব্যক্তি ঈমানসহ ও সওয়াবের আশায় রমযানে নামায পড়ে, তার অতীতের গুনাহ ক্ষমা করে দেওয়া হয়।"',
     hadith: 'Ṣaḥīḥ al-Bukhārī 37',
     hadithBn: 'সহীহ বুখারী ৩৭',
     hadithUrl: 'https://sunnah.com/bukhari:37',

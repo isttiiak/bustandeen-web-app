@@ -125,7 +125,9 @@ export function SunnahGuidanceRow({
               : t('salatTracker.sunnahGhairMuakkadah', 'Nafl (recommended)')}
           </span>
         </p>
-        <p className="text-white/30 text-xs leading-relaxed mt-0.5">{slot.note}</p>
+        <p className="text-white/60 text-xs leading-relaxed mt-0.5">
+          {t(`salatTracker.sunnahNote.${slot.textKey}`, { defaultValue: slot.note })}
+        </p>
         <a
           href={slot.sourceUrl}
           target="_blank"
@@ -134,7 +136,10 @@ export function SunnahGuidanceRow({
           className={cls.link}
         >
           <RefIcon />
-          {translateReference(slot.source, lang)} · {translateReference(slot.grade, lang)}
+          {translateReference(slot.source, lang)} ·{' '}
+          {t(`salatTracker.sunnahGrade.${slot.textKey}`, {
+            defaultValue: translateReference(slot.grade, lang),
+          })}
         </a>
       </div>
     </div>

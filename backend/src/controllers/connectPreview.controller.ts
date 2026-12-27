@@ -16,7 +16,7 @@ const SITE_URL = 'https://bustandeen.com';
 const FALLBACK_IMAGE = `${SITE_URL}/og-image.jpg`;
 const FALLBACK_TITLE = 'Bustandeen - Nourish Your Deen';
 const FALLBACK_DESCRIPTION =
-  "Zikr, salat, fasting, Quran and prayer times — with streaks, authentic references, and friends to race toward good. 'So compete with one another in doing good' (Quran 2:148).";
+  "Zikr, salat, fasting, Quran and prayer times, with checked references and a private circle of friends. 'So race to do good deeds' (Quran 2:148).";
 
 /**
  * Bot-only route (see the `has`-header-matched rewrite in /vercel.json that
@@ -38,7 +38,7 @@ export const getConnectPreview = async (
 
     const title = preview ? `${preview.displayName} invited you to Bustandeen` : FALLBACK_TITLE;
     const description = preview
-      ? `Join ${preview.displayName} on Bustandeen — track salat, zikr, Quran and fasting, and race toward good together.`
+      ? `Join ${preview.displayName} on Bustandeen: salat, zikr, Quran and fasting, side by side.`
       : FALLBACK_DESCRIPTION;
     const image = FALLBACK_IMAGE; // a per-inviter image is a possible future enhancement
     const pageUrl = `${SITE_URL}/connect/${encodeURIComponent(code)}`;

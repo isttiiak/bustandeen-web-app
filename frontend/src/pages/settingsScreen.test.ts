@@ -16,6 +16,7 @@ const files = import.meta.glob<string>(
     '../components/ZikrSettings.tsx',
     '../components/EditZikrModal.tsx',
     '../components/QuranSettings.tsx',
+    '../components/quran/DailyGoalSettings.tsx',
     '../components/TrackingDayInfoModal.tsx',
     '../components/settings/*.{ts,tsx}',
     '../components/zikr/zikrCategoryIcons.tsx',
@@ -44,7 +45,7 @@ describe('Settings screen', () => {
   it('finds the Settings files', () => {
     // The page, eight other screens' files and the seventeen files of components/settings/
     // (audit P4-1 split the page into them).
-    expect(Object.keys(files).length).toBe(26);
+    expect(Object.keys(files).length).toBe(27);
     expect(usedKeys.length).toBeGreaterThan(100);
   });
 

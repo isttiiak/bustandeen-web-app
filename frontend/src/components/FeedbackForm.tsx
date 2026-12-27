@@ -172,7 +172,7 @@ export default function FeedbackForm({
                 aria-pressed={on}
                 className={`rounded-control border p-3 text-left transition-colors flex gap-2.5 ${
                   on
-                    ? 'border-brand-emerald/50 bg-brand-emerald/10 text-brand-emerald shadow-elev-1'
+                    ? 'border-brand-emerald bg-brand-emerald/20 text-white ring-1 ring-inset ring-brand-emerald shadow-elev-1'
                     : 'border-brand-border bg-brand-deep text-white/80 hover:border-brand-emerald/40 hover:text-white'
                 }`}
               >

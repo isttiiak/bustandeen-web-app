@@ -63,7 +63,7 @@ export default function Feedback() {
         title={t('feedback.seoTitle', 'Feedback & Contact')}
         description={t(
           'feedback.seoDescription',
-          'Report a bug, suggest a feature, or ask a question. Reach the Bustandeen team directly. Real replies, kept private, built for the ummah.'
+          'Report a bug, suggest a feature, or ask a question. Reach the person who builds Bustandeen directly. Real replies, kept private.'
         )}
         path="/feedback"
       />

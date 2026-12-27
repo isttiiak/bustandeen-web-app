@@ -4,6 +4,8 @@ import { type LandingT } from '../../components/LandingSeoSections.js';
 import LandingBody, { type LandingLink } from '../../components/landing/LandingBody.js';
 import { GlobeAltIcon } from '@heroicons/react/24/outline';
 import { LeafIcon } from '../../components/icons/IslamicIcons.js';
+import SiteFooter from '../../components/SiteFooter.js';
+import { footerLabels } from '../../utils/footerLabels.js';
 import { BTN_PRIMARY } from '../../components/bustanStyles.js';
 
 // The prerendered `/` (audit SEO-01). Written into dist/index.html by
@@ -49,7 +51,7 @@ export default function LandingPage({ lang = 'en' }: { lang?: LandingLang }) {
   const t = landingT(lang);
   return (
     <div data-prerendered-landing className="min-h-screen bg-brand-void text-white">
-      <header className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-brand-border">
+      <header className="flex items-center justify-between px-4 sm:px-6 py-1.5 sticky top-0 z-40 border-b border-brand-border/60 bg-brand-deep/75 backdrop-blur-md backdrop-saturate-150">
         <a
           href={lang === 'bn' ? '/bn' : '/'}
           className="flex items-center gap-2 font-display text-xl font-bold text-brand-emerald no-underline"
@@ -75,18 +77,10 @@ export default function LandingPage({ lang = 'en' }: { lang?: LandingLang }) {
         </div>
       </header>
 
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-20">
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-14">
         <LandingBody t={t} lang={lang} A={PlainLink} />
-        <p className="mt-6 text-center text-white/70 text-sm">
-          <a href="/privacy" className="underline underline-offset-2 hover:text-white">
-            {t('nav.privacy', 'Privacy')}
-          </a>
-          <span aria-hidden="true"> · </span>
-          <a href="/terms" className="underline underline-offset-2 hover:text-white">
-            {t('nav.terms', 'Terms')}
-          </a>
-        </p>
       </main>
+      <SiteFooter labels={footerLabels((key) => t(key, ''))} lang={lang} A={PlainLink} />
     </div>
   );
 }

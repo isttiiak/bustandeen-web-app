@@ -12,7 +12,17 @@ export function useDangerRows() {
   const { user } = useAuthStore();
   // Rayhanah is a sisters-only feature — its delete group must not appear for
   // anyone else (a brother seeing a 🌸 cycle-data row was a bug).
-  const dangerGroups = DANGER_GROUPS.filter((g) => g.id !== 'cycle' || user?.gender === 'female');
+  const dangerGroups = DANGER_GROUPS.filter(
+    (g) => g.id !== 'cycle' || user?.gender === 'female'
+  ).map((g) => ({
+    ...g,
+    title: t(`settings.erase.group.${g.id}`, { defaultValue: g.title }),
+    rows: g.rows.map((r) => ({
+      ...r,
+      label: t(`settings.erase.${r.id}.label`, { defaultValue: r.label }),
+      detail: t(`settings.erase.${r.id}.detail`, { defaultValue: r.detail }),
+    })),
+  }));
   /** The visible word on a row's button; its accessible name starts with it. */
   const dangerActionText = (row: DangerRow): string =>
     row.method === 'delete'

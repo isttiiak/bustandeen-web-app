@@ -25,26 +25,26 @@ export default function AdhkarPage({ lang, period }: Props) {
         { label: title },
       ]}
     >
-      <h1 className="text-2xl sm:text-3xl font-black text-[#f1f5f9]">{title}</h1>
-      <p className="text-[#94a3b8] mt-2">{subtitle}</p>
+      <h1 className="font-display text-2xl sm:text-3xl font-bold text-white">{title}</h1>
+      <p className="text-white/75 mt-2">{subtitle}</p>
 
       <div className="mt-4 flex gap-2 text-sm">
         <a
           href={langPath(lang, '/adhkar/morning')}
-          className={`rounded-lg px-3 py-1.5 no-underline font-semibold ${
+          className={`inline-flex items-center justify-center min-h-[44px] rounded-control px-4 no-underline font-semibold transition ${
             period === 'morning'
-              ? 'bg-[#10b981] text-[#080c12]'
-              : 'bg-[#0d1520] border border-[#1e2d42] text-[#94a3b8]'
+              ? 'bg-brand-emerald-dim text-on-color shadow-elev-1'
+              : 'bg-brand-deep border border-brand-border text-white/75'
           }`}
         >
           {t.adhkar.switchToMorning}
         </a>
         <a
           href={langPath(lang, '/adhkar/evening')}
-          className={`rounded-lg px-3 py-1.5 no-underline font-semibold ${
+          className={`inline-flex items-center justify-center min-h-[44px] rounded-control px-4 no-underline font-semibold transition ${
             period === 'evening'
-              ? 'bg-[#10b981] text-[#080c12]'
-              : 'bg-[#0d1520] border border-[#1e2d42] text-[#94a3b8]'
+              ? 'bg-brand-emerald-dim text-on-color shadow-elev-1'
+              : 'bg-brand-deep border border-brand-border text-white/75'
           }`}
         >
           {t.adhkar.switchToEvening}
@@ -55,34 +55,37 @@ export default function AdhkarPage({ lang, period }: Props) {
         {items.map((item, i) => (
           <div
             key={`${item.id}-${i}`}
-            className="rounded-2xl border border-[#1e2d42] bg-[#0d1520] p-5 space-y-3"
+            className="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-5 space-y-3"
           >
             <div className="flex items-center justify-between gap-3">
-              <h2 className="font-bold text-[#f1f5f9] text-sm">{item.title[lang]}</h2>
-              <span className="text-xs rounded-full bg-[#10b981]/10 text-[#10b981] px-2.5 py-0.5 font-semibold whitespace-nowrap">
+              <h2 className="font-bold text-white text-sm">{item.title[lang]}</h2>
+              <span className="text-xs rounded-full bg-brand-emerald/10 text-brand-emerald px-2.5 py-0.5 font-semibold whitespace-nowrap">
                 {t.adhkar.repeatLabel(item.repeat)}
               </span>
             </div>
             <p
               dir="rtl"
               lang="ar"
-              className="text-xl leading-loose text-[#f1f5f9]"
+              className="text-xl leading-loose text-white"
               style={{ fontFamily: "'Amiri', serif" }}
             >
               {item.arabic}
             </p>
-            <p className="italic text-[#94a3b8] text-xs">{item.transliteration}</p>
-            <p className="text-[#f1f5f9] text-sm leading-relaxed">
+            <p className="italic text-white/75 text-xs">{item.transliteration}</p>
+            <p className="text-white text-sm leading-relaxed">
               {lang === 'bn' ? item.translation.bn : item.translation.en}
             </p>
             {lang === 'ar' && (
-              <p dir="rtl" className="text-[#f1f5f9] text-sm leading-relaxed">
+              <p dir="rtl" className="text-white text-sm leading-relaxed">
                 {item.arabicNote}
               </p>
             )}
-            <div className="pt-2 border-t border-[#1e2d42] flex items-center justify-between text-xs">
-              <span className="text-[#94a3b8]">{t.adhkar.sourceLabel}</span>
-              <a href={item.reference.url} className="text-[#10b981] no-underline hover:underline">
+            <div className="pt-2 border-t border-brand-border flex items-center justify-between text-xs">
+              <span className="text-white/75">{t.adhkar.sourceLabel}</span>
+              <a
+                href={item.reference.url}
+                className="inline-flex items-center text-brand-emerald no-underline hover:underline"
+              >
                 {item.reference.text} · {item.reference.grade}
               </a>
             </div>

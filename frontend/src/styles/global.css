@@ -52,9 +52,11 @@
   --text-primary: #e8e2d4;
   --text-secondary: #9e9580;
   /* Elevations: flat (border only) / raised / overlay */
-  --elev-1: 0 1px 0 rgb(0 0 0 / 0.4);
-  --elev-2: 0 10px 26px -14px rgb(0 0 0 / 0.75);
-  --elev-3: 0 20px 44px -16px rgb(0 0 0 / 0.85);
+  /* A lit top edge under the shadow: on a near-black page that edge, not the
+     shadow, is what the eye reads as lift. */
+  --elev-1: 0 1px 3px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(232 226 212 / 0.05);
+  --elev-2: 0 12px 28px -12px rgb(0 0 0 / 0.85), inset 0 1px 0 rgb(232 226 212 / 0.06);
+  --elev-3: 0 24px 56px -14px rgb(0 0 0 / 0.95), inset 0 1px 0 rgb(232 226 212 / 0.08);
   /* On a near-black page a black shadow alone is invisible, so hover lift
      and the hero add a faint warm edge under the shadow. */
   --elev-hover: 0 10px 24px -8px rgb(0 0 0 / 0.95), 0 0 0 1px rgb(201 169 110 / 0.22);

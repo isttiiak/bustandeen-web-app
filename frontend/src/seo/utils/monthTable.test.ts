@@ -97,7 +97,7 @@ describe('monthly strings', () => {
 
   it("uses the app's spelling for the prayer names", () => {
     expect(MONTHLY.bn.columns.dhuhr).toBe('যুহর');
-    expect(MONTHLY.bn.columns.isha).toBe('ইশা');
+    expect(MONTHLY.bn.columns.isha).toBe('এশা');
   });
 
   it('adds no em dash to the new copy', () => {
