@@ -10,7 +10,7 @@ import {
   getExcusedPrayersByDay,
   getPartialExcusedMap,
 } from './cycle.service.js';
-import { heldDates } from './prayerDateSwitch.service.js';
+import { heldDates, leftOpenMap } from './prayerDateSwitch.service.js';
 import {
   type AutoContext,
   releaseExcusedMarks,
@@ -508,7 +508,7 @@ export async function ensureCaughtUp(
       },
     },
     { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true }
-  );
+  ).select('+leftOpen');
   // A place saved later on the first day: counted from that moment on.
   if (typeof begun === 'number' && doc.firstDay?.date === start && doc.firstDay.begun === null) {
     await SalatDebt.updateOne(
@@ -529,7 +529,10 @@ export async function ensureCaughtUp(
 
   // "Count kaza debt" is off: nothing is counted and the cursor stays where it is. Turning it
   // on again moves the cursor to the day before (setCounting), never back-dated.
-  if (doc.counting === false) return;
+  if (doc.counting === false) {
+    await forgetLeftOpen(doc, sweepTo);
+    return;
+  }
 
   // The sweep works in chunks, each one a transaction that moves the cursor
   // only together with the work it stands for (audit P1-2). The cursor used to
@@ -546,6 +549,16 @@ export async function ensureCaughtUp(
     if (!advanced) return; // another request moved the cursor and does the rest
     from = chunkEnd;
   }
+  await forgetLeftOpen(doc, sweepTo);
+}
+
+/** Dates before `day` are settled: which of their prayers were left open is not needed. */
+async function forgetLeftOpen(doc: ISalatDebt, day: string): Promise<void> {
+  if (!doc.leftOpen?.length) return;
+  await SalatDebt.updateOne(
+    { userId: doc.userId },
+    { $pull: { leftOpen: { date: { $lt: day } } } }
+  );
 }
 
 /**
@@ -627,7 +640,7 @@ async function sweepChunk(
     const claimed = await SalatDebt.findOneAndUpdate(
       { userId, lastAccrualDate: from, counting: { $ne: false } },
       { $set: { lastAccrualDate: to } }
-    );
+    ).select('+leftOpen');
     if (!claimed) return false;
 
     const cursor = shiftDateStr(from, 1);
@@ -638,6 +651,7 @@ async function sweepChunk(
     const excusedDays = await getExcusedDaySet(userId, cursor, to);
     const partialExcused = await getPartialExcusedMap(userId, cursor, to);
     const first = toFirstDay(claimed);
+    const leftOpen = leftOpenMap(claimed);
     const totals = EMPTY_OWED();
     const events: Array<{ userId: string; prayer: PrayerId; delta: number; date: string }> = [];
     const dirtyLogs: typeof logs = [];
@@ -650,6 +664,7 @@ async function sweepChunk(
       const excusedHere = partialExcused.get(day);
       for (const pid of PRAYER_IDS) {
         if (excusedHere?.has(pid)) continue; // excused by an episode that starts or ends this day
+        if (leftOpen.get(day)?.has(pid)) continue; // see SalatDebt.leftOpen
         if (first?.date === day && first.notCounted.includes(pid)) continue; // had begun before
         const status = log?.prayers[pid]?.status ?? 'pending';
         if (status === 'pending') {

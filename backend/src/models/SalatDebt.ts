@@ -27,6 +27,10 @@ export interface ISalatDebt extends Document {
   /** True once skippedRestDays has been filled from the cycle log (one-time
    * catch-up for debt documents created before that list existed). */
   restDaysSeeded?: boolean;
+  /** Prayers of days not settled yet that the automatic counting and marking leave as they are
+   * ("Delete all cycle data", cycleDelete.service). A date goes once the sweep has passed it.
+   * `select: false`, so it is in no answer and no data export: read it with `+leftOpen`. */
+  leftOpen?: { date: string; prayers: PrayerId[] }[];
   /** The day this record was started by an app that says how many of the five had begun
    * (`begun`; null while that is not known: no place). Those prayers are never counted as
    * missed by the sweep; marks by hand count. Absent on older records. */
@@ -53,6 +57,14 @@ const firstDaySchema = new Schema(
   { _id: false }
 );
 
+const leftOpenSchema = new Schema(
+  {
+    date: { type: String, required: true },
+    prayers: { type: [{ type: String, enum: PRAYER_IDS }], default: [] },
+  },
+  { _id: false }
+);
+
 const todayDateStr = (): string => new Date().toISOString().substring(0, 10);
 const yesterdayDateStr = (): string => {
   const d = new Date();
@@ -71,6 +83,7 @@ const salatDebtSchema = new Schema<ISalatDebt>(
     lastAccrualDate: { type: String, default: yesterdayDateStr },
     skippedRestDays: { type: [String], default: [] },
     restDaysSeeded: { type: Boolean, default: false },
+    leftOpen: { type: [leftOpenSchema], default: undefined, select: false },
     firstDay: { type: firstDaySchema },
     counting: { type: Boolean },
   },

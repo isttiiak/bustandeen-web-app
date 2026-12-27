@@ -1,6 +1,6 @@
 import SalatAutoMark from '../models/SalatAutoMark.js';
-import SalatDebt from '../models/SalatDebt.js';
-import SalatLog, { PRAYER_IDS } from '../models/SalatLog.js';
+import SalatDebt, { type ISalatDebt } from '../models/SalatDebt.js';
+import SalatLog, { PRAYER_IDS, type PrayerId } from '../models/SalatLog.js';
 import User from '../models/User.js';
 import { getExcusedPrayersByDay } from './cycle.service.js';
 
@@ -58,6 +58,19 @@ export async function autoHeldDates(userId: string): Promise<string[]> {
 export async function heldDates(userId: string): Promise<Set<string>> {
   const [from, auto] = await Promise.all([switchDate(userId), autoHeldDates(userId)]);
   return new Set([...(from ? [shift(from, -1), from] : []), ...auto]);
+}
+
+/** Single prayers neither counted nor marked, by date (SalatDebt.leftOpen). */
+export async function leftOpenPrayers(userId: string): Promise<Map<string, Set<PrayerId>>> {
+  return leftOpenMap(await SalatDebt.findOne({ userId }).select('+leftOpen').lean());
+}
+
+export function leftOpenMap(doc: Pick<ISalatDebt, 'leftOpen'> | null): Map<string, Set<PrayerId>> {
+  const out = new Map<string, Set<PrayerId>>();
+  for (const { date, prayers } of doc?.leftOpen ?? []) {
+    out.set(date, new Set([...(out.get(date) ?? []), ...prayers]));
+  }
+  return out;
 }
 
 /** The dates around the zikr day's new name: one of them may be skipped by it. */

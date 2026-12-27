@@ -2,6 +2,18 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.235.2 - Deleting cycle data, and what friends can see - 2026-12-27
+
+### Changed
+
+- **Friends no longer see fasting**, for everybody and all year (owner). In Ramadan a sister's row showed "fasting" on her days only when she reached her zikr goal, and in other months it could show a fast for someone who never fasts. A friend's row now has no `fastedToday`, `fastsThisMonth`, `week.fasts` or `actsToday`, and fasting is left out of the Noor friends see (at most 5 points a day). A person's own row and Noor are unchanged. Older versions of the website already handle the missing fields (`secretForFriends` in `social.service.ts`).
+
+### Fixed
+
+- **"Delete all cycle data" turned her excused days into missed prayers**, or marked them as done with "Auto-mark prayers" on. They now stay open, today and the days not settled yet included (`cycleDelete.service.ts`; `SalatDebt.leftOpen` holds those until the next salat read, and is in no answer and no data export). A fast only planned on one of her days is removed with the record instead of completing itself; tarawih and fasts she marked herself stay. Removing ONE period still makes its days ordinary again. `DELETE /api/cycle/all` accepts an optional `today`.
+- Starting a period before one that is already logged is refused, as adding and correcting already did.
+- The first visit to Rayhanah could fail when several requests created the profile at once.
+
 ## v5.235.0 - Calmer words, a quieter reader, and a small footer - 2026-12-27
 
 A language and usability audit of every screen, in English and Bangla (`docs/UX-LANGUAGE-AUDIT-2026-12-27.md`).
