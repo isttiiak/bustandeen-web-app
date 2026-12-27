@@ -60,6 +60,8 @@ export default function PrayerTimeSettings({
   // What most mosques in the saved place's country use (the phone's while no
   // place is saved), marked in both pickers: the same country the defaults
   // come from, so the label never names one country beside another's default.
+  // At the Myanmar border the defaults are Bangladesh's and nothing is marked:
+  // Myanmar has no usual method in the table, so `country` is null.
   const country = regionCountry();
   const region = regionPrayerDefaults();
   const usualLabel = country

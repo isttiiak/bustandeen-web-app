@@ -168,3 +168,30 @@ test('the setup is in Bangla when the app is', async ({ page, context }) => {
   await page.getByRole('button', { name: 'অবস্থান ছাড়াই এগিয়ে যান' }).click();
   await expect(page.getByRole('radio', { name: /হানাফী/ })).toContainText('বাংলাদেশ-এ প্রচলিত');
 });
+
+test.describe('on a phone from another country', () => {
+  test.use({ timezoneId: 'Europe/London' });
+
+  test('the suggested method and school follow the chosen place, not the phone', async ({
+    page,
+  }) => {
+    await demoHome(page);
+    await setupCard(page).getByRole('link', { name: 'Set up' }).click();
+    await page.getByPlaceholder(/Dhaka, London/).fill('Dhaka');
+    await page.getByPlaceholder(/Dhaka, London/).press('Enter');
+    await expect(page.getByTestId('onboarding-location')).toContainText('Dhaka');
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+    const hanafi = page.getByRole('radio', { name: /Ḥanafī/ });
+    await expect(hanafi).toHaveAttribute('aria-checked', 'true');
+    await expect(hanafi).toContainText('Usual in Bangladesh');
+    await expect(page.getByLabel('Calculation method')).toHaveValue('Karachi');
+    // The person's own pick stays.
+    await page.getByLabel('Calculation method').selectOption('MuslimWorldLeague');
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+    const stored = await page.evaluate(() => [
+      localStorage.getItem('bustandeen_calc_method'),
+      localStorage.getItem('bustandeen_asr_madhab'),
+    ]);
+    expect(stored).toEqual(['MuslimWorldLeague', 'hanafi']);
+  });
+});
