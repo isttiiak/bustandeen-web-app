@@ -130,6 +130,8 @@ describe('loadSurahText', () => {
   const lines = (count: number) => () =>
     Response.json({ ok: true, ayat: Array.from({ length: count }, (_, i) => `line ${i + 1}`) });
   const apiCalls: string[] = [];
+  /** Where the device keeps a translation from Quran Foundation */
+  const key = (surah: number, id = 'qf.213') => `bustandeen_quran_qf_${id}_${surah}`;
 
   beforeEach(() => {
     store.clear();
@@ -206,7 +208,6 @@ describe('loadSurahText', () => {
 
   describe('a translation from Quran Foundation', () => {
     const DAY = 24 * 60 * 60 * 1000;
-    const key = (surah: number, id = 'qf.213') => `bustandeen_quran_qf_${id}_${surah}`;
     const saved = (days: number, count = 3) => ({
       at: Date.now() - days * DAY,
       ayat: Array.from({ length: count }, (_, i) => `saved ${i + 1}`),
@@ -326,8 +327,7 @@ describe('loadSurahText', () => {
 
     it('a copy on the device is shown meanwhile, and renewed for the next visit', async () => {
       slow(8000);
-      const key = 'bustandeen_quran_qf_qf.163_110';
-      store.set(key, {
+      store.set(key(110, 'qf.163'), {
         at: Date.now() - 2 * 24 * 60 * 60 * 1000,
         ayat: ['old 1', 'old 2', 'old 3'],
       });
@@ -335,7 +335,7 @@ describe('loadSurahText', () => {
       await vi.advanceTimersByTimeAsync(1500);
       expect((await loading)[0]?.translations).toEqual(['old 1']);
       await vi.advanceTimersByTimeAsync(7000);
-      expect(store.get(key)).toMatchObject({ ayat: ['line 1', 'line 2', 'line 3'] });
+      expect(store.get(key(110, 'qf.163'))).toMatchObject({ ayat: ['line 1', 'line 2', 'line 3'] });
     });
 
     it('our server is given up after 20 seconds', async () => {
