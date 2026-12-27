@@ -22,6 +22,18 @@ All 207 hadith the app cites were read again beside the place that cites them (s
 - **Rayhanah**: the ghusl steps that Bukhārī 248 does not mention name their sources (Bukhārī 1, 306 and 168, Muslim 332c), and Bukhārī 306 sits on "prayer resumes" only. The fresh wuḍūʾ for each prayer still waits for a scholar's answer.
 - The Bangla of Muslim 443b says that it is addressed to women.
 
+## v5.235.1 - The right clock near the border of Bangladesh - 2026-12-27
+
+### Fixed
+
+- **Places in Bangladesh near the border were taken for India or Myanmar** (WEB-12): the zone map (`@photostructure/tz-lookup`) is coarse, and was wrong for about 9% of the country, up to 59 km inside it, among them the district towns Kurigram, Khagrachhari and Rangamati. Every time was shown on India's clock, 30 minutes behind, and suhoor and iftar went without Bangladesh's 3 minutes of care. Core 0.17.0 now asks an outline of Bangladesh first (`bangladeshBorder.ts`). Within 500 m of the line the phone's own zone decides the clock, and Bangladesh's 3 minutes for suhoor and iftar stay on, on both sides and on any phone (`timetableCountryAt`).
+- The same the other way: parts of India and Myanmar (Khowai, Kamalpur, Mankachar) were shown on Bangladesh's clock with its minutes, so suhoor looked about 30 minutes later than it is.
+- A wrong zone saved on a device (`bustandeen_place_zone`) is corrected when it is read, before the map loads. No other country changes: `borderZones.test.ts` compares every town of the GeoNames list.
+
+### Added
+
+- `npm run data:bd-border` builds the outline from OpenStreetMap's border (through `geo-tz`). The file is under the ODbL, named in `NOTICE` and in Bayan's credits.
+
 ## v5.235.0 - Calmer words, a quieter reader, and a small footer - 2026-12-27
 
 A language and usability audit of every screen, in English and Bangla (`docs/UX-LANGUAGE-AUDIT-2026-12-27.md`).

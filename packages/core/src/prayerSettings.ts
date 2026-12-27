@@ -11,6 +11,7 @@ import {
   type PrayerDefaults,
 } from './countryDefaults.js';
 import { coreEnv } from './env.js';
+import { nearBangladeshBorder } from './bangladeshBorder.js';
 import { placeZone, readSavedPlace } from './placeClock.js';
 
 // ─── ʿAṣr calculation school ────────────────────────────────────────────────
@@ -161,6 +162,14 @@ export function regionCountry(): string | null {
 export function countryAt(lat: number, lng: number): string | null {
   const zone = placeZone(lat, lng);
   return zone ? countryFromTimeZone(zone) : deviceCountry();
+}
+
+/** The country whose timetable minutes (countryTimeAdjustments) apply at a place: its own, but Bangladesh within
+ * 500 m of its border, on both sides and on any phone. Which side a place is on is not certain there, and the
+ * minutes are the careful answer for a fast: suhoor ends 3 minutes earlier, iftar is 3 minutes later (owner,
+ * 2026-12-27). */
+export function timetableCountryAt(lat: number, lng: number): string | null {
+  return nearBangladeshBorder(lat, lng) ? 'BD' : countryAt(lat, lng);
 }
 
 const DEFAULTS_MIGRATED_FLAG = 'bustandeen_prayer_defaults_v1';

@@ -49,6 +49,28 @@ export const RELEASES: Release[] = [
     },
   },
   {
+    version: '5.235.1',
+    date: '2026-12-27',
+    text: {
+      en: {
+        title: 'Right prayer times near the border of Bangladesh',
+        fixed: [
+          "In some places near the border, such as Kurigram, Khagrachhari and Rangamati, the app took the place for India. Every time was shown 30 minutes early, iftar too, and the 3 minutes of care for suhoor and iftar were missing. These places now show Bangladesh's time. If you live near the border, please look at your times again.",
+          "Some places in India close to the border, such as Khowai and Kamalpur, were shown on Bangladesh's clock, 30 minutes late. They now show India's time.",
+          "Right at the border, within about 500 metres, the app follows your phone's own clock and always keeps the 3 minutes of care for suhoor and iftar. All of this is worked out on your device.",
+        ],
+      },
+      bn: {
+        title: 'বাংলাদেশের সীমান্ত এলাকায় নামাযের সঠিক সময়',
+        fixed: [
+          'কুড়িগ্রাম, খাগড়াছড়ি ও রাঙ্গামাটির মতো সীমান্তের কাছের কিছু জায়গাকে অ্যাপ ভারতের জায়গা ধরে নিত। তাই ইফতারসহ সব সময় ৩০ মিনিট আগে দেখাত, আর সেহরি ও ইফতারের ৩ মিনিটের সতর্কতাও বাদ পড়ত। এখন এসব জায়গায় বাংলাদেশের সময় দেখায়। আপনি সীমান্তের কাছে থাকলে আপনার সময়গুলো আবার দেখে নিন।',
+          'ভারতের সীমান্তঘেঁষা কিছু জায়গায়, যেমন খোয়াই ও কমলপুরে, বাংলাদেশের ঘড়িতে ৩০ মিনিট পরে সময় দেখাত। এখন সেখানে ভারতের সময় দেখায়।',
+          'একেবারে সীমান্তে, প্রায় ৫০০ মিটারের মধ্যে, অ্যাপ আপনার ফোনের নিজের ঘড়ি মেনে চলে, আর সেহরি ও ইফতারের ৩ মিনিটের সতর্কতা সব সময় রাখে। এই সব হিসাব আপনার ডিভাইসেই হয়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.235.0',
     date: '2026-12-27',
     text: {
