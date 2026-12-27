@@ -2,6 +2,12 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.236.2 - The fast of Shaʿbān says what its hadith says - 2026-12-28
+
+### Fixed
+
+- **Fasting page, Shaʿbān**: "Especially the first half" is not in the hadith it cites (Bukhārī 1969: the Prophet ﷺ fasted more in Shaʿbān than in any month besides Ramadan). It now says "During the month of Shaʿbān", in English and Bangla.
+
 ## v5.236.1 - Deleting cycle data, and what friends can see - 2026-12-28
 
 ### Changed

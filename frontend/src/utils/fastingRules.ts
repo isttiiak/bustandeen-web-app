@@ -215,7 +215,7 @@ export const VOLUNTARY_META: VoluntaryMeta[] = [
     id: 'shaban',
     label: "Sha'bān",
     emoji: '☁️',
-    when: "Especially the first half of Sha'bān",
+    when: "During the month of Sha'bān",
     virtue: "The Prophet ﷺ fasted more in Sha'bān than any month besides Ramadan.",
     ref: {
       text: '"I never saw him fasting in any month more than in Sha\'bān." — ʿĀʾishah (RA)',
