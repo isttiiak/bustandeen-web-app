@@ -65,6 +65,9 @@ export default function PrayerTimesCityPage({ lang, city, buildDate }: Props) {
     timeZone: city.timezone,
   }).format(buildDate);
 
+  // In the browser the city is read back from the page's own JSON: encoded before it
+  // goes into a link (CodeQL js/xss-through-dom). Every slug is a-z, 0-9 and hyphens.
+  const slug = encodeURIComponent(city.slug);
   const url = `https://bustandeen.com${langPath(lang, `/prayer-times/${city.slug}`)}`;
   const faq = t.prayerTimes.faq.map((f) => ({
     q: f.q,
@@ -143,14 +146,14 @@ export default function PrayerTimesCityPage({ lang, city, buildDate }: Props) {
       {monthly && lang !== 'ar' && (
         <p className="mt-5 flex flex-col gap-2 text-sm">
           <a
-            href={langPath(lang, monthPagePath(city.slug, ymInZone(buildDate)))}
+            href={langPath(lang, monthPagePath(slug, ymInZone(buildDate)))}
             className="inline-flex items-center text-brand-emerald no-underline hover:underline"
           >
             {MONTHLY[lang].monthlyCta(lang === 'bn' ? monthly.bn : monthly.en)} →
           </a>
           {/* #pdf: the monthly page opens its print window (static-entry.ts) */}
           <a
-            href={`${langPath(lang, monthPagePath(city.slug, ymInZone(buildDate)))}#pdf`}
+            href={`${langPath(lang, monthPagePath(slug, ymInZone(buildDate)))}#pdf`}
             className="inline-flex items-center text-brand-emerald no-underline hover:underline"
           >
             {PRINT[lang].monthlyPdf(lang === 'bn' ? monthly.bn : monthly.en)} →
@@ -177,7 +180,7 @@ export default function PrayerTimesCityPage({ lang, city, buildDate }: Props) {
           {t.qibla.liveAppCta} →
         </a>
         <a
-          href={langPath(lang, `/ramadan-calendar/${city.slug}`)}
+          href={langPath(lang, `/ramadan-calendar/${slug}`)}
           className="inline-flex items-center text-brand-emerald no-underline hover:underline"
         >
           {t.prayerTimes.ramadanCta(cityName(city, lang))} →
