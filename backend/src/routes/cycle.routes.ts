@@ -12,6 +12,7 @@ import {
   partnerSyncSchema,
   pregnancySchema,
   bodyStatsSchema,
+  deleteAllSchema,
 } from '../validation/cycle.schemas.js';
 import { idempotent } from '../middleware/idempotency.js';
 
@@ -74,6 +75,6 @@ router.patch(
 );
 
 // DELETE /api/cycle/all?today= — remove everything (Settings "Your data")
-router.delete('/all', requireAuth, cycleController.deleteAll);
+router.delete('/all', requireAuth, validate(deleteAllSchema), cycleController.deleteAll);
 
 export default router;

@@ -7,7 +7,9 @@ import AnimatedBackground from '../components/AnimatedBackground.js';
 import TabNav from '../components/TabNav.js';
 import { useAuthStore } from '../store/useAuthStore.js';
 import { celebrateFast } from '../utils/celebrate.js';
-import { useCycleActive } from '../hooks/useCycle.js';
+import { useCycleSummary } from '../hooks/useCycle.js';
+import { useFastsToMakeUp } from '../hooks/useFastsToMakeUp.js';
+import { restsFromFast } from '../utils/rayhanahState.js';
 import { useCountIntention } from '../hooks/useCountIntention.js';
 import { getRamadanWindow } from '../utils/ramadan.js';
 import ExcusedCard from '../components/ExcusedCard.js';
@@ -85,7 +87,7 @@ import RamadanQadaWarning from '../components/fasting/RamadanQadaWarning.js';
 export default function FastingTracker() {
   const musafir = useMusafir();
   const { t } = useTranslation();
-  const cycleActive = useCycleActive();
+  const { data: cycleSummary } = useCycleSummary();
   const { user } = useAuthStore();
 
   const today = fastDate();
@@ -150,9 +152,9 @@ export default function FastingTracker() {
 
   const vows = useMemo(() => summary?.profile.vows ?? [], [summary]);
   const kaffarahActive = summary?.profile.kaffarah.active ?? false;
-  const qadaOwed = summary?.profile.qadaOwed ?? 0;
-  const qadaDone = summary?.qadaCompleted ?? 0;
-  const qadaRemaining = Math.max(0, qadaOwed - qadaDone);
+  // The number entered here and, for a sister, the days her periods took in Ramadan
+  const fasts = useFastsToMakeUp();
+  const { owed: qadaOwed, left: qadaRemaining } = fasts;
 
   // Advance warning: surface the qada debt BEFORE Ramadan starts, not only
   // when the tracker happens to be opened during it — a proactive nudge, not
@@ -211,7 +213,7 @@ export default function FastingTracker() {
         label: t('fasting.qada', 'Qaḍā'),
         Icon: CATEGORY_ICON.qada,
         tone: 'text-brand-gold border-brand-gold/40 bg-brand-gold/10',
-        done: qadaDone,
+        done: qadaOwed - qadaRemaining,
         target: qadaOwed,
       });
     }
@@ -238,7 +240,7 @@ export default function FastingTracker() {
       }
     }
     return caps;
-  }, [qadaOwed, qadaDone, kaffarahActive, summary, vows, t]);
+  }, [qadaOwed, qadaRemaining, kaffarahActive, summary, vows, t]);
 
   // Week strip: last 6 days + today + tomorrow
   const weekDays = useMemo(() => {
@@ -427,7 +429,7 @@ export default function FastingTracker() {
           />
 
           {/* Rayhanah days: fasting excused now, made up later */}
-          {cycleActive && selectedDate >= cycleActive.startDate ? (
+          {restsFromFast(cycleSummary, selectedDate) ? (
             <ExcusedCard feature="fasting" />
           ) : (
             <>
@@ -763,8 +765,7 @@ export default function FastingTracker() {
           {/* ── Progress tiles + manage ── */}
           <FastingProgressChips
             kaffarahActive={kaffarahActive}
-            qadaOwed={qadaOwed}
-            qadaRemaining={qadaRemaining}
+            fasts={fasts}
             setQadaInput={setQadaInput}
             setShowGuestDialog={setShowGuestDialog}
             setShowManage={setShowManage}
@@ -816,10 +817,8 @@ export default function FastingTracker() {
       <FastingSettingsSheet
         addVow={addVow}
         kaffarahActive={kaffarahActive}
-        qadaDone={qadaDone}
+        fasts={fasts}
         qadaInput={qadaInput}
-        qadaOwed={qadaOwed}
-        qadaRemaining={qadaRemaining}
         saveQadaOwed={saveQadaOwed}
         setConfirmVowDelete={setConfirmVowDelete}
         setQadaInput={setQadaInput}

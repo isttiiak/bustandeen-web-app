@@ -14,8 +14,10 @@ export function useDangerAction() {
   return useMutation({
     networkMode: 'always',
     mutationFn: async ({ method, endpoint, body }: DangerAction): Promise<void> => {
-      if (method === 'delete') await api.delete(endpoint);
-      else if (method === 'post') await api.post(endpoint, body ?? {});
+      if (method === 'delete') {
+        if (body) await api.delete(endpoint, { data: body });
+        else await api.delete(endpoint);
+      } else if (method === 'post') await api.post(endpoint, body ?? {});
       else await api.patch(endpoint, body ?? {});
     },
   });

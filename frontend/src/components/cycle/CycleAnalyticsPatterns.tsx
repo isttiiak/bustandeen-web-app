@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import { ChartBarIcon, ChevronRightIcon, HeartIcon } from '@heroicons/react/24/outline';
 import { CrescentIcon } from '../icons/IslamicIcons.js';
 import { CARD, SECTION_TITLE } from '../bustanStyles.js';
-import type { useFastingSummary } from '../../hooks/useFasting.js';
+import { useFastsToMakeUp } from '../../hooks/useFastsToMakeUp.js';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { translateReference } from '../../utils/localeReference.js';
 import { SYMPTOM_LABEL, type CycleStats } from '../../utils/cycleStats.js';
@@ -142,14 +142,9 @@ export function CycleBodyPatterns({ stats }: { stats: CycleStats }) {
 }
 
 /** Fasting makeup: owed, made up, remaining. */
-export function CycleFastingMakeup({
-  stats,
-  fastingSummary,
-}: {
-  stats: CycleStats;
-  fastingSummary: ReturnType<typeof useFastingSummary>['data'];
-}) {
+export function CycleFastingMakeup({ stats }: { stats: CycleStats }) {
   const { t, i18n } = useTranslation();
+  const fasts = useFastsToMakeUp({ ownPage: true });
   const navigate = useNavigate();
   return (
     <>
@@ -178,24 +173,19 @@ export function CycleFastingMakeup({
           <div className="mt-3 grid grid-cols-3 gap-3">
             <div className="rounded-control border border-brand-border bg-brand-surface/50 p-3 text-center">
               <p className="font-display text-2xl font-bold text-brand-gold">
-                {formatLocaleNumber(fastingSummary?.profile?.qadaOwed ?? 0)}
+                {formatLocaleNumber(fasts.owed)}
               </p>
               <p className={TILE_LABEL}>{t('cycleAnalytics.owed', 'owed')}</p>
             </div>
             <div className="rounded-control border border-brand-border bg-brand-surface/50 p-3 text-center">
               <p className="font-display text-2xl font-bold text-brand-emerald">
-                {formatLocaleNumber(fastingSummary?.qadaCompleted ?? 0)}
+                {formatLocaleNumber(fasts.madeUp)}
               </p>
               <p className={TILE_LABEL}>{t('cycleAnalytics.madeUp', 'made up')}</p>
             </div>
             <div className="rounded-control border border-brand-border bg-brand-surface/50 p-3 text-center">
               <p className="font-display text-2xl font-bold text-white">
-                {formatLocaleNumber(
-                  Math.max(
-                    0,
-                    (fastingSummary?.profile?.qadaOwed ?? 0) - (fastingSummary?.qadaCompleted ?? 0)
-                  )
-                )}
+                {formatLocaleNumber(fasts.left)}
               </p>
               <p className={TILE_LABEL}>{t('cycleAnalytics.remaining', 'remaining')}</p>
             </div>

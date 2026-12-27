@@ -11,6 +11,8 @@ import {
   TrashIcon,
   XMarkIcon,
 } from '@heroicons/react/24/outline';
+import { useDiscreet } from '../../hooks/useDiscreet.js';
+import type { useFastsToMakeUp } from '../../hooks/useFastsToMakeUp.js';
 import { useUpdateFastingProfile, useAddVow } from '../../hooks/useFasting.js';
 import { OBLIGATORY_META } from '../../utils/fastingRules.js';
 import { RefLink, ManageProgress } from './fastingParts.js';
@@ -19,10 +21,8 @@ import FreshStart from '../FreshStart.js';
 export interface FastingSettingsSheetProps {
   addVow: ReturnType<typeof useAddVow>;
   kaffarahActive: boolean;
-  qadaDone: number;
+  fasts: ReturnType<typeof useFastsToMakeUp>;
   qadaInput: string;
-  qadaOwed: number;
-  qadaRemaining: number;
   saveQadaOwed: () => void;
   setConfirmVowDelete: React.Dispatch<React.SetStateAction<{ id: string; title: string } | null>>;
   setQadaInput: React.Dispatch<React.SetStateAction<string>>;
@@ -41,10 +41,8 @@ export interface FastingSettingsSheetProps {
 export default function FastingSettingsSheet({
   addVow,
   kaffarahActive,
-  qadaDone,
+  fasts,
   qadaInput,
-  qadaOwed,
-  qadaRemaining,
   saveQadaOwed,
   setConfirmVowDelete,
   setQadaInput,
@@ -60,6 +58,9 @@ export default function FastingSettingsSheet({
   vows,
 }: FastingSettingsSheetProps) {
   const { t } = useTranslation();
+  const { owed: qadaOwed, left: qadaRemaining } = fasts;
+  // Days of Ramadan her periods took: added by themselves, and not named in discreet mode.
+  const qadaFromPeriods = useDiscreet() ? 0 : fasts.dates.length;
   return (
     <>
       {createPortal(
@@ -138,9 +139,18 @@ export default function FastingSettingsSheet({
                         {t('common.save')}
                       </button>
                     </div>
+                    {qadaFromPeriods > 0 && (
+                      <p className="text-white/70 text-[11px] leading-relaxed">
+                        {t(
+                          'fasting.qadaFromPeriods',
+                          'Enter only the fasts of earlier years. The {{count, number}} from your Rayhanah days are added by themselves.',
+                          { count: qadaFromPeriods }
+                        )}
+                      </p>
+                    )}
                     {qadaOwed > 0 && (
                       <ManageProgress
-                        done={qadaDone}
+                        done={qadaOwed - qadaRemaining}
                         target={qadaOwed}
                         color="rgb(var(--c-gold))"
                         doneLabel={

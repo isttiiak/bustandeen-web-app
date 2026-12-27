@@ -1,9 +1,11 @@
 import CycleLog, { ICycleLog } from '../models/CycleLog.js';
 import CycleProfile, { ICycleProfile } from '../models/CycleProfile.js';
 import CycleDay, { ICycleDayContent } from '../models/CycleDay.js';
+import FastingLog from '../models/FastingLog.js';
 import {
   PRAYER_ORDER,
   excusedPrayersOn,
+  excusedUntil,
   type CycleSchool,
   type EndMark,
   type FardPrayer,
@@ -36,6 +38,11 @@ const HAYD_MAX: Record<ICycleProfile['madhab'], number> = {
   majority: 15,
 };
 const NIFAS_MAX = 40; // Abu Dawud 311 (Shafi'i position of 60 noted in UI)
+
+/** The list of fasts her days took begins with Ramadan 1448 (it starts about 8 February 2027).
+ * Fasts of earlier years are the number she entered herself. The same day is in the website's
+ * utils/fastsToMakeUp.ts. */
+export const FIRST_FAST_LIST_DAY = '2027-02-01';
 
 const DAY_STR_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -72,7 +79,7 @@ export async function setMadhab(
 ): Promise<ICycleProfile> {
   return await CycleProfile.findOneAndUpdate(
     { userId },
-    { $set: { madhab } },
+    { $set: { madhab, madhabChosen: true } },
     { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true }
   );
 }
@@ -115,6 +122,10 @@ interface CycleStatus {
     maxDays: number;
     /** true once dayCount exceeds maxDays — show istihada guidance */
     beyondMax: boolean;
+    /** Her choice past the longest days: prayers and fasts are open after this day. */
+    lastExcusedDay: string | null;
+    /** The day she last said it is still going. */
+    stillGoingOn: string | null;
   } | null;
   prediction: {
     nextStart: string | null;
@@ -123,6 +134,8 @@ interface CycleStatus {
     basedOnCycles: number;
   };
   madhab: ICycleProfile['madhab'];
+  /** false: the default stands, she was never asked. */
+  madhabChosen: boolean;
   partnerSync: { enabled: boolean; partnerUid: string | null };
   pregnancy: { active: boolean; dueDate: string | null; weeksAlong: number | null };
 }
@@ -145,6 +158,8 @@ async function getStatus(userId: string, today: string): Promise<CycleStatus> {
       dayCount,
       maxDays,
       beyondMax: dayCount > maxDays,
+      lastExcusedDay: activeLog.lastExcusedDay ?? null,
+      stillGoingOn: activeLog.stillGoingOn ?? null,
     };
   }
 
@@ -162,7 +177,7 @@ async function getStatus(userId: string, today: string): Promise<CycleStatus> {
   }
   const lengths = hayd
     .filter((l) => l.endDate)
-    .map((l) => daysBetween(l.startDate, l.endDate as string) + 1)
+    .map((l) => daysBetween(l.startDate, excusedUntil(l) as string) + 1)
     .filter((n) => n >= 1 && n <= 15);
 
   const avgCycleDays = gaps.length ? Math.round(gaps.reduce((a, b) => a + b, 0) / gaps.length) : 28;
@@ -179,8 +194,14 @@ async function getStatus(userId: string, today: string): Promise<CycleStatus> {
 
   return {
     active,
-    prediction: { nextStart, avgCycleDays, avgPeriodDays, basedOnCycles: gaps.length },
+    prediction: {
+      nextStart,
+      avgCycleDays,
+      avgPeriodDays,
+      basedOnCycles: gaps.length,
+    },
     madhab: profile.madhab,
+    madhabChosen: profile.madhabChosen ?? false,
     partnerSync: {
       enabled: profile.partnerSyncEnabled,
       partnerUid: profile.partnerUid ?? null,
@@ -204,7 +225,11 @@ export interface CycleSummary extends CycleStatus {
     endDate: string | null;
     startMark: StartMark | null;
     endMark: EndMark | null;
+    lastExcusedDay: string | null;
   }>;
+  /** The days on which her periods took the fast: ALL periods, unlike `logs`. `to` is null while
+   * she is excused now. Her device picks the days of Ramadan, by her own Hijri dates. */
+  fastEpisodes: Array<{ from: string; to: string | null }>;
   /** The start and end days that excuse only SOME prayers, with the prayers excused.
    * Kept for app versions that do not read `excusedDays` yet. */
   partialDays: Array<{ date: string; excused: FardPrayer[] }>;
@@ -225,13 +250,14 @@ export interface CycleSummary extends CycleStatus {
 
 export async function getSummary(userId: string, today: string): Promise<CycleSummary> {
   const daysSince = shiftDateStr(today, -60);
-  const [status, logs, days] = await Promise.all([
+  const [status, logs, days, fastEpisodes] = await Promise.all([
     getStatus(userId, today),
     CycleLog.find({ userId })
       .sort({ startDate: -1 })
       .limit(24)
-      .select('type startDate endDate startMark endMark'),
+      .select('type startDate endDate startMark endMark lastExcusedDay'),
     CycleDay.find({ userId, date: { $gte: daysSince, $lte: today } }).select('date enc'),
+    getFastEpisodes(userId),
   ]);
   const earliest = logs.reduce((m, l) => (l.startDate < m ? l.startDate : m), today);
   const excusedDays = [...(await getExcusedPrayersByDay(userId, earliest, today))].map(
@@ -241,6 +267,7 @@ export async function getSummary(userId: string, today: string): Promise<CycleSu
     ...status,
     partialDays: excusedDays.filter((d) => d.excused.length < PRAYER_ORDER.length),
     excusedDays,
+    fastEpisodes,
     logs: logs.map((l) => ({
       _id: String(l._id),
       type: l.type,
@@ -254,6 +281,7 @@ export async function getSummary(userId: string, today: string): Promise<CycleSu
           }
         : null,
       endMark: l.endMark ? { slot: l.endMark.slot, enough: l.endMark.enough ?? null } : null,
+      lastExcusedDay: l.lastExcusedDay ?? null,
     })),
     days: days.map((d) => {
       // Display only: an unreadable note shows as empty here, and saving over it is refused (upsertDay).
@@ -263,6 +291,40 @@ export async function getSummary(userId: string, today: string): Promise<CycleSu
       return { date: d.date, ...content };
     }),
   };
+}
+
+/** The days on which a period began after Maghrib: the fast of such a day had ended by then. */
+export async function lateStartDays(userId: string): Promise<Set<string>> {
+  const rows = await CycleLog.find({ userId, 'startMark.slot': { $in: ['maghrib', 'isha'] } })
+    .select('startDate')
+    .lean();
+  return new Set(rows.map((r) => r.startDate));
+}
+
+async function getFastEpisodes(userId: string): Promise<CycleSummary['fastEpisodes']> {
+  const [rows, late] = await Promise.all([
+    CycleLog.find({ userId })
+      .sort({ startDate: 1 })
+      .select('startDate endDate lastExcusedDay')
+      .lean(),
+    lateStartDays(userId),
+  ]);
+  const lateStarts = rows.map((r) => r.startDate).filter((d) => late.has(d));
+  // "No, I did not complete it" is a broken fast: that day is still to be made up.
+  const notKept = new Set(
+    (lateStarts.length
+      ? await FastingLog.find({ userId, date: { $in: lateStarts }, status: 'broken' })
+          .select('date')
+          .lean()
+      : []
+    ).map((l) => l.date)
+  );
+  return rows.flatMap((r) => {
+    const kept = late.has(r.startDate) && !notKept.has(r.startDate);
+    const from = kept ? shiftDateStr(r.startDate, 1) : r.startDate;
+    const to = excusedUntil(r);
+    return to !== null && to < from ? [] : [{ from, to }];
+  });
 }
 
 export interface CycleHistory {
@@ -337,7 +399,8 @@ export async function startCycle(
   userId: string,
   date: string,
   type: 'hayd' | 'nifas',
-  startMark?: StartMark
+  startMark?: StartMark,
+  madhab?: ICycleProfile['madhab']
 ): Promise<{ ok: boolean; error?: string; log?: ICycleLog }> {
   if (!DAY_STR_RE.test(date)) return { ok: false, error: 'Invalid date' };
 
@@ -367,6 +430,7 @@ export async function startCycle(
       endDate: null,
       startMark: startMark ?? null,
     });
+    if (madhab) await setMadhab(userId, madhab);
     return { ok: true, log };
   } catch (err) {
     return duplicateCycleAnswer(err, userId);
@@ -425,6 +489,14 @@ export async function addPastCycle(
   return { ok: true, log };
 }
 
+/** Her chosen last excused day says nothing once it lies outside the episode. On its last day it
+ * stays: that is her answer too, and she is not asked again. */
+function dropSpentChoice(log: ICycleLog): void {
+  const chosen = log.lastExcusedDay;
+  if (chosen && (chosen < log.startDate || (log.endDate !== null && chosen > log.endDate)))
+    log.lastExcusedDay = null;
+}
+
 export async function endCycle(
   userId: string,
   date: string,
@@ -438,6 +510,7 @@ export async function endCycle(
 
   open.endDate = date;
   open.endMark = endMark ?? null;
+  dropSpentChoice(open);
   await open.save();
   return { ok: true, log: open };
 }
@@ -458,6 +531,9 @@ export async function editCycleLog(
     /** Her answers for the dates being saved; without them a changed day has none. */
     startMark?: StartMark;
     endMark?: EndMark;
+    /** Her last excused day past the longest days; null takes the choice back. */
+    lastExcusedDay?: string | null;
+    stillGoingOn?: string;
   }
 ): Promise<{ ok: boolean; error?: string; log?: ICycleLog }> {
   const log = await CycleLog.findOne({ userId, _id: logId });
@@ -474,6 +550,9 @@ export async function editCycleLog(
   if (endDate !== null && daysBetween(startDate, endDate) + 1 > 60) {
     return { ok: false, error: 'That episode is longer than 60 days — please split it.' };
   }
+
+  if (input.lastExcusedDay && input.lastExcusedDay < startDate)
+    return { ok: false, error: 'The last excused day is before the start date.' };
 
   if (endDate === null) {
     // Reopening: only ONE cycle may be open, and only the most recent
@@ -508,6 +587,9 @@ export async function editCycleLog(
   if (input.endMark && endDate !== null) log.endMark = input.endMark;
   log.startDate = startDate;
   log.endDate = endDate;
+  if (input.lastExcusedDay !== undefined) log.lastExcusedDay = input.lastExcusedDay;
+  if (input.stillGoingOn) log.stillGoingOn = input.stillGoingOn;
+  dropSpentChoice(log);
   try {
     await log.save();
   } catch (err) {
@@ -533,16 +615,16 @@ export async function getExcusedSet(userIds: string[], date: string): Promise<Se
     userId: { $in: userIds },
     startDate: { $lte: date },
     $or: [{ endDate: null }, { endDate: { $gte: date } }],
-  }).select('userId');
-  return new Set(rows.map((r) => r.userId));
+  }).select('userId endDate lastExcusedDay');
+  return new Set(rows.filter((r) => (excusedUntil(r) ?? date) >= date).map((r) => r.userId));
 }
 
 /** All excused day-intervals for one user (for the all-time Noor walk). */
 export async function getExcusedIntervals(
   userId: string
 ): Promise<Array<{ start: string; end: string | null }>> {
-  const rows = await CycleLog.find({ userId }).select('startDate endDate');
-  return rows.map((r) => ({ start: r.startDate, end: r.endDate }));
+  const rows = await CycleLog.find({ userId }).select('startDate endDate lastExcusedDay');
+  return rows.map((r) => ({ start: r.startDate, end: excusedUntil(r) }));
 }
 
 /**
@@ -568,10 +650,11 @@ async function loadExcusal(userId: string): Promise<{
     endDate: string | null;
     startMark: StartMark | null;
     endMark: EndMark | null;
+    lastExcusedDay: string | null;
   }>;
 }> {
   const [rows, profile] = await Promise.all([
-    CycleLog.find({ userId }).select('startDate endDate startMark endMark'),
+    CycleLog.find({ userId }).select('startDate endDate startMark endMark lastExcusedDay'),
     CycleProfile.findOne({ userId }).select('madhab'),
   ]);
   return {
@@ -587,6 +670,7 @@ async function loadExcusal(userId: string): Promise<{
           }
         : null,
       endMark: r.endMark ? { slot: r.endMark.slot, enough: r.endMark.enough ?? null } : null,
+      lastExcusedDay: r.lastExcusedDay ?? null,
     })),
   };
 }
@@ -602,7 +686,8 @@ export async function getExcusedPrayersByDay(
   const out = new Map<string, Set<FardPrayer>>();
   for (const ep of episodes) {
     const start = ep.startDate > from ? ep.startDate : from;
-    const end = (ep.endDate ?? to) < to ? (ep.endDate ?? to) : to;
+    const last = excusedUntil(ep) ?? to;
+    const end = last < to ? last : to;
     for (let d = start; d <= end; d = nextDay(d)) {
       const excused = excusedPrayersOn(ep, d, school, to);
       if (excused.size > 0) out.set(d, excused);

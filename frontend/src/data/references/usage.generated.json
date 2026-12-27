@@ -1067,12 +1067,6 @@
     "places": [
       {
         "page": "rayhanah",
-        "section": "Day card: beyond the maximum (istiḥāḍah)",
-        "sectionBn": "দিনের কার্ড: সর্বোচ্চ সীমার পর (ইস্তিহাযা)",
-        "text": "Bukhārī 306"
-      },
-      {
-        "page": "rayhanah",
         "section": "Fiqh companion (what is excused, what stays open)",
         "sectionBn": "ফিকহ সহায়িকা (কী মাফ, কী খোলা)",
         "text": "Bukhārī 306"
@@ -1080,7 +1074,6 @@
     ],
     "files": [
       "backend/src/services/cycle.service.ts",
-      "frontend/src/components/cycle/RayhanahArch.tsx",
       "frontend/src/components/cycle/RayhanahFiqhCompanion.tsx"
     ]
   },
@@ -2264,12 +2257,18 @@
     "places": [
       {
         "page": "rayhanah",
+        "section": "Day card: beyond the maximum (istiḥāḍah)",
+        "sectionBn": "দিনের কার্ড: সর্বোচ্চ সীমার পর (ইস্তিহাযা)"
+      },
+      {
+        "page": "rayhanah",
         "section": "Server rule: cycle limits",
         "sectionBn": "সার্ভারের নিয়ম: চক্রের সীমা"
       }
     ],
     "files": [
-      "backend/src/services/cycle.service.ts"
+      "backend/src/services/cycle.service.ts",
+      "frontend/src/utils/rayhanahState.ts"
     ]
   },
   "fiqh:qasr-distance": {

@@ -4,37 +4,21 @@ import { m as motion, AnimatePresence } from 'framer-motion';
 import { CheckIcon } from '@heroicons/react/24/outline';
 import { celebrateSmall } from '../../utils/celebrate.js';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
-import { OfflineQueuedError } from '../../utils/syncOutbox.js';
-import { CrescentIcon, DropIcon, FlowerIcon } from '../icons/IslamicIcons.js';
-import { BTN_PRIMARY, BTN_SECONDARY } from '../bustanStyles.js';
-import {
-  GHUSL_STEPS,
-  CHIP,
-  CHIP_IDLE,
-  CHIP_PINK,
-  NOTE,
-  DIALOG,
-  BACKDROP,
-} from './rayhanahShared.js';
+import { DropIcon, FlowerIcon } from '../icons/IslamicIcons.js';
+import { BTN_PRIMARY } from '../bustanStyles.js';
+import { GHUSL_STEPS, NOTE, DIALOG, BACKDROP } from './rayhanahShared.js';
 import { Ref } from './RayhanahBits.js';
+import RayhanahStartDialog from './RayhanahStartDialog.js';
 import CycleDayPicker from './CycleDayPicker.js';
 import CycleMomentQuestions, { isMarkComplete } from './CycleMomentQuestions.js';
 import { type RayhanahPage } from './useRayhanahPage.js';
-import type { EndMark, StartMark } from '../../hooks/useCycle.js';
+import type { EndMark } from '../../hooks/useCycle.js';
 
 export default function RayhanahDialogs({ page }: { page: RayhanahPage }) {
   const { t } = useTranslation();
   const {
     today,
-    startCycle,
     startOpen,
-    setStartOpen,
-    startDate,
-    setStartDate,
-    startType,
-    setStartType,
-    startMark,
-    setStartMark,
     endCycle,
     endOpen,
     setEndOpen,
@@ -46,102 +30,22 @@ export default function RayhanahDialogs({ page }: { page: RayhanahPage }) {
     summary,
     ghuslOpen,
     setGhuslOpen,
+    ghuslPastOwed,
     ghuslChecked,
     setGhuslChecked,
-    qadaPrompt,
-    setQadaPrompt,
-    updateFastingProfile,
-    addQada,
   } = page;
 
   const school = summary?.madhab ?? 'majority';
+  // After her chosen last excused day every prayer is owed anyway: the end of the bleeding changes
+  // none, so nothing is asked about it.
+  const chosenLast = summary?.active?.lastExcusedDay;
+  const askEndMark = !chosenLast || endOn <= chosenLast;
 
   return createPortal(
     <>
       {/* ── Start modal ──────────────────────────────────────────────────────── */}
       <AnimatePresence>
-        {startOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className={BACKDROP}
-            onClick={() => setStartOpen(false)}
-          >
-            <motion.div
-              initial={{ scale: 0.95, y: 10 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.95, y: 10 }}
-              className={`${DIALOG} border-brand-pink/40 max-h-[90vh] overflow-y-auto`}
-              role="dialog"
-              aria-label={t('rayhanah.logTheStart', 'Log the start')}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <h3 className="font-display text-white font-bold text-xl flex items-center gap-2">
-                <FlowerIcon className="w-6 h-6 text-brand-pink" />
-                {t('rayhanah.logTheStart', 'Log the start')}
-              </h3>
-              <CycleDayPicker
-                id="cycle-start-date"
-                label={t('rayhanah.startDayLabel', 'Which day did it start?')}
-                dateLabel={t('rayhanah.startDate', 'Start date')}
-                today={today}
-                value={startDate}
-                onChange={setStartDate}
-              />
-              <div className="flex gap-2">
-                {(['hayd', 'nifas'] as const).map((item) => (
-                  <button
-                    key={item}
-                    aria-pressed={startType === item}
-                    className={`flex-1 justify-center ${CHIP} rounded-control py-2 ${startType === item ? CHIP_PINK : CHIP_IDLE}`}
-                    onClick={() => setStartType(item)}
-                  >
-                    {item === 'hayd'
-                      ? t('rayhanah.periodHayd', 'Period (hayd)')
-                      : t('rayhanah.postNatal', 'Post-natal (nifās)')}
-                  </button>
-                ))}
-              </div>
-              <CycleMomentQuestions
-                mode="start"
-                school={school}
-                value={startMark}
-                onChange={(m) => setStartMark(m as StartMark)}
-              />
-              <button
-                className={`${BTN_PRIMARY} w-full`}
-                disabled={
-                  startCycle.isPending || !startDate || !isMarkComplete('start', school, startMark)
-                }
-                onClick={() =>
-                  startCycle.mutate(
-                    { date: startDate, type: startType, startMark: startMark ?? undefined },
-                    {
-                      onSuccess: () => setStartOpen(false),
-                      // Saved on the device; it syncs when back online.
-                      onError: (e) => {
-                        if (e instanceof OfflineQueuedError) setStartOpen(false);
-                      },
-                    }
-                  )
-                }
-              >
-                {startCycle.isPending ? (
-                  <span className="loading loading-spinner loading-sm" />
-                ) : (
-                  t('rayhanah.beginRayhanahDays', 'Begin Rayhanah days')
-                )}
-              </button>
-              <p className="text-white/70 text-[11px] text-center leading-relaxed">
-                {t(
-                  'rayhanah.startModalFooter',
-                  'Salat and fasting pause automatically. Your Noor continues from dhikr, Quran and ṣalawāt.'
-                )}
-              </p>
-            </motion.div>
-          </motion.div>
-        )}
+        {startOpen && <RayhanahStartDialog key="start" page={page} />}
       </AnimatePresence>
 
       {/* ── End modal: which day, and before or after which prayer it stopped ───── */}
@@ -176,12 +80,14 @@ export default function RayhanahDialogs({ page }: { page: RayhanahPage }) {
                 value={endOn}
                 onChange={setEndOn}
               />
-              <CycleMomentQuestions
-                mode="end"
-                school={school}
-                value={endMark}
-                onChange={(m) => setEndMark(m as EndMark)}
-              />
+              {askEndMark && (
+                <CycleMomentQuestions
+                  mode="end"
+                  school={school}
+                  value={endMark}
+                  onChange={(m) => setEndMark(m as EndMark)}
+                />
+              )}
               <button
                 className={`${BTN_PRIMARY} w-full`}
                 disabled={
@@ -189,7 +95,7 @@ export default function RayhanahDialogs({ page }: { page: RayhanahPage }) {
                   !endOn ||
                   endOn > today ||
                   (!!summary?.active && endOn < summary.active.startDate) ||
-                  !isMarkComplete('end', school, endMark)
+                  (askEndMark && !isMarkComplete('end', school, endMark))
                 }
                 onClick={handleEndConfirmed}
               >
@@ -256,12 +162,20 @@ export default function RayhanahDialogs({ page }: { page: RayhanahPage }) {
                 ))}
               </div>
               <p className="text-brand-emerald text-xs leading-relaxed">
-                {t(
-                  'rayhanah.prayCurrentTime',
-                  "Then pray the ṣalāt of the time you're now in. There are no past prayers to make up"
+                {ghuslPastOwed ? (
+                  // Days after her last excused day count, so "no past prayers" would be wrong.
+                  t('rayhanah.lastDay.prayNow', "Then pray the ṣalāt of the time you're now in.")
+                ) : (
+                  <>
+                    {t(
+                      'rayhanah.prayCurrentTime',
+                      "Then pray the ṣalāt of the time you're now in. There are no past prayers to make up"
+                    )}{' '}
+                    (<Ref href="https://sunnah.com/muslim:335" label="Muslim 335" />
+                    ).
+                  </>
                 )}{' '}
-                (<Ref href="https://sunnah.com/muslim:335" label="Muslim 335" />
-                ). {t('rayhanah.welcomeBackShort', 'Welcome back')}
+                {t('rayhanah.welcomeBackShort', 'Welcome back')}
               </p>
               <button
                 className={`${BTN_PRIMARY} w-full`}
@@ -272,58 +186,6 @@ export default function RayhanahDialogs({ page }: { page: RayhanahPage }) {
               >
                 {t('rayhanah.alhamdulillah', 'Alhamdulillah')}
               </button>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* ── Ramadan qada prompt ─────────────────────────────────────────────── */}
-      <AnimatePresence>
-        {qadaPrompt && !ghuslOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className={BACKDROP}
-          >
-            <motion.div
-              initial={{ scale: 0.95 }}
-              animate={{ scale: 1 }}
-              exit={{ scale: 0.95 }}
-              className={`${DIALOG} border-brand-gold/40`}
-              role="dialog"
-              aria-label={t('rayhanah.ramadanDaysToMakeUp', 'Ramadan days to make up')}
-            >
-              <h3 className="font-display text-white font-bold text-xl flex items-center gap-2">
-                <CrescentIcon className="w-6 h-6 text-brand-gold" />
-                {t('rayhanah.ramadanDaysToMakeUp', 'Ramadan days to make up')}
-              </h3>
-              <p className="text-white/80 text-sm leading-relaxed">
-                {t(
-                  'rayhanah.qadaPromptCount',
-                  '{{count, number}} day(s) of this cycle fell in Ramadan.',
-                  { count: qadaPrompt.days }
-                )}{' '}
-                {t('rayhanah.missedFastsMadeUp', 'Missed Ramadan fasts are made up after')} (
-                <Ref href="https://sunnah.com/muslim:335" label="Muslim 335" />
-                ).{' '}
-                {qadaPrompt.days > 1
-                  ? t('rayhanah.addThemToQada', 'Add them to your qaḍā counter?')
-                  : t('rayhanah.addItToQada', 'Add it to your qaḍā counter?')}
-              </p>
-              <div className="flex gap-2">
-                <button className={`${BTN_SECONDARY} flex-1`} onClick={() => setQadaPrompt(null)}>
-                  {t('rayhanah.notNow', 'Not now')}
-                </button>
-                <button
-                  className={`${BTN_PRIMARY} flex-1`}
-                  disabled={updateFastingProfile.isPending}
-                  onClick={addQada}
-                >
-                  <CheckIcon className="w-4 h-4" />
-                  {t('rayhanah.addToQada', 'Add to qaḍā')}
-                </button>
-              </div>
             </motion.div>
           </motion.div>
         )}

@@ -514,7 +514,8 @@
     "trendShorter": "Getting shorter",
     "trendStable": "Stable",
     "yourProfile": "your profile",
-    "bmiRange": "18.5–24.9 = Normal"
+    "bmiRange": "18.5–24.9 = Normal",
+    "removeCycleEffect": "These become ordinary days again: prayers and fasts you did not log on them can count as missed."
   },
   "cycleCalendar": {
     "estimatedOvulation": "Estimated ovulation",
@@ -573,7 +574,7 @@
   "excusedCard": {
     "nothingLogged": "No fast logged for this day.",
     "doDhikr": "Do some dhikr →",
-    "fastingExplanation": "Fasting is not required during your period. These days will be added to your make-up counter.",
+    "fastingExplanation": "Fasting is not required during your period. The days in Ramadan join your list of fasts to make up.",
     "heading": "You are excused today",
     "openGarden": "Open your Garden of Light →",
     "phrase1": "Rest without guilt. You are obeying Him.",
@@ -702,7 +703,8 @@
     "vowLabel": "Vow: {{title}}",
     "vowPlaceholder": "e.g. 3 days for shifa",
     "weekdayInitials": "S,M,T,W,T,F,S",
-    "whatKindOfFast": "What kind of fast?"
+    "whatKindOfFast": "What kind of fast?",
+    "qadaFromPeriods": "Enter only the fasts of earlier years. The {{count, number}} from your Rayhanah days are added by themselves."
   },
   "fastingAnalytics": {
     "allTime": "All time",
@@ -1018,9 +1020,9 @@
       "streaks": "Consistency only",
       "streaksDesc": "Your streaks and active days this week. No daily numbers.",
       "detail": "Full detail",
-      "detailDesc": "Today's prayers, dhikr, fasting, Quran and Noor.",
+      "detailDesc": "Today's prayers, dhikr, Quran and Noor.",
       "secretTitle": "Secret deeds",
-      "secretDesc": "Friends never see these, and they are left out of the Noor friends see. They still count for you.",
+      "secretDesc": "Friends never see these, and they are left out of the Noor friends see. They still count for you. Your fasting is never shown to friends.",
       "area": {
         "salat": "Prayers",
         "zikr": "Dhikr",
@@ -1195,7 +1197,9 @@
     "adhkarUntil": "until {{time}}",
     "adhkarDone": "Done for today",
     "libraryCalendarTitle": "Bustandeen Calendar",
-    "libraryCalendarSubtitle": "Hijri and English dates, special days and holidays"
+    "libraryCalendarSubtitle": "Hijri and English dates, special days and holidays",
+    "rayhanahStillGoing": "Is it still going? Tap to answer.",
+    "rayhanahLastDay": "Which was your last excused day? Tap to answer."
   },
   "library": {
     "duaTitle": "Du'a Library",
@@ -1520,7 +1524,7 @@
       "body4": "Your reading and worship records never go to these sources. Our server asks them for content only, with no account details, and the app keeps what it has loaded on your device. When your device loads a file straight from a source (such as audio), that source can see your IP address like any website, and its own privacy policy applies.",
       "body5": "Your worship records are religious data. You choose what to log, you can export or delete any part of it or your whole account at any time, and we never sell or share it, including with these sources. For privacy questions write to ansar@bustandeen.com or to Gazipur-1750, Dhaka, Bangladesh; we answer within 30 days."
     },
-    "lastUpdated": "Last updated: 27 December 2026",
+    "lastUpdated": "Last updated: 28 December 2026",
     "srTitle": "Privacy Policy, Bustandeen",
     "subtitle": "Short, honest, no legalese.",
     "whatWeStore": {
@@ -1556,10 +1560,10 @@
     "friendsSee": {
       "title": "What friends can see",
       "body0": "Only confirmed friends see your row, and you choose how much under What friends see on the Friends page: Nothing, Consistency only (where new accounts start) or Full detail. Friends see your display name, photo and country flag.",
-      "body1": "Consistency only shows your dhikr and Quran streaks and your active days this week. Full detail adds your Noor (today and this week) and a few chips: prayers done today, today's dhikr count, whether you are fasting, and Quran āyāt against your goal. Never times, notes, places, or which dhikr you did.",
-      "body2": "Secret deeds: keep prayers, dhikr, Quran or fasting secret and friends never see that area, and it is left out of the Noor they see. Choose Nothing to leave every friend's circle, even current friends.",
-      "body3": "Friends do not see your Rayhanah data, unless you choose to share a yes or no with one friend (see the next point). On your excused days, the prayer and fasting numbers friends see are filled from the good deeds you actually did, so that your row looks like any other day.",
-      "body4": "The one exception is opt-in: if you choose to share your cycle status with a friend, she sees only a yes or no (never a date, symptom or note), and her view of your row hides the prayer and fasting chips. You can turn this off at any moment.",
+      "body1": "Consistency only shows your dhikr and Quran streaks and your active days this week. Full detail adds your Noor (today and this week) and a few chips: prayers done today, today's dhikr count, and Quran āyāt against your goal. Your fasting is never shown to friends, in any month, and it is left out of the Noor they see. Never times, notes, places, or which dhikr you did.",
+      "body2": "Secret deeds: keep prayers, dhikr or Quran secret and friends never see that area, and it is left out of the Noor they see. Choose Nothing to leave every friend's circle, even current friends.",
+      "body3": "Friends do not see your Rayhanah data, unless you choose to share a yes or no with one friend (see the next point). On your excused days, the prayer number friends see is filled from the good deeds you actually did, so that your row looks like any other day.",
+      "body4": "The one exception is opt-in: if you choose to share your cycle status with a friend, she sees only a yes or no (never a date, symptom or note), and her view of your row hides the prayer chip. You can turn this off at any moment.",
       "body5": "Nudge: a connected friend who can see you may send you a nudge, up to seven times a day and a few minutes apart, with a short message if they wish, whether you have been active or not. You see their name, how many times they have nudged you and their message until you dismiss it. The Friends menu keeps a nudge history of what you received and what you sent, where you can delete any one nudge, and Settings can delete all of it; deleting only clears your own list. Nudges are removed when you unfriend or block them, after 90 days, or when either account is deleted. Choose Nothing and no one can nudge you."
     },
     "thirdParty": {
@@ -1685,7 +1689,7 @@
       "title": "Changes to this page",
       "body0": "We update this page whenever a feature changes what we collect, and refresh the date above. In November 2026 we removed the Naseeh AI companion, so nothing you record is sent to any AI service. This version replaces the one from July 2025, written before Rayhanah encryption, session history and hifz existed.",
       "body1": "When a change matters for you, we tell you with a notice on the website and in the app, and the date above changes.",
-      "body2": "This update (27 December 2026) adds the prayer and Hijri month reminders of our phone app, says more exactly what a friend can see of Rayhanah, and lists the smaller copy we now keep in your browser. The update of 26 December 2026 corrected which settings are saved to your account and which stay on your device, added your birth date, and explained how our phone app uses location, the compass, reminders and recitations. The update of 28 November 2026 added where your data lives, your rights, the age rule and a link to each service's privacy policy."
+      "body2": "This update (28 December 2026) says that friends no longer see your fasting. The update of 27 December 2026 added the prayer and Hijri month reminders of our phone app, said more exactly what a friend can see of Rayhanah, and listed the smaller copy we now keep in your browser. The update of 26 December 2026 corrected which settings are saved to your account and which stay on your device, added your birth date, and explained how our phone app uses location, the compass, reminders and recitations. The update of 28 November 2026 added where your data lives, your rights, the age rule and a link to each service's privacy policy."
     }
   },
   "profile": {
@@ -2234,7 +2238,7 @@
     "daysAway": "days away",
     "dayAway": "day away",
     "dhikrToday": "Dhikr today",
-    "excusedAutoQada": "{{count}} excused (auto-qaḍā)",
+    "excusedAutoQada": "{{count}} excused (to make up later)",
     "expectedAround": "Expected around {{date}}",
     "expectedBasisAnnounced": "As announced after the moon sighting in {{country}}.",
     "expectedBasisForecast": "Based on the latest moon sighting in {{country}}. The start may still change by a day.",
@@ -2278,7 +2282,7 @@
     "quranToday": "Quran today",
     "rakah": "rak'ah",
     "ramadanYear": "Ramadan {{year}}",
-    "rayhanahAutoQadaNote": "Rayhanah days are excused with zero guilt. When the cycle ends, those Ramadan days are offered to your qaḍā counter automatically (<1>Muslim 335</1>).",
+    "rayhanahAutoQadaNote": "Rayhanah days are excused with zero guilt. Those Ramadan days join your list of fasts to make up by themselves (<1>Muslim 335</1>).",
     "setLocationPrompt": "Set your location to see suhoor and iftar times",
     "suhoorClosesAt": "Suhoor closes at {{time}}",
     "suhoorEndsFajr": "Suhoor ends",
@@ -2380,11 +2384,9 @@
       "endedEnoughHanafi": "Was there still time to take ghusl, dress and begin {{prayer}} before its time ended?",
       "yes": "Yes",
       "no": "No",
-      "why": "Your answers decide which of that day’s prayers are not owed, following the school chosen in Rayhanah settings. The time you tap is not used."
+      "why": "Your answers decide which of that day’s prayers are not owed, following the school chosen in Rayhanah settings. The time you tap is not used.",
+      "keptFast": "The fast of this day had ended by then. Did you complete it?"
     },
-    "addItToQada": "Add it to your qaḍā counter?",
-    "addThemToQada": "Add them to your qaḍā counter?",
-    "addToQada": "Add to qaḍā",
     "adhkar": [
       {
         "label": "Sayyid al-Istighfār",
@@ -2420,7 +2422,6 @@
     "avgCycleNote": "(avg cycle {{days, number}} days).",
     "avgPeriodDays": "avg period days",
     "beginRayhanahDays": "Begin Rayhanah days",
-    "beyondMaxWarning": "Day {{dayCount, number}} has passed the {{maxDays, number}}-day maximum ({{madhab}} view{{nifas}}).",
     "bodyLabel": "Body",
     "cancel": "Cancel",
     "charityKindness": "Charity, kindness, and serving others",
@@ -2432,7 +2433,6 @@
     "cyclesLearned": "cycles learned",
     "dayCount": "Day {{count, number}}",
     "daysOfPurity": "Days of purity",
-    "daysRemainingNote": "{{count, number}} days remaining. Take your time; every made-up fast counts.",
     "deleteEntry": "Delete entry",
     "discreetModeTitle": "Discreet mode",
     "discreetModeDesc": "For a shared device. Outside this page nothing mentions or hints at Rayhanah: Home has no row for it, the menu says Wellness, and excused prayers look like prayers that are done. Nothing is recorded as prayed, and this page stays as it is.",
@@ -2452,7 +2452,6 @@
     "endedTooEarly": "Ended too early?",
     "endedTooEarlyDesc": "If the flow returned after you marked {{date}} as the end, you can reopen that cycle. All your daily notes stay exactly where they are.",
     "fastingExcusedLater": "Fasting: excused now, made up later",
-    "fastingMakeupTitle": "Fasting makeup",
     "fastingValid": "Fasting is valid",
     "fastingValidDesc": "no makeup needed for these days",
     "fatimahHadithIntro": "The Prophet ﷺ told",
@@ -2504,11 +2503,8 @@
     "intimacyPermitted": "Intimacy is permitted",
     "istihadaAutoFlag": "Rayhanah automatically flags when your cycle exceeds the maximum for your chosen madhab. If you're unsure, consult a scholar you trust.",
     "istihadaDefinition": "(irregular/non-menstrual bleeding) is bleeding that goes beyond the maximum period length (Ḥanafī: 10 days, majority: 15 days), or that occurs outside the normal menstrual pattern.",
-    "istihadaLabel": "istiḥāḍa",
-    "istihadaNote": "Bleeding beyond the maximum is usually",
     "ramadanQadaWarning": "Ramadan starts in {{days}}, and {{count, number}} still to go before then.",
     "istihadaQ": "What is istiḥāḍa?",
-    "istihadaResume": "prayer resumes with fresh wuḍū for each prayer",
     "istihadaTerm": "Istiḥāḍa",
     "listening": "Listening",
     "listeningAgreed": "is agreed upon by all scholars.",
@@ -2535,13 +2531,10 @@
     "nifasHeader": "Nifās: post-natal rest",
     "noCyclesLogged": "No cycles logged yet.",
     "notDoneYet": "I'm not done yet",
-    "notNow": "Not now",
-    "oneDayToGo": "One more day to go. You can do it!",
     "ongoing": "ongoing",
     "openArrow": "Open",
     "openTrackerArrow": "Open tracker",
     "ovulationApprox": "ovulation ~{{date}}",
-    "owed": "owed",
     "pausedForNow": "Paused for now",
     "performGhuslIntro": "Perform ghusl the way the Prophet ﷺ did",
     "periodHayd": "Period (hayd)",
@@ -2562,15 +2555,11 @@
     "pregnancySave": "Save",
     "privacyNote": "Your cycle data is visible only to you. It is never shown to friends, unless you choose to share a simple yes or no with one friend. In your friends’ circle your Noor simply flows from the dhikr, Quran and ṣalawāt you do, like any other day.",
     "privateNote": "private, only you can see this",
-    "qadaAddedToast": "{{count, number}} qaḍā day(s) added. The tracker will guide you.",
-    "qadaPromptCount": "{{count, number}} day(s) of this cycle fell in Ramadan.",
     "quranRecitationPermitted": "Quran recitation is permitted",
-    "ramadanDaysToMakeUp": "Ramadan days to make up",
     "reciteQuranQ": "Can I recite the Quran?",
     "recitingDifference": "is a matter of scholarly difference: the majority (Ḥanafī, Shāfiʿī, Ḥanbalī) say it is not permitted during menses, while the Mālikī school and Ibn Taymiyyah permit it.",
     "recitingFromMemory": "Reciting from memory",
     "recitingScholarlyDifference": "Reciting Quran from memory is a matter of scholarly difference; listening is agreed upon. Ask a scholar you trust.",
-    "remaining": "remaining",
     "removeCycleMessage": "This entry will be removed from your history and predictions.",
     "removeCycleTitle": "Remove this cycle?",
     "salatExcusedPre": "Ṣalāt: fully excused,",
@@ -2578,7 +2567,6 @@
     "salatResumesDesc": "perform wuḍū for each prayer time",
     "save": "Save",
     "savingReopensCycle": "Saving without an end date reopens the cycle.",
-    "scholarAdvice": "Please confirm with a scholar you trust.",
     "sinceDate": "since {{date}}",
     "sister": "sister",
     "startDate": "Start date",
@@ -2663,7 +2651,62 @@
     "calendarFlowersDiscreetOn": "Discreet mode is on, so flowers stay hidden even if you turn this on. Turn discreet mode off to see them.",
     "calendarFlowersDiscreetOff": "Discreet mode always hides the flowers, even when this is on.",
     "heightUnit": "Height unit",
-    "weightUnit": "Weight unit"
+    "weightUnit": "Weight unit",
+    "lastDay": {
+      "ask": "Which was your last excused day?",
+      "todayIs": "Today is day {{day, number}}.",
+      "lasted": "It lasted {{day, number}} days.",
+      "longestHanafi": "In the Ḥanafī school the longest is {{max, number}} days.",
+      "longestMajority": "For the majority (Shāfiʿī, Ḥanbalī, Mālikī) the longest is {{max, number}} days.",
+      "longestNifas": "For post-natal bleeding Rayhanah counts {{max, number}} days as the longest.",
+      "differ": "Scholars differ on which days count from here, so the choice is yours. Please confirm with a scholar you trust.",
+      "usual_one": "My usual length, {{count, number}} day",
+      "usual_other": "My usual length, {{count, number}} days",
+      "longest": "The longest length, {{count, number}} days",
+      "other": "Another day",
+      "otherNote": "You choose the date.",
+      "dateLabel": "Last excused day",
+      "last": "Last day {{date}}.",
+      "countToday": "Prayers count from today.",
+      "countTomorrow": "Prayers count from tomorrow.",
+      "countFrom": "Prayers count from {{date}}.",
+      "countPast_one": "Prayers count from {{date}}: {{count, number}} past day to log or make up.",
+      "countPast_other": "Prayers count from {{date}}: {{count, number}} past days to log or make up.",
+      "save": "Save my choice",
+      "until": "Until you choose, nothing is counted as missed.",
+      "yours": "Your last excused day: {{date}}.",
+      "change": "Change my choice",
+      "open": "Prayers are open",
+      "goOn": "You can go on noting the bleeding, day {{day, number}}. Your last excused day: {{date}}.",
+      "stopped": "The bleeding has stopped",
+      "prayNow": "Then pray the ṣalāt of the time you're now in."
+    },
+    "stillGoing": {
+      "ask": "Is it still going?",
+      "usual_one": "Your period usually lasts {{count, number}} day.",
+      "usual_other": "Your period usually lasts {{count, number}} days.",
+      "today": "Today is day {{day, number}}.",
+      "yes": "Yes, still going",
+      "no": "It has ended",
+      "again": "If it is, we ask again in 2 days."
+    },
+    "school": {
+      "ask": "Which school do you follow?",
+      "why": "It decides the longest number of days, and what we ask about the first and last day.",
+      "hanafiNote": "The longest is 10 days",
+      "majorityNote": "Shāfiʿī, Ḥanbalī, Mālikī: the longest is 15 days",
+      "continue": "Continue",
+      "later": "You can change this later in Rayhanah settings."
+    },
+    "fasts": {
+      "title": "Fasts to make up",
+      "left": "{{count, number}} left",
+      "year": "Ramadan {{year}}, worked out from your periods",
+      "earlier": "From earlier years",
+      "entered": "{{count, number}}, the number you entered",
+      "enteredMadeUp": "{{count, number}} made up",
+      "follows": "If you correct a period, this list follows."
+    }
   },
   "reportRef": {
     "cardBody": "If a verse number, a hadith reference or a grade looks wrong to you, please tell us. We take this seriously.",
@@ -3471,7 +3514,8 @@
       },
       "cycle-all": {
         "label": "All cycle data",
-        "detail": "History, wellness notes and settings, visible only to you"
+        "detail": "History, wellness notes and settings, visible only to you",
+        "warning": "No prayer or fast is added to what you owe. Your streaks and the 60-day fasting count may become shorter, because those days are no longer known as excused. The fasts you still have to make up stay as a number, without their dates."
       }
     }
   },

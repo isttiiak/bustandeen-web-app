@@ -64,7 +64,8 @@ import { getTrackingDay } from '@bustandeen/core';
 // Audit P4-1: the demo never keeps a started period, so the browser baselines show
 // only the quiet page and its dialogs. This server-renders the unmodified page for
 // every state with a period, a pregnancy, a prediction, owed fasts and a shared
-// status, and compares the HTML with files recorded BEFORE the page was split.
+// status, and compares the HTML with recorded files: first recorded before the page was split,
+// and again when a state changed on purpose (the questions of v5.236.0).
 
 const DIR = './rayhanahRender.baselines';
 
@@ -113,14 +114,17 @@ const summary = (over: Record<string, unknown>) => ({
 const seedCycle = (over: Record<string, unknown>) => (qc: QueryClient) =>
   qc.setQueryData(['cycle', 'summary', getTrackingDay()], summary(over));
 
-const seedFasting = (qadaOwed: number, qadaCompleted: number) => (qc: QueryClient) => {
-  const d = new Date();
-  const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  qc.setQueryData(['fasting', 'summary', day], {
-    profile: { qadaOwed, kaffarah: { active: false, targetDays: 0 }, vows: [] },
-    qadaCompleted,
-  });
-};
+const seedFasting =
+  (qadaOwed: number, qadaCompleted: number, qadaDates: string[] = []) =>
+  (qc: QueryClient) => {
+    const d = new Date();
+    const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    qc.setQueryData(['fasting', 'summary', day], {
+      profile: { qadaOwed, kaffarah: { active: false, targetDays: 0 }, vows: [] },
+      qadaCompleted,
+      qadaDates,
+    });
+  };
 const seedFriends = (qc: QueryClient) =>
   qc.setQueryData(['social', 'friends'], [{ uid: 'f1', displayName: 'Maryam' }]);
 
@@ -133,6 +137,15 @@ const active = (over: Record<string, unknown> = {}) => ({
   beyondMax: false,
   ...over,
 });
+const open = (startDate: string, over: Record<string, unknown> = {}) => ({
+  _id: 'a',
+  type: 'hayd',
+  startDate,
+  endDate: null,
+  ...over,
+});
+/** A finished period of six days. */
+const ENDED = { _id: 'e', type: 'hayd', startDate: '2026-09-07', endDate: '2026-09-12' };
 const note = (over: Record<string, unknown> = {}) => ({
   date: TODAY,
   flow: 'medium',
@@ -189,16 +202,70 @@ const CASES: Array<[string, () => string]> = [
     'active-full-garden',
     () => withSummary({ active: active(), days: [note({ garden: ALL_GARDEN })] }),
   ],
+  // Past the longest days she is asked for her last excused day; nothing is chosen for her.
   [
     'active-past-maximum-majority',
-    () => withSummary({ active: active({ dayCount: 17, beyondMax: true }), days: [note()] }),
+    () =>
+      withSummary({
+        active: active({ startDate: '2026-09-29', dayCount: 17, beyondMax: true }),
+        logs: [open('2026-09-29')],
+        days: [note()],
+      }),
+  ],
+  [
+    'active-past-maximum-hanafi-with-usual-length',
+    () =>
+      withSummary({
+        active: active({ startDate: '2026-10-05', dayCount: 11, maxDays: 10, beyondMax: true }),
+        madhab: 'hanafi',
+        logs: [open('2026-10-05'), ENDED],
+      }),
   ],
   [
     'active-past-maximum-hanafi-nifas',
     () =>
       withSummary({
-        active: active({ type: 'nifas', dayCount: 45, maxDays: 40, beyondMax: true }),
+        active: active({
+          type: 'nifas',
+          startDate: '2026-09-01',
+          dayCount: 45,
+          maxDays: 40,
+          beyondMax: true,
+        }),
         madhab: 'hanafi',
+        logs: [open('2026-09-01', { type: 'nifas' })],
+      }),
+  ],
+  [
+    'active-prayers-open-after-her-choice',
+    () =>
+      withSummary({
+        active: active({
+          startDate: '2026-10-05',
+          dayCount: 11,
+          maxDays: 10,
+          beyondMax: true,
+          lastExcusedDay: '2026-10-14',
+        }),
+        madhab: 'hanafi',
+        logs: [open('2026-10-05', { lastExcusedDay: '2026-10-14' }), ENDED],
+        days: [note()],
+      }),
+  ],
+  [
+    'active-longer-than-usual-is-it-still-going',
+    () =>
+      withSummary({
+        active: active({ startDate: '2026-10-08', dayCount: 8 }),
+        logs: [open('2026-10-08'), ENDED],
+      }),
+  ],
+  [
+    'quiet-ended-past-maximum-asks-for-the-last-excused-day',
+    () =>
+      withSummary({
+        madhab: 'hanafi',
+        logs: [{ _id: 'l1', type: 'hayd', startDate: '2026-09-28', endDate: '2026-10-09' }, ENDED],
       }),
   ],
   [
@@ -235,6 +302,21 @@ const CASES: Array<[string, () => string]> = [
   ['owed-fasts-three-remaining', () => withSummary({}, seedFasting(5, 2))],
   ['owed-fasts-one-remaining', () => withSummary({}, seedFasting(3, 2))],
   ['owed-fasts-all-made-up', () => withSummary({}, seedFasting(3, 3))],
+  // The days of Ramadan 1448 her period took, one of them made up after the one she had entered.
+  [
+    'owed-fasts-list-of-dates',
+    () => {
+      at('2027-04-15T14:00:00+06:00');
+      return render(page(), [
+        (qc) =>
+          qc.setQueryData(
+            ['cycle', 'summary', getTrackingDay()],
+            summary({ fastEpisodes: [{ from: '2027-02-15', to: '2027-02-21' }] })
+          ),
+        seedFasting(1, 2, ['2027-04-01', '2027-04-08']),
+      ]);
+    },
+  ],
   [
     'owed-fasts-with-ramadan-near',
     () => {
@@ -269,7 +351,7 @@ const CASES: Array<[string, () => string]> = [
   ],
 ];
 
-describe('Rayhanah renders the same HTML as before the split', () => {
+describe('Rayhanah renders the recorded HTML', () => {
   it.each(CASES)('%s', async (name, build) => {
     await expect(build()).toMatchFileSnapshot(`${DIR}/${name}.html`);
   });

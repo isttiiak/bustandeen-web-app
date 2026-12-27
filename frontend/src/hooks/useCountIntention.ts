@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { isFastQueued, type FastingLog, type UpsertFastingVars } from './useFasting.js';
 import { useCycleActive } from './useCycle.js';
+import { activeExcuses } from '../utils/rayhanahState.js';
 import { useExcusedDates, useExcusedOn } from './useExcusedDays.js';
 
 /**
@@ -28,8 +29,7 @@ export function useCountIntention(
   const { data: log, dataUpdatedAt: readAt, refetch } = day;
   const active = useCycleActive();
   const { known } = useExcusedDates();
-  const hers =
-    useExcusedOn(today).prayers.length > 0 || (active !== null && today >= active.startDate);
+  const hers = useExcusedOn(today).prayers.length > 0 || activeExcuses(active, today);
   const counted = useRef<string | null>(null);
   const asked = useRef<string | null>(null);
   useEffect(() => {

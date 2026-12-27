@@ -16,6 +16,10 @@
 //     - majority only: when it is owed and it is Asr (Isha), the Dhuhr (Maghrib)
 //       before it is owed too. Hanafi owes only the prayer she became pure in.
 //     - prayers after it: owed as usual.
+//   Past the longest days of her school (cycle.service.ts) SHE chooses the last excused
+//   day, because the positions differ: her usual length, the longest length or another day.
+//   From the day after it every prayer is owed as usual, although the bleeding goes on.
+//   Until she chooses, her days stay excused.
 //   START day, it began in some prayer's time:
 //     - prayers whose whole time ended before it began: owed as usual.
 //     - that prayer, if she had not prayed it yet: Hanafi, not owed (the state at
@@ -107,6 +111,17 @@ interface EpisodeMarks {
   endDate: string | null;
   startMark?: StartMark | null;
   endMark?: EndMark | null;
+  lastExcusedDay?: string | null;
+}
+
+/** The last day an episode excuses, or null while it is open: its end, or the day she chose. */
+export function excusedUntil(ep: {
+  endDate: string | null;
+  lastExcusedDay?: string | null;
+}): string | null {
+  const chosen = ep.lastExcusedDay ?? null;
+  if (chosen === null) return ep.endDate;
+  return ep.endDate === null || chosen < ep.endDate ? chosen : ep.endDate;
 }
 
 /**
@@ -120,7 +135,7 @@ export function excusedPrayersOn(
   school: CycleSchool,
   through: string
 ): Set<FardPrayer> {
-  const last = ep.endDate ?? through;
+  const last = excusedUntil(ep) ?? through;
   if (day < ep.startDate || day > last) return new Set();
   const startSet =
     day === ep.startDate && ep.startMark ? startDayExcused(ep.startMark, school) : null;

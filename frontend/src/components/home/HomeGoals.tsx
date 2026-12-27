@@ -40,7 +40,7 @@ export function HomeGoals({ home }: { home: HomeState }) {
     salatAnalytics,
     fastingSummary,
     quranSummary,
-    cycleActive,
+    fastExcused,
     discreetMode,
     ramadan,
   } = home;
@@ -90,7 +90,7 @@ export function HomeGoals({ home }: { home: HomeState }) {
       icon: CrescentIcon,
       title: t('home.fastingTitle'),
       stats:
-        cycleActive && !discreetMode
+        fastExcused && !discreetMode
           ? { label: t('home.rayhanah'), value: t('home.excused') }
           : {
               label: t('home.thisMonth'),

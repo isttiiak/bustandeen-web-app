@@ -23,6 +23,7 @@ import { useSignInGate } from '../SignInSheet.js';
 import { useHijriInputsVersion } from '../MoonSightingSync.js';
 
 import { loadFailed } from '../../utils/loadFailed.js';
+import { takesFast } from '../../utils/rayhanahState.js';
 import { UNKNOWN, useUnanswered } from '../../hooks/useUnanswered.js';
 import { ASHRA_META, type WorshipId } from './ramadanShared.js';
 import { excusedShownAs, useDiscreet } from '../../hooks/useDiscreet.js';
@@ -71,13 +72,7 @@ export function useRamadanPage() {
   }, [history, tarawihNights]);
 
   // Rayhanah excused intervals (female users): flower days on the grid
-  const isExcused = (day: string): boolean => {
-    for (const l of cycleSummary?.logs ?? []) {
-      const end = l.endDate ?? (cycleSummary?.active ? today : l.startDate);
-      if (l.startDate <= day && day <= end) return true;
-    }
-    return false;
-  };
+  const isExcused = (day: string): boolean => takesFast(cycleSummary, day, today);
   const excusedToday = isExcused(today);
   // The prayers' row can still be yesterday's (before Fajr). On the day an episode starts or
   // ends only some prayers are excused: the others stay open to log.

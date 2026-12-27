@@ -1,13 +1,13 @@
 import { useTranslation } from 'react-i18next';
 import { Cog6ToothIcon } from '@heroicons/react/24/outline';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
+import type { useFastsToMakeUp } from '../../hooks/useFastsToMakeUp.js';
 import { CARD } from '../bustanStyles.js';
 import { UNKNOWN } from '../../utils/loadFailed.js';
 
 export interface FastingProgressChipsProps {
   kaffarahActive: boolean;
-  qadaOwed: number;
-  qadaRemaining: number;
+  fasts: ReturnType<typeof useFastsToMakeUp>;
   setQadaInput: React.Dispatch<React.SetStateAction<string>>;
   setShowGuestDialog: React.Dispatch<React.SetStateAction<boolean>>;
   setShowManage: React.Dispatch<React.SetStateAction<boolean>>;
@@ -17,8 +17,7 @@ export interface FastingProgressChipsProps {
 
 export default function FastingProgressChips({
   kaffarahActive,
-  qadaOwed,
-  qadaRemaining,
+  fasts,
   setQadaInput,
   setShowGuestDialog,
   setShowManage,
@@ -38,11 +37,12 @@ export default function FastingProgressChips({
               value: summary?.stats.thisMonth ?? 0,
               tone: 'text-data-good',
             },
-            ...(qadaOwed > 0
+            ...(fasts.owed > 0
               ? [
                   {
                     label: t('fasting.qadaLeft', 'Qada left'),
-                    value: qadaRemaining,
+                    value: fasts.left,
+                    unknown: !fasts.known,
                     tone: 'text-brand-gold',
                   },
                 ]
@@ -71,7 +71,7 @@ export default function FastingProgressChips({
           ].map((s) => (
             <div key={s.label} className={`${CARD} px-2 py-3 text-center`}>
               <p className={`font-display font-bold text-2xl tabular-nums leading-none ${s.tone}`}>
-                {unknown ? UNKNOWN : formatLocaleNumber(s.value)}
+                {unknown || ('unknown' in s && s.unknown) ? UNKNOWN : formatLocaleNumber(s.value)}
               </p>
               <p className="text-white/80 text-xs font-semibold leading-tight mt-1.5">{s.label}</p>
             </div>
@@ -86,7 +86,8 @@ export default function FastingProgressChips({
             }
             // Seed the editor once on open — not on every refetch, which
             // would wipe the input while the user is typing
-            setQadaInput(String(qadaOwed));
+            // (only the number entered here: her days are added by themselves).
+            setQadaInput(String(fasts.entered));
             setShowManage(true);
           }}
           aria-label={t('fasting.manageAriaLabel', 'Manage make-up fasts and vows')}

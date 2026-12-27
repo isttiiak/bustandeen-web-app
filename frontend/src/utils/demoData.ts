@@ -206,6 +206,7 @@ function buildFastingSummary() {
     ok: true,
     profile: { qadaOwed: 3, kaffarah: { active: false, targetDays: 0 }, vows: [] },
     qadaCompleted: 7,
+    qadaDates: [],
     kaffarah: { completed: 0, currentRun: 0, runStale: false },
     stats: {
       total: 28,
@@ -293,6 +294,8 @@ function buildCycleSummary() {
       basedOnCycles: 4,
     },
     madhab: 'majority',
+    madhabChosen: true,
+    fastEpisodes: [],
     // The days of the logs below, as the server lists them.
     excusedDays: [...excused(120, 115), ...excused(92, 86), ...excused(64, 58), ...excused(36, 30)],
     logs: [

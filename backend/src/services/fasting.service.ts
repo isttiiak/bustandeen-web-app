@@ -5,7 +5,7 @@ import FastingLog, {
   VoluntaryKind,
 } from '../models/FastingLog.js';
 import FastingProfile, { IFastingProfile } from '../models/FastingProfile.js';
-import { getRestDayTest } from './cycle.service.js';
+import { FIRST_FAST_LIST_DAY, getRestDayTest, lateStartDays } from './cycle.service.js';
 import { resetDateFor } from './statsReset.service.js';
 
 function todayDateString(): string {
@@ -241,6 +241,8 @@ export interface FastingSummary {
     vows: Array<{ id: string; title: string; targetDays: number; completed: number }>;
   };
   qadaCompleted: number;
+  /** The dates of the qaḍāʾ fasts kept since the list of missed dates begins (cycle.service.ts). */
+  qadaDates: string[];
   kaffarah: {
     completed: number;
     /** Length of the consecutive-day run ending at the most recent kaffarah fast */
@@ -281,14 +283,18 @@ export async function getSummary(
   // 'intended' fast counts as completed (the user corrects exceptions from
   // the analytics history). Today's intention is finalised client-side after
   // the local iftar time. Never on a day of her Rayhanah, its first and last day
-  // included: that intention stays as it is, and whether the fast stood is hers to say.
-  const [isExcused, intended] = await Promise.all([
+  // included: that intention stays as it is, and whether the fast stood is hers to say. A day
+  // whose period began after Maghrib is not such a day: its fast had ended by then.
+  const [isExcused, fastWasOver, intended] = await Promise.all([
     getRestDayTest(userId),
+    lateStartDays(userId),
     FastingLog.find({ userId, status: 'intended', date: { $lt: end } })
       .select('date')
       .lean(),
   ]);
-  const passed = intended.map((l) => l.date).filter((d) => !isExcused(d) && !haram.has(d));
+  const passed = intended
+    .map((l) => l.date)
+    .filter((d) => (!isExcused(d) || fastWasOver.has(d)) && !haram.has(d));
   if (passed.length > 0) {
     await FastingLog.updateMany(
       { userId, status: 'intended', date: { $in: passed } },
@@ -326,6 +332,7 @@ export async function getSummary(
   const isRest = (date: string) => isExcused(date) || haram.has(date);
 
   let qadaCompleted = 0;
+  const qadaDates: string[] = [];
   let total = 0;
   let voluntaryTotal = 0;
   let thisMonth = 0;
@@ -334,7 +341,10 @@ export async function getSummary(
   const kaffarahDates: string[] = [];
 
   for (const log of completedLogs) {
-    if (log.category === 'qada') qadaCompleted++;
+    if (log.category === 'qada') {
+      qadaCompleted++;
+      if (log.date >= FIRST_FAST_LIST_DAY) qadaDates.push(log.date);
+    }
     if (log.category === 'kaffarah') kaffarahDates.push(log.date);
     if (log.category === 'nadhr' && log.vowId) {
       vowCompleted[log.vowId] = (vowCompleted[log.vowId] ?? 0) + 1;
@@ -394,6 +404,7 @@ export async function getSummary(
       })),
     },
     qadaCompleted,
+    qadaDates,
     kaffarah: {
       completed: kaffarahDates.length,
       currentRun: runStale ? 0 : currentRun,

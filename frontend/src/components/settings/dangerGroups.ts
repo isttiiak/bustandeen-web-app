@@ -11,6 +11,8 @@ export interface DangerRow {
   method: 'delete' | 'post' | 'patch';
   endpoint: string;
   body?: Record<string, unknown>;
+  /** Said once more with "Yes, do it": what else changes. */
+  warning?: string;
   /** partial action (indented under the group's "everything" row) */
   sub?: boolean;
 }
@@ -191,6 +193,8 @@ export const DANGER_GROUPS: DangerGroup[] = [
         detail: 'History, wellness notes and settings, visible only to you',
         method: 'delete',
         endpoint: '/api/cycle/all',
+        warning:
+          'No prayer or fast is added to what you owe. Your streaks and the 60-day fasting count may become shorter, because those days are no longer known as excused. The fasts you still have to make up stay as a number, without their dates.',
       },
     ],
   },

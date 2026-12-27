@@ -2,6 +2,29 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.236.0 - Rayhanah asks instead of guessing - 2026-12-28
+
+Findings A1, A4, A5, A6 and B5 of the Rayhanah review, before Ramadan 1448. Each design was chosen by the owner from pictures. The product still rules on nothing: which days count once bleeding passes the longest days is open for a scholar (issue 431).
+
+### Added
+
+- **Her last excused day.** Past the longest days of her school the page asks, with no default: her usual length, the longest length, or a day she picks, and what each changes. Until she answers, nothing counts as missed. Afterwards prayers and fasts are open again while she goes on noting the bleeding, and the choice can be changed. A period that already ended past the longest days is asked about for 30 days (`CycleLog.lastExcusedDay`, `RayhanahLastDay.tsx`).
+- **"Is it still going?"** two days after her usual length, again every two days: on her page and as one line on Home, never on Home in discreet mode (`CycleLog.stillGoingOn`).
+- **Her school is asked once**, before the next period is started, instead of standing on "majority" unasked (`CycleProfile.madhabChosen`). Those who never chose are asked too.
+- **Fasts to make up, as dates.** From Ramadan 1448 on they are worked out from her periods (`fastEpisodes` in the cycle summary, `utils/fastsToMakeUp.ts`), so correcting or removing a period corrects the list. The number she entered stays, as "From earlier years", and is made up first. On her device, because the Hijri dates follow her own settings.
+- **The fast of the day it began.** When a period begins in Maghrib or Isha time of a fasting day, the start window asks if she completed that fast. It had already ended, so it is no longer lost or listed as missed.
+
+### Changed
+
+- The question "add these days to your qaḍā counter?" after a period is gone: closing it lost the days, and reopening a period counted them twice.
+- Removing one period, and deleting all cycle data, say what happens to prayers, fasts and streaks. Deleting all keeps how many fasts are left, as a number (`DELETE /api/cycle/all` takes an optional `fastsLeft`).
+- The "Fasting" switch under Secret deeds is gone, and the privacy page and guides say that friends never see fasting (v5.235.2).
+- In discreet mode a running period is left out of the number of fasts outside her own pages.
+
+### Notes
+
+- The API only adds fields. Older clients keep working: they show the entered number alone, and keep the rest card on days she has opened again. The phone app follows in its own repository.
+
 ## v5.235.2 - Deleting cycle data, and what friends can see - 2026-12-27
 
 ### Changed

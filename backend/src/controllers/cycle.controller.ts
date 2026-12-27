@@ -42,12 +42,13 @@ export const startCycle = async (
   next: NextFunction
 ): Promise<void> => {
   try {
-    const { date, type, startMark } = req.body as {
+    const { date, type, startMark, madhab } = req.body as {
       date: string;
       type: 'hayd' | 'nifas';
       startMark?: StartMark;
+      madhab?: 'hanafi' | 'majority';
     };
-    const result = await cycleService.startCycle(req.user.uid, date, type, startMark);
+    const result = await cycleService.startCycle(req.user.uid, date, type, startMark, madhab);
     if (!result.ok) {
       res.status(400).json({ ok: false, error: result.error });
       return;
@@ -174,14 +175,15 @@ export const upsertDay = async (req: Request, res: Response, next: NextFunction)
 export const editLog = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const logId = typeof req.params.logId === 'string' ? req.params.logId : '';
-    const { startDate, endDate, startMark, endMark } = req.body as Parameters<
-      typeof cycleService.editCycleLog
-    >[2];
+    const { startDate, endDate, startMark, endMark, lastExcusedDay, stillGoingOn } =
+      req.body as Parameters<typeof cycleService.editCycleLog>[2];
     const result = await cycleService.editCycleLog(req.user.uid, logId, {
       startDate,
       endDate,
       startMark,
       endMark,
+      lastExcusedDay,
+      stillGoingOn,
     });
     if (!result.ok) {
       res.status(400).json({ ok: false, error: result.error });
@@ -213,7 +215,8 @@ export const deleteAll = async (req: Request, res: Response, next: NextFunction)
     const asked = req.query.today;
     const today =
       typeof asked === 'string' && isPlausibleClientToday(asked) ? asked : getTodayString();
-    await deleteAllCycleData(req.user.uid, today);
+    const { fastsLeft } = (req.body ?? {}) as { fastsLeft?: number };
+    await deleteAllCycleData(req.user.uid, today, fastsLeft);
     res.json({ ok: true, message: 'All cycle data deleted' });
   } catch (err) {
     next(err);

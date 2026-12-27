@@ -39,7 +39,6 @@ export default function CycleAnalytics() {
     summaryQuery,
     summary,
     isLoading,
-    fastingSummary,
     bodyStats,
     hideBmi,
     addPast,
@@ -144,7 +143,7 @@ export default function CycleAnalytics() {
             <CycleBodyPatterns stats={stats} />
 
             {/* Fasting makeup summary */}
-            <CycleFastingMakeup stats={stats} fastingSummary={fastingSummary} />
+            <CycleFastingMakeup stats={stats} />
 
             {/* History + past-period backfill + export */}
             <CycleHistoryCard
@@ -183,11 +182,14 @@ export default function CycleAnalytics() {
         title={t('cycleAnalytics.removeCycleTitle', 'Remove this cycle?')}
         message={
           pendingDelete
-            ? t(
+            ? `${t(
                 'cycleAnalytics.removeCycleMessage',
                 '{{label}} will be removed from your history and predictions.',
                 { label: pendingDelete.label }
-              )
+              )} ${t(
+                'cycleAnalytics.removeCycleEffect',
+                'These become ordinary days again: prayers and fasts you did not log on them can count as missed.'
+              )}`
             : ''
         }
         onConfirm={() => {

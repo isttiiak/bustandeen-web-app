@@ -340,7 +340,7 @@ test.describe('cycle with a period', () => {
 
   async function rewriteDemoCycle(
     page: Page,
-    o: { active?: string; pregnant?: boolean; endedRecently?: boolean }
+    o: { active?: string; pregnant?: boolean; endedRecently?: boolean; openSince?: string }
   ) {
     if (!o.active && !o.pregnant && !o.endedRecently) return;
     await page.route('**/assets/*.js', async (route) => {
@@ -354,6 +354,12 @@ test.describe('cycle with a period', () => {
           body = body.replace(
             'pregnancy:{active:!1,dueDate:null,weeksAlong:null}',
             'pregnancy:{active:!0,dueDate:`2027-02-10`,weeksAlong:20}'
+          );
+        if (o.openSince)
+          // The server lists the running period too; the demo's newest one becomes it.
+          body = body.replace(
+            /startDate:([\w$]+)\(36\),endDate:\1\(30\)/,
+            `startDate:\`${o.openSince}\`,endDate:null`
           );
         if (o.endedRecently)
           // The day helper's minified name changes with the bundle, so match any.
@@ -387,8 +393,16 @@ test.describe('cycle with a period', () => {
     await expectBaseline(page, 'cycle.active.bn');
   });
 
-  test('a period past the maximum shows the istihada note', async ({ page }) => {
-    await openCycle(page, { active: ACTIVE('2026-09-29', 17, true) });
+  test('a period past the maximum asks for the last excused day, with no default', async ({
+    page,
+  }) => {
+    await openCycle(page, {
+      active: ACTIVE('2026-09-29', 17, true),
+      openSince: '2026-09-29',
+    });
+    const question = page.getByTestId('last-day-question');
+    await expect(question.getByRole('radio', { checked: true })).toHaveCount(0);
+    await expect(question.getByRole('button', { name: 'Save my choice' })).toBeDisabled();
     await expectBaseline(page, 'cycle.active-beyond-max');
   });
 
@@ -445,29 +459,15 @@ test.describe('cycle with a period', () => {
     await expectBaseline(page, 'cycle.ghusl-closed');
   });
 
-  test('a period that fell in Ramadan offers to add the days to qada', async ({
-    page,
-    context,
-  }) => {
+  // Its fasts join the list by themselves (from the periods), so nothing is asked or added.
+  test('a period that fell in Ramadan ends without a qada question', async ({ page, context }) => {
     await openCycle(page, { active: ACTIVE('2027-02-18') }, { at: AT.ramadan });
     await context.setOffline(true);
     await press(page, 'My period has ended');
     await endViaDialog(page);
     await press(page, 'Alhamdulillah');
-    await expectBaseline(page, 'cycle.qada-prompt');
-    await press(page, 'Add to qaḍā');
-    await expectBaseline(page, 'cycle.qada-added');
-    expectText(await outbox(page), 'cycle.qada-added.outbox');
-  });
-
-  test('the qada prompt can be dismissed with Not now', async ({ page, context }) => {
-    await openCycle(page, { active: ACTIVE('2027-02-18') }, { at: AT.ramadan });
-    await context.setOffline(true);
-    await press(page, 'My period has ended');
-    await endViaDialog(page);
-    await press(page, 'Alhamdulillah');
-    await press(page, 'Not now');
-    await expectBaseline(page, 'cycle.qada-dismissed');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    expectText(await outbox(page), 'cycle.end-in-ramadan.outbox');
   });
 
   test('a period ended two days ago can be reopened', async ({ page, context }) => {

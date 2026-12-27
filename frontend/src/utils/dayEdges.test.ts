@@ -2,7 +2,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, createElement, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
-import rayhanahPage from '../components/cycle/useRayhanahPage.ts?raw';
 import homeData from '../components/home/useHomeData.ts?raw';
 import ramadanPage from '../components/ramadan/useRamadanPage.ts?raw';
 import tracker from '../components/salat/useSalatTrackerState.ts?raw';
@@ -187,12 +186,5 @@ describe('a screen left open follows the day (M16)', () => {
     expect(adhkar).toContain('useDayKeyed<AdhkarCounts>(getTrackingDay');
     expect(tracker).toContain('visibilitychange');
     expect(ramadanPage).not.toMatch(/return null;\s*\}\s*\}, \[\]\);/);
-  });
-});
-
-describe('Rayhanah ended yesterday (M6)', () => {
-  it('asks for the fasts up to that day only', () => {
-    expect(rayhanahPage).toContain('ramadanDaysIn(startedOn, date)');
-    expect(rayhanahPage).not.toContain('ramadanDaysIn(startedOn, today)');
   });
 });

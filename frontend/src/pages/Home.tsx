@@ -36,6 +36,8 @@ export default function Home() {
     sadaqahVirtueDay,
     prayerWidgetData,
     cycleActive,
+    cycleQuestion,
+    fastExcused,
     salatExcused,
     discreetMode,
     isFridayToday,
@@ -58,6 +60,7 @@ export default function Home() {
           upcomingCycleDays={upcomingCycleDays}
           discreetMode={discreetMode}
           cycleActive={cycleActive}
+          cycleQuestion={cycleQuestion}
         />
 
         <HomePrayerHero home={home} />
@@ -112,7 +115,7 @@ export default function Home() {
           ) : s === 'zikr' ? (
             <ZikrQuickCard key={s} today={effectiveToday} goal={analyticsGoal} />
           ) : (
-            <FastingQuickCard key={s} excused={!!cycleActive} />
+            <FastingQuickCard key={s} excused={fastExcused} />
           )
         )}
 
