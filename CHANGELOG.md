@@ -25,6 +25,12 @@ Findings A1, A4, A5, A6 and B5 of the Rayhanah review, before Ramadan 1448. Each
 
 - The API only adds fields. Older clients keep working: they show the entered number alone, and keep the rest card on days she has opened again. The phone app follows in its own repository.
 
+## v5.236.2 - The fast of Shaʿbān says what its hadith says - 2026-12-28
+
+### Fixed
+
+- **Fasting page, Shaʿbān**: "Especially the first half" is not in the hadith it cites (Bukhārī 1969: the Prophet ﷺ fasted more in Shaʿbān than in any month besides Ramadan). It now says "During the month of Shaʿbān", in English and Bangla.
+
 ## v5.236.1 - Deleting cycle data, and what friends can see - 2026-12-28
 
 ### Changed

@@ -55,6 +55,24 @@ export const RELEASES: Release[] = [
     },
   },
   {
+    version: '5.236.2',
+    date: '2026-12-28',
+    text: {
+      en: {
+        title: 'The fast of Shaʿbān',
+        fixed: [
+          'On the fasting page, the Shaʿbān fast said "Especially the first half". The hadith it cites does not say that, so it now names the whole month.',
+        ],
+      },
+      bn: {
+        title: 'শাবানের রোজা',
+        fixed: [
+          'রোজার পাতায় শাবানের রোজার পাশে লেখা ছিল "বিশেষত শাবানের প্রথমার্ধ"। যে হাদীসের সূত্র দেওয়া আছে, তাতে এ কথা নেই। তাই এখন পুরো শাবান মাসের কথাই লেখা আছে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.236.1',
     date: '2026-12-28',
     text: {
