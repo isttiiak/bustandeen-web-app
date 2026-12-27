@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router';
 import { Cog6ToothIcon } from '@heroicons/react/24/outline';
 import AnimatedBackground from '../components/AnimatedBackground.js';
 import TabNav from '../components/TabNav.js';
+import LoadFailed from '../components/LoadFailed.js';
+import { loadFailed } from '../utils/loadFailed.js';
 import ConfirmDialog from '../components/ConfirmDialog.js';
 import CycleEditModal from '../components/CycleEditModal.js';
 import RayhanahSettingsDrawer from '../components/RayhanahSettingsDrawer.js';
@@ -34,6 +36,7 @@ export default function CycleAnalytics() {
     user,
     isFemale,
     today,
+    summaryQuery,
     summary,
     isLoading,
     fastingSummary,
@@ -108,7 +111,9 @@ export default function CycleAnalytics() {
         </div>
       </div>
       <div className="max-w-2xl mx-auto px-4 pt-4 pb-16 space-y-5">
-        {isLoading ? (
+        {loadFailed(summaryQuery) ? (
+          <LoadFailed message={t('rayhanah.loadError')} queries={[summaryQuery]} />
+        ) : isLoading ? (
           <div className={`${CARD} p-10 grid place-items-center`}>
             <span className="loading loading-spinner loading-lg text-brand-pink" />
           </div>

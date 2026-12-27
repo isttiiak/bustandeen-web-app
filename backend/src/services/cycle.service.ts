@@ -692,6 +692,25 @@ export async function setPartnerSync(
 }
 
 /**
+ * Ends cycle-status sharing between two people, whichever of them turned it on.
+ * Sharing belongs to one friendship: without this, the choice outlived it and
+ * started again by itself when the two connected later. Called when a
+ * friendship ends (unfriend, block) and when a new one begins, which also
+ * covers choices left over from before this existed.
+ */
+export async function endPartnerShareBetween(a: string, b: string): Promise<void> {
+  await CycleProfile.updateMany(
+    {
+      $or: [
+        { userId: a, partnerUid: b },
+        { userId: b, partnerUid: a },
+      ],
+    },
+    { $set: { partnerSyncEnabled: false, partnerUid: null } }
+  );
+}
+
+/**
  * Which of `uids` are currently sharing their cycle status with `viewerUid`?
  * One query for the whole leaderboard, mirroring getExcusedSet's shape —
  * called from social.service.ts right alongside it.

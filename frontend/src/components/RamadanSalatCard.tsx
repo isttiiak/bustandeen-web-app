@@ -10,6 +10,7 @@ import {
   type PrayerStatus,
   type NaflType,
 } from '../hooks/useSalatLog.js';
+import { UNKNOWN, useUnanswered } from '../hooks/useUnanswered.js';
 import { useNaflDay, useUpdateNaflDay } from '../hooks/useNafl.js';
 import { translateSalatName, getTrackingDay } from '@bustandeen/core';
 import { useZikrStore } from '../store/useZikrStore.js';
@@ -95,7 +96,9 @@ export default function RamadanSalatCard({
   canSave?: () => boolean;
 }) {
   const { t, i18n } = useTranslation();
-  const { data: log } = useSalatLog(date);
+  const salatQuery = useSalatLog(date);
+  const { data: log } = salatQuery;
+  const unanswered = useUnanswered()(salatQuery);
   const discreet = useDiscreet();
   const updatePrayer = useUpdatePrayer();
   const updateNafl = useUpdateNaflDay();
@@ -230,7 +233,9 @@ export default function RamadanSalatCard({
           <MosqueIcon className="w-5 h-5 text-brand-emerald" aria-hidden="true" />
           {t('ramadanSalat.todaysSalat')}
         </h2>
-        <span className="text-white/80 text-sm font-bold tabular-nums">{doneCount}/5</span>
+        <span className="text-white/80 text-sm font-bold tabular-nums">
+          {unanswered ? UNKNOWN : doneCount}/5
+        </span>
       </div>
 
       {excused && !discreet ? (

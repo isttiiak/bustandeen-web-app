@@ -20,6 +20,7 @@ export default function Friends() {
   const { t } = useTranslation();
   const isDemoMode = useAuthStore((s) => s.isDemoMode);
   const {
+    summary,
     data,
     isLoading,
     isError,
@@ -110,6 +111,7 @@ export default function Friends() {
 
           <FriendsCircleSection
             isLoading={isLoading}
+            summary={summary}
             friendsCount={friendsCount}
             isDemoMode={isDemoMode}
             circle={circle}

@@ -5,6 +5,7 @@ import SalatTahajjudCard from '../components/salat/SalatTahajjudCard.js';
 import RamadanSalatCard from '../components/RamadanSalatCard.js';
 import DaifExplainer from '../components/DaifExplainer.js';
 import TabNav from '../components/TabNav.js';
+import LoadFailed from '../components/LoadFailed.js';
 import RamadanCountdown from '../components/ramadan/RamadanCountdown.js';
 import RamadanDayArch from '../components/ramadan/RamadanDayArch.js';
 import RamadanLastTen from '../components/ramadan/RamadanLastTen.js';
@@ -84,6 +85,10 @@ export default function RamadanTracker() {
       <h1 className="sr-only">{t('ramadan.title', 'Ramadan Tracker')}</h1>
       <div className="max-w-2xl mx-auto px-4 pt-3">{tabs}</div>
       <div className="max-w-2xl mx-auto px-4 pt-4 pb-16 space-y-5">
+        {page.monthFailed && (
+          <LoadFailed message={t('fasting.loadFailed')} queries={page.monthQueries} />
+        )}
+
         {/* The screen's one arch: today */}
         <RamadanDayArch page={page} />
 
@@ -111,7 +116,7 @@ export default function RamadanTracker() {
         {inLastTen && <RamadanLastTen nightNo={nightNo} tonightOdd={tonightOdd} />}
 
         {/* 30-day grid */}
-        <RamadanMonthGrid page={page} />
+        {!page.monthFailed && <RamadanMonthGrid page={page} />}
 
         <RamadanSheetCard window={window_} />
 

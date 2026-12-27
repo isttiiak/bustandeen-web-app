@@ -159,6 +159,8 @@ export function useUnfriend() {
     },
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ['social'] });
+      // The server also ends cycle sharing with this friend.
+      void qc.invalidateQueries({ queryKey: ['cycle'] });
     },
     onError: () =>
       toast.error(
@@ -272,7 +274,11 @@ export function useBlockUser() {
       await api.post(`/api/social/block/${targetUid}`);
       return targetUid;
     },
-    onSuccess: () => void qc.invalidateQueries({ queryKey: ['social'] }),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ['social'] });
+      // The server also ends cycle sharing with them.
+      void qc.invalidateQueries({ queryKey: ['cycle'] });
+    },
     onError: () =>
       toast.error(
         i18n.t('friends.toast.blockFail', 'Could not block this user. Please try again.'),

@@ -20,7 +20,8 @@ export function useCycleAnalyticsPage() {
   const isFemale = useIsFemale();
   const today = salatToday();
 
-  const { data: summary, isLoading } = useCycleSummary();
+  const summaryQuery = useCycleSummary();
+  const { data: summary, isLoading } = summaryQuery;
   const { data: fastingSummary } = useFastingSummary();
   const { data: bodyStats } = useBodyStats();
   const hideBmi = useUiStore((s) => s.hideBmi);
@@ -43,6 +44,7 @@ export function useCycleAnalyticsPage() {
     user,
     isFemale,
     today,
+    summaryQuery,
     summary,
     isLoading,
     fastingSummary,

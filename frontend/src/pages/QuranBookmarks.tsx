@@ -10,6 +10,8 @@ import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import AnimatedBackground from '../components/AnimatedBackground.js';
 import QuranTabNav from '../components/QuranTabNav.js';
 import ConfirmDialog from '../components/ConfirmDialog.js';
+import LoadFailed from '../components/LoadFailed.js';
+import { loadFailed } from '../utils/loadFailed.js';
 import {
   useQuranSummary,
   useToggleBookmark,
@@ -39,7 +41,8 @@ import { ShareIcon } from '@heroicons/react/24/outline';
 export default function QuranBookmarks() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const { data: summary, isLoading } = useQuranSummary();
+  const summaryQuery = useQuranSummary();
+  const { data: summary, isLoading } = summaryQuery;
   const { data: notes } = useQuranNotes();
   const toggleBookmark = useToggleBookmark();
   const toggleDua = useToggleDuaBookmark();
@@ -142,6 +145,8 @@ export default function QuranBookmarks() {
 
         {tab === 'notes' ? (
           <SavedNotes surahs={surahs} />
+        ) : loadFailed(summaryQuery) ? (
+          <LoadFailed message={t('quranBookmarks.loadFailed')} queries={[summaryQuery]} />
         ) : tab === 'duas' ? (
           isLoading ? (
             <div className="grid place-items-center py-12">

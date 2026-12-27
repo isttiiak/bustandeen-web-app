@@ -20,6 +20,8 @@ import {
   Star8Icon,
 } from '../components/icons/IslamicIcons.js';
 import TabNav from '../components/TabNav.js';
+import LoadFailed from '../components/LoadFailed.js';
+import { loadFailed } from '../utils/loadFailed.js';
 import DaifExplainer from '../components/DaifExplainer.js';
 import { useAuthStore } from '../store/useAuthStore.js';
 import { useFastingHistory, useTarawihNights } from '../hooks/useFasting.js';
@@ -96,9 +98,14 @@ export default function RamadanAnalytics() {
   const moon = useHijriInputsVersion();
   // eslint-disable-next-line react-hooks/exhaustive-deps -- recalculated when the date or the moon records change: getRamadanWindow reads both itself
   const window_ = useMemo(() => getRamadanWindow(), [today, moon]);
-  const { data: history } = useFastingHistory(400, true);
-  const { data: tarawihNights } = useTarawihNights();
-  const { data: cycleSummary } = useCycleSummary();
+  const historyQuery = useFastingHistory(400, true);
+  const { data: history } = historyQuery;
+  const tarawihQuery = useTarawihNights();
+  const { data: tarawihNights } = tarawihQuery;
+  const cycleQuery = useCycleSummary();
+  const { data: cycleSummary } = cycleQuery;
+  // All three make the numbers: without the third, excused days would read as "not logged".
+  const queries = [historyQuery, tarawihQuery, cycleQuery];
   const discreet = useDiscreet();
 
   const model = useMemo(() => {
@@ -237,6 +244,12 @@ export default function RamadanAnalytics() {
               {t('ramadanAnalytics.goToTracker')}
             </Link>
           </section>
+        ) : queries.some(loadFailed) ? (
+          <LoadFailed message={t('fasting.loadFailed')} queries={queries} />
+        ) : queries.some((q) => q.isLoading) ? (
+          <div className="min-h-[40vh] grid place-items-center">
+            <span className="loading loading-spinner loading-lg text-brand-emerald" />
+          </div>
         ) : (
           <>
             {/* The screen's one arch: how the month went */}

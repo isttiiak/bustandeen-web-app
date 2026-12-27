@@ -16,7 +16,7 @@ import QuranLog from '../models/QuranLog.js';
 import QuranProfile from '../models/QuranProfile.js';
 import { getStreakStatus } from './streak.service.js';
 import { getNoorSummary, getAllTimeNoor, type NoorMask } from './noor.service.js';
-import { getExcusedSet, getPartnerShareSet } from './cycle.service.js';
+import { endPartnerShareBetween, getExcusedSet, getPartnerShareSet } from './cycle.service.js';
 import { DEFAULT_TIMEZONE_OFFSET, getTodayString } from '../utils/timezone-flexible.js';
 import { getNudgeStatuses, removeNudgesBetween } from './nudgeStore.service.js';
 
@@ -227,6 +227,8 @@ export async function acceptRequest(userId: string, requesterUid: string): Promi
         }
       );
       if (mineRes.modifiedCount !== 1) throw new FriendLimitError();
+      // A new friendship starts with cycle sharing off, for both.
+      await endPartnerShareBetween(userId, requesterUid);
       const theirs = await SocialProfile.findOne({ userId: requesterUid }).select('_id');
       if (!theirs) return; // the requester's profile is gone: only my side changes, as before
       const theirRes = await SocialProfile.updateOne(
@@ -294,6 +296,7 @@ export async function blockUser(userId: string, targetUid: string): Promise<{ ok
       }
     );
     await removeNudgesBetween(userId, targetUid);
+    await endPartnerShareBetween(userId, targetUid);
     return { ok: true };
   });
 }
@@ -367,6 +370,7 @@ export async function unfriend(userId: string, friendUid: string): Promise<{ ok:
       { $pull: { friends: userId }, $unset: { [`friendSince.${userId}`]: '' } }
     ),
     removeNudgesBetween(userId, friendUid),
+    endPartnerShareBetween(userId, friendUid),
   ]);
   return { ok: true };
 }

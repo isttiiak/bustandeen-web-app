@@ -2,6 +2,15 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.234.4 - Cycle sharing ends with the friendship, and no untrue zeros - 2026-12-27
+
+### Fixed
+
+- **Cycle sharing outlived the friendship.** Removing or blocking a friend left "Share cycle status" pointing at them, so it started again by itself when the two connected later. It now ends with the friendship, whichever of the two ends it, and every new friendship starts with it off, which also covers choices left over from before (`endPartnerShareBetween` in `cycle.service.ts`). Same routes and answers, so the native app gets it too.
+- **A page that could not load said something untrue**: "No friends yet", 0 fasts, "Begin a khatam". More common since v5.234.3 keeps less in the browser. Friends (the circle, the friends list, requests, nudges, blocked people), Quran, Khatam, saved āyāt and duʿās, Fasting, Ramadan, their statistics, the cycle statistics and the Journey cards now say what could not be loaded, with "Try again", and show "–" for a number that is not known (`utils/loadFailed.ts`, `components/LoadFailed.tsx`). A request that waits for a connection counts as not loaded: React Query pauses it and reports no error.
+- **"Manage" on the Fasting page** filled in 0 owed fasts when the summary had not loaded, and saving that replaced the real number. It opens once the number is known.
+- **The bookmark on a duʿā** on the Quran page switches it over, so a saved one that was not known to be saved was removed by a tap. It is off until that is known.
+
 ## v5.234.3 - A smaller, safer copy in the browser - 2026-12-27
 
 ### Fixed

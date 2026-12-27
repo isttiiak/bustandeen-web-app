@@ -8,6 +8,8 @@ import AnimatedBackground from '../components/AnimatedBackground.js';
 import SinceChip from '../components/SinceChip.js';
 import TabNav from '../components/TabNav.js';
 import ConfirmDialog from '../components/ConfirmDialog.js';
+import LoadFailed from '../components/LoadFailed.js';
+import { loadFailed } from '../utils/loadFailed.js';
 import { CheckIcon, TrashIcon, XCircleIcon } from '@heroicons/react/24/outline';
 import { CARD, SECTION_TITLE } from '../components/bustanStyles.js';
 import { STATUS_ICON, fastIcon } from '../components/fasting/fastingIcons.js';
@@ -55,9 +57,11 @@ function monthLabel(ym: string): string {
 
 export default function FastingAnalytics() {
   const { t } = useTranslation();
-  const { data: summary } = useFastingSummary();
+  const summaryQuery = useFastingSummary();
+  const { data: summary } = summaryQuery;
   const [view, setView] = useState<AnalyticsView>('stats');
-  const { data: logs, isLoading } = useFastingHistory(365, true);
+  const historyQuery = useFastingHistory(365, true);
+  const { data: logs } = historyQuery;
   const { data: correlation } = useWorshipCorrelation(90);
   const upsert = useUpsertFastingLog();
   const clearLog = useClearFastingLog();
@@ -147,7 +151,12 @@ export default function FastingAnalytics() {
             <AreaJourney area="fasting" />
           ) : (
             <>
-              {isLoading ? (
+              {loadFailed(summaryQuery) || loadFailed(historyQuery) ? (
+                <LoadFailed
+                  message={t('fasting.loadFailed')}
+                  queries={[summaryQuery, historyQuery]}
+                />
+              ) : summaryQuery.isLoading || historyQuery.isLoading ? (
                 <div className="min-h-[40vh] grid place-items-center">
                   <span className="loading loading-spinner loading-lg text-brand-emerald" />
                 </div>

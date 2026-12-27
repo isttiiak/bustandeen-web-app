@@ -8,6 +8,8 @@ import { useSalatDebt, useSalatJourney } from '../../hooks/useSalatLog.js';
 import { useAnalytics } from '../../hooks/useAnalytics.js';
 import { useQuranSummary } from '../../hooks/useQuran.js';
 import { useFastingSummary } from '../../hooks/useFasting.js';
+import LoadFailed from '../LoadFailed.js';
+import { loadFailed, UNKNOWN, type LoadQuery } from '../../utils/loadFailed.js';
 import type { StatsArea } from '../../hooks/useStatsResets.js';
 import { formatDayLabel, formatLocaleNumber } from '../../utils/localeDate.js';
 
@@ -25,6 +27,8 @@ function Shell({
   bigLabel,
   stats,
   link,
+  queries,
+  failText,
 }: {
   area: StatsArea;
   Icon: (p: { className?: string }) => ReactNode;
@@ -34,8 +38,17 @@ function Shell({
   stats: { label: string; value: string; tone?: string }[];
   /** Where the full analytics live (left out on that page's own tab). */
   link?: string;
+  /** What the numbers come from, and what to say when it could not be loaded. */
+  queries: readonly (LoadQuery & { isLoading: boolean })[];
+  failText: string;
 }) {
   const { t } = useTranslation();
+  if (queries.some(loadFailed)) {
+    // Four of these can stand in a row, so each names its area.
+    const message = `${t(`freshStart.area.${area}`)}: ${failText}`;
+    return <LoadFailed message={message} queries={queries} />;
+  }
+  const loading = queries.some((q) => q.isLoading);
   const body = (
     <div className="rounded-card border border-brand-emerald/30 bg-brand-emerald/10 shadow-elev-2 p-4 space-y-3">
       <div className="flex items-start justify-between gap-3">
@@ -46,21 +59,26 @@ function Shell({
               {t(`freshStart.area.${area}`)}
             </p>
             <p className="text-white/70 text-xs">
-              {since
-                ? t('freshStart.since', { date: formatDayLabel(since) })
-                : t('freshStart.never')}
+              {loading
+                ? t('common.loading')
+                : since
+                  ? t('freshStart.since', { date: formatDayLabel(since) })
+                  : t('freshStart.never')}
             </p>
           </div>
         </div>
         <div className="text-right shrink-0">
-          <p className="text-2xl font-black text-brand-emerald tabular-nums leading-none">{big}</p>
+          <p className="text-2xl font-black text-brand-emerald tabular-nums leading-none">
+            {loading ? UNKNOWN : big}
+          </p>
           <p className="text-white/70 text-[10px] mt-1">{bigLabel}</p>
         </div>
       </div>
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
         {stats.map((s) => (
           <span key={s.label} className={`font-bold tabular-nums ${s.tone ?? 'text-white'}`}>
-            {s.value} <span className="font-normal text-white/70">{s.label}</span>
+            {loading ? UNKNOWN : s.value}{' '}
+            <span className="font-normal text-white/70">{s.label}</span>
           </span>
         ))}
       </div>
@@ -85,12 +103,16 @@ function Shell({
 
 function SalatOverview({ link }: { link?: string }) {
   const { t } = useTranslation();
-  const { data: phases } = useSalatJourney();
-  const { data: debt } = useSalatDebt();
+  const journey = useSalatJourney();
+  const { data: phases } = journey;
+  const debtQuery = useSalatDebt();
+  const { data: debt } = debtQuery;
   const now = phases?.find((p) => p.to === null) ?? phases?.[0];
   return (
     <Shell
       area="salat"
+      queries={[journey, debtQuery]}
+      failText={t('salatAnalytics.loadError')}
       Icon={MosqueIcon}
       since={now && now.index > 0 ? now.from : null}
       big={`${n(now?.completionRate)}%`}
@@ -112,10 +134,13 @@ function SalatOverview({ link }: { link?: string }) {
 
 function ZikrOverview({ link }: { link?: string }) {
   const { t } = useTranslation();
-  const { data } = useAnalytics(7);
+  const query = useAnalytics(7);
+  const { data } = query;
   return (
     <Shell
       area="zikr"
+      queries={[query]}
+      failText={t('zikrAnalytics.couldNotLoad')}
       Icon={TasbihIcon}
       since={data?.allTime.since}
       big={n(data?.allTime.totalCount)}
@@ -132,10 +157,13 @@ function ZikrOverview({ link }: { link?: string }) {
 
 function QuranOverview({ link }: { link?: string }) {
   const { t } = useTranslation();
-  const { data } = useQuranSummary();
+  const query = useQuranSummary();
+  const { data } = query;
   return (
     <Shell
       area="quran"
+      queries={[query]}
+      failText={t('quranHabit.loadFailed')}
       Icon={BookOpenIcon}
       since={data?.since}
       big={n(data?.stats.allTimeUnits)}
@@ -152,10 +180,13 @@ function QuranOverview({ link }: { link?: string }) {
 
 function FastingOverview({ link }: { link?: string }) {
   const { t } = useTranslation();
-  const { data } = useFastingSummary();
+  const query = useFastingSummary();
+  const { data } = query;
   return (
     <Shell
       area="fasting"
+      queries={[query]}
+      failText={t('fasting.loadFailed')}
       Icon={CrescentIcon}
       since={data?.stats.since}
       big={n(data?.stats.total)}

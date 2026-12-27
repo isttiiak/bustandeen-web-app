@@ -13,6 +13,8 @@ import {
   useUnfriend,
 } from '../../hooks/useSocial.js';
 import { formatLocaleDate, formatLocaleNumber } from '../../utils/localeDate.js';
+import LoadFailed from '../LoadFailed.js';
+import { loadFailed } from '../../utils/loadFailed.js';
 import { Avatar, BTN_QUIET, ROW, Sheet, SheetHeader, Spinner } from './friendsParts.js';
 
 const BTN_DANGER =
@@ -31,11 +33,13 @@ function formatConnectedSince(iso: string | null, translate: TFunction): string 
 /** Manage-friends modal: full list, connected-since date, two-step confirm delete. */
 export function ManageFriendsModal({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation();
-  const { data: friends, isLoading } = useFriendsList(true);
+  const list = useFriendsList(true);
+  const { data: friends, isLoading } = list;
   const unfriend = useUnfriend();
   const blockUser = useBlockUser();
   const unblockUser = useUnblockUser();
-  const { data: blocked, isLoading: blockedLoading } = useBlockedList(true);
+  const blockedList = useBlockedList(true);
+  const { data: blocked, isLoading: blockedLoading } = blockedList;
   // Two-step confirm: null, then "confirm-1" (Remove?), then "confirm-2" (Are you sure?), then delete
   const [confirmStep, setConfirmStep] = useState<{ uid: string; step: 1 | 2 } | null>(null);
   // Block only needs one confirm step: it's already the more protective action
@@ -105,7 +109,11 @@ export function ManageFriendsModal({ onClose }: { onClose: () => void }) {
         Icon={UsersIcon}
         title={t('friends.yourFriends')}
         subtitle={
-          friends ? t('friends.connectedCount', { count: friends.length }) : t('common.loading')
+          friends
+            ? t('friends.connectedCount', { count: friends.length })
+            : isLoading
+              ? t('common.loading')
+              : ''
         }
         onClose={onClose}
       />
@@ -114,6 +122,8 @@ export function ManageFriendsModal({ onClose }: { onClose: () => void }) {
         <div className="grid place-items-center py-8">
           <Spinner />
         </div>
+      ) : loadFailed(list) ? (
+        <LoadFailed plain message={t('friends.loadFailed')} queries={[list]} />
       ) : !friends || friends.length === 0 ? (
         <div className="text-center py-6 space-y-2">
           <LeafIcon className="w-8 h-8 mx-auto text-brand-emerald" />
@@ -235,6 +245,12 @@ export function ManageFriendsModal({ onClose }: { onClose: () => void }) {
                   <div className="grid place-items-center py-3">
                     <Spinner className="loading-sm" />
                   </div>
+                ) : loadFailed(blockedList) ? (
+                  <LoadFailed
+                    plain
+                    message={t('friends.blockedLoadFailed')}
+                    queries={[blockedList]}
+                  />
                 ) : !blocked || blocked.length === 0 ? (
                   <p className="text-white/70 text-xs py-2 text-center">
                     {t('friends.noBlockedUsers', "You haven't blocked anyone.")}

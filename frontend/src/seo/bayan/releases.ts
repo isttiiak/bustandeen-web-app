@@ -21,6 +21,28 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.234.4',
+    date: '2026-12-27',
+    text: {
+      en: {
+        title: 'Clearer when there is no connection',
+        fixed: [
+          'If you share your cycle status with a friend, sharing now ends when either of you removes or blocks the other. If you connect again later, it stays off until you turn it on.',
+          'When your friends, Quran, fasting or Ramadan records cannot be loaded, the page now says so and offers "Try again". Before, it could show 0 or "No friends yet", which was not true.',
+          'The number of fasts you owe can be changed only after it has loaded, so it is no longer replaced by 0 by mistake.',
+        ],
+      },
+      bn: {
+        title: 'সংযোগ না থাকলে এখন স্পষ্ট বার্তা',
+        fixed: [
+          'আপনি কোনো বন্ধুর সাথে চক্রের অবস্থা শেয়ার করলে, দুজনের যে কেউ অন্যজনকে সরালে বা ব্লক করলে এখন শেয়ার করা বন্ধ হয়ে যায়। পরে আবার বন্ধু হলেও আপনি নিজে চালু না করা পর্যন্ত এটি বন্ধ থাকবে।',
+          'আপনার বন্ধু, কুরআন, রোযা বা রমযানের হিসাব লোড করা না গেলে পাতাটি এখন তা জানায় এবং "আবার চেষ্টা করুন" বোতাম দেখায়। আগে সেখানে ০ বা "এখনো কোনো বন্ধু নেই" দেখা যেতে পারত, যা সত্য ছিল না।',
+          'আপনার কাযা রোযার সংখ্যা এখন লোড হওয়ার পরেই বদলানো যায়, তাই ভুল করে সেটি ০ হয়ে যাবে না।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.234.3',
     date: '2026-12-27',
     text: {
