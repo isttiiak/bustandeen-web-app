@@ -2699,6 +2699,8 @@
     "yesterday": "Yesterday"
   },
   "salatAnalytics": {
+    "countsFromStart": "Analytics count only from when you started tracking or last reset.",
+    "completionFormulaPlain": "Completion rate = (on-time + kaza) ÷ total possible prayers =",
     "bestRun": "Best Run",
     "calendarTip": "{{date}}: {{completed}}/5 prayers",
     "calendarTipExcused": "{{date}}: excused",
@@ -2943,6 +2945,8 @@
     "add": "Add your place"
   },
   "salatTracker": {
+    "dayNeedsConnection": "Connect to the internet to see this day.",
+    "nothingToChange": "Nothing to change for this prayer.",
     "excusedPrayer": "Excused",
     "excusedDay": "An excused day: nothing is owed and nothing to make up.",
     "excusedPrayerNote": "Excused: not owed because of your Rayhanah days. Nothing to log.",

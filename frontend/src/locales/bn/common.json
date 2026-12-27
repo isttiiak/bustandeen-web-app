@@ -2649,6 +2649,8 @@
     "yesterday": "গতকাল"
   },
   "salatAnalytics": {
+    "countsFromStart": "আপনি যেদিন শুরু করেছেন বা শেষবার নতুন করে শুরু করেছেন, হিসাব সেদিন থেকে।",
+    "completionFormulaPlain": "আদায়ের হার = (সময়মতো + কাযা) ÷ মোট নামায =",
     "bestRun": "একটানা সবচেয়ে বেশি",
     "calendarTip": "{{date}}: {{completed}}/৫ নামায",
     "calendarTipExcused": "{{date}}: অব্যাহতি",
@@ -2893,6 +2895,8 @@
     "add": "আপনার অবস্থান যোগ করুন"
   },
   "salatTracker": {
+    "dayNeedsConnection": "এই দিনটি দেখতে ইন্টারনেট সংযোগ লাগবে।",
+    "nothingToChange": "এই নামাযে বদলানোর কিছু নেই।",
     "excusedPrayer": "ছাড়",
     "excusedDay": "ছাড়ের দিন: কোনো নামায বাকি নেই, কাযাও করতে হবে না।",
     "excusedPrayerNote": "ছাড়: রায়হানাহর দিনের কারণে এই নামায আপনার উপর নেই। কিছু লিখতে হবে না।",

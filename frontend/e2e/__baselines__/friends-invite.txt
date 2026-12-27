@@ -313,7 +313,7 @@
      "Quran 2:148"
    <div class="flex gap-2">
     <code class="flex-1 min-w-0 truncate px-3 py-2.5 rounded-control bg-shade/20 border border-brand-border text-brand-emerald text-xs">
-     "http://localhost:4181/connect/demo-invite-f"
+     "<origin>/connect/demo-invite-f"
     <button class="btn-solid inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-on-color bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 transition disabled:opacity-50 disabled:cursor-not-allowed shrink-0" type="button">
      <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
       <path d="<562:34eceb69>" stroke-linecap="round" stroke-linejoin="round">

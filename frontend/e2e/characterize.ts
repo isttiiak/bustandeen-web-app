@@ -170,9 +170,15 @@ async function settledDump(page: Page): Promise<string> {
   throw new Error('The page never settled (something keeps re-rendering).');
 }
 
-/** Replaces the app version, in Latin and Bangla digits, so a bump moves nothing. */
+/** Replaces the app version, in Latin and Bangla digits, so a bump moves nothing, and the
+ *  address of the test server, whose port differs between two runs side by side (E2E_PORT). */
 function withoutVersion(s: string): string {
-  return s.split(VERSION).join('<version>').split(toBn(VERSION)).join('<version>');
+  return s
+    .split(VERSION)
+    .join('<version>')
+    .split(toBn(VERSION))
+    .join('<version>')
+    .replace(/http:\/\/localhost:\d+/g, '<origin>');
 }
 
 /** The baseline name is the file in e2e/__baselines__. */

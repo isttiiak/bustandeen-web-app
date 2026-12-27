@@ -39,7 +39,9 @@ import { useSalatTrackerState } from '../components/salat/useSalatTrackerState.j
 import { useSalatNaflDebt } from '../components/salat/useSalatNaflDebt.js';
 import { useSalatDhikrCredit } from '../components/salat/useSalatDhikrCredit.js';
 import { useSalatPrayerHandlers } from '../components/salat/useSalatPrayerHandlers.js';
-import { excusedShownAs, useDiscreet } from '../hooks/useDiscreet.js';
+import { DiscreetDoneRow } from '../components/salat/DiscreetPrayerRow.js';
+import PastDayWaits from '../components/salat/PastDayWaits.js';
+import { excusedShownAs, useDiscreet, useDiscreetRows } from '../hooks/useDiscreet.js';
 
 // ─── component ───────────────────────────────────────────────────────────────
 
@@ -73,6 +75,7 @@ export default function SalatTracker() {
     isOverdueToday,
     log,
     isLoading,
+    dayWaits,
     weekDays,
     calendarDataMap,
     tarawihTonight,
@@ -118,11 +121,13 @@ export default function SalatTracker() {
   // What Rayhanah excuses on this date, long after the episode ended too. The running one
   // shows the rest card; a day that excuses only some prayers keeps the others open to log.
   const discreet = useDiscreet();
+  const discreetRows = useDiscreetRows();
   const excusedOn = useExcusedOn(selectedDate);
   const endDayExcused = excusedOn.prayers;
   const restDay =
     !discreet && excusedOn.whole && !!cycleActive && selectedDate >= cycleActive.startDate;
   const excusedDates = useExcusedDates();
+  const waits = dayWaits.length > 0;
 
   return (
     // Bustan Arch (audit T3.2): one arch hero (day + leaf marks), flat cards
@@ -213,7 +218,7 @@ export default function SalatTracker() {
                 }}
                 marks={marks}
                 completedCount={doneCount}
-                excused={restDay}
+                excused={restDay || waits}
               />
             );
           })()}
@@ -246,6 +251,7 @@ export default function SalatTracker() {
           <SalatWeekStrip
             calendarOpen={calendarOpen}
             excusedDates={excusedDates.whole}
+            known={excusedDates.known}
             selectedDate={selectedDate}
             setCalMonth={setCalMonth}
             setCalendarOpen={setCalendarOpen}
@@ -259,6 +265,7 @@ export default function SalatTracker() {
             calMonth={calMonth}
             calendarDataMap={calendarDataMap}
             excusedDates={excusedDates.whole}
+            known={excusedDates.known}
             calendarOpen={calendarOpen}
             selectedDate={selectedDate}
             setCalMonth={setCalMonth}
@@ -273,7 +280,9 @@ export default function SalatTracker() {
           ) : (
             <>
               {/* Prayer cards */}
-              {isLoading ? (
+              {waits ? (
+                <PastDayWaits queries={dayWaits} />
+              ) : isLoading ? (
                 <div className="flex justify-center py-12">
                   <span className="loading loading-spinner loading-lg text-brand-emerald" />
                 </div>
@@ -282,9 +291,15 @@ export default function SalatTracker() {
                   {trackablePrayers.map((prayer, i) => {
                     const prayerId = prayer.id as PrayerId;
                     // Not owed: excused by a Rayhanah episode
-                    if (endDayExcused.includes(prayerId))
+                    const hers = endDayExcused.includes(prayerId);
+                    // Discreet mode: before its time it is an ordinary card, "not yet", with nothing saved
+                    const hersLater =
+                      hers &&
+                      discreet &&
+                      excusedShownAs(prayerId, selectedDate, true) === 'pending';
+                    if (hers && !hersLater)
                       return <ExcusedPrayerRow key={prayer.id} {...prayer} date={selectedDate} />;
-                    const entry = log?.prayers[prayerId];
+                    const entry = hersLater ? undefined : log?.prayers[prayerId];
                     // Normalise legacy DB values (old model used 'prayed'/'mosque') to new schema
                     const rawStatus = (entry?.status ?? 'pending') as string;
                     const status: PrayerStatus =
@@ -299,7 +314,8 @@ export default function SalatTracker() {
                     const style = STATUS_STYLE[displayStatus] ?? STATUS_STYLE['pending'];
                     const isCurrent =
                       isToday && isCurrentPrayer(prayerId, todayPrayerTimes?.current);
-                    const isFuture = isToday && isFuturePrayer(prayerId, todayPrayerTimes?.times);
+                    const isFuture =
+                      hersLater || (isToday && isFuturePrayer(prayerId, todayPrayerTimes?.times));
                     // Musafir: is this row a shortened (qaṣr) prayer? A logged
                     // flag wins; otherwise a travel day implies it for Ẓuhr/ʿAṣr/ʿIshāʾ.
                     const rowTravel = travelPrayer(prayerId);
@@ -316,12 +332,23 @@ export default function SalatTracker() {
                     const jamWith = jamPartner(prayerId);
                     // Window auto-closed today (adhan-derived) but never logged —
                     // nudge without forcing it into 'missed' the way a past day does.
-                    const markAt = status === 'pending' ? willMarkAt(prayerId) : null;
+                    // Never in discreet mode: an excused prayer has no such line.
+                    const markAt =
+                      status === 'pending' && !discreetRows ? willMarkAt(prayerId) : null;
                     const isOverdue =
                       status === 'pending' &&
                       isOverdueToday(prayerId) &&
                       (!markAt || prayerId === 'isha');
                     const isExpanded = expandedPrayer === prayerId;
+                    // Every Done prayer is the short row an excused one is; one just marked stays open
+                    if (discreetRows && status === 'completed' && !isExpanded)
+                      return (
+                        <DiscreetDoneRow
+                          key={prayer.id}
+                          {...prayer}
+                          onOpen={() => setExpandedPrayer(prayerId)}
+                        />
+                      );
                     const hasSubTag = status === 'completed' || status === 'kaza';
 
                     // Current prayer time (if available)
@@ -467,8 +494,9 @@ export default function SalatTracker() {
                 </div>
               )}
 
-              {/* No prayer, obligatory or nafl, on a day that is excused as a whole */}
-              {!excusedOn.whole && (
+              {/* No prayer, obligatory or nafl, on a day that is excused as a whole. Discreet mode
+                  shows the cards as on any day: a gap would tell. */}
+              {(!excusedOn.whole || discreet) && !waits && (
                 <>
                   {/* Tahajjud, by night: Tonight's card from Isha to Fajr */}
                   <SalatTahajjudCard

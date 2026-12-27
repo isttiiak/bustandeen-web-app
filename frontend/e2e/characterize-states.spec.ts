@@ -1674,6 +1674,8 @@ test('settings: a danger row runs after its confirmation', async ({ page }) => {
   await open(page, { as: 'brother' }, '/settings');
   await press(page, 'Delete: All zikr data');
   await press(page, 'Yes, do it');
+  // The row spins until every query has loaded again; how long depends on the machine.
+  await expect(page.getByText('All zikr data: done.')).toBeVisible();
   await expectBaseline(page, 'settings.danger-run');
 });
 

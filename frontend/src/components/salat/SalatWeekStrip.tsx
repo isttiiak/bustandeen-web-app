@@ -16,6 +16,8 @@ export interface SalatWeekStripProps {
   setSelectedDate: React.Dispatch<React.SetStateAction<string>>;
   /** Rayhanah days: a flower-coloured dot, never a missed one (discreet mode: an ordinary full day) */
   excusedDates: ReadonlySet<string>;
+  /** Her days are known. Before that a past day has no dot: it could be one of them. */
+  known: boolean;
   weekDays: { date: string; completed: number; total: number }[];
 }
 
@@ -27,6 +29,7 @@ export default function SalatWeekStrip({
   setExpandedPrayer,
   setSelectedDate,
   excusedDates,
+  known,
   weekDays,
 }: SalatWeekStripProps) {
   const { t } = useTranslation();
@@ -40,14 +43,17 @@ export default function SalatWeekStrip({
             const isSel = d.date === selectedDate;
             const isTod = d.date === todayStr();
             const isFutureDay = d.date > todayStr();
-            const hasData = !isFutureDay;
+            const silent = !known && !isTod;
+            const hasData = !isFutureDay && !silent;
             const isExcused = !discreet && excusedDates.has(d.date);
             const completed = discreet ? shownDone(d.date, d.completed) : d.completed;
             const dot = isExcused
               ? 'bg-brand-pink'
               : hasData
                 ? dayDotClass(completed)
-                : 'bg-white/15';
+                : silent && !isFutureDay
+                  ? 'bg-transparent'
+                  : 'bg-white/15';
             // The visible text of the button (weekday letter + date number); the
             // accessible name must contain it, so voice control can say it.
             const shortLabel = `${formatLocaleDate(new Date(d.date + 'T12:00:00'), { weekday: 'narrow' })} ${formatLocaleNumber(parseInt(d.date.slice(8), 10))}`;

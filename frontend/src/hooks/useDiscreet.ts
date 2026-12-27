@@ -1,5 +1,9 @@
+import { useSyncExternalStore } from 'react';
+import { useAuthStore } from '../store/useAuthStore.js';
 import { useUiStore } from '../store/useUiStore.js';
+import { prefsPulled, subscribePrefsPulled } from '../utils/prefsPulled.js';
 import { prayersDue, salatToday } from '../utils/salatDay.js';
+import { useIsFemale } from './useCycle.js';
 import { useExcusedDates, useExcusedOn } from './useExcusedDays.js';
 
 // Discreet mode is for a shared phone: nothing outside her own Rayhanah pages may say or
@@ -13,6 +17,24 @@ import { useExcusedDates, useExcusedOn } from './useExcusedDays.js';
 const FIVE = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
 
 export const useDiscreet = (): boolean => useUiStore((s) => s.discreetMode);
+
+/** Discreet mode for the prayer rows: only a sister has excused prayers to keep unseen. */
+export function useDiscreetRows(): boolean {
+  const isFemale = useIsFemale();
+  return useDiscreet() && isFemale;
+}
+
+/** Discreet mode for the statistics, where a number of days or a blank weekday would tell. For
+ * a sister it counts as on until her days and the setting itself (it follows her account) are
+ * known; never for anyone else. */
+export function useDiscreetStats(): boolean {
+  const discreet = useDiscreet();
+  const isFemale = useIsFemale();
+  const { known } = useExcusedDates();
+  const isDemo = useAuthStore((s) => s.isDemoMode);
+  const settingKnown = useSyncExternalStore(subscribePrefsPulled, prefsPulled, prefsPulled);
+  return isFemale && (discreet || !known || !(settingKnown || isDemo));
+}
 
 /** Whether the prayer calendar marks her excused days with a flower (her choice, off at first,
  * so the calendar can be shown to others). Discreet mode always hides them. */
