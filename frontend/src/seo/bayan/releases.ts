@@ -21,6 +21,28 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.234.5',
+    date: '2026-12-27',
+    text: {
+      en: {
+        title: 'Discreet mode leaves fewer hints',
+        fixed: [
+          'In discreet mode, every prayer marked Done is now the same short row on the Salat and Ramadan pages. Tap it to open it. A prayer you have just marked stays open.',
+          'In discreet mode, the Salat statistics no longer show how many days were counted, the weekday card or the mosque trend.',
+          'With Rayhanah, a past day on the Salat page now waits until your days are loaded, or says that it needs a connection. Before, it could say "Not logged", which was not true. Today can always be marked.',
+        ],
+      },
+      bn: {
+        title: 'সংযত মোডে এখন ইঙ্গিত আরও কম',
+        fixed: [
+          'সংযত মোডে সালাত ও রমযানের পাতায় আদায় করা প্রতিটি নামায এখন একই রকম ছোট সারিতে দেখায়। খুলতে সেটিতে চাপুন। এইমাত্র চিহ্নিত করা নামায খোলা থাকে।',
+          'সংযত মোডে সালাতের বিশ্লেষণে কত দিন গণনা হয়েছে, সপ্তাহের দিনের কার্ড ও মসজিদের ধারা আর দেখায় না।',
+          'সালাতের পাতায় আগের কোনো দিন এখন আপনার রায়হানাহর দিনগুলো লোড হওয়া পর্যন্ত অপেক্ষা করে, অথবা জানায় যে ইন্টারনেট সংযোগ লাগবে। আগে সেখানে "লগ হয়নি" দেখা যেতে পারত, যা সত্য ছিল না। আজকের নামায সব সময় চিহ্নিত করা যায়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.234.4',
     date: '2026-12-27',
     text: {

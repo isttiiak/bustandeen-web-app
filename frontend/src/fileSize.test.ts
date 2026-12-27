@@ -53,7 +53,7 @@ const PART_CAPS: Record<string, number> = {
   'components/QuranSettings.tsx': 513,
   'components/ZikrLibrarySection.tsx': 580,
   'components/ShareAyahModal.tsx': 523,
-  'components/RamadanSalatCard.tsx': 509,
+  'components/RamadanSalatCard.tsx': 489,
   'components/QuranAudioPlayer.tsx': 506,
 };
 

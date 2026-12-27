@@ -10,6 +10,7 @@
 // SYNCED_PREF_KEYS in backend/src/services/userPrefs.service.ts.
 
 import api from '../lib/api.js';
+import { markPrefsPulled, PREFS_UID_KEY } from './prefsPulled.js';
 import { useUiStore } from '../store/useUiStore.js';
 import i18n from '../i18n.js';
 import { applyBanglaFont, BANGLA_FONT_KEY } from './banglaFont.js';
@@ -84,7 +85,6 @@ const SYNCED_KEYS: readonly string[] = [
 
 const SYNCED = new Set(SYNCED_KEYS);
 const TS_KEY = 'bustandeen_prefs_ts';
-const UID_KEY = 'bustandeen_prefs_uid';
 const PUSH_DEBOUNCE_MS = 1200;
 /** A value that existed before sync shipped: older than any real change. */
 const LEGACY_TS = 1;
@@ -172,12 +172,12 @@ async function pushDirty(): Promise<void> {
 /** Reset synced keys when a different account signs in on this device, so one
  * account's settings never leak into another's. */
 function isolateAccount(uid: string): void {
-  const last = getLocal(UID_KEY);
+  const last = getLocal(PREFS_UID_KEY);
   if (last && last !== uid) {
     for (const k of SYNCED_KEYS) rawRemove.call(localStorage, k);
     rawRemove.call(localStorage, TS_KEY);
   }
-  rawSet.call(localStorage, UID_KEY, uid);
+  rawSet.call(localStorage, PREFS_UID_KEY, uid);
 }
 
 /**
@@ -228,6 +228,8 @@ export async function syncPrefsNow(): Promise<boolean> {
       Object.keys(toPush).forEach((k) => dirty.add(k));
     }
   }
+
+  markPrefsPulled();
 
   // Appearance chosen on another device: repaint and tell open controls.
   if (themeChanged) {
