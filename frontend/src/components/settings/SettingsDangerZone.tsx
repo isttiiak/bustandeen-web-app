@@ -38,7 +38,7 @@ export function SettingsDangerZone() {
             {g.rows.map((row) => (
               <div
                 key={row.id}
-                className={`flex items-center gap-3 py-1.5 ${row.sub ? 'pl-4 border-l-2 border-brand-border ml-1' : ''}`}
+                className={`flex items-center gap-3 py-1.5 ${row.warning ? 'flex-wrap ' : ''}${row.sub ? 'pl-4 border-l-2 border-brand-border ml-1' : ''}`}
               >
                 <div className="flex-1 min-w-0">
                   <p
@@ -74,6 +74,9 @@ export function SettingsDangerZone() {
                     <TrashIcon className="w-3.5 h-3.5" aria-hidden="true" />
                     {dangerActionText(row)}
                   </button>
+                )}
+                {row.warning && confirmTarget === row.id && (
+                  <p className="basis-full text-white/85 text-xs leading-relaxed">{row.warning}</p>
                 )}
               </div>
             ))}

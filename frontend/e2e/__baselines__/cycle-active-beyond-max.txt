@@ -98,39 +98,35 @@
           "Day 17"
          <p class="text-white/70 text-sm mt-1">
           "since Sep 29, 2026"
-        <p class="text-brand-pink text-sm leading-relaxed max-w-md mx-auto">
-         "What is with Allah is never lost. He sees every gentle 'SubhanAllah'."
-        <div class="rounded-control bg-brand-gold/10 border border-brand-gold/40 p-4 text-left text-xs leading-relaxed text-white/80 flex gap-3">
-         <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="<176:6eca8969>" stroke-linecap="round" stroke-linejoin="round">
-         <p>
-          <span class="font-bold text-brand-gold">
-           "Day 17 has passed the 15-day maximum (majority view)."
-          "Bleeding beyond the maximum is usually"
-          <span class="font-bold">
-           "istiḥāḍa"
-          ":"
-          "prayer resumes"
-          "("
-          <a class="underline underline-offset-2" href="https://sunnah.com/bukhari:306" rel="noreferrer" target="_blank">
-           "Bukhārī 306"
-          "),"
-          "with fresh wuḍū for each prayer"
-          "."
-          "Please confirm with a scholar you trust."
-        <div class="text-left">
-         <div class="rounded-control border border-brand-pink/40 bg-brand-pink/10 p-3.5" style="opacity: 1; transform: none">
-          <p class="text-brand-pink text-[11px] font-bold uppercase tracking-wide">
-           "For you today"
-          <p class="text-white/85 text-sm leading-relaxed mt-1.5">
-           "Be gentle with yourself today. A quiet moment of remembrance is enough."
-          <p class="text-white/70 text-[11px] mt-2">
-           "Kind words, not medical or religious advice. What you record here stays private and is never sent to an AI."
-        <div>
-         <button class="btn-solid inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-on-color bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 transition disabled:opacity-50 disabled:cursor-not-allowed w-full h-12 text-base">
-          "My period has ended"
-         <p class="text-white/70 text-[11px] mt-2">
-          "Tap when the bleeding has fully stopped. The ghusl guide opens next."
+        <div class="space-y-3 text-left" data-testid="last-day-question">
+         <h3 class="font-display text-lg font-bold text-white">
+          "Which was your last excused day?"
+         <p class="text-white/70 text-xs leading-relaxed">
+          "Today is day 17."
+          "For the majority (Shāfiʿī, Ḥanbalī, Mālikī) the longest is 15 days."
+          "Scholars differ on which days count from here, so the choice is yours. Please confirm with a scholar you trust."
+         <div aria-label="Which was your last excused day?" class="space-y-2" role="radiogroup">
+          <button aria-checked="false" class="block w-full rounded-control border p-3 text-left transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" data-testid="last-day-usual" role="radio" type="button">
+           <span class="block text-sm font-bold">
+            "My usual length, 7 days"
+           <span class="block text-xs text-white/70 mt-0.5 leading-relaxed">
+            "Last day 5 Oct. Prayers count from 6 Oct: 9 past days to log or make up."
+          <button aria-checked="false" class="block w-full rounded-control border p-3 text-left transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" data-testid="last-day-longest" role="radio" type="button">
+           <span class="block text-sm font-bold">
+            "The longest length, 15 days"
+           <span class="block text-xs text-white/70 mt-0.5 leading-relaxed">
+            "Last day 13 Oct. Prayers count from 14 Oct: 1 past day to log or make up."
+          <button aria-checked="false" class="block w-full rounded-control border p-3 text-left transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" data-testid="last-day-other" role="radio" type="button">
+           <span class="block text-sm font-bold">
+            "Another day"
+           <span class="block text-xs text-white/70 mt-0.5 leading-relaxed">
+            "You choose the date."
+         <button class="btn-solid inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-on-color bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 transition disabled:opacity-50 disabled:cursor-not-allowed w-full" disabled="" type="button">
+          "Save my choice"
+         <p class="text-white/70 text-[11px] text-center">
+          "Until you choose, nothing is counted as missed."
+        <button class="inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-white/75 hover:text-white hover:bg-brand-surface transition-colors w-full" type="button">
+         "The bleeding has stopped"
        <section class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-5">
         <div class="flex items-center justify-between gap-2">
          <h2 class="font-display text-white font-bold text-base flex items-center gap-2">
@@ -502,46 +498,36 @@
          <span>
          <span>
          <span>
-         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors text-white/75 bg-brand-surface/50 " title="Recommended fasting day">
+         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors bg-brand-pink/25 text-brand-pink " title="Period day">
           "1"
-          <svg aria-hidden="true" class="absolute top-0.5 right-0.5 w-2.5 h-2.5 text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
-           <path d="<48:f4c03581>">
-         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors text-white/75 bg-brand-surface/50 ">
+         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors bg-brand-pink/25 text-brand-pink " title="Period day">
           "2"
-         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors text-white/75 bg-brand-surface/50 ">
+         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors bg-brand-pink/25 text-brand-pink " title="Period day">
           "3"
-         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors text-white/75 bg-brand-surface/50 ">
+         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors bg-brand-pink/25 text-brand-pink " title="Period day">
           "4"
-         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors text-white/75 bg-brand-surface/50 " title="Recommended fasting day">
+         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors bg-brand-pink/25 text-brand-pink " title="Period day">
           "5"
-          <svg aria-hidden="true" class="absolute top-0.5 right-0.5 w-2.5 h-2.5 text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
-           <path d="<48:f4c03581>">
-         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors text-white/75 bg-brand-surface/50 ">
+         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors bg-brand-pink/25 text-brand-pink " title="Period day">
           "6"
-         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors text-white/75 bg-brand-surface/50 ">
+         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors bg-brand-pink/25 text-brand-pink " title="Period day">
           "7"
-         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors text-white/75 bg-brand-surface/50 " title="Recommended fasting day">
+         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors bg-brand-pink/25 text-brand-pink " title="Period day">
           "8"
-          <svg aria-hidden="true" class="absolute top-0.5 right-0.5 w-2.5 h-2.5 text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
-           <path d="<48:f4c03581>">
-         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors text-white/75 bg-brand-surface/50 ">
+         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors bg-brand-pink/25 text-brand-pink " title="Period day">
           "9"
-         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors text-white/75 bg-brand-surface/50 ">
+         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors bg-brand-pink/25 text-brand-pink " title="Period day">
           "10"
-         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors text-white/75 bg-brand-surface/50 ">
+         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors bg-brand-pink/25 text-brand-pink " title="Period day">
           "11"
-         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors text-white/75 bg-brand-surface/50 " title="Recommended fasting day">
+         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors bg-brand-pink/25 text-brand-pink " title="Period day">
           "12"
-          <svg aria-hidden="true" class="absolute top-0.5 right-0.5 w-2.5 h-2.5 text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
-           <path d="<48:f4c03581>">
-         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors text-white/75 bg-brand-surface/50 ">
+         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors bg-brand-pink/25 text-brand-pink " title="Period day">
           "13"
-         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors bg-brand-info/15 text-brand-info/80 " title="Fertile window">
+         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors bg-brand-pink/25 text-brand-pink " title="Period day">
           "14"
-         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors bg-brand-info/15 text-brand-info/80 ring-2 ring-white/70" title="Fertile window">
+         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors bg-brand-pink/25 text-brand-pink ring-2 ring-white/70" title="Period day">
           "15"
-          <svg aria-hidden="true" class="absolute top-0.5 right-0.5 w-2.5 h-2.5 text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
-           <path d="<48:f4c03581>">
          <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors bg-brand-info/30 text-brand-info ring-1 ring-brand-info/40 " title="Estimated ovulation">
           "16"
          <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors bg-brand-info/15 text-brand-info/80 " title="Fertile window">

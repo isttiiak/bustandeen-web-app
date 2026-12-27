@@ -907,7 +907,7 @@
              <circle cx="8.01" cy="10.70" r="3">
              <circle cx="12" cy="12" r="1.6">
             "Rayhanah Cycle"
-           <div class="flex items-center gap-3 py-1.5 ">
+           <div class="flex items-center gap-3 py-1.5 flex-wrap ">
             <div class="flex-1 min-w-0">
              <p class="text-sm text-white font-semibold">
               "All cycle data"
@@ -918,6 +918,8 @@
               "Yes, do it"
              <button class="inline-flex items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-bold text-white/75 hover:text-white hover:bg-brand-surface transition-colors">
               "Cancel"
+            <p class="basis-full text-white/85 text-xs leading-relaxed">
+             "No prayer or fast is added to what you owe. Your streaks and the 60-day fasting count may become shorter, because those days are no longer known as excused. The fasts you still have to make up stay as a number, without their dates."
          <p class="text-white/70 text-[11px] mt-3">
           "Account details (name, photo, email) are managed from your Profile page."
          <div class="mt-4 rounded-card border border-red-400/40 bg-red-500/[0.06] p-4">

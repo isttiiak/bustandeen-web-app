@@ -22,6 +22,11 @@ export interface ICycleLog extends Document {
   startMark?: StartMark | null;
   /** The same for the day it ended. */
   endMark?: EndMark | null;
+  /** Her own choice once the bleeding passed the longest days: the last day that excuses her.
+   * The episode itself goes on, so she can keep noting it. */
+  lastExcusedDay?: string | null;
+  /** The day she last answered "yes" to "Is it still going?". */
+  stillGoingOn?: string | null;
   note?: string;
 }
 
@@ -52,6 +57,8 @@ const CycleLogSchema = new Schema<ICycleLog>(
       ),
       default: null,
     },
+    lastExcusedDay: { type: String, default: null },
+    stillGoingOn: { type: String, default: null },
     note: { type: String, maxlength: 500 },
   },
   { timestamps: true }

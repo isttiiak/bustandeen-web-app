@@ -1,6 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import toast from 'react-hot-toast';
 import { useAuthStore } from '../../store/useAuthStore.js';
 import {
   useCycleSummary,
@@ -17,25 +15,23 @@ import {
   type StartMark,
 } from '../../hooks/useCycle.js';
 import { useFriendsList } from '../../hooks/useSocial.js';
-import { useFastingSummary, useUpdateFastingProfile } from '../../hooks/useFasting.js';
+import { useFastsToMakeUp } from '../../hooks/useFastsToMakeUp.js';
 import { salatToday } from '../../utils/salatDay.js';
 import { getRamadanWindow } from '../../utils/ramadan.js';
 import { celebrateSmall } from '../../utils/celebrate.js';
 import { OfflineQueuedError } from '../../utils/syncOutbox.js';
-import { GHUSL_STEPS, formatDay, daysBetween, ramadanDaysIn } from './rayhanahShared.js';
+import { activeExcuses, asksStillGoing, lastDayQuestion } from '../../utils/rayhanahState.js';
+import { GHUSL_STEPS, formatDay, daysBetween } from './rayhanahShared.js';
 
 /** The Rayhanah Cycle screen's state: the summary, the day notes, the dialogs and every handler. */
 export function useRayhanahPage() {
-  const { t } = useTranslation();
   const user = useAuthStore((s) => s.user);
   const isFemale = useIsFemale();
   const today = salatToday();
 
   const { data: summary, isLoading, isError, refetch } = useCycleSummary();
-  const { data: fastingSummary } = useFastingSummary();
   const startCycle = useStartCycle();
   const endCycle = useEndCycle();
-  const updateFastingProfile = useUpdateFastingProfile();
   const upsertDay = useUpsertCycleDay();
   const partnerSync = usePartnerSync();
   const setPregnancy = useSetPregnancy();
@@ -56,8 +52,8 @@ export function useRayhanahPage() {
   const [endOn, setEndOn] = useState(today);
   const [endMark, setEndMark] = useState<EndMark | null>(null);
   const [ghuslOpen, setGhuslOpen] = useState(false);
+  const [ghuslPastOwed, setGhuslPastOwed] = useState(false);
   const [ghuslChecked, setGhuslChecked] = useState<boolean[]>(GHUSL_STEPS.map(() => false));
-  const [qadaPrompt, setQadaPrompt] = useState<{ days: number } | null>(null);
   // Day navigation for "How are you today?": allows editing past days within the active period
   const [viewDay, setViewDay] = useState(today);
   // Settings drawer (body stats + preferences), shared with Analytics
@@ -152,49 +148,53 @@ export function useRayhanahPage() {
     setEndOpen(true);
   };
 
-  const handleEndConfirmed = () => {
-    const startedOn = active?.startDate;
-    const date = endOn;
-    // The ghusl guidance and the qaḍāʾ prompt follow the END of the period, so
-    // they show for an end saved offline too (it syncs later, audit T2.3).
-    const afterEnd = () => {
-      setGhuslOpen(true);
-      setGhuslChecked(GHUSL_STEPS.map(() => false));
-      if (startedOn) {
-        const n = ramadanDaysIn(startedOn, date);
-        if (n > 0) setQadaPrompt({ days: n });
-      }
-    };
-    const done = () => {
-      setEndOpen(false);
-      afterEnd();
-    };
-    endCycle.mutate(
-      { date, ...(endMark ? { endMark } : {}) },
+  /** The ghusl guide opens when her excused days end. `pastOwed`: some days after them count. */
+  const openGhusl = (pastOwed: boolean) => {
+    setGhuslPastOwed(pastOwed);
+    setGhuslOpen(true);
+    setGhuslChecked(GHUSL_STEPS.map(() => false));
+  };
+
+  // Past the longest days she chooses the last excused day; until then nothing counts as missed.
+  const lastDay = lastDayQuestion(summary, today);
+  const saveLastDay = (lastExcusedDay: string, done: () => void) => {
+    if (!lastDay) return;
+    const first = !lastDay.log.lastExcusedDay;
+    editCycle.mutate(
+      { logId: lastDay.log._id, lastExcusedDay },
       {
-        onSuccess: done,
-        onError: (e) => {
-          if (e instanceof OfflineQueuedError) done();
+        onSuccess: () => {
+          done();
+          // Her excused days are over from now on: the same guide as at the end of a period.
+          if (first && lastDay.log.endDate === null && lastExcusedDay < today) openGhusl(true);
         },
       }
     );
   };
 
-  const addQada = () => {
-    if (!qadaPrompt) return;
-    const current = fastingSummary?.profile?.qadaOwed ?? 0;
-    updateFastingProfile.mutate(
-      { qadaOwed: current + qadaPrompt.days },
+  const stillGoing = asksStillGoing(summary, today);
+  const sayStillGoing = () => {
+    const open = summary?.logs.find((l) => l.endDate === null);
+    if (open) editCycle.mutate({ logId: open._id, stillGoingOn: today });
+  };
+
+  const handleEndConfirmed = () => {
+    if (!active) return;
+    const date = endOn;
+    // The ghusl guide follows the end of her EXCUSED days, so it shows for an end saved offline
+    // too (it syncs later, audit T2.3), and not again for bleeding that went on after them.
+    const wasExcused = activeExcuses(active, date);
+    const pastMax = daysBetween(active.startDate, date) + 1 > active.maxDays;
+    const done = () => {
+      setEndOpen(false);
+      if (wasExcused) openGhusl(pastMax);
+    };
+    endCycle.mutate(
+      { date, ...(endMark && wasExcused ? { endMark } : {}) },
       {
-        onSuccess: () => {
-          toast.success(
-            t(
-              'rayhanah.qadaAddedToast',
-              '{{count, number}} qaḍā day(s) added. The tracker will guide you.',
-              { count: qadaPrompt.days }
-            )
-          );
-          setQadaPrompt(null);
+        onSuccess: done,
+        onError: (e) => {
+          if (e instanceof OfflineQueuedError) done();
         },
       }
     );
@@ -216,16 +216,13 @@ export function useRayhanahPage() {
   // past date as "expected" with a fertile window that has also passed.
   const predictionPassed = daysUntilNext !== null && daysUntilNext < 0;
 
-  // Fasting makeup summary
-  const qadaOwed = fastingSummary?.profile?.qadaOwed ?? 0;
-  const qadaCompleted = fastingSummary?.qadaCompleted ?? 0;
-  const qadaRemaining = Math.max(0, qadaOwed - qadaCompleted);
+  const fasts = useFastsToMakeUp({ ownPage: true });
   const ramadanWindow = getRamadanWindow();
   const showRamadanQadaWarning =
     !ramadanWindow.active &&
     ramadanWindow.daysUntil > 0 &&
     ramadanWindow.daysUntil <= 30 &&
-    qadaRemaining > 0;
+    fasts.left > 0;
 
   return {
     user,
@@ -249,18 +246,18 @@ export function useRayhanahPage() {
     toggleSymptom,
     toggleMood,
     handleEndConfirmed,
-    addQada,
     nextStartLabel,
     daysUntilNext,
     pmsAlert,
-    qadaOwed,
-    qadaCompleted,
-    qadaRemaining,
+    fasts,
+    lastDay,
+    saveLastDay,
+    stillGoing,
+    sayStillGoing,
     ramadanWindow,
     showRamadanQadaWarning,
     startCycle,
     endCycle,
-    updateFastingProfile,
     partnerSync,
     setPregnancy,
     editCycle,
@@ -287,11 +284,10 @@ export function useRayhanahPage() {
     setEndMark,
     openEnd,
     ghuslOpen,
+    ghuslPastOwed,
     setGhuslOpen,
     ghuslChecked,
     setGhuslChecked,
-    qadaPrompt,
-    setQadaPrompt,
     settingsOpen,
     setSettingsOpen,
   };

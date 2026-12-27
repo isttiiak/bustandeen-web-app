@@ -648,7 +648,7 @@
            <rect height="11" transform="rotate(45 12 12)" width="11" x="6.5" y="6.5">
           "odd night of the last ten"
         <p class="text-white/65 text-[11px] mt-2 leading-relaxed">
-         "Rayhanah days are excused with zero guilt. When the cycle ends, those Ramadan days are offered to your qaḍā counter automatically ("
+         "Rayhanah days are excused with zero guilt. Those Ramadan days join your list of fasts to make up by themselves ("
          <a class="underline text-brand-gold" href="https://sunnah.com/muslim:335" rel="noopener noreferrer" target="_blank">
           "Muslim 335"
          ")."

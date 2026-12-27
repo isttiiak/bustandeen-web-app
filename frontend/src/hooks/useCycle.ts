@@ -34,6 +34,10 @@ export interface CycleActive {
   dayCount: number;
   maxDays: number;
   beyondMax: boolean;
+  /** Her choice past the longest days: prayers and fasts are open after this day. */
+  lastExcusedDay?: string | null;
+  /** The day she last answered "yes" to "Is it still going?". */
+  stillGoingOn?: string | null;
 }
 
 export type CycleFlow = 'light' | 'medium' | 'heavy';
@@ -57,6 +61,8 @@ export interface CycleSummary {
     basedOnCycles: number;
   };
   madhab: 'hanafi' | 'majority';
+  /** false: she never chose a school, the default stands. Asked once, before a period. */
+  madhabChosen?: boolean;
   logs: Array<{
     _id: string;
     type: 'hayd' | 'nifas';
@@ -64,12 +70,16 @@ export interface CycleSummary {
     endDate: string | null;
     startMark?: StartMark | null;
     endMark?: EndMark | null;
+    lastExcusedDay?: string | null;
   }>;
   /** Start and end days that excuse only some prayers, with the prayers excused (computed on the server). */
   partialDays?: Array<{ date: string; excused: FardId[] }>;
   /** Every day that excuses a prayer, past episodes included (all five inside an episode). Read
    * it through useExcusedDays.ts. */
   excusedDays?: Array<{ date: string; excused: FardId[] }>;
+  /** The days on which her periods took the fast, all of them; `to` is null while she is excused
+   * now. Read it through utils/rayhanahState.ts and useFastsToMakeUp.ts. */
+  fastEpisodes?: Array<{ from: string; to: string | null }>;
   days: CycleDayNote[];
   partnerSync: { enabled: boolean; partnerUid: string | null };
   pregnancy: { active: boolean; dueDate: string | null; weeksAlong: number | null };
@@ -148,8 +158,13 @@ export function useStartCycle() {
   const qc = useQueryClient();
   return useMutation({
     networkMode: 'always',
-    mutationFn: (vars: { date: string; type: 'hayd' | 'nifas'; startMark?: StartMark }) =>
-      sendOrQueue({ tracker: 'cycle', method: 'post', url: '/api/cycle/start', body: vars }),
+    mutationFn: (vars: {
+      date: string;
+      type: 'hayd' | 'nifas';
+      startMark?: StartMark;
+      /** Sent with her first period, when she is asked for her school: saved offline too. */
+      madhab?: 'hanafi' | 'majority';
+    }) => sendOrQueue({ tracker: 'cycle', method: 'post', url: '/api/cycle/start', body: vars }),
     onSuccess: () => refreshAfterCycleChange(qc),
     onError: (err: unknown) => {
       if (err instanceof OfflineQueuedError) return cycleOfflineToast();
@@ -332,7 +347,7 @@ export function useUpsertCycleDay() {
   });
 }
 
-/** Edit an episode's dates, or endDate:null to REOPEN it ("I'm not done
+/** Edit an episode's dates, save an answer about it, or endDate:null to REOPEN it ("I'm not done
  * yet") — daily wellness notes are untouched either way. */
 export function useEditCycleLog() {
   const qc = useQueryClient();
@@ -343,6 +358,9 @@ export function useEditCycleLog() {
       endDate?: string | null;
       startMark?: StartMark;
       endMark?: EndMark;
+      /** Her last excused day, past the longest days; null takes the choice back. */
+      lastExcusedDay?: string | null;
+      stillGoingOn?: string;
     }) => {
       const { logId, ...body } = vars;
       const { data } = await api.patch(`/api/cycle/logs/${logId}`, body);

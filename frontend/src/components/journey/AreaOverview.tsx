@@ -7,6 +7,7 @@ import { CrescentIcon, MosqueIcon, TasbihIcon } from '../icons/IslamicIcons.js';
 import { useSalatDebt, useSalatJourney } from '../../hooks/useSalatLog.js';
 import { useAnalytics } from '../../hooks/useAnalytics.js';
 import { useQuranSummary } from '../../hooks/useQuran.js';
+import { useFastsToMakeUp } from '../../hooks/useFastsToMakeUp.js';
 import { useFastingSummary } from '../../hooks/useFasting.js';
 import LoadFailed from '../LoadFailed.js';
 import { loadFailed, UNKNOWN, type LoadQuery } from '../../utils/loadFailed.js';
@@ -182,6 +183,7 @@ function FastingOverview({ link }: { link?: string }) {
   const { t } = useTranslation();
   const query = useFastingSummary();
   const { data } = query;
+  const fasts = useFastsToMakeUp();
   return (
     <Shell
       area="fasting"
@@ -194,7 +196,7 @@ function FastingOverview({ link }: { link?: string }) {
       stats={[
         { label: t('journey.voluntary'), value: n(data?.stats.voluntaryTotal) },
         { label: t('journey.monThuStreak'), value: n(data?.stats.monThuStreak) },
-        { label: t('journey.qadaOwed'), value: n(data?.profile.qadaOwed), tone: 'text-brand-gold' },
+        { label: t('journey.qadaOwed'), value: n(fasts.owed), tone: 'text-brand-gold' },
       ]}
       link={link}
     />

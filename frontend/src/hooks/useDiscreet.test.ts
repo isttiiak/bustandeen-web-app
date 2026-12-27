@@ -15,6 +15,8 @@ const ui = vi.hoisted(() => {
 vi.mock('../store/useUiStore.js', () => ({
   useUiStore: (pick: (s: typeof ui) => unknown) => pick(ui),
 }));
+const cycle = vi.hoisted(() => ({ data: undefined as unknown }));
+vi.mock('./useCycle.js', () => ({ useCycleSummary: () => cycle }));
 vi.mock('react-i18next', async (original) => ({
   ...(await original<object>()),
   useTranslation: () => ({
@@ -25,6 +27,7 @@ vi.mock('react-i18next', async (original) => ({
 
 const { default: ExcusedPrayerRow } = await import('../components/salat/ExcusedPrayerRow.js');
 const { default: ExcusedCard } = await import('../components/ExcusedCard.js');
+const { salatToday } = await import('../utils/salatDay.js');
 const { excusedShownAs, useCalendarFlowers } = await import('./useDiscreet.js');
 const card = () =>
   renderToStaticMarkup(
@@ -55,6 +58,33 @@ describe('an excused prayer on a shared phone', () => {
     const html = card();
     expect(html).not.toMatch(/brand-pink|\/cycle|muslim:335|excusedCard.heading/);
     expect(html).toContain('excusedCard.nothingLogged');
+  });
+});
+
+describe('the rest card past the longest days of her school', () => {
+  const QUESTION = 'home.rayhanahLastDay';
+  const running = (startDate: string, lastExcusedDay: string | null = null) => ({
+    madhab: 'majority',
+    active: { type: 'hayd', startDate, lastExcusedDay },
+    logs: [{ _id: '1', type: 'hayd', startDate, endDate: null, lastExcusedDay }],
+  });
+
+  it('asks for her last excused day until she has chosen', () => {
+    ui.discreetMode = false;
+    cycle.data = running('2026-01-01');
+    expect(card()).toContain(QUESTION);
+    cycle.data = running('2026-01-01', '2026-01-10');
+    expect(card()).not.toContain(QUESTION);
+    cycle.data = running(salatToday());
+    expect(card()).not.toContain(QUESTION);
+  });
+
+  it('never asks on a shared phone', () => {
+    ui.discreetMode = true;
+    cycle.data = running('2026-01-01');
+    expect(card()).not.toContain(QUESTION);
+    ui.discreetMode = false;
+    cycle.data = undefined;
   });
 });
 

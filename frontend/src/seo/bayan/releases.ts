@@ -21,6 +21,40 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.237.0',
+    date: '2026-12-28',
+    text: {
+      en: {
+        title: 'Rayhanah asks you, instead of guessing',
+        added: [
+          'When bleeding goes on past the longest days of your school, Rayhanah asks for your last excused day and shows what each choice changes. Until you choose, nothing is counted as missed. After it, prayers and fasts are open again, and you can go on noting the bleeding.',
+          'If a period goes on longer than usual, Rayhanah asks if it is still going. With discreet mode on, this is only on your Rayhanah page.',
+          'Before your next period starts, Rayhanah asks once which school you follow. You can change it later in Rayhanah settings.',
+          'Fasts to make up are now a list of dates, from this coming Ramadan on. If you correct a period, the list follows. The number you entered before stays, as "Other fasts".',
+          'When a period starts after Maghrib on a day of fasting, Rayhanah asks if you completed that fast.',
+        ],
+        fixed: [
+          'Before you remove a period or delete all cycle data, you now see what it changes for your prayers, fasts and streaks.',
+          'The privacy page now says that friends never see your fasting.',
+        ],
+      },
+      bn: {
+        title: 'রায়হানাহ এখন ধরে নেয় না, আপনাকে জিজ্ঞেস করে',
+        added: [
+          'রক্তস্রাব আপনার মাযহাবের সর্বোচ্চ দিন পেরিয়ে গেলে রায়হানাহ জিজ্ঞেস করে আপনার ছাড়ের শেষ দিন কোনটি ছিল, আর কোনটি বেছে নিলে কী বদলাবে তা দেখায়। আপনি বেছে না নেওয়া পর্যন্ত কোনো নামায ছুটে যাওয়া হিসেবে ধরা হয় না। এরপর নামায ও রোজা আবার খুলে যায়, আর রক্তস্রাবের নোটও লিখে যেতে পারেন।',
+          'মাসিক স্বাভাবিক সময়ের চেয়ে বেশি দিন চললে রায়হানাহ জিজ্ঞেস করে এখনো চলছে কি না। সংযত মোড চালু থাকলে প্রশ্নটি শুধু রায়হানাহ পাতায় থাকে।',
+          'পরের মাসিক শুরুর আগে রায়হানাহ একবার জিজ্ঞেস করে আপনি কোন মাযহাব মানেন। পরে রায়হানাহ সেটিংসে এটি বদলাতে পারবেন।',
+          'আসছে রমযান থেকে কাযা রোজা তারিখের তালিকা হিসেবে দেখা যাবে। কোনো মাসিকের তারিখ ঠিক করলে তালিকাটিও ঠিক হয়ে যাবে। আগে যে সংখ্যা লিখেছিলেন, তা "অন্যান্য রোজা" হিসেবে থাকবে।',
+          'রোজার দিনে মাগরিবের পরে মাসিক শুরু হলে রায়হানাহ জিজ্ঞেস করে সেই রোজাটি পূর্ণ করেছিলেন কি না।',
+        ],
+        fixed: [
+          'কোনো মাসিক বাদ দেওয়ার বা রায়হানাহর সব তথ্য মোছার আগে এখন দেখা যায়, আপনার নামায, রোজা ও ধারাবাহিকতায় কী বদলাবে।',
+          'গোপনীয়তা পাতায় এখন লেখা আছে যে বন্ধুরা আপনার রোজা কখনো দেখতে পান না।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.236.2',
     date: '2026-12-28',
     text: {

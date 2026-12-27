@@ -3,6 +3,8 @@ import toast from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
 import { useDangerAction } from '../../hooks/useDangerZone.js';
+import { useFastsToMakeUp } from '../../hooks/useFastsToMakeUp.js';
+import { salatToday } from '../../utils/salatDay.js';
 import { useAuthStore } from '../../store/useAuthStore.js';
 import { DANGER_GROUPS, type DangerRow } from './dangerGroups.js';
 
@@ -21,6 +23,9 @@ export function useDangerRows() {
       ...r,
       label: t(`settings.erase.${r.id}.label`, { defaultValue: r.label }),
       detail: t(`settings.erase.${r.id}.detail`, { defaultValue: r.detail }),
+      ...(r.warning
+        ? { warning: t(`settings.erase.${r.id}.warning`, { defaultValue: r.warning }) }
+        : {}),
     })),
   }));
   /** The visible word on a row's button; its accessible name starts with it. */
@@ -31,6 +36,9 @@ export function useDangerRows() {
         ? t('common.reset')
         : t('common.remove');
   const dangerAction = useDangerAction();
+  // The fasts her periods took are worked out from them, so how many are left goes along as a
+  // number. Only this device knows it (her Hijri dates).
+  const fasts = useFastsToMakeUp({ ownPage: true, enabled: user?.gender === 'female' });
   const queryClient = useQueryClient();
   const [confirmTarget, setConfirmTarget] = useState<string | null>(null);
   const [deleting, setDeleting] = useState<string | null>(null);
@@ -39,7 +47,15 @@ export function useDangerRows() {
   const runDanger = async (row: DangerRow) => {
     setDeleting(row.id);
     try {
-      await dangerAction.mutateAsync(row);
+      if (row.id === 'cycle-all') {
+        // Without her days the number is not known: nothing is deleted then.
+        if (!fasts.known) throw new Error('fasts to make up not loaded');
+        await dangerAction.mutateAsync({
+          ...row,
+          endpoint: `${row.endpoint}?today=${salatToday()}`,
+          ...(fasts.dates.length ? { body: { fastsLeft: fasts.left } } : {}),
+        });
+      } else await dangerAction.mutateAsync(row);
       await queryClient.invalidateQueries();
       toast.success(
         t('settings.toast.dangerDone', { label: row.label, defaultValue: '{{label}}: done.' })
