@@ -31,7 +31,7 @@ import {
   type CalculationMethodId,
   regionPrayerDefaults,
   dismissPrayerDefaultsSuggestion,
-  countryAt,
+  timetableCountryAt,
   regionCountry,
 } from '@bustandeen/core';
 
@@ -72,7 +72,7 @@ export default function PrayerTimeSettings({
   const [changingLocation, setChangingLocation] = useState(false);
   // Where the place's country default is matched to its official timetable
   // (audits R0a/R0c/R0d), say so: the times are not the bare method.
-  const placeCountry = location ? countryAt(location.latitude, location.longitude) : null;
+  const placeCountry = location ? timetableCountryAt(location.latitude, location.longitude) : null;
   const calibration = countryTimeAdjustments(placeCountry, calcMethod);
   const placeCountryName = placeCountry
     ? countryName(placeCountry, i18n.language === 'bn' ? 'bn' : 'en')

@@ -262,6 +262,11 @@ export const CREDITS: Record<BayanLang, Credit[]> = {
       who: 'OpenStreetMap contributors',
       href: 'https://www.openstreetmap.org/copyright',
     },
+    {
+      what: 'The border of Bangladesh, for the right clock near it',
+      who: 'OpenStreetMap contributors, under the Open Database License',
+      href: 'https://www.openstreetmap.org/copyright',
+    },
     { what: 'Country flags', who: 'Flagpedia (flagcdn.com)', href: 'https://flagpedia.net' },
     {
       what: 'Fonts',
@@ -303,6 +308,11 @@ export const CREDITS: Record<BayanLang, Credit[]> = {
     {
       what: 'স্থানের নাম (শুধু চালু করলে)',
       who: 'OpenStreetMap অবদানকারীরা',
+      href: 'https://www.openstreetmap.org/copyright',
+    },
+    {
+      what: 'বাংলাদেশের সীমান্তরেখা, কাছের এলাকায় সঠিক সময় দেখাতে',
+      who: 'OpenStreetMap অবদানকারীরা, Open Database License-এর অধীনে',
       href: 'https://www.openstreetmap.org/copyright',
     },
     { what: 'দেশের পতাকা', who: 'Flagpedia (flagcdn.com)', href: 'https://flagpedia.net' },
