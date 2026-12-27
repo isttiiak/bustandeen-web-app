@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.234.2',
+    date: '2026-12-27',
+    text: {
+      en: {
+        title: 'A Bangla tafsir first for Bangla readers',
+        added: [
+          "With the app in Bangla, the tafsir opens with Abu Bakr Zakaria's. If you chose another one, it stays as you chose it.",
+        ],
+      },
+      bn: {
+        title: 'বাংলা পাঠকদের জন্য প্রথমে বাংলা তাফসীর',
+        added: [
+          'অ্যাপ বাংলায় থাকলে তাফসীর এখন আবু বকর জাকারিয়ার তাফসীর দিয়ে খোলে। আপনি অন্য তাফসীর বেছে নিয়ে থাকলে সেটিই থাকবে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.234.1',
     date: '2026-12-27',
     text: {

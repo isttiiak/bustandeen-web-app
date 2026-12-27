@@ -2,6 +2,16 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.234.2 - Bangla readers see a Bangla tafsir first - 2026-12-27
+
+### Changed
+
+- With the app in Bangla, the tafsir panel opens with Abu Bakr Zakaria's tafsir (166) instead of the English Ibn Kathir. A tafsir the user chose stays, in both languages and on all their devices; the default is never stored (`utils/tafsir.ts`).
+
+### Fixed
+
+- A choice that arrived from the account while the reader was open was not used until it was opened again.
+
 ## v5.234.1 - Late translations still appear, and tafsir is easier to read - 2026-12-27
 
 ### Fixed
