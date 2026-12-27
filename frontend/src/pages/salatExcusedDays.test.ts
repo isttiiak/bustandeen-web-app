@@ -19,6 +19,10 @@ const ui = vi.hoisted(() => ({ discreetMode: false, salatCalendarFlowers: false 
 vi.mock('../store/useUiStore.js', () => ({
   useUiStore: (pick: (s: typeof ui) => unknown) => pick(ui),
 }));
+vi.mock('../utils/prefsPulled.js', async (original) => ({
+  ...(await original<object>()),
+  prefsPulled: () => true,
+}));
 vi.mock('react-i18next', async (original) => ({
   ...(await original<object>()),
   useTranslation: () => ({
@@ -142,6 +146,7 @@ describe('the week strip', () => {
         setExpandedPrayer: () => {},
         setSelectedDate: () => {},
         excusedDates: new Set(EXCUSED),
+        known: true,
         weekDays: cells.slice(-7),
       })
     );

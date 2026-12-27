@@ -10,6 +10,8 @@ export interface SalatMonthCalendarProps {
   calendarDataMap: Map<string, number>;
   /** Rayhanah days: a flower-coloured dot, never a missed one (discreet mode: an ordinary full day) */
   excusedDates: ReadonlySet<string>;
+  /** Her days are known. Before that a past day has no dot: it could be one of them. */
+  known: boolean;
   calendarOpen: boolean;
   selectedDate: string;
   setCalMonth: React.Dispatch<React.SetStateAction<string>>;
@@ -24,6 +26,7 @@ export default function SalatMonthCalendar({
   calMonth,
   calendarDataMap,
   excusedDates,
+  known,
   calendarOpen,
   selectedDate,
   setCalMonth,
@@ -101,7 +104,7 @@ export default function SalatMonthCalendar({
                     const isExcused = !discreet && excusedDates.has(dateStr);
                     const dot = isExcused
                       ? 'bg-brand-pink'
-                      : completed != null
+                      : completed != null && (known || isTod)
                         ? dayDotClass(discreet ? shownDone(dateStr, completed) : completed)
                         : undefined;
                     cells.push(

@@ -23,7 +23,7 @@ import {
   wasDhikrCredited,
   setDhikrCredited,
 } from '../utils/salatPrefs.js';
-import { excusedShownAs, useDiscreet } from '../hooks/useDiscreet.js';
+import { excusedShownAs, useDiscreet, useDiscreetRows } from '../hooks/useDiscreet.js';
 import { celebrateSmall, celebrateAllPrayers } from '../utils/celebrate.js';
 import {
   BookOpenIcon,
@@ -36,6 +36,8 @@ import {
 import { CrescentIcon, MosqueIcon, PrayerGlyph, TasbihIcon } from './icons/IslamicIcons.js';
 import { CARD, SECTION_TITLE } from './bustanStyles.js';
 import ExcusedPrayerRow from './salat/ExcusedPrayerRow.js';
+import { DiscreetDoneRow, DiscreetNotYetRow } from './salat/DiscreetPrayerRow.js';
+import TarawihRow, { chip } from './ramadan/TarawihRow.js';
 import { MIN_RAKAT, naflChoices, suggestedRakat } from './salat/salatParts.js';
 
 /**
@@ -61,12 +63,6 @@ const PRAYERS: { id: PrayerId; name: string }[] = [
 ];
 
 const NO_PRAYERS: PrayerId[] = [];
-
-/** Small toggle chip used for Done / Kaza / after-salat tags (T3.2). */
-const chip = (on: boolean, onCls: string) =>
-  `inline-flex items-center gap-1 px-2 py-1 rounded-control text-[11px] font-bold border transition-colors ${
-    on ? onCls : 'bg-brand-deep border-brand-border text-white/75 hover:text-white'
-  }`;
 
 export default function RamadanSalatCard({
   date,
@@ -100,6 +96,7 @@ export default function RamadanSalatCard({
   const { data: log } = salatQuery;
   const unanswered = useUnanswered()(salatQuery);
   const discreet = useDiscreet();
+  const discreetRows = useDiscreetRows();
   const updatePrayer = useUpdatePrayer();
   const updateNafl = useUpdateNaflDay();
   const { data: naflOfDay } = useNaflDay(naflDay);
@@ -252,6 +249,11 @@ export default function RamadanSalatCard({
               const status = normalise(entry?.status);
               const done = status === 'completed' || status === 'kaza';
               const isOpen = openPrayer === p.id;
+              // Every row is drawn as an excused one would be; one just marked stays open
+              if (discreetRows && status === 'completed' && !isOpen)
+                return <DiscreetDoneRow key={p.id} {...p} onOpen={() => setOpenPrayer(p.id)} />;
+              if (discreetRows && !done && excusedShownAs(p.id, date, true) === 'pending')
+                return <DiscreetNotYetRow key={p.id} {...p} />;
               const name = translateSalatName(p.id, p.name, t);
               return (
                 <div
@@ -377,29 +379,7 @@ export default function RamadanSalatCard({
               Only rendered when the owning page supplies the handler, i.e.
               during Ramadan. */}
           {onToggleTarawih && (
-            <button
-              onClick={onToggleTarawih}
-              aria-pressed={!!tarawih}
-              className={`mt-1.5 w-full flex items-center gap-2 rounded-control border p-2.5 text-left transition-colors ${
-                tarawih
-                  ? 'border-brand-info/50 bg-brand-info/10'
-                  : 'border-brand-border bg-brand-surface/50 hover:border-brand-info/40'
-              }`}
-            >
-              <MosqueIcon className="w-5 h-5 shrink-0 text-brand-info" aria-hidden="true" />
-              <span className="flex-1 min-w-0 text-sm font-bold text-white/90">
-                {t('ramadanSalat.tarawih')}
-                <span className="block text-[11px] font-semibold text-white/65">
-                  {tarawihNight ?? t('ramadanSalat.tarawihSub')}
-                </span>
-              </span>
-              <span
-                className={chip(!!tarawih, 'bg-brand-info/20 border-brand-info/60 text-brand-info')}
-              >
-                {tarawih && <CheckIcon className="w-3.5 h-3.5" aria-hidden="true" />}
-                {tarawih ? t('ramadanSalat.prayed') : t('ramadanSalat.markDone')}
-              </span>
-            </button>
+            <TarawihRow on={!!tarawih} night={tarawihNight} onToggle={onToggleTarawih} />
           )}
 
           {/* Nafl: extra weight in Ramadan, so it lives here rather than a page away */}

@@ -24,6 +24,8 @@ import {
 import { SalatPerPrayerCards } from '../components/salat/SalatPerPrayerCards.js';
 import { SalatPrayerCalendar } from '../components/salat/SalatPrayerCalendar.js';
 import { useSalatAnalyticsPage } from '../components/salat/useSalatAnalyticsPage.js';
+import { useDiscreetStats } from '../hooks/useDiscreet.js';
+import { useExcusedDates } from '../hooks/useExcusedDays.js';
 
 export default function SalatAnalytics() {
   const { t } = useTranslation();
@@ -55,6 +57,8 @@ export default function SalatAnalytics() {
   } = useSalatAnalyticsPage();
 
   const todayStr = prayerToday;
+  const discreet = useDiscreetStats();
+  const daysKnown = useExcusedDates().known;
 
   const DAY_LABELS = [
     t('salatAnalytics.dayFri'),
@@ -126,12 +130,16 @@ export default function SalatAnalytics() {
                   <SalatPerPrayerCards data={data} />
 
                   {/* By day of week — completion rate per weekday, Islamic-week order */}
-                  <SalatWeekdayCard
-                    data={data}
-                    dayLabels={DAY_LABELS}
-                    chartInfo={chartInfo}
-                    setInfoTopic={setInfoTopic}
-                  />
+                  {/* Not in discreet mode, for any period: an excused weekday would read "-" here and an
+                      excused date "0 of 0" in the mosque trend, and a card that comes and goes would hint too. */}
+                  {!discreet && (
+                    <SalatWeekdayCard
+                      data={data}
+                      dayLabels={DAY_LABELS}
+                      chartInfo={chartInfo}
+                      setInfoTopic={setInfoTopic}
+                    />
+                  )}
 
                   {/* Prayer timing + missed reasons — side by side on wider screens */}
                   <SalatTimingAndReasons
@@ -164,20 +172,25 @@ export default function SalatAnalytics() {
                   />
 
                   {/* Mosque frequency trend — weekly attendance rate, last 12 weeks max */}
-                  <SalatMosqueTrendSection
-                    data={data}
-                    chartInfo={chartInfo}
-                    setInfoTopic={setInfoTopic}
-                  />
+                  {!discreet && (
+                    <SalatMosqueTrendSection
+                      data={data}
+                      chartInfo={chartInfo}
+                      setInfoTopic={setInfoTopic}
+                    />
+                  )}
 
                   {/* Prayer Calendar — horizontal (weeks flow left→right, days top→bottom) */}
-                  <SalatPrayerCalendar
-                    data={data}
-                    todayStr={todayStr}
-                    dayLabels={DAY_LABELS}
-                    chartInfo={chartInfo}
-                    setInfoTopic={setInfoTopic}
-                  />
+                  {/* Not before her days are known: an excused week would be blank, which tells */}
+                  {daysKnown && (
+                    <SalatPrayerCalendar
+                      data={data}
+                      todayStr={todayStr}
+                      dayLabels={DAY_LABELS}
+                      chartInfo={chartInfo}
+                      setInfoTopic={setInfoTopic}
+                    />
+                  )}
                 </>
               )}
             </>
