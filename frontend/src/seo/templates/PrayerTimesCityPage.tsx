@@ -82,50 +82,50 @@ export default function PrayerTimesCityPage({ lang, city, buildDate }: Props) {
         { label: cityLabel(city, lang) },
       ]}
     >
-      <h1 className="text-2xl sm:text-3xl font-black text-[#f1f5f9]">
+      <h1 className="font-display text-2xl sm:text-3xl font-bold text-white">
         {t.prayerTimes.heading(cityName(city, lang))}
       </h1>
-      <p className="text-[#94a3b8] mt-2">
+      <p className="text-white/75 mt-2">
         {t.prayerTimes.subheading(cityName(city, lang), cityCountry(city, lang))}
       </p>
-      <p className="text-xs text-[#94a3b8] mt-1">{dateStr}</p>
+      <p className="text-xs text-white/75 mt-1">{dateStr}</p>
 
-      <div className="mt-6 rounded-2xl border border-[#1e2d42] bg-[#0d1520] divide-y divide-[#1e2d42] overflow-hidden">
+      <div className="mt-6 rounded-card border border-brand-border bg-brand-deep shadow-elev-2 divide-y divide-brand-border overflow-hidden">
         {PRAYER_ROWS.map(({ key, icon }) => (
           <div key={key} className="flex items-center justify-between gap-3 px-4 py-3">
-            <span className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0 text-[#f1f5f9] font-semibold">
+            <span className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0 text-white font-semibold">
               <span className="whitespace-nowrap">
                 <span aria-hidden>{icon}</span> {rowLabel(key)}
               </span>
               {isUsualAsr(key) && (
-                <span className="whitespace-nowrap text-[10px] font-semibold text-[#f59e0b] border border-[#f59e0b]/40 rounded-full px-2 py-0.5">
+                <span className="whitespace-nowrap text-[10px] font-semibold text-brand-gold border border-brand-gold/40 rounded-full px-2 py-0.5">
                   {t.prayerTimes.usualBadge}
                 </span>
               )}
             </span>
-            <span className="shrink-0 whitespace-nowrap text-[#10b981] font-black tabular-nums">
+            <span className="shrink-0 whitespace-nowrap text-brand-emerald font-black tabular-nums">
               {formatTimeInZone(times[key], city.timezone, locale)}
             </span>
           </div>
         ))}
       </div>
 
-      <p className="text-xs text-[#94a3b8] mt-3">
+      <p className="text-xs text-white/75 mt-3">
         {t.prayerTimes.methodNote(
           countryTimeAdjustments(city.countryCode, times.method)?.methodName ??
             t.prayerTimes.methodNames[times.method],
           localCountry
         )}
       </p>
-      <p className="text-xs text-[#94a3b8] mt-1">{t.prayerTimes.asrNote}</p>
+      <p className="text-xs text-white/75 mt-1">{t.prayerTimes.asrNote}</p>
       {city.countryCode === 'BD' && lang !== 'ar' && (
-        <p className="text-xs text-[#94a3b8] mt-1">
+        <p className="text-xs text-white/75 mt-1">
           {MONTHLY[lang].mosqueNote[0]}
           <a
             href={ISLAMIC_FOUNDATION_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#10b981] underline underline-offset-2"
+            className="text-brand-emerald underline underline-offset-2"
           >
             {MONTHLY[lang].mosqueNote[1]}
           </a>
@@ -135,7 +135,7 @@ export default function PrayerTimesCityPage({ lang, city, buildDate }: Props) {
 
       <a
         href="https://bustandeen.com/prayer-times"
-        className="mt-5 inline-block rounded-xl bg-[#10b981] text-[#080c12] font-bold text-sm px-4 py-2.5 no-underline"
+        className="mt-5 inline-flex items-center justify-center min-h-[44px] rounded-control bg-brand-emerald-dim text-on-color font-bold text-sm px-4 py-2.5 no-underline shadow-elev-1 hover:brightness-110 transition"
       >
         {t.prayerTimes.liveAppCta}
       </a>
@@ -144,14 +144,14 @@ export default function PrayerTimesCityPage({ lang, city, buildDate }: Props) {
         <p className="mt-5 flex flex-col gap-2 text-sm">
           <a
             href={langPath(lang, monthPagePath(city.slug, ymInZone(buildDate)))}
-            className="text-[#10b981] no-underline hover:underline"
+            className="inline-flex items-center text-brand-emerald no-underline hover:underline"
           >
             {MONTHLY[lang].monthlyCta(lang === 'bn' ? monthly.bn : monthly.en)} →
           </a>
           {/* #pdf: the monthly page opens its print window (static-entry.ts) */}
           <a
             href={`${langPath(lang, monthPagePath(city.slug, ymInZone(buildDate)))}#pdf`}
-            className="text-[#10b981] no-underline hover:underline"
+            className="inline-flex items-center text-brand-emerald no-underline hover:underline"
           >
             {PRINT[lang].monthlyPdf(lang === 'bn' ? monthly.bn : monthly.en)} →
           </a>
@@ -162,7 +162,7 @@ export default function PrayerTimesCityPage({ lang, city, buildDate }: Props) {
         <p className="mt-5 text-sm">
           <a
             href={langPath(lang, `/prayer-times/${partOf.citySlug}`)}
-            className="text-[#10b981] no-underline hover:underline"
+            className="inline-flex items-center text-brand-emerald no-underline hover:underline"
           >
             {t.prayerTimes.partOfDistrict(lang === 'bn' ? partOf.bn : partOf.en)} →
           </a>
@@ -170,24 +170,27 @@ export default function PrayerTimesCityPage({ lang, city, buildDate }: Props) {
       )}
 
       <div className="mt-6 flex flex-wrap gap-3 text-sm">
-        <a href="/qibla" className="text-[#10b981] no-underline hover:underline">
+        <a
+          href="/qibla"
+          className="inline-flex items-center text-brand-emerald no-underline hover:underline"
+        >
           {t.qibla.liveAppCta} →
         </a>
         <a
           href={langPath(lang, `/ramadan-calendar/${city.slug}`)}
-          className="text-[#10b981] no-underline hover:underline"
+          className="inline-flex items-center text-brand-emerald no-underline hover:underline"
         >
           {t.prayerTimes.ramadanCta(cityName(city, lang))} →
         </a>
       </div>
 
       <section className="mt-10">
-        <h2 className="text-lg font-bold text-[#f1f5f9]">{t.prayerTimes.faqTitle}</h2>
+        <h2 className="font-display text-lg font-bold text-white">{t.prayerTimes.faqTitle}</h2>
         <dl className="mt-3 space-y-4">
           {faq.map((f, i) => (
             <div key={i}>
-              <dt className="font-semibold text-[#f1f5f9] text-sm">{f.q}</dt>
-              <dd className="text-[#94a3b8] text-sm mt-1">{f.a}</dd>
+              <dt className="font-semibold text-white text-sm">{f.q}</dt>
+              <dd className="text-white/75 text-sm mt-1">{f.a}</dd>
             </div>
           ))}
         </dl>

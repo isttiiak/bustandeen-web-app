@@ -39,6 +39,13 @@ const lazyLocales: BackendModule = {
   },
 };
 
+/** The page says which language it is in: screen readers pick the voice, and
+ * browsers the hyphenation and the "translate?" offer, by this. */
+const markDocument = (lng: string) => {
+  if (typeof document !== 'undefined') document.documentElement.lang = lng.split('-')[0] || 'en';
+};
+i18n.on('languageChanged', () => markDocument(i18n.resolvedLanguage ?? 'en'));
+
 /** Resolves once the detected language's strings are loaded; main.tsx waits
  * for it before the first render, so no screen shows raw keys or English
  * first. */

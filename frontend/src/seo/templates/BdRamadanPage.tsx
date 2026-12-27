@@ -133,7 +133,6 @@ export default function BdRamadanPage({ lang, district, city, plan, ym, qr }: Pr
   return (
     <Layout
       lang={lang}
-      look="bustan"
       printable
       barePath={barePath}
       langs={MONTHLY_LANGS}
@@ -163,7 +162,7 @@ export default function BdRamadanPage({ lang, district, city, plan, ym, qr }: Pr
         plan={plan}
         className="mt-2 text-sm font-semibold text-white print:mt-0 print:mb-2 print:text-[8pt]"
       />
-      <RamadanShiftControl lang={lang} barePath={barePath} look="bustan" />
+      <RamadanShiftControl lang={lang} barePath={barePath} />
 
       <RamadanDownloads lang={lang} className="mt-4" />
       <OtherTownLink lang={lang} className="mt-2" />

@@ -400,7 +400,7 @@ export function ReaderScrollView({
           </button>
         )}
         {(picked || reciting) && (
-          <div className="pointer-events-auto w-full max-w-3xl rounded-t-card border border-b-0 border-brand-border bg-brand-deep shadow-elev-3 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] space-y-1.5 animate-[dock-up_220ms_ease-out] motion-reduce:animate-none">
+          <div className="pointer-events-auto w-full max-w-3xl rounded-t-card border border-b-0 border-brand-border bg-brand-deep/85 backdrop-blur-md backdrop-saturate-150 shadow-elev-3 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] space-y-1.5 animate-[dock-up_220ms_ease-out] motion-reduce:animate-none">
             {reciting && (
               <RecitationBar player={player} title={titleOf(reciting)} onStop={stopReciting} />
             )}

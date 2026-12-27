@@ -27,7 +27,6 @@ export default function BdDistrictsIndexPage({ lang, ym }: Props) {
     <Layout
       lang={lang}
       langs={MONTHLY_LANGS}
-      look="bustan"
       barePath="/prayer-times/bangladesh"
       breadcrumbs={[{ label: t.home, path: `${SITE}/` }, { label: t.breadcrumbPrayerTimes }]}
     >

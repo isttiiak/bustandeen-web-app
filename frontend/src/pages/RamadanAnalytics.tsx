@@ -239,7 +239,7 @@ export default function RamadanAnalytics() {
             </p>
             <Link
               to="/ramadan"
-              className="inline-block mt-4 text-brand-gold font-semibold text-sm underline underline-offset-2"
+              className="inline-flex items-center mt-4 text-brand-gold font-semibold text-sm underline underline-offset-2"
             >
               {t('ramadanAnalytics.goToTracker')}
             </Link>

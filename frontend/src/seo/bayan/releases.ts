@@ -21,6 +21,44 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.235.0',
+    date: '2026-12-27',
+    text: {
+      en: {
+        title: 'Calmer words and a quieter Quran reader',
+        added: [
+          'We read every screen again, in English and Bangla. The Bangla now sounds like Bangla, and each word is spelled one way everywhere.',
+          'The Quran reader has fewer buttons. Tap the āyah number at the top to jump to another āyah. Pause, volume and speed appear only while an āyah is being recited.',
+          'Tabs and buttons you have chosen are now easy to see.',
+          'The footer is much smaller, and links to our other free apps, Pencekeep and Foldline, and to our Facebook page.',
+          'In Bangla, the time left until a prayer is now written in Bangla.',
+        ],
+        fixed: [
+          'The Witr and Eid prayer reminders no longer state one school’s ruling for everyone. What each school holds is on the "Sources & checks" page.',
+          'The browser tab now shows the name of the page you are on, and in the reader the name of the surah.',
+          'Screen readers now read the Bangla app as Bangla.',
+          'In Bangla, the list of data you can erase in Settings is now in Bangla.',
+        ],
+      },
+      bn: {
+        title: 'আরও সহজ ভাষা, আরও শান্ত কুরআন পাঠ',
+        added: [
+          'বাংলা ও ইংরেজি, দুই ভাষাতেই প্রতিটি পাতা আমরা আবার পড়ে দেখেছি। বাংলা এখন সহজ ও স্বাভাবিক, আর একই শব্দের বানান সব জায়গায় একই।',
+          'কুরআন পড়ার পাতায় বোতাম কমেছে। অন্য আয়াতে যেতে উপরের আয়াত নম্বরে চাপুন। বিরতি, ভলিউম ও গতির বোতাম আসে শুধু তিলাওয়াত চলার সময়।',
+          'কোন ট্যাব বা বোতাম বেছে নিয়েছেন, তা এখন সহজেই চোখে পড়ে।',
+          'পাতার নিচের অংশ এখন অনেক ছোট। সেখানে আমাদের অন্য দুটি ফ্রি অ্যাপ Pencekeep ও Foldline এবং ফেসবুক পেজের লিংক আছে।',
+          'নামাযের কত সময় বাকি, তা এখন বাংলায় লেখা থাকে।',
+        ],
+        fixed: [
+          'বিতর ও ইদের নামাযের কার্ডে এখন শুধু মনে করিয়ে দেওয়া হয়। কোন মাযহাবের কী মত, তা "উৎস ও যাচাই" পাতায় আছে।',
+          'ব্রাউজারের ট্যাবে এখন যে পাতায় আছেন তার নাম দেখা যায়, আর কুরআন পড়ার সময় সূরার নাম।',
+          'স্ক্রিন রিডার এখন বাংলা অ্যাপকে বাংলা হিসেবেই পড়ে।',
+          'সেটিংসে কোন কোন তথ্য মুছতে পারেন, সেই তালিকা এখন বাংলায়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.234.4',
     date: '2026-12-27',
     text: {

@@ -67,12 +67,12 @@ export default function SalatWeekStrip({
                 aria-pressed={isSel}
                 className={`hit-44 flex-1 min-w-0 flex flex-col items-center gap-1 py-2 rounded-control border transition-colors ${
                   isSel
-                    ? 'bg-brand-deep border-brand-emerald/50 shadow-elev-1'
+                    ? 'bg-brand-emerald/20 border-brand-emerald ring-1 ring-inset ring-brand-emerald shadow-elev-1'
                     : 'bg-brand-deep/50 border-brand-border/60 hover:border-brand-emerald/30'
                 }`}
               >
                 <span
-                  className={`text-[9px] uppercase font-bold ${isTod ? 'text-brand-emerald' : 'text-white/50'}`}
+                  className={`text-[9px] uppercase font-bold ${isTod ? 'text-brand-emerald' : 'text-white/60'}`}
                 >
                   {formatLocaleDate(new Date(d.date + 'T12:00:00'), { weekday: 'narrow' })}
                 </span>
@@ -112,16 +112,11 @@ export default function SalatWeekStrip({
             aria-expanded={calendarOpen}
             className={`shrink-0 flex flex-col items-center justify-center gap-1 px-2 py-2 rounded-control border transition-colors ${
               calendarOpen
-                ? 'bg-brand-emerald/15 border-brand-emerald/50 text-brand-emerald'
+                ? 'bg-brand-emerald-dim border-brand-emerald-dim text-on-color shadow-elev-1'
                 : 'bg-brand-deep/50 border-brand-border/60 text-white/60 hover:border-brand-emerald/30 hover:text-white'
             }`}
           >
-            <CalendarDaysIcon className="w-4 h-4" />
-            <span className="text-[9px] font-bold uppercase">
-              {formatLocaleDate(new Date(selectedDate.substring(0, 7) + '-15T12:00:00'), {
-                month: 'narrow',
-              })}
-            </span>
+            <CalendarDaysIcon className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
       )}

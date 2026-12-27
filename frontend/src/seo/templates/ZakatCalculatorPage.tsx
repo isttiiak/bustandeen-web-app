@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CHROME, type SeoLang } from '../locales/chrome.js';
 import Layout, { langPath } from '../components/Layout.js';
+import { PENCEKEEP_URL } from '../../utils/siteLinks.js';
 import JsonLd, { breadcrumbJsonLd, faqJsonLd } from '../components/JsonLd.js';
 import { toHijri, hijriToGregorian } from '../utils/calc.js';
 import {
@@ -40,7 +41,7 @@ interface FieldProps {
 function MoneyField({ label, value, onChange }: FieldProps) {
   return (
     <label className="block">
-      <span className="text-xs text-[#94a3b8]">{label}</span>
+      <span className="text-xs text-white/75">{label}</span>
       <input
         type="number"
         inputMode="decimal"
@@ -48,7 +49,7 @@ function MoneyField({ label, value, onChange }: FieldProps) {
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder="0"
-        className="mt-1 w-full rounded-lg bg-[#141e2e] border border-[#1e2d42] text-[#f1f5f9] px-3 py-2 text-sm"
+        className="mt-1 w-full rounded-control bg-brand-surface border border-brand-border text-white px-3 py-2 text-sm"
       />
     </label>
   );
@@ -107,23 +108,21 @@ export default function ZakatCalculatorPage({ lang }: Props) {
         { label: t.breadcrumbZakat },
       ]}
     >
-      <h1 className="text-2xl sm:text-3xl font-black text-[#f1f5f9]">{t.zakat.title}</h1>
-      <p className="text-[#94a3b8] mt-2">{t.zakat.subtitle}</p>
-      <p className="text-xs text-[#94a3b8] mt-3">{t.zakat.pricesAsOfLabel(PRICES_AS_OF)}</p>
+      <h1 className="font-display text-2xl sm:text-3xl font-bold text-white">{t.zakat.title}</h1>
+      <p className="text-white/75 mt-2">{t.zakat.subtitle}</p>
+      <p className="text-xs text-white/75 mt-3">{t.zakat.pricesAsOfLabel(PRICES_AS_OF)}</p>
 
       {/* Nisab standard */}
-      <div className="mt-6 rounded-2xl border border-[#1e2d42] bg-[#0d1520] p-4">
-        <p className="text-xs uppercase tracking-widest text-[#94a3b8] mb-2">
-          {t.zakat.nisabTitle}
-        </p>
+      <div className="mt-6 rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4">
+        <p className="text-xs uppercase tracking-widest text-white/75 mb-2">{t.zakat.nisabTitle}</p>
         <div className="flex gap-2">
           <button
             type="button"
             onClick={() => setStandard('silver')}
-            className={`flex-1 rounded-lg px-3 py-2 text-sm font-bold ${
+            className={`flex-1 rounded-control px-3 py-2 text-sm font-bold ${
               standard === 'silver'
-                ? 'bg-[#10b981] text-[#080c12]'
-                : 'bg-[#141e2e] border border-[#1e2d42] text-[#94a3b8]'
+                ? 'bg-brand-emerald-dim text-on-color shadow-elev-1'
+                : 'bg-brand-surface border border-brand-border text-white/75'
             }`}
           >
             {t.zakat.nisabSilverLabel}
@@ -131,25 +130,25 @@ export default function ZakatCalculatorPage({ lang }: Props) {
           <button
             type="button"
             onClick={() => setStandard('gold')}
-            className={`flex-1 rounded-lg px-3 py-2 text-sm font-bold ${
+            className={`flex-1 rounded-control px-3 py-2 text-sm font-bold ${
               standard === 'gold'
-                ? 'bg-[#10b981] text-[#080c12]'
-                : 'bg-[#141e2e] border border-[#1e2d42] text-[#94a3b8]'
+                ? 'bg-brand-emerald-dim text-on-color shadow-elev-1'
+                : 'bg-brand-surface border border-brand-border text-white/75'
             }`}
           >
             {t.zakat.nisabGoldLabel}
           </button>
         </div>
-        <p className="text-xs text-[#94a3b8] mt-2">{t.zakat.nisabStandardHint}</p>
-        <p className="text-sm font-bold text-[#10b981] mt-2">
+        <p className="text-xs text-white/75 mt-2">{t.zakat.nisabStandardHint}</p>
+        <p className="text-sm font-bold text-brand-emerald mt-2">
           {t.zakat.nisabTitle}: {fmtCurrency(nisabThreshold, lang)}
         </p>
-        <p className="text-xs text-[#94a3b8] mt-3 font-semibold">{t.zakat.madhabTitle}</p>
-        <p className="text-xs text-[#94a3b8] mt-1 leading-relaxed">{t.zakat.madhabNote}</p>
+        <p className="text-xs text-white/75 mt-3 font-semibold">{t.zakat.madhabTitle}</p>
+        <p className="text-xs text-white/75 mt-1 leading-relaxed">{t.zakat.madhabNote}</p>
       </div>
 
       {/* Jewelry disclosure */}
-      <div className="mt-4 rounded-2xl border border-[#1e2d42] bg-[#0d1520] p-4">
+      <div className="mt-4 rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4">
         <label className="flex items-start gap-2 cursor-pointer">
           <input
             type="checkbox"
@@ -157,17 +156,17 @@ export default function ZakatCalculatorPage({ lang }: Props) {
             onChange={(e) => setIncludeJewelry(e.target.checked)}
             className="mt-0.5"
           />
-          <span className="text-sm font-semibold text-[#f1f5f9]">{t.zakat.jewelryLabel}</span>
+          <span className="text-sm font-semibold text-white">{t.zakat.jewelryLabel}</span>
         </label>
-        <p className="text-xs text-[#94a3b8] mt-2 leading-relaxed">{t.zakat.jewelryNote}</p>
-        <p className="text-xs text-[#10b981] mt-2">
+        <p className="text-xs text-white/75 mt-2 leading-relaxed">{t.zakat.jewelryNote}</p>
+        <p className="text-xs text-brand-emerald mt-2">
           {includeJewelry ? t.zakat.jewelryIncludedHint : t.zakat.jewelryExcludedHint}
         </p>
       </div>
 
       {/* Assets */}
-      <div className="mt-4 rounded-2xl border border-[#1e2d42] bg-[#0d1520] p-4 space-y-3">
-        <p className="text-xs uppercase tracking-widest text-[#94a3b8]">{t.zakat.assetsTitle}</p>
+      <div className="mt-4 rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4 space-y-3">
+        <p className="text-xs uppercase tracking-widest text-white/75">{t.zakat.assetsTitle}</p>
         <div className="grid sm:grid-cols-2 gap-3">
           <MoneyField label={t.zakat.cashLabel} value={cash} onChange={setCash} />
           <MoneyField label={t.zakat.goldValueLabel} value={goldValue} onChange={setGoldValue} />
@@ -189,72 +188,85 @@ export default function ZakatCalculatorPage({ lang }: Props) {
           />
         </div>
 
-        <div className="pt-3 border-t border-[#1e2d42] space-y-1">
-          <p className="text-xs text-[#94a3b8] flex justify-between">
+        <div className="pt-3 border-t border-brand-border space-y-1">
+          <p className="text-xs text-white/75 flex justify-between">
             <span>{t.zakat.totalLabel}</span>
             <span>{fmtCurrency(totalAssets, lang)}</span>
           </p>
-          <p className="text-sm font-bold text-[#f1f5f9] flex justify-between">
+          <p className="text-sm font-bold text-white flex justify-between">
             <span>{t.zakat.netZakatableLabel}</span>
             <span>{fmtCurrency(netZakatable, lang)}</span>
           </p>
         </div>
 
-        <div className="rounded-xl bg-[#141e2e] p-3">
+        <div className="rounded-control bg-brand-surface p-3">
           {aboveNisab ? (
-            <p className="text-sm font-bold text-[#10b981]">
+            <p className="text-sm font-bold text-brand-emerald">
               {t.zakat.aboveNisabMsg(fmtCurrency(zakatDue, lang))}
             </p>
           ) : (
-            <p className="text-sm text-[#94a3b8]">{t.zakat.belowNisabMsg}</p>
+            <p className="text-sm text-white/75">{t.zakat.belowNisabMsg}</p>
           )}
-          <p className="text-xs text-[#94a3b8] mt-2">{t.zakat.rateNote}</p>
+          <p className="text-xs text-white/75 mt-2">{t.zakat.rateNote}</p>
         </div>
       </div>
 
+      <a
+        href={PENCEKEEP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-4 flex items-center gap-3 min-h-[44px] rounded-control border border-brand-border px-4 py-3 text-xs text-white/75 leading-relaxed hover:text-white hover:border-brand-emerald/40"
+      >
+        <span className="flex-1">{t.zakat.moneyTracker}</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+
       {/* Hawl tracker */}
-      <div className="mt-4 rounded-2xl border border-[#1e2d42] bg-[#0d1520] p-4">
-        <p className="text-xs uppercase tracking-widest text-[#94a3b8] mb-2">{t.zakat.hawlTitle}</p>
-        <p className="text-xs text-[#94a3b8] mb-2">{t.zakat.hawlNote}</p>
+      <div className="mt-4 rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4">
+        <p className="text-xs uppercase tracking-widest text-white/75 mb-2">{t.zakat.hawlTitle}</p>
+        <p className="text-xs text-white/75 mb-2">{t.zakat.hawlNote}</p>
         <label className="block">
-          <span className="text-xs text-[#94a3b8]">{t.zakat.hawlStartLabel}</span>
+          <span className="text-xs text-white/75">{t.zakat.hawlStartLabel}</span>
           <input
             type="date"
             value={hawlStart}
             onChange={(e) => setHawlStart(e.target.value)}
-            className="mt-1 w-full rounded-lg bg-[#141e2e] border border-[#1e2d42] text-[#f1f5f9] px-3 py-2 text-sm"
+            className="mt-1 w-full rounded-control bg-brand-surface border border-brand-border text-white px-3 py-2 text-sm"
           />
         </label>
         {hawlResult ? (
-          <p className="text-sm font-bold text-[#10b981] mt-3">
+          <p className="text-sm font-bold text-brand-emerald mt-3">
             {t.zakat.hawlDueDateLabel}: {fmtDate(hawlResult.dueDate, lang)}.{' '}
             {t.zakat.hawlDaysLeftMsg(hawlResult.daysLeft)}
           </p>
         ) : (
-          <p className="text-xs text-[#94a3b8] mt-3">{t.zakat.hawlNotSetMsg}</p>
+          <p className="text-xs text-white/75 mt-3">{t.zakat.hawlNotSetMsg}</p>
         )}
       </div>
 
       {/* Disclaimer */}
-      <div className="mt-4 rounded-2xl border border-[#f59e0b]/30 bg-[#f59e0b]/5 p-4">
-        <p className="text-xs font-bold text-[#f59e0b]">{t.zakat.disclaimerTitle}</p>
-        <p className="text-xs text-[#94a3b8] mt-1 leading-relaxed">{t.zakat.disclaimer}</p>
+      <div className="mt-4 rounded-card border border-brand-gold/30 bg-brand-gold/5 p-4">
+        <p className="text-xs font-bold text-brand-gold">{t.zakat.disclaimerTitle}</p>
+        <p className="text-xs text-white/75 mt-1 leading-relaxed">{t.zakat.disclaimer}</p>
       </div>
 
       {/* FAQ */}
       <div className="mt-6 space-y-3">
-        <p className="text-xs uppercase tracking-widest text-[#94a3b8]">{t.zakat.faqTitle}</p>
+        <p className="text-xs uppercase tracking-widest text-white/75">{t.zakat.faqTitle}</p>
         {t.zakat.faq.map((f, i) => (
-          <div key={i} className="rounded-xl border border-[#1e2d42] bg-[#0d1520] p-4">
-            <p className="text-sm font-bold text-[#f1f5f9]">{f.q}</p>
-            <p className="text-xs text-[#94a3b8] mt-1.5 leading-relaxed">{f.a}</p>
+          <div
+            key={i}
+            className="rounded-control border border-brand-border bg-brand-deep shadow-elev-1 p-4"
+          >
+            <p className="text-sm font-bold text-white">{f.q}</p>
+            <p className="text-xs text-white/75 mt-1.5 leading-relaxed">{f.a}</p>
           </div>
         ))}
       </div>
 
       <a
         href="https://bustandeen.com/"
-        className="mt-5 inline-block rounded-xl bg-[#10b981] text-[#080c12] font-bold text-sm px-4 py-2.5 no-underline"
+        className="mt-5 inline-flex items-center justify-center min-h-[44px] rounded-control bg-brand-emerald-dim text-on-color font-bold text-sm px-4 py-2.5 no-underline shadow-elev-1 hover:brightness-110 transition"
       >
         {t.zakat.liveAppCta}
       </a>

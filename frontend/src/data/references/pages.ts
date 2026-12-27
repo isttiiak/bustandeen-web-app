@@ -25,15 +25,15 @@ export const REF_PAGES = {
   prayerTimes: { label: 'Prayer times', labelBn: 'নামাযের সময়', path: '/prayer-times' },
   musafir: { label: 'Musafir (travel)', labelBn: 'মুসাফির (সফর)', path: '/musafir' },
   fasting: { label: 'Fasting', labelBn: 'রোজা', path: '/fasting' },
-  ramadan: { label: 'Ramadan', labelBn: 'রমজান', path: '/ramadan' },
+  ramadan: { label: 'Ramadan', labelBn: 'রমযান', path: '/ramadan' },
   ramadanAnalytics: {
     label: 'Ramadan analytics',
-    labelBn: 'রমজান বিশ্লেষণ',
+    labelBn: 'রমযান বিশ্লেষণ',
     path: '/ramadan/analytics',
   },
   ramadanCalendar: {
     label: 'Ramadan calendars (public)',
-    labelBn: 'রমজান ক্যালেন্ডার (পাবলিক)',
+    labelBn: 'রমযান ক্যালেন্ডার (পাবলিক)',
     path: '/ramadan-calendar',
   },
   prayerTimesPublic: {
@@ -59,7 +59,7 @@ export const REF_PAGES = {
     labelBn: 'ইসলামিক ক্যালেন্ডার ও বিশেষ দিন',
     path: '/library/calendar',
   },
-  duas: { label: 'Duʿā library', labelBn: 'দুআ লাইব্রেরি', path: '/library/duas' },
+  duas: { label: 'Duʿā library', labelBn: 'দোয়া লাইব্রেরি', path: '/library/duas' },
   adhkar: {
     label: 'Morning & evening adhkar',
     labelBn: 'সকাল-সন্ধ্যার যিকির',
@@ -151,7 +151,7 @@ const FILE_RULES: [RegExp, Rule][] = [
     /components\/library\/adhkar/,
     r('adhkar', 'Adhkar routine: Quran text source', 'যিকিরের রুটিন: কুরআনের পাঠের উৎস'),
   ],
-  [/components\/RamadanSalatCard\.tsx$/, r('ramadan', 'Ramadan salat card', 'রমজানের সালাত কার্ড')],
+  [/components\/RamadanSalatCard\.tsx$/, r('ramadan', 'Ramadan salat card', 'রমযানের সালাত কার্ড')],
   [/components\/cycle\/CycleAnalytics/, r('cycleAnalytics', 'Patterns', 'প্যাটার্ন')],
   [
     /components\/cycle\/RayhanahFiqhCompanion/,
@@ -163,7 +163,7 @@ const FILE_RULES: [RegExp, Rule][] = [
   ],
   [
     /components\/cycle\/(RayhanahAdhkar|RayhanahGarden|rayhanahShared)/,
-    r('rayhanah', 'Adhkar garden (duʿā you can recite now)', 'যিকিরের বাগান (এখন পড়ার দুআ)'),
+    r('rayhanah', 'Adhkar garden (duʿā you can recite now)', 'যিকিরের বাগান (এখন পড়ার দোয়া)'),
   ],
   [
     /components\/cycle\/RayhanahDialogs/,
@@ -171,7 +171,7 @@ const FILE_RULES: [RegExp, Rule][] = [
   ],
   [
     /components\/cycle\/RayhanahFastingMakeup/,
-    r('rayhanah', 'Ramadan fasts to make up', 'রমজানের কাযা রোজা'),
+    r('rayhanah', 'Ramadan fasts to make up', 'রমযানের কাযা রোজা'),
   ],
   [
     /components\/cycle\/RayhanahArch/,
@@ -202,7 +202,7 @@ const FILE_RULES: [RegExp, Rule][] = [
     r(
       'home',
       'Special day card (Friday hour, Sūrat al-Kahf)',
-      'বিশেষ দিনের কার্ড (জুমার সময়, সূরা কাহফ)'
+      'বিশেষ দিনের কার্ড (জুমুআর সময়, সূরা কাহফ)'
     ),
   ],
   [
@@ -225,7 +225,7 @@ const FILE_RULES: [RegExp, Rule][] = [
   ],
   [
     /components\/ramadan\/RamadanCountdown/,
-    r('ramadan', 'Countdown to Ramadan', 'রমজানের কাউন্টডাউন'),
+    r('ramadan', 'Countdown to Ramadan', 'রমযানের কাউন্টডাউন'),
   ],
   [
     /components\/ramadan\/RamadanMonthGrid/,
@@ -245,7 +245,7 @@ const FILE_RULES: [RegExp, Rule][] = [
     r(
       'salat',
       'Prayer card guidance (sunnah after a shortened prayer, Witr)',
-      'নামাযের কার্ডের নির্দেশনা (কসরের পর সুন্নত, বিতর)'
+      'নামাযের কার্ডের নির্দেশনা (কসরের পর সুন্নাত, বিতর)'
     ),
   ],
   [
@@ -282,15 +282,15 @@ const FILE_RULES: [RegExp, Rule][] = [
     /pages\/RamadanAnalytics\.tsx$/,
     r('ramadanAnalytics', 'Last ten nights and Rayhanah days', 'শেষ দশ রাত ও রায়হানাহর দিন'),
   ],
-  [/pages\/SalatTracker\.tsx$/, r('salat', 'Friday: hour of response', 'জুমার দিন: দুআ কবুলের সময়')],
+  [/pages\/SalatTracker\.tsx$/, r('salat', 'Friday: hour of response', 'জুমুআর দিন: দোয়া কবুলের সময়')],
   [/seo\/content\/adhkar\.ts$/, r('adhkar', 'Adhkar list', 'যিকিরের তালিকা')],
   [/seo\/content\/asmaUlHusna\.ts$/, r('asma', 'Source note', 'সূত্রের নোট')],
-  [/seo\/content\/duas\.ts$/, r('duas', 'Duʿā by situation', 'পরিস্থিতি অনুযায়ী দুআ')],
-  [/seo\/content\/ramadanDuas\.ts$/, r('ramadanCalendar', 'Ramadan duʿās', 'রমজানের দুআ')],
+  [/seo\/content\/duas\.ts$/, r('duas', 'Duʿā by situation', 'পরিস্থিতি অনুযায়ী দোয়া')],
+  [/seo\/content\/ramadanDuas\.ts$/, r('ramadanCalendar', 'Ramadan duʿās', 'রমযানের দোয়া')],
   [/seo\/locales\/chrome\.ts$/, noItem(r(['asma', 'ramadanCalendar'], 'Page notes', 'পাতার নোট'))],
   [
     /seo\/locales\/(ramadanSheet|ramadanBd|ramadanWorld)\.ts$/,
-    noItem(r('ramadanCalendar', 'Printable Ramadan sheet notes', 'প্রিন্টযোগ্য রমজান শিটের নোট')),
+    noItem(r('ramadanCalendar', 'Printable Ramadan sheet notes', 'প্রিন্টযোগ্য রমযান শিটের নোট')),
   ],
   [/seo\/locales\/monthly\.ts$/, r('prayerTimesPublic', 'Source line', 'সূত্রের লাইন')],
   [/seo\/utils\/calc\.ts$/, r(['prayerTimesPublic', 'ramadanCalendar'], 'Calculation', 'হিসাব')],
@@ -303,11 +303,11 @@ const FILE_RULES: [RegExp, Rule][] = [
   ],
   [
     /packages\/core\/src\/prayerSettings\.ts$/,
-    r('prayerTimes', 'Prayer time settings: ʿAṣr school', 'নামাজের সময়ের সেটিং: আসরের মাযহাব'),
+    r('prayerTimes', 'Prayer time settings: ʿAṣr school', 'নামাযের সময়ের সেটিং: আসরের মাযহাব'),
   ],
   [/utils\/(quranData|tafsir)\.ts$/, r('quranReader', 'Translations and tafsīr', 'অনুবাদ ও তাফসীর')],
   [/utils\/fastingRules\.ts$/, r('fasting', 'Fasting guide', 'রোজার নির্দেশিকা')],
-  [/utils\/fridayHour\.ts$/, r('home', 'Friday hour reminder', 'জুমার সময়ের রিমাইন্ডার')],
+  [/utils\/fridayHour\.ts$/, r('home', 'Friday hour reminder', 'জুমুআর সময়ের রিমাইন্ডার')],
   [/utils\/islamicCalendar\.ts$/, r('calendar', 'Special day page', 'বিশেষ দিনের পাতা')],
   [/utils\/musafir\.ts$/, r('musafir', 'Musafir guide', 'মুসাফির নির্দেশিকা')],
   [
@@ -317,15 +317,15 @@ const FILE_RULES: [RegExp, Rule][] = [
   [/packages\/core\/src\/prayerTimes\.ts$/, r('prayerTimes', 'Islamic midnight', 'ইসলামিক মধ্যরাত')],
   [
     /utils\/quranMeta\.ts$/,
-    r('quran', 'Suggested sūrahs, āyahs and Quranic duʿās', 'প্রস্তাবিত সূরা, আয়াত ও কুরআনের দুআ'),
+    r('quran', 'Suggested sūrahs, āyahs and Quranic duʿās', 'প্রস্তাবিত সূরা, আয়াত ও কুরআনের দোয়া'),
   ],
-  [/utils\/ramadan\.ts$/, r('ramadan', 'Ramadan dates', 'রমজানের তারিখ')],
+  [/utils\/ramadan\.ts$/, r('ramadan', 'Ramadan dates', 'রমযানের তারিখ')],
   [/utils\/sadaqahVirtueDays\.ts$/, r('sadaqah', 'Blessed days to give', 'দানের বরকতময় দিন')],
   [
     /utils\/salatPrefs\.ts$/,
     r('salat', 'Salat settings: tasbīḥ after prayer', 'সালাত সেটিংস: নামাযের পর তাসবীহ'),
   ],
-  [/utils\/sunnahGuide\.ts$/, r('salat', 'Sunnah prayers guide', 'সুন্নত নামাযের নির্দেশিকা')],
+  [/utils\/sunnahGuide\.ts$/, r('salat', 'Sunnah prayers guide', 'সুন্নাত নামাযের নির্দেশিকা')],
   [
     /utils\/todayTimeline\.ts$/,
     r('home', 'Today timeline: adhkar times', 'আজকের টাইমলাইন: যিকিরের সময়'),
@@ -346,7 +346,7 @@ const FILE_RULES: [RegExp, Rule][] = [
   [/backend\/src\/services\/salat\.service\.ts$/, r('salat', 'Server rule', 'সার্ভারের নিয়ম')],
   [
     /backend\/src\/services\/welcomeEmail\.templates\.ts$/,
-    r('email', 'Closing hadith', 'শেষের হাদিস'),
+    r('email', 'Closing hadith', 'শেষের হাদীস'),
   ],
   [
     /backend\/src\/controllers\/connectPreview\.controller\.ts$/,

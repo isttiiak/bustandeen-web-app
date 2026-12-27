@@ -39,11 +39,13 @@ export const BTN_ROW =
 export const BTN_ROW_DANGER =
   'inline-flex items-center gap-1 min-h-[44px] rounded-control px-2.5 text-xs font-bold text-red-400 hover:bg-red-400/10 transition-colors shrink-0';
 
-/** A chosen / not chosen option tile or chip (Settings, Library, Share āyah). */
-export const OPTION_ON = 'bg-brand-emerald/10 border-brand-emerald text-white';
+/** A chosen / not chosen option tile or chip. Chosen has to be seen at a glance in
+ *  both themes: a sage fill, a double edge and a lift (UX audit 2026-12-27). */
+export const OPTION_ON =
+  'bg-brand-emerald/20 border-brand-emerald text-white ring-1 ring-inset ring-brand-emerald shadow-elev-1';
 export const OPTION_OFF =
   'bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40';
 
 /** A citation link under a virtue or note. */
 export const REF_LINK =
-  'inline-block mt-1 text-brand-gold text-[11px] underline underline-offset-2';
+  'inline-flex items-center mt-1 text-brand-gold text-[11px] underline underline-offset-2';

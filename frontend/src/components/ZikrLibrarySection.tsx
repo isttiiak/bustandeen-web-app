@@ -348,7 +348,7 @@ export default function ZikrLibrarySection() {
                               </p>
                             )}
                             <a
-                              className="inline-block mt-1 text-brand-gold text-[11px] underline underline-offset-2"
+                              className="inline-flex items-center mt-1 text-brand-gold text-[11px] underline underline-offset-2"
                               href={safeHttpsUrl(item.sourceUrl) ?? undefined}
                               target="_blank"
                               rel="noreferrer"
@@ -478,7 +478,7 @@ export default function ZikrLibrarySection() {
                                     </p>
                                   )}
                                   <a
-                                    className="inline-block mt-1 text-brand-gold text-[11px] underline underline-offset-2"
+                                    className="inline-flex items-center mt-1 text-brand-gold text-[11px] underline underline-offset-2"
                                     href={safeHttpsUrl(item.sourceUrl) ?? undefined}
                                     target="_blank"
                                     rel="noreferrer"

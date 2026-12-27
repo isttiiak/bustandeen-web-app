@@ -206,7 +206,6 @@ export default function RamadanCalendarPage({ lang, city, plan, gregorianYear, q
   return (
     <Layout
       lang={lang}
-      look="bustan"
       printable
       barePath={barePath}
       langs={cityLangs(city)}
@@ -236,7 +235,7 @@ export default function RamadanCalendarPage({ lang, city, plan, gregorianYear, q
         plan={plan}
         className="mt-3 text-sm font-semibold text-white"
       />
-      <RamadanShiftControl lang={textLang} barePath={barePath} look="bustan" />
+      <RamadanShiftControl lang={textLang} barePath={barePath} />
 
       <RamadanDownloads lang={textLang} className="mt-4" />
       <OtherTownLink lang={lang} className="mt-2" />

@@ -98,7 +98,7 @@ export default function SalatCardGuidance({
           <IshaIcon className="w-4 h-4 mt-px shrink-0 text-brand-gold" />
           <div className="min-w-0">
             <p className="text-brand-gold font-bold text-xs leading-tight">
-              {t('salatTracker.witrReminderTitle', "Don't forget Witr, it's wājib!")}
+              {t('salatTracker.witrReminderTitle', "Don't forget Witr.")}
             </p>
             <p className="text-white/60 text-xs leading-relaxed mt-0.5">
               {t(

@@ -492,7 +492,7 @@ export default function QuranAudioPlayer() {
                 !discreet &&
                 ` ${t(
                   'quranAudioPlayer.rayhanahNote',
-                  'During Rayhanah days, listening keeps your Quran connection, and your Noor, alive.'
+                  'On Rayhanah days, listening is a gentle way to stay close to the Quran, and your Noor keeps shining.'
                 )}`}
             </p>
           </>

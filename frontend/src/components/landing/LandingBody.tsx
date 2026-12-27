@@ -1,10 +1,10 @@
 import type { ComponentType, ReactNode } from 'react';
 import {
+  ArrowDownTrayIcon,
   ArrowRightIcon,
   BookOpenIcon,
   ClockIcon,
   EyeSlashIcon,
-  KeyIcon,
   LockClosedIcon,
   ShieldCheckIcon,
   UserGroupIcon,
@@ -55,7 +55,7 @@ const FEATURES = [
 const PRIVACY = [
   { key: 'Encrypted', Icon: LockClosedIcon },
   { key: 'Partner', Icon: EyeSlashIcon },
-  { key: 'AiKey', Icon: KeyIcon },
+  { key: 'Yours', Icon: ArrowDownTrayIcon },
 ] as const;
 
 export default function LandingBody({
@@ -85,7 +85,7 @@ export default function LandingBody({
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <A href="/signup" className={`${BTN_PRIMARY} ${BIG}`}>
-            {t('landing.cta', 'Begin your journey, free')}
+            {t('landing.cta', 'Start free')}
           </A>
           {/* U10: the app itself, open to explore (the demo now lives behind
               "See an example" on the pages that need an account). */}
@@ -195,10 +195,10 @@ export default function LandingBody({
 
       <section className="text-center pt-2">
         <p className="font-display text-2xl sm:text-3xl font-bold text-white">
-          &ldquo;{t('landing.finalQuote', 'So compete with one another in doing good.')}&rdquo;
+          &ldquo;{t('landing.finalQuote', 'Race to do good deeds.')}&rdquo;
         </p>
         <a
-          className="inline-block mt-2 text-white/70 text-sm underline underline-offset-2 hover:text-white"
+          className="inline-flex items-center mt-2 text-white/70 text-sm underline underline-offset-2 hover:text-white"
           href="https://quran.com/2/148"
           target="_blank"
           rel="noreferrer"

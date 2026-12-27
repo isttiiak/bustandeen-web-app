@@ -7,6 +7,7 @@ import { BrandMark } from './BrandMark.js';
 import { useAuthStore } from '../store/useAuthStore.js';
 import { useZikrStore } from '../store/useZikrStore.js';
 import { useUiStore } from '../store/useUiStore.js';
+import { TextType } from './TextType.js';
 import ThemeToggle from './ThemeToggle.js';
 import ShareAppSheet from './ShareAppSheet.js';
 import { BTN_PRIMARY, BTN_SECONDARY, CARD } from './bustanStyles.js';
@@ -53,32 +54,8 @@ import {
   syncBeforeSignOut,
   type UnsyncedSummary,
 } from '../utils/signOutSync.js';
+import { PAGE_KEYS } from '../utils/pageKeys.js';
 
-// Page metadata: i18n keys for the translatable page titles (fallback = the English title)
-const PAGE_KEYS: Record<string, string> = {
-  '/references': 'nav.references',
-  '/zikr': 'nav.zikrCounter',
-  '/zikr/analytics': 'nav.zikrAnalytics',
-  '/salat': 'nav.salatTracker',
-  '/salat/analytics': 'nav.salatAnalytics',
-  '/fasting': 'nav.fasting',
-  '/fasting/analytics': 'nav.fastingAnalytics',
-  '/prayer-times': 'nav.prayerTimes',
-  '/qibla': 'nav.qibla',
-  '/quran': 'nav.quranHabit',
-  '/friends': 'nav.friends',
-  '/settings': 'nav.settings',
-  '/journey': 'nav.journey',
-  '/profile': 'nav.myProfile',
-  '/birthday': 'nav.birthday',
-  '/musafir': 'nav.musafir',
-  '/delete-account': 'settings.deleteAccount',
-  '/library/duas': 'home.libraryDuaTitle',
-  '/library/adhkar': 'home.libraryAdhkarTitle',
-  '/library/asma-ul-husna': 'home.libraryAsmaTitle',
-  '/library/zakat-calculator': 'home.libraryZakatTitle',
-  '/library/calendar': 'home.libraryCalendarTitle',
-};
 // Every screen carries an SVG `Icon` (audit T3.2; no emoji).
 const PAGE_META: Record<
   string,
@@ -104,6 +81,7 @@ const PAGE_META: Record<
   '/feedback': { title: 'Feedback', Icon: ChatBubbleLeftRightIcon },
   '/contact': { title: 'Contact Us', Icon: EnvelopeIcon },
   '/profile': { title: 'My Profile', Icon: UserCircleIcon },
+  '/sadaqah': { title: 'Sadaqah', Icon: HeartIcon },
   '/birthday': { title: 'Reflect', Icon: LeafIcon },
   '/musafir': { title: 'Musafir Mode', Icon: BriefcaseIcon },
   '/library/duas': { title: "Du'a Library", Icon: DuaHandsIcon },
@@ -139,36 +117,12 @@ const PARENT_ROUTES: Record<string, string> = {
   '/library/calendar': '/',
 };
 
-// ── Typewriter greeting ───────────────────────────────────────────────────────
-function TextType({ text, speed = 55 }: { text: string; speed?: number }) {
-  const [display, setDisplay] = useState('');
-  useEffect(() => {
-    let i = 0;
-    setDisplay('');
-    const id = setInterval(() => {
-      setDisplay(text.slice(0, i));
-      i++;
-      if (i > text.length) clearInterval(id);
-    }, speed);
-    return () => clearInterval(id);
-  }, [text, speed]);
-  return (
-    <span
-      style={{
-        backgroundImage:
-          'linear-gradient(90deg,var(--brand-emerald,#7a9e6e) 0%,var(--brand-gold,#c9a96e) 50%,var(--brand-warm,#c4825a) 100%)',
-        backgroundSize: '200% 100%',
-        backgroundClip: 'text',
-        WebkitBackgroundClip: 'text',
-        color: 'transparent',
-        WebkitTextFillColor: 'transparent',
-        animation: 'navbarShimmer 10s linear infinite',
-      }}
-    >
-      {display}
-    </span>
-  );
-}
+/** A page inside a section goes back to the section when it is not listed above. */
+const SECTIONS = ['/quran', '/sadaqah'];
+const parentOf = (path: string) =>
+  PARENT_ROUTES[path] ?? SECTIONS.find((s) => path.startsWith(`${s}/`)) ?? '/';
+/** An open surah has its own back button (to where it was opened from), next to its name. */
+const READER = /^\/quran\/read\/\d/;
 
 // ── Main component ────────────────────────────────────────────────────────────
 export default function Navbar() {
@@ -228,7 +182,7 @@ export default function Navbar() {
 
   const isHome = location.pathname === '/';
   const pageMeta = PAGE_META[location.pathname];
-  const parentPath = PARENT_ROUTES[location.pathname] ?? '/';
+  const parentPath = parentOf(location.pathname);
   const parentMeta = parentPath === '/' ? HOME_META : (PAGE_META[parentPath] ?? HOME_META);
 
   useEffect(() => {
@@ -275,10 +229,10 @@ export default function Navbar() {
       >
         <div className="flex items-center h-14 px-2 sm:px-4 gap-1 sm:gap-2">
           {/* ── Left: logo + back + title ─────────────────── */}
-          <div className="flex items-center gap-0.5 flex-shrink-0 min-w-0">
+          <div className={`flex items-center gap-0.5 min-w-0 ${isHome ? 'shrink-0' : 'flex-1'}`}>
             <Link
               to="/"
-              className="flex items-center gap-1.5 px-2 py-1.5 rounded-xl hover:bg-white/10 hover:shadow-hover transition-all group"
+              className="flex items-center gap-1.5 px-2 py-1.5 rounded-xl hover:bg-white/10 hover:shadow-hover transition-all group shrink-0"
             >
               <BrandMark variant="small" title="Bustandeen" className="w-6 h-6 flex-shrink-0" />
               <span className="font-display font-bold text-white text-sm hidden sm:inline group-hover:text-brand-emerald transition-colors">
@@ -286,7 +240,7 @@ export default function Navbar() {
               </span>
             </Link>
 
-            {!isHome && (
+            {!isHome && !READER.test(location.pathname) && (
               <div className="flex items-center gap-0.5 min-w-0">
                 <button
                   onClick={() => navigate(parentPath)}
@@ -308,7 +262,7 @@ export default function Navbar() {
                     <span className="text-sm shrink-0" aria-hidden>
                       <pageMeta.Icon className="w-4 h-4 text-brand-emerald" />
                     </span>
-                    <span className="font-semibold text-white/70 text-xs sm:text-sm truncate max-w-[70px] sm:max-w-[130px]">
+                    <span className="font-semibold text-white/70 text-xs sm:text-sm truncate">
                       {pageTitle(location.pathname, pageMeta.title)}
                     </span>
                   </div>
@@ -318,7 +272,9 @@ export default function Navbar() {
           </div>
 
           {/* ── Center ────────────────────────────────────── */}
-          <div className="flex-1 flex justify-center items-center overflow-hidden px-1">
+          <div
+            className={`${isHome ? 'flex-1 flex' : 'hidden'} justify-center items-center overflow-hidden px-1`}
+          >
             {centerContent}
             {isHome && user && (
               <div className="sm:hidden min-w-0 overflow-hidden">

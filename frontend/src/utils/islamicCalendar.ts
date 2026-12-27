@@ -85,7 +85,7 @@ export const SPECIAL_DAYS: SpecialDayInfo[] = [
       },
       {
         action: "Make du'ā between Asr and Maghrib",
-        note: 'The hidden hour of acceptance. Do not miss it',
+        note: 'The hidden hour when duʿā is answered',
       },
       {
         action: 'Increase dhikr, istighfār, and Quran recitation throughout the day',
@@ -377,7 +377,7 @@ export const SPECIAL_DAYS: SpecialDayInfo[] = [
     todos: [
       {
         action: 'Fast the Day of Arafah (9th Dhul Ḥijjah)',
-        note: 'Expiates two years of sins. Do not miss it!',
+        note: 'Expiates two years of sins (Ṣaḥīḥ Muslim 1162)',
       },
       {
         action: "Spend the day in du'ā, dhikr, and Quran",
@@ -398,7 +398,7 @@ export const SPECIAL_DAYS: SpecialDayInfo[] = [
         grade: 'Ḥasan',
       },
       {
-        text: '"Today I have perfected your religion for you..." · Quran 5:3',
+        text: '"This day I have perfected for you your religion..." · Quran 5:3',
         url: 'https://quran.com/5/3',
         grade: 'Quran',
       },
@@ -417,13 +417,13 @@ export const SPECIAL_DAYS: SpecialDayInfo[] = [
     arabicName: 'عيد الفطر',
     color: '#7a9e6e',
     type: 'annual',
-    shortDesc: '1st Shawwāl: celebrate the completion of Ramadan. Eid prayer is wājib.',
+    shortDesc: '1st Shawwāl: celebrate the completion of Ramadan, starting with the Eid prayer.',
     significance:
-      "Eid al-Fiṭr marks the end of Ramadan and is a day of pure joy and gratitude. Fasting on this day is forbidden (ḥarām). The Eid prayer is wājib (required by many scholars) or Sunnah Muakkadah. Muslims pay Zakāt al-Fiṭr before the prayer, exchange Eid greetings, visit family, and celebrate Allah's blessing of completing Ramadan.",
+      "Eid al-Fiṭr marks the end of Ramadan and is a day of pure joy and gratitude. Fasting on this day is forbidden (ḥarām). Muslims pay Zakāt al-Fiṭr before the prayer, exchange Eid greetings, visit family, and celebrate Allah's blessing of completing Ramadan.",
     todos: [
       {
         action: 'Attend Eid prayer in congregation',
-        note: 'Wājib/Sunnah Muakkadah. Do not miss it',
+        note: '',
       },
       {
         action: 'Pay Zakāt al-Fiṭr before the Eid prayer',
@@ -555,7 +555,7 @@ export const SPECIAL_DAYS: SpecialDayInfo[] = [
     ],
     references: [
       {
-        text: '"Laylat al-Qadr is better than a thousand months." · Quran 97:3',
+        text: '"The Night of Decree is better than a thousand months." · Quran 97:3',
         url: 'https://quran.com/97',
         grade: 'Quran',
       },
@@ -586,8 +586,8 @@ export const SPECIAL_DAYS: SpecialDayInfo[] = [
     todos: [
       { action: "Spend the night in qiyām, du'ā, and dhikr", note: '' },
       {
-        action: "Fast on the 15th of Sha'bān",
-        note: 'Many scholars recommend fasting this day',
+        action: "Fast on the 15th of Sha'bān, if you wish",
+        note: 'Some scholars recommend it; others say not to single out this day',
       },
       { action: 'Seek forgiveness (istighfār) abundantly', note: '' },
       { action: 'Recite Quran and reflect on your life', note: '' },
@@ -610,7 +610,7 @@ export const SPECIAL_DAYS: SpecialDayInfo[] = [
     type: 'annual',
     shortDesc: "1st Muḥarram: the Hijrī year begins. Reflect on the Prophet ﷺ's migration.",
     significance:
-      "The Islamic New Year marks the beginning of the Hijrī calendar, established after the migration (Hijra) of the Prophet ﷺ from Mecca to Medina. Muḥarram is one of the four sacred months in Islam. It is a time for reflection, renewed intentions, and increased worship. The Quran mentions: 'Allah's count of months is twelve' (9:36). There is no specific act of worship legislated for this day; it is a time for reflection.",
+      "The Islamic New Year marks the beginning of the Hijrī calendar, counted from the migration (Hijra) of the Prophet ﷺ from Mecca to Medina. Muḥarram is one of the four sacred months in Islam. It is a time for reflection, renewed intentions, and increased worship. The Quran says: 'Indeed, the number of months with Allāh is twelve' (9:36). There is no specific act of worship legislated for this day.",
     todos: [
       {
         action: 'Reflect on the Hijra and its lessons of sacrifice and trust in Allah',

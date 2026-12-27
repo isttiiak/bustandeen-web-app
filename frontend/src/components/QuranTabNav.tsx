@@ -132,7 +132,7 @@ export default function QuranTabNav({ active }: { active: QuranTab }) {
                 aria-current="page"
                 className={`shrink-0 flex items-center gap-1.5 text-xs py-1.5 whitespace-nowrap px-3 ${SEGMENT.active}`}
               >
-                <tab.Icon className={`${ICON} text-brand-emerald`} aria-hidden="true" />
+                <tab.Icon className={ICON} aria-hidden="true" />
                 {tab.label}
               </span>
             ) : (
@@ -164,7 +164,7 @@ export default function QuranTabNav({ active }: { active: QuranTab }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="sm:hidden fixed inset-0 z-40 bg-black/40"
+              className="sm:hidden fixed inset-0 z-40 bg-black/40 backdrop-blur-[2px]"
               onClick={() => setMenuOpen(false)}
             />
             <motion.div
@@ -173,7 +173,7 @@ export default function QuranTabNav({ active }: { active: QuranTab }) {
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.16 }}
               role="menu"
-              className="sm:hidden absolute left-0 right-0 top-full mt-2 z-50 rounded-card border border-brand-border bg-brand-deep shadow-elev-3 overflow-hidden"
+              className="sm:hidden absolute left-0 right-0 top-full mt-2 z-50 rounded-card border border-brand-border bg-brand-deep/90 backdrop-blur-xl shadow-elev-3 overflow-hidden"
             >
               {TABS.map((t) => (
                 <Link
@@ -183,7 +183,7 @@ export default function QuranTabNav({ active }: { active: QuranTab }) {
                   onClick={() => setMenuOpen(false)}
                   className={`flex items-center justify-between px-4 py-3 text-sm border-b border-brand-border last:border-0 transition-colors ${
                     t.id === active
-                      ? 'bg-brand-emerald/10 text-brand-emerald font-bold'
+                      ? 'bg-brand-emerald-dim text-on-color font-bold'
                       : 'text-white/80 active:bg-shade/10'
                   }`}
                 >

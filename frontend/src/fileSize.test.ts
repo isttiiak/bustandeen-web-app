@@ -49,8 +49,7 @@ const PAGE_CAPS: Record<string, number> = {
 const PART_CAPS: Record<string, number> = {
   'hooks/useSalatLog.ts': 770,
   'components/calendar/DownloadSheet.tsx': 806,
-  'components/Navbar.tsx': 622,
-  'components/QuranSettings.tsx': 513,
+  'components/Navbar.tsx': 578,
   'components/ZikrLibrarySection.tsx': 580,
   'components/ShareAyahModal.tsx': 523,
   'components/RamadanSalatCard.tsx': 509,

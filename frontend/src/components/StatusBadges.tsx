@@ -39,7 +39,7 @@ export function streakVisual(
       cls: 'bg-brand-info/15 border-brand-info/50',
       tip: t(
         'statusBadges.streakFrozen',
-        "Streak frozen! Complete today's goal to keep your {{streak}}-day streak alive",
+        "Your streak is waiting. Meet today's goal to keep your {{streak}} days",
         { streak: formatLocaleNumber(streak) }
       ),
     };
@@ -49,14 +49,14 @@ export function streakVisual(
       Icon: FireIcon,
       iconCls: 'text-red-400',
       cls: 'bg-red-400/15 border-red-400/50',
-      tip: t('statusBadges.noStreak', 'No streak yet. Meet your daily goal to light the fire'),
+      tip: t('statusBadges.noStreak', 'No streak yet. It begins the day you meet your goal'),
     };
   }
   return {
     Icon: FireIcon,
     iconCls: 'text-brand-gold',
     cls: 'bg-brand-gold/20 border-brand-gold/40',
-    tip: t('statusBadges.streakActive', '{{streak}}-day streak, keep it burning!', {
+    tip: t('statusBadges.streakActive', '{{streak}} days in a row, mā shāʾ Allāh', {
       streak: formatLocaleNumber(streak),
     }),
   };

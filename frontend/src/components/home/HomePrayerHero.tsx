@@ -15,7 +15,7 @@ import {
   PRAYER_META,
   translateSalatName,
 } from '@bustandeen/core';
-import { formatLocaleDate, formatLocaleNumber } from '../../utils/localeDate.js';
+import { formatDuration, formatLocaleDate } from '../../utils/localeDate.js';
 import { formatHijriDate, getHijriToday } from '../../utils/islamicCalendar.js';
 import type { HomeState } from './useHomeData.js';
 
@@ -71,8 +71,7 @@ export function HomePrayerHero({ home }: { home: HomeState }) {
     todaySpecialDays,
     fridayHour,
   } = home;
-  const ends = (h: number, m: number) =>
-    `${h > 0 ? `${formatLocaleNumber(h)}h ` : ''}${formatLocaleNumber(m)}m`;
+  const ends = (h: number, m: number) => formatDuration((h * 60 + m) * 60_000);
   const prayerName = (id: string) =>
     translateSalatName(id, PRAYER_META.find((p) => p.id === id)?.name ?? '', t);
 

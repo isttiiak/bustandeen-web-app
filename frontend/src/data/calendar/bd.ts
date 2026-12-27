@@ -49,8 +49,8 @@ export interface NationalDay {
   shortBn?: string;
 }
 
-const EID_FITR = { en: 'Eid al-Fitr holiday', bn: 'ঈদুল ফিতরের ছুটি', moon: true } as const;
-const EID_ADHA = { en: 'Eid al-Adha holiday', bn: 'ঈদুল আজহার ছুটি', moon: true } as const;
+const EID_FITR = { en: 'Eid al-Fitr holiday', bn: 'ইদুল ফিতরের ছুটি', moon: true } as const;
+const EID_ADHA = { en: 'Eid al-Adha holiday', bn: 'ইদুল আজহার ছুটি', moon: true } as const;
 
 export const BD_HOLIDAY_YEARS: readonly HolidayYear[] = [
   {
@@ -78,8 +78,8 @@ export const BD_HOLIDAY_YEARS: readonly HolidayYear[] = [
       { date: '2026-03-17', kind: 'executive', en: 'Shab-e-Qadr', bn: 'শবে কদর', moon: true },
       { date: '2026-03-19', kind: 'executive', ...EID_FITR },
       { date: '2026-03-20', kind: 'executive', ...EID_FITR },
-      { date: '2026-03-20', kind: 'general', en: 'Jumatul Bidaa', bn: 'জুমাতুল বিদা', moon: true },
-      { date: '2026-03-21', kind: 'general', en: 'Eid al-Fitr', bn: 'ঈদুল ফিতর', moon: true },
+      { date: '2026-03-20', kind: 'general', en: 'Jumatul Bidaa', bn: 'জুমুআতুল বিদা', moon: true },
+      { date: '2026-03-21', kind: 'general', en: 'Eid al-Fitr', bn: 'ইদুল ফিতর', moon: true },
       { date: '2026-03-22', kind: 'executive', ...EID_FITR },
       { date: '2026-03-23', kind: 'executive', ...EID_FITR },
       {
@@ -107,7 +107,7 @@ export const BD_HOLIDAY_YEARS: readonly HolidayYear[] = [
       },
       { date: '2026-05-26', kind: 'executive', ...EID_ADHA },
       { date: '2026-05-27', kind: 'executive', ...EID_ADHA },
-      { date: '2026-05-28', kind: 'general', en: 'Eid al-Adha', bn: 'ঈদুল আজহা', moon: true },
+      { date: '2026-05-28', kind: 'general', en: 'Eid al-Adha', bn: 'ইদুল আজহা', moon: true },
       { date: '2026-05-29', kind: 'executive', ...EID_ADHA },
       { date: '2026-05-30', kind: 'executive', ...EID_ADHA },
       { date: '2026-05-31', kind: 'executive', ...EID_ADHA },
@@ -124,8 +124,8 @@ export const BD_HOLIDAY_YEARS: readonly HolidayYear[] = [
         date: '2026-08-26',
         kind: 'general',
         en: 'Eid-e-Miladunnabi',
-        bn: 'ঈদে মিলাদুন্নবী (সা.)',
-        shortBn: 'ঈদে মিলাদুন্নবী',
+        bn: 'ইদে মিলাদুন্নবী (সা.)',
+        shortBn: 'ইদে মিলাদুন্নবী',
         moon: true,
       },
       { date: '2026-09-04', kind: 'general', en: 'Janmashtami', bn: 'জন্মাষ্টমী', moon: true },

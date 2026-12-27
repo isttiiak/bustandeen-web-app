@@ -13,8 +13,8 @@
      "Sign up to save →"
    <nav aria-label="Main" class="sticky top-0 z-40 bg-brand-deep/70 backdrop-blur-md backdrop-saturate-150 border-b border-brand-border/60 shadow-elev-1">
     <div class="flex items-center h-14 px-2 sm:px-4 gap-1 sm:gap-2">
-     <div class="flex items-center gap-0.5 flex-shrink-0 min-w-0">
-      <a class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl hover:bg-white/10 hover:shadow-hover transition-all group" data-discover="true" href="/">
+     <div class="flex items-center gap-0.5 min-w-0 flex-1">
+      <a class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl hover:bg-white/10 hover:shadow-hover transition-all group shrink-0" data-discover="true" href="/">
        <svg aria-label="Bustandeen" class="w-6 h-6 flex-shrink-0" role="img" viewBox="0 0 512 512">
         <defs>
          <lineargradient id="id2" x1="0" x2="1" y1="0" y2="1">
@@ -62,9 +62,9 @@
         <span aria-hidden="true" class="text-sm shrink-0">
          <svg aria-hidden="true" class="w-4 h-4 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path d="<448:d961d678>" stroke-linecap="round" stroke-linejoin="round">
-        <span class="font-semibold text-white/70 text-xs sm:text-sm truncate max-w-[70px] sm:max-w-[130px]">
+        <span class="font-semibold text-white/70 text-xs sm:text-sm truncate">
          "Zikr Analytics"
-     <div class="flex-1 flex justify-center items-center overflow-hidden px-1">
+     <div class="hidden justify-center items-center overflow-hidden px-1">
      <div class="flex items-center gap-0.5 flex-shrink-0">
       <button aria-label="Switch to light" class="flex items-center justify-center w-8 h-8 rounded-xl border border-brand-border/60 bg-brand-deep/60 hover:shadow-hover text-white/80 hover:text-white hover:bg-white/10 transition-all" title="Switch to light" type="button">
        <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -90,9 +90,9 @@
        <div class="max-w-4xl mx-auto space-y-6">
         <div class="flex items-center justify-between flex-wrap gap-3">
          <div class="flex gap-1 rounded-control p-1 border border-brand-border bg-shade/10 max-w-xs">
-          <a class="flex-1 text-center text-xs py-1.5 whitespace-nowrap px-3 rounded-lg text-white/60 font-semibold hover:text-white hover:bg-brand-deep/60 transition-colors" data-discover="true" href="/zikr">
+          <a class="flex-1 inline-flex items-center justify-center text-center text-xs min-h-[44px] sm:min-h-[36px] whitespace-nowrap px-3 rounded-lg text-white/75 font-semibold hover:text-white hover:bg-brand-deep/60 transition-colors" data-discover="true" href="/zikr">
            "Counter"
-          <span aria-current="page" class="flex-1 text-center text-xs py-1.5 whitespace-nowrap px-3 rounded-lg bg-brand-deep text-white font-bold shadow-elev-1">
+          <span aria-current="page" class="flex-1 inline-flex items-center justify-center text-center text-xs min-h-[44px] sm:min-h-[36px] whitespace-nowrap px-3 rounded-lg bg-brand-emerald-dim text-on-color font-bold shadow-elev-1">
            "Analytics"
          <div class="flex items-center gap-2">
           <button class="inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-white/80 hover:text-white bg-brand-deep border border-brand-border hover:border-brand-emerald/40 shadow-elev-1 transition-colors" tabindex="0">
@@ -1185,7 +1185,7 @@
     <p class="text-white/75 text-xs leading-relaxed mb-2">
      "How far back "Correct a day" in Log counts reaches. Most people only need a few days."
     <div aria-label="Analytics" class="flex gap-1.5 flex-wrap" role="group">
-     <button aria-pressed="true" class="px-3 py-1.5 rounded-control text-xs font-bold border transition-colors border-brand-emerald bg-brand-emerald/10 text-white">
+     <button aria-pressed="true" class="px-3 py-1.5 rounded-control text-xs font-bold border transition-colors border-brand-emerald bg-brand-emerald/20 text-white ring-1 ring-inset ring-brand-emerald">
       "3 days"
      <button aria-pressed="false" class="px-3 py-1.5 rounded-control text-xs font-bold border transition-colors border-brand-border bg-brand-deep text-white/80 hover:border-brand-emerald/40">
       "7 days"
@@ -1204,5 +1204,5 @@
    <p class="text-white/70 text-[11px] leading-relaxed border-t border-brand-border pt-4">
     "Looking for data deletion? Everything lives in"
     <a class="text-brand-emerald hover:brightness-110 underline underline-offset-2" href="/settings">
-     "Settings → Danger zone"
+     "Settings → Erase my data"
     "."

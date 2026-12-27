@@ -63,7 +63,7 @@ export default function LocationPicker({
       },
       () => {
         // GPS denied: nudge city search
-        setLocError(t('prayerTimes.gpsDenied', 'GPS denied. Type your city below.'));
+        setLocError(t('prayerTimes.gpsDenied', 'Location was not allowed. Type your city below.'));
         setLocLoading(false);
       },
       { timeout: 10000 }
@@ -207,7 +207,7 @@ export default function LocationPicker({
                 onClick={() => chooseLookup(mode)}
                 className={`text-left px-3 py-2 rounded-control border text-xs transition-colors ${
                   active
-                    ? 'border-brand-emerald/50 bg-brand-emerald/10 text-brand-emerald'
+                    ? 'border-brand-emerald bg-brand-emerald/20 text-white ring-1 ring-inset ring-brand-emerald'
                     : 'border-brand-border bg-brand-deep text-white/70 hover:border-brand-emerald/40'
                 }`}
               >

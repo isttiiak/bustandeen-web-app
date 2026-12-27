@@ -11,7 +11,7 @@ export const PHRASES = [
   'These days are not a gap in your worship. They are a different garden of it.',
   'Dhikr, duʿā, gratitude: your garden is still growing.',
   "What is with Allah is never lost. He sees every gentle 'SubhanAllah'.",
-  'Ease is also from Him. Rest, remember, and let your heart do the worshipping.',
+  'Rest, remember Him, and make duʿā in your own words.',
   'The Beloved ﷺ said the deeds most loved by Allah are the constant ones. Your dhikr counts.',
 ];
 

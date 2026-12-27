@@ -1,15 +1,15 @@
-import { ReaderBottomControls } from '../components/quran/ReaderBottomControls.js';
 import { ReaderAyahPane } from '../components/quran/ReaderAyahPane.js';
 import { ReaderCardControls } from '../components/quran/ReaderCardControls.js';
-import { ReaderChips } from '../components/quran/ReaderChips.js';
+import { ReaderHeaderRows } from '../components/quran/ReaderHeader.js';
+import { ReaderRecitationDock } from '../components/quran/ReaderRecitationDock.js';
 import { ReaderResumePrompt } from '../components/quran/ReaderResumePrompt.js';
 import { ReaderSplitTafsir } from '../components/quran/ReaderSplitTafsir.js';
 import { ReaderTafsirSection } from '../components/quran/ReaderTafsirSection.js';
 import { NoteSheet } from '../components/quran/notes/NoteSheet.js';
 import { ReaderScrollView } from '../components/quran/scroll/ReaderScrollView.js';
-import { ReaderTopBar } from '../components/quran/ReaderTopBar.js';
 import { useQuranReader } from '../components/quran/useQuranReader.js';
 import { useTranslation } from 'react-i18next';
+import Seo from '../components/Seo.js';
 import QuranSettings from '../components/QuranSettings.js';
 import ShareAyahModal from '../components/ShareAyahModal.js';
 import { useSignInGate } from '../components/SignInSheet.js';
@@ -23,7 +23,7 @@ import { translitChosen } from '../utils/quranPrefs.js';
  * and what is done with an āyah are the same in each.
  *
  * The card: Arabic, its pronunciation and meaning, the āyah's actions and
- * prev/next at the bottom, surah/juz/today-count chips around it, fullscreen for
+ * prev/next at the bottom, the place, juz and today's count above it, fullscreen for
  * distraction-free reading. Keyboard: ← → navigate · F fullscreen · Esc exit.
  *
  * Modes:
@@ -42,11 +42,9 @@ export default function QuranReader() {
   const gate = useSignInGate('quran');
   const reader = useQuranReader();
   const {
-    mode,
     cardRef,
     fullscreen,
     view,
-    changeView,
     focus,
     surahs,
     ayat,
@@ -56,29 +54,29 @@ export default function QuranReader() {
     shareOpen,
     setShareOpen,
     surahNo,
+    surahMeta,
     editions,
     settingsOpen,
-    openSettings,
     closeSettings,
   } = reader;
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   // What a sheet is about: the āyah on the card, or the one it was opened on
   const focusMeta = surahs.find((s) => s.number === focus?.surah) ?? null;
   const focusN = focus?.ayah.numberInSurah ?? 0;
 
   return (
     <div className="min-h-screen bg-brand-void pb-16">
+      <Seo
+        title={surahMeta ? surahDisplayName(surahMeta, i18n.language) : t('quranTabs.quran')}
+        description={t('seo.appDescription')}
+        path={`/quran/read/${surahNo}`}
+      />
       {view === 'one' ? (
-        <div className="max-w-3xl mx-auto px-4 pt-4 space-y-4">
-          <ReaderTopBar
-            mode={mode}
-            view={view}
-            onChangeView={changeView}
-            onOpenSettings={openSettings}
-          />
-
-          {/* info chips */}
-          <ReaderChips reader={reader} />
+        <div className="max-w-3xl mx-auto px-4 pt-2 space-y-3">
+          {/* The same two lines as over List and Page */}
+          <div className="-mx-2">
+            <ReaderHeaderRows reader={reader} />
+          </div>
 
           {/* ── THE CARD ──
             Fullscreen uses the `fullscreen` STATE (CSS fixed-inset) so it works
@@ -96,8 +94,7 @@ export default function QuranReader() {
             <ReaderSplitTafsir reader={reader} />
           </div>
 
-          {/* bottom controls: jump (left) · volume (right) */}
-          <ReaderBottomControls reader={reader} />
+          <ReaderRecitationDock reader={reader} />
 
           {/* ── Tafsir (authentic, sourced — the Quran rooms carry NO AI) ── */}
           <ReaderTafsirSection reader={reader} />

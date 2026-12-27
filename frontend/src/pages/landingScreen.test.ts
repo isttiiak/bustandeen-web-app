@@ -21,12 +21,11 @@ describe.each([
   ['Landing', appPage],
 ])('%s', (_name, code) => {
   const src = stripComments(code);
+  // backdrop-blur is allowed since v5.235.0: the sticky header is glass, like the app's.
   it('has no emoji, em dash, faint ink, old radius, glow or raw colour', () => {
     expect(src).not.toMatch(DASH_OR_EMOJI);
     expect(src).not.toMatch(/text-white\/[1-6]\d\b/);
-    expect(src).not.toMatch(
-      /bg-white\/|rounded-(lg|xl|2xl|3xl)\b|font-black|backdrop-blur|blur-3xl/
-    );
+    expect(src).not.toMatch(/bg-white\/|rounded-(lg|xl|2xl|3xl)\b|font-black|blur-3xl/);
     expect(src).not.toMatch(/rgba\(|#[0-9a-fA-F]{3,8}\b|shadow-\[|shadow-(lg|xl|2xl)\b/);
     expect(src).not.toMatch(/bg-clip-text|repeat: Infinity|className="btn\b/);
   });

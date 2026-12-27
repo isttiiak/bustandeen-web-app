@@ -1642,7 +1642,7 @@ test('settings: theme, motion and Home layout choices', async ({ page }) => {
 test('settings: the accessibility toggles', async ({ page }) => {
   await open(page, { as: 'brother' }, '/settings');
   await toggle(page, /High contrast/);
-  await toggle(page, /Vibration feedback/);
+  await toggle(page, /^Vibration/);
   await expectBaseline(page, 'settings.accessibility');
 });
 
@@ -1685,7 +1685,7 @@ test('settings: delete account asks, then asks who you are', async ({ page }) =>
   await expectBaseline(page, 'settings.delete-account-reauth');
 });
 
-test('settings (sister): the cycle row of the danger zone', async ({ page }) => {
+test('settings (sister): the cycle row of "Erase my data"', async ({ page }) => {
   await open(page, { as: 'sister' }, '/settings');
   await press(page, 'Delete: All cycle data');
   await expectBaseline(page, 'settings.sister-danger-confirm');
@@ -1837,17 +1837,19 @@ test('quran reader: start over from the resume prompt', async ({ page }) => {
   await expectBaseline(page, 'quran-reader.resume-started-over');
 });
 
-test('quran reader: zoom, volume, the jump menu and keyboard shortcuts', async ({ page }) => {
+// Zoom belongs to fullscreen since v5.235.0; a size the reader chose stays after leaving it.
+test('quran reader: zoom in fullscreen, the jump menu and keyboard shortcuts', async ({ page }) => {
   await open(page, { as: 'brother' }, '/quran/read/1');
+  await press(page, 'Fullscreen');
   await press(page, 'Zoom in');
   await press(page, 'Zoom in');
-  await press(page, 'Volume');
+  await press(page, 'Exit fullscreen');
   await declineBanner(page);
-  await page.locator('#jump-ayah').selectOption('5');
+  await page.locator('#jump-ayah').selectOption('4');
   await page.waitForTimeout(300);
   await page.keyboard.press('ArrowRight');
   await page.waitForTimeout(300);
-  await expectBaseline(page, 'quran-reader.zoom-volume-jump');
+  await expectBaseline(page, 'quran-reader.zoom-jump');
   await page.keyboard.press('ArrowLeft');
   await page.waitForTimeout(300);
   await press(page, 'Reset zoom');

@@ -112,7 +112,6 @@ export default function PrayerTimesMonthPage({
     <Layout
       lang={lang}
       langs={MONTHLY_LANGS}
-      look="bustan"
       printable
       barePath={barePath}
       breadcrumbs={[

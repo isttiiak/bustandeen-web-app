@@ -13,8 +13,8 @@
      "সংরক্ষণ করতে সাইন আপ →"
    <nav aria-label="প্রধান" class="sticky top-0 z-40 bg-brand-deep/70 backdrop-blur-md backdrop-saturate-150 border-b border-brand-border/60 shadow-elev-1">
     <div class="flex items-center h-14 px-2 sm:px-4 gap-1 sm:gap-2">
-     <div class="flex items-center gap-0.5 flex-shrink-0 min-w-0">
-      <a class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl hover:bg-white/10 hover:shadow-hover transition-all group" data-discover="true" href="/">
+     <div class="flex items-center gap-0.5 min-w-0 shrink-0">
+      <a class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl hover:bg-white/10 hover:shadow-hover transition-all group shrink-0" data-discover="true" href="/">
        <svg aria-label="Bustandeen" class="w-6 h-6 flex-shrink-0" role="img" viewBox="0 0 512 512">
         <defs>
          <lineargradient id="id2" x1="0" x2="1" y1="0" y2="1">
@@ -97,13 +97,13 @@
          <span class="tabular-nums">
           "০২:০০ PM"
         <p class="font-display text-3xl font-semibold text-white leading-tight mt-0.5">
-         "যোহর"
+         "যুহর"
         <p class="text-white/60 text-sm mt-1">
          "শেষ ০৩:০৪ PM"
         <p class="text-sm text-white/70 mt-1">
          "শেষ হবে"
          <b class="tabular-nums text-brand-gold">
-          "১h ৪m"
+          "১ ঘণ্টা ৪ মিনিট"
         <div class="mt-4 pt-3 border-t border-brand-border/70 flex flex-col items-center gap-1 text-sm">
          <span class="inline-flex flex-wrap items-center justify-center gap-x-1.5 text-white/60">
           <svg aria-hidden="true" class="w-4 h-4 text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
@@ -131,7 +131,7 @@
              <svg aria-hidden="true" class="w-3.5 h-3.5 text-on-color" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="<21:2edcb7cd>" stroke-linecap="round" stroke-linejoin="round">
             <span class="text-[10px] font-bold text-white/70">
-             "যোহর"
+             "যুহর"
              <span class="sr-only">
               "সম্পন্ন"
            <li class="relative flex flex-col items-center gap-1 w-11">
@@ -162,7 +162,7 @@
          <span class="block text-white font-bold text-sm leading-tight truncate">
           "সুন্নাহ রোজার দিন"
          <span class="block text-white/60 text-xs leading-snug truncate mt-0.5">
-          "সোমবার ও বৃহস্পতিবার: নবী ﷺ এই দিনগুলোতে রোজা রাখতেন। আমলসমূহ আল্লাহর কাছে উপস্থাপিত হয়।"
+          "সোম ও বৃহস্পতিবার নবী ﷺ রোজা রাখতেন। এই দুই দিনে আমল আল্লাহর কাছে পেশ করা হয়।"
         <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/40" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
          <path d="<25:4a69be8b>" stroke-linecap="round" stroke-linejoin="round">
       <section aria-label="যিকির" class="mb-3 rounded-card border border-brand-border/70 bg-brand-deep shadow-elev-1 px-4 py-3" data-home-section="true" data-testid="quick-zikr">
@@ -202,9 +202,9 @@
           "লা ইলাহা ইল্লাল্লাহ"
          <span class="block text-brand-emerald text-xs font-black tabular-nums mt-0.5">
           "১০০"
-        <button aria-haspopup="dialog" aria-label="দরুদে ইব্রাহীম ১০০, বেছে নিতে চাপুন" class="min-h-[52px] rounded-control border border-brand-border bg-brand-surface/60 hover:border-brand-emerald/60 hover:bg-brand-surface px-1.5 py-1.5 text-center leading-tight transition-colors" type="button">
+        <button aria-haspopup="dialog" aria-label="দরূদে ইব্রাহীম ১০০, বেছে নিতে চাপুন" class="min-h-[52px] rounded-control border border-brand-border bg-brand-surface/60 hover:border-brand-emerald/60 hover:bg-brand-surface px-1.5 py-1.5 text-center leading-tight transition-colors" type="button">
          <span class="block text-white text-[11px] font-bold line-clamp-2">
-          "দরুদে ইব্রাহীম"
+          "দরূদে ইব্রাহীম"
          <span class="block text-brand-emerald text-xs font-black tabular-nums mt-0.5">
           "১০০"
        <div class="mt-2 grid grid-cols-2 gap-2">
@@ -215,7 +215,7 @@
         <button aria-haspopup="dialog" class="inline-flex items-center justify-center gap-1 min-h-[44px] rounded-control border border-brand-border bg-brand-surface/40 px-2 py-2 whitespace-nowrap text-sm font-semibold text-white/80 hover:text-white hover:bg-brand-surface hover:border-brand-emerald/60 transition-colors" data-testid="zikr-log-open" type="button">
          <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path d="<49:2c00743c>" stroke-linecap="round" stroke-linejoin="round">
-         "গণনা লগ করুন"
+         "গণনা যোগ করুন"
       <h2 class="font-display text-base font-semibold text-white mb-2">
        "আজকের লক্ষ্য"
       <div class="grid gap-3 mb-2" data-testid="today-goals">
@@ -236,7 +236,7 @@
          <div aria-label="সালাত ট্র্যাকার" aria-valuemax="100" aria-valuemin="0" aria-valuenow="60" class="h-1.5 rounded-full bg-brand-border overflow-hidden mt-2" role="progressbar">
           <span class="block h-full bg-brand-emerald rounded-full" style="width: 60%">
          <div class="mt-2.5 pt-2 border-t border-brand-border/60 flex flex-wrap items-center gap-1.5">
-          <div class="tooltip tooltip-bottom" data-tip="৮ দিনের ধারাবাহিকতা, জ্বলতে থাকুক!">
+          <div class="tooltip tooltip-bottom" data-tip="একটানা ৮ দিন, মাশাআল্লাহ">
            <span class="rounded-full border font-bold flex items-center gap-1 text-white bg-brand-gold/20 border-brand-gold/40 px-2 py-0.5 text-xs">
             <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
              <path d="<145:47f495d8>" stroke-linecap="round" stroke-linejoin="round">
@@ -269,7 +269,7 @@
          <div aria-label="যিকির কাউন্টার" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="h-1.5 rounded-full bg-brand-border overflow-hidden mt-2" role="progressbar">
           <span class="block h-full bg-brand-emerald rounded-full" style="width: 0%">
          <div class="mt-2.5 pt-2 border-t border-brand-border/60 flex flex-wrap items-center gap-1.5">
-          <div class="tooltip tooltip-bottom" data-tip="১২ দিনের ধারাবাহিকতা, জ্বলতে থাকুক!">
+          <div class="tooltip tooltip-bottom" data-tip="একটানা ১২ দিন, মাশাআল্লাহ">
            <span class="rounded-full border font-bold flex items-center gap-1 text-white bg-brand-gold/20 border-brand-gold/40 px-2 py-0.5 text-xs">
             <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
              <path d="<145:47f495d8>" stroke-linecap="round" stroke-linejoin="round">
@@ -295,13 +295,13 @@
            <path d="<25:4a69be8b>" stroke-linecap="round" stroke-linejoin="round">
          <div class="flex items-baseline flex-wrap gap-x-2">
           <span class="font-display text-xl sm:text-2xl font-semibold text-white tabular-nums">
-           "৭/১০ āyāt"
+           "৭/১০ আয়াত"
           <span class="text-white/50 text-[11px] font-semibold uppercase tracking-wide">
            "আজ"
          <div aria-label="কুরআন অভ্যাস" aria-valuemax="100" aria-valuemin="0" aria-valuenow="70" class="h-1.5 rounded-full bg-brand-border overflow-hidden mt-2" role="progressbar">
           <span class="block h-full bg-brand-emerald rounded-full" style="width: 70%">
          <div class="mt-2.5 pt-2 border-t border-brand-border/60 flex flex-wrap items-center gap-1.5">
-          <div class="tooltip tooltip-bottom" data-tip="৫ দিনের ধারাবাহিকতা, জ্বলতে থাকুক!">
+          <div class="tooltip tooltip-bottom" data-tip="একটানা ৫ দিন, মাশাআল্লাহ">
            <span class="rounded-full border font-bold flex items-center gap-1 text-white bg-brand-gold/20 border-brand-gold/40 px-2 py-0.5 text-xs">
             <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
              <path d="<145:47f495d8>" stroke-linecap="round" stroke-linejoin="round">
@@ -314,19 +314,19 @@
           <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
            <path d="<48:f4c03581>">
           <h3 class="font-display text-sm sm:text-base font-semibold text-white flex-1 min-w-0 truncate">
-           "রোযা ট্র্যাকার"
+           "রোজা ট্র্যাকার"
           <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/40 group-hover:text-white/70 transition-colors" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
            <path d="<25:4a69be8b>" stroke-linecap="round" stroke-linejoin="round">
          <div class="flex items-baseline flex-wrap gap-x-2">
           <span class="font-display text-xl sm:text-2xl font-semibold text-white tabular-nums">
-           "৩ রোযা"
+           "৩ রোজা"
           <span class="text-white/50 text-[11px] font-semibold uppercase tracking-wide">
            "এই মাসে"
          <div class="mt-2.5 pt-2 border-t border-brand-border/60 flex flex-wrap items-center gap-1.5">
           <button class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-control text-[11px] font-bold text-brand-gold border border-brand-gold/40 bg-brand-gold/10 hover:bg-brand-gold/20 transition-colors" title="Countdown to Ramadan">
            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
             <path d="<48:f4c03581>">
-           "রমজান ১১৬ দিনে"
+           "রমযানের ১১৬ দিন বাকি"
       <div aria-hidden="true" class="flex items-center gap-2 text-brand-gold/70 my-5" role="separator">
        <span class="h-px flex-1 bg-brand-border">
        <svg aria-hidden="true" class="w-4 h-4" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
@@ -339,11 +339,11 @@
          <path d="<510:812a6806>" stroke-linecap="round" stroke-linejoin="round">
         <div class="min-w-0 flex-1">
          <h2 class="text-sm font-bold text-white">
-          "বন্ধু ও ব্যক্তিগত বৃত্ত"
+          "বন্ধু ও নূর"
          <p class="text-white/60 text-xs truncate">
-          "সৎকাজে একে অপরের সাথে প্রতিযোগিতা করুন (কুরআন ২:১৪৮)"
+          "একে অপরকে উৎসাহ দিন"
         <span class="shrink-0 text-brand-gold text-xs font-bold">
-         "প্রতিযোগিতা →"
+         "খুলুন →"
       <div class="mb-8">
        <div class="mb-3">
         <h2 class="font-display text-base font-semibold text-white">
@@ -393,61 +393,67 @@
           <svg aria-hidden="true" class="w-6 h-6 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
            <path d="<650:b004de11>" stroke-linecap="round" stroke-linejoin="round">
           <h3 class="text-sm font-bold text-white mt-2 truncate">
-           "যাকাত ক্যালকুলেটর"
+           "জাকাত ক্যালকুলেটর"
           <p class="text-white/60 text-xs mt-0.5 truncate">
-           "আপনার প্রদেয় যাকাত হিসাব করুন"
+           "কত জাকাত দিতে হবে হিসাব করুন"
       <div class="text-center text-xs text-white/50 pb-4">
-       "আপনার যিকির যেন অবিরাম হয়।"
-   <footer class="bg-brand-deep text-white border-t border-brand-border mt-auto">
-    <div class="footer footer-center p-6 sm:p-8">
-     <div class="flex flex-col items-center gap-3">
-      <div class="flex items-center gap-2 text-sm sm:text-base">
-       <span>
-        "ভালোবাসায় তৈরি"
-       <svg aria-hidden="true" class="w-4 h-4 text-red-300" data-slot="icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path d="<384:b0396863>">
-       <span>
-        "উম্মাহর জন্য"
-      <nav aria-label="ফুটার" class="flex flex-wrap justify-center items-center gap-x-3 gap-y-1.5 text-xs">
-       <a class="inline-flex items-center text-white/60 hover:text-brand-emerald underline underline-offset-2 transition-colors" data-discover="true" href="/feedback">
-        "মতামত ও যোগাযোগ"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-brand-gold underline underline-offset-2 transition-colors" data-discover="true" href="/about">
+       "আল্লাহর স্মরণ যেন সবসময় সাথে থাকে।"
+   <footer class="mt-auto border-t border-brand-border bg-brand-deep text-white text-xs print:hidden">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+     <div class="flex flex-col items-center sm:flex-row sm:justify-between gap-x-6">
+      <p class="flex items-center gap-2 py-1.5 font-display text-sm text-white/85 text-center sm:text-start">
+       <svg aria-hidden="true" class="w-5 h-5 shrink-0" viewBox="0 0 512 512">
+        <defs>
+         <lineargradient id="id6" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" style="stop-color: var(--logo-moon-1)">
+          <stop offset="1" style="stop-color: var(--logo-moon-2)">
+         <lineargradient id="id7" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" style="stop-color: var(--logo-star-1)">
+          <stop offset="1" style="stop-color: var(--logo-star-2)">
+        <g transform="translate(-8 -4)">
+         <path d="<32:15a35a5e>" fill="none" stroke-linecap="round" stroke-width="12" style="stroke: var(--logo-leaf)">
+         <path d="<65:992db646>" fill="url(#bmr1-moon)">
+         <path d="<57:9a50a3b4>" style="fill: var(--logo-leaf)">
+         <path d="<57:673f977d>" style="fill: var(--logo-leaf-warm)">
+         <g>
+          <g style="fill: var(--logo-petal-a)">
+           <circle cx="296.7" cy="303.9" r="14">
+           <circle cx="311.6" cy="314.8" r="14">
+           <circle cx="305.9" cy="332.3" r="14">
+           <circle cx="287.5" cy="332.3" r="14">
+           <circle cx="281.8" cy="314.8" r="14">
+          <circle cx="296.7" cy="319.6" r="9.5" style="fill: var(--logo-flower-centre)">
+         <path d="<71:93e0361f>" fill="url(#bmr1-star)">
+       "দ্বীনের বাগান, প্রতিদিন একটু একটু যত্নে।"
+      <nav aria-label="ফুটার" class="flex flex-wrap justify-center">
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/about">
         "সম্পর্কে"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" data-discover="true" href="/references">
-        "উৎস ও যাচাই"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" data-discover="true" href="/privacy">
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/references">
+        "তথ্যসূত্র"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" href="https://bayan.bustandeen.com/bn/home">
+        "সাহায্য"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/privacy">
         "গোপনীয়তা"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" data-discover="true" href="/terms">
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/terms">
         "শর্তাবলি"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" href="https://bayan.bustandeen.com/bn/home">
-        "সাহায্য ও আপডেট"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" href="https://status.bustandeen.com" rel="noopener noreferrer" target="_blank">
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/feedback">
+        "মতামত"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" href="https://status.bustandeen.com" rel="noopener noreferrer" target="_blank">
         "স্ট্যাটাস"
-      <p class="text-xs sm:text-sm text-white/70">
-       "Bustandeen"
-      <div class="flex gap-4 text-xs opacity-70">
-       <span>
-        "অবাণিজ্যিক"
-       <span>
-        "•"
-       <span>
-        "ফ্রি · বিজ্ঞাপনমুক্ত · ওপেন-সোর্স"
-       <span>
-        "•"
-       <span>
-        "আপনার ডেটা আপনার"
-      <p class="text-[10px] text-white/60 tabular-nums">
-       "v"
+     <div class="flex flex-col items-center sm:flex-row sm:justify-between gap-x-6 text-white/70">
+      <p class="flex flex-wrap items-center justify-center">
+       <span class="pe-1">
+        "আমাদের আরও কিছু"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors font-semibold" href="https://pencekeep.bustandeen.com" rel="noopener noreferrer" target="_blank">
+        "Pencekeep"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors font-semibold" href="https://foldline.bustandeen.com" rel="noopener noreferrer" target="_blank">
+        "Foldline"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors font-semibold" href="https://www.facebook.com/people/Bustandeen/61595283584027/" rel="noopener noreferrer" target="_blank">
+        "ফেসবুক"
+      <p class="tabular-nums text-center pb-1 sm:pb-0">
+       "©"
+       "২০২৬"
+       "Bustandeen ·"
+       "ফ্রি, বিজ্ঞাপন নেই, ওপেন সোর্স"
+       "· v"
        "<version>"

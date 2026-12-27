@@ -75,7 +75,7 @@ export default function SalatPrayerRow({
         {/* Prayer info */}
         <div className="flex items-center gap-3 flex-1 min-w-0">
           <span
-            className={`w-10 h-10 shrink-0 rounded-full border flex items-center justify-center ${
+            className={`w-10 h-10 max-[359px]:hidden shrink-0 rounded-full border flex items-center justify-center ${
               isCurrent
                 ? 'border-brand-emerald/50 text-brand-emerald'
                 : isOverdue
@@ -174,7 +174,8 @@ export default function SalatPrayerRow({
           </div>
         </div>
 
-        {/* Primary actions: Done / Kaza / Miss (future prayers locked for today) */}
+        {/* Primary actions: Done / Kaza / Miss (future prayers locked for today). What
+            the person tapped is filled; what auto-mark filled in is tinted and dashed. */}
         {isFuture && !joinedEarly ? (
           <span className="inline-flex items-center gap-1 text-white/50 text-xs font-medium px-2 py-1 rounded-control border border-brand-border">
             <LockClosedIcon className="w-3.5 h-3.5" aria-hidden="true" />
@@ -192,21 +193,24 @@ export default function SalatPrayerRow({
                   s: 'completed',
                   Icon: CheckIcon,
                   label: t('salatTracker.done', 'Done'),
-                  on: 'bg-brand-emerald/10 border-brand-emerald text-brand-emerald',
+                  on: 'bg-brand-emerald-dim border-brand-emerald-dim text-on-color shadow-elev-1',
+                  auto: 'bg-brand-emerald/10 border-brand-emerald text-brand-emerald',
                   hover: 'hover:border-brand-emerald/50',
                 },
                 {
                   s: 'kaza',
                   Icon: ClockIcon,
                   label: t('salatTracker.kaza', 'Kaza'),
-                  on: 'bg-brand-gold/20 border-brand-gold text-brand-gold',
+                  on: 'bg-brand-gold/25 border-brand-gold text-brand-gold ring-1 ring-inset ring-brand-gold shadow-elev-1',
+                  auto: 'bg-brand-gold/20 border-brand-gold text-brand-gold',
                   hover: 'hover:border-brand-gold/50',
                 },
                 {
                   s: 'missed',
                   Icon: XMarkIcon,
                   label: t('salatTracker.miss', 'Miss'),
-                  on: 'bg-red-400/15 border-red-400 text-red-400',
+                  on: 'bg-red-400/20 border-red-400 text-red-400 ring-1 ring-inset ring-red-400 shadow-elev-1',
+                  auto: 'bg-red-400/15 border-red-400 text-red-400',
                   hover: 'hover:border-red-400/50',
                 },
               ] as const
@@ -220,7 +224,7 @@ export default function SalatPrayerRow({
                 className={`hit-44 flex items-center gap-1 px-1.5 py-1.5 sm:px-2.5 rounded-control text-[11px] sm:text-xs font-bold border transition-colors ${
                   status === b.s
                     ? autoMissed || autoDone
-                      ? `${b.on} border-dashed`
+                      ? `${b.auto} border-dashed`
                       : b.on
                     : `bg-brand-deep border-brand-border text-white/60 hover:text-white ${b.hover}`
                 }`}

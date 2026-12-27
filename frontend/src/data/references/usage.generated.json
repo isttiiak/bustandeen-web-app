@@ -28,7 +28,7 @@
       {
         "page": "home",
         "section": "Friday hour reminder",
-        "sectionBn": "জুমার সময়ের রিমাইন্ডার",
+        "sectionBn": "জুমুআর সময়ের রিমাইন্ডার",
         "text": "Sunan Abī Dāwūd 1048"
       },
       {
@@ -274,7 +274,7 @@
       {
         "page": "duas",
         "section": "Duʿā by situation",
-        "sectionBn": "পরিস্থিতি অনুযায়ী দুআ",
+        "sectionBn": "পরিস্থিতি অনুযায়ী দোয়া",
         "item": "Before Eating",
         "text": "Before Eating"
       }
@@ -288,7 +288,7 @@
       {
         "page": "duas",
         "section": "Duʿā by situation",
-        "sectionBn": "পরিস্থিতি অনুযায়ী দুআ",
+        "sectionBn": "পরিস্থিতি অনুযায়ী দোয়া",
         "item": "After Eating",
         "text": "After Eating"
       }
@@ -315,7 +315,7 @@
       {
         "page": "rayhanah",
         "section": "Adhkar garden (duʿā you can recite now)",
-        "sectionBn": "যিকিরের বাগান (এখন পড়ার দুআ)",
+        "sectionBn": "যিকিরের বাগান (এখন পড়ার দোয়া)",
         "item": "Morning/evening protection",
         "text": "Abū Dāwūd 5088"
       }
@@ -330,7 +330,7 @@
       {
         "page": "duas",
         "section": "Duʿā by situation",
-        "sectionBn": "পরিস্থিতি অনুযায়ী দুআ",
+        "sectionBn": "পরিস্থিতি অনুযায়ী দোয়া",
         "item": "Leaving the Home",
         "text": "Leaving the Home"
       },
@@ -352,7 +352,7 @@
       {
         "page": "duas",
         "section": "Duʿā by situation",
-        "sectionBn": "পরিস্থিতি অনুযায়ী দুআ",
+        "sectionBn": "পরিস্থিতি অনুযায়ী দোয়া",
         "item": "Entering the Home",
         "text": "Sunan Abi Dawud 5096"
       }
@@ -418,7 +418,7 @@
       {
         "page": "duas",
         "section": "Duʿā by situation",
-        "sectionBn": "পরিস্থিতি অনুযায়ী দুআ",
+        "sectionBn": "পরিস্থিতি অনুযায়ী দোয়া",
         "item": "Rain",
         "text": "Rain"
       }
@@ -575,7 +575,7 @@
       {
         "page": "salat",
         "section": "Sunnah prayers guide",
-        "sectionBn": "সুন্নত নামাযের নির্দেশিকা",
+        "sectionBn": "সুন্নাত নামাযের নির্দেশিকা",
         "text": "Ṣaḥīḥ al-Bukhārī 1183"
       }
     ],
@@ -588,7 +588,7 @@
       {
         "page": "ramadanCalendar",
         "section": "Printable Ramadan sheet notes",
-        "sectionBn": "প্রিন্টযোগ্য রমজান শিটের নোট",
+        "sectionBn": "প্রিন্টযোগ্য রমযান শিটের নোট",
         "text": "Bukhari 1503"
       }
     ],
@@ -668,7 +668,7 @@
       {
         "page": "ramadan",
         "section": "Countdown to Ramadan",
-        "sectionBn": "রমজানের কাউন্টডাউন",
+        "sectionBn": "রমযানের কাউন্টডাউন",
         "text": "Bukhārī 1901"
       }
     ],
@@ -801,7 +801,7 @@
       {
         "page": "ramadan",
         "section": "Countdown to Ramadan",
-        "sectionBn": "রমজানের কাউন্টডাউন",
+        "sectionBn": "রমযানের কাউন্টডাউন",
         "text": "Bukhārī 1969"
       }
     ],
@@ -918,7 +918,7 @@
       {
         "page": "ramadanCalendar",
         "section": "Printable Ramadan sheet notes",
-        "sectionBn": "প্রিন্টযোগ্য রমজান শিটের নোট",
+        "sectionBn": "প্রিন্টযোগ্য রমযান শিটের নোট",
         "text": "Bukhari 2017"
       },
       {
@@ -971,7 +971,7 @@
       {
         "page": "quran",
         "section": "Suggested sūrahs, āyahs and Quranic duʿās",
-        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দুআ",
+        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দোয়া",
         "item": "Āyatul Kursī",
         "text": "Bukhārī 2311"
       }
@@ -1142,7 +1142,7 @@
       {
         "page": "duas",
         "section": "Duʿā by situation",
-        "sectionBn": "পরিস্থিতি অনুযায়ী দুআ",
+        "sectionBn": "পরিস্থিতি অনুযায়ী দোয়া",
         "item": "Anger",
         "text": "Anger"
       }
@@ -1170,7 +1170,7 @@
       {
         "page": "rayhanah",
         "section": "Adhkar garden (duʿā you can recite now)",
-        "sectionBn": "যিকিরের বাগান (এখন পড়ার দুআ)",
+        "sectionBn": "যিকিরের বাগান (এখন পড়ার দোয়া)",
         "item": "Ṣalawāt upon the Prophet ﷺ",
         "text": "Bukhārī 3370"
       },
@@ -1289,7 +1289,7 @@
       {
         "page": "quran",
         "section": "Suggested sūrahs, āyahs and Quranic duʿās",
-        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দুআ",
+        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দোয়া",
         "item": "Last verses of al-Baqarah",
         "text": "Bukhārī 5009"
       }
@@ -1405,7 +1405,7 @@
       {
         "page": "salat",
         "section": "Sunnah prayers guide",
-        "sectionBn": "সুন্নত নামাযের নির্দেশিকা",
+        "sectionBn": "সুন্নাত নামাযের নির্দেশিকা",
         "text": "Ṣaḥīḥ al-Bukhārī 627"
       }
     ],
@@ -1425,14 +1425,14 @@
       {
         "page": "duas",
         "section": "Duʿā by situation",
-        "sectionBn": "পরিস্থিতি অনুযায়ী দুআ",
+        "sectionBn": "পরিস্থিতি অনুযায়ী দোয়া",
         "item": "Seeking Forgiveness",
         "text": "Seeking Forgiveness"
       },
       {
         "page": "rayhanah",
         "section": "Adhkar garden (duʿā you can recite now)",
-        "sectionBn": "যিকিরের বাগান (এখন পড়ার দুআ)",
+        "sectionBn": "যিকিরের বাগান (এখন পড়ার দোয়া)",
         "item": "Sayyid al-Istighfār",
         "text": "Bukhārī 6306"
       },
@@ -1477,14 +1477,14 @@
       {
         "page": "duas",
         "section": "Duʿā by situation",
-        "sectionBn": "পরিস্থিতি অনুযায়ী দুআ",
+        "sectionBn": "পরিস্থিতি অনুযায়ী দোয়া",
         "item": "Before Sleep",
         "text": "Before Sleep"
       },
       {
         "page": "duas",
         "section": "Duʿā by situation",
-        "sectionBn": "পরিস্থিতি অনুযায়ী দুআ",
+        "sectionBn": "পরিস্থিতি অনুযায়ী দোয়া",
         "item": "Waking Up",
         "text": "Waking Up"
       }
@@ -1498,7 +1498,7 @@
       {
         "page": "duas",
         "section": "Duʿā by situation",
-        "sectionBn": "পরিস্থিতি অনুযায়ী দুআ",
+        "sectionBn": "পরিস্থিতি অনুযায়ী দোয়া",
         "item": "Hardship & Distress",
         "text": "Hardship & Distress"
       }
@@ -1512,7 +1512,7 @@
       {
         "page": "duas",
         "section": "Duʿā by situation",
-        "sectionBn": "পরিস্থিতি অনুযায়ী দুআ",
+        "sectionBn": "পরিস্থিতি অনুযায়ী দোয়া",
         "item": "Anxiety & Grief",
         "text": "Anxiety & Grief"
       }
@@ -1526,7 +1526,7 @@
       {
         "page": "quran",
         "section": "Suggested sūrahs, āyahs and Quranic duʿās",
-        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দুআ",
+        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দোয়া",
         "item": "Good in this world & the next",
         "text": "Bukhārī 6389"
       }
@@ -1596,7 +1596,7 @@
       {
         "page": "email",
         "section": "Closing hadith",
-        "sectionBn": "শেষের হাদিস",
+        "sectionBn": "শেষের হাদীস",
         "text": "Ṣaḥīḥ al-Bukhārī 6465"
       }
     ],
@@ -1635,7 +1635,7 @@
       {
         "page": "rayhanah",
         "section": "Adhkar garden (duʿā you can recite now)",
-        "sectionBn": "যিকিরের বাগান (এখন পড়ার দুআ)",
+        "sectionBn": "যিকিরের বাগান (এখন পড়ার দোয়া)",
         "item": "SubḥānAllāh wa biḥamdih",
         "text": "Bukhārī 6682"
       },
@@ -1926,7 +1926,7 @@
       {
         "page": "salat",
         "section": "Prayer card guidance (sunnah after a shortened prayer, Witr)",
-        "sectionBn": "নামাযের কার্ডের নির্দেশনা (কসরের পর সুন্নত, বিতর)",
+        "sectionBn": "নামাযের কার্ডের নির্দেশনা (কসরের পর সুন্নাত, বিতর)",
         "text": "Ṣaḥīḥ al-Bukhārī 998"
       }
     ],
@@ -1980,7 +1980,7 @@
       {
         "page": "ramadanCalendar",
         "section": "Printable Ramadan sheet notes",
-        "sectionBn": "প্রিন্টযোগ্য রমজান শিটের নোট",
+        "sectionBn": "প্রিন্টযোগ্য রমযান শিটের নোট",
         "text": "islamicfoundation.gov.bd"
       }
     ],
@@ -2198,7 +2198,7 @@
       {
         "page": "ramadanCalendar",
         "section": "Printable Ramadan sheet notes",
-        "sectionBn": "প্রিন্টযোগ্য রমজান শিটের নোট",
+        "sectionBn": "প্রিন্টযোগ্য রমযান শিটের নোট",
         "text": "Umm al-Qura calendar"
       }
     ],
@@ -2218,11 +2218,34 @@
       {
         "page": "prayerTimes",
         "section": "Prayer time settings: ʿAṣr school",
-        "sectionBn": "নামাজের সময়ের সেটিং: আসরের মাযহাব"
+        "sectionBn": "নামাযের সময়ের সেটিং: আসরের মাযহাব"
       }
     ],
     "files": [
       "packages/core/src/prayerSettings.ts"
+    ]
+  },
+  "fiqh:eid-prayer-ruling": {
+    "places": [
+      {
+        "page": "calendar",
+        "path": "/special-day/eid_adha",
+        "section": "What to do",
+        "sectionBn": "যা করবেন",
+        "item": "Eid al-Aḍḥā",
+        "text": "Eid al-Aḍḥā"
+      },
+      {
+        "page": "calendar",
+        "path": "/special-day/eid_fitr",
+        "section": "What to do",
+        "sectionBn": "যা করবেন",
+        "item": "Eid al-Fiṭr",
+        "text": "Eid al-Fiṭr"
+      }
+    ],
+    "files": [
+      "frontend/src/utils/islamicCalendar.ts"
     ]
   },
   "fiqh:hayd-max": {
@@ -2273,6 +2296,19 @@
     ],
     "files": [
       "frontend/src/utils/musafir.ts"
+    ]
+  },
+  "fiqh:witr-ruling": {
+    "places": [
+      {
+        "page": "salat",
+        "section": "Prayer card guidance (sunnah after a shortened prayer, Witr)",
+        "sectionBn": "নামাযের কার্ডের নির্দেশনা (কসরের পর সুন্নাত, বিতর)",
+        "text": "'salatTracker.witrReminderTitle'"
+      }
+    ],
+    "files": [
+      "frontend/src/components/salat/SalatCardGuidance.tsx"
     ]
   },
   "hisn:77": {
@@ -2450,7 +2486,7 @@
       {
         "page": "ramadanCalendar",
         "section": "Ramadan duʿās",
-        "sectionBn": "রমজানের দুআ",
+        "sectionBn": "রমযানের দোয়া",
         "text": "Ibn Majah 3850"
       }
     ],
@@ -2463,7 +2499,7 @@
       {
         "page": "ramadan",
         "section": "Countdown to Ramadan",
-        "sectionBn": "রমজানের কাউন্টডাউন",
+        "sectionBn": "রমযানের কাউন্টডাউন",
         "text": "Muslim 1079a"
       }
     ],
@@ -2476,7 +2512,7 @@
       {
         "page": "ramadanCalendar",
         "section": "Printable Ramadan sheet notes",
-        "sectionBn": "প্রিন্টযোগ্য রমজান শিটের নোট",
+        "sectionBn": "প্রিন্টযোগ্য রমযান শিটের নোট",
         "text": "Muslim 1081a"
       }
     ],
@@ -2538,6 +2574,14 @@
         "path": "/special-day/arafah",
         "section": "References",
         "sectionBn": "রেফারেন্স",
+        "item": "Day of Arafah",
+        "text": "Ṣaḥīḥ Muslim 1162"
+      },
+      {
+        "page": "calendar",
+        "path": "/special-day/arafah",
+        "section": "What to do",
+        "sectionBn": "যা করবেন",
         "item": "Day of Arafah",
         "text": "Ṣaḥīḥ Muslim 1162"
       },
@@ -2658,7 +2702,7 @@
       {
         "page": "duas",
         "section": "Duʿā by situation",
-        "sectionBn": "পরিস্থিতি অনুযায়ী দুআ",
+        "sectionBn": "পরিস্থিতি অনুযায়ী দোয়া",
         "item": "Travel",
         "text": "Travel"
       },
@@ -2719,7 +2763,7 @@
       {
         "page": "duas",
         "section": "Duʿā by situation",
-        "sectionBn": "পরিস্থিতি অনুযায়ী দুআ",
+        "sectionBn": "পরিস্থিতি অনুযায়ী দোয়া",
         "item": "Entering the Home",
         "text": "Ṣaḥīḥ Muslim 2018"
       }
@@ -2754,7 +2798,7 @@
       {
         "page": "rayhanah",
         "section": "Adhkar garden (duʿā you can recite now)",
-        "sectionBn": "যিকিরের বাগান (এখন পড়ার দুআ)",
+        "sectionBn": "যিকিরের বাগান (এখন পড়ার দোয়া)",
         "item": "When in pain or discomfort",
         "text": "Muslim 2202"
       }
@@ -2870,7 +2914,7 @@
       {
         "page": "rayhanah",
         "section": "Adhkar garden (duʿā you can recite now)",
-        "sectionBn": "যিকিরের বাগান (এখন পড়ার দুআ)",
+        "sectionBn": "যিকিরের বাগান (এখন পড়ার দোয়া)",
         "item": "Istighfār: constant forgiveness",
         "text": "Muslim 2702"
       },
@@ -2968,7 +3012,7 @@
       {
         "page": "duas",
         "section": "Duʿā by situation",
-        "sectionBn": "পরিস্থিতি অনুযায়ী দুআ",
+        "sectionBn": "পরিস্থিতি অনুযায়ী দোয়া",
         "item": "Hardship & Distress",
         "text": "Muslim 2730"
       }
@@ -3032,7 +3076,7 @@
       {
         "page": "rayhanah",
         "section": "Ramadan fasts to make up",
-        "sectionBn": "রমজানের কাযা রোজা",
+        "sectionBn": "রমযানের কাযা রোজা",
         "text": "Muslim 335"
       },
       {
@@ -3059,7 +3103,7 @@
       {
         "page": "rayhanah",
         "section": "Adhkar garden (duʿā you can recite now)",
-        "sectionBn": "যিকিরের বাগান (এখন পড়ার দুআ)",
+        "sectionBn": "যিকিরের বাগান (এখন পড়ার দোয়া)",
         "text": "Muslim 373"
       },
       {
@@ -3245,7 +3289,7 @@
       {
         "page": "salat",
         "section": "Prayer card guidance (sunnah after a shortened prayer, Witr)",
-        "sectionBn": "নামাযের কার্ডের নির্দেশনা (কসরের পর সুন্নত, বিতর)",
+        "sectionBn": "নামাযের কার্ডের নির্দেশনা (কসরের পর সুন্নাত, বিতর)",
         "text": "Ṣaḥīḥ Muslim 689a"
       }
     ],
@@ -3272,7 +3316,7 @@
       {
         "page": "duas",
         "section": "Duʿā by situation",
-        "sectionBn": "পরিস্থিতি অনুযায়ী দুআ",
+        "sectionBn": "পরিস্থিতি অনুযায়ী দোয়া",
         "item": "Entering the Masjid",
         "text": "Entering the Masjid"
       }
@@ -3330,7 +3374,7 @@
       {
         "page": "salat",
         "section": "Sunnah prayers guide",
-        "sectionBn": "সুন্নত নামাযের নির্দেশিকা",
+        "sectionBn": "সুন্নাত নামাযের নির্দেশিকা",
         "text": "Ṣaḥīḥ Muslim 725"
       }
     ],
@@ -3343,7 +3387,7 @@
       {
         "page": "salat",
         "section": "Sunnah prayers guide",
-        "sectionBn": "সুন্নত নামাযের নির্দেশিকা",
+        "sectionBn": "সুন্নাত নামাযের নির্দেশিকা",
         "text": "Ṣaḥīḥ Muslim 728"
       }
     ],
@@ -3378,7 +3422,7 @@
       {
         "page": "quran",
         "section": "Suggested sūrahs, āyahs and Quranic duʿās",
-        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দুআ",
+        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দোয়া",
         "item": "Al-Baqarah",
         "text": "Muslim 780"
       }
@@ -3392,7 +3436,7 @@
       {
         "page": "email",
         "section": "Closing hadith",
-        "sectionBn": "শেষের হাদিস",
+        "sectionBn": "শেষের হাদীস",
         "text": "Ṣaḥīḥ Muslim 782"
       }
     ],
@@ -3418,14 +3462,14 @@
       {
         "page": "quran",
         "section": "Suggested sūrahs, āyahs and Quranic duʿās",
-        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দুআ",
+        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দোয়া",
         "item": "Al-Kahf",
         "text": "Muslim 809"
       },
       {
         "page": "quran",
         "section": "Suggested sūrahs, āyahs and Quranic duʿās",
-        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দুআ",
+        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দোয়া",
         "item": "First ten of al-Kahf",
         "text": "Muslim 809"
       }
@@ -3439,7 +3483,7 @@
       {
         "page": "quran",
         "section": "Suggested sūrahs, āyahs and Quranic duʿās",
-        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দুআ",
+        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দোয়া",
         "item": "Āyatul Kursī",
         "text": "Muslim 810"
       }
@@ -3531,12 +3575,19 @@
     "places": [
       {
         "page": "salat",
+        "section": "Prayer card: mosque toast",
+        "sectionBn": "নামাযের কার্ড: মসজিদের বার্তা",
+        "text": "Muslim 881"
+      },
+      {
+        "page": "salat",
         "section": "Sunnah prayers guide",
-        "sectionBn": "সুন্নত নামাযের নির্দেশিকা",
+        "sectionBn": "সুন্নাত নামাযের নির্দেশিকা",
         "text": "Muslim 881"
       }
     ],
     "files": [
+      "frontend/src/locales/en/common.json",
       "frontend/src/utils/sunnahGuide.ts"
     ]
   },
@@ -3545,7 +3596,7 @@
       {
         "page": "salat",
         "section": "Sunnah prayers guide",
-        "sectionBn": "সুন্নত নামাযের নির্দেশিকা",
+        "sectionBn": "সুন্নাত নামাযের নির্দেশিকা",
         "text": "Ṣaḥīḥ Muslim 882"
       }
     ],
@@ -3592,7 +3643,7 @@
       {
         "page": "quran",
         "section": "Suggested sūrahs, āyahs and Quranic duʿās",
-        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দুআ",
+        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দোয়া",
         "item": "Make me steadfast in prayer",
         "text": "Make me steadfast in prayer"
       }
@@ -3632,7 +3683,7 @@
       {
         "page": "quran",
         "section": "Suggested sūrahs, āyahs and Quranic duʿās",
-        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দুআ",
+        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দোয়া",
         "item": "The cave companions — mercy & guidance",
         "text": "The cave companions — mercy & guidance"
       }
@@ -3646,14 +3697,14 @@
       {
         "page": "duas",
         "section": "Duʿā by situation",
-        "sectionBn": "পরিস্থিতি অনুযায়ী দুআ",
+        "sectionBn": "পরিস্থিতি অনুযায়ী দোয়া",
         "item": "Anxiety & Grief",
         "text": "Quran 20:114"
       },
       {
         "page": "quran",
         "section": "Suggested sūrahs, āyahs and Quranic duʿās",
-        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দুআ",
+        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দোয়া",
         "item": "Rabbi zidnī ʿilmā — increase me in knowledge",
         "text": "Quran 20:114"
       },
@@ -3695,7 +3746,7 @@
       {
         "page": "quran",
         "section": "Suggested sūrahs, āyahs and Quranic duʿās",
-        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দুআ",
+        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দোয়া",
         "item": "Mūsā — expand my chest, ease my task",
         "text": "Mūsā — expand my chest, ease my task"
       }
@@ -3709,7 +3760,7 @@
       {
         "page": "quran",
         "section": "Suggested sūrahs, āyahs and Quranic duʿās",
-        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দুআ",
+        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দোয়া",
         "item": "Forgive and have mercy — the best of the merciful",
         "text": "Quran 23:118"
       }
@@ -3723,7 +3774,7 @@
       {
         "page": "quran",
         "section": "Suggested sūrahs, āyahs and Quranic duʿās",
-        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দুআ",
+        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দোয়া",
         "item": "Refuge from the whispers of devils",
         "text": "Refuge from the whispers of devils"
       }
@@ -3761,7 +3812,7 @@
       {
         "page": "quran",
         "section": "Suggested sūrahs, āyahs and Quranic duʿās",
-        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দুআ",
+        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দোয়া",
         "item": "Spouses & children — coolness of eyes",
         "text": "25:63-77"
       }
@@ -3775,7 +3826,7 @@
       {
         "page": "quran",
         "section": "Suggested sūrahs, āyahs and Quranic duʿās",
-        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দুআ",
+        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দোয়া",
         "item": "Mūsā — I am in need of whatever good You send",
         "text": "Mūsā — I am in need of whatever good You send"
       }
@@ -3801,12 +3852,6 @@
         "page": "friends",
         "section": "Page heading",
         "sectionBn": "পাতার শিরোনাম",
-        "text": "Quran 2:148"
-      },
-      {
-        "page": "home",
-        "section": "Friends card",
-        "sectionBn": "বন্ধুদের কার্ড",
         "text": "Quran 2:148"
       },
       {
@@ -3893,7 +3938,7 @@
       {
         "page": "quran",
         "section": "Suggested sūrahs, āyahs and Quranic duʿās",
-        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দুআ",
+        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দোয়া",
         "item": "Pour patience upon us, make our feet firm",
         "text": "Pour patience upon us, make our feet firm"
       }
@@ -3943,7 +3988,7 @@
       {
         "page": "quran",
         "section": "Suggested sūrahs, āyahs and Quranic duʿās",
-        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দুআ",
+        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দোয়া",
         "item": "The duʿā of Ādam — forgive us",
         "text": "2:37"
       }
@@ -3970,7 +4015,7 @@
       {
         "page": "quran",
         "section": "Suggested sūrahs, āyahs and Quranic duʿās",
-        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দুআ",
+        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দোয়া",
         "item": "Zakariyyā — grant me pure offspring",
         "text": "Zakariyyā — grant me pure offspring"
       }
@@ -3984,7 +4029,7 @@
       {
         "page": "quran",
         "section": "Suggested sūrahs, āyahs and Quranic duʿās",
-        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দুআ",
+        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দোয়া",
         "item": "Keep my heart firm after guidance",
         "text": "Keep my heart firm after guidance"
       }
@@ -4196,7 +4241,7 @@
       {
         "page": "quran",
         "section": "Suggested sūrahs, āyahs and Quranic duʿās",
-        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দুআ",
+        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দোয়া",
         "item": "The duʿā of Ādam — forgive us",
         "text": "Quran 7:23"
       }
@@ -4250,7 +4295,7 @@
       {
         "page": "ramadan",
         "section": "Countdown to Ramadan",
-        "sectionBn": "রমজানের কাউন্টডাউন",
+        "sectionBn": "রমযানের কাউন্টডাউন",
         "text": "Quran 97:3"
       },
       {
@@ -4341,7 +4386,7 @@
       {
         "page": "rayhanah",
         "section": "Adhkar garden (duʿā you can recite now)",
-        "sectionBn": "যিকিরের বাগান (এখন পড়ার দুআ)",
+        "sectionBn": "যিকিরের বাগান (এখন পড়ার দোয়া)",
         "text": "Mālikī school and Ibn Taymiyyah"
       }
     ],
@@ -4362,7 +4407,7 @@
       {
         "page": "home",
         "section": "Special day card (Friday hour, Sūrat al-Kahf)",
-        "sectionBn": "বিশেষ দিনের কার্ড (জুমার সময়, সূরা কাহফ)",
+        "sectionBn": "বিশেষ দিনের কার্ড (জুমুআর সময়, সূরা কাহফ)",
         "text": "Ṣaḥīḥ at-Targhīb 736"
       },
       {
@@ -4397,7 +4442,7 @@
       {
         "page": "duas",
         "section": "Duʿā by situation",
-        "sectionBn": "পরিস্থিতি অনুযায়ী দুআ",
+        "sectionBn": "পরিস্থিতি অনুযায়ী দোয়া",
         "item": "Illness",
         "text": "Illness"
       }
@@ -4411,7 +4456,7 @@
       {
         "page": "quran",
         "section": "Suggested sūrahs, āyahs and Quranic duʿās",
-        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দুআ",
+        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দোয়া",
         "item": "Keep my heart firm after guidance",
         "text": "Tirmidhī 2140"
       }
@@ -4438,7 +4483,7 @@
       {
         "page": "quran",
         "section": "Suggested sūrahs, āyahs and Quranic duʿās",
-        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দুআ",
+        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দোয়া",
         "item": "Al-Mulk",
         "text": "Tirmidhī 2891"
       },
@@ -4461,7 +4506,7 @@
       {
         "page": "quran",
         "section": "Suggested sūrahs, āyahs and Quranic duʿās",
-        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দুআ",
+        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দোয়া",
         "item": "As-Sajdah",
         "text": "Tirmidhī 2892"
       }
@@ -4488,7 +4533,7 @@
       {
         "page": "quran",
         "section": "Suggested sūrahs, āyahs and Quranic duʿās",
-        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দুআ",
+        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দোয়া",
         "item": "Last three of al-Ḥashr",
         "text": "Tirmidhī 2922"
       }
@@ -4550,7 +4595,7 @@
       {
         "page": "quran",
         "section": "Suggested sūrahs, āyahs and Quranic duʿās",
-        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দুআ",
+        "sectionBn": "প্রস্তাবিত সূরা, আয়াত ও কুরআনের দোয়া",
         "item": "Yūnus in the darkness — lā ilāha illā anta",
         "text": "Tirmidhī 3505"
       }
@@ -4612,7 +4657,7 @@
       {
         "page": "ramadanCalendar",
         "section": "Ramadan duʿās",
-        "sectionBn": "রমজানের দুআ",
+        "sectionBn": "রমযানের দোয়া",
         "text": "Tirmidhi 3513"
       }
     ],
@@ -4713,7 +4758,7 @@
       {
         "page": "salat",
         "section": "Sunnah prayers guide",
-        "sectionBn": "সুন্নত নামাযের নির্দেশিকা",
+        "sectionBn": "সুন্নাত নামাযের নির্দেশিকা",
         "text": "Jāmiʿ at-Tirmidhī 415"
       }
     ],
@@ -4726,7 +4771,7 @@
       {
         "page": "salat",
         "section": "Sunnah prayers guide",
-        "sectionBn": "সুন্নত নামাযের নির্দেশিকা",
+        "sectionBn": "সুন্নাত নামাযের নির্দেশিকা",
         "text": "Jāmiʿ at-Tirmidhī 430"
       }
     ],

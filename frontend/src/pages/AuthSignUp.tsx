@@ -293,7 +293,7 @@ export default function AuthSignUp() {
       <AuthHero
         icon={<LeafIcon className="w-7 h-7" />}
         title={t('authSignUp.joinIhsan', 'Join Bustandeen')}
-        subtitle={t('authSignUp.subtitle', 'Start your spiritual journey today')}
+        subtitle={t('authSignUp.subtitle', 'A calm place for your daily worship')}
       />
       <AuthCard>
         <button type="button" className={GOOGLE_BTN} onClick={onGoogle} disabled={loading}>

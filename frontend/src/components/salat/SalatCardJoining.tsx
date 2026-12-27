@@ -105,7 +105,7 @@ export default function SalatCardJoining({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="ml-7 mt-1 inline-block text-brand-gold/80 text-[11px] underline hover:text-brand-gold"
+                className="ml-7 mt-1 inline-flex items-center text-brand-gold/80 text-[11px] underline hover:text-brand-gold"
               >
                 <RefIcon />
                 {translateReference(

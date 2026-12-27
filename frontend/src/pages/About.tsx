@@ -25,6 +25,7 @@ import {
   type IconProps,
 } from '../components/icons/IslamicIcons.js';
 import { useAuthStore } from '../store/useAuthStore.js';
+import { MoreFromUs } from '../components/SisterSites.js';
 import ExtLink from '../components/ExtLink.js';
 import { HELP_URL, HELP_URL_BN, STATUS_URL } from '../utils/siteLinks.js';
 
@@ -148,7 +149,8 @@ export default function About() {
               >
                 sunnah.com
               </a>
-              , {t('about.authenticityText2')}
+              {i18n.language === 'bn' ? '। ' : ', '}
+              {t('about.authenticityText2')}
             </p>
             <p className="text-white/80 text-sm leading-relaxed">
               <Trans
@@ -222,6 +224,8 @@ export default function About() {
               <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
           </section>
+
+          <MoreFromUs />
 
           {/* Developer credit */}
           <div className="text-center pt-4 space-y-2">

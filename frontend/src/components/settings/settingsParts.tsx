@@ -5,10 +5,7 @@ import Switch from '../Switch.js';
 
 export type SvgIcon = (p: { className?: string }) => React.ReactNode;
 
-/** A chosen / not chosen option tile (theme, language, day start). */
-export const OPTION_ON = 'bg-brand-emerald/10 border-brand-emerald text-white';
-export const OPTION_OFF =
-  'bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40';
+export { OPTION_ON, OPTION_OFF } from '../bustanStyles.js';
 /** A quiet inline button inside a card (Change, Cancel, Clear). */
 export const BTN_QUIET =
   'inline-flex items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-bold text-white/75 hover:text-white hover:bg-brand-surface transition-colors';

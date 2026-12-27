@@ -108,6 +108,8 @@ export default function QuranHabit() {
     !!summary?.profile.khatamStartedAt || (summary?.profile.currentAyah ?? 0) > 0;
   const savedDuas = summary?.profile.savedDuas ?? [];
   const khatmPct = summary ? (summary.profile.currentAyah / QURAN_TOTAL_AYAT) * 100 : 0;
+  /** Said only when we know it: not while loading, nor beside a khatam under way. */
+  const notBegun = !!summary && khatmPct === 0;
   const pos = useMemo(
     () => (summary && surahs.length ? locateGlobalAyah(summary.profile.currentAyah, surahs) : null),
     [summary, surahs]
@@ -259,8 +261,8 @@ export default function QuranHabit() {
                     name: nameOf(pos.surah),
                     ref: `${formatLocaleNumber(pos.surah)}:${formatLocaleNumber(pos.ayah)}`,
                   })
-                : t('quranHabit.beginYourJourney')}{' '}
-              ·{' '}
+                : notBegun && t('quranHabit.beginYourJourney')}
+              {(pos || notBegun) && ' · '}
               {t('quranHabit.completed', {
                 count: summary ? formatLocaleNumber(summary.profile.khatmCount) : UNKNOWN,
               })}

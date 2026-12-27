@@ -4,10 +4,10 @@ import bn from '../locales/bn/common.json';
 
 // T3.2: the guest gate (routeGuards.tsx, now PreviewGate, U10) and the app
 // footer draw SVG icons only (no lock emoji), keep text readable (no ink
-// below /60), use the shared buttons, and the footer heart no longer pulses
-// forever (nor does the footer carry a gradient).
+// below /60), use the shared buttons, and the footer (SiteFooter.tsx, shared with
+// the prerendered pages) has no gradient and nothing that pulses.
 const files = import.meta.glob<string>(
-  ['../routeGuards.tsx', './PreviewGate.tsx', './Footer.tsx'],
+  ['../routeGuards.tsx', './PreviewGate.tsx', './Footer.tsx', './SiteFooter.tsx'],
   {
     query: '?raw',
     import: 'default',
@@ -46,15 +46,14 @@ describe('Guest sign-in gate and footer', () => {
       gate.analytics.desc,
       gate.page.title,
       gate.page.desc,
-      footer.madeWith,
-      footer.forTheUmmah,
+      footer.tagline,
       footer.feedbackContact,
       footer.about,
       footer.privacy,
       footer.terms,
-      footer.nonCommercial,
       footer.adFree,
-      footer.secure,
+      footer.moreFrom,
+      footer.facebook,
     ];
     expect(keys.every((v) => typeof v === 'string' && v.length > 0)).toBe(true);
     expect(keys.filter((v) => DASH_OR_EMOJI.test(v!))).toEqual([]);

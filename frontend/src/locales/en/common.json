@@ -182,7 +182,7 @@
     "quranTextSource": "The Arabic Quran text is the Tanzil Project's Uthmani text (version 1.1), used exactly as published and never altered. It is part of the app, so it also reads offline. Updates are listed at <1>tanzil.net</1>.",
     "dataDesc": "Export or delete everything, feature by feature, anytime. Available in English and Bengali, and installable on your phone.",
     "dataTitle": "Your data stays yours",
-    "developedBy": "Developed with love by",
+    "developedBy": "Made by",
     "feature": {
       "fastingTracker": {
         "desc": "Fiqh-aware: qaḍā, kaffārah and vows alongside every sunnah day, and it blocks the days fasting is forbidden.",
@@ -202,11 +202,11 @@
       },
       "salatTracker": {
         "title": "Salat Tracker",
-        "desc": "All five prayers with on-time and qaḍā states, congregation tracking, nafl prayers, an automatic kaza ledger and honest analytics."
+        "desc": "All five prayers with on-time and qaḍā states, congregation, nafl, a kaza record that keeps itself, and plain, truthful statistics."
       },
       "zikrCounter": {
         "title": "Zikr Counter",
-        "desc": "A local-first tasbih with daily goals and a forgiving streak. Miss a day and you still get a chance to recover it."
+        "desc": "A tasbih with daily goals that works offline too. Miss a day, and there is still room to come back."
       },
       "hifzTracker": {
         "title": "Hifz Tracker",
@@ -220,10 +220,10 @@
     "founderNote": "Have a question only the founder can answer, or want to talk directly? Reach out any time.",
     "hadithQuote": "\"The most beloved deeds to Allah are those most consistent, even if small.\"",
     "heading": "About Bustandeen",
-    "conceptDefinition": "is to worship Allah as though you see Him — and though you do not see Him, He surely sees you",
+    "conceptDefinition": "is to worship Allah as though you see Him, and though you do not see Him, He surely sees you",
     "conceptPurpose": "This app exists to help you bring that awareness into every day.",
     "intentionLabel": "Our intention",
-    "intentionText": "Worship deserves better than noisy, gamified apps. Bustandeen is calm by design: it counts what you ask it to count, reminds you gently, celebrates sincerely, and never turns your dīn into a game. It is free, has no ads, and never sells your data. Built simply in the hope of being a ṣadaqah jāriyah.",
+    "intentionText": "Worship deserves better than noisy apps that treat it like a game. Bustandeen is calm by design: it counts what you ask it to count, reminds you gently, and leaves the rest between you and Allah. It is free, has no ads, and never sells your data. It was built in the hope of being a ṣadaqah jāriyah.",
     "privacyLink": "Privacy",
     "srTitle": "About Bustandeen",
     "bustandeenDefinition": "A name born of <ar>بستان</ar> (bustān, garden) and <ar>دين</ar> (dīn, religion/faith): a garden of faith, tended daily.",
@@ -306,8 +306,8 @@
     "sendAgain": "Send again",
     "sendResetLink": "Send Reset Link",
     "signUpLink": "Sign up",
-    "subtitle": "Log in to continue your spiritual journey",
-    "welcomeBack": "Welcome Back"
+    "subtitle": "Log in and pick up where you left off",
+    "welcomeBack": "Welcome back"
   },
   "authSignupComplete": {
     "title": "Choose your password",
@@ -361,7 +361,7 @@
     "strengthGood": "Good",
     "strengthStrong": "Strong",
     "strengthWeak": "Weak",
-    "subtitle": "Start your spiritual journey today",
+    "subtitle": "A calm place for your daily worship",
     "verificationResent": "Verification email resent!",
     "verificationSentTo": "We sent a verification link to",
     "verifyClickHint": "Click the link in the email to verify your address. You can use the app now. Some features require a verified email.",
@@ -576,7 +576,7 @@
     "fastingExplanation": "Fasting is not required during your period. These days will be added to your make-up counter.",
     "heading": "You are excused today",
     "openGarden": "Open your Garden of Light →",
-    "phrase1": "Rest is worship when Allah commands it",
+    "phrase1": "Rest without guilt. You are obeying Him.",
     "phrase2": "Your light shines without salat",
     "phrase3": "He knows, and He has excused you",
     "salatExplanation": "Allah has lifted salat from you during this time. Your Noor keeps shining from dhikr, Quran, and ṣalawāt."
@@ -701,7 +701,7 @@
     "vowFulfilled": "Fulfilled",
     "vowLabel": "Vow: {{title}}",
     "vowPlaceholder": "e.g. 3 days for shifa",
-    "weekdayInitials": "SMTWTFS",
+    "weekdayInitials": "S,M,T,W,T,F,S",
     "whatKindOfFast": "What kind of fast?"
   },
   "fastingAnalytics": {
@@ -749,16 +749,16 @@
   },
   "feedback": {
     "seoTitle": "Feedback & Contact",
-    "seoDescription": "Report a bug, suggest a feature, or ask a question. Reach the Bustandeen team directly. Real replies, kept private, built for the ummah.",
+    "seoDescription": "Report a bug, suggest a feature, or ask a question. Reach the person who builds Bustandeen directly. Real replies, kept private.",
     "disclaimer": "Messages go directly to the developer. No data is shared with third parties.",
     "heroDesc1": "Bustandeen is built quietly by one developer for the sake of Allah, which means there's no big team testing every screen.",
-    "heroDesc2": "You are the testers.",
+    "heroDesc2": "Your eyes are what we rely on.",
     "heroDesc3": "If something broke, felt confusing, or you wished a feature existed, tell us. It genuinely gets read, and it genuinely changes what gets built next.",
     "heroTitle": "Your voice shapes Bustandeen",
     "promise": {
       "builtForUmmah": {
         "text": "Your feedback directly shapes what gets built next.",
-        "title": "Built for the ummah"
+        "title": "It shapes the app"
       },
       "keptPrivate": {
         "text": "Your message is only seen by the developer. It is never shared or published.",
@@ -849,20 +849,18 @@
   },
   "footer": {
     "about": "About",
-    "adFree": "Free · Ad-free · Open-source",
-    "copyright": "Bustandeen",
-    "feedbackContact": "Feedback & Contact",
-    "forTheUmmah": "for the ummah",
-    "madeWith": "Made with love",
-    "nonCommercial": "Non-commercial",
+    "adFree": "Free, no ads, open source",
+    "feedbackContact": "Feedback",
     "platformNote": "iOS and Android apps are coming soon. For now, this web app is the stable version.",
     "privacy": "Privacy",
     "sadaqah": "Sadaqah",
-    "secure": "Your data is yours",
     "terms": "Terms",
     "status": "Status",
-    "help": "Help & updates",
-    "references": "Sources & checks"
+    "help": "Help",
+    "references": "Sources",
+    "tagline": "A garden for your deen, tended a little every day.",
+    "moreFrom": "More from us",
+    "facebook": "Facebook"
   },
   "friends": {
     "nudge": {
@@ -949,7 +947,7 @@
     "requestsLoadFailed": "Could not load your friend requests. Check your connection.",
     "noorAllTimeDesc": "= every day's light, gathered.",
     "noorAllTimeLabel": "All-time",
-    "noorExcused": "Rayhanah days (for sisters): salat & fasting points are excused, not lost — Noor still flows from dhikr, Quran & duʿā.",
+    "noorExcused": "Rayhanah days (for sisters): salat & fasting points are excused, not lost. Noor still flows from dhikr, Quran & duʿā.",
     "noorFasting": "Fasting",
     "noorPrayers": "Prayers (on time + kaza)",
     "noorPrefix": "Your ",
@@ -986,7 +984,7 @@
     },
     "tryAgain": "Try again",
     "unblock": "Unblock",
-    "verseCompete": "So race each other in good deeds",
+    "verseCompete": "Race to do good deeds",
     "viewRequests": "View",
     "whatIsNoor": "What is Noor?",
     "yesBlock": "Yes, block",
@@ -1067,7 +1065,7 @@
     "todayHighlights": "Today",
     "todayMore": "{{n}} more today",
     "ayat": "āyāt",
-    "compete": "Compete →",
+    "compete": "Open →",
     "current": "Current",
     "enablePrayerTimes": "Enable Prayer Times",
     "enablePrayerTimesDetail": "Tap to share your location and see live prayer times here",
@@ -1082,9 +1080,9 @@
     "fridayHourNow": "The hour of response is now",
     "fridayHourTitle": "Friday: the hour of response",
     "fridayKahf": "It's Friday: read Sūrat al-Kahf",
-    "friendsSubtitle": "Race each other to good deeds (Quran 2:148)",
-    "friendsTitle": "Friends & Private Circle",
-    "goalAchieved": "Goal Achieved!",
+    "friendsSubtitle": "Encourage each other",
+    "friendsTitle": "Friends & Noor",
+    "goalAchieved": "Goal reached",
     "greeting": "Assalamu 'alaikum",
     "locating": "Locating…",
     "naflTime": "Nafl Time",
@@ -1102,7 +1100,7 @@
     "ramadanDay": "Ramadan · Day {{day}}",
     "ramadanIn": "Ramadan in {{days}}d",
     "rayhanah": "Rayhanah",
-    "rayhanahDay": "Rayhanah day {{day, number}}: your reward flows on",
+    "rayhanahDay": "Rayhanah day {{day, number}}: your garden is still growing",
     "rayhanahDetail": "Salat & fasting are lifted from you. Open your Garden of Light for today's dhikr, Quran & ṣalawāt →",
     "salatSubtitle": "Track your daily prayers",
     "salatTitle": "Salat Tracker",
@@ -1113,7 +1111,7 @@
     "toMaghrib": "to Maghrib",
     "today": "Today",
     "trackPrayer": "Track Prayer",
-    "zikrSubtitle": "Continue your remembrance of Allah",
+    "zikrSubtitle": "Stay in His remembrance",
     "zikrTitle": "Zikr Counter",
     "daySuffix": "d",
     "all5": "all 5",
@@ -1266,40 +1264,40 @@
       "a6": "Yes. The app is in English and Bangla, and the prayer-time, duʿā and adhkār pages are also in Arabic."
     },
     "seoTitle": "Bustandeen - Nourish Your Deen",
-    "seoDescription": "Track your zikr, salat, fasting and Quran reading - with authentic references, streaks, prayer times and a private circle of friends. Free, ad-free, and built for the Muslim community.",
+    "seoDescription": "Track your zikr, salat, fasting and Quran reading - with authentic references, streaks, prayer times and a private circle of friends. Free and without ads, for Muslims everywhere.",
     "brother": "Brother",
-    "cta": "Begin your journey, free",
+    "cta": "Start free",
     "ctaExplore": "Explore the app first",
     "fajrDesc": "Isha prayed after midnight and suhoor before dawn belong to the right day, because Bustandeen's tracking day flows the way a worship day actually does: dawn to dawn. Prefer midnight, or the Hijri sunset boundary instead? Change it anytime in Settings.",
     "fajrTitle": "Your day begins at Fajr, not midnight",
-    "featureFasting": "Fasting + Ramadan",
+    "featureFasting": "Fasting & Ramadan",
     "featureFastingDesc": "Qaḍā, kaffārah, vows and every sunnah day, each rule cited to its exact hadith. And a dedicated Ramadan home with suhoor, iftar, tarawih and Laylat al-Qadr.",
     "featureFriends": "Friends & Noor",
-    "featureFriendsDesc": "\"So compete with one another in doing good\" (Quran 2:148). Connect with one link and race each other gently with Noor, a calm daily light out of 100.",
+    "featureFriendsDesc": "\"Race to do good deeds\" (Quran 2:148). Connect with one link and encourage each other with Noor, a calm daily light out of 100.",
     "featurePrayer": "Prayer Times",
-    "featurePrayerDesc": "Computed fully on your device, and your location is never sent to Bustandeen. Live countdowns, forbidden windows, nafl windows.",
+    "featurePrayerDesc": "Worked out fully on your device; your location is never sent to Bustandeen. A live countdown, the times when prayer is not allowed, and the times for nafl.",
     "featureQuran": "Quran: read & listen",
     "featureQuranDesc": "An āyah-by-āyah reader with recitation, word highlighting, Bengali & English translations, a khatam journey, seven reciters, and one unified streak.",
     "featureSalat": "Salat Tracker",
     "featureSalatDesc": "All five prayers with on-time, late and missed states, plus sunnah and nafl. Mark the tasbīḥ after a prayer and it logs to your zikr count on its own; Āyatul Kursī and the post-salat surahs are one tap away.",
     "featureZikr": "Zikr Counter",
-    "featureZikrDesc": "A beautiful tap counter with goals, fair streaks that give you a grace day, and a verified library of ṣalawāt, istighfār and the weighty words, with Arabic, transliteration and the exact reference for each.",
+    "featureZikrDesc": "A beautiful tap counter with goals, streaks that forgive a missed day, and a verified library of ṣalawāt, istighfār and other adhkār, with Arabic, transliteration and the exact reference for each.",
     "finalCta": "Create your free account",
     "genderPickerDesc": "Choose a demo profile. You can explore all features freely.",
     "genderPickerTitle": "How would you like to explore?",
-    "heroDesc": "Iḥsān is to worship Allah as though you see Him. This is your companion for that path: salat, zikr, Quran, fasting, and the gentle numbers that keep you going. Free, ad-free, and honest with every reference.",
+    "heroDesc": "Iḥsān is to worship Allah as though you see Him. This is a quiet companion for that path: salat, zikr, Quran and fasting, kept in one place. Free, without ads, and every reference shown.",
     "positioning": "Every verse and hadith shown with its source. Your data, never sold.",
     "heroTitle1": "Worship,",
     "heroTitle2": "beautifully kept",
     "noAds": "No ads · no subscriptions · your data stays yours",
-    "privacyDesc": "Rayhanah tracks some of the most personal data a Muslim woman has, so we built it to stay that way, not just promise it.",
-    "privacyEncryptedDesc": "Flow, symptoms and mood notes are AES-256 encrypted before they ever touch our database, unreadable even to us.",
-    "privacyEncryptedTitle": "Encrypted at rest",
-    "privacyPartnerDesc": "Sharing your cycle status with a partner is opt-in and revocable. It only ever sends a yes/no, never a date, symptom or note.",
-    "privacyPartnerTitle": "Partner sees yes or no, nothing else",
-    "privacyTitle": "Your privacy, engineered in",
-    "rayhanahDesc": "Allah Himself excused women from salat and fasting during their days, so Bustandeen does too, with zero guilt. Cycle tracking with predictions and wellness notes, a ghusl guide, Ramadan days flowing into the make-up counter automatically, and a Noor score that keeps shining from dhikr, Quran and ṣalawāt. Completely private:",
-    "rayhanahHighlight": "A first among Muslim productivity apps",
+    "privacyDesc": "Rayhanah holds some of the most personal things a Muslim woman can write down. So we built it to stay hers.",
+    "privacyEncryptedDesc": "Flow, symptoms and mood notes are encrypted (AES-256) before they are stored, so the database never holds them in readable form.",
+    "privacyEncryptedTitle": "Locked before it is saved",
+    "privacyPartnerDesc": "Sharing with one friend is your choice, and you can stop at any time. They only ever see a yes or a no, never a date, symptom or note.",
+    "privacyPartnerTitle": "A friend sees yes or no, nothing else",
+    "privacyTitle": "Private by design",
+    "rayhanahDesc": "Allah Himself excused women from salat and fasting during their days, so Bustandeen does too, with no guilt. Cycle predictions and wellness notes, a ghusl guide, Ramadan days added to your make-up count, and a Noor that keeps shining from dhikr, Quran and ṣalawāt. Completely private:",
+    "rayhanahHighlight": "Made with our sisters in mind",
     "rayhanahPrivate": " no friend can ever tell.",
     "rayhanahTitle": "Rayhanah Cycle, for our sisters",
     "readOurStory": "Read our story",
@@ -1310,7 +1308,9 @@
     "tryIt": "Try it",
     "verifiedDesc": "Each Quran verse and hadith in Bustandeen links to quran.com or sunnah.com with its exact number, and grades are shown where they matter. No fabricated virtues, no folklore: if we can't verify it, we don't say it.",
     "verifiedTitle": "Every reference, verified",
-    "finalQuote": "So compete with one another in doing good."
+    "finalQuote": "Race to do good deeds.",
+    "privacyYoursTitle": "Take it, or delete it",
+    "privacyYoursDesc": "Download everything you have logged, or delete it for good, from Settings, whenever you like."
   },
   "moodComfort": {
     "heading": "A word of comfort",
@@ -1357,7 +1357,7 @@
     "salatAnalytics": "Salat Analytics",
     "salatTracker": "Salat Tracker",
     "settings": "Settings",
-    "settingsDangerZone": "Settings → Danger zone",
+    "settingsDangerZone": "Settings → Erase my data",
     "shareFeedback": "Share feedback",
     "signIn": "Sign In",
     "signOut": "Sign Out",
@@ -1443,7 +1443,7 @@
     "asr": "Asr",
     "awwabin": "Salat al-Awwabin",
     "awwabinHadith": "\"Whoever prays six rak'ahs after Maghrib without speaking anything bad between them, those six rak'ahs will be counted for him as equivalent to twelve years of worship.\" · Sunan Ibn Majah 1167 (very weak: ḍaʿīf jiddan, al-Albānī)",
-    "awwabinNote": "2–6 voluntary rak'ahs between Maghrib and Isha. Recommended for those who often return (awwab) to Allah with remembrance and repentance.",
+    "awwabinNote": "2–6 voluntary rak'ahs between Maghrib and Isha. Voluntary prayer here is good; the hadith about its special reward is very weak.",
     "change": "Change",
     "cityNotFound": "City not found. Try a different name.",
     "cityPlaceholder": "e.g. Dhaka, London, Karachi...",
@@ -1464,12 +1464,12 @@
     "forbiddenZenithHadith": "\"At three times the Prophet ﷺ forbade us to pray ... when it is at its zenith.\" · Sahih Muslim 831",
     "forbiddenZenithNote": "The sun is directly overhead (~10 min before Dhuhr). Prayer is forbidden until Dhuhr time begins.",
     "geoNotSupported": "Location is not available in this browser. Search for your city instead.",
-    "gpsDenied": "GPS denied. Type your city below.",
+    "gpsDenied": "Location was not allowed. Type your city below.",
     "gpsDesc": "Most accurate. Requires browser location permission.",
     "isha": "Isha",
     "ishraqDuha": "Salat al-Ishraq / Duha",
-    "ishraqDuhaHadith": "\"Whoever prays Fajr in congregation, then sits remembering Allah until the sun rises, then prays two rak'ahs — he will have a reward like that of Hajj and 'Umrah, complete, complete, complete.\" · Tirmidhi 586 (ḥasan, al-Albānī; ḍaʿīf, Darussalam); Duha: \"The Prophet ﷺ used to pray Duha four rak'ahs and would add more as Allah willed.\" · Sahih Muslim 719; Abu Hurayrah (RA): \"My close friend advised me to pray two rak'ahs of Duha and not to sleep before praying Witr.\" · Sahih al-Bukhari 1981",
-    "ishraqDuhaNote": "2–8 voluntary rak'ahs. Best time is when the sun has risen well (Ishraq = 20 min after sunrise). Duha can continue until just before the solar zenith. Immense reward equivalent to Hajj and 'Umrah.",
+    "ishraqDuhaHadith": "\"Whoever prays Fajr in congregation, then sits remembering Allah until the sun rises, then prays two rak'ahs, he will have a reward like that of Hajj and 'Umrah, complete, complete, complete.\" · Tirmidhi 586 (ḥasan, al-Albānī; ḍaʿīf, Darussalam); Duha: \"The Prophet ﷺ used to pray Duha four rak'ahs and would add more as Allah willed.\" · Sahih Muslim 719; Abu Hurayrah (RA): \"My close friend advised me to pray two rak'ahs of Duha and not to sleep before praying Witr.\" · Sahih al-Bukhari 1981",
+    "ishraqDuhaNote": "2–8 voluntary rak'ahs. Best time is when the sun has risen well (Ishraq = 20 min after sunrise). Duha can continue until just before the solar zenith. A hadith reports a reward like Hajj and 'Umrah; scholars differ on its grade (see below).",
     "locationPrivacy": "Your location is stored only in this browser and never sent to our servers.",
     "maghrib": "Maghrib",
     "next": "Next",
@@ -1765,7 +1765,7 @@
     "uploadFailed": "Upload failed. Check your connection and try again.",
     "uploadPhoto": "Upload Photo",
     "uploadProfilePhoto": "Upload Profile Photo",
-    "uploadedNotSaved": "Uploaded but could not save — click \"Save Changes\" to retry.",
+    "uploadedNotSaved": "Uploaded, but not saved yet. Press \"Save Changes\" to try again.",
     "useGooglePhoto": "Use Google Account Photo",
     "useThisPhoto": "Use This Photo",
     "pictureNotSaved": "Could not save your picture. Please try again.",
@@ -1812,11 +1812,11 @@
     "browse": "Browse",
     "khatam": "Khatam",
     "khatamJourney": "Khatam journey",
-    "khatamResetNote": "Resets your bookmark to 1:1 — your completed khatam count stays",
+    "khatamResetNote": "Moves your bookmark back to 1:1. Your completed khatams stay",
     "listen": "Listen",
     "overview": "Overview",
     "readingProgress": "Reading progress",
-    "readingResetNote": "Zeros surah completion counts and reader positions — logs and bookmarks stay",
+    "readingResetNote": "Clears how often each surah was finished and where you stopped. Your records and bookmarks stay",
     "resetKhatam": "Reset khatam",
     "resetProgress": "Reset progress",
     "resetReading": "Reset reading"
@@ -1826,10 +1826,10 @@
     "ayatLast30": "ayat (30d)",
     "dayStreak": "day streak",
     "daysWithQuran": "{{active}} days with Quran",
-    "khatamProjectionTitle": "Khatam projection",
+    "khatamProjectionTitle": "When your khatam may finish",
     "khatmNow": "khatm now",
     "last30Title": "Last 30 days",
-    "paceEmpty": "Read for a few days and we'll project your finish date",
+    "paceEmpty": "Read for a few days and we'll estimate your finish date",
     "paceEstimate": "At {{pace}} ayat/day → finish in ~{{days}} days",
     "periodCurrentMonth": "This month",
     "periodLast30": "Last 30d",
@@ -1990,14 +1990,14 @@
     "andStreak": "and streak",
     "signInToSave": "(sign in to save it)",
     "loggedTail": ", counted from each surah's own length. Recitation streamed free from mp3quran.net and Islamic Network.",
-    "rayhanahNote": "During Rayhanah days, listening keeps your Quran connection, and your Noor, alive.",
+    "rayhanahNote": "On Rayhanah days, listening is a gentle way to stay close to the Quran, and your Noor keeps shining.",
     "timerActive": "All your listening today, over every surah. It is part of your Quran analytics.",
     "timerPaused": "All your listening today, over every surah. Press play to go on.",
     "listenedToday": "Listened today"
   },
   "quranListen": {
     "listeningCounts": "Listening to ayah counts toward your daily ayat goal.",
-    "listeningVirtue": "\"When the Quran is recited, listen to it and be silent.\"",
+    "listeningVirtue": "\"So when the Qur'ān is recited, then listen to it and pay attention that you may receive mercy.\"",
     "title": "Listen"
   },
   "quranNotes": {
@@ -2091,11 +2091,9 @@
     "finishDua": "Finish",
     "finishLeaf": "Finish",
     "fullscreen": "Fullscreen",
-    "goalCount": "{{count}} goal",
     "hideTafsir": "Hide tafsir",
     "jumpToAyah": "Jump to āyah",
     "juz": "Juz",
-    "khatamAt": "Khatam at {{surah}}:{{ayah}}",
     "khatamJourney": "Khatam journey",
     "khatmComplete": "Khatm complete. Allahu akbar!",
     "leftOffAt": "You left {{name}} at āyah",
@@ -2110,7 +2108,7 @@
     "recitationVolume": "Recitation volume",
     "reciteAyah": "Recite this ayah",
     "reciteOnlyThis": "Recite only this ayah",
-    "reflectionNote": "Reflection, not counted toward the goal",
+    "reflectionNote": "Not counted in your goal",
     "removeBookmark": "Remove bookmark",
     "reportReferenceIssue": "Report a reference issue",
     "resetZoom": "Reset zoom",
@@ -2122,7 +2120,7 @@
     "startOver": "Start over",
     "stopRecitation": "Stop recitation",
     "surah": "Surah",
-    "surahDone": "{{name}} completed. Onward!",
+    "surahDone": "{{name}} completed, alhamdulillah",
     "tafsir": "Tafsir",
     "tafsirBengali": "বাংলা (Bengali)",
     "tafsirEdition": "Tafsir edition",
@@ -2136,8 +2134,6 @@
     "timerActive": "Active reading time this visit",
     "timerPaused": "Paused. The timer resumes when you're back",
     "todayCount": "{{count}} āyāt today",
-    "volume": "Volume",
-    "volumeOff": "Volume off",
     "whyThisDua": "Why this duʿā",
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out"
@@ -2158,7 +2154,7 @@
     "close": "Close settings",
     "custom": "Custom",
     "dangerZoneHint": "Looking for full data deletion? That lives in",
-    "goalDesc": "Completely optional: set it only when YOU want a daily target. Start small: even 1 āyah a day keeps the habit alive. Reading anywhere counts.",
+    "goalDesc": "Completely optional: set one only if a daily target helps you. Start small: even 1 āyah a day keeps the habit alive. Reading anywhere counts.",
     "goalSaved": "Goal saved",
     "goalTitle": "Daily Quran goal",
     "khatamConfirmMsg": "Your bookmark will go back to 1:1. The number of completed khatams stays.",
@@ -2213,7 +2209,10 @@
     "clearDetailsTitle": "Clear session details?",
     "clearDetailsMsg": "Past sessions will no longer say which surahs, āyāt and tafsir they held. Their times, your āyah counts, streak, goal and khatam stay. This cannot be undone.",
     "clearDetailsYes": "Yes, clear",
-    "clearDetailsDone": "Session details cleared"
+    "clearDetailsDone": "Session details cleared",
+    "perDay": "a day",
+    "goalOne": "{{n}} āyah",
+    "goalMany": "{{n}} āyāt"
   },
   "ramadan": {
     "addWhichKind": "Add which kind?",
@@ -2228,7 +2227,7 @@
     "ashraWeakTooltip": "The mercy / forgiveness / freedom split comes from a narration in Ibn Khuzaymah (1887) with a weak chain. The names are widely used to organise the month; treat them as a framing, not as a graded promise. The last ten's virtue is separately authentic (Bukhārī 2017).",
     "ayat": "ayat",
     "buildQuranHabit": "Build your Quran habit",
-    "clearQada": "Clear qaḍā",
+    "clearQada": "Make up qaḍā",
     "dayCellTitle": "Ramadan {{day}}, {{date}}{{oddNightNote}}",
     "dayFasted": "Day {{day}} fasted. Taqabbal Allāh!",
     "dayLabel": "Day {{day}}",
@@ -2244,7 +2243,7 @@
     "fardSalat": "Fard salat",
     "fastedTarawihSummary": "{{fasted}} fasted · {{tarawih}} tarawih nights",
     "fastingHadith": "\"When Ramadan begins, the gates of Paradise are opened, the gates of Hell are closed, and the devils are chained.\"",
-    "gatesHadith": "The gates open for you",
+    "gatesHadith": "The gates of Paradise are open",
     "goalMet": "Goal met!",
     "iFastedToday": "I fasted today",
     "iftarAt": "Iftar at {{time}}",
@@ -2657,7 +2656,7 @@
     "phrase3": "These days are not a gap in your worship. They are a different garden of it.",
     "phrase4": "Dhikr, duʿā, gratitude: your garden is still growing.",
     "phrase5": "What is with Allah is never lost. He sees every gentle 'SubhanAllah'.",
-    "phrase6": "Ease is also from Him. Rest, remember, and let your heart do the worshipping.",
+    "phrase6": "Rest, remember Him, and make duʿā in your own words.",
     "phrase7": "The Beloved ﷺ said the deeds most loved by Allah are the constant ones. Your dhikr counts.",
     "pregnancyDueDateLabel": "Expected due date",
     "nextPeriodPassed": "Your period was expected around {{date}}. Cycles vary, so log it when it starts.",
@@ -2667,7 +2666,7 @@
     "weightUnit": "Weight unit"
   },
   "reportRef": {
-    "cardBody": "If you believe a verse number, hadith reference, or grading is incorrect, please let us know — we take this seriously.",
+    "cardBody": "If a verse number, a hadith reference or a grade looks wrong to you, please tell us. We take this seriously.",
     "inlineQuestion": "Is this reference correct?",
     "reportIt": "Report it",
     "spottedMistake": "Spotted a mistake?",
@@ -2685,12 +2684,12 @@
     "missed": "Missed",
     "notAtMosqueNote": "not at mosque",
     "pending": "Pending",
-    "resetConfirmMsg": "Your streak and analytics will start fresh from today. All past prayer logs will be preserved — they just won't count toward the new stats.",
+    "resetConfirmMsg": "Your streak and analytics start fresh from today. Every past prayer stays in your history, but is not counted in the new numbers.",
     "resetConfirmTitle": "Reset salat tracking?",
     "resetTracking": "Reset tracking",
     "salatSettings": "Salat settings",
     "startFresh": "Start fresh",
-    "startFreshNote": "Analytics and streaks will count from today. All past prayer logs stay intact — you can still view them, but they won't affect your new stats.",
+    "startFreshNote": "Analytics and streaks count from today. Every past prayer stays, and you can still look back at it; it is just not counted in the new numbers.",
     "toast": {
       "offline": "You're offline. This will sync automatically once you're back online.",
       "synced": "Synced your offline prayer updates."
@@ -3037,7 +3036,7 @@
     "voluntaryPrayers": "voluntary prayers",
     "whereLabel": "Where:",
     "witrReminderDesc": "Pray Witr after Isha before Fajr, usually 3 rak'ahs with Qunūt du'ā. The Prophet ﷺ never abandoned it, even while travelling.",
-    "witrReminderTitle": "Don't forget Witr, it's wājib!",
+    "witrReminderTitle": "Don't forget Witr.",
     "istihadaReminderTitle": "Fresh wuḍū for this prayer",
     "istihadaReminderDesc": "You're in istiḥāḍa. Perform wuḍū again right before this prayer, then pray as usual.",
     "istihadaReminderLink": "Learn more in Rayhanah",
@@ -3062,7 +3061,7 @@
     "kazaDebtHintOff": "Only a Miss you mark yourself is added. Owe some from before you started tracking, or need to correct a number? Just edit it directly below.",
     "kazaDebtSetCount": "Set exact count",
     "kazaDebtSince": "since {{date}}",
-    "kazaDebtResetHint": "Fallen behind for a while? A running total can feel discouraging rather than useful — reset it and count fresh from today. Your prayer history isn't affected, and you can always add debt back above if you need to.",
+    "kazaDebtResetHint": "Behind for a while? A growing number can weigh on you more than it helps. You can clear it and count fresh from today. Your prayer history does not change, and you can add missed prayers back above whenever you need to.",
     "kazaDebtReset": "Reset kaza debt",
     "kazaDebtResetConfirmTitle": "Reset kaza debt?",
     "kazaDebtResetConfirmMsg": "All prayers owed will be set to 0 and counting restarts from today. Nothing is deleted: your logged prayers stay as they are, and you can add debt back by hand afterward if you need to.",
@@ -3099,7 +3098,22 @@
     "nextMonth": "Next month",
     "fewerRakat": "Fewer rakʿah",
     "moreRakat": "More rakʿah",
-    "sisterJumuahHint": "Prayed Jumu'ah with the imam at the mosque? Choose At Mosque."
+    "sisterJumuahHint": "Prayed Jumu'ah with the imam at the mosque? Choose At Mosque.",
+    "sunnahNote": {
+      "fajrBefore": "The most emphasized of all the rawātib.",
+      "daily": "Part of the Prophet's ﷺ twelve daily rawātib.",
+      "asrBefore": "Recommended, not among the confirmed twelve, with a lighter emphasis than the Dhuhr/Fajr rawātib.",
+      "maghribBefore": "The Prophet ﷺ said it three times then added \"for whoever wishes\": genuinely optional, not a fixed rawātib slot.",
+      "ishaAfter": "Part of the Prophet's ﷺ twelve daily rawātib. Witr comes after this, separately (see the Witr reminder below).",
+      "jumuahBefore": "Widely practiced (especially in the Ḥanafī tradition, by analogy with Ẓuhr) while waiting for the khuṭbah, but unlike Ẓuhr's rawātib, no ṣaḥīḥ hadith prescribes a specific rak'ah count before Jumu'ah itself. General nafl prayer before the khuṭbah begins is always encouraged.",
+      "jumuahAfter": "The Prophet ﷺ never prayed after Jumu'ah until he returned home, then prayed 2 rak'ahs there. If praying anywhere other than home (e.g. staying in the mosque), 4 rak'ahs is the alternative sunnah instead."
+    },
+    "sunnahGrade": {
+      "fajrBefore": "Ṣaḥīḥ: \"better than the world and everything in it\"",
+      "asrBefore": "Ḥasan: \"May Allah have mercy on one who prays four before ʿAṣr\"",
+      "jumuahBefore": "Muttafaqun ʿalayhi: general principle (\"between every two adhans there is a prayer\"), no fixed rakʿah count specified for Jumuʿah",
+      "jumuahAfter": "Ṣaḥīḥ: the 4-rakʿah alternative is also Ṣaḥīḥ (Muslim 881)"
+    }
   },
   "shareAyah": {
     "title": "Share this āyah",
@@ -3172,7 +3186,7 @@
     "backupNoteWellness": "It also holds your Wellness data, readable, so keep the file private.",
     "clearLocation": "Clear",
     "dangerNote": "These actions cannot be undone. Take a full backup first.",
-    "dangerZone": "Danger zone",
+    "dangerZone": "Erase my data",
     "deleteAccount": "Delete account",
     "deleteAccountDetail": "Permanently removes everything you logged and your login. Messages you sent us stay without your name or email (see Privacy). This cannot be undone.",
     "deleteAccountConfirm": "This will erase everything. Are you sure?",
@@ -3197,7 +3211,7 @@
     "reauthFailed": "Verification failed. Please try again.",
     "dataSection": "Your data",
     "dataSubtitle": "It's yours: take it with you, or remove it feature by feature",
-    "dayStartSection": "Tracking day boundary",
+    "dayStartSection": "When your day starts",
     "dayStartSubtitle": "Choose when your daily zikr and Quran tracking day begins",
     "dayStartFajr": "Fajr to Fajr",
     "dayStartFajrDetail": "Default. A new day starts at dawn, matching the rhythm of worship",
@@ -3240,13 +3254,13 @@
     "restoreBackup": "Restore backup",
     "subtitle": "Everything under your control",
     "title": "Settings",
-    "vibration": "Vibration feedback",
-    "vibrationDetail": "Haptic pulse on each zikr tap (supported mobile browsers)",
+    "vibration": "Vibration",
+    "vibrationDetail": "A light vibration on each zikr tap (on mobile browsers that support it)",
     "analyticsCount": "Count my visits to public pages",
     "analyticsCountDetail": "Lets us count which public pages are read, using Google Analytics. Off unless you allow it. It never sees private areas or anything you log.",
     "yesDoIt": "Yes, do it",
     "zikrLibrary": "Zikr library",
-    "zikrLibrarySubtitle": "Ṣalawāt, istighfār, the weighty words: verified adhkār to add to your counter",
+    "zikrLibrarySubtitle": "Ṣalawāt, istighfār and more: verified adhkār to add to your counter",
     "musafirSection": "Musafir mode",
     "musafirSubtitle": "For journeys: 2 rakʿahs for Ẓuhr, ʿAṣr and ʿIshāʾ, joining prayers, and the travel duʿās.",
     "musafirOffTitle": "I’m travelling",
@@ -3384,7 +3398,78 @@
     "emailSection": "Emails",
     "emailUpdates": "Update emails",
     "emailUpdatesDetail": "News about Bustandeen, and a gentle note after a long break. Receipts, replies and sign-in emails always reach you.",
-    "emailUpdatesFailed": "Could not save. Check your connection and try again."
+    "emailUpdatesFailed": "Could not save. Check your connection and try again.",
+    "erase": {
+      "group": {
+        "zikr": "Zikr",
+        "salat": "Salat",
+        "fasting": "Fasting",
+        "quran": "Quran",
+        "hifz": "Hifz",
+        "nudge-history": "Friends",
+        "cycle": "Rayhanah Cycle"
+      },
+      "zikr-all": {
+        "label": "All zikr data",
+        "detail": "Counts, daily history, goal and streak"
+      },
+      "salat-all": {
+        "label": "All salat logs",
+        "detail": "Every prayer log and its analytics"
+      },
+      "fasting-all": {
+        "label": "All fasting data",
+        "detail": "Every fast, qaḍā and kaffārah progress, and vows"
+      },
+      "fasting-qada": {
+        "label": "Qaḍā only",
+        "detail": "Make-up fasts and the count still owed"
+      },
+      "fasting-kaffarah": {
+        "label": "Kaffārah only",
+        "detail": "Kaffārah fasts and their settings"
+      },
+      "fasting-voluntary": {
+        "label": "Voluntary only",
+        "detail": "Mondays and Thursdays, white days, Arafah and others"
+      },
+      "fasting-ramadan": {
+        "label": "Ramadan only",
+        "detail": "The Ramadan tracker, tarawih included"
+      },
+      "fasting-vows": {
+        "label": "Vows (nadhr) only",
+        "detail": "Vow fasts and the list of vows"
+      },
+      "quran-all": {
+        "label": "All Quran data",
+        "detail": "Reading logs, streak, bookmarks, notes on āyāt and khatms"
+      },
+      "quran-khatam": {
+        "label": "Reset khatam journey",
+        "detail": "Your place goes back to 1:1. Completed khatms stay counted."
+      },
+      "quran-goal": {
+        "label": "Remove reading goal",
+        "detail": "No daily goal. Your history stays."
+      },
+      "hifz-all": {
+        "label": "All Hifz data",
+        "detail": "Memorised āyāt, revision schedule and daily targets"
+      },
+      "hifz-cursor": {
+        "label": "Start new āyāt from 1:1 again",
+        "detail": "Āyāt you have memorised keep their progress."
+      },
+      "nudge-history-all": {
+        "label": "Nudge history",
+        "detail": "Every nudge you received and sent, from your own lists only"
+      },
+      "cycle-all": {
+        "label": "All cycle data",
+        "detail": "History, wellness notes and settings, visible only to you"
+      }
+    }
   },
   "specialDays": {
     "arafah": {
@@ -3400,7 +3485,7 @@
         },
         "2": {
           "grade": "Quran",
-          "text": "\"Today I have perfected your religion for you...\" · Quran 5:3"
+          "text": "\"This day I have perfected for you your religion...\" · Quran 5:3"
         },
         "3": {
           "grade": "Ṣaḥīḥ",
@@ -3412,7 +3497,7 @@
       "todos": {
         "0": {
           "action": "Fast the Day of Arafah (9th Dhul Ḥijjah)",
-          "note": "Expiates two years of sins. Do not miss it!"
+          "note": "Expiates two years of sins (Ṣaḥīḥ Muslim 1162)"
         },
         "1": {
           "action": "Spend the day in du'ā, dhikr, and Quran",
@@ -3601,12 +3686,12 @@
           "text": "Menstruating women attend the Eid gathering but keep away from the prayer place · Ṣaḥīḥ al-Bukhārī 324, 974"
         }
       },
-      "shortDesc": "1st Shawwāl: celebrate the completion of Ramadan. Eid prayer is wājib.",
-      "significance": "Eid al-Fiṭr marks the end of Ramadan and is a day of pure joy and gratitude. Fasting on this day is forbidden (ḥarām). The Eid prayer is wājib (required by many scholars) or Sunnah Muakkadah. Muslims pay Zakāt al-Fiṭr before the prayer, exchange Eid greetings, visit family, and celebrate Allah's blessing of completing Ramadan.",
+      "shortDesc": "1st Shawwāl: celebrate the completion of Ramadan, starting with the Eid prayer.",
+      "significance": "Eid al-Fiṭr marks the end of Ramadan and is a day of pure joy and gratitude. Fasting on this day is forbidden (ḥarām). Muslims pay Zakāt al-Fiṭr before the prayer, exchange Eid greetings, visit family, and celebrate Allah's blessing of completing Ramadan.",
       "todos": {
         "0": {
           "action": "Attend Eid prayer in congregation",
-          "note": "Wājib/Sunnah Muakkadah. Do not miss it"
+          "note": ""
         },
         "1": {
           "action": "Pay Zakāt al-Fiṭr before the Eid prayer",
@@ -3756,7 +3841,7 @@
         },
         "4": {
           "action": "Make du'ā between Asr and Maghrib",
-          "note": "The hidden hour of acceptance. Do not miss it"
+          "note": "The hidden hour when duʿā is answered"
         },
         "5": {
           "action": "Increase dhikr, istighfār, and Quran recitation throughout the day",
@@ -3805,7 +3890,7 @@
         }
       },
       "shortDesc": "1st Muḥarram: the Hijrī year begins. Reflect on the Prophet ﷺ's migration.",
-      "significance": "The Islamic New Year marks the beginning of the Hijrī calendar, established after the migration (Hijra) of the Prophet ﷺ from Mecca to Medina. Muḥarram is one of the four sacred months in Islam. It is a time for reflection, renewed intentions, and increased worship. The Quran mentions: 'Allah's count of months is twelve' (9:36). There is no specific act of worship legislated for this day; it is a time for reflection.",
+      "significance": "The Islamic New Year marks the beginning of the Hijrī calendar, counted from the migration (Hijra) of the Prophet ﷺ from Mecca to Medina. Muḥarram is one of the four sacred months in Islam. It is a time for reflection, renewed intentions, and increased worship. The Quran says: 'Indeed, the number of months with Allāh is twelve' (9:36). There is no specific act of worship legislated for this day.",
       "todos": {
         "0": {
           "action": "Reflect on the Hijra and its lessons of sacrifice and trust in Allah",
@@ -3830,7 +3915,7 @@
       "references": {
         "0": {
           "grade": "Quran",
-          "text": "\"Laylat al-Qadr is better than a thousand months.\" · Quran 97:3"
+          "text": "\"The Night of Decree is better than a thousand months.\" · Quran 97:3"
         },
         "1": {
           "grade": "Ṣaḥīḥ",
@@ -3892,8 +3977,8 @@
           "note": ""
         },
         "1": {
-          "action": "Fast on the 15th of Sha'bān",
-          "note": "Many scholars recommend fasting this day"
+          "action": "Fast on the 15th of Sha'bān, if you wish",
+          "note": "Some scholars recommend it; others say not to single out this day"
         },
         "2": {
           "action": "Seek forgiveness (istighfār) abundantly",
@@ -3921,9 +4006,9 @@
   "statusBadges": {
     "goalAchieved": "Daily goal achieved, māshā’Allāh!",
     "goalPct": "{{pct}}% of today's goal",
-    "noStreak": "No streak yet. Meet your daily goal to light the fire",
-    "streakActive": "{{streak}}-day streak, keep it burning!",
-    "streakFrozen": "Streak frozen! Complete today's goal to keep your {{streak}}-day streak alive",
+    "noStreak": "No streak yet. It begins the day you meet your goal",
+    "streakActive": "{{streak}} days in a row, mā shāʾ Allāh",
+    "streakFrozen": "Your streak is waiting. Meet today's goal to keep your {{streak}} days",
     "streakPaused": "Streak paused. Resume from analytics"
   },
   "unsavedWarning": {
@@ -3947,7 +4032,7 @@
     },
     "addCustom": "Suggest a Dhikr",
     "addCustomDhikr": "Add custom dhikr",
-    "addCustomNote": "Only the name is required — an Ansar reviews every suggestion (with a scholar if needed) before it joins the shared library.",
+    "addCustomNote": "Only the name is needed. An Ansar reviews every suggestion, with a scholar when needed, before it joins the shared library.",
     "addDhikr": "Submit for review",
     "addNewZikr": "Add a new zikr",
     "alwaysOn": "Always on",
@@ -3965,7 +4050,7 @@
     "customDhikrFallback": "Custom dhikr: remember Allah sincerely with every count.",
     "customDhikrHint": "Custom dhikr: remember Allah sincerely with every count.",
     "dangerZoneHint": "Looking for data deletion? Everything lives in",
-    "dangerZoneLink": "Settings → Danger zone",
+    "dangerZoneLink": "Settings → Erase my data",
     "decreaseAriaLabel": "Decrease count by one",
     "dhikrName": "Dhikr Name",
     "dhikrNamePlaceholder": "e.g. Astaghfirullah",
@@ -3986,7 +4071,7 @@
       "astaghfirullah": "\"I seek forgiveness from Allah and turn to Him in repentance more than seventy times a day.\"",
       "ayatulKursi": "\"Whoever recites Āyat al-Kursī after every obligatory prayer, nothing prevents him from entering Jannah except death.\"",
       "durudIbrahim": "\"Whoever sends blessings upon me once, Allah will send blessings upon him tenfold, and erase ten sins, and raise him ten degrees.\"",
-      "fourBeloved": "\"The most beloved words to Allah are four: SubhanAllah, Alhamdulillah, La ilaha illallah, Allahu Akbar — it does not matter which you begin with.\"",
+      "fourBeloved": "\"The most beloved words to Allah are four: SubhanAllah, Alhamdulillah, La ilaha illallah, Allahu Akbar, it does not matter which you begin with.\"",
       "laHawla": "\"Shall I not guide you to a treasure from the treasures of Paradise? Say: Lā ḥawla wa lā quwwata illā bi-llāh.\"",
       "laIlahaIllallah": "\"The best dhikr is Lā ilāha illā-llāh, and the best supplication is Al-ḥamdu li-llāh.\"",
       "subhanallah": "\"Two words are light on the tongue, heavy on the scale, beloved to the Most Merciful: SubhanAllah wa bihamdihi, SubhanAllah al-Azim.\"",
@@ -4053,17 +4138,17 @@
     "tasbihMode": "Tasbih mode",
     "tasbihModeDesc": "Count down from a target instead of up: pick how many, then each tap counts down. A distinct vibration and celebration mark the set complete, then it starts over.",
     "tasbihOfTarget": "{{done}} of {{target}} · lifetime {{lifetime}}",
-    "tasbihSetComplete": "{{count}} done, set complete",
+    "tasbihSetComplete": "{{count}} complete",
     "tasbihTargetLabel": "Target",
     "toast": {
-      "addFailed": "Could not submit — try again",
+      "addFailed": "Could not submit. Please try again",
       "requestSubmitted": "Submitted for review",
       "coreLinked": "This is a core dhikr, so it stays in your list",
       "countSet": "Count set to {{count}}",
       "removed": "Removed from your list",
       "resetDone": "Counters reset. Your history is still there",
       "resetFail": "Could not reset. Please try again",
-      "syncFailed": "Sync failed. Your counts are safe locally"
+      "syncFailed": "Could not sync yet. Your counts are safe on this device"
     },
     "todayCount": "Today",
     "translit": {
@@ -4098,7 +4183,7 @@
     "allTimeLabel": "All time",
     "allTimeStat": "All Time",
     "arabicLabel": "Arabic",
-    "backfillNote": "Frozen streak: this fills the gap without breaking your chain.",
+    "backfillNote": "Your streak is waiting: this fills the gap without breaking it.",
     "backfillPreview": "+{{amount}} will be added to {{day}}",
     "backfillToast": "{{amount}} {{type}} added to {{day}}",
     "bestDay": "Best Day",
@@ -4156,7 +4241,7 @@
       "resumeStreak": "Resume Streak",
       "pauseStreak": "Pause Streak",
       "pausedBanner": "Streak paused: counts won't increase until you resume",
-      "atRisk": "{{remaining}} more to protect your {{streak}}-day streak!",
+      "atRisk": "{{remaining}} more to keep your {{streak}}-day streak",
       "countNow": "Count now",
       "dayStreak": "Day Streak",
       "best": "Best",
@@ -4171,12 +4256,12 @@
       "resumeNow": "Resume now",
       "howItWorks": "How Streaks Work:",
       "howItWorks1": "Complete your daily zikr goal to continue your streak",
-      "howItWorks2": "Miss 1 day? No problem! You get a 24-hour grace period",
+      "howItWorks2": "Missed a day? That's all right. You have 24 hours to keep the streak",
       "howItWorks3": "Pause anytime to preserve your streak safely",
       "howItWorks4": "Note: Missing 2+ days in a row will reset your streak",
       "howStreaksInfo": "How streaks & grace days work",
-      "newUserTitle": "Start your first streak today",
-      "newUserHint": "Meet your daily goal once to light the fire. Every streak starts at day one."
+      "newUserTitle": "Begin today",
+      "newUserHint": "Meet your daily goal once and it starts. Every streak begins with one day."
     },
     "goalCard": {
       "goalTitle": "Goal",
@@ -4375,7 +4460,7 @@
         "0": "\"Do not fast on Saturday except for what has been made obligatory upon you.\""
       },
       "day_of_doubt": {
-        "0": "\"Whoever fasts on the day of doubt has disobeyed Abul-Qāsim ﷺ.\" — ʿAmmār ibn Yāsir (RA)"
+        "0": "\"Whoever fasts on the day of doubt has disobeyed Abul-Qāsim ﷺ.\" · ʿAmmār ibn Yāsir (RA)"
       },
       "wisal": {
         "0": "Allah's Messenger ﷺ forbade al-Wiṣāl in fasting… \"Who amongst you is similar to me?\""
@@ -4650,7 +4735,7 @@
     },
     "some": {
       "title": "Delete only some of your data",
-      "body": "You can keep your account. In Settings on the website, the Danger zone just above Delete account removes the data of one feature at a time, for example only zikr or only fasting."
+      "body": "You can keep your account. In Settings on the website, \"Erase my data\" just above Delete account removes the data of one feature at a time, for example only zikr or only fasting."
     }
   },
   "legal": {
@@ -5333,5 +5418,16 @@
       "text": "Add your birth date in Profile, and this page will be here for you.",
       "open": "Open Profile"
     }
+  },
+  "family": {
+    "title": "More from us",
+    "intro": "Small, quiet tools made with the same care. Free, and separate from your Bustandeen account.",
+    "pencekeepDesc": "Expenses, money lent and owed, shared costs and investments, in one clear place.",
+    "foldlineDesc": "A private reading log. Mark your place in any book, quietly.",
+    "facebookDesc": "News and gentle reminders on our Facebook page.",
+    "pencekeepZakat": "Not sure what you own and owe? Pencekeep, our free money tracker, keeps the numbers this page asks for."
+  },
+  "seo": {
+    "appDescription": "Zikr, salat, fasting and Quran in one calm place, with checked references."
   }
 }

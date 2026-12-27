@@ -35,7 +35,7 @@ export interface AdhkarItem {
 
 const AYAT_AL_KURSI: AdhkarItem = {
   id: 'ayat-al-kursi',
-  title: { en: 'Ayat al-Kursi', bn: 'আয়াতুল কুরসী', ar: 'آية الكرسي' },
+  title: { en: 'Ayat al-Kursi', bn: 'আয়াতুল কুরসি', ar: 'آية الكرسي' },
   arabic: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ',
   quran: [{ surah: 2, from: 255, to: 255 }],
   transliteration: "Allahu la ilaha illa Huwal-Hayyul-Qayyum, la ta'khudhuhu sinatun wa la nawm...",

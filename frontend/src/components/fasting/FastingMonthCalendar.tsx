@@ -74,8 +74,8 @@ export default function FastingMonthCalendar({
                 </button>
               </div>
               <div className="grid grid-cols-7 gap-1 text-center">
-                {t('fasting.weekdayInitials', 'SMTWTFS')
-                  .split('')
+                {t('fasting.weekdayInitials', 'S,M,T,W,T,F,S')
+                  .split(',')
                   .map((d, i) => (
                     <span key={i} className="text-white/60 text-[10px] font-bold uppercase">
                       {d}

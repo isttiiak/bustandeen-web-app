@@ -69,24 +69,24 @@ export default function RamadanCalendarIndexPage({ lang, gregorianYear }: Props)
         { label: t.breadcrumbRamadan },
       ]}
     >
-      <h1 className="text-2xl sm:text-3xl font-black text-[#f1f5f9]">
+      <h1 className="font-display text-2xl sm:text-3xl font-bold text-white">
         {t.ramadan.indexHeading(gregorianYear)}
       </h1>
-      <p className="text-[#94a3b8] mt-2">{t.ramadan.indexSubheading}</p>
-      <p className="text-xs text-[#94a3b8] mt-3">{t.ramadan.note}</p>
+      <p className="text-white/75 mt-2">{t.ramadan.indexSubheading}</p>
+      <p className="text-xs text-white/75 mt-3">{t.ramadan.note}</p>
 
       <input
         type="search"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder={t.ramadan.searchPlaceholder}
-        className="mt-6 w-full rounded-xl bg-[#0d1520] border border-[#1e2d42] text-[#f1f5f9] px-4 py-3 text-sm placeholder:text-[#94a3b8]"
+        className="mt-6 w-full rounded-control bg-brand-deep border border-brand-border text-white px-4 py-3 text-sm placeholder:text-white/75"
       />
 
       {normalized ? (
         <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
           {searchResults.length === 0 ? (
-            <p className="col-span-full text-center text-[#94a3b8] text-sm py-6">
+            <p className="col-span-full text-center text-white/75 text-sm py-6">
               {t.ramadan.noResults}
             </p>
           ) : (
@@ -94,17 +94,17 @@ export default function RamadanCalendarIndexPage({ lang, gregorianYear }: Props)
               <a
                 key={c.slug}
                 href={cityHref(lang, c, `/ramadan-calendar/${c.slug}/${gregorianYear}`)}
-                className="rounded-xl border border-[#1e2d42] bg-[#0d1520] px-4 py-3 text-sm font-semibold text-[#f1f5f9] no-underline hover:border-[#10b981]/50"
+                className="rounded-control border border-brand-border bg-brand-deep shadow-elev-1 px-4 py-3 text-sm font-semibold text-white no-underline hover:border-brand-emerald/50"
               >
                 {c.name}
-                <span className="block text-xs text-[#94a3b8] font-normal">{c.country}</span>
+                <span className="block text-xs text-white/75 font-normal">{c.country}</span>
               </a>
             ))
           )}
         </div>
       ) : (
         <>
-          <p className="text-xs uppercase tracking-widest text-[#94a3b8] mt-8 mb-3">
+          <p className="text-xs uppercase tracking-widest text-white/75 mt-8 mb-3">
             {t.ramadan.popularCitiesLabel}
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -112,10 +112,10 @@ export default function RamadanCalendarIndexPage({ lang, gregorianYear }: Props)
               <a
                 key={c!.slug}
                 href={cityHref(lang, c!, `/ramadan-calendar/${c!.slug}/${gregorianYear}`)}
-                className="rounded-xl border border-[#1e2d42] bg-[#0d1520] px-4 py-3 text-sm font-semibold text-[#f1f5f9] no-underline hover:border-[#10b981]/50"
+                className="rounded-control border border-brand-border bg-brand-deep shadow-elev-1 px-4 py-3 text-sm font-semibold text-white no-underline hover:border-brand-emerald/50"
               >
                 {c!.name}
-                <span className="block text-xs text-[#94a3b8] font-normal">{c!.country}</span>
+                <span className="block text-xs text-white/75 font-normal">{c!.country}</span>
               </a>
             ))}
           </div>
@@ -124,7 +124,7 @@ export default function RamadanCalendarIndexPage({ lang, gregorianYear }: Props)
 
       {/* Every district's calendar, for visitors and crawlers alike (T4.4). */}
       <section id="bangladesh" aria-labelledby="bd-heading" className="mt-10">
-        <h2 id="bd-heading" className="text-lg font-bold text-[#f1f5f9]">
+        <h2 id="bd-heading" className="font-display text-lg font-bold text-white">
           {RAMADAN_BD[lang === 'bn' ? 'bn' : 'en'].indexSection}
         </h2>
         <ul className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -132,7 +132,7 @@ export default function RamadanCalendarIndexPage({ lang, gregorianYear }: Props)
             <li key={d.id}>
               <a
                 href={langPath(lang, `/ramadan-calendar/${d.citySlug}/${gregorianYear}`)}
-                className="block rounded-xl border border-[#1e2d42] bg-[#0d1520] px-3 py-2 text-sm text-[#f1f5f9] no-underline hover:border-[#10b981]/50"
+                className="block rounded-control border border-brand-border bg-brand-deep shadow-elev-1 px-3 py-2 text-sm text-white no-underline hover:border-brand-emerald/50"
               >
                 {lang === 'bn' ? d.bn : d.en}
               </a>

@@ -11,6 +11,7 @@
 // highlighted because that is where the narration directs the search.
 
 import { placeToday, weekdayOfYmd } from '@bustandeen/core';
+import { formatDuration } from './localeDate.js';
 
 export const FRIDAY_HOUR_REF = {
   text: 'Seek it in the last hour after the afternoon prayer.',
@@ -41,13 +42,6 @@ const IDLE: FridayHourState = {
 /** Minutes before Maghrib treated as the "final stretch". */
 const FINAL_STRETCH_MIN = 60;
 
-function fmt(ms: number): string {
-  const totalMin = Math.max(0, Math.floor(ms / 60_000));
-  const h = Math.floor(totalMin / 60);
-  const m = totalMin % 60;
-  return h > 0 ? `${h}h ${m}m` : `${m}m`;
-}
-
 /**
  * @param asr     ʿAṣr time for the given day (already madhab-adjusted upstream)
  * @param maghrib Maghrib time for the same day
@@ -68,6 +62,6 @@ export function getFridayHour(
     active: true,
     isFinalStretch: msToMaghrib <= FINAL_STRETCH_MIN * 60_000,
     msToMaghrib,
-    countdown: fmt(msToMaghrib),
+    countdown: formatDuration(msToMaghrib),
   };
 }

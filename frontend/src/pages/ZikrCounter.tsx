@@ -294,13 +294,10 @@ export default function ZikrCounter() {
           navigator.vibrate([60, 80, 60, 80, 250]);
         }
         celebrateGoal();
-        toast.success(
-          t('zikr.tasbihSetComplete', '{{count}} done, set complete', { count: tasbihTarget }),
-          {
-            icon: <TasbihIcon className="w-4 h-4 shrink-0 text-brand-emerald" />,
-            duration: 2600,
-          }
-        );
+        toast.success(t('zikr.tasbihSetComplete', '{{count}} complete', { count: tasbihTarget }), {
+          icon: <TasbihIcon className="w-4 h-4 shrink-0 text-brand-emerald" />,
+          duration: 2600,
+        });
         setSegmentStart(currentCount + 1);
       } else if (vibrationEnabled && 'vibrate' in navigator) {
         navigator.vibrate(10);
@@ -777,8 +774,8 @@ export default function ZikrCounter() {
           zikrAudioVolume={zikrAudioVolume}
         />
 
-        {/* Keyboard hint */}
-        <p className="text-center text-white/50 text-xs">
+        {/* Keyboard hint: only where there is a keyboard to press */}
+        <p className="hidden [@media(hover:hover)_and_(pointer:fine)]:block text-center text-white/50 text-xs">
           <Trans
             i18nKey="zikr.spaceToCountKbd"
             defaults="Press <1>Space</1> to count"
