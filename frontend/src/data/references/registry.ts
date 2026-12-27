@@ -362,15 +362,6 @@ export const REFERENCES: ReferenceEntry[] = [
     desk: 'verified',
   },
   {
-    id: 'quran:56',
-    kind: 'quran',
-    citation: 'Quran, Sūrah 56',
-    url: 'https://quran.com/56',
-    grade: 'Quran',
-    purpose: 'After salat: Sūrat al-Wāqiʿah (link to the sūrah).',
-    desk: 'verified',
-  },
-  {
     id: 'quran:59:18',
     kind: 'quran',
     citation: 'Quran 59:18',
@@ -658,6 +649,17 @@ export const REFERENCES: ReferenceEntry[] = [
     desk: 'weak',
   },
   {
+    id: 'bukhari:1',
+    kind: 'hadith',
+    citation: 'Ṣaḥīḥ al-Bukhārī 1',
+    url: 'https://sunnah.com/bukhari:1',
+    grade: 'Ṣaḥīḥ',
+    purpose: 'Rayhanah: the intention before ghusl (actions are by intentions).',
+    desk: 'verified',
+    deskNote: 'Context check: added as the source of the first ghusl step.',
+    deskDate: '2026-12-28',
+  },
+  {
     id: 'bukhari:6',
     kind: 'hadith',
     citation: 'Ṣaḥīḥ al-Bukhārī 6',
@@ -704,16 +706,28 @@ export const REFERENCES: ReferenceEntry[] = [
     deskDate: '2026-12-02',
   },
   {
+    id: 'bukhari:168',
+    kind: 'hadith',
+    citation: 'Ṣaḥīḥ al-Bukhārī 168',
+    url: 'https://sunnah.com/bukhari:168',
+    grade: 'Ṣaḥīḥ',
+    purpose: 'Rayhanah: starting from the right in ghusl.',
+    desk: 'verified',
+    deskNote:
+      'Context check: added as the source of "right side first" in the ghusl steps. al-Bukhārī puts it under starting from the right in wuḍūʾ and ghusl.',
+    deskDate: '2026-12-28',
+  },
+  {
     id: 'bukhari:248',
     kind: 'hadith',
     citation: 'Ṣaḥīḥ al-Bukhārī 248',
     url: 'https://sunnah.com/bukhari:248',
     grade: 'Ṣaḥīḥ',
     purpose: 'Rayhanah: how to perform ghusl, ʿĀʾishah’s description.',
-    desk: 'unverified',
+    desk: 'corrected',
     deskNote:
-      'sunnah.com API check: open: the ghusl steps also include the intention, washing off the blood and starting on the right, which come from other narrations; their sources are being added.',
-    deskDate: '2026-12-02',
+      'Context check: the steps this hadith does not mention now name their own source beside them: the intention (Bukhārī 1), washing the blood away (Bukhārī 306), rubbing to the roots of the hair after a period (Muslim 332) and starting from the right (Bukhārī 168).',
+    deskDate: '2026-12-28',
   },
   {
     id: 'bukhari:305',
@@ -734,8 +748,8 @@ export const REFERENCES: ReferenceEntry[] = [
     purpose: 'Rayhanah: istiḥāḍah ("that is a vein, not menstruation"): prayer resumes.',
     desk: 'unverified',
     deskNote:
-      'sunnah.com API check: open: this hadith does not mention a fresh wuḍūʾ for each prayer, which the Rayhanah screen says. Bukhārī 228 has it, reported by Hishām from his father ʿUrwah; a scholar is asked whether those are the Prophet’s ﷺ words before it is cited.',
-    deskDate: '2026-12-02',
+      'Context check: the citation now sits on "prayer resumes" only, which this hadith says. Open: the fresh wuḍūʾ for each prayer has no citation on the Rayhanah screen. Bukhārī 228 has it, reported by Hishām from his father ʿUrwah; a scholar is asked whether those are the Prophet’s ﷺ words before it is cited.',
+    deskDate: '2026-12-28',
   },
   {
     id: 'bukhari:324',
@@ -937,8 +951,12 @@ export const REFERENCES: ReferenceEntry[] = [
     citation: 'Ṣaḥīḥ al-Bukhārī 1000',
     url: 'https://sunnah.com/bukhari:1000',
     grade: 'Ṣaḥīḥ',
-    purpose: 'Musafir: voluntary prayer on a moving mount, not the obligatory.',
+    purpose:
+      'Musafir: voluntary prayer on a moving mount, not the obligatory. Salat: the Prophet ﷺ prayed Witr on journeys, on his mount.',
     desk: 'verified',
+    deskNote:
+      'Context check: now also the source of the Witr reminder, which cited Bukhārī 998 for "never abandoned it, even while travelling"; the line now says what this hadith says.',
+    deskDate: '2026-12-28',
   },
   {
     id: 'bukhari:1032',
@@ -1023,11 +1041,11 @@ export const REFERENCES: ReferenceEntry[] = [
     citation: 'Ṣaḥīḥ al-Bukhārī 1149',
     url: 'https://sunnah.com/bukhari:1149',
     grade: 'Ṣaḥīḥ',
-    purpose: 'Nafl list: two rakʿahs after wuḍūʾ (Bilāl’s footsteps in Paradise).',
-    desk: 'unverified',
+    purpose: 'Nafl list: Bilāl prayed after every wuḍūʾ (his footsteps in Paradise).',
+    desk: 'corrected',
     deskNote:
-      'sunnah.com API check: open: in this hadith Bilāl says he prayed "as much as was written for me" after wuḍūʾ, not "two rakʿahs"; the nafl list’s quote is being corrected. The "two rakʿahs" now cite Bukhārī 159.',
-    deskDate: '2026-12-02',
+      'Context check: Bilāl was quoted as saying "two rakʿahs"; the hadith says "as much as was written for me", and the nafl list now says so. The two rakʿahs come from Bukhārī 159, now cited first.',
+    deskDate: '2026-12-28',
   },
   {
     id: 'bukhari:1166',
@@ -1505,10 +1523,10 @@ export const REFERENCES: ReferenceEntry[] = [
     url: 'https://sunnah.com/bukhari:6682',
     grade: 'Ṣaḥīḥ',
     purpose: 'Zikr and Rayhanah adhkar: two words light on the tongue, heavy on the scale.',
-    desk: 'unverified',
+    desk: 'corrected',
     deskNote:
-      'sunnah.com API check: the Rayhanah adhkar now cite this hadith (it has the two phrases in their order). Open: the zikr library item "SubhanAllahil-Azim wa bihamdihi" also cites it, but this hadith has the two phrases separately. The exact phrase is in Tirmidhī 3464 (ḥasan ṣaḥīḥ gharīb per at-Tirmidhī, ḍaʿīf per Darussalam), with a different virtue; how to show it is being decided.',
-    deskDate: '2026-12-02',
+      'Context check: the zikr library item "SubhanAllahil-Azim wa bihamdihi" cited this hadith, which has the two phrases separately; it now cites Tirmidhī 3464, which has the exact phrase.',
+    deskDate: '2026-12-28',
   },
   {
     id: 'bukhari:6696',
@@ -1616,6 +1634,18 @@ export const REFERENCES: ReferenceEntry[] = [
     desk: 'verified',
   },
   {
+    id: 'ibnmajah:3862',
+    kind: 'hadith',
+    citation: 'Sunan Ibn Mājah 3862',
+    url: 'https://sunnah.com/ibnmajah:3862',
+    grade: 'Ḥasan (al-Albānī, Darussalam)',
+    purpose: 'Musafir: the traveller’s duʿā is answered.',
+    desk: 'verified',
+    deskNote:
+      'Context check: replaces Tirmidhī 1905. The app says "a father for his child", which is the wording here; Tirmidhī 1905 has "against his child".',
+    deskDate: '2026-12-28',
+  },
+  {
     id: 'muslim:223',
     kind: 'hadith',
     citation: 'Ṣaḥīḥ Muslim 223',
@@ -1635,6 +1665,17 @@ export const REFERENCES: ReferenceEntry[] = [
     deskNote:
       'sunnah.com API check: the API keeps this under a merged or lettered number; read there, it matches.',
     deskDate: '2026-12-02',
+  },
+  {
+    id: 'muslim:332',
+    kind: 'hadith',
+    citation: 'Ṣaḥīḥ Muslim 332',
+    url: 'https://sunnah.com/muslim:332c',
+    grade: 'Ṣaḥīḥ',
+    purpose: 'Rayhanah: the ghusl after a period, rubbing the head to the roots of the hair.',
+    desk: 'verified',
+    deskNote: 'Context check: added as the source of the hair step in the ghusl after a period.',
+    deskDate: '2026-12-28',
   },
   {
     id: 'muslim:335',
@@ -1670,7 +1711,9 @@ export const REFERENCES: ReferenceEntry[] = [
     url: 'https://sunnah.com/muslim:443',
     grade: 'Ṣaḥīḥ',
     purpose: 'Jumuʿah for sisters: no perfume when going to the mosque.',
-    desk: 'verified',
+    desk: 'corrected',
+    deskNote: 'Context check: the hadith is addressed to women; the Bangla now says so.',
+    deskDate: '2026-12-28',
   },
   {
     id: 'muslim:596',
@@ -1705,8 +1748,11 @@ export const REFERENCES: ReferenceEntry[] = [
     citation: 'Ṣaḥīḥ Muslim 681',
     url: 'https://sunnah.com/muslim:681',
     grade: 'Ṣaḥīḥ',
-    purpose: 'Musafir & kaza: the caravan slept through Fajr and prayed it as on every day.',
+    purpose:
+      'Musafir & kaza: the caravan slept through Fajr and prayed it as on every day. Salat: on that journey the Prophet ﷺ prayed two rakʿahs before Fajr.',
     desk: 'verified',
+    deskNote: 'Context check: now also the source of "he kept Fajr’s two" in the travel note.',
+    deskDate: '2026-12-28',
   },
   {
     id: 'muslim:684',
@@ -1745,10 +1791,10 @@ export const REFERENCES: ReferenceEntry[] = [
     url: 'https://sunnah.com/muslim:689',
     grade: 'Ṣaḥīḥ',
     purpose: 'Musafir: Ibn ʿUmar did not pray sunnah after the shortened prayer.',
-    desk: 'unverified',
+    desk: 'corrected',
     deskNote:
-      'sunnah.com API check: open: the travel note says the Prophet ﷺ kept Fajr’s two rakʿahs and Witr on a journey; this narration does not say that. Being checked.',
-    deskDate: '2026-12-02',
+      'Context check: the travel note cited only this hadith. It covers the sunnah he left; Fajr’s two rakʿahs now cite Muslim 681 and Witr cites Bukhārī 1000.',
+    deskDate: '2026-12-28',
   },
   {
     id: 'muslim:706',
@@ -1955,8 +2001,11 @@ export const REFERENCES: ReferenceEntry[] = [
     citation: 'Ṣaḥīḥ Muslim 1134',
     url: 'https://sunnah.com/muslim:1134',
     grade: 'Ṣaḥīḥ',
-    purpose: 'ʿĀshūrāʾ: fast the 9th as well.',
-    desk: 'verified',
+    purpose: 'ʿĀshūrāʾ: the Prophet ﷺ intended to fast the 9th.',
+    desk: 'corrected',
+    deskNote:
+      'Context check: "as well" (Bangla ৯ তারিখেও) was an explanation inside the quote; the quote now has only the hadith’s words.',
+    deskDate: '2026-12-28',
   },
   {
     id: 'muslim:1141',
@@ -2155,9 +2204,8 @@ export const REFERENCES: ReferenceEntry[] = [
     grade: 'Ṣaḥīḥ',
     purpose: 'Adhkar: the same words in the evening (the scorpion’s sting).',
     desk: 'verified',
-    deskNote:
-      'sunnah.com API check: the adhkar page links 2709a, and the API lists only 2709 b; the link is being checked.',
-    deskDate: '2026-12-02',
+    deskNote: 'The link was checked on sunnah.com: 2709a opens the page with the scorpion’s sting.',
+    deskDate: '2026-12-28',
   },
   {
     id: 'muslim:2723',
@@ -2217,7 +2265,8 @@ export const REFERENCES: ReferenceEntry[] = [
     purpose: 'Sūrat al-Kahf on Friday: a light between the two Fridays.',
     desk: 'unverified',
     deskNote:
-      'Wording and grade confirmed (sunnah.com virtues:36, Ṣaḥīḥ al-Jāmiʿ 6470). Sources differ on the Mustadrak page (2/399 or 2/368): check the printed edition.',
+      'Wording and grade confirmed (sunnah.com virtues:36, Ṣaḥīḥ al-Jāmiʿ 6470). Context check: the Friday page linked the Forty Hadith of an-Nawawī, which does not have it; it now links virtues:36. Sources differ on the Mustadrak page (2/399 or 2/368): check the printed edition.',
+    deskDate: '2026-12-28',
     aliases: ['virtues:36'],
     match: ['al-Mustadrak 2/399'],
   },
@@ -2317,15 +2366,6 @@ export const REFERENCES: ReferenceEntry[] = [
     desk: 'corrected',
     deskNote:
       'This wording was attributed to Bukhārī 969, whose wording differs; the quote now cites Tirmidhī 757 (ṣaḥīḥ, al-Albānī), which has it exactly.',
-  },
-  {
-    id: 'tirmidhi:1905',
-    kind: 'hadith',
-    citation: 'Jāmiʿ at-Tirmidhī 1905',
-    url: 'https://sunnah.com/tirmidhi:1905',
-    grade: 'Ḥasan (al-Albānī)',
-    purpose: 'Musafir: the traveller’s duʿā is answered.',
-    desk: 'verified',
   },
   {
     id: 'tirmidhi:2083',
@@ -2434,6 +2474,18 @@ export const REFERENCES: ReferenceEntry[] = [
     deskNote:
       'sunnah.com API check: the adhkar page showed "Ḥasan" with no grader; it now shows Darussalam’s grade, ṣaḥīḥ.',
     deskDate: '2026-12-02',
+  },
+  {
+    id: 'tirmidhi:3464',
+    kind: 'hadith',
+    citation: 'Jāmiʿ at-Tirmidhī 3464',
+    url: 'https://sunnah.com/tirmidhi:3464',
+    grade: 'Ṣaḥīḥ (al-Albānī); ḍaʿīf (Darussalam)',
+    purpose: 'Zikr library: "SubḥānAllāhil-ʿAẓīm wa biḥamdih", a date palm in Paradise.',
+    desk: 'verified',
+    deskNote:
+      'Context check: replaces Bukhārī 6682 on this item. Graders differ, so both grades are shown; at-Tirmidhī calls it ḥasan ṣaḥīḥ gharīb.',
+    deskDate: '2026-12-28',
   },
   {
     id: 'tirmidhi:3505',

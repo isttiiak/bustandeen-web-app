@@ -5,6 +5,7 @@ import { translateSalatName } from '@bustandeen/core';
 import { CheckIcon, InformationCircleIcon } from '@heroicons/react/24/outline';
 import { PrayerGlyph, TasbihIcon } from '../icons/IslamicIcons.js';
 import { MIN_RAKAT, isRamadanNow, naflChoices, DisclosureLabel, RefIcon } from './salatParts.js';
+import HadeethEncLink from '../HadeethEncLink.js';
 
 export interface SalatNaflCardProps {
   getTypeRakat: (type: NaflType) => number;
@@ -255,6 +256,11 @@ export default function SalatNaflCard({
                                       <RefIcon />
                                       sunnah.com
                                     </a>
+                                    <HadeethEncLink
+                                      url={nt.hadithUrl}
+                                      lang={i18n.language}
+                                      className="text-brand-info/80 text-[11px] underline hover:text-brand-info"
+                                    />
                                   </div>
                                 </motion.div>
                               )}

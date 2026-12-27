@@ -8,6 +8,7 @@ import { OfflineQueuedError } from '../../utils/syncOutbox.js';
 import { CrescentIcon, DropIcon, FlowerIcon } from '../icons/IslamicIcons.js';
 import { BTN_PRIMARY, BTN_SECONDARY } from '../bustanStyles.js';
 import {
+  GHUSL_SOURCES,
   GHUSL_STEPS,
   CHIP,
   CHIP_IDLE,
@@ -255,6 +256,18 @@ export default function RayhanahDialogs({ page }: { page: RayhanahPage }) {
                   </button>
                 ))}
               </div>
+              {/* Bukhārī 248 describes the Prophet's ﷺ ghusl; these steps come
+                  from other hadith, each named with its own. */}
+              <p className="text-white/70 text-[11px] leading-relaxed">
+                {t('rayhanah.ghuslSourcesIntro', 'Also in these steps')}:{' '}
+                {GHUSL_SOURCES.map((s, i) => (
+                  <span key={s.url}>
+                    {i > 0 && '; '}
+                    {t(s.forKey, s.forText)} (<Ref href={s.url} label={s.text} />)
+                  </span>
+                ))}
+                .
+              </p>
               <p className="text-brand-emerald text-xs leading-relaxed">
                 {t(
                   'rayhanah.prayCurrentTime',

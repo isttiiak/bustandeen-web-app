@@ -20,6 +20,7 @@ import {
   type ManualStatus,
   type MappedReference,
 } from '../../data/references/referenceExport.js';
+import HadeethEncLink from '../HadeethEncLink.js';
 
 const HELP_LINK =
   'inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-control border border-brand-border text-xs font-bold text-white/80 hover:text-white hover:border-brand-emerald/40 transition-colors';
@@ -167,15 +168,22 @@ export default function ReferenceCard({ entry }: { entry: MappedReference }) {
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
           {entry.url ? (
-            <a
-              href={entry.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white font-bold text-sm underline underline-offset-2 decoration-brand-gold/50 hover:decoration-brand-gold inline-flex items-center gap-1"
-            >
-              {entry.citation}
-              <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            </a>
+            <>
+              <a
+                href={entry.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white font-bold text-sm underline underline-offset-2 decoration-brand-gold/50 hover:decoration-brand-gold inline-flex items-center gap-1"
+              >
+                {entry.citation}
+                <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              </a>
+              <HadeethEncLink
+                url={entry.url}
+                lang={i18n.language}
+                className="text-brand-gold text-xs underline underline-offset-2"
+              />
+            </>
           ) : (
             <p className="text-white font-bold text-sm">{entry.citation}</p>
           )}

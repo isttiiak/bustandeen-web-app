@@ -10,6 +10,7 @@ import {
 import { PrayerGlyph } from '../icons/IslamicIcons.js';
 import { formatTime, getCurrentAndNextPrayer } from '@bustandeen/core';
 import { type TLEntry } from './timeline.js';
+import HadeethEncLink from '../HadeethEncLink.js';
 
 export default function PrayerTimeline({
   timeline,
@@ -24,7 +25,7 @@ export default function PrayerTimeline({
   expandedEntry: string | null;
   setExpandedEntry: Dispatch<SetStateAction<string | null>>;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   return (
     <div className="space-y-2">
@@ -231,6 +232,11 @@ export default function PrayerTimeline({
                     {t('prayerTimes.viewOnSunnah', 'View on sunnah.com')}
                     <ArrowTopRightOnSquareIcon className="w-3 h-3" aria-hidden />
                   </a>
+                  <HadeethEncLink
+                    url={entry.hadithUrl}
+                    lang={i18n.language}
+                    className="text-xs text-brand-gold underline underline-offset-2"
+                  />
                 </motion.div>
               )}
             </AnimatePresence>

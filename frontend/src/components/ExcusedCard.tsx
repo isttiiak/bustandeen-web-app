@@ -4,6 +4,7 @@ import { translateReference } from '../utils/localeReference.js';
 import { FlowerIcon } from './icons/IslamicIcons.js';
 import { CARD, REF_LINK } from './bustanStyles.js';
 import { useDiscreet } from '../hooks/useDiscreet.js';
+import HadeethEncLink from './HadeethEncLink.js';
 
 /**
  * Shown in place of salat/fasting logging while a Rayhanah cycle is active.
@@ -52,6 +53,7 @@ export default function ExcusedCard({ feature }: { feature: 'salat' | 'fasting' 
         >
           {translateReference('Ṣaḥīḥ Muslim 335', i18n.language)}
         </a>
+        <HadeethEncLink url="https://sunnah.com/muslim:335" lang={i18n.language} />
       </p>
       <div className="flex flex-wrap justify-center gap-2 pt-2">
         <Link

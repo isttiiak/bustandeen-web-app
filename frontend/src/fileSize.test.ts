@@ -50,7 +50,7 @@ const PART_CAPS: Record<string, number> = {
   'hooks/useSalatLog.ts': 770,
   'components/calendar/DownloadSheet.tsx': 806,
   'components/Navbar.tsx': 578,
-  'components/ZikrLibrarySection.tsx': 580,
+  'components/ZikrLibrarySection.tsx': 561,
   'components/ShareAyahModal.tsx': 523,
   'components/RamadanSalatCard.tsx': 489,
   'components/QuranAudioPlayer.tsx': 506,

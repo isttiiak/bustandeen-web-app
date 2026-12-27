@@ -28,6 +28,7 @@ import { useAuthStore } from '../store/useAuthStore.js';
 import { MoreFromUs } from '../components/SisterSites.js';
 import ExtLink from '../components/ExtLink.js';
 import { HELP_URL, HELP_URL_BN, STATUS_URL } from '../utils/siteLinks.js';
+import HadeethEncLink from '../components/HadeethEncLink.js';
 
 const FEATURE_KEYS: { Icon: (p: IconProps) => React.ReactNode; key: string }[] = [
   { Icon: TasbihIcon, key: 'zikrCounter' },
@@ -97,6 +98,11 @@ export default function About() {
                   aria-hidden="true"
                 />
               </a>
+              <HadeethEncLink
+                url="https://sunnah.com/bukhari:6464"
+                lang={i18n.language}
+                className="text-brand-gold underline underline-offset-2"
+              />
             </p>
           </section>
 
@@ -160,6 +166,21 @@ export default function About() {
                 }}
               />
             </p>
+            {i18n.language === 'bn' && (
+              <p className="text-white/80 text-sm leading-relaxed">
+                <Trans
+                  i18nKey="about.hadeethEncNote"
+                  components={{
+                    1: (
+                      <ExtLink
+                        href="https://hadeethenc.com/bn"
+                        className="text-brand-emerald underline"
+                      />
+                    ),
+                  }}
+                />
+              </p>
+            )}
             <Link to="/references" className={`${BTN_SECONDARY} !px-3 !py-1.5 !text-xs`}>
               {t('about.referencesLink', 'See every reference and how it was checked')}
               <ChevronRightIcon className="w-3.5 h-3.5" aria-hidden="true" />

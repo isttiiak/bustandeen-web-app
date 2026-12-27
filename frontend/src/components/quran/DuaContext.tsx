@@ -3,6 +3,7 @@ import { ArrowTopRightOnSquareIcon, DocumentTextIcon } from '@heroicons/react/24
 import { DuaHandsIcon } from '../icons/IslamicIcons.js';
 import { translateReference } from '../../utils/localeReference.js';
 import type { QuranReaderState } from './useQuranReader.js';
+import HadeethEncLink from '../HadeethEncLink.js';
 
 /** The story & evidence behind a duʿā from the Quran (verified reference). */
 export function DuaContext({ reader }: { reader: QuranReaderState }) {
@@ -38,6 +39,7 @@ export function DuaContext({ reader }: { reader: QuranReaderState }) {
             {translateReference(dua.context.ref.text, i18n.language)}
             <ArrowTopRightOnSquareIcon className="w-3 h-3" aria-hidden="true" />
           </a>
+          <HadeethEncLink url={dua.context.ref.url} lang={i18n.language} />
         </div>
       )}
     </>

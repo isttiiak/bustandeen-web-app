@@ -400,6 +400,19 @@
       "frontend/src/utils/postSalatQuran.ts"
     ]
   },
+  "bukhari:1": {
+    "places": [
+      {
+        "page": "rayhanah",
+        "section": "Adhkar garden (duʿā you can recite now)",
+        "sectionBn": "যিকিরের বাগান (এখন পড়ার দোয়া)",
+        "text": "Bukhārī 1"
+      }
+    ],
+    "files": [
+      "frontend/src/components/cycle/rayhanahShared.ts"
+    ]
+  },
   "bukhari:1000": {
     "places": [
       {
@@ -407,9 +420,16 @@
         "section": "Musafir guide",
         "sectionBn": "মুসাফির নির্দেশিকা",
         "text": "Ṣaḥīḥ al-Bukhārī 1000"
+      },
+      {
+        "page": "salat",
+        "section": "Prayer card guidance (sunnah after a shortened prayer, Witr)",
+        "sectionBn": "নামাযের কার্ডের নির্দেশনা (কসরের পর সুন্নাত, বিতর)",
+        "text": "Ṣaḥīḥ al-Bukhārī 1000"
       }
     ],
     "files": [
+      "frontend/src/components/salat/SalatCardGuidance.tsx",
       "frontend/src/utils/musafir.ts"
     ]
   },
@@ -549,7 +569,7 @@
         "section": "Nafl prayers list",
         "sectionBn": "নফল নামাযের তালিকা",
         "item": "Tahiyyat al-Wudu'",
-        "text": "Ṣaḥīḥ al-Bukhārī 1149, 159"
+        "text": "Ṣaḥīḥ al-Bukhārī 159, 1149"
       }
     ],
     "files": [
@@ -603,11 +623,24 @@
         "section": "Nafl prayers list",
         "sectionBn": "নফল নামাযের তালিকা",
         "item": "Tahiyyat al-Wudu'",
-        "text": "Ṣaḥīḥ al-Bukhārī 1149, 159"
+        "text": "Ṣaḥīḥ al-Bukhārī 159, 1149"
       }
     ],
     "files": [
       "frontend/src/hooks/useSalatLog.ts"
+    ]
+  },
+  "bukhari:168": {
+    "places": [
+      {
+        "page": "rayhanah",
+        "section": "Adhkar garden (duʿā you can recite now)",
+        "sectionBn": "যিকিরের বাগান (এখন পড়ার দোয়া)",
+        "text": "Bukhārī 168"
+      }
+    ],
+    "files": [
+      "frontend/src/components/cycle/rayhanahShared.ts"
     ]
   },
   "bukhari:1804": {
@@ -1067,6 +1100,12 @@
     "places": [
       {
         "page": "rayhanah",
+        "section": "Adhkar garden (duʿā you can recite now)",
+        "sectionBn": "যিকিরের বাগান (এখন পড়ার দোয়া)",
+        "text": "Bukhārī 306"
+      },
+      {
+        "page": "rayhanah",
         "section": "Day card: beyond the maximum (istiḥāḍah)",
         "sectionBn": "দিনের কার্ড: সর্বোচ্চ সীমার পর (ইস্তিহাযা)",
         "text": "Bukhārī 306"
@@ -1081,7 +1120,8 @@
     "files": [
       "backend/src/services/cycle.service.ts",
       "frontend/src/components/cycle/RayhanahArch.tsx",
-      "frontend/src/components/cycle/RayhanahFiqhCompanion.tsx"
+      "frontend/src/components/cycle/RayhanahFiqhCompanion.tsx",
+      "frontend/src/components/cycle/rayhanahShared.ts"
     ]
   },
   "bukhari:3088": {
@@ -1644,19 +1684,11 @@
         "section": "Counter: “Full text & reference” card",
         "sectionBn": "কাউন্টার: “পূর্ণ পাঠ ও রেফারেন্স” কার্ড",
         "text": "Ṣaḥīḥ al-Bukhārī 6682"
-      },
-      {
-        "page": "zikr",
-        "section": "Zikr library",
-        "sectionBn": "যিকির লাইব্রেরি",
-        "item": "SubhanAllahil-Azim wa bihamdihi",
-        "text": "Bukhārī 6682"
       }
     ],
     "files": [
       "frontend/src/components/cycle/rayhanahShared.ts",
-      "frontend/src/components/zikr/zikrCounterData.ts",
-      "frontend/src/utils/zikrLibrary.ts"
+      "frontend/src/components/zikr/zikrCounterData.ts"
     ]
   },
   "bukhari:6696": {
@@ -1922,16 +1954,9 @@
         "sectionBn": "নফল নামাযের তালিকা",
         "item": "Witr",
         "text": "Ṣaḥīḥ al-Bukhārī 998"
-      },
-      {
-        "page": "salat",
-        "section": "Prayer card guidance (sunnah after a shortened prayer, Witr)",
-        "sectionBn": "নামাযের কার্ডের নির্দেশনা (কসরের পর সুন্নাত, বিতর)",
-        "text": "Ṣaḥīḥ al-Bukhārī 998"
       }
     ],
     "files": [
-      "frontend/src/components/salat/SalatCardGuidance.tsx",
       "frontend/src/hooks/useSalatLog.ts",
       "frontend/src/utils/localeReference.ts"
     ]
@@ -2494,6 +2519,19 @@
       "frontend/src/seo/content/ramadanDuas.ts"
     ]
   },
+  "ibnmajah:3862": {
+    "places": [
+      {
+        "page": "musafir",
+        "section": "Musafir guide",
+        "sectionBn": "মুসাফির নির্দেশিকা",
+        "text": "Sunan Ibn Mājah 3862"
+      }
+    ],
+    "files": [
+      "frontend/src/utils/musafir.ts"
+    ]
+  },
   "muslim:1079": {
     "places": [
       {
@@ -2906,6 +2944,7 @@
       }
     ],
     "files": [
+      "frontend/src/components/zikr/LibrarySource.tsx",
       "frontend/src/utils/zikrLibrary.ts"
     ]
   },
@@ -3033,6 +3072,19 @@
     ],
     "files": [
       "frontend/src/utils/musafir.ts"
+    ]
+  },
+  "muslim:332": {
+    "places": [
+      {
+        "page": "rayhanah",
+        "section": "Adhkar garden (duʿā you can recite now)",
+        "sectionBn": "যিকিরের বাগান (এখন পড়ার দোয়া)",
+        "text": "Muslim 332c"
+      }
+    ],
+    "files": [
+      "frontend/src/components/cycle/rayhanahShared.ts"
     ]
   },
   "muslim:335": {
@@ -3225,9 +3277,16 @@
         "section": "Musafir guide",
         "sectionBn": "মুসাফির নির্দেশিকা",
         "text": "Ṣaḥīḥ Muslim 681"
+      },
+      {
+        "page": "salat",
+        "section": "Prayer card guidance (sunnah after a shortened prayer, Witr)",
+        "sectionBn": "নামাযের কার্ডের নির্দেশনা (কসরের পর সুন্নাত, বিতর)",
+        "text": "Ṣaḥīḥ Muslim 681"
       }
     ],
     "files": [
+      "frontend/src/components/salat/SalatCardGuidance.tsx",
       "frontend/src/utils/musafir.ts"
     ]
   },
@@ -4092,20 +4151,6 @@
       "frontend/src/utils/todayTimeline.ts"
     ]
   },
-  "quran:56": {
-    "places": [
-      {
-        "page": "salat",
-        "section": "After each prayer: “Read now”",
-        "sectionBn": "প্রতি নামাযের পর: “এখন পড়ুন”",
-        "item": "Al-Wāqiʿah",
-        "text": "Al-Wāqiʿah"
-      }
-    ],
-    "files": [
-      "frontend/src/utils/postSalatQuran.ts"
-    ]
-  },
   "quran:59:18": {
     "places": [
       {
@@ -4424,19 +4469,6 @@
       "frontend/src/utils/postSalatQuran.ts"
     ]
   },
-  "tirmidhi:1905": {
-    "places": [
-      {
-        "page": "musafir",
-        "section": "Musafir guide",
-        "sectionBn": "মুসাফির নির্দেশিকা",
-        "text": "Jāmiʿ al-Tirmidhī 1905"
-      }
-    ],
-    "files": [
-      "frontend/src/utils/musafir.ts"
-    ]
-  },
   "tirmidhi:2083": {
     "places": [
       {
@@ -4588,6 +4620,20 @@
     ],
     "files": [
       "frontend/src/seo/content/adhkar.ts"
+    ]
+  },
+  "tirmidhi:3464": {
+    "places": [
+      {
+        "page": "zikr",
+        "section": "Zikr library",
+        "sectionBn": "যিকির লাইব্রেরি",
+        "item": "SubhanAllahil-Azim wa bihamdihi",
+        "text": "Tirmidhī 3464"
+      }
+    ],
+    "files": [
+      "frontend/src/utils/zikrLibrary.ts"
     ]
   },
   "tirmidhi:3505": {
@@ -5002,9 +5048,18 @@
     ]
   },
   "web:islamweb-348835": {
-    "places": [],
+    "places": [
+      {
+        "page": "salat",
+        "section": "After each prayer: “Read now”",
+        "sectionBn": "প্রতি নামাযের পর: “এখন পড়ুন”",
+        "item": "Al-Wāqiʿah",
+        "text": "Al-Wāqiʿah"
+      }
+    ],
     "files": [
-      "frontend/src/components/DaifExplainer.tsx"
+      "frontend/src/components/DaifExplainer.tsx",
+      "frontend/src/utils/postSalatQuran.ts"
     ]
   },
   "web:qandabenefits-688": {

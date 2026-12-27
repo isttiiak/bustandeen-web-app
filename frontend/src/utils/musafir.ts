@@ -532,9 +532,9 @@ export const REF_REWARD_FLOWS: MusafirRef = {
 export const REF_DUA_ANSWERED: MusafirRef = {
   text: 'Three supplications are answered, there is no doubt about them: the supplication of the oppressed, the supplication of the traveller, and the supplication of a father for his child.',
   textBn: 'তিনটি দোয়া নিঃসন্দেহে কবুল হয়: মাযলুমের দোয়া, মুসাফিরের দোয়া এবং সন্তানের জন্য পিতার দোয়া।',
-  source: 'Jāmiʿ al-Tirmidhī 1905',
-  url: 'https://sunnah.com/tirmidhi:1905',
-  grade: 'Ḥasan (al-Albānī)',
+  source: 'Sunan Ibn Mājah 3862',
+  url: 'https://sunnah.com/ibnmajah:3862',
+  grade: 'Ḥasan (al-Albānī, Darussalam)',
 };
 
 export const REF_HASTEN_HOME: MusafirRef = {

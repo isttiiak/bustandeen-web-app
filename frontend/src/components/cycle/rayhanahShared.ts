@@ -44,6 +44,33 @@ export const GHUSL_STEPS = [
   'Pour water over your head three times, massaging it to the roots of the hair',
   'Pour water over your whole body, right side first, then left',
 ];
+/** Sources of the ghusl steps that Bukhārī 248 (the Prophet's ﷺ ghusl) does not mention. */
+export const GHUSL_SOURCES = [
+  {
+    forKey: 'rayhanah.ghuslSourceIntention',
+    forText: 'the intention',
+    text: 'Bukhārī 1',
+    url: 'https://sunnah.com/bukhari:1',
+  },
+  {
+    forKey: 'rayhanah.ghuslSourceBlood',
+    forText: 'washing the blood away',
+    text: 'Bukhārī 306',
+    url: 'https://sunnah.com/bukhari:306',
+  },
+  {
+    forKey: 'rayhanah.ghuslSourceHair',
+    forText: 'rubbing to the roots of the hair after a period',
+    text: 'Muslim 332c',
+    url: 'https://sunnah.com/muslim:332c',
+  },
+  {
+    forKey: 'rayhanah.ghuslSourceRight',
+    forText: 'starting from the right',
+    text: 'Bukhārī 168',
+    url: 'https://sunnah.com/bukhari:168',
+  },
+];
 
 // ─── "How are you today?" chips ───────────────────────────────────────────────
 export const FLOW_OPTIONS: Array<{ id: CycleFlow; label: string; drops: 1 | 2 | 3 }> = [

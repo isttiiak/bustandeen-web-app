@@ -862,6 +862,37 @@
       "5"
      <span class="text-xs leading-relaxed text-white/85">
       "Pour water over your whole body, right side first, then left"
+   <p class="text-white/70 text-[11px] leading-relaxed">
+    "Also in these steps"
+    ":"
+    <span>
+     "the intention"
+     "("
+     <a class="underline underline-offset-2" href="https://sunnah.com/bukhari:1" rel="noreferrer" target="_blank">
+      "Bukhārī 1"
+     ")"
+    <span>
+     ";"
+     "washing the blood away"
+     "("
+     <a class="underline underline-offset-2" href="https://sunnah.com/bukhari:306" rel="noreferrer" target="_blank">
+      "Bukhārī 306"
+     ")"
+    <span>
+     ";"
+     "rubbing to the roots of the hair after a period"
+     "("
+     <a class="underline underline-offset-2" href="https://sunnah.com/muslim:332c" rel="noreferrer" target="_blank">
+      "Muslim 332c"
+     ")"
+    <span>
+     ";"
+     "starting from the right"
+     "("
+     <a class="underline underline-offset-2" href="https://sunnah.com/bukhari:168" rel="noreferrer" target="_blank">
+      "Bukhārī 168"
+     ")"
+    "."
    <p class="text-brand-emerald text-xs leading-relaxed">
     "Then pray the ṣalāt of the time you're now in. There are no past prayers to make up"
     "("

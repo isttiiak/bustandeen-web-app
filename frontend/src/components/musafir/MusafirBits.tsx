@@ -7,6 +7,7 @@ import {
 } from '@heroicons/react/24/outline';
 import { translateReference } from '../../utils/localeReference.js';
 import { type MusafirRef } from '../../utils/musafir.js';
+import HadeethEncLink from '../HadeethEncLink.js';
 
 /** One cited quote: the same "text · source · grade" contract used across the app. */
 export function RefQuote({ r, lang }: { r: MusafirRef; lang: string }) {
@@ -29,6 +30,7 @@ export function RefQuote({ r, lang }: { r: MusafirRef; lang: string }) {
         {r.grade !== 'Quran' && ` · ${translateReference(r.grade, lang)}`}
         <ArrowTopRightOnSquareIcon className="w-3 h-3 shrink-0" aria-hidden />
       </a>
+      <HadeethEncLink url={r.url} lang={lang} />
     </div>
   );
 }
