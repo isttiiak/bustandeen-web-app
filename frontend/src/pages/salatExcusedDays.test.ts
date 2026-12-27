@@ -197,8 +197,10 @@ describe('the summary', () => {
 });
 
 describe('privacy', () => {
-  it('the summary with the excused days is never saved on the device; the salat answers are', () => {
-    expect(shouldPersistQuery(['cycle', 'summary', salatToday()], 'success', false)).toBe(false);
-    expect(shouldPersistQuery(['salat', 'analytics', 30], 'success', false)).toBe(true);
+  it('neither the summary with the excused days nor the salat statistics are saved on the device', () => {
+    const today = { salat: salatToday(), fasting: salatToday() };
+    const saved = (key: unknown[]) => shouldPersistQuery(key, 'success', false, today);
+    expect(saved(['cycle', 'summary', salatToday()])).toBe(false);
+    expect(saved(['salat', 'analytics', 30])).toBe(false);
   });
 });

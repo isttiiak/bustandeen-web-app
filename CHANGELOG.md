@@ -2,6 +2,14 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.234.3 - A smaller, safer copy in the browser - 2026-12-27
+
+### Fixed
+
+- The copy of answers kept in the browser (IndexedDB, plain text) could show when a sister was on her cycle: a friend's row carries `onCycle` in the browser of the friend she shares it with, and past prayers, fasts, statistics and streaks showed the excused days as gaps. `utils/persistPolicy.ts` now names what may be saved, for everybody: zikr, profile, public answers, tafsir texts, and today's prayers and fast. Everything else is fetched on each visit. Older copies are dropped when the app opens (`buster` v3).
+- A change that waited for the connection (a due date, body stats) was saved in the same copy. It never could be sent after a reload; it is no longer saved.
+- Privacy page: names the prayer and Hijri month reminders of the phone app, says what happens without exact alarms, lists what the browser copy holds, and no longer says that friends can never see anything of Rayhanah: she can share a yes or no with one friend.
+
 ## v5.234.2 - Bangla readers see a Bangla tafsir first - 2026-12-27
 
 ### Changed

@@ -21,6 +21,26 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.234.3',
+    date: '2026-12-27',
+    text: {
+      en: {
+        title: 'Less is kept in your browser',
+        fixed: [
+          "The copy that helps the app open faster now holds only your profile, your zikr records, and today's prayers and fast. Your friends' circle, past days, statistics and streaks are no longer kept in the browser, so nobody can read them there on a shared or borrowed device. You need a connection to see them.",
+          'The privacy page now names the prayer and Hijri month reminders of our phone app, and says more exactly what a friend can see.',
+        ],
+      },
+      bn: {
+        title: 'আপনার ব্রাউজারে এখন কম তথ্য থাকে',
+        fixed: [
+          'অ্যাপ দ্রুত খোলার জন্য রাখা কপিতে এখন থাকে শুধু আপনার প্রোফাইল, যিকিরের হিসাব, আর আজকের নামায ও রোযা। বন্ধুদের বৃত্ত, আগের দিনের হিসাব, পরিসংখ্যান ও ধারাবাহিকতা আর ব্রাউজারে রাখা হয় না, তাই অন্যের সাথে ভাগ করা বা ধার দেওয়া ডিভাইসে কেউ সেগুলো পড়তে পারবে না। এগুলো দেখতে ইন্টারনেট সংযোগ লাগবে।',
+          'গোপনীয়তা পাতায় এখন আমাদের ফোনের অ্যাপের নামায ও হিজরি মাসের রিমাইন্ডারের কথা আছে, আর একজন বন্ধু কী দেখতে পারে তা আরও ঠিকভাবে বলা আছে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.234.2',
     date: '2026-12-27',
     text: {

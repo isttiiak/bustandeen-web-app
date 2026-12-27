@@ -24,12 +24,18 @@ import UiInit, { MotionPrefs } from './components/UiInit.js';
 import ErrorBoundary from './components/ErrorBoundary.js';
 import { idbGet, idbSet, idbRemove } from './utils/idbCache.js';
 import { shouldPersistQuery } from './utils/persistPolicy.js';
+import { salatToday } from './utils/salatDay.js';
 import { useAuthStore } from './store/useAuthStore.js';
 import { initPwaUpdates } from './pwaUpdate.js';
 import { initStaleChunkReload } from './utils/staleChunkReload.js';
 import { initAnalytics } from './utils/analytics.js';
 import { mountConsentBanner } from './utils/consentBanner.js';
-import { loadZoneLookup, readSavedPlace, migratePrayerDefaultsOnce } from '@bustandeen/core';
+import {
+  fastDate,
+  loadZoneLookup,
+  readSavedPlace,
+  migratePrayerDefaultsOnce,
+} from '@bustandeen/core';
 import { initErrorReporting } from './utils/errorReporting.js';
 import { API_BASE } from './lib/api.js';
 import { applyBanglaFont } from './utils/banglaFont.js';
@@ -69,10 +75,9 @@ const queryClient = new QueryClient({
 
 // Persist the query cache to IndexedDB: on a hard reload the app paints
 // yesterday's numbers immediately instead of spinners, then refetches.
-// IndexedDB instead of localStorage because this cache spans every feature
-// (salat, quran, fasting, cycle, social, analytics) and can grow into the
-// megabytes over active daily use — an async store avoids both the ~5MB
-// localStorage ceiling and blocking the main thread on every throttled write.
+// Only what utils/persistPolicy.ts names is saved. IndexedDB instead of
+// localStorage: an async store avoids both the ~5MB localStorage ceiling and
+// blocking the main thread on every throttled write.
 const persister = createAsyncStoragePersister({
   storage: { getItem: idbGet, setItem: idbSet, removeItem: idbRemove },
   key: 'bustandeen_rq_cache',
@@ -109,12 +114,18 @@ const render = () =>
           maxAge: 24 * 60 * 60 * 1000,
           // Bump to invalidate every persisted cache after a breaking shape change.
           // v2: drops the copies saved before cycle data stopped being persisted.
-          buster: 'v2',
-          // Demo answers and Rayhanah (cycle) data are never saved: see
-          // utils/persistPolicy.ts.
+          // v3: drops the copies that held friends' rows and past worship days.
+          buster: 'v3',
+          // What may be saved, and why the rest is not: utils/persistPolicy.ts.
           dehydrateOptions: {
             shouldDehydrateQuery: (q) =>
-              shouldPersistQuery(q.queryKey, q.state.status, useAuthStore.getState().isDemoMode),
+              shouldPersistQuery(q.queryKey, q.state.status, useAuthStore.getState().isDemoMode, {
+                salat: salatToday(),
+                fasting: fastDate(),
+              }),
+            // By default a change paused offline is saved with its values (a due
+            // date, body stats). After a reload it could not be sent anyway.
+            shouldDehydrateMutation: () => false,
           },
         }}
       >
