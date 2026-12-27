@@ -2,7 +2,7 @@
 // Bangla only (these pages have no Arabic version). Prayer names follow the
 // app's spelling (যুহর, এশা); Hijri month names are the app's own
 // (locales/{en,bn}/common.json hijriMonths).
-import { bnOf } from './chrome.js';
+import { bnOf } from '../../utils/bnCase.js';
 import { BD_TZ, type YearMonth } from '../utils/monthTable.js';
 import { dateFormat, numberFormat } from '../utils/intl.js';
 

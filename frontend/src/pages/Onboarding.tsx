@@ -43,6 +43,7 @@ import {
 } from '@bustandeen/core';
 import type { StoredLocation } from '../utils/geocode.js';
 import { formatLocaleNumber } from '../utils/localeDate.js';
+import { placeLabel } from '../utils/placeLabel.js';
 import { asrBySchool } from '@bustandeen/core';
 import {
   DEFAULT_QURAN_AYAT,
@@ -305,7 +306,7 @@ export default function Onboarding() {
                 <span className="flex items-center gap-1.5 text-white/80 text-sm min-w-0">
                   <MapPinIcon className="w-4 h-4 text-brand-emerald shrink-0" aria-hidden="true" />
                   <span className="truncate" data-testid="onboarding-location">
-                    {location.name}
+                    {placeLabel(location.name, i18n.language)}
                   </span>
                 </span>
                 <button

@@ -2,6 +2,27 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.238.0 - Every district town of Bangladesh in the city search - 2026-12-28
+
+The on-device list knew 30 of the 64 district towns, some only by an old spelling, and no Bangla name. Found while testing the phone app ("Kurigram").
+
+### Added
+
+- **All 64 district towns** in `placeIndex.generated.json`, under their official English names. Coordinates: GeoNames (CC BY 4.0), each entry read again on 2026-12-28; Bangla names: equal to the list on bangladesh.gov.bd; other spellings: `scripts/bdSpellings.mjs`. Rows gain an optional fifth element (`PlaceExtra`); the first four are as before. `cities.generated.json`, the public city pages and their addresses are unchanged.
+- **Suggestions while typing** in the location picker (onboarding, Prayer times, its settings, Islamic calendar), with arrow keys, Enter and Escape. Always from the list on the device, also with OpenStreetMap chosen: nothing is sent before Search.
+- **Spelling mistakes** ("Kurigarm", "Laxmipur", কুরিগ্রাম): when no name begins with what was typed, the nearest spellings are offered under "Did you mean". They are never chosen for the person.
+- **Bangla names of saved places** on every screen (`utils/placeLabel.ts`). What is saved is still the English name, and nothing saved is rewritten.
+- **GeoNames** in the public credits and in NOTICE, where it was missing.
+
+### Changed
+
+- **Names for a location in Bangladesh** (`utils/placeSearch.ts`): within 5 km of a district town, that town (Narayanganj was "Dhaka", Munshiganj "Narayanganj"); Dhaka reaches 19 km (Uttara was "Tungi"); only places in Bangladesh give the name. In other countries the 34 new towns are not used, so names there stay as they were. Prayer times never use the name.
+- "{{place}} time" in Bangla puts the ending on the name (ঢাকার সময়, not ঢাকা-এর সময়).
+
+### Known
+
+- Savar still reads "Tungi": it needs a row of its own.
+
 ## v5.237.2 - The reading clock waits for the page - 2026-12-28
 
 ### Fixed
