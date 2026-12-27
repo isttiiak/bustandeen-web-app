@@ -1,7 +1,9 @@
 import { Request, Response, NextFunction } from 'express';
 import * as cycleService from '../services/cycle.service.js';
+import { deleteAllCycleData } from '../services/cycleDelete.service.js';
 import { getTodayString } from '../utils/timezone-flexible.js';
 import type { StartMark, EndMark } from '../utils/cycleExcusal.js';
+import { isPlausibleClientToday } from '../validation/clientDay.js';
 
 const dayOrToday = (raw: unknown): string =>
   typeof raw === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw) ? raw : getTodayString();
@@ -207,7 +209,11 @@ export const deleteLog = async (req: Request, res: Response, next: NextFunction)
 
 export const deleteAll = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
-    await cycleService.deleteAll(req.user.uid);
+    // Optional: older apps do not send their day.
+    const asked = req.query.today;
+    const today =
+      typeof asked === 'string' && isPlausibleClientToday(asked) ? asked : getTodayString();
+    await deleteAllCycleData(req.user.uid, today);
     res.json({ ok: true, message: 'All cycle data deleted' });
   } catch (err) {
     next(err);

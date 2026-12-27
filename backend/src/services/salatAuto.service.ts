@@ -12,7 +12,7 @@ import { MAX_ZIKR_TYPES } from '../utils/limits.js';
 import { counterDayOf, creditCounts, type DhikrCredit } from '../utils/postSalatDhikr.js';
 import { runInTransactionRetryingDuplicates } from '../utils/transaction.js';
 import { getExcusedIntervals, getExcusedPrayersByDay } from './cycle.service.js';
-import { heldDates } from './prayerDateSwitch.service.js';
+import { heldDates, leftOpenPrayers } from './prayerDateSwitch.service.js';
 import { batchIncrementZikr } from './zikr.service.js';
 
 /**
@@ -188,6 +188,7 @@ export async function markDone(
   const byDate = new Map(logs.map((l) => [l.date, l]));
   const excused = await getExcusedPrayersByDay(userId, dates[0]!, last);
   const held = await heldDates(userId);
+  const left = await leftOpenPrayers(userId);
   const user = await User.findOne({ uid: userId })
     .select('+prefs gender dayStartMode zikrTypes')
     .lean();
@@ -202,6 +203,7 @@ export async function markDone(
     const ids = (picks.get(date) ?? []).filter(
       (p) =>
         !excused.get(date)?.has(p) &&
+        !left.get(date)?.has(p) &&
         (entryOf(byDate.get(date), p)?.status ?? 'pending') === 'pending'
     );
     if (ids.length === 0) continue;

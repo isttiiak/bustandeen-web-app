@@ -53,9 +53,17 @@ function daysBetween(a: string, b: string): number {
 }
 
 async function getOrCreateProfile(userId: string): Promise<ICycleProfile> {
-  let profile = await CycleProfile.findOne({ userId });
-  if (!profile) profile = await CycleProfile.create({ userId });
-  return profile;
+  const existing = await CycleProfile.findOne({ userId });
+  if (existing) return existing;
+  try {
+    return await CycleProfile.create({ userId });
+  } catch (err) {
+    // A first visit sends several requests at once: another one created it first.
+    if ((err as { code?: number } | null)?.code !== 11000) throw err;
+    const winner = await CycleProfile.findOne({ userId });
+    if (!winner) throw err;
+    return winner;
+  }
 }
 
 export async function setMadhab(
@@ -336,13 +344,20 @@ export async function startCycle(
   const open = await CycleLog.findOne({ userId, endDate: null });
   if (open) return { ok: false, error: 'A cycle is already active — end it first.' };
 
-  // No overlap with a completed episode
-  const overlapping = await CycleLog.findOne({
-    userId,
-    startDate: { $lte: date },
-    endDate: { $gte: date },
+  // No overlap with a completed episode. The new one is open, so it runs into any that ends
+  // on this date or later, also one that starts after it.
+  const overlapping = await CycleLog.findOne({ userId, endDate: { $gte: date } }).sort({
+    startDate: 1,
   });
-  if (overlapping) return { ok: false, error: 'That date is inside an already-logged cycle.' };
+  if (overlapping) {
+    return {
+      ok: false,
+      error:
+        overlapping.startDate <= date
+          ? 'That date is inside an already-logged cycle.'
+          : 'Those dates overlap an already-logged cycle.',
+    };
+  }
 
   try {
     const log = await CycleLog.create({
@@ -505,12 +520,6 @@ export async function editCycleLog(
 export async function deleteLog(userId: string, logId: string): Promise<boolean> {
   const res = await CycleLog.deleteOne({ userId, _id: logId });
   return res.deletedCount > 0;
-}
-
-export async function deleteAll(userId: string): Promise<void> {
-  await CycleLog.deleteMany({ userId });
-  await CycleProfile.deleteMany({ userId });
-  await CycleDay.deleteMany({ userId });
 }
 
 /**
