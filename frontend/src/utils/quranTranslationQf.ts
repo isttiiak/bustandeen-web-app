@@ -9,18 +9,20 @@ import { fetchQfSurah } from './qfSurah.js';
 import { soonOr } from './soonOr.js';
 import { idbGet, idbKeys, idbRemove, idbSet } from './idbCache.js';
 
-interface Saved {
+/** Something of Quran Foundation's on the device */
+export interface Kept<T> {
   /** When it came from our server */
   at: number;
-  ayat: string[];
+  ayat: T;
 }
+type Saved = Kept<string[]>;
 
 const PREFIX = 'bustandeen_quran_qf_';
 const DAY = 24 * 60 * 60 * 1000;
 
 export const isQfTranslation = (id: string): boolean => id.startsWith('qf.');
 
-const isWithin = (saved: Saved, days: number): boolean => {
+export const isWithin = (saved: Kept<unknown>, days: number): boolean => {
   const age = Date.now() - saved.at;
   // A clock that was wrong once must not keep a copy for ever.
   return age >= 0 && age < days * DAY;
@@ -28,12 +30,12 @@ const isWithin = (saved: Saved, days: number): boolean => {
 
 let swept = false;
 
-/** Once per visit, and only after our server has answered: offline, old copies may stay. */
-async function removeOld(): Promise<void> {
+/** Of all that is kept of theirs. Once per visit, and only after our server has answered: offline, old copies may stay. */
+export async function removeOld(): Promise<void> {
   if (swept) return;
   swept = true;
   for (const key of await idbKeys(PREFIX)) {
-    const saved = await idbGet<Saved>(key);
+    const saved = await idbGet<Kept<unknown>>(key);
     if (saved && !isWithin(saved, 7)) await idbRemove(key);
   }
 }

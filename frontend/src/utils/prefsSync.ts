@@ -66,6 +66,8 @@ const SYNCED_KEYS: readonly string[] = [
   'bustandeen_quran_autonext',
   'bustandeen_quran_speed',
   'bustandeen_quran_view',
+  'bustandeen_quran_page_look',
+  'bustandeen_quran_tajwid',
   'bustandeen_reciter',
   'bustandeen_ayah_reciter',
   'bustandeen_quran_translations',

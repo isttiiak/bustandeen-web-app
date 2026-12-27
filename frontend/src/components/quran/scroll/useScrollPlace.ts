@@ -6,6 +6,9 @@ import type { ScrollSection } from './useScrollSections.js';
 /** Room kept above an āyah the reader is taken to (the header's height). */
 export const HEADER_PX = 104;
 const TICK_MS = 200;
+/** One number per āyah, in the order of the Quran: it stays the same when a page is added above. */
+const numberOf = ({ surah, idx }: ScrollSpot) => surah * 1000 + idx;
+const spotOf = (n: number): ScrollSpot => ({ surah: Math.floor(n / 1000), idx: n % 1000 });
 /** Smaller moves than this after being taken to a place are not the reader's. */
 const HOLD_PX = 24;
 
@@ -16,6 +19,8 @@ export interface ScrollSpot {
 }
 interface Placed extends ScrollSpot {
   el: HTMLElement;
+  /** Where it ends: on a muṣḥaf page an āyah is many pieces, on several lines */
+  end: HTMLElement;
   words: number;
 }
 
@@ -29,6 +34,8 @@ export function useScrollPlace({
   view,
   start,
   layoutKey,
+  origin,
+  headerPx = HEADER_PX,
   paused,
   onPlace,
   onRead,
@@ -42,6 +49,9 @@ export function useScrollPlace({
   start: ScrollSpot;
   /** Changes when the text is laid out anew (fonts, translations, a new surah) */
   layoutKey: string;
+  /** What the page began with. When that is another surah, it opens at `start` again. */
+  origin: number | undefined;
+  headerPx?: number;
   paused: boolean;
   onPlace: (spot: ScrollSpot) => void;
   onRead: (spots: ScrollSpot[]) => void;
@@ -53,6 +63,7 @@ export function useScrollPlace({
   const placedRef = useRef<Placed[]>([]);
   const counterRef = useRef(new ScrollCounter(view));
   const lastTopRef = useRef(0);
+  // The āyah (numberOf), not its place in the list, which changes when a page is added above
   const currentRef = useRef(-1);
   // Scrolling of our own is under way until then (ms)
   const ownUntilRef = useRef(0);
@@ -69,8 +80,11 @@ export function useScrollPlace({
   const rectOf = useCallback(
     (i: number) => {
       const box = boxRef.current?.getBoundingClientRect();
-      const el = placedRef.current[i]?.el.getBoundingClientRect();
-      return box && el ? { top: el.top - box.top, bottom: el.bottom - box.top } : null;
+      const placed = placedRef.current[i];
+      if (!box || !placed) return null;
+      const from = placed.el.getBoundingClientRect();
+      const to = placed.end === placed.el ? from : placed.end.getBoundingClientRect();
+      return { top: from.top - box.top, bottom: to.bottom - box.top };
     },
     [boxRef]
   );
@@ -97,31 +111,37 @@ export function useScrollPlace({
       ownUntilRef.current = Date.now() + (glide ? 900 : 80);
       box.scrollTo({
         // A surah's first āyah brings its arch along.
-        top: i === 0 ? 0 : box.scrollTop + r.top - HEADER_PX,
+        top: i === 0 ? 0 : box.scrollTop + r.top - headerPx,
         behavior: glide ? 'smooth' : 'instant',
       });
       heldRef.current = box.scrollTop;
       lastTopRef.current = box.scrollTop;
-      currentRef.current = i;
+      currentRef.current = numberOf(spot);
     },
-    [boxRef, indexOf, rectOf, reduceMotion]
+    [boxRef, indexOf, rectOf, reduceMotion, headerPx]
   );
 
-  // The āyāt on the page. Rows are only ever added below, so their order holds.
-  const first = sections[0]?.surah;
+  // The āyāt on the page, top to bottom.
   useLayoutEffect(() => {
     const words = new Map<string, number>(
       sections.flatMap((s) =>
         s.ayat.map((a, idx) => [`${s.surah}:${idx}`, a.arabic.split(' ').length] as const)
       )
     );
-    placedRef.current = [
-      ...(boxRef.current?.querySelectorAll<HTMLElement>('[data-ayah]') ?? []),
-    ].map((el) => {
+    const placed: Placed[] = [];
+    let last = '';
+    for (const el of boxRef.current?.querySelectorAll<HTMLElement>('[data-ayah]') ?? []) {
       const key = el.dataset.ayah ?? '';
-      const [surah = 0, idx = 0] = key.split(':').map(Number);
-      return { el, surah, idx, words: words.get(key) ?? 1 };
-    });
+      const before = placed[placed.length - 1];
+      if (key === last && before) before.end = el;
+      // An āyah whose beginning is on an earlier page, not shown, was not read here.
+      else if (!('rest' in el.dataset)) {
+        const [surah = 0, idx = 0] = key.split(':').map(Number);
+        placed.push({ el, end: el, surah, idx, words: words.get(key) ?? 1 });
+        last = key;
+      }
+    }
+    placedRef.current = placed;
   }, [boxRef, sections, view]);
 
   // Open at the place, and keep it when the text is laid out anew.
@@ -137,7 +157,7 @@ export function useScrollPlace({
     return () => {
       alive = false;
     };
-  }, [view, first, layoutKey, scrollTo]);
+  }, [view, origin, layoutKey, scrollTo]);
 
   const spotAt = (i: number): ScrollSpot | null => {
     const p = placedRef.current[i];
@@ -160,7 +180,7 @@ export function useScrollPlace({
         if (!own) {
           // At the end it is back, with the way out.
           const atEnd = box.scrollHeight - top - box.clientHeight < 8;
-          setHeaderAway(moved > 0 && top > HEADER_PX && !atEnd);
+          setHeaderAway(moved > 0 && top > headerPx && !atEnd);
           userScrollRef.current();
         }
         lastTopRef.current = top;
@@ -173,10 +193,10 @@ export function useScrollPlace({
       heldRef.current = null;
       const line = box.clientHeight * READING_LINE;
       const i = lastWhere((n) => (rectOf(n)?.top ?? 0) <= line);
-      if (i === currentRef.current) return;
-      currentRef.current = i;
       const spot = spotAt(i);
-      if (spot) latest.current.onPlace(spot);
+      if (!spot || numberOf(spot) === currentRef.current) return;
+      currentRef.current = numberOf(spot);
+      latest.current.onPlace(spot);
     };
     const onScroll = () => {
       frame ||= requestAnimationFrame(onFrame);
@@ -193,7 +213,7 @@ export function useScrollPlace({
       box.removeEventListener('scroll', onScroll);
       cancelAnimationFrame(frame);
     };
-  }, [boxRef, lastWhere, rectOf]);
+  }, [boxRef, lastWhere, rectOf, headerPx]);
 
   useEffect(() => {
     let last = Date.now();
@@ -214,25 +234,31 @@ export function useScrollPlace({
         const r = rectOf(i);
         const p = placedRef.current[i];
         if (!r || !p || r.top >= height) break;
-        onScreen.push({ i, words: p.words, bottom: r.bottom });
+        onScreen.push({ i: numberOf(p), words: p.words, bottom: r.bottom });
         words += p.words;
       }
       latest.current.onWordsOnScreen(words);
       const atEnd = box.scrollHeight - box.scrollTop - height < 4;
-      const read = counterRef.current
-        .tick(sec, onScreen, height * READING_LINE, atEnd)
-        .map(spotAt)
-        .filter((s): s is ScrollSpot => !!s);
+      const read = counterRef.current.tick(sec, onScreen, height * READING_LINE, atEnd).map(spotOf);
       if (read.length) latest.current.onRead(read);
     }, TICK_MS);
     return () => window.clearInterval(id);
   }, [boxRef, lastWhere, rectOf]);
 
   /** Counts what was on screen long enough: the reader goes on to another surah. */
-  const settle = useCallback((): ScrollSpot[] => {
-    const spots = counterRef.current.settle().map(spotAt);
-    return spots.filter((s): s is ScrollSpot => !!s);
-  }, []);
+  const settle = useCallback((): ScrollSpot[] => counterRef.current.settle().map(spotOf), []);
+
+  /** Something of this height was added above: what is being read stays where it is. */
+  const addedAbove = useCallback(
+    (px: number) => {
+      const box = boxRef.current;
+      if (!box) return;
+      box.scrollTop += px;
+      lastTopRef.current = box.scrollTop;
+      if (heldRef.current !== null) heldRef.current = box.scrollTop;
+    },
+    [boxRef]
+  );
 
   /** Is the āyah in comfortable view (not under the header or the player)? */
   const inView = useCallback(
@@ -241,12 +267,12 @@ export function useScrollPlace({
       const height = boxRef.current?.clientHeight ?? 0;
       if (!r) return { whole: true, some: true };
       return {
-        whole: r.top >= HEADER_PX / 2 && r.bottom <= height - 110,
+        whole: r.top >= headerPx / 2 && r.bottom <= height - 110,
         some: r.bottom > 0 && r.top < height * 0.75,
       };
     },
-    [boxRef, indexOf, rectOf]
+    [boxRef, indexOf, rectOf, headerPx]
   );
 
-  return { headerAway, setHeaderAway, scrollTo, settle, inView, userScrollRef };
+  return { addedAbove, headerAway, setHeaderAway, scrollTo, settle, inView, userScrollRef };
 }

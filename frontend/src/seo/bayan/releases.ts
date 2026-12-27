@@ -21,7 +21,7 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
-    version: '5.233.1',
+    version: '5.234.1',
     date: '2026-12-27',
     text: {
       en: {
@@ -36,6 +36,28 @@ export const RELEASES: Release[] = [
         fixed: [
           'ইন্টারনেট বা আমাদের সার্ভার ধীর হলে আগে আরবি খুলবে, আর অনুবাদ ও উচ্চারণ এলেই যোগ হবে। আগে সূরাটি আবার না খোলা পর্যন্ত সেগুলো না-ও আসতে পারত।',
           'তাফসীরে শিরোনাম এখন মোটা অক্ষরে, আর আরবি উদ্ধৃতি ডান দিক থেকে শুরু হয়। লেখা একই আছে।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.234.0',
+    date: '2026-12-27',
+    text: {
+      en: {
+        title: 'The pages of the muṣḥaf',
+        added: [
+          'The Page view can now show the pages of the muṣḥaf, line by line as in print. Open a surah, choose Page, then Muṣḥaf. Text stays as it was.',
+          'The tajwid colours come from Quran Foundation. You can turn them off, and a colour key under each page says what they mean.',
+          'A new guide on Bayan explains the muṣḥaf pages.',
+        ],
+      },
+      bn: {
+        title: 'মুসহাফের পৃষ্ঠা',
+        added: [
+          'পৃষ্ঠা ধরনে এখন মুসহাফের পৃষ্ঠা দেখা যায়, ছাপা মুসহাফের মতো লাইনে লাইনে। একটি সূরা খুলে পৃষ্ঠা, তারপর মুসহাফ বেছে নিন। লেখা আগের মতোই আছে।',
+          'তাজবীদের রং কুরআন ফাউন্ডেশনের। চাইলে বন্ধ করতে পারেন, আর কোন রঙের কী অর্থ তা প্রতি পৃষ্ঠার নিচে "রঙের অর্থ" বোতামে আছে।',
+          'মুসহাফের পৃষ্ঠা নিয়ে বায়ানে নতুন একটি গাইড আছে।',
         ],
       },
     },

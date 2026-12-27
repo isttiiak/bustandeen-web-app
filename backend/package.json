@@ -1,6 +1,6 @@
 {
   "name": "bustandeen-backend",
-  "version": "5.233.1",
+  "version": "5.234.1",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -17,6 +17,7 @@
     "audit:open-cycles": "tsx src/scripts/countOpenCycles.ts",
     "rotate:field-key": "tsx src/scripts/rewrapFieldEncryption.ts",
     "audit:donation-stats": "tsx src/scripts/countDonationStatsDrift.ts",
+    "check:mushaf-sync": "tsx src/scripts/checkMushafSync.ts",
     "cleanup:orphans": "tsx src/scripts/cleanupOrphans.ts",
     "cleanup:unverified": "tsx src/scripts/cleanupUnverified.ts",
     "admin:reset-mfa": "tsx src/scripts/resetAdminMfa.ts",

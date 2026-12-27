@@ -7498,6 +7498,33 @@
       ]
     },
     {
+      "id": "data:qf-mushaf",
+      "kind": "data",
+      "citation": "Quran Foundation (Quran.com), muṣḥaf pages of 15 lines with the QCF V4 tajwid fonts; the names and colours of the colour key are those of Quran.com",
+      "url": "https://quran.com",
+      "purpose": "Quran reader on the website: the Page view, when Muṣḥaf is chosen.",
+      "desk": "unverified",
+      "deskNote": "Shown unchanged. On 2026-12-27 the colours of the key were compared with the palettes inside 16 of the 604 fonts, and they agree. Two Bangla names in the key are ours: silent letter (Quran.com has \"ইদগাম\" there) and the madd counts (Quran.com calls them seconds). The owner read and approved the Bangla names on 2026-12-27. Nobody has compared the pages with a printed muṣḥaf yet.",
+      "match": [
+        "Muṣḥaf pages and fonts",
+        "The muṣḥaf pages"
+      ],
+      "places": [
+        {
+          "page": "bayan",
+          "section": "Credits and How we calculate",
+          "sectionBn": "কৃতজ্ঞতা ও হিসাব পদ্ধতি",
+          "text": "The muṣḥaf pages"
+        }
+      ],
+      "codeNotes": 0,
+      "files": [
+        "backend/src/services/quranMushaf.service.ts",
+        "frontend/src/components/quran/scroll/MushafPages.tsx",
+        "frontend/src/seo/bayan/featureGuides.ts"
+      ]
+    },
+    {
       "id": "data:alquran-cloud",
       "kind": "data",
       "citation": "Al Quran Cloud (translations)",
