@@ -1,5 +1,5 @@
 import { analyticsPath } from './analytics.js';
-import { isChunkLoadError } from './staleChunkReload.js';
+import { isChunkLoadError, isRecoveringFromStaleChunk } from './staleChunkReload.js';
 
 /**
  * Frontend error reporting without a third-party tracker (audit T1.1
@@ -13,8 +13,9 @@ import { isChunkLoadError } from './staleChunkReload.js';
  * version. Never an account, device id, page address or what the user logged.
  *
  * Not reported: errors from other origins (browser extensions, injected
- * scripts), a missing chunk after a deploy (staleChunkReload handles it), API
- * errors (the server logs those) and anything in development.
+ * scripts), a missing chunk after a deploy (staleChunkReload handles it) and the
+ * render crash it causes until the page reloads, API errors (the server logs
+ * those) and anything in development.
  */
 
 export type ClientErrorKind = 'error' | 'rejection' | 'render';
@@ -73,6 +74,8 @@ export function buildReport(
   ctx: { origin: string; pathname: string; version: string; filename?: string; lineno?: number }
 ): ClientErrorPayload | null {
   if (isChunkLoadError(error)) return null;
+  // React then has no page to show and says so ("reading 'default'") just before the reload.
+  if (kind === 'render' && isRecoveringFromStaleChunk()) return null;
   if ((error as { isAxiosError?: boolean } | null)?.isAxiosError) return null;
   const message = messageOf(error);
   if (IGNORED_MESSAGES.some((re) => re.test(message))) return null;

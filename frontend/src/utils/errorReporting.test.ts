@@ -1,5 +1,6 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import { buildReport, ownFrame } from './errorReporting.js';
+import { initStaleChunkReload } from './staleChunkReload.js';
 
 const ctx = {
   origin: 'https://bustandeen.com',
@@ -78,5 +79,28 @@ describe('frontend error reporting', () => {
       line: 12,
     });
     expect(ownFrame(undefined, ctx.origin)).toBeNull();
+  });
+});
+
+describe('while the page updates itself after a deploy', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  // Ops health, 2026-12-27: one "reading 'default'" from a page left open across a deploy
+  it('the crash of the missing page is not reported; other errors still are', () => {
+    const page = Object.assign(new EventTarget(), { location: { reload: vi.fn() } });
+    vi.stubGlobal('window', page);
+    vi.stubGlobal('navigator', { onLine: true });
+    vi.stubGlobal('sessionStorage', { getItem: () => null, setItem: () => undefined });
+    initStaleChunkReload();
+    expect(buildReport(ourError(), 'render', ctx)).not.toBeNull();
+
+    const missing = Object.assign(new Event('vite:preloadError', { cancelable: true }), {
+      payload: new Error('Failed to fetch dynamically imported module: /assets/Quran-Ab12.js'),
+    });
+    page.dispatchEvent(missing);
+    expect(missing.defaultPrevented).toBe(true);
+    expect(buildReport(ourError(), 'render', ctx)).toBeNull();
+    expect(buildReport(ourError(), 'error', ctx)).not.toBeNull();
+    expect(buildReport(ourError(), 'rejection', ctx)).not.toBeNull();
   });
 });
