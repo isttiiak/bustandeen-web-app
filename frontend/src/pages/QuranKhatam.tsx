@@ -17,6 +17,8 @@ import { translateReference } from '../utils/localeReference.js';
 import { BookOpenIcon } from '@heroicons/react/24/outline';
 import { Star8Icon } from '../components/icons/IslamicIcons.js';
 import { BTN_PRIMARY, CARD, SECTION_TITLE, TILE } from '../components/bustanStyles.js';
+import LoadFailed from '../components/LoadFailed.js';
+import { loadFailed } from '../utils/loadFailed.js';
 import { useSignInGate } from '../components/SignInSheet.js';
 import { GUEST_QURAN_SUMMARY } from '../utils/guestRecords.js';
 
@@ -28,7 +30,8 @@ import { GUEST_QURAN_SUMMARY } from '../utils/guestRecords.js';
 export default function QuranKhatam() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const { data, isLoading } = useQuranSummary();
+  const summaryQuery = useQuranSummary();
+  const { data, isLoading } = summaryQuery;
   // Open to guests (U10): an empty record until the first save asks to sign in.
   const gate = useSignInGate('quran');
   const summary = data ?? (gate.isGuest ? GUEST_QURAN_SUMMARY : undefined);
@@ -64,7 +67,9 @@ export default function QuranKhatam() {
       <div className="max-w-2xl mx-auto px-4 pt-3 pb-16 space-y-4">
         <QuranTabNav active="khatam" />
 
-        {isLoading || !summary ? (
+        {!summary && loadFailed(summaryQuery) ? (
+          <LoadFailed message={t('quranHabit.loadFailed')} queries={[summaryQuery]} />
+        ) : isLoading || !summary ? (
           <div className={`${CARD} p-10 grid place-items-center`}>
             <span className="loading loading-spinner loading-lg text-brand-emerald" />
           </div>

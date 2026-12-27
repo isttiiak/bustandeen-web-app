@@ -18,7 +18,6 @@ import {
   CheckIcon,
   ChevronDownIcon,
   ChevronRightIcon,
-  HandRaisedIcon,
   InformationCircleIcon,
   TrashIcon,
 } from '@heroicons/react/24/outline';
@@ -54,6 +53,8 @@ import {
 import { calcPrayerTimesForDay, formatTime, fastDate } from '@bustandeen/core';
 import { formatLocaleDate } from '../utils/localeDate.js';
 import MusafirBanner from '../components/MusafirBanner.js';
+import LoadFailed from '../components/LoadFailed.js';
+import { loadFailed } from '../utils/loadFailed.js';
 import { useMusafir } from '../utils/musafir.js';
 import { getHijriOfDay } from '../utils/islamicCalendar.js';
 import { useHijriInputsVersion } from '../components/MoonSightingSync.js';
@@ -74,6 +75,7 @@ import FastingRamadanDay from '../components/fasting/FastingRamadanDay.js';
 import FastingOpenDay from '../components/fasting/FastingOpenDay.js';
 import FastingLearn from '../components/fasting/FastingLearn.js';
 import FastingProgressChips from '../components/fasting/FastingProgressChips.js';
+import FastingVowBars from '../components/fasting/FastingVowBars.js';
 import FastingWeekStrip from '../components/fasting/FastingWeekStrip.js';
 import FastingMonthCalendar from '../components/fasting/FastingMonthCalendar.js';
 import RamadanQadaWarning from '../components/fasting/RamadanQadaWarning.js';
@@ -103,7 +105,8 @@ export default function FastingTracker() {
 
   const dayLog = useFastingLog(selectedDate);
   const log = dayLog.data;
-  const { data: summary } = useFastingSummary();
+  const summaryQuery = useFastingSummary();
+  const { data: summary } = summaryQuery;
   const upsert = useUpsertFastingLog();
   const upsertFast = upsert.mutate; // stable across renders (TanStack Query)
   const clearLog = useClearFastingLog();
@@ -135,7 +138,10 @@ export default function FastingTracker() {
   // Month calendar picker (full control over which day to mark)
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [calMonth, setCalMonth] = useState(() => today.substring(0, 7)); // YYYY-MM
-  const { data: historyLogs } = useFastingHistory(365, calendarOpen);
+  const historyQuery = useFastingHistory(365, calendarOpen);
+  const { data: historyLogs } = historyQuery;
+  // The calendar shows older days from the history, so it counts only while that is open.
+  const failed = loadFailed(summaryQuery) || (calendarOpen && loadFailed(historyQuery));
 
   // Manage-sheet editors
   const [qadaInput, setQadaInput] = useState('');
@@ -384,6 +390,10 @@ export default function FastingTracker() {
               <CalendarDaysIcon className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
+
+          {failed && (
+            <LoadFailed message={t('fasting.loadFailed')} queries={[summaryQuery, historyQuery]} />
+          )}
 
           {/* ── Ramadan qada advance warning: surfaced proactively before the
                month starts, not only once it has ── */}
@@ -762,40 +772,7 @@ export default function FastingTracker() {
             user={user}
           />
 
-          {/* Vow progress bars (only when vows exist) */}
-          {vows.length > 0 && (
-            <div className={`${CARD} p-4 space-y-3`}>
-              {vows.map((v) => {
-                const done = v.completed >= v.targetDays;
-                return (
-                  <div key={v.id}>
-                    <div className="flex justify-between items-center text-xs mb-1.5">
-                      <span className="text-white/80 font-semibold truncate inline-flex items-center gap-1.5">
-                        <HandRaisedIcon
-                          className="w-3.5 h-3.5 text-brand-info"
-                          aria-hidden="true"
-                        />
-                        {v.title}
-                      </span>
-                      <span
-                        className={`inline-flex items-center gap-1 tabular-nums ${done ? 'text-brand-emerald font-bold' : 'text-white/70'}`}
-                      >
-                        {v.completed}/{v.targetDays}
-                        {done && <CheckIcon className="w-3.5 h-3.5" aria-hidden="true" />}
-                      </span>
-                    </div>
-                    <div className="w-full bg-track rounded-full h-1.5 overflow-hidden">
-                      <motion.div
-                        animate={{ width: `${Math.min(100, (v.completed / v.targetDays) * 100)}%` }}
-                        transition={{ duration: 0.6 }}
-                        className="h-full bg-brand-gold rounded-full"
-                      />
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
+          <FastingVowBars vows={vows} />
 
           {/* Kaffarah broken-chain warning */}
           {kaffarahActive &&

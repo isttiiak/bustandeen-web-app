@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Cog6ToothIcon } from '@heroicons/react/24/outline';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { CARD } from '../bustanStyles.js';
+import { UNKNOWN } from '../../utils/loadFailed.js';
 
 export interface FastingProgressChipsProps {
   kaffarahActive: boolean;
@@ -25,6 +26,8 @@ export default function FastingProgressChips({
   user,
 }: FastingProgressChipsProps) {
   const { t } = useTranslation();
+  // Signed in, but the answer is not here: neither the numbers nor what "Manage" would edit are known.
+  const unknown = !!user && !summary;
   return (
     <>
       <div className="flex items-stretch gap-2">
@@ -68,13 +71,14 @@ export default function FastingProgressChips({
           ].map((s) => (
             <div key={s.label} className={`${CARD} px-2 py-3 text-center`}>
               <p className={`font-display font-bold text-2xl tabular-nums leading-none ${s.tone}`}>
-                {formatLocaleNumber(s.value)}
+                {unknown ? UNKNOWN : formatLocaleNumber(s.value)}
               </p>
               <p className="text-white/80 text-xs font-semibold leading-tight mt-1.5">{s.label}</p>
             </div>
           ))}
         </div>
         <button
+          disabled={unknown}
           onClick={() => {
             if (!user) {
               setShowGuestDialog(true);
@@ -87,7 +91,7 @@ export default function FastingProgressChips({
           }}
           aria-label={t('fasting.manageAriaLabel', 'Manage make-up fasts and vows')}
           title={t('fasting.manageTitle', 'Make-up fasts, kaffarah & vows')}
-          className={`${CARD} px-3 flex flex-col items-center justify-center gap-1 text-white/70 hover:text-white hover:border-brand-emerald/40 hover:shadow-hover transition-[border-color,box-shadow,color]`}
+          className={`${CARD} px-3 flex flex-col items-center justify-center gap-1 text-white/70 hover:text-white hover:border-brand-emerald/40 hover:shadow-hover transition-[border-color,box-shadow,color] disabled:opacity-40 disabled:pointer-events-none`}
         >
           <Cog6ToothIcon className="w-5 h-5" aria-hidden="true" />
           <span className="text-xs font-semibold">{t('fasting.manage', 'Manage')}</span>

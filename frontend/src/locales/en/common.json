@@ -392,6 +392,7 @@
     "remove": "Remove",
     "reset": "Reset",
     "retry": "Retry",
+    "tryAgain": "Try again",
     "save": "Save",
     "signIn": "Sign In",
     "streak": "Streak",
@@ -680,6 +681,7 @@
     "theBasics": "The basics",
     "thisMonth": "This month",
     "title": "Fasting Tracker",
+    "loadFailed": "Could not load your fasts. Check your connection.",
     "toast": {
       "offline": "You're offline. Your fast is saved here and will sync when you're back online.",
       "saveFail": "Could not save your fast. Check your connection and try again.",
@@ -867,6 +869,7 @@
       "historyTitle": "Nudge history",
       "historySubtitle": "Nudges you received and sent",
       "historyEmpty": "No nudges yet.",
+      "loadFailed": "Could not load your nudges. Check your connection.",
       "historyEmptySent": "You have not sent any nudges yet.",
       "tabReceived": "Received",
       "tabSent": "Sent",
@@ -937,10 +940,13 @@
     "inviteShareTip": "Share it anywhere: WhatsApp, SMS, or however you talk.",
     "inviteSubtitle": "Send this link to grow your circle",
     "noBlockedUsers": "You haven't blocked anyone.",
+    "blockedLoadFailed": "Could not load the people you have blocked. Check your connection.",
     "noFriendsDesc": "Invite someone to compete in good deeds together and see each other's Noor, prayers and dhikr streaks.",
     "noFriendsTitle": "No friends yet",
+    "loadFailed": "Could not load your friends. Check your connection.",
     "noFriendsYet": "You haven't connected with anyone yet.",
     "noRequests": "No pending requests",
+    "requestsLoadFailed": "Could not load your friend requests. Check your connection.",
     "noorAllTimeDesc": "= every day's light, gathered.",
     "noorAllTimeLabel": "All-time",
     "noorExcused": "Rayhanah days (for sisters): salat & fasting points are excused, not lost — Noor still flows from dhikr, Quran & duʿā.",
@@ -1899,6 +1905,7 @@
     "tabAyat": "Ayat",
     "tabDuas": "Duas",
     "title": "Bookmarks",
+    "loadFailed": "Could not load your saved āyāt and duʿās. Check your connection.",
     "yesRemove": "Yes, remove"
   },
   "quranBrowse": {
@@ -1934,6 +1941,7 @@
     "removeDuaAriaLabel": "Remove dua: {{title}}",
     "saveDuaAriaLabel": "Save dua: {{title}}",
     "title": "Quran",
+    "loadFailed": "Could not load your reading record. Check your connection.",
     "todaysReading": "Today's reading"
   },
   "quranKhatam": {

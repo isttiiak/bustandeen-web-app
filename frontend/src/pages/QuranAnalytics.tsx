@@ -12,6 +12,9 @@ import {
 import AnimatedBackground from '../components/AnimatedBackground.js';
 import SinceChip from '../components/SinceChip.js';
 import QuranTabNav from '../components/QuranTabNav.js';
+import QuranTopSurahs from '../components/quran/QuranTopSurahs.js';
+import LoadFailed from '../components/LoadFailed.js';
+import { loadFailed, UNKNOWN } from '../utils/loadFailed.js';
 import TimeOfDayChart from '../components/analytics/TimeOfDayChart.js';
 import ChartInfoModal, { InfoButton } from '../components/ChartInfoModal.js';
 import {
@@ -54,7 +57,8 @@ function shiftDate(dateStr: string, delta: number): string {
 /** The whole Quran journey in numbers: reading, listening, khatam, favourites. */
 export default function QuranAnalytics() {
   const { t, i18n } = useTranslation();
-  const { data: summary } = useQuranSummary();
+  const summaryQuery = useQuranSummary();
+  const { data: summary } = summaryQuery;
   const [view, setView] = useState<AnalyticsView>('stats');
 
   // Range selector — current month by default (mirrors SalatAnalytics pattern)
@@ -89,11 +93,14 @@ export default function QuranAnalytics() {
     };
   }, [rangePeriod, selectedMonth, counterToday]);
 
-  const { data: range } = useQuranRange(rangeFrom, rangeTo);
+  const rangeQuery = useQuranRange(rangeFrom, rangeTo);
+  const { data: range } = rangeQuery;
   const [surahs, setSurahs] = useState<SurahMeta[]>([]);
   const [sessionsDate, setSessionsDate] = useState(() => getTrackingDay());
-  const { data: sessions, isLoading: sessionsLoading } = useQuranSessions(sessionsDate);
-  const { data: timeOfDay } = useQuranTimeOfDay(30);
+  const sessionsQuery = useQuranSessions(sessionsDate);
+  const { data: sessions, isLoading: sessionsLoading } = sessionsQuery;
+  const timeOfDayQuery = useQuranTimeOfDay(30);
+  const { data: timeOfDay } = timeOfDayQuery;
   const [infoTopic, setInfoTopic] = useState<string | null>(null);
 
   const CHART_INFO: Record<string, { title: string; body: string }> = {
@@ -202,7 +209,6 @@ export default function QuranAnalytics() {
   );
 
   const khatmPct = summary ? (summary.profile.currentAyah / QURAN_TOTAL_AYAT) * 100 : 0;
-  const maxTop = Math.max(1, ...(summary?.topSurahs ?? []).map((t) => t.completions));
 
   const rangeLabel = useMemo(() => {
     if (rangePeriod === 'alltime') return t('quranAnalytics.periodAllTime', 'All time');
@@ -222,6 +228,11 @@ export default function QuranAnalytics() {
         <JourneyTabs view={view} onChange={setView} />
         {view === 'journey' ? (
           <AreaJourney area="quran" />
+        ) : loadFailed(summaryQuery) ? (
+          <LoadFailed
+            message={t('quranHabit.loadFailed')}
+            queries={[summaryQuery, rangeQuery, sessionsQuery, timeOfDayQuery]}
+          />
         ) : (
           <>
             <SinceChip since={summary?.since} />
@@ -229,7 +240,7 @@ export default function QuranAnalytics() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div className={TILE}>
                 <p className="font-display text-2xl font-bold text-brand-emerald">
-                  {summary ? formatLocaleNumber(summary.stats.allTimeUnits) : '-'}
+                  {summary ? formatLocaleNumber(summary.stats.allTimeUnits) : UNKNOWN}
                 </p>
                 <p className="text-white/60 text-[10px] font-bold uppercase mt-1">
                   {t('quranAnalytics.ayatAllTime')}
@@ -238,17 +249,17 @@ export default function QuranAnalytics() {
               <div className={TILE}>
                 <p className="font-display text-2xl font-bold text-brand-warm flex items-center justify-center gap-1">
                   <FireIcon className="w-5 h-5" aria-hidden="true" />
-                  {formatLocaleNumber(summary?.streak ?? 0)}
+                  {summary ? formatLocaleNumber(summary.streak) : UNKNOWN}
                 </p>
                 <p className="text-white/60 text-[10px] font-bold uppercase mt-1">
                   {t('quranAnalytics.dayStreak', {
-                    best: formatLocaleNumber(summary?.bestStreak ?? 0),
+                    best: summary ? formatLocaleNumber(summary.bestStreak) : UNKNOWN,
                   })}
                 </p>
               </div>
               <div className={TILE}>
                 <p className="font-display text-2xl font-bold text-brand-info">
-                  {formatLocaleNumber(summary?.stats.last30Units ?? 0)}
+                  {summary ? formatLocaleNumber(summary.stats.last30Units) : UNKNOWN}
                 </p>
                 <p className="text-white/60 text-[10px] font-bold uppercase mt-1">
                   {t('quranAnalytics.ayatLast30')}
@@ -257,11 +268,11 @@ export default function QuranAnalytics() {
               <div className={TILE}>
                 <p className="font-display text-2xl font-bold text-brand-gold flex items-center justify-center gap-1">
                   <Star8Icon className="w-5 h-5" aria-hidden="true" />
-                  {formatLocaleNumber(summary?.profile.khatmCount ?? 0)}
+                  {summary ? formatLocaleNumber(summary.profile.khatmCount) : UNKNOWN}
                 </p>
                 <p className="text-white/60 text-[10px] font-bold uppercase mt-1">
                   {t('quranAnalytics.khatmNow', {
-                    pct: formatLocaleNumber(Number(khatmPct.toFixed(0))),
+                    pct: summary ? formatLocaleNumber(Number(khatmPct.toFixed(0))) : UNKNOWN,
                   })}
                 </p>
               </div>
@@ -365,7 +376,7 @@ export default function QuranAnalytics() {
               <div className={TILE}>
                 <p className="font-display text-xl font-bold text-brand-emerald flex items-center justify-center gap-1">
                   <BookOpenIcon className="w-4 h-4" aria-hidden="true" />
-                  {range ? fmtDuration(range.stats.readSec) : '-'}
+                  {range ? fmtDuration(range.stats.readSec) : UNKNOWN}
                 </p>
                 <p className="text-white/60 text-[10px] font-bold uppercase mt-1">
                   {t('quranAnalytics.kpi_readTime', 'Time reading')}
@@ -374,7 +385,7 @@ export default function QuranAnalytics() {
               <div className={TILE}>
                 <p className="font-display text-xl font-bold text-brand-gold flex items-center justify-center gap-1">
                   <ChatBubbleBottomCenterTextIcon className="w-4 h-4" aria-hidden="true" />
-                  {range ? fmtDuration(range.stats.tafsirSec ?? 0) : '-'}
+                  {range ? fmtDuration(range.stats.tafsirSec ?? 0) : UNKNOWN}
                 </p>
                 <p className="text-white/60 text-[10px] font-bold uppercase mt-1">
                   {t('quranAnalytics.kpi_tafsirTime')}
@@ -383,7 +394,7 @@ export default function QuranAnalytics() {
               <div className={TILE}>
                 <p className="font-display text-xl font-bold text-brand-info flex items-center justify-center gap-1">
                   <SpeakerWaveIcon className="w-4 h-4" aria-hidden="true" />
-                  {range ? fmtDuration(range.stats.listenSec) : '-'}
+                  {range ? fmtDuration(range.stats.listenSec) : UNKNOWN}
                 </p>
                 <p className="text-white/60 text-[10px] font-bold uppercase mt-1">
                   {t('quranAnalytics.kpi_listenTime', 'Time listening')}
@@ -393,7 +404,7 @@ export default function QuranAnalytics() {
                 <p className="font-display text-xl font-bold text-brand-gold">
                   {range
                     ? formatLocaleNumber(range.stats.readSessions + range.stats.listenSessions)
-                    : '-'}
+                    : UNKNOWN}
                 </p>
                 <p className="text-white/60 text-[10px] font-bold uppercase mt-1">
                   {t('quranAnalytics.kpi_sessions', 'Sessions')}
@@ -415,7 +426,7 @@ export default function QuranAnalytics() {
               </div>
               <div className={TILE}>
                 <p className="font-display text-xl font-bold text-brand-warm">
-                  {range ? formatLocaleNumber(range.stats.activeDays) : '-'}
+                  {range ? formatLocaleNumber(range.stats.activeDays) : UNKNOWN}
                 </p>
                 <p className="text-white/60 text-[10px] font-bold uppercase mt-1">
                   {t('quranAnalytics.kpi_activeDays', 'Active days')}
@@ -446,7 +457,9 @@ export default function QuranAnalytics() {
                   />
                 </h2>
                 <span className="text-white/60 text-xs">
-                  {t('quranAnalytics.kpi_ayatInRange', { n: formatLocaleNumber(trackTotal) })}
+                  {t('quranAnalytics.kpi_ayatInRange', {
+                    n: range ? formatLocaleNumber(trackTotal) : UNKNOWN,
+                  })}
                 </span>
               </div>
               <div className="flex flex-wrap gap-1.5 mb-3" role="group">
@@ -464,7 +477,12 @@ export default function QuranAnalytics() {
                   </button>
                 ))}
               </div>
-              <div className="flex items-end gap-[3px] h-28">
+              {loadFailed(rangeQuery) && (
+                <LoadFailed plain message={t('quranHabit.loadFailed')} queries={[rangeQuery]} />
+              )}
+              <div
+                className={`flex items-end gap-[3px] h-28 ${loadFailed(rangeQuery) ? 'hidden' : ''}`}
+              >
                 {chart.bars.map((d) => (
                   <div
                     key={d.key}
@@ -487,36 +505,7 @@ export default function QuranAnalytics() {
               </div>
             </div>
 
-            {/* top surahs */}
-            <div className={`${CARD} p-5`}>
-              <h2 className={`${SECTION_TITLE} mb-3`}>
-                <Star8Icon className="w-4 h-4 text-brand-gold" aria-hidden="true" />
-                {t('quranAnalytics.topSurahsTitle')}
-              </h2>
-              {(summary?.topSurahs ?? []).length === 0 ? (
-                <p className="text-white/60 text-xs">{t('quranAnalytics.topSurahsEmpty')}</p>
-              ) : (
-                <div className="space-y-1.5">
-                  {(summary?.topSurahs ?? []).map((t, i) => (
-                    <div key={t.surah} className="flex items-center gap-2 text-xs">
-                      <span className="w-5 text-white/60 font-bold tabular-nums">{i + 1}</span>
-                      <span className="text-white/80 font-bold w-32 truncate">
-                        {nameOf(t.surah)}
-                      </span>
-                      <div className="flex-1 h-4 rounded-full bg-track overflow-hidden">
-                        <div
-                          className="h-full rounded-full bg-data-good"
-                          style={{ width: `${(t.completions / maxTop) * 100}%` }}
-                        />
-                      </div>
-                      <span className="text-brand-emerald font-bold w-16 text-right">
-                        ×{formatLocaleNumber(t.completions)}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
+            <QuranTopSurahs topSurahs={summary?.topSurahs} nameOf={nameOf} />
 
             {/* khatam projection */}
             <div className={`${CARD} p-5`}>
@@ -536,7 +525,7 @@ export default function QuranAnalytics() {
                       pace: formatLocaleNumber(summary.khatam?.pace ?? 0),
                       days: formatLocaleNumber(summary.estDaysToKhatm),
                     })
-                  : t('quranAnalytics.paceEmpty')}
+                  : summary && t('quranAnalytics.paceEmpty')}
               </p>
             </div>
 
@@ -552,7 +541,11 @@ export default function QuranAnalytics() {
                   label={CHART_INFO.timeOfDay!.title}
                 />
               </h2>
-              <TimeOfDayChart data={timeOfDay} />
+              {loadFailed(timeOfDayQuery) ? (
+                <LoadFailed plain message={t('quranHabit.loadFailed')} queries={[timeOfDayQuery]} />
+              ) : (
+                <TimeOfDayChart data={timeOfDay} />
+              )}
             </div>
 
             {/* reading session history */}
@@ -576,6 +569,8 @@ export default function QuranAnalytics() {
               </div>
               {sessionsLoading ? (
                 <p className="text-white/60 text-xs text-center py-4">{t('common.loading')}</p>
+              ) : loadFailed(sessionsQuery) ? (
+                <LoadFailed plain message={t('quranHabit.loadFailed')} queries={[sessionsQuery]} />
               ) : sessions && sessions.length > 0 ? (
                 <div className="space-y-2">
                   {sessions.map((s) => (

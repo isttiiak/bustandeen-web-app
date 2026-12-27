@@ -5,11 +5,13 @@ import toast from 'react-hot-toast';
 import { useCircleAllTime, useSocialSummary, type FriendStats } from '../../hooks/useSocial.js';
 import { useIncomingNudges } from '../../hooks/useNudges.js';
 import type { Board } from './CircleRow.js';
+import { loadFailed } from '../../utils/loadFailed.js';
 
 /** The Friends screen's state: which dialogs are open, the invite link, the board tab. */
 export function useFriendsPage() {
   const { t } = useTranslation();
-  const { data, isLoading, isError, refetch } = useSocialSummary();
+  const summary = useSocialSummary();
+  const { data, isLoading, refetch } = summary;
   const [searchParams, setSearchParams] = useSearchParams();
   const [inviteOpen, setInviteOpen] = useState(false);
   const [manageOpen, setManageOpen] = useState(false);
@@ -59,9 +61,10 @@ export function useFriendsPage() {
   const friendsCount = Math.max(0, circle.length - 1);
 
   return {
+    summary,
     data,
     isLoading,
-    isError,
+    isError: loadFailed(summary),
     refetch,
     inviteOpen,
     setInviteOpen,

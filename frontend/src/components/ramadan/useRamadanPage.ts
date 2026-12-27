@@ -22,6 +22,8 @@ import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { useSignInGate } from '../SignInSheet.js';
 import { useHijriInputsVersion } from '../MoonSightingSync.js';
 
+import { loadFailed } from '../../utils/loadFailed.js';
+import { UNKNOWN, useUnanswered } from '../../hooks/useUnanswered.js';
 import { ASHRA_META, type WorshipId } from './ramadanShared.js';
 import { excusedShownAs, useDiscreet } from '../../hooks/useDiscreet.js';
 
@@ -42,10 +44,17 @@ export function useRamadanPage() {
   const totalDays =
     window_.possible30 && !onThe30th ? window_.days.length - 1 : window_.days.length;
 
-  const { data: history } = useFastingHistory(90, true);
-  const { data: cycleSummary } = useCycleSummary();
+  const historyQuery = useFastingHistory(90, true);
+  const { data: history } = historyQuery;
+  const cycleQuery = useCycleSummary();
+  const { data: cycleSummary } = cycleQuery;
   const upsert = useUpsertFastingLog();
-  const { data: tarawihNights } = useTarawihNights();
+  const tarawihQuery = useTarawihNights();
+  const { data: tarawihNights } = tarawihQuery;
+  const monthQueries = [historyQuery, tarawihQuery, cycleQuery];
+  const monthFailed = monthQueries.some(loadFailed);
+  /** The month's numbers can be shown (a guest's are a true 0). */
+  const monthKnown = !monthFailed && !monthQueries.some((q) => q.isLoading);
   const setTarawih = useSetTarawih();
   const clearLog = useClearFastingLog();
   const [confirmUnlog, setConfirmUnlog] = useState(false);
@@ -198,12 +207,21 @@ export function useRamadanPage() {
 
   // Live numbers for the worship strip, pulled from the trackers the user
   // already fills in — nothing new to log, just nothing to go hunting for.
-  const { data: salatLog } = useSalatLog(prayerDay);
+  const salatQuery = useSalatLog(prayerDay);
+  const { data: salatLog } = salatQuery;
   // Nafl counts from Maghrib to Maghrib: tonight's belongs to tomorrow's fast.
   const naflDay = night.date;
-  const { data: nafl } = useNaflDay(naflDay);
-  const { data: zikrAnalytics } = useAnalytics(1);
-  const { data: quranSummary } = useQuranSummary();
+  const naflQuery = useNaflDay(naflDay);
+  const { data: nafl } = naflQuery;
+  const zikrQuery = useAnalytics(1);
+  const { data: zikrAnalytics } = zikrQuery;
+  const quranQuery = useQuranSummary();
+  const { data: quranSummary } = quranQuery;
+  const unanswered = useUnanswered();
+  const salatUnknown = unanswered(salatQuery);
+  const naflUnknown = unanswered(naflQuery);
+  const zikrUnknown = unanswered(zikrQuery);
+  const quranUnknown = unanswered(quranQuery);
 
   const worshipToday = useMemo((): Record<
     WorshipId,
@@ -225,7 +243,7 @@ export function useRamadanPage() {
     const zikrTotal = zikrAnalytics?.today?.total ?? 0;
     const zikrGoal = zikrAnalytics?.goal?.dailyTarget ?? 0;
 
-    return {
+    const all = {
       salat: {
         value: String(fardDone),
         suffix: '/5',
@@ -256,7 +274,25 @@ export function useRamadanPage() {
         hint: zikrGoal && zikrTotal >= zikrGoal ? t('ramadan.goalMet') : t('ramadan.tapToCount'),
       },
     };
-  }, [salatLog, nafl, salatExcused, discreet, prayerDay, zikrAnalytics, quranSummary, t]);
+    if (salatUnknown) all.salat = { value: UNKNOWN, suffix: '', hint: t('ramadan.tapToLog') };
+    if (naflUnknown) all.nafl = { value: UNKNOWN, suffix: '', hint: t('ramadan.tapToLog') };
+    if (quranUnknown) all.quran = { value: UNKNOWN, suffix: '', hint: t('ramadan.keepReading') };
+    if (zikrUnknown) all.zikr = { value: UNKNOWN, suffix: '', hint: t('ramadan.tapToCount') };
+    return all;
+  }, [
+    salatLog,
+    nafl,
+    salatExcused,
+    discreet,
+    prayerDay,
+    zikrAnalytics,
+    quranSummary,
+    salatUnknown,
+    naflUnknown,
+    quranUnknown,
+    zikrUnknown,
+    t,
+  ]);
 
   const logToday = (status: 'completed' | 'intended') => {
     if (!gate.canSave()) return;
@@ -301,6 +337,9 @@ export function useRamadanPage() {
     totalDays,
     nightOnly30,
     logsByDate,
+    monthQueries,
+    monthFailed,
+    monthKnown,
     isExcused,
     excusedToday,
     salatExcused,

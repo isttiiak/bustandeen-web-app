@@ -133,4 +133,69 @@ describe('Rayhanah Cycle — partner sync (opt-in, revocable, status-only)', () 
     const herRow = himView.body.circle.find((r) => r.uid === 'sync-her');
     expect(herRow.onCycle).toBeUndefined();
   });
+
+  describe('sharing ends with the friendship', () => {
+    const share = () =>
+      asHer(request(app).patch('/api/cycle/partner-sync')).send({
+        enabled: true,
+        partnerUid: 'sync-him',
+      });
+    const herRowForHim = async () => {
+      const view = await asHim(request(app).get('/api/social/summary?timezoneOffset=360'));
+      return view.body.circle.find((r) => r.uid === 'sync-her');
+    };
+    const herSharing = async () =>
+      (await asHer(request(app).get(`/api/cycle/summary?today=${TODAY}`))).body.partnerSync;
+    const reconnect = async () => {
+      const mine = await asHer(request(app).get('/api/social/summary?timezoneOffset=360'));
+      await asHim(request(app).post('/api/social/connect')).send({ code: mine.body.inviteCode });
+      const res = await asHer(request(app).post('/api/social/requests/sync-him/accept'));
+      expect(res.body.ok).toBe(true);
+    };
+    const OFF = { enabled: false, partnerUid: null };
+
+    beforeEach(async () => {
+      expect((await share()).status).toBe(200);
+      expect((await herRowForHim()).onCycle).toBe(true);
+    });
+
+    test.each([
+      ['she removes him', () => asHer(request(app).delete('/api/social/friends/sync-him'))],
+      ['he removes her', () => asHim(request(app).delete('/api/social/friends/sync-her'))],
+    ])('%s: it is off, and stays off when they connect again', async (_name, remove) => {
+      expect((await remove()).status).toBe(200);
+      const afterRemoval = await herSharing();
+      await reconnect();
+      expect((await herRowForHim()).onCycle).toBeUndefined();
+      expect(afterRemoval).toEqual(OFF);
+    });
+
+    test('a block ends it too', async () => {
+      expect((await asHer(request(app).post('/api/social/block/sync-him'))).status).toBe(200);
+      const afterBlock = await herSharing();
+      await asHer(request(app).delete('/api/social/block/sync-him'));
+      await reconnect();
+      expect((await herRowForHim()).onCycle).toBeUndefined();
+      expect(afterBlock).toEqual(OFF);
+    });
+
+    test('a choice left over from an older friendship does not start again', async () => {
+      await asHer(request(app).delete('/api/social/friends/sync-him'));
+      // As accounts were left before the friendship's end also ended the sharing.
+      await mongoose.connection
+        .collection('cycleprofiles')
+        .updateOne(
+          { userId: 'sync-her' },
+          { $set: { partnerSyncEnabled: true, partnerUid: 'sync-him' } }
+        );
+      await reconnect();
+      expect((await herRowForHim()).onCycle).toBeUndefined();
+      expect(await herSharing()).toEqual(OFF);
+    });
+
+    test('sharing with him goes on when another friend is removed', async () => {
+      await asHer(request(app).delete('/api/social/friends/sync-stranger'));
+      expect(await herSharing()).toEqual({ enabled: true, partnerUid: 'sync-him' });
+    });
+  });
 });

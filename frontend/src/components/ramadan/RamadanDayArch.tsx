@@ -8,6 +8,7 @@ import ExcusedCard from '../ExcusedCard.js';
 import { formatTime } from '@bustandeen/core';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { translateReference } from '../../utils/localeReference.js';
+import { UNKNOWN } from '../../utils/loadFailed.js';
 import { openNote } from '../../utils/openDayText.js';
 import { INSET } from './ramadanShared.js';
 import { type RamadanPage } from './useRamadanPage.js';
@@ -22,6 +23,7 @@ export default function RamadanDayArch({ page }: { page: RamadanPage }) {
     today,
     excusedToday,
     todayLog,
+    monthKnown,
     fastedCount,
     tarawihCount,
     excusedCount,
@@ -127,8 +129,8 @@ export default function RamadanDayArch({ page }: { page: RamadanPage }) {
         </div>
         <p className="text-white/75 text-xs mt-1.5">
           {t('ramadan.fastedTarawihSummary', '{{fasted}} fasted · {{tarawih}} tarawih nights', {
-            fasted: formatLocaleNumber(fastedCount),
-            tarawih: formatLocaleNumber(tarawihCount),
+            fasted: monthKnown ? formatLocaleNumber(fastedCount) : UNKNOWN,
+            tarawih: monthKnown ? formatLocaleNumber(tarawihCount) : UNKNOWN,
           })}
           {excusedCount > 0
             ? ` · ${t('ramadan.excusedAutoQada', '{{count}} excused (auto-qaḍā)', {

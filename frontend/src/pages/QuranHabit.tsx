@@ -36,6 +36,8 @@ import {
   REF_LINK,
   SECTION_TITLE,
 } from '../components/bustanStyles.js';
+import LoadFailed from '../components/LoadFailed.js';
+import { loadFailed, UNKNOWN } from '../utils/loadFailed.js';
 import { useSignInGate } from '../components/SignInSheet.js';
 import { GUEST_QURAN_SUMMARY } from '../utils/guestRecords.js';
 
@@ -56,10 +58,12 @@ const STRETCHED_TITLE = `${STRETCHED} min-h-0 min-w-0`;
 export default function QuranHabit() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const { data, isLoading } = useQuranSummary();
+  const summaryQuery = useQuranSummary();
+  const { data, isLoading } = summaryQuery;
   // Open to guests (U10): an empty record until the first save asks to sign in.
   const gate = useSignInGate('quran');
   const summary = data ?? (gate.isGuest ? GUEST_QURAN_SUMMARY : undefined);
+  const failed = !summary && loadFailed(summaryQuery);
   const [surahs, setSurahs] = useState<SurahMeta[]>([]);
 
   useEffect(() => {
@@ -116,6 +120,8 @@ export default function QuranHabit() {
       <div className="max-w-2xl mx-auto px-4 pt-3 pb-16 space-y-5">
         <QuranTabNav active="home" />
 
+        {failed && <LoadFailed message={t('quranHabit.loadFailed')} queries={[summaryQuery]} />}
+
         {/* ── The screen's one arch: today's reading ── */}
         <motion.section
           initial={{ opacity: 0, y: 10 }}
@@ -151,7 +157,7 @@ export default function QuranHabit() {
             <div className="absolute inset-0 grid place-items-center">
               <div>
                 <p className="font-display text-3xl font-bold text-white leading-none tabular-nums">
-                  {isLoading ? '…' : formatLocaleNumber(today)}
+                  {isLoading ? '…' : failed ? UNKNOWN : formatLocaleNumber(today)}
                 </p>
                 <p className="text-[10px] text-white/60 font-bold mt-1">
                   {goal > 0
@@ -165,7 +171,7 @@ export default function QuranHabit() {
             {summary?.goalMet ? t('quranHabit.goalReached') : t('quranHabit.todaysReading')}
           </h2>
           <p className="text-white/70 text-sm mt-1 leading-relaxed max-w-sm mx-auto">
-            {goal > 0 ? t('quranHabit.allCountAsOne') : t('quranHabit.noGoalYet')}
+            {goal > 0 ? t('quranHabit.allCountAsOne') : summary && t('quranHabit.noGoalYet')}
           </p>
           {todayTracks.length > 0 && (
             <p className="text-white/60 text-xs mt-2 flex flex-wrap justify-center gap-x-3">
@@ -177,7 +183,8 @@ export default function QuranHabit() {
             </p>
           )}
           <div className="flex flex-col sm:flex-row sm:justify-center gap-2 mt-5">
-            {khatamStarted ? (
+            {/* Not known yet: "Begin a khatam" would be wrong for someone in the middle of one. */}
+            {!summary ? null : khatamStarted ? (
               <button
                 className={BTN_PRIMARY}
                 onClick={() => {
@@ -209,11 +216,13 @@ export default function QuranHabit() {
         </motion.section>
 
         {/* ── streak + khatam ── */}
-        <div className="grid grid-cols-2 gap-3">
+        <div className={failed ? 'hidden' : 'grid grid-cols-2 gap-3'}>
           <div className={`${CARD} p-4`}>
             <p className="text-white font-bold text-sm flex items-center gap-1.5">
               <FireIcon className="w-4 h-4 text-brand-warm shrink-0" aria-hidden="true" />
-              {t('quranHabit.dayStreak', { count: formatLocaleNumber(summary?.streak ?? 0) })}
+              {t('quranHabit.dayStreak', {
+                count: summary ? formatLocaleNumber(summary.streak) : UNKNOWN,
+              })}
             </p>
             <div className="flex items-end gap-1 h-10 mt-3">
               {(summary?.last7 ?? []).map((d) => (
@@ -226,7 +235,9 @@ export default function QuranHabit() {
               ))}
             </div>
             <p className="text-white/60 text-[11px] mt-1.5">
-              {t('quranHabit.bestStreak', { count: formatLocaleNumber(summary?.bestStreak ?? 0) })}
+              {t('quranHabit.bestStreak', {
+                count: summary ? formatLocaleNumber(summary.bestStreak) : UNKNOWN,
+              })}
             </p>
           </div>
           <Link
@@ -235,7 +246,9 @@ export default function QuranHabit() {
           >
             <p className="text-white font-bold text-sm flex items-center gap-1.5">
               <Star8Icon className="w-4 h-4 text-brand-emerald shrink-0" aria-hidden="true" />
-              {t('quranHabit.khatamPct', { pct: formatLocaleNumber(Number(khatmPct.toFixed(1))) })}
+              {t('quranHabit.khatamPct', {
+                pct: summary ? formatLocaleNumber(Number(khatmPct.toFixed(1))) : UNKNOWN,
+              })}
             </p>
             <div className="h-2 rounded-full bg-track overflow-hidden mt-3">
               <div className="h-full rounded-full bg-data-good" style={{ width: `${khatmPct}%` }} />
@@ -249,7 +262,7 @@ export default function QuranHabit() {
                 : t('quranHabit.beginYourJourney')}{' '}
               ·{' '}
               {t('quranHabit.completed', {
-                count: formatLocaleNumber(summary?.profile.khatmCount ?? 0),
+                count: summary ? formatLocaleNumber(summary.profile.khatmCount) : UNKNOWN,
               })}
             </p>
           </Link>
@@ -379,7 +392,9 @@ export default function QuranHabit() {
                         : t('quranHabit.saveDuaAriaLabel', { title: d.title })
                     }
                     aria-pressed={saved}
-                    className={`hit-44 z-10 p-1.5 -m-1 rounded-lg hover:bg-shade/10 transition-colors ${saved ? 'text-brand-gold' : 'text-white/40 hover:text-brand-gold'}`}
+                    // The tap switches it over: on a dua that is saved but not known to be, it would remove it.
+                    disabled={!summary}
+                    className={`hit-44 z-10 p-1.5 -m-1 rounded-lg hover:bg-shade/10 transition-colors ${summary ? '' : 'opacity-40 '}${saved ? 'text-brand-gold' : 'text-white/40 hover:text-brand-gold'}`}
                     onClick={() => gate.canSave() && toggleDua.mutate(d.id)}
                   >
                     {saved ? (

@@ -124,6 +124,22 @@ const seedSummary = (over: Record<string, unknown>) => (qc: QueryClient) =>
 
 function render(el: ReactElement, seed: Array<(qc: QueryClient) => void> = []): string {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  // Signed in, every answer is there (an empty one, unless seeded): without one the page
+  // shows "–", which loadFailedPages.test.ts covers.
+  if (session.user) {
+    const open = { status: 'pending', location: 'home' };
+    const prayers = { fajr: open, dhuhr: open, asr: open, maghrib: open, isha: open };
+    const nafl = { completed: false, rakat: 0, types: [] };
+    for (const [queryKey, initialData] of [
+      [['fasting', 'tarawih'], []],
+      [['cycle', 'summary'], summary({})],
+      [['salat', 'log'], { _id: '', userId: '', date: '', prayers, nafl }],
+      [['salat', 'naflDay'], nafl],
+      [['quran', 'summary'], { todayAyat: 0 }],
+      [['analytics'], {}],
+    ] as const)
+      qc.setQueryDefaults(queryKey, { initialData });
+  }
   for (const s of seed) s(qc);
   const html = renderToString(
     createElement(

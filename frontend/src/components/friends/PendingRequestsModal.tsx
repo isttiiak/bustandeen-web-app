@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { BellIcon } from '@heroicons/react/24/outline';
 import { useAcceptRequest, usePendingRequests, useRejectRequest } from '../../hooks/useSocial.js';
+import LoadFailed from '../LoadFailed.js';
+import { loadFailed } from '../../utils/loadFailed.js';
 import { Avatar, BTN_QUIET, ROW, Sheet, SheetHeader, Spinner } from './friendsParts.js';
 
 const BTN_SMALL_PRIMARY =
@@ -9,7 +11,8 @@ const BTN_SMALL_PRIMARY =
 /** Incoming friend requests: accept/reject people who opened my invite link. */
 export function PendingRequestsModal({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation();
-  const { data: requests, isLoading } = usePendingRequests(true);
+  const list = usePendingRequests(true);
+  const { data: requests, isLoading } = list;
   const accept = useAcceptRequest();
   const reject = useRejectRequest();
 
@@ -27,6 +30,8 @@ export function PendingRequestsModal({ onClose }: { onClose: () => void }) {
         <div className="grid place-items-center py-8">
           <Spinner />
         </div>
+      ) : loadFailed(list) ? (
+        <LoadFailed plain message={t('friends.requestsLoadFailed')} queries={[list]} />
       ) : !requests || requests.length === 0 ? (
         <div className="text-center py-6 space-y-2">
           <BellIcon className="w-8 h-8 mx-auto text-white/50" />

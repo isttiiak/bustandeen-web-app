@@ -3,6 +3,8 @@ import { Trans, useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { HandRaisedIcon, TrashIcon } from '@heroicons/react/24/outline';
 import ConfirmDialog from '../ConfirmDialog.js';
+import LoadFailed from '../LoadFailed.js';
+import { loadFailed } from '../../utils/loadFailed.js';
 import {
   useDeleteNudge,
   useDismissNudges,
@@ -82,6 +84,8 @@ export function NudgeHistorySheet({ onClose }: { onClose: () => void }) {
         <div className="grid place-items-center py-8">
           <Spinner />
         </div>
+      ) : loadFailed(active) ? (
+        <LoadFailed plain message={t('friends.nudge.loadFailed')} queries={[active]} />
       ) : entries.length === 0 ? (
         <div className="text-center py-6 space-y-2">
           <HandRaisedIcon className="w-8 h-8 mx-auto text-white/50" aria-hidden="true" />

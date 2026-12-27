@@ -4,14 +4,17 @@ import { SparklesIcon } from '@heroicons/react/24/outline';
 import { LeafIcon } from '../icons/IslamicIcons.js';
 import { UserPlusIcon } from '@heroicons/react/24/outline';
 import { BTN_PRIMARY, CARD, REF_LINK, SECTION_TITLE } from '../bustanStyles.js';
-import type { FriendStats, useCircleAllTime } from '../../hooks/useSocial.js';
+import type { FriendStats, useCircleAllTime, useSocialSummary } from '../../hooks/useSocial.js';
 import type { IncomingNudge } from '../../hooks/useNudges.js';
+import LoadFailed from '../LoadFailed.js';
+import { loadFailed } from '../../utils/loadFailed.js';
 import { CircleRow, type Board } from './CircleRow.js';
 import { OPTION_OFF, OPTION_ON, Spinner } from './friendsParts.js';
 
 /** The circle: loading, nobody yet, or the leaderboard with its Today / week / all-time tabs. */
 export function FriendsCircleSection({
   isLoading,
+  summary,
   friendsCount,
   isDemoMode,
   circle,
@@ -25,6 +28,7 @@ export function FriendsCircleSection({
   onOpenNudge,
 }: {
   isLoading: boolean;
+  summary: ReturnType<typeof useSocialSummary>;
   friendsCount: number;
   isDemoMode: boolean;
   circle: FriendStats[];
@@ -45,6 +49,8 @@ export function FriendsCircleSection({
         <div className="min-h-[30vh] grid place-items-center">
           <Spinner className="loading-lg" />
         </div>
+      ) : loadFailed(summary) ? (
+        <LoadFailed message={t('friends.loadFailed')} queries={[summary]} />
       ) : friendsCount === 0 ? (
         <motion.section
           initial={{ opacity: 0 }}
