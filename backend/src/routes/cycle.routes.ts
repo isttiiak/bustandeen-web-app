@@ -73,7 +73,7 @@ router.patch(
   cycleController.updateBodyStats
 );
 
-// DELETE /api/cycle/all — remove everything (Settings "Your data")
+// DELETE /api/cycle/all?today= — remove everything (Settings "Your data")
 router.delete('/all', requireAuth, cycleController.deleteAll);
 
 export default router;

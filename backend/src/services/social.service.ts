@@ -322,6 +322,13 @@ export interface PrivacySettings {
 
 const NO_SECRET: SecretAreas = { salat: false, zikr: false, quran: false, fasting: false };
 
+/**
+ * What a friend may not see. Fasting is left out for everybody, all year, whatever they chose
+ * (owner, 2026-12-27): in Ramadan the days a sister does not fast would name her days. Its
+ * share of the Noor goes with it, or the fast could be worked out from the score.
+ */
+const secretForFriends = (chosen: SecretAreas): SecretAreas => ({ ...chosen, fasting: true });
+
 function privacyOf(
   p: Pick<ISocialProfile, 'visibility' | 'invisible' | 'secret'>
 ): PrivacySettings {
@@ -454,6 +461,7 @@ interface FriendStats {
   zikrToday?: number;
   zikrGoal?: number;
   zikrGoalMet?: boolean;
+  /** The fasting fields: only in the viewer's own row (see secretForFriends) */
   fastsThisMonth?: number;
   /** Fasting today (completed, or intended while the day is in progress) */
   fastedToday?: boolean;
@@ -473,7 +481,7 @@ interface FriendStats {
   };
   /** The friend's usual daily Noor (average of recent active days), or null while there is too little history */
   usualScore?: number | null;
-  /** Distinct good acts today */
+  /** Distinct good acts today: only in the viewer's own row */
   actsToday?: number;
   /** Present ONLY for the one friend who has opted in to share cycle status
    * with THIS viewer specifically (see cycle.service.ts#setPartnerSync) —
@@ -538,7 +546,7 @@ async function statsForUser(
   // The viewer always sees all of their own row
   const level: 'detail' | 'streaks' =
     isMe || privacy.visibility === 'detail' ? 'detail' : 'streaks';
-  const secret = isMe ? NO_SECRET : privacy.secret;
+  const secret = isMe ? NO_SECRET : secretForFriends(privacy.secret);
 
   const monthStart = salatDay.substring(0, 8) + '01';
   const quranSince = shiftDateStr(today, -30);
@@ -589,7 +597,8 @@ async function statsForUser(
 
   if (excusedToday) {
     // Rayhanah Cycle substitution. Score from the permitted acts, then fill
-    // the salat and fasting chips from that same real effort so the row looks
+    // the salat chip from that same real effort (and the fasting one, which only
+    // her own row still has) so the row looks
     // like any other active day (Istiak's spec: nothing may reveal an excused
     // day). Cap the substituted salat chip at the number of prayers whose time
     // has plausibly arrived at the viewer's local clock — a 4/5 at Dhuhr time
@@ -636,7 +645,8 @@ async function statsForUser(
       days: noor.weekPast.days,
     },
     usualScore: noor.usual,
-    actsToday: noor.today.acts,
+    // Falls on an excused day, when prayers are not counted, so a friend does not get it.
+    ...(isMe ? { actsToday: noor.today.acts } : {}),
   };
 }
 
@@ -763,7 +773,7 @@ export async function getCircleAllTime(
   const privacyByUid = await visibleFriendPrivacy(profile.friends);
   const people: [string, NoorMask][] = [[userId, {}]];
   for (const [uid, pv] of privacyByUid) {
-    if (pv.visibility === 'detail') people.push([uid, pv.secret]);
+    if (pv.visibility === 'detail') people.push([uid, secretForFriends(pv.secret)]);
   }
   const out: Record<string, number> = {};
   for (let i = 0; i < people.length; i += ALL_TIME_BATCH) {

@@ -4,6 +4,7 @@ import { MongoMemoryServer } from 'mongodb-memory-server';
 import app from '../src/app.js';
 import User from '../src/models/User.js';
 import CycleLog from '../src/models/CycleLog.js';
+import CycleProfile from '../src/models/CycleProfile.js';
 import * as cycle from '../src/services/cycle.service.js';
 
 // Audit 2026-11-16 P1-8: "is a cycle already open?" was checked, then a cycle
@@ -145,5 +146,48 @@ describe('the index is visible to sync-indexes', () => {
     } finally {
       await CycleLog.syncIndexes();
     }
+  });
+});
+
+describe('starting a period on a date before one already logged', () => {
+  const OTHER = {
+    startDate: '2026-02-10',
+    endDate: '2026-02-15',
+    type: 'hayd',
+    today: '2026-03-01',
+  };
+
+  test('is refused, as adding and correcting already do, and nothing is saved', async () => {
+    const u = uid();
+    expect((await cycle.addPastCycle(u, OTHER)).ok).toBe(true);
+    const res = await cycle.startCycle(u, '2026-02-08', 'hayd');
+    expect(res.ok).toBe(false);
+    expect(res.error).toMatch(/overlap/i);
+    expect(await CycleLog.countDocuments({ userId: u })).toBe(1);
+  });
+
+  test('the days of the logged one keep their own answer; the day after it can start one', async () => {
+    const u = uid();
+    await cycle.addPastCycle(u, OTHER);
+    for (const day of ['2026-02-10', '2026-02-12', '2026-02-15']) {
+      const res = await cycle.startCycle(u, day, 'hayd');
+      expect(res.error).toMatch(/inside an already-logged/i);
+    }
+    expect((await cycle.startCycle(u, '2026-02-16', 'hayd')).ok).toBe(true);
+  });
+});
+
+describe('the first visit', () => {
+  test('eight requests at once for a new person make one profile and none fails', async () => {
+    const u = uid();
+    await CycleProfile.init();
+    const all = await Promise.allSettled([
+      ...Array.from({ length: 6 }, () => cycle.getSummary(u, '2026-03-01')),
+      cycle.updateBodyStats(u, { heightCm: 160 }),
+      cycle.getSummary(u, '2026-03-01'),
+    ]);
+    expect(all.filter((r) => r.status === 'rejected').map((r) => r.reason.message)).toEqual([]);
+    expect(await CycleProfile.countDocuments({ userId: u })).toBe(1);
+    expect((await cycle.getBodyStats(u)).heightCm).toBe(160);
   });
 });
