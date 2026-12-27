@@ -18,9 +18,9 @@ test.beforeEach(async ({ context }) => {
   );
 });
 
-async function enterDemo(page: Page) {
+async function enterDemo(page: Page, sign = 'Demo Mode') {
   await page.goto('/demo/brother');
-  await expect(page.getByText('Demo Mode')).toBeVisible();
+  await expect(page.getByText(sign).first()).toBeVisible();
 }
 
 async function go(page: Page, path: string) {
@@ -155,4 +155,25 @@ test('a slow translation does not hold up the Arabic, and comes in without movin
   await expect
     .poll(async () => Math.abs(((await row.boundingBox())?.y ?? 999) - top))
     .toBeLessThan(5);
+});
+
+test("the tafsir goes with the app's language until the reader chooses one", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('bustandeen_lang', 'bn'));
+  await enterDemo(page, 'ডেমো');
+  await go(page, '/quran/read/112');
+  await page
+    .getByRole('button', { name: /তাফসীর পড়ুন/ })
+    .first()
+    .click();
+  const edition = page.getByRole('combobox', { name: 'তাফসীর সংস্করণ' });
+  await expect(edition).toHaveValue('166');
+
+  await edition.selectOption('165');
+  await go(page, '/zikr');
+  await go(page, '/quran/read/112');
+  await page
+    .getByRole('button', { name: /তাফসীর পড়ুন/ })
+    .first()
+    .click();
+  await expect(edition).toHaveValue('165');
 });

@@ -19,10 +19,15 @@ export const TAFSIRS: TafsirEdition[] = [
 
 const KEY = 'bustandeen_tafsir_edition';
 
-export function getPreferredTafsir(): number {
+/** The one the user chose (synced with the account). Until then one in the app's language, which
+ * is never stored: for Bangla Zakaria's, whose notes the numbers in his translation point to
+ * (owner, 2026-12-27). */
+export function getPreferredTafsir(language: string): number {
   const n = Number(localStorage.getItem(KEY));
-  return TAFSIRS.some((t) => t.id === n) ? n : 169;
+  if (TAFSIRS.some((t) => t.id === n)) return n;
+  return language.startsWith('bn') ? 166 : 169;
 }
+/** Only for a choice the user made. */
 export function setPreferredTafsir(id: number): void {
   localStorage.setItem(KEY, String(id));
 }

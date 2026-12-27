@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useTafsir } from '../../hooks/useQuran.js';
 import { TAFSIRS, getPreferredTafsir, setPreferredTafsir } from '../../utils/tafsir.js';
 import type { AyahText } from '../../utils/quranData.js';
@@ -17,7 +18,11 @@ export function useReaderTafsir({
   splitTafsir: boolean;
   fs: { tafsir: number };
 }) {
-  const [tafsirEdition, setTafsirEdition] = useState<number>(getPreferredTafsir);
+  const { i18n } = useTranslation();
+  const [chosen, setChosen] = useState<number | null>(null);
+  // Read on every render (a small storage read): the choice may come from the account, and the
+  // language may change, while the reader is open.
+  const tafsirEdition = chosen ?? getPreferredTafsir(i18n.language);
   // ── Tafsir (authentic, from quran.com — NO AI anywhere in the Quran rooms) ──
   const ayahNo = current?.numberInSurah ?? 0;
   const tafsir = useTafsir(
@@ -40,7 +45,7 @@ export function useReaderTafsir({
       : {}),
   } as const;
   const changeTafsirEdition = (id: number) => {
-    setTafsirEdition(id);
+    setChosen(id);
     setPreferredTafsir(id);
   };
 
