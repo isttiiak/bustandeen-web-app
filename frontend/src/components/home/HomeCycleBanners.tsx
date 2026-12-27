@@ -12,7 +12,8 @@ export function HomeCycleBanners({
   upcomingCycleDays,
   discreetMode,
   cycleActive,
-}: Pick<HomeState, 'upcomingCycleDays' | 'discreetMode' | 'cycleActive'>) {
+  cycleQuestion,
+}: Pick<HomeState, 'upcomingCycleDays' | 'discreetMode' | 'cycleActive' | 'cycleQuestion'>) {
   const { t } = useTranslation();
   if (discreetMode) return null;
   return (
@@ -45,7 +46,15 @@ export function HomeCycleBanners({
               <p className="font-bold text-sm text-brand-pink">
                 {t('home.rayhanahDay', { day: cycleActive.dayCount })}
               </p>
-              <p className="text-white/50 text-xs mt-1">{t('home.rayhanahDetail')}</p>
+              {cycleQuestion ? (
+                <p className="text-white/80 text-xs font-bold mt-1">
+                  {cycleQuestion === 'lastDay'
+                    ? t('home.rayhanahLastDay')
+                    : t('home.rayhanahStillGoing')}
+                </p>
+              ) : (
+                <p className="text-white/50 text-xs mt-1">{t('home.rayhanahDetail')}</p>
+              )}
             </div>
           </div>
         </Link>

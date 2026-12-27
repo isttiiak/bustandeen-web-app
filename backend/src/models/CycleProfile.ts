@@ -9,6 +9,8 @@ import mongoose, { Schema, Document } from 'mongoose';
 export interface ICycleProfile extends Document {
   userId: string;
   madhab: 'hanafi' | 'majority';
+  /** She chose it herself. The default is not a choice: she is asked once, before a period. */
+  madhabChosen?: boolean;
   /** Opt-in, revocable partner status-sharing (see cycle.service.ts). Off by
    * default; sharing anything requires BOTH partnerSyncEnabled=true AND a
    * partnerUid set — a partnerUid alone (e.g. left over after disabling)
@@ -33,6 +35,7 @@ const CycleProfileSchema = new Schema<ICycleProfile>(
   {
     userId: { type: String, required: true, unique: true, index: true },
     madhab: { type: String, enum: ['hanafi', 'majority'], default: 'majority' },
+    madhabChosen: { type: Boolean, default: false },
     partnerSyncEnabled: { type: Boolean, default: false },
     partnerUid: { type: String },
     pregnancy: {

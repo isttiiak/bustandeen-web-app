@@ -481,7 +481,7 @@ const MAIN_GUIDES: Guide[] = [
     slug: 'rayhanah',
     icon: 'leaf',
     appPath: '/cycle',
-    updated: '2026-12-14',
+    updated: '2026-12-27',
     text: {
       en: {
         title: 'Rayhanah',
@@ -490,7 +490,36 @@ const MAIN_GUIDES: Guide[] = [
           {
             heading: 'Your days, your worship',
             paragraphs: [
-              'Rayhanah keeps your cycle next to your worship. On your days salat is excused, so no kaza is added, and Ramadan days you could not fast go to your make-up count. These days keep your streaks alive without adding to them.',
+              'Rayhanah keeps your cycle next to your worship. On your days salat is excused, so no kaza is added, and the fasts of Ramadan are listed to be made up later. These days keep your streaks alive without adding to them.',
+            ],
+          },
+          {
+            heading: 'When it starts and ends',
+            paragraphs: [
+              'Before your first period Rayhanah asks once which school you follow, Ḥanafī or the majority. You can change it later in Rayhanah settings.',
+              'It then asks before or after which prayer the period started. If that was in Maghrib or Isha time on a day of Ramadan, or on a day you had planned to fast, it also asks if you completed the fast, because that fast had already ended.',
+              'When a period goes on two days longer than usual, the page asks if it is still going, and asks again every two days. Home shows the question as one line. With discreet mode on, it is only on your Rayhanah page.',
+            ],
+          },
+          {
+            heading: 'Bleeding past the longest days',
+            paragraphs: [
+              'Scholars differ on which days count once the bleeding passes the longest days of a school. Rayhanah does not decide this for you. It asks for your last excused day and shows what each choice changes: your usual length, the longest length, or a day you choose. Until you choose, nothing is counted as missed.',
+              'After your choice the prayers and fasts of the later days are open again, and you can go on noting the bleeding. You can change your choice at any time. Please confirm it with a scholar you trust.',
+            ],
+          },
+          {
+            heading: 'Fasts to make up',
+            paragraphs: [
+              'From Ramadan 2027 (1448) on, Rayhanah works out from your periods which fasts are to be made up, and shows them as a list of dates. If you correct or remove a period, the list follows. When you log a qaḍāʾ fast, the oldest one is ticked.',
+              'A number you entered yourself stays as "Other fasts" and is made up first. From now on, enter only your other fasts there, such as those of earlier years, an illness or a journey, not the ones from your Rayhanah days.',
+            ],
+          },
+          {
+            heading: 'Removing and deleting',
+            paragraphs: [
+              'When you remove one period, its days become ordinary days again, so prayers and fasts you did not log on them can count as missed.',
+              'Delete all cycle data, in Settings, adds no prayer or fast to what you owe. Fasts still to be made up stay as a number without dates, and your streaks can become shorter.',
             ],
           },
           {
@@ -516,7 +545,36 @@ const MAIN_GUIDES: Guide[] = [
           {
             heading: 'আপনার দিন, আপনার ইবাদত',
             paragraphs: [
-              'রায়হানাহ আপনার চক্রকে ইবাদতের পাশেই রাখে। আপনার দিনগুলোতে নামায মাফ, তাই কোনো কাযা যোগ হয় না, আর রমযানের যে দিনগুলোতে রোজা রাখতে পারেননি সেগুলো কাযা রোজার হিসাবে যায়। এই দিনগুলোতে আপনার ধারাবাহিকতা ভাঙে না, আবার কিছু যোগও হয় না।',
+              'রায়হানাহ আপনার চক্রকে ইবাদতের পাশেই রাখে। আপনার দিনগুলোতে নামায মাফ, তাই কোনো কাযা যোগ হয় না, আর রমযানের রোজাগুলো পরে কাযা করার তালিকায় থাকে। এই দিনগুলোতে আপনার ধারাবাহিকতা ভাঙে না, আবার কিছু যোগও হয় না।',
+            ],
+          },
+          {
+            heading: 'শুরু ও শেষের দিন',
+            paragraphs: [
+              'প্রথম মাসিকের আগে রায়হানাহ একবার জিজ্ঞেস করে আপনি কোন মাযহাব মানেন, হানাফী নাকি অধিকাংশ আলেমের মত। পরে রায়হানাহ সেটিংসে এটি বদলাতে পারবেন।',
+              'এরপর জিজ্ঞেস করে, কোন নামাযের আগে বা পরে মাসিক শুরু হয়েছিল। রমযানের কোনো দিনে, বা রোজার নিয়ত করা কোনো দিনে মাগরিব বা এশার সময়ে শুরু হলে জিজ্ঞেস করে রোজাটি পূর্ণ করেছিলেন কি না, কারণ সেই রোজা ততক্ষণে শেষ হয়ে গিয়েছিল।',
+              'মাসিক স্বাভাবিক সময়ের চেয়ে দুই দিন বেশি চললে পাতাটি জিজ্ঞেস করে এখনো চলছে কি না, আর প্রতি দুই দিন পর আবার জিজ্ঞেস করে। হোমে প্রশ্নটি এক লাইনে দেখা যায়। সংযত মোড চালু থাকলে প্রশ্নটি শুধু রায়হানাহ পাতায় থাকে।',
+            ],
+          },
+          {
+            heading: 'সর্বোচ্চ দিনের পরেও রক্তস্রাব চললে',
+            paragraphs: [
+              'রক্তস্রাব মাযহাবের সর্বোচ্চ দিন পেরিয়ে গেলে কোন দিনগুলো ধরা হবে, তা নিয়ে আলেমদের মতভেদ আছে। রায়হানাহ নিজে থেকে এটি ঠিক করে দেয় না। আপনার ছাড়ের শেষ দিন কোনটি ছিল তা জিজ্ঞেস করে, আর কোনটি বেছে নিলে কী বদলাবে তা দেখায়: আপনার স্বাভাবিক সময়, সর্বোচ্চ সময়, অথবা আপনার বেছে নেওয়া কোনো দিন। আপনি বেছে না নেওয়া পর্যন্ত কোনো নামায ছুটে যাওয়া হিসেবে ধরা হয় না।',
+              'বেছে নেওয়ার পর পরের দিনগুলোর নামায ও রোজা আবার খুলে যায়, আর রক্তস্রাবের নোটও লিখে যেতে পারেন। যেকোনো সময় পছন্দ বদলাতে পারবেন। আস্থাভাজন আলেমের কাছে জেনে নিন।',
+            ],
+          },
+          {
+            heading: 'কাযা রোজা',
+            paragraphs: [
+              '২০২৭ সালের রমযান (১৪৪৮) থেকে রায়হানাহ আপনার মাসিকের দিন দেখে হিসাব করে কোন রোজাগুলো কাযা করতে হবে, আর তারিখের তালিকা দেখায়। কোনো মাসিকের তারিখ ঠিক করলে বা বাদ দিলে তালিকাটিও ঠিক হয়ে যায়। কাযা রোজা লিখলে সবচেয়ে পুরোনোটিতে টিক পড়ে।',
+              'আপনি নিজে যে সংখ্যা লিখেছিলেন, তা "অন্যান্য রোজা" হিসেবে থাকে এবং আগে আদায় হয়। এখন থেকে সেখানে শুধু অন্য কাযা রোজা লিখুন, যেমন আগের বছরের, অসুস্থতার বা সফরের। রায়হানাহর দিনগুলোর রোজা নয়।',
+            ],
+          },
+          {
+            heading: 'বাদ দেওয়া ও মুছে ফেলা',
+            paragraphs: [
+              'একটি মাসিক বাদ দিলে তার দিনগুলো আবার সাধারণ দিন হয়ে যায়, তাই ওই দিনগুলোতে যে নামায ও রোজা লেখা নেই তা ছুটে যাওয়া হিসেবে ধরা হতে পারে।',
+              'সেটিংস থেকে রায়হানাহর সব তথ্য মুছলে আপনার কাযার হিসাবে কোনো নামায বা রোজা যোগ হয় না। যে কাযা রোজা বাকি আছে, তার সংখ্যা থেকে যায়, তারিখ থাকে না। আপনার ধারাবাহিকতা কমে যেতে পারে।',
             ],
           },
           {
@@ -541,7 +599,7 @@ const MAIN_GUIDES: Guide[] = [
     slug: 'friends-and-noor',
     icon: 'people',
     appPath: '/friends',
-    updated: '2026-10-14',
+    updated: '2026-12-27',
     text: {
       en: {
         title: 'Friends and Noor',
@@ -557,7 +615,7 @@ const MAIN_GUIDES: Guide[] = [
             heading: 'You choose what friends see',
             paragraphs: [
               'Pick one of three levels: Nothing (you leave every friend’s circle), Consistency only (streaks and active days) or Full detail.',
-              'Secret deeds: keep prayers, zikr, Quran or fasting secret, and friends never see that area. It is also left out of the Noor they see, and it still counts for you. Rayhanah is never shown to anyone.',
+              'Secret deeds: keep prayers, zikr or Quran secret, and friends never see that area. It is also left out of the Noor they see, and it still counts for you. Your fasting is never shown to friends.',
             ],
           },
           {
@@ -583,7 +641,7 @@ const MAIN_GUIDES: Guide[] = [
             heading: 'বন্ধুরা কী দেখবে, আপনিই ঠিক করেন',
             paragraphs: [
               'তিনটির একটি বেছে নিন: কিছুই না (সব বন্ধুর তালিকা থেকে বেরিয়ে যান), শুধু ধারাবাহিকতা (ধারাবাহিকতা ও সক্রিয় দিন), অথবা সম্পূর্ণ বিবরণ।',
-              'গোপন আমল: নামায, যিকির, কুরআন বা রোজা গোপন রাখুন, বন্ধুরা সেই অংশ কখনো দেখবে না। বন্ধুরা যে নূর দেখে সেখান থেকেও এটি বাদ যায়, আর আপনার জন্য এটি গোনা হতেই থাকে। রায়হানাহ কখনো কাউকে দেখানো হয় না।',
+              'গোপন আমল: নামায, যিকির বা কুরআন গোপন রাখুন, বন্ধুরা সেই অংশ কখনো দেখবে না। বন্ধুরা যে নূর দেখে সেখান থেকেও এটি বাদ যায়, আর আপনার জন্য এটি গোনা হতেই থাকে। আপনার রোজা কখনো বন্ধুদের দেখানো হয় না।',
             ],
           },
           {

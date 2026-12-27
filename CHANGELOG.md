@@ -2,12 +2,35 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
-## v5.236.3 - Suhoor at the Myanmar border, and setup follows the place - 2026-12-28
+## v5.237.1 - Suhoor at the Myanmar border, and setup follows the place - 2026-12-28
 
 ### Fixed
 
 - **Suhoor at the Myanmar border had lost Bangladesh's 3 minutes** on a phone that is not on Bangladesh time, for someone who never chose a calculation method: Myanmar has no usual method in our table, so the worldwide default was used, and the 3 minutes only go with Karachi. Within 500 m of the border the default method and ʿAṣr school are now Bangladesh's (Karachi, Ḥanafī), on both sides and on any phone (core 0.18.0, `regionPrayerDefaults`; owner, 2026-12-28). A saved choice, the Hijri date and every place further away are unchanged. Musafir mode starts from the ʿAṣr school, so there it now starts on Ḥanafī too (it can be changed in the mode). `borderZones.test.ts` walks the whole line on four phone zones.
 - **The setup page suggested the phone's country's times, not the chosen place's**: the method and ʿAṣr school were read when the page opened, before the place was set, and Next saved them. Someone on a London phone who picked Dhaka saved the worldwide method and standard ʿAṣr. Both now follow the place until the person picks one (`Onboarding.tsx`).
+
+## v5.237.0 - Rayhanah asks instead of guessing - 2026-12-28
+
+Findings A1, A4, A5, A6 and B5 of the Rayhanah review, before Ramadan 1448. Each design was chosen by the owner from pictures. The product still rules on nothing: which days count once bleeding passes the longest days is open for a scholar (issue 431).
+
+### Added
+
+- **Her last excused day.** Past the longest days of her school the page asks, with no default: her usual length, the longest length, or a day she picks, and what each changes. Until she answers, nothing counts as missed. Afterwards prayers and fasts are open again while she goes on noting the bleeding, and the choice can be changed. The rest card on Salat, Fasting and Ramadan carries the question too, never in discreet mode. A period that already ended past the longest days is asked about for 30 days (`CycleLog.lastExcusedDay`, `RayhanahLastDay.tsx`).
+- **"Is it still going?"** two days after her usual length, again every two days: on her page and as one line on Home, never on Home in discreet mode (`CycleLog.stillGoingOn`).
+- **Her school is asked once**, before the next period is started, instead of standing on "majority" unasked (`CycleProfile.madhabChosen`). Those who never chose are asked too.
+- **Fasts to make up, as dates.** From Ramadan 1448 on they are worked out from her periods (`fastEpisodes` in the cycle summary, `utils/fastsToMakeUp.ts`), so correcting or removing a period corrects the list. The number she entered stays, as "Other fasts" (earlier years, illness, travel), and is made up first. On her device, because the Hijri dates follow her own settings.
+- **The fast of the day it began.** When a period begins in Maghrib or Isha time of a fasting day, the start window asks if she completed that fast. It had already ended, so it is no longer lost or listed as missed.
+
+### Changed
+
+- The question "add these days to your qaḍā counter?" after a period is gone: closing it lost the days, and reopening a period counted them twice.
+- Removing one period, and deleting all cycle data, say what happens to prayers, fasts and streaks. Deleting all keeps how many fasts are left, as a number (`DELETE /api/cycle/all` takes an optional `fastsLeft`).
+- The "Fasting" switch under Secret deeds is gone, and the privacy page and guides say that friends never see fasting (v5.236.1).
+- In discreet mode a running period is left out of the number of fasts outside her own pages.
+
+### Notes
+
+- The API only adds fields. Older clients keep working: they show the entered number alone, and keep the rest card on days she has opened again. The phone app follows in its own repository.
 
 ## v5.236.2 - The fast of Shaʿbān says what its hadith says - 2026-12-28
 

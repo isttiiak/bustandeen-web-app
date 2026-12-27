@@ -12,6 +12,8 @@ import RayhanahFastingMakeup from '../components/cycle/RayhanahFastingMakeup.js'
 import RayhanahFiqhCompanion from '../components/cycle/RayhanahFiqhCompanion.js';
 import { useRayhanahPage } from '../components/cycle/useRayhanahPage.js';
 import RayhanahArch from '../components/cycle/RayhanahArch.js';
+import { LastDayCard } from '../components/cycle/RayhanahLastDay.js';
+import { activeExcuses } from '../utils/rayhanahState.js';
 import RayhanahTodayNote from '../components/cycle/RayhanahTodayNote.js';
 import RayhanahLastEnded from '../components/cycle/RayhanahLastEnded.js';
 import RayhanahSharing from '../components/cycle/RayhanahSharing.js';
@@ -36,14 +38,14 @@ export default function RayhanahCycle() {
     gardenDone,
     toggleGarden,
     lastEnded,
-    qadaOwed,
-    qadaCompleted,
-    qadaRemaining,
+    fasts,
     ramadanWindow,
     showRamadanQadaWarning,
     settingsOpen,
     setSettingsOpen,
   } = page;
+
+  const excusing = activeExcuses(active, today);
 
   if (!user) return null;
   if (!isFemale) {
@@ -96,8 +98,11 @@ export default function RayhanahCycle() {
         {/* ── The screen's one arch ─────────────────────────────────────────── */}
         <RayhanahArch page={page} user={user} />
 
+        {/* ── A period that ended past the longest days: which was the last excused one? ── */}
+        <LastDayCard page={page} />
+
         {/* ── Garden of Light (only during excused days) ────────────────────── */}
-        {active && (
+        {excusing && (
           <RayhanahGarden garden={garden} gardenDone={gardenDone} toggleGarden={toggleGarden} />
         )}
 
@@ -105,17 +110,12 @@ export default function RayhanahCycle() {
         {active && <RayhanahTodayNote page={page} active={active} />}
 
         {/* ── Du'a & adhkar for excused days ────────────────────────────── */}
-        {active && <RayhanahAdhkar />}
+        {excusing && <RayhanahAdhkar />}
 
-        {/* ── Fasting makeup summary ─────────────────────────────────────────
-            Gated on qadaRemaining (not qadaOwed, which is the lifetime total)
-            so the card disappears once every owed fast is made up, instead of
-            leaving a stale "0 remaining" reminder around forever. */}
-        {qadaRemaining > 0 && (
+        {/* ── Fasts to make up: gone once none is left ───────────────────────── */}
+        {fasts.left > 0 && (
           <RayhanahFastingMakeup
-            qadaOwed={qadaOwed}
-            qadaCompleted={qadaCompleted}
-            qadaRemaining={qadaRemaining}
+            fasts={fasts}
             showRamadanQadaWarning={showRamadanQadaWarning}
             ramadanWindow={ramadanWindow}
           />

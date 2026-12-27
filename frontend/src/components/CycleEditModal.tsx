@@ -19,6 +19,7 @@ export interface CycleEditTarget {
   endDate: string | null;
   startMark?: StartMark | null;
   endMark?: EndMark | null;
+  lastExcusedDay?: string | null | undefined;
 }
 
 interface Props {
@@ -42,7 +43,9 @@ export default function CycleEditModal({ target, today, onClose }: Props) {
   // excused and prayers she owes would be hidden. A day saved without an answer can get one.
   const startMoved = !!target && start !== target.startDate;
   const endMoved = !!target && end !== '' && end !== target.endDate;
-  const askEnd = endMoved || (end !== '' && !!target && !target.endMark);
+  // An end after the last excused day she chose decides no prayer: nothing to ask about it.
+  const endDecides = !target?.lastExcusedDay || end <= target.lastExcusedDay;
+  const askEnd = endDecides && (endMoved || (end !== '' && !!target && !target.endMark));
   const answered =
     (!startMoved || isMarkComplete('start', school, startMark)) &&
     (!askEnd || (!endMoved && !endMark) || isMarkComplete('end', school, endMark));

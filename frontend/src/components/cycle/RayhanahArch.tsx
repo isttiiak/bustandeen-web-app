@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next';
 import { m as motion } from 'framer-motion';
-import { ExclamationTriangleIcon, HeartIcon } from '@heroicons/react/24/outline';
-import CycleGuidance from '../CycleGuidance.js';
+import { HeartIcon } from '@heroicons/react/24/outline';
 import { FlowerIcon, LeafIcon } from '../icons/IslamicIcons.js';
-import { BTN_PRIMARY, CARD } from '../bustanStyles.js';
-import { PHRASES, phraseOfDayIdx, BTN_PINK, formatDay, shiftStr } from './rayhanahShared.js';
-import { Ref, Medallion } from './RayhanahBits.js';
+import { CARD } from '../bustanStyles.js';
+import { BTN_PINK, formatDay, shiftStr } from './rayhanahShared.js';
+import { Medallion } from './RayhanahBits.js';
+import RayhanahActiveArch from './RayhanahActiveArch.js';
 import { type RayhanahPage } from './useRayhanahPage.js';
 
 export default function RayhanahArch({
@@ -23,8 +23,6 @@ export default function RayhanahArch({
     isError,
     refetch,
     active,
-    openEnd,
-    endCycle,
     nextStartLabel,
     daysUntilNext,
     predictionPassed,
@@ -51,81 +49,7 @@ export default function RayhanahArch({
       </button>
     </div>
   ) : active ? (
-    <motion.section
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      className={`${ARCH} border-brand-pink/40 space-y-4`}
-    >
-      <Medallion tone="pink">
-        <FlowerIcon className="w-8 h-8" />
-      </Medallion>
-      <div>
-        <p className="text-brand-pink text-xs font-bold uppercase tracking-widest">
-          {active.type === 'nifas'
-            ? t('rayhanah.nifasHeader', 'Nifās: post-natal rest')
-            : t('rayhanah.haydHeader', 'Rayhanah days')}
-        </p>
-        <h2 className="font-display text-4xl font-bold text-white mt-2 leading-tight">
-          {t('rayhanah.dayCount', 'Day {{count, number}}', { count: active.dayCount })}
-        </h2>
-        <p className="text-white/70 text-sm mt-1">
-          {t('rayhanah.sinceDate', 'since {{date}}', { date: formatDay(active.startDate) })}
-        </p>
-      </div>
-      <p className="text-brand-pink text-sm leading-relaxed max-w-md mx-auto">
-        {t(`rayhanah.phrase${phraseOfDayIdx()}`, PHRASES[phraseOfDayIdx()]!)}
-      </p>
-
-      {active.beyondMax && (
-        <div className="rounded-control bg-brand-gold/10 border border-brand-gold/40 p-4 text-left text-xs leading-relaxed text-white/80 flex gap-3">
-          <ExclamationTriangleIcon className="w-5 h-5 shrink-0 text-brand-gold" />
-          <p>
-            <span className="font-bold text-brand-gold">
-              {t(
-                'rayhanah.beyondMaxWarning',
-                'Day {{dayCount, number}} has passed the {{maxDays, number}}-day maximum ({{madhab}} view{{nifas}}).',
-                {
-                  dayCount: active.dayCount,
-                  maxDays: active.maxDays,
-                  madhab: summary?.madhab === 'hanafi' ? 'Ḥanafī' : 'majority',
-                  nifas: active.type === 'nifas' ? ', nifās' : '',
-                }
-              )}
-            </span>{' '}
-            {t('rayhanah.istihadaNote', 'Bleeding beyond the maximum is usually')}{' '}
-            <span className="font-bold">{t('rayhanah.istihadaLabel', 'istiḥāḍa')}</span>:{' '}
-            {t('rayhanah.istihadaResume', 'prayer resumes')} (
-            <Ref href="https://sunnah.com/bukhari:306" label="Bukhārī 306" />
-            ), {t('rayhanah.istihadaResumeWudu', 'with fresh wuḍū for each prayer')}.{' '}
-            {t('rayhanah.scholarAdvice', 'Please confirm with a scholar you trust.')}
-          </p>
-        </div>
-      )}
-
-      <div className="text-left">
-        <CycleGuidance dayCount={active.dayCount} />
-      </div>
-
-      <div>
-        <button
-          className={`${BTN_PRIMARY} w-full h-12 text-base`}
-          onClick={openEnd}
-          disabled={endCycle.isPending}
-        >
-          {endCycle.isPending ? (
-            <span className="loading loading-spinner" />
-          ) : (
-            t('rayhanah.endPeriod', 'My period has ended')
-          )}
-        </button>
-        <p className="text-white/70 text-[11px] mt-2">
-          {t(
-            'rayhanah.endPeriodHelp',
-            'Tap when the bleeding has fully stopped. The ghusl guide opens next.'
-          )}
-        </p>
-      </div>
-    </motion.section>
+    <RayhanahActiveArch page={page} active={active} arch={ARCH} />
   ) : summary?.pregnancy?.active ? (
     <motion.section
       initial={{ opacity: 0, y: 10 }}

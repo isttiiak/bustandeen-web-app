@@ -28,6 +28,7 @@ import { useFastingHistory, useTarawihNights } from '../hooks/useFasting.js';
 import { useCycleSummary } from '../hooks/useCycle.js';
 import { getRamadanWindow } from '../utils/ramadan.js';
 import { useHijriInputsVersion } from '../components/MoonSightingSync.js';
+import { takesFast } from '../utils/rayhanahState.js';
 import { fastDate } from '@bustandeen/core';
 import { useDiscreet } from '../hooks/useDiscreet.js';
 import HadeethEncLink from '../components/HadeethEncLink.js';
@@ -118,13 +119,6 @@ export default function RamadanAnalytics() {
     }
 
     const nights = new Set(tarawihNights ?? []);
-    const isExcused = (day: string): boolean => {
-      for (const l of cycleSummary?.logs ?? []) {
-        const end = l.endDate ?? (cycleSummary?.active ? today : l.startDate);
-        if (l.startDate <= day && day <= end) return true;
-      }
-      return false;
-    };
 
     // A 30th that may be Eid is no required day: it counts only once something is logged on it.
     const counted = window_.days.filter(
@@ -132,12 +126,13 @@ export default function RamadanAnalytics() {
     );
     const days = counted.map((d) => {
       const log = byDate.get(d.date);
-      const excused = isExcused(d.date) && d.date <= today;
+      const excused = d.date <= today && takesFast(cycleSummary, d.date, today);
       return {
         ...d,
         elapsed: d.date <= today,
         fasted: log?.status === 'completed',
-        broken: log?.status === 'broken',
+        // "No, I did not complete it" on the day her period began is an excused day
+        broken: log?.status === 'broken' && !excused,
         tarawih: !!log?.tarawih || nights.has(d.date),
         excused,
         // A day that has passed with nothing logged and no excuse.

@@ -36,6 +36,8 @@ export interface FastingSummary {
     vows: FastingVow[];
   };
   qadaCompleted: number;
+  /** The dates of the qaḍāʾ fasts kept since the list of missed dates begins (fastsToMakeUp.ts). */
+  qadaDates?: string[];
   kaffarah: { completed: number; currentRun: number; runStale: boolean };
   stats: {
     total: number;
@@ -65,7 +67,7 @@ export function useFastingLog(date: string) {
   });
 }
 
-export function useFastingSummary() {
+export function useFastingSummary(enabled = true) {
   const user = useAuthStore((s) => s.user);
   const today = fastDate();
   // A fast on an announced Eid counts towards nothing. The latest 100 days: 20 years of them.
@@ -78,7 +80,7 @@ export function useFastingSummary() {
       );
       return data;
     },
-    enabled: !!user,
+    enabled: !!user && enabled,
     staleTime: 2 * 60_000,
   });
 }

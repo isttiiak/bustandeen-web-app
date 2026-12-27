@@ -669,7 +669,7 @@
            <rect height="11" transform="rotate(45 12 12)" width="11" x="6.5" y="6.5">
           "শেষ দশের বেজোড় রাত"
         <p class="text-white/65 text-[11px] mt-2 leading-relaxed">
-         "রায়হানাহর দিনগুলোতে রোজা থেকে ছাড়, এতে মন খারাপের কিছু নেই। দিনগুলো শেষ হলে রমযানের বাদ পড়া রোজা আপনার কাযার হিসাবে যোগ করতে বলা হবে ("
+         "রায়হানাহর দিনগুলোতে রোজা থেকে ছাড়, এতে মন খারাপের কিছু নেই। রমযানের ওই দিনগুলো নিজে থেকেই আপনার কাযা রোজার তালিকায় যোগ হয় ("
          <a class="underline text-brand-gold" href="https://sunnah.com/muslim:335" rel="noopener noreferrer" target="_blank">
           "মুসলিম ৩৩৫"
          <span class="whitespace-nowrap">

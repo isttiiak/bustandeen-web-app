@@ -47,6 +47,8 @@ export default function RayhanahSettingsDrawer({ open, onClose }: Props) {
   const { data: bodyStats } = useBodyStats();
   const updateBodyStats = useUpdateBodyStats();
   const { data: summary } = useCycleSummary();
+  // The default is not a choice: until she chooses, neither is marked.
+  const chosenMadhab = summary?.madhabChosen === false ? null : summary?.madhab;
   const setMadhab = useSetMadhab();
 
   const heightUnit = useUiStore((s) => s.cycleHeightUnit);
@@ -305,10 +307,10 @@ export default function RayhanahSettingsDrawer({ open, onClose }: Props) {
                     {(['majority', 'hanafi'] as const).map((m) => (
                       <button
                         key={m}
-                        aria-pressed={summary?.madhab === m}
-                        className={`min-h-[44px] rounded-control border text-sm font-bold transition-colors ${summary?.madhab === m ? 'bg-brand-pink/15 border-brand-pink/60 text-brand-pink' : 'bg-brand-surface/50 border-brand-border text-white/80 hover:text-white'}`}
+                        aria-pressed={chosenMadhab === m}
+                        className={`min-h-[44px] rounded-control border text-sm font-bold transition-colors ${chosenMadhab === m ? 'bg-brand-pink/15 border-brand-pink/60 text-brand-pink' : 'bg-brand-surface/50 border-brand-border text-white/80 hover:text-white'}`}
                         disabled={setMadhab.isPending}
-                        onClick={() => summary?.madhab !== m && setMadhab.mutate(m)}
+                        onClick={() => chosenMadhab !== m && setMadhab.mutate(m)}
                       >
                         {m === 'hanafi'
                           ? t('rayhanah.madhabHanafi', 'Ḥanafī')

@@ -19,6 +19,12 @@ import { getTodaySpecialDays, isFriday } from '../../utils/islamicCalendar.js';
 import { getTodaySadaqahVirtueDay } from '../../utils/sadaqahVirtueDays.js';
 import { useCycleActive, useCycleSummary } from '../../hooks/useCycle.js';
 import { useExcusedOn } from '../../hooks/useExcusedDays.js';
+import {
+  activeExcuses,
+  asksStillGoing,
+  lastDayWaits,
+  restsFromFast,
+} from '../../utils/rayhanahState.js';
 import { useUiStore } from '../../store/useUiStore.js';
 import { prayerDateTimes, salatToday } from '../../utils/salatDay.js';
 import { getRamadanWindow } from '../../utils/ramadan.js';
@@ -177,8 +183,18 @@ export function useHomeData() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- recalculate once a minute: the minute of prayerNow stands in for prayerNow itself, which is a new Date on every tick
   }, [prayerNow.getMinutes()]); // recalc every minute is enough for widget
 
-  const cycleActive = useCycleActive();
+  const running = useCycleActive();
   const { data: cycleSummary } = useCycleSummary();
+  // Her excused days only: past her chosen last excused day Home is an ordinary Home again.
+  const cycleActive = activeExcuses(running, salatToday()) ? running : null;
+  // A fast is a civil date, and the day a period began after Maghrib keeps its fast
+  const fastExcused = restsFromFast(cycleSummary, fastDate());
+  // A question waits on her page (the banner says so; in discreet mode there is no banner)
+  const cycleQuestion: 'lastDay' | 'stillGoing' | null = lastDayWaits(cycleSummary, salatToday())
+    ? 'lastDay'
+    : asksStillGoing(cycleSummary, salatToday())
+      ? 'stillGoing'
+      : null;
   // The whole ummah counts down to Ramadan — a small pill on the fasting card
   // eslint-disable-next-line react-hooks/exhaustive-deps -- recalculated when the date or the moon records change: getRamadanWindow reads both itself
   const ramadan = useMemo(() => getRamadanWindow(), [fastToday, moon]);
@@ -215,7 +231,7 @@ export function useHomeData() {
   // Gentle heads-up when the predicted period is ≤3 days away (female only)
   const upcomingCycleDays = (() => {
     const ns = cycleSummary?.prediction?.nextStart;
-    if (!ns || cycleActive) return null;
+    if (!ns || running) return null;
     const diff = Math.round(
       (new Date(ns + 'T12:00:00').getTime() - new Date(salatToday() + 'T12:00:00').getTime()) /
         86_400_000
@@ -250,6 +266,8 @@ export function useHomeData() {
     sadaqahVirtueDay,
     prayerWidgetData,
     cycleActive,
+    cycleQuestion,
+    fastExcused,
     discreetMode,
     ramadan,
     isFridayToday,

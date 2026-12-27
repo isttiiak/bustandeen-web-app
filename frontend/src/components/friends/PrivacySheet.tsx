@@ -6,7 +6,7 @@ import {
   FireIcon,
   LockClosedIcon,
 } from '@heroicons/react/24/outline';
-import { CrescentIcon, MosqueIcon, TasbihIcon } from '../icons/IslamicIcons.js';
+import { MosqueIcon, TasbihIcon } from '../icons/IslamicIcons.js';
 import {
   useSetPrivacy,
   useSocialSummary,
@@ -20,11 +20,11 @@ const VISIBILITY_OPTIONS: { value: Visibility; Icon: SvgIcon }[] = [
   { value: 'streaks', Icon: FireIcon },
   { value: 'detail', Icon: EyeIcon },
 ];
+// Fasting is not here: friends never see it, for anyone (social.service.ts, secretForFriends).
 const SECRET_OPTIONS: { area: SecretArea; Icon: SvgIcon }[] = [
   { area: 'salat', Icon: MosqueIcon },
   { area: 'zikr', Icon: TasbihIcon },
   { area: 'quran', Icon: BookOpenIcon },
-  { area: 'fasting', Icon: CrescentIcon },
 ];
 
 /** What friends see of me (three levels) + secret deeds (T3.6, FIQH-03). */

@@ -28,7 +28,7 @@ export function isMarkComplete(
   return school === 'hanafi' || s.enough === true || s.enough === false;
 }
 
-function YesNo({
+export function YesNo({
   label,
   value,
   onChange,

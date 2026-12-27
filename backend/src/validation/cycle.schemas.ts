@@ -19,11 +19,15 @@ const endMarkField = z
   .object({ slot: slotField, enough: z.boolean().nullable().optional() })
   .strict();
 
+const madhabField = z.enum(['hanafi', 'majority']);
+
 export const startCycleSchema = z.object({
   body: z.object({
     date: replayedClientToday,
     type: z.enum(['hayd', 'nifas']).default('hayd'),
     startMark: startMarkField.optional(),
+    /** Her school, when she is asked for it before this period. */
+    madhab: madhabField.optional(),
   }),
 });
 
@@ -36,7 +40,7 @@ export const endCycleSchema = z.object({
 
 export const cycleProfileSchema = z.object({
   body: z.object({
-    madhab: z.enum(['hanafi', 'majority']),
+    madhab: madhabField,
   }),
 });
 
@@ -64,10 +68,18 @@ export const editCycleLogSchema = z.object({
       endDate: replayedClientToday.nullable().optional(),
       startMark: startMarkField.optional(),
       endMark: endMarkField.optional(),
+      // Her choice past the longest days; null takes it back
+      lastExcusedDay: replayedClientToday.nullable().optional(),
+      stillGoingOn: replayedClientToday.optional(),
     })
-    .refine((b) => b.startDate !== undefined || b.endDate !== undefined, {
-      message: 'Nothing to change',
-    }),
+    .refine(
+      (b) =>
+        b.startDate !== undefined ||
+        b.endDate !== undefined ||
+        b.lastExcusedDay !== undefined ||
+        b.stillGoingOn !== undefined,
+      { message: 'Nothing to change' }
+    ),
 });
 
 export const partnerSyncSchema = z.object({
@@ -83,6 +95,16 @@ export const bodyStatsSchema = z.object({
     heightCm: z.number().min(50).max(300).nullable().optional(),
     weightKg: z.number().min(20).max(500).nullable().optional(),
   }),
+});
+
+/** DELETE /all. Older apps send no body. */
+export const deleteAllSchema = z.object({
+  body: z
+    .object({
+      // How many fasts are still to be made up, worked out on her device: kept as a number.
+      fastsLeft: z.number().int().min(0).max(10_000).optional(),
+    })
+    .optional(),
 });
 
 export const cycleDaySchema = z.object({

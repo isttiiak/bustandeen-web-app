@@ -1,6 +1,5 @@
 import { type CycleFlow, type CycleMood } from '../../hooks/useCycle.js';
 import { getTrackingDay } from '@bustandeen/core';
-import { getHijriDate } from '../../utils/islamicCalendar.js';
 import { formatLocaleDate } from '../../utils/localeDate.js';
 
 // ─── Sweet, powerful phrases for excused days (Istiak's spec) ─────────────────
@@ -176,17 +175,3 @@ export const EXCUSED_ADHKAR = [
     ref: { text: 'Bukhārī 6682', url: 'https://sunnah.com/bukhari:6682' },
   },
 ];
-
-/** Count days in [start..end] that fall in (adjusted) Ramadan, for auto-qada */
-export function ramadanDaysIn(start: string, end: string): number {
-  let n = 0;
-  const d = new Date(start + 'T12:00:00');
-  const stop = new Date(end + 'T12:00:00');
-  let guard = 0;
-  while (d <= stop && guard < 90) {
-    if (getHijriDate(d)?.month === 9) n++;
-    d.setDate(d.getDate() + 1);
-    guard++;
-  }
-  return n;
-}

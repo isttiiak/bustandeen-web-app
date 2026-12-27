@@ -191,7 +191,7 @@ export const CALC_ROWS: Record<BayanLang, Row[]> = {
     },
     {
       what: 'Kaza',
-      how: 'When a day ends with a prayer still unmarked, it is marked Miss and added to your make-up count. Ramadan days not fasted go to your fasting make-up count. On days Rayhanah marks as excused, no kaza is added.',
+      how: 'When a day ends with a prayer still unmarked, it is marked Miss and added to your make-up count. Ramadan fasts you did not keep are made up from your fasting make-up count: you enter the number, and the days Rayhanah excuses in Ramadan are added by themselves. On days Rayhanah marks as excused, no kaza is added.',
     },
   ],
   bn: [
@@ -213,7 +213,7 @@ export const CALC_ROWS: Record<BayanLang, Row[]> = {
     },
     {
       what: 'কাযা',
-      how: 'দিন শেষে কোনো নামাযে চিহ্ন না থাকলে সেটি ছুটে গেছে হিসেবে চিহ্নিত হয়ে কাযার হিসাবে যোগ হয়। রমযানে রাখা হয়নি এমন দিন কাযা রোজার হিসাবে যায়। রায়হানাহ যে দিনগুলোকে মাফ হিসেবে চিহ্নিত করে, সেদিন কোনো কাযা যোগ হয় না।',
+      how: 'দিন শেষে কোনো নামাযে চিহ্ন না থাকলে সেটি ছুটে গেছে হিসেবে চিহ্নিত হয়ে কাযার হিসাবে যোগ হয়। রমযানের যে রোজা রাখা হয়নি, তার সংখ্যা আপনি নিজে লিখবেন, আর রায়হানাহ রমযানে যে দিনগুলোতে ছাড় দেয় সেগুলো নিজে থেকেই যোগ হয়। রায়হানাহ যে দিনগুলোকে মাফ হিসেবে চিহ্নিত করে, সেদিন কোনো কাযা যোগ হয় না।',
     },
   ],
 };

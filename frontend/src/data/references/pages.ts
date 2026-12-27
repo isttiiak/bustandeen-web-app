@@ -174,7 +174,7 @@ const FILE_RULES: [RegExp, Rule][] = [
     r('rayhanah', 'Ramadan fasts to make up', 'রমযানের কাযা রোজা'),
   ],
   [
-    /components\/cycle\/RayhanahArch/,
+    /utils\/rayhanahState\.ts$/,
     r(
       'rayhanah',
       'Day card: beyond the maximum (istiḥāḍah)',

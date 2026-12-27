@@ -7,7 +7,6 @@ import {
   useIsFemale,
 } from '../../hooks/useCycle.js';
 import { useEscapeKey } from '../../hooks/useEscapeKey.js';
-import { useFastingSummary } from '../../hooks/useFasting.js';
 import { useAuthStore } from '../../store/useAuthStore.js';
 import { useUiStore } from '../../store/useUiStore.js';
 import { salatToday } from '../../utils/salatDay.js';
@@ -22,7 +21,6 @@ export function useCycleAnalyticsPage() {
 
   const summaryQuery = useCycleSummary();
   const { data: summary, isLoading } = summaryQuery;
-  const { data: fastingSummary } = useFastingSummary();
   const { data: bodyStats } = useBodyStats();
   const hideBmi = useUiStore((s) => s.hideBmi);
   const addPast = useAddPastCycle();
@@ -47,7 +45,6 @@ export function useCycleAnalyticsPage() {
     summaryQuery,
     summary,
     isLoading,
-    fastingSummary,
     bodyStats,
     hideBmi,
     addPast,

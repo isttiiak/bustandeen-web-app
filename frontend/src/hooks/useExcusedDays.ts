@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import type { QueryClient } from '@tanstack/react-query';
 import { useCycleSummary, useIsFemale, type FardId } from './useCycle.js';
+import { activeExcuses } from '../utils/rayhanahState.js';
 
 // The one place every screen asks "is this prayer excused by Rayhanah?". The answer comes
 // from the cycle summary, for past episodes as well as the running one: the server works
@@ -25,9 +26,7 @@ export function useExcusedOn(date: string): ExcusedOn {
     const days = data?.excusedDays ?? data?.partialDays;
     const prayers = days?.find((d) => d.date === date)?.excused ?? NONE;
     // A server that does not send `excusedDays` yet: the running episode only.
-    const whole = data?.excusedDays
-      ? prayers.length === 5
-      : !!data?.active && date >= data.active.startDate;
+    const whole = data?.excusedDays ? prayers.length === 5 : activeExcuses(data?.active, date);
     return { whole, prayers };
   }, [data, date]);
 }

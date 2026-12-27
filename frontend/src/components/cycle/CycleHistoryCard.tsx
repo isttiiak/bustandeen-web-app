@@ -141,6 +141,7 @@ export function CycleHistoryCard({
                     endDate: l.endDate,
                     startMark: l.startMark ?? null,
                     endMark: l.endMark ?? null,
+                    lastExcusedDay: l.lastExcusedDay ?? null,
                   })
                 }
               >
