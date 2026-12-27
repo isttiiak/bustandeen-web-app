@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { requireAdminAuth, requireDomain } from '../middleware/auth.js';
+import { requireAdminAuth, requireAdminPublishAuth, requireDomain } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 import {
   createAnnouncementSchema,
@@ -14,8 +14,19 @@ const router = Router();
 router.use(requireAdminAuth, requireDomain('general'));
 
 router.get('/', adminAnnouncementController.listHandler);
-router.post('/', validate(createAnnouncementSchema), adminAnnouncementController.createHandler);
-router.patch('/:id', validate(updateAnnouncementSchema), adminAnnouncementController.updateHandler);
+// Taking a banner down asks for nothing: it must be quick.
+router.post(
+  '/',
+  requireAdminPublishAuth,
+  validate(createAnnouncementSchema),
+  adminAnnouncementController.createHandler
+);
+router.patch(
+  '/:id',
+  requireAdminPublishAuth,
+  validate(updateAnnouncementSchema),
+  adminAnnouncementController.updateHandler
+);
 router.patch('/:id/deactivate', adminAnnouncementController.deactivateHandler);
 
 export default router;

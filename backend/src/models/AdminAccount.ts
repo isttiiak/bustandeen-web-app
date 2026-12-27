@@ -37,6 +37,9 @@ export interface IAdminAccount extends Document {
   role: AdminRole;
   ansarDomain: AnsarDomain | null;
   active: boolean;
+  /** The spare Servant (NL7): kept sealed, so it gets no daily emails, and every
+   *  use of it is told to all admins. Made by `npm run admin:spare-servant`. */
+  spare?: boolean;
   createdBy: string; // email of the servant who created this row, or 'bootstrap'
   createdAt: Date;
   /** When the panel was last opened ("Last active"), not a sign-in. */
@@ -76,6 +79,7 @@ const AdminAccountSchema = new Schema<IAdminAccount>({
   role: { type: String, enum: ['servant', 'ansar'], required: true },
   ansarDomain: { type: String, enum: ['sadaqah', 'general'], default: null },
   active: { type: Boolean, default: true },
+  spare: { type: Boolean, default: false },
   createdBy: { type: String, required: true },
   createdAt: { type: Date, default: Date.now },
   lastLoginAt: { type: Date, default: null },

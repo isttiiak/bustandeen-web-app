@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import CronRun from '../models/CronRun.js';
+import type { CronJob } from './cron.service.js';
 
 /**
  * LT-3: /api/health answers without the database, so a database outage never
@@ -74,18 +75,20 @@ export const resetDbHealthCache = (): void => {
 };
 
 /** A daily job fires within its hour on Vercel Hobby; past this the check is stale. */
-export const EMAIL_CHECK_MAX_AGE_MS = 36 * 60 * 60 * 1000;
+const JOB_MAX_AGE_MS = 36 * 60 * 60 * 1000;
 
-export type EmailHealthState = 'ok' | 'failed' | 'stale' | 'never-run';
+export type JobHealthState = 'ok' | 'failed' | 'stale' | 'never-run';
 
-/** LT-2: the last daily SMTP check, for the status page. Says only the state;
- *  which sender failed and why is in Admin, Ops health. */
-export const emailHealth = async (
+/** The last run of a daily job, for the status page. Says only the state; what
+ *  went wrong is in Admin, Ops health. Watched from outside: the email check
+ *  (LT-2), and 'admin-morning' (NL2), which is the job that reports all the
+ *  others, so nobody inside would notice when it stops. */
+export const jobHealth = async (
+  job: CronJob,
   now = Date.now()
-): Promise<{ state: EmailHealthState; checkedAt: Date | null }> => {
-  const run = await CronRun.findById('email-check').lean();
+): Promise<{ state: JobHealthState; checkedAt: Date | null }> => {
+  const run = await CronRun.findById(job).lean();
   if (!run) return { state: 'never-run', checkedAt: null };
-  if (now - run.ranAt.getTime() > EMAIL_CHECK_MAX_AGE_MS)
-    return { state: 'stale', checkedAt: run.ranAt };
+  if (now - run.ranAt.getTime() > JOB_MAX_AGE_MS) return { state: 'stale', checkedAt: run.ranAt };
   return { state: run.ok ? 'ok' : 'failed', checkedAt: run.ranAt };
 };

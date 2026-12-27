@@ -95,6 +95,8 @@ export const sendMoonReminder = async (
   if (!mail) return null;
   const admins = await AdminAccount.find({
     active: true,
+    // Not the sealed spare Servant: nobody reads its mail.
+    spare: { $ne: true },
     $or: [{ role: 'servant' }, { ansarDomain: 'general' }],
     ...(due.important ? {} : { 'emailChoices.digest': { $ne: false } }),
   });

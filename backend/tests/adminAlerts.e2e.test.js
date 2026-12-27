@@ -23,6 +23,7 @@ const names = [
   'EmailFailureLog',
   'FeedbackMessage',
   'MoonSighting',
+  'ServerErrorDaily',
   'ZikrRequest',
 ];
 const m = {};
@@ -45,14 +46,16 @@ const donation = (n, createdAt = ago(50)) => ({
   status: 'pending',
   createdAt,
 });
-const healthy = () =>
-  m.CronRun.collection.insertOne({
-    _id: 'email-check',
-    ok: true,
-    detail: 'ok',
-    ranAt: ago(1),
-    lastOkAt: ago(1),
-  });
+// Every job ran an hour before `now`.
+const healthy = async (now = NOW) => {
+  const { JOBS } = await import('../src/services/cron.service.js');
+  const at = new Date(now.getTime() - HOUR);
+  await m.CronRun.deleteMany({});
+  await m.CronRun.collection.insertMany(
+    Object.keys(JOBS).map((_id) => ({ _id, ok: true, detail: 'ok', ranAt: at, lastOkAt: at }))
+  );
+};
+const ranJob = (job, set) => m.CronRun.collection.updateOne({ _id: job }, { $set: set });
 const moon = (hijriYear, hijriMonth, startDate, extra = {}) =>
   m.MoonSighting.create({
     country: 'BD',
@@ -162,10 +165,11 @@ describe('the morning digest (N2)', () => {
     try {
       const url = '/api/cron/admin-morning';
       expect((await request(app).get(url)).status).toBe(401);
-      expect(await m.CronRun.findById('admin-morning')).toBeNull();
+      expect(await m.CronRun.findById('admin-morning').lean()).toMatchObject({ detail: 'ok' });
       const res = await request(app).get(url).set('Authorization', `Bearer ${SECRET}`);
       expect(res.status).toBe(200);
-      expect(await m.CronRun.findById('admin-morning').lean()).toMatchObject({ ok: true });
+      const run = await m.CronRun.findById('admin-morning').lean();
+      expect(run.detail).toMatch(/digests/);
     } finally {
       if (env === undefined) delete process.env.CRON_SECRET;
       else process.env.CRON_SECRET = env;
@@ -187,28 +191,21 @@ describe('what is broken (N13)', () => {
     );
 
   test('one email with every problem, to the Servant only, once a day', async () => {
-    await m.CronRun.collection.insertOne({
-      _id: 'rebuild',
-      ok: false,
-      detail: 'The deploy hook answered 500',
-      ranAt: ago(2),
-      lastOkAt: null,
-    });
+    await ranJob('admin-morning', { ranAt: ago(24) });
+    await ranJob('rebuild', { ok: false, detail: 'The deploy hook answered 500', ranAt: ago(2) });
     await failures(3);
     await runAdminMorning(NOW);
     await runAdminMorning(NOW);
     expect(alerts()).toHaveLength(1);
     expect(alerts()[0].to).toBe('servant@test.dev');
-    expect(alerts()[0].text).toContain('"rebuild" failed: The deploy hook answered 500');
+    expect(alerts()[0].text).toMatch(/"Monthly rebuild .*" failed: The deploy hook answered 500/);
     expect(alerts()[0].text).toContain('3 emails could not be sent');
     expect(alerts()[0].text).not.toContain('person@test.dev');
   });
 
   test('a failed job is told once, not every morning until it runs again', async () => {
-    await m.CronRun.collection.insertMany([
-      { _id: 'rebuild', ok: false, detail: 'no', ranAt: ago(30), lastOkAt: null },
-      { _id: 'admin-morning', ok: true, detail: 'ok', ranAt: ago(24), lastOkAt: ago(24) },
-    ]);
+    await ranJob('rebuild', { ok: false, detail: 'no', ranAt: ago(30) });
+    await ranJob('admin-morning', { ranAt: ago(24) });
     await runAdminMorning(NOW);
     expect(alerts()).toHaveLength(0);
   });
@@ -247,10 +244,62 @@ describe('what is broken (N13)', () => {
     expect(alerts()[0].text).toContain('90 errors on visitors');
   });
 
-  test('says when the daily email check stopped running', async () => {
-    await m.CronRun.collection.updateOne({ _id: 'email-check' }, { $set: { ranAt: ago(40) } });
+  test('says which jobs stopped, or never started (NL2)', async () => {
+    await ranJob('email-check', { ranAt: ago(40) });
+    await ranJob('rebuild', { ranAt: ago(31 * 24) });
+    await m.CronRun.deleteOne({ _id: 'quran-texts' });
+    // On demand only, and this very job: neither can be late.
+    await m.CronRun.deleteMany({ _id: ['moon-rebuild', 'admin-morning'] });
     await runAdminMorning(NOW);
-    expect(alerts()[0].text).toContain('email logins did not run');
+    const { text } = alerts()[0];
+    expect(text).toMatch(/"Email login check .*" has not run since 2026-12-17/);
+    expect(text).toMatch(/"Quran Foundation texts .*" has never run/);
+    expect(text).not.toMatch(/rebuild|Emails to the admins/i);
+  });
+
+  test('the age of a backup counts from the last good one (NL6)', async () => {
+    // It ran last night and failed; the failure itself was told yesterday.
+    await ranJob('admin-morning', { ranAt: ago(1) });
+    await ranJob('database-backup', { ok: false, ranAt: ago(5), lastOkAt: ago(47) });
+    await runAdminMorning(NOW);
+    expect(alerts()).toHaveLength(0);
+    await ranJob('admin-morning', { ranAt: ago(1) });
+    await ranJob('database-backup', { lastOkAt: ago(53) });
+    await runAdminMorning(NOW);
+    expect(alerts()[0].text).toContain('The last good database backup is from 2026-12-17.');
+  });
+
+  test('server errors: five yesterday, and three times the usual (NL3)', async () => {
+    const errors = (daysAgo, count) =>
+      m.ServerErrorDaily.create({
+        day: ago(24 * daysAgo)
+          .toISOString()
+          .slice(0, 10),
+        kind: 'error',
+        method: 'GET',
+        route: '/api/x',
+        status: 500,
+        message: 'boom',
+        where: 'x.ts:1',
+        version: '1',
+        count,
+      });
+    await errors(1, 4);
+    await runAdminMorning(NOW);
+    expect(alerts()).toHaveLength(0);
+    await m.ServerErrorDaily.updateMany({}, { $set: { count: 5 } });
+    await runAdminMorning(NOW);
+    expect(alerts()[0].text).toContain('The server failed 5 times yesterday; 0 a day is usual.');
+  });
+
+  test('the spare Servant gets none of the daily emails (NL7)', async () => {
+    await m.AdminAccount.updateOne(
+      { firebaseUid: 'servant' },
+      { $set: { spare: true, emailChoices: { digest: false, opsAlerts: false } } }
+    );
+    await failures(5);
+    await runAdminMorning(NOW);
+    expect(to('servant@test.dev')).toHaveLength(0);
   });
 
   test('not when the Servant turned it off', async () => {
@@ -302,10 +351,7 @@ describe('the moon reminder (N14)', () => {
 
   test('is in the digest of those who can enter it, also when nothing else waits', async () => {
     await moon(1448, 7, '2026-12-11');
-    await m.CronRun.collection.updateOne(
-      { _id: 'email-check' },
-      { $set: { ranAt: new Date('2027-01-08T01:00:00Z') } }
-    );
+    await healthy(new Date('2027-01-08T02:10:00Z'));
     await runAdminMorning(new Date('2027-01-08T02:10:00Z'));
     expect([...mail.sent].sort()).toEqual(['general@test.dev', 'servant@test.dev']);
     expect(mail.messages[0].subject).toBe('Moon sighting is due');

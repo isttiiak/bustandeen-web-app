@@ -216,6 +216,7 @@ function AccountRow({ account }: { account: AdminAccountListItem }) {
             ? t('adminGate.servant', 'Servant')
             : t('adminGate.ansar', 'Ansar')}
         </span>
+        {account.spare && <span className={`${PILL_MUTED} ml-1`}>Spare</span>}
       </td>
       <td data-label="Domain" className="px-3 py-2">
         {account.role === 'ansar' ? (
@@ -348,6 +349,19 @@ export default function AdminAccounts() {
         />
 
         <TwoStepCard accounts={accounts} />
+
+        {accounts && !accounts.some((a) => a.spare && a.active) && (
+          <section className={`${CARD} p-4 sm:p-5 space-y-1`} aria-labelledby="spare-title">
+            <h2 id="spare-title" className="font-display text-white font-bold text-base">
+              No spare Servant yet
+            </h2>
+            <p className="text-sm text-white/80">
+              If the Servant cannot sign in, nobody can manage the panel. A spare account, sealed in
+              an envelope with someone you trust, solves that. It is made from the command line
+              only: ops/recovery/README.md in the code has the steps.
+            </p>
+          </section>
+        )}
 
         <InviteAnsar />
 

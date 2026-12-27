@@ -2,13 +2,13 @@
 # (isttiiak/bustandeen-backups, .github/workflows/backup.yml). It is kept here
 # so changes are reviewed with the script; it does nothing in this repo.
 # Setup and restore: ops/backup/README.md.
-name: Weekly database backup
+name: Daily database backup
 
 on:
-  # Saturday 03:00 in Bangladesh. A private repo's schedule is not switched off
+  # Every day at 03:00 in Bangladesh; GitHub may start it hours late. A private repo's schedule is not switched off
   # after 60 quiet days (that rule is for public repos), and every run commits.
   schedule:
-    - cron: '0 21 * * 5'
+    - cron: '0 21 * * *'
   workflow_dispatch:
 
 permissions:
@@ -30,16 +30,17 @@ jobs:
         ports: ['27017:27017']
     steps:
       - name: Check out the backups repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Get the backup script (public app repo, main)
-        uses: actions/checkout@v4
+      - name: Get the backup scripts (public app repo, main)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: isttiiak/bustandeen-web-app
           path: app
           sparse-checkout: ops/backup
 
       - name: Dump, encrypt, test restore
+        id: backup
         env:
           MONGODB_URI: ${{ secrets.MONGODB_URI }}
           BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
@@ -47,9 +48,9 @@ jobs:
           OUT_DIR: backups
         run: bash app/ops/backup/backup.sh
 
-      - name: Keep the newest 12 (older ones stay in git history)
+      - name: Keep the newest 30 (older ones stay in git history)
         run: |
-          ls backups/*.archive.gz.gpg | sort | head -n -12 | while read -r f; do
+          ls backups/*.archive.gz.gpg | sort | head -n -30 | while read -r f; do
             git rm -q "$f" "$f.sha256"
           done
 
@@ -60,3 +61,17 @@ jobs:
           git add backups
           git commit -q -m "backup: $(date -u +%Y-%m-%d)"
           git push -q
+
+      # Last, and also after a failure: only a pushed backup counts as good.
+      - name: Tell the admin panel
+        if: always()
+        env:
+          REPORT_KEY: ${{ secrets.BACKUP_REPORT_KEY }}
+          OUTCOME: ${{ job.status }}
+          BYTES: ${{ steps.backup.outputs.bytes }}
+          DOCUMENTS: ${{ steps.backup.outputs.documents }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          kb="$(gh api "repos/$GITHUB_REPOSITORY" -q .size || true)"
+          [[ "$kb" =~ ^[0-9]+$ ]] && export REPO_BYTES=$((kb * 1024))
+          bash app/ops/backup/report.sh

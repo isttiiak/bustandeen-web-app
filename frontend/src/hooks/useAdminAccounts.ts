@@ -9,6 +9,8 @@ export interface AdminAccountListItem {
   role: AdminRole;
   ansarDomain: AnsarDomain | null;
   active: boolean;
+  /** The sealed spare Servant (ops/recovery/README.md). */
+  spare?: boolean;
   createdBy: string;
   createdAt: string;
   /** When this admin last opened the panel. */

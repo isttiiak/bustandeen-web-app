@@ -1,4 +1,9 @@
-import type { ClientErrorReport, OpsHealth, StorageUsage } from '../hooks/useAdminOps.js';
+import type {
+  ClientErrorReport,
+  OpsHealth,
+  ServerErrorReport,
+  StorageUsage,
+} from '../hooks/useAdminOps.js';
 
 const DAY = 24 * 3_600_000;
 
@@ -8,7 +13,13 @@ export function opsProblems(
     health,
     storage,
     errors,
-  }: { health?: OpsHealth; storage?: StorageUsage; errors?: ClientErrorReport },
+    serverErrors,
+  }: {
+    health?: OpsHealth;
+    storage?: StorageUsage;
+    errors?: ClientErrorReport;
+    serverErrors?: ServerErrorReport;
+  },
   now = Date.now()
 ): string[] {
   const problems: string[] = [];
@@ -20,8 +31,10 @@ export function opsProblems(
       .map(([name]) => name);
     if (missing.length) problems.push(`Cannot send email: ${missing.join(', ')}.`);
     if (health.senderCollisions?.length) problems.push('Two email senders share one mailbox.');
-    for (const run of health.cronRuns ?? [])
-      if (!run.ok) problems.push(`The scheduled job "${run.job}" failed on its last run.`);
+    for (const run of health.cronRuns ?? []) {
+      if (run.ranAt && !run.ok) problems.push(`The job "${run.name}" failed on its last run.`);
+      if (run.late) problems.push(run.late);
+    }
     const failed = (health.recentEmailFailures ?? []).filter(
       (f) => now - Date.parse(f.createdAt) < DAY
     ).length;
@@ -30,6 +43,11 @@ export function opsProblems(
   }
   if (storage?.warn) problems.push('The database is over 70% full.');
   const today = new Date(now).toISOString().slice(0, 10);
+  const failuresToday = serverErrors?.daily?.find((d) => d.day === today)?.count ?? 0;
+  if (failuresToday)
+    problems.push(
+      `The server failed ${failuresToday} time${failuresToday === 1 ? '' : 's'} today.`
+    );
   const errorsToday = errors?.daily?.find((d) => d.day === today)?.count ?? 0;
   if (errorsToday)
     problems.push(

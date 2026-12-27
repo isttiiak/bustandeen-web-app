@@ -1,4 +1,5 @@
 import CronRun from '../models/CronRun.js';
+import { bangladeshDay } from '../utils/bangladeshDay.js';
 import { verifySender, type EmailSender } from './email.service.js';
 
 export type CronJob =
@@ -9,12 +10,36 @@ export type CronJob =
   | 'moon-evening'
   | 'moon-night'
   | 'update-emails'
-  | 'quran-texts';
+  | 'quran-texts'
+  | 'database-backup';
 
 export interface CronResult {
   ok: boolean;
   detail: string;
 }
+
+interface JobPlan {
+  /** What the panel and the alert email call it. */
+  name: string;
+  /** Hours after which it is late; null for a job that only runs on demand.
+   *  Vercel Hobby starts a daily job anywhere within its hour, hence 26. */
+  lateAfterHours: number | null;
+}
+
+const DAILY = 26;
+/** Every job, so that one which stopped, or never started, is seen (NL2).
+ *  The times are in /vercel.json; cron.e2e.test.js checks none is missing. */
+export const JOBS: Record<CronJob, JobPlan> = {
+  'admin-morning': { name: 'Emails to the admins (daily, 08:00 BD)', lateAfterHours: DAILY },
+  'database-backup': { name: 'Database backup (daily, 03:00 BD)', lateAfterHours: 48 },
+  'email-check': { name: 'Email login check (daily, 07:00 BD)', lateAfterHours: DAILY },
+  'moon-evening': { name: 'Moon reminder (daily, 19:00 BD)', lateAfterHours: DAILY },
+  'moon-night': { name: 'Second moon reminder (daily, 21:00 BD)', lateAfterHours: DAILY },
+  'moon-rebuild': { name: 'Rebuild after a moon record (on demand)', lateAfterHours: null },
+  'quran-texts': { name: 'Quran Foundation texts (daily, 02:00 BD)', lateAfterHours: DAILY },
+  rebuild: { name: 'Monthly rebuild (1st, 06:30 BD)', lateAfterHours: 32 * 24 },
+  'update-emails': { name: 'Unfinished update emails (daily, 10:00 BD)', lateAfterHours: DAILY },
+};
 
 /** Saves the outcome of a job run; never throws (a logging failure must not
  *  turn a successful job into a failed response). */
@@ -40,22 +65,54 @@ export const recordCronRun = async (job: CronJob, result: CronResult): Promise<v
 };
 
 export interface CronRunSummary {
-  job: string;
+  job: CronJob;
+  name: string;
   ok: boolean;
   detail: string;
-  ranAt: Date;
+  /** Null: it has never run. */
+  ranAt: Date | null;
   lastOkAt: Date | null;
+  /** Why it counts as late, in plain words; null when it is on time. */
+  late: string | null;
 }
 
-export const getCronRuns = async (): Promise<CronRunSummary[]> => {
-  const rows = await CronRun.find().sort({ _id: 1 }).lean();
-  return rows.map((r) => ({
-    job: r._id,
-    ok: r.ok,
-    detail: r.detail,
-    ranAt: r.ranAt,
-    lastOkAt: r.lastOkAt ?? null,
-  }));
+/** A failed backup saves nothing, so its age counts from the last good one.
+ *  Any other job that failed did run, and is reported as failed. */
+const lateness = (
+  job: CronJob,
+  run: { ranAt: Date; lastOkAt?: Date | null } | undefined,
+  now: Date
+): string | null => {
+  const { name, lateAfterHours } = JOBS[job];
+  if (lateAfterHours === null) return null;
+  const isBackup = job === 'database-backup';
+  const last = isBackup ? run?.lastOkAt : run?.ranAt;
+  if (!last)
+    return isBackup ? 'There is no good database backup yet.' : `The job "${name}" has never run.`;
+  if (now.getTime() - last.getTime() <= lateAfterHours * 3_600_000) return null;
+  return isBackup
+    ? `The last good database backup is from ${bangladeshDay(last)}.`
+    : `The job "${name}" has not run since ${bangladeshDay(last)}.`;
+};
+
+/** Every job with its last run; a scheduled one that never ran is listed too. */
+export const getCronRuns = async (now = new Date()): Promise<CronRunSummary[]> => {
+  const runs = new Map((await CronRun.find().lean()).map((r) => [r._id, r]));
+  return (Object.keys(JOBS) as CronJob[]).flatMap((job): CronRunSummary[] => {
+    const run = runs.get(job);
+    if (!run && JOBS[job].lateAfterHours === null) return [];
+    return [
+      {
+        job,
+        name: JOBS[job].name,
+        ok: run?.ok ?? false,
+        detail: run?.detail ?? 'It has never run.',
+        ranAt: run?.ranAt ?? null,
+        lastOkAt: run?.lastOkAt ?? null,
+        late: lateness(job, run, now),
+      },
+    ];
+  });
 };
 
 /**

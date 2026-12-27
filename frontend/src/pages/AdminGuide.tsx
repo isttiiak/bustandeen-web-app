@@ -59,6 +59,7 @@ const AREAS: Record<PracticeArea, { title: string; jobs: [name: string, text: st
 
 const ACCOUNT = [
   'The panel signs you out 12 hours after you entered your password. What you were writing stays while the page is open.',
+  'Before something goes out to people, such as an email, a banner or a moon record, the panel may ask for your password again.',
   'On a computer others use, press Log out when you are done.',
   'My account lists your latest sign-ins. If one was not you, change your password and tell the Servant.',
   'What you do here is kept in the audit log, with your name. That protects you too.',

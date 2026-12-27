@@ -321,6 +321,15 @@ export const adminTestEmailLimiter = makeUidLimit(
   'adminTestEmail'
 );
 
+/** Compose email: 30 per hour per admin. More than anyone writes by hand, and
+ *  a stop for a stolen session. Many people at once go through update emails. */
+export const composeEmailLimiter = makeUidLimit(
+  60 * 60 * 1000,
+  30,
+  { ok: false, error: 'That is 30 emails in an hour. Please wait a while and send it again.' },
+  'composeEmail'
+);
+
 /** CSP violation reports: 60 per 15 min per IP. Browsers send one report per
  *  violation, so a single misconfigured page can burst; anything beyond this
  *  is noise or abuse. Throttled requests still get a 429 (browsers ignore it). */

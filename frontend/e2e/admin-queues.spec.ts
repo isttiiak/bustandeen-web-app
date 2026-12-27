@@ -251,7 +251,7 @@ test('ops health has one answer, and looks again by itself', async ({ page }) =>
   await button(page, 'Refresh').click();
   for (let i = 0; i < 5; i++) await page.clock.runFor(5_000);
   await expect(status).toContainText('Needs a look');
-  await expect(status).toContainText('1 of 5 checks could not be loaded.');
+  await expect(status).toContainText('1 of 6 checks could not be loaded.');
 });
 
 test('an email is shown as it arrives, sealed off, and tested on oneself', async ({ page }) => {

@@ -1,5 +1,6 @@
 import { Router } from 'express';
-import { requireAdminAuth, requireServant } from '../middleware/auth.js';
+import { requireAdminAuth, requireAdminPublishAuth, requireServant } from '../middleware/auth.js';
+import { composeEmailLimiter } from '../middleware/rateLimiter.js';
 import { validate } from '../middleware/validate.js';
 import { composeEmailSchema } from '../validation/composeEmail.schemas.js';
 import * as composeEmailController from '../controllers/composeEmail.controller.js';
@@ -11,6 +12,12 @@ const router = Router();
 // email actions.
 router.use(requireAdminAuth, requireServant);
 
-router.post('/send', validate(composeEmailSchema), composeEmailController.sendHandler);
+router.post(
+  '/send',
+  requireAdminPublishAuth,
+  validate(composeEmailSchema),
+  composeEmailLimiter,
+  composeEmailController.sendHandler
+);
 
 export default router;

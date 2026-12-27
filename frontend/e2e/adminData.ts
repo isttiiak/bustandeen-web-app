@@ -283,7 +283,26 @@ const READS: [RegExp, object][] = [
       recentEmailFailures: [],
       mongoConnected: true,
       firebaseInitialized: true,
-      cronRuns: [],
+      cronRuns: [
+        {
+          job: 'email-check',
+          name: 'Email login check (daily, 07:00 BD)',
+          ok: true,
+          detail: 'ansar ok; sadaqah ok; istiak ok',
+          ranAt: d,
+          lastOkAt: d,
+          late: null,
+        },
+        {
+          job: 'database-backup',
+          name: 'Database backup (daily, 03:00 BD)',
+          ok: true,
+          detail: '4200 documents restored, file 3.0 MB, backups repo 90.0 MB.',
+          ranAt: d,
+          lastOkAt: d,
+          late: null,
+        },
+      ],
     },
   ],
   [/\/rate-limit-hits$/, { hits: [] }],
@@ -301,6 +320,27 @@ const READS: [RegExp, object][] = [
     },
   ],
   [/\/(csp-violations|client-errors)$/, report],
+  [
+    /\/ops\/server-errors$/,
+    {
+      sinceDay: '2026-12-14',
+      daily: [{ day: '2026-12-19', count: 3 }],
+      top: [
+        {
+          method: 'POST',
+          route: '/api/salat/:date',
+          status: 500,
+          message: 'Connection closed while waiting for an answer of the database',
+          where: 'salat.service.ts:120',
+          version: '5.238.0',
+          count: 3,
+          days: 1,
+          lastSeen: d,
+        },
+      ],
+      slow: [{ method: 'GET', route: '/api/analytics', count: 4, days: 2, lastSeen: d }],
+    },
+  ],
   [
     /\/announcements$/,
     {

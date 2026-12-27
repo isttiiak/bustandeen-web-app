@@ -170,6 +170,8 @@ app.get('/api/health', (_req: Request, res: Response) => {
 app.get('/api/health/deep', healthController.deepHandler);
 // Last daily SMTP login check (LT-2). 503 when it failed or stopped running.
 app.get('/api/health/email', healthController.emailHandler);
+// The daily job that reports every other problem (NL2). 503 when it stopped.
+app.get('/api/health/alerts', healthController.alertsHandler);
 
 // Bot-only invite-link unfurl preview — NOT under /api; only reached in
 // production when vercel.json's User-Agent-matched rewrite routes a

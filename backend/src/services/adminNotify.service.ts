@@ -44,10 +44,21 @@ export const mailAdmin = async ({
   );
 };
 
+/** Not the spare one: nobody reads its mail day to day. */
 export const servantEmails = async (): Promise<string[]> =>
-  (await AdminAccount.find({ role: 'servant', active: true }).select('email').lean()).map(
-    (a) => a.email
-  );
+  (
+    await AdminAccount.find({ role: 'servant', active: true, spare: { $ne: true } })
+      .select('email')
+      .lean()
+  ).map((a) => a.email);
+
+/** The Servants who want to hear that something is broken. */
+export const opsAlertAdmins = (): Promise<IAdminAccount[]> =>
+  AdminAccount.find({
+    active: true,
+    role: 'servant',
+    'emailChoices.opsAlerts': { $ne: false },
+  });
 
 /** For those who asked to hear of it at once. Without the donor's name. */
 export const tellAboutDonation = async (amount: number): Promise<void> => {

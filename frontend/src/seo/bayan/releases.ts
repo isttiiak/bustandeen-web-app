@@ -21,6 +21,26 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.239.0',
+    date: '2026-12-28',
+    text: {
+      en: {
+        title: 'We notice problems sooner',
+        added: [
+          'Behind the scenes, we now keep a record when something on our server fails or is slow, so we can repair it sooner. We only keep a count and the kind of problem, never who you are or what you wrote.',
+          'Before our team sends an email or publishes a notice, it more often has to enter its password again.',
+        ],
+      },
+      bn: {
+        title: 'সমস্যা এখন আরও আগে চোখে পড়ে',
+        added: [
+          'আমাদের সার্ভারে কিছু কাজ না করলে বা ধীর হয়ে গেলে এখন তার হিসাব থাকে, তাই আমরা আরও আগে ঠিক করতে পারি। আমরা শুধু সমস্যার ধরন ও সংখ্যা রাখি; আপনি কে বা কী লিখেছেন, তা কখনোই রাখি না।',
+          'ইমেইল পাঠানো বা কোনো ঘোষণা প্রকাশের আগে আমাদের টিমকে এখন আরও বেশি ক্ষেত্রে আবার পাসওয়ার্ড দিতে হয়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.237.1',
     date: '2026-12-28',
     text: {

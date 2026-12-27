@@ -15,13 +15,14 @@ import {
   useStorageUsage,
   useCspViolations,
   useClientErrors,
+  useServerErrors,
   type CspViolationReport,
-  type ClientErrorReport,
   type CronRunSummary,
   type SenderDiagnostics,
   type StorageUsage,
 } from '../hooks/useAdminOps.js';
 import { opsProblems } from '../utils/opsProblems.js';
+import { ClientErrorSection, ServerErrorSection } from '../components/admin/OpsErrors.js';
 import { QueryState } from '../components/admin/QueryState.js';
 
 function StatusPill({ ok, label }: { ok: boolean; label: string }) {
@@ -167,67 +168,6 @@ function StorageSection({ storage }: { storage: StorageUsage }) {
   );
 }
 
-/** Errors the app hit in visitors' browsers, last 7 UTC days (scrubbed). */
-function ClientErrorSection({ report }: { report: ClientErrorReport }) {
-  const { t } = useTranslation();
-  const total = report.daily.reduce((sum, d) => sum + d.count, 0);
-  return (
-    <section className="space-y-2">
-      <h2 className="font-bold text-sm uppercase tracking-widest text-white/80">
-        {t('adminOpsHealth.appErrorsTitle', 'App errors on devices (last 7 days, UTC)')}
-      </h2>
-      <div className={`${CARD} p-4 space-y-3`}>
-        <p className="text-white/70 text-xs leading-relaxed">
-          {t(
-            'adminOpsHealth.appErrorsDesc',
-            'Counted per day from {{since}} (kept 30 days): the message without addresses or long numbers, our file and line, the page type and the app version. No account, device or page address.',
-            { since: report.sinceDay }
-          )}
-        </p>
-        {total === 0 ? (
-          <p className="text-white/70 text-sm">
-            {t('adminOpsHealth.appErrorsNone', 'No app errors reported in this period.')}
-          </p>
-        ) : (
-          <>
-            <div className="flex flex-wrap gap-2">
-              {report.daily.map((d) => (
-                <span
-                  key={d.day}
-                  className="rounded-control border border-brand-border px-2 py-1 text-[11px] font-mono text-white/70"
-                >
-                  {d.day}: <span className="text-brand-gold font-bold">{d.count}</span>
-                </span>
-              ))}
-            </div>
-            <div className="space-y-2">
-              {report.top.map((r) => (
-                <div
-                  key={`${r.kind}|${r.message}|${r.where}|${r.route}|${r.version}`}
-                  className="flex items-start justify-between gap-3 border-b border-brand-border/60 pb-2 last:border-0 last:pb-0"
-                >
-                  <div className="min-w-0">
-                    <p className="text-white/80 text-xs font-bold break-words">{r.message}</p>
-                    <p className="text-white/70 text-[11px] font-mono truncate">
-                      {r.kind} · {r.where} · {r.route} · v{r.version}
-                    </p>
-                  </div>
-                  <div className="text-right shrink-0">
-                    <p className="text-brand-gold text-sm font-bold">{r.count}</p>
-                    <p className="text-white/70 text-[10px]">
-                      {t('adminOpsHealth.cspDays', '{{count}} day(s)', { count: r.days })}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </>
-        )}
-      </div>
-    </section>
-  );
-}
-
 /** CSP reports per UTC day, origins only (audit T1.3b). Enforced since
  *  v5.158.2: a legitimate source listed here is being blocked. */
 function CspSection({ report }: { report: CspViolationReport }) {
@@ -295,22 +235,12 @@ function CspSection({ report }: { report: CspViolationReport }) {
   );
 }
 
-const CRON_LABELS: Record<string, string> = {
-  rebuild: 'Monthly rebuild (1st, 06:30 BD)',
-  'email-check': 'Email login check (daily, 07:00 BD)',
-  'admin-morning': 'Emails to the admins (daily, 08:00 BD)',
-  'moon-evening': 'Moon reminder (daily, 19:00 BD)',
-  'moon-night': 'Second moon reminder (daily, 21:00 BD)',
-  'update-emails': 'Unfinished update emails (daily, 10:00 BD)',
-  'quran-texts': 'Quran Foundation texts (daily, 02:00 BD)',
-};
-
 function CronSection({ runs }: { runs: CronRunSummary[] }) {
   const { t } = useTranslation();
   return (
     <section className="space-y-2">
       <h2 className="font-bold text-sm uppercase tracking-widest text-white/80">
-        {t('adminOpsHealth.cronJobs', 'Scheduled jobs (Vercel Cron)')}
+        {t('adminOpsHealth.cronJobs', 'Scheduled jobs')}
       </h2>
       <div className={`${CARD} p-4 space-y-2`}>
         {runs.length === 0 && (
@@ -324,10 +254,11 @@ function CronSection({ runs }: { runs: CronRunSummary[] }) {
             className="flex items-center justify-between gap-3 border-b border-brand-border/60 pb-2 last:border-0 last:pb-0"
           >
             <div className="min-w-0">
-              <p className="text-white/80 text-sm font-bold">{CRON_LABELS[r.job] ?? r.job}</p>
+              <p className="text-white/80 text-sm font-bold">{r.name ?? r.job}</p>
               <p className="text-white/70 text-xs">{r.detail}</p>
               <p className="text-white/70 text-[10px] mt-0.5">
-                {t('adminOpsHealth.cronLastRun', 'Last run')}: {new Date(r.ranAt).toLocaleString()}
+                {r.ranAt &&
+                  `${t('adminOpsHealth.cronLastRun', 'Last run')}: ${new Date(r.ranAt).toLocaleString()}`}
                 {r.lastOkAt && !r.ok && (
                   <>
                     {' · '}
@@ -338,8 +269,8 @@ function CronSection({ runs }: { runs: CronRunSummary[] }) {
               </p>
             </div>
             <StatusPill
-              ok={r.ok}
-              label={r.ok ? t('adminOpsHealth.ok', 'ok') : t('adminOpsHealth.failed', 'failed')}
+              ok={r.ok && !r.late}
+              label={!r.ranAt ? 'never run' : !r.ok ? 'failed' : r.late ? 'late' : 'ok'}
             />
           </div>
         ))}
@@ -417,12 +348,14 @@ export default function AdminOpsHealth() {
   const storageQuery = useStorageUsage();
   const cspQuery = useCspViolations();
   const errorsQuery = useClientErrors();
+  const serverQuery = useServerErrors();
   const health = healthQuery.data;
   const hits = hitsQuery.data;
   const storage = storageQuery.data;
   const csp = cspQuery.data;
   const appErrors = errorsQuery.data;
-  const checks = [healthQuery, hitsQuery, storageQuery, cspQuery, errorsQuery];
+  const serverErrors = serverQuery.data;
+  const checks = [healthQuery, hitsQuery, storageQuery, cspQuery, errorsQuery, serverQuery];
 
   // Defensive against a stale cached frontend bundle briefly calling into an
   // API response shape it wasn't built against (this page's response shape
@@ -447,7 +380,10 @@ export default function AdminOpsHealth() {
           subtitle={t('adminOpsHealth.subtitle', 'Email, database and sign-in status.')}
         />
 
-        <Overall checks={checks} problems={opsProblems({ health, storage, errors: appErrors })} />
+        <Overall
+          checks={checks}
+          problems={opsProblems({ health, storage, errors: appErrors, serverErrors })}
+        />
 
         <QueryState query={healthQuery} what="the system status and email senders" />
 
@@ -521,6 +457,9 @@ export default function AdminOpsHealth() {
 
         <QueryState query={storageQuery} what="the database storage" />
         {storage?.collections && <StorageSection storage={storage} />}
+
+        <QueryState query={serverQuery} what="the server errors" />
+        {serverErrors?.top && <ServerErrorSection report={serverErrors} />}
 
         <QueryState query={errorsQuery} what="the app errors" />
         {appErrors?.daily && <ClientErrorSection report={appErrors} />}

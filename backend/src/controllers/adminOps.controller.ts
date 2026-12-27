@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import * as adminOpsService from '../services/adminOps.service.js';
 import * as cspReportService from '../services/cspReport.service.js';
+import { getServerErrorReport } from '../services/serverError.service.js';
 import * as clientErrorService from '../services/clientError.service.js';
 
 export const healthHandler = async (
@@ -63,6 +64,19 @@ export const clientErrorsHandler = async (
 ): Promise<void> => {
   try {
     res.json({ ok: true, ...(await clientErrorService.getClientErrorReport()) });
+  } catch (err) {
+    next(err);
+  }
+};
+
+/** Failed and slow answers of the server, last 7 UTC days (scrubbed counts). */
+export const serverErrorsHandler = async (
+  _req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    res.json({ ok: true, ...(await getServerErrorReport()) });
   } catch (err) {
     next(err);
   }

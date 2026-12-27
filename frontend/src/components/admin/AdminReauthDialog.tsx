@@ -65,7 +65,7 @@ export default function AdminReauthDialog() {
             ? 'Enter your admin password to stay signed in for another 12 hours.'
             : t(
                 'adminReauth.body',
-                'This action is protected, so enter your admin password again. It is asked again after 5 minutes.'
+                'This action is protected, so enter your admin password again. You will not be asked again for a few minutes.'
               )}
         </p>
         <PasswordField

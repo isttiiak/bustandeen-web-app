@@ -20,6 +20,33 @@ interface SignIn {
   codeNeeded: boolean;
 }
 
+/** One use of the spare Servant is one session, however often it is asked for
+ *  its password. */
+const SESSION_MS = 12 * 60 * 60 * 1000;
+
+/** NL7: everyone hears when the sealed account is opened, itself included, so
+ *  it can never be used quietly. */
+const tellSpareUsed = async (
+  account: IAdminAccount,
+  { browser, system }: { browser: string; system: string }
+): Promise<void> => {
+  const admins = await AdminAccount.find({ active: true }).select('email').lean();
+  await Promise.all(
+    admins.map(({ email }) =>
+      mailAdmin({
+        to: email,
+        subject: 'The spare Servant account was just used',
+        lines: [
+          `Someone signed in to the admin panel as ${account.email}, with ${browser} on ${system}.`,
+          'This account is kept sealed for the day the Servant cannot sign in.',
+          'If nobody told you about this, call Istiak now. The Servant can deactivate the account under Manage Ansars.',
+        ],
+        page: '/admin/accounts',
+      })
+    )
+  );
+};
+
 /** N7: a browser and system this account has not signed in with for as long
  *  as sign-ins are kept. The admin and every Servant hear of it. */
 const tellNewDevice = async (
@@ -94,7 +121,12 @@ export const recordSignIn = async (account: IAdminAccount, signIn: SignIn): Prom
       createdAt: at,
       expiresAt: new Date(at.getTime() + SIGN_IN_KEPT_MS),
     });
-    if (!known) await tellNewDevice(account, device, signIn.codeNeeded);
+    if (account.spare) {
+      const inUse = account.recentSignIns?.some(
+        (d) => Math.abs(at.getTime() - d.getTime()) < SESSION_MS
+      );
+      if (!inUse) await tellSpareUsed(account, device);
+    } else if (!known) await tellNewDevice(account, device, signIn.codeNeeded);
   } catch (err) {
     console.error('Failed to record an admin sign-in:', err);
   }

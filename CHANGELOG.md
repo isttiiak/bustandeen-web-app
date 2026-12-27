@@ -2,6 +2,26 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.239.0 - The admin panel sees what stopped - 2026-12-28
+
+Wave 1 of the admin plan: notice what breaks, and always have a way back in.
+
+### Added
+
+- **Server errors** (`ServerErrorDaily`, 30 days): every answer of 500 and up is counted per day, route pattern, scrubbed message, place in our code and version, and so is every answer over 3 seconds. No uid, address, query or body. Ops health shows them; the morning email tells when yesterday had many; ten within ten minutes send an email at once, at most one an hour (not from previews).
+- **`/api/health/alerts`**: 503 when the morning email job failed or stopped, for an outside monitor. That job reports all the others, so nothing inside could report it.
+- **Backups report to the panel** (`ops/backup/report.sh`, `POST /api/cron/backup-report`, own key `BACKUP_REPORT_KEY`). The panel and the morning email say when the last good one is older than two days, or when there is none.
+- **A spare Servant** (`npm run admin:spare-servant`, `ops/recovery/README.md`): made only from the command line, its password shown once, no daily emails, and every admin hears when it is used. The guide lists every way back into the panel.
+
+### Changed
+
+- **"Everything works" counts jobs that are late or never ran**, not only those that failed (`JOBS` in `cron.service.ts`; a test compares it with `vercel.json`).
+- **The backup workflow runs daily** instead of weekly and keeps 30 files in the tree. It takes effect once the workflow in the private repo is replaced.
+- **A password from the last 30 minutes** for what cannot be called back: Compose, a user's custom, welcome and reminder emails, the welcome backfill, donor emails, publishing or editing a banner, entering or withdrawing a moon record, publishing a quarter. Deleting still asks after 5 minutes.
+- **Compose sends at most 30 emails an hour** per admin.
+
+After the deploy: `sync-indexes` for the two indexes of `ServerErrorDaily`.
+
 ## v5.237.1 - Suhoor at the Myanmar border, and setup follows the place - 2026-12-28
 
 ### Fixed

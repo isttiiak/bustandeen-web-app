@@ -1,5 +1,10 @@
 import { Router } from 'express';
-import { requireAdminAuth, requireAdminRecentAuth, requireServant } from '../middleware/auth.js';
+import {
+  requireAdminAuth,
+  requireAdminPublishAuth,
+  requireAdminRecentAuth,
+  requireServant,
+} from '../middleware/auth.js';
 import * as adminUsersController from '../controllers/adminUsers.controller.js';
 import { validate } from '../middleware/validate.js';
 import {
@@ -20,6 +25,7 @@ router.get('/countries', adminUsersController.countriesHandler);
 router.get('/welcome-backfill', adminUsersController.welcomeBackfillStatusHandler);
 router.post(
   '/welcome-backfill',
+  requireAdminPublishAuth,
   validate(welcomeBackfillSchema),
   adminUsersController.welcomeBackfillSendHandler
 );
@@ -28,17 +34,20 @@ router.get('/:uid/timeline', validate(adminUserParamSchema), adminUsersControlle
 router.get('/:uid/welcome-draft', adminUsersController.welcomeDraftHandler);
 router.post(
   '/:uid/welcome-send',
+  requireAdminPublishAuth,
   validate(adminUserEmailSchema),
   adminUsersController.welcomeSendHandler
 );
 router.get('/:uid/reengagement-draft', adminUsersController.reengagementDraftHandler);
 router.post(
   '/:uid/reengagement-send',
+  requireAdminPublishAuth,
   validate(adminUserEmailSchema),
   adminUsersController.reengagementSendHandler
 );
 router.post(
   '/:uid/custom-email',
+  requireAdminPublishAuth,
   validate(adminUserEmailSchema),
   adminUsersController.customEmailSendHandler
 );
