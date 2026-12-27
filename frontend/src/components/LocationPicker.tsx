@@ -13,7 +13,7 @@ import {
   type StoredLocation,
 } from '../utils/geocode.js';
 import { placeLabel } from '../utils/placeLabel.js';
-import type { PlaceMatch, PlaceResult } from '../utils/placeSearch.js';
+import type { PlaceMatch } from '../utils/placeSearch.js';
 
 /**
  * GPS + city-search location picker for prayer-time calculations. Shared
@@ -89,11 +89,11 @@ export default function LocationPicker({
     );
   }, [onLocationChange, t]);
 
-  const pickPlace = (p: PlaceResult) => {
+  const pickPlace = ({ match: _match, ...place }: PlaceMatch) => {
     latest.current++;
     showSuggestions([]);
-    // Only these three are saved, always with the English name.
-    onLocationChange({ latitude: p.latitude, longitude: p.longitude, name: p.name });
+    // How it was found is not saved; the name is always the English one.
+    onLocationChange(place);
   };
 
   /** Suggestions while typing, from the list on the device in both modes. */

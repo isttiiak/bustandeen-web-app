@@ -4,7 +4,7 @@
 // reads storage or the network. The native app copies this file's rules.
 
 /** What a row knows beyond its name: Bangladesh's 64 district towns only. */
-export interface PlaceExtra {
+interface PlaceExtra {
   /** The name in Bangla. */
   bn: string;
   /** Other spellings people type (Barisal, Chittagong, Maijdee). */
@@ -21,7 +21,7 @@ export interface PlaceExtra {
 export type PlaceRow = [string, string, number, number, PlaceExtra?];
 
 /** A place found by a search: coordinates + a short display name. */
-export interface PlaceResult {
+interface PlaceResult {
   latitude: number;
   longitude: number;
   /** Always the English name; placeLabel() shows it in Bangla. */
