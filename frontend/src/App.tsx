@@ -24,6 +24,7 @@ import { idbRemove } from './utils/idbCache.js';
 import { startPrefsSync, stopPrefsSync } from './utils/prefsSync.js';
 import { useUiStore } from './store/useUiStore.js';
 import Navbar from './components/Navbar.js';
+import { RouteTitle } from './components/RouteTitle.js';
 import Footer from './components/Footer.js';
 import UnsavedWarning from './components/UnsavedWarning.js';
 import GenderGate from './components/GenderGate.js';
@@ -536,6 +537,7 @@ export default function App() {
           {!isSeoPage && !isAdminPage && <MoonSightingSync />}
           {!isSeoPage && !isAdminPage && <AnnouncementBanner />}
           {!isSeoPage && !isAdminPage && <DemoBanner />}
+          {!isSeoPage && !isAdminPage && <RouteTitle signedIn={hasUser} />}
           {!isAuthPage && !isSeoPage && !isAdminPage && <Navbar />}
           {!isAuthPage && !isSeoPage && !isAdminPage && <UnsavedWarning />}
           {!isAuthPage && !isSeoPage && !isAdminPage && <GenderGate />}

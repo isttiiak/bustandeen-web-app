@@ -187,7 +187,7 @@ export default function ZikrReferencePanel({
                         href="https://sunnah.com/abudawud:1501"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-block text-brand-gold text-[11px] underline hover:text-brand-gold/80 transition-colors"
+                        className="inline-flex items-center text-brand-gold text-[11px] underline hover:text-brand-gold/80 transition-colors"
                       >
                         {t('zikr.fingertipCite', 'Sunan Abī Dāwūd 1501 · ḥasan (al-Albānī)')}
                         <ExternalMark />
@@ -199,7 +199,7 @@ export default function ZikrReferencePanel({
                         href="https://sunnah.com/abudawud:1502"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-block text-brand-gold text-[11px] underline hover:text-brand-gold/80 transition-colors"
+                        className="inline-flex items-center text-brand-gold text-[11px] underline hover:text-brand-gold/80 transition-colors"
                       >
                         {t('zikr.fingertipHandCite', 'Sunan Abī Dāwūd 1502 · ṣaḥīḥ (al-Albānī)')}
                         <ExternalMark />

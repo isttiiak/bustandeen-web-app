@@ -55,7 +55,7 @@ const SECTIONS: Record<string, { files: string[]; keys: string[] }> = {
   common: { files: ['App.tsx', 'lib/api.ts'], keys: ['accountDisabled', 'tooManyRequests'] },
   'salat.toast': { files: ['hooks/useSalatLog.ts'], keys: ['offline', 'synced'] },
   'quranSettings.toast': {
-    files: ['components/QuranSettings.tsx'],
+    files: ['components/QuranSettings.tsx', 'components/quran/DailyGoalSettings.tsx'],
     keys: ['goalUnchanged', 'goalSet', 'goalSetPlural', 'goalRemoved', 'goalSaveFail'],
   },
   'settings.toast': {

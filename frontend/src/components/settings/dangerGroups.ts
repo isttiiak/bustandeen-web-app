@@ -33,7 +33,7 @@ export const DANGER_GROUPS: DangerGroup[] = [
       {
         id: 'zikr-all',
         label: 'All zikr data',
-        detail: 'Counts, daily history, goal & streak',
+        detail: 'Counts, daily history, goal and streak',
         method: 'delete',
         endpoint: '/api/zikr/all',
       },
@@ -63,14 +63,14 @@ export const DANGER_GROUPS: DangerGroup[] = [
       {
         id: 'fasting-all',
         label: 'All fasting data',
-        detail: 'Every fast, qaḍā/kaffārah progress & vows',
+        detail: 'Every fast, qaḍā and kaffārah progress, and vows',
         method: 'delete',
         endpoint: '/api/fasting/all',
       },
       {
         id: 'fasting-qada',
         label: 'Qaḍā only',
-        detail: 'Make-up fast logs + the owed counter',
+        detail: 'Make-up fasts and the count still owed',
         method: 'delete',
         endpoint: '/api/fasting/category/qada',
         sub: true,
@@ -78,7 +78,7 @@ export const DANGER_GROUPS: DangerGroup[] = [
       {
         id: 'fasting-kaffarah',
         label: 'Kaffārah only',
-        detail: 'Expiation logs + its settings',
+        detail: 'Kaffārah fasts and their settings',
         method: 'delete',
         endpoint: '/api/fasting/category/kaffarah',
         sub: true,
@@ -86,7 +86,7 @@ export const DANGER_GROUPS: DangerGroup[] = [
       {
         id: 'fasting-voluntary',
         label: 'Voluntary only',
-        detail: 'Mon/Thu, white days, Arafah… logs',
+        detail: 'Mondays and Thursdays, white days, Arafah and others',
         method: 'delete',
         endpoint: '/api/fasting/category/voluntary',
         sub: true,
@@ -94,7 +94,7 @@ export const DANGER_GROUPS: DangerGroup[] = [
       {
         id: 'fasting-ramadan',
         label: 'Ramadan only',
-        detail: 'Ramadan tracker logs (incl. tarawih)',
+        detail: 'The Ramadan tracker, tarawih included',
         method: 'delete',
         endpoint: '/api/fasting/category/ramadan',
         sub: true,
@@ -102,7 +102,7 @@ export const DANGER_GROUPS: DangerGroup[] = [
       {
         id: 'fasting-vows',
         label: 'Vows (nadhr) only',
-        detail: 'Vow fasts + the vow list itself',
+        detail: 'Vow fasts and the list of vows',
         method: 'delete',
         endpoint: '/api/fasting/category/nadhr',
         sub: true,
@@ -118,14 +118,14 @@ export const DANGER_GROUPS: DangerGroup[] = [
       {
         id: 'quran-all',
         label: 'All Quran data',
-        detail: 'Reading logs, streak, bookmarks, notes on āyāt & khatm',
+        detail: 'Reading logs, streak, bookmarks, notes on āyāt and khatms',
         method: 'delete',
         endpoint: '/api/quran/all',
       },
       {
         id: 'quran-khatam',
         label: 'Reset khatam journey',
-        detail: 'Bookmark → 1:1, journey un-starts; completed count stays',
+        detail: 'Your place goes back to 1:1. Completed khatms stay counted.',
         method: 'post',
         endpoint: '/api/quran/khatam/reset',
         sub: true,
@@ -133,7 +133,7 @@ export const DANGER_GROUPS: DangerGroup[] = [
       {
         id: 'quran-goal',
         label: 'Remove reading goal',
-        detail: 'Back to no daily target; history stays',
+        detail: 'No daily goal. Your history stays.',
         method: 'patch',
         endpoint: '/api/quran/profile',
         body: { dailyGoalAyat: 0 },
@@ -150,14 +150,14 @@ export const DANGER_GROUPS: DangerGroup[] = [
       {
         id: 'hifz-all',
         label: 'All Hifz data',
-        detail: 'Memorised āyāt, revision schedule & daily targets',
+        detail: 'Memorised āyāt, revision schedule and daily targets',
         method: 'delete',
         endpoint: '/api/hifz/all',
       },
       {
         id: 'hifz-cursor',
-        label: 'Restart "add next āyah" cursor',
-        detail: 'Back to 1:1; already-memorised āyāt keep their progress',
+        label: 'Start new āyāt from 1:1 again',
+        detail: 'Āyāt you have memorised keep their progress.',
         method: 'post',
         endpoint: '/api/hifz/cursor/reset',
         sub: true,
@@ -188,7 +188,7 @@ export const DANGER_GROUPS: DangerGroup[] = [
       {
         id: 'cycle-all',
         label: 'All cycle data',
-        detail: 'History, wellness notes & settings, visible only to you',
+        detail: 'History, wellness notes and settings, visible only to you',
         method: 'delete',
         endpoint: '/api/cycle/all',
       },

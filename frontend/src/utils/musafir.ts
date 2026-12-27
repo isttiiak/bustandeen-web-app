@@ -469,14 +469,14 @@ export const SCHOOLS: SchoolMeta[] = [
     label: 'Shāfiʿī · Mālikī · Ḥanbalī',
     labelBn: 'শাফিঈ · মালিকী · হাম্বলী',
     who: 'The majority of scholars',
-    whoBn: 'অধিকাংশ আলিম',
+    whoBn: 'অধিকাংশ আলেম',
     residentAfterDays: 4,
     distance: 'About 80–89 km (4 burud, 48 Hāshimī miles)',
     distanceBn: 'প্রায় ৮০–৮৯ কিমি (৪ বারীদ, ৪৮ হাশিমী মাইল)',
     stay: 'Intend to stay 4 days or more (not counting the days of arriving and leaving) and you pray in full from arrival.',
     stayBn: 'গন্তব্যে ৪ দিন বা বেশি থাকার নিয়ত করলে (আসা-যাওয়ার দিন বাদে) পৌঁছানো থেকেই পূর্ণ নামায।',
     jam: 'Allowed: Ẓuhr with ʿAṣr and Maghrib with ʿIshāʾ, in either prayer’s time.',
-    jamBn: 'জায়েয: যোহর-আসর ও মাগরিব-ইশা, যেকোনো একটির ওয়াক্তে।',
+    jamBn: 'জায়েয: যুহর-আসর ও মাগরিব-এশা, যেকোনো একটির ওয়াক্তে।',
   },
   {
     id: 'hanafi',
@@ -490,7 +490,7 @@ export const SCHOOLS: SchoolMeta[] = [
     stay: 'Intend to stay 15 days or more at one place and you pray in full. Less than that, keep shortening.',
     stayBn: 'এক জায়গায় ১৫ দিন বা বেশি থাকার নিয়ত করলে পূর্ণ নামায। এর কম হলে কসর চলবে।',
     jam: 'Each prayer in its own time. Only a “formal” joining is allowed: Ẓuhr at the very end of its time, ʿAṣr at the very start of its own.',
-    jamBn: 'প্রত্যেক নামায নিজ ওয়াক্তে। শুধু “বাহ্যিক জমা”: যোহর তার শেষ ওয়াক্তে, আসর তার প্রথম ওয়াক্তে।',
+    jamBn: 'প্রত্যেক নামায নিজ ওয়াক্তে। শুধু “বাহ্যিক জমা”: যুহর তার শেষ ওয়াক্তে, আসর তার প্রথম ওয়াক্তে।',
   },
 ];
 
@@ -514,7 +514,7 @@ export interface MusafirRef {
 
 export const REF_SADAQAH: MusafirRef = {
   text: 'It is a charity which Allah has given you, so accept His charity.',
-  textBn: 'এটি আল্লাহর দেওয়া একটি সাদাকা, তোমরা তাঁর সাদাকা গ্রহণ করো।',
+  textBn: 'এটি আল্লাহর দেওয়া একটি সদকা, তোমরা তাঁর সদকা গ্রহণ করো।',
   source: 'Ṣaḥīḥ Muslim 686a',
   url: 'https://sunnah.com/muslim:686a',
   grade: 'Ṣaḥīḥ',
@@ -531,7 +531,7 @@ export const REF_REWARD_FLOWS: MusafirRef = {
 
 export const REF_DUA_ANSWERED: MusafirRef = {
   text: 'Three supplications are answered, there is no doubt about them: the supplication of the oppressed, the supplication of the traveller, and the supplication of a father for his child.',
-  textBn: 'তিনটি দু‘আ নিঃসন্দেহে কবুল হয়: মাযলুমের দু‘আ, মুসাফিরের দু‘আ এবং সন্তানের জন্য পিতার দু‘আ।',
+  textBn: 'তিনটি দোয়া নিঃসন্দেহে কবুল হয়: মাযলুমের দোয়া, মুসাফিরের দোয়া এবং সন্তানের জন্য পিতার দোয়া।',
   source: 'Jāmiʿ al-Tirmidhī 1905',
   url: 'https://sunnah.com/tirmidhi:1905',
   grade: 'Ḥasan (al-Albānī)',
@@ -548,7 +548,7 @@ export const REF_HASTEN_HOME: MusafirRef = {
 
 export const REF_RETURN_MASJID: MusafirRef = {
   text: 'Whenever the Prophet ﷺ returned from a journey, he would first go to the mosque and pray two rak’ahs in it before sitting down.',
-  textBn: 'নবী ﷺ সফর থেকে ফিরে প্রথমে মসজিদে যেতেন এবং বসার আগে দুই রাকআত নামায পড়তেন।',
+  textBn: 'নবী ﷺ সফর থেকে ফিরে প্রথমে মসজিদে যেতেন এবং বসার আগে দুই রাকাত নামায পড়তেন।',
   source: 'Ṣaḥīḥ al-Bukhārī 3088',
   url: 'https://sunnah.com/bukhari:3088',
   grade: 'Ṣaḥīḥ',
@@ -577,7 +577,7 @@ export const REF_KAZA_MUSLIM: MusafirRef = {
 export const REF_KAZA_AS_EVERY_DAY: MusafirRef = {
   text: 'On a journey the caravan slept through Fajr. When they woke, Bilāl called the adhān; the Prophet ﷺ prayed two rak’ahs, then prayed Fajr, doing just as he did every day.',
   textBn:
-    'এক সফরে কাফেলা ফজরে ঘুমিয়ে ছিল। জেগে উঠলে বিলাল আযান দিলেন; নবী ﷺ দুই রাকআত পড়লেন, তারপর ফজর পড়লেন, ঠিক প্রতিদিনের মতো।',
+    'এক সফরে কাফেলা ফজরে ঘুমিয়ে ছিল। জেগে উঠলে বিলাল আযান দিলেন; নবী ﷺ দুই রাকাত পড়লেন, তারপর ফজর পড়লেন, ঠিক প্রতিদিনের মতো।',
   source: 'Ṣaḥīḥ Muslim 681',
   url: 'https://sunnah.com/muslim:681',
   grade: 'Ṣaḥīḥ',
@@ -611,17 +611,17 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
     id: 'qasr',
     emoji: '✂️',
     title: 'Qaṣr: shorten the four-rak’ah prayers',
-    titleBn: 'কসর: চার রাকআতের নামায দুই রাকআত',
+    titleBn: 'কসর: চার রাকাতের নামায দুই রাকাত',
     summary: 'Ẓuhr, ʿAṣr and ʿIshāʾ become 2 rak’ahs. Fajr stays 2, Maghrib stays 3.',
-    summaryBn: 'যোহর, আসর ও ইশা দুই রাকআত। ফজর দুই আর মাগরিব তিন রাকআতই থাকে।',
+    summaryBn: 'যুহর, আসর ও এশা দুই রাকাত। ফজর দুই আর মাগরিব তিন রাকাতই থাকে।',
     points: [
       {
         en: 'Allah Himself allowed it in the Quran, and the Prophet ﷺ, Abū Bakr, ʿUmar and ʿUthmān never prayed more than two on a journey.',
-        bn: 'আল্লাহ কুরআনে এর অনুমতি দিয়েছেন, আর নবী ﷺ, আবু বকর, উমর ও উসমান (রা.) সফরে কখনো দুই রাকআতের বেশি পড়েননি।',
+        bn: 'আল্লাহ কুরআনে এর অনুমতি দিয়েছেন, আর নবী ﷺ, আবু বকর, উমর ও উসমান (রা.) সফরে কখনো দুই রাকাতের বেশি পড়েননি।',
       },
       {
         en: 'The Ḥanafī school holds qaṣr is wājib (praying four knowingly is a fault); the other schools call it a strongly recommended sunnah. Either way: pray two.',
-        bn: 'হানাফী মাযহাবে কসর ওয়াজিব (জেনেশুনে চার পড়া ত্রুটি); অন্য মাযহাবে তা সুন্নাতে মুআক্কাদা। যেভাবেই হোক: দুই রাকআত পড়ুন।',
+        bn: 'হানাফী মাযহাবে কসর ওয়াজিব (জেনেশুনে চার পড়া ত্রুটি); অন্য মাযহাবে তা সুন্নাতে মুআক্কাদা। যেভাবেই হোক: দুই রাকাত পড়ুন।',
       },
     ],
     refs: [
@@ -635,7 +635,7 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
       {
         text: 'Prayer was first made two rak’ahs. The travel prayer was kept that way, and the prayer at home was increased.',
         textBn:
-          'নামায প্রথমে দুই রাকআত করে ফরয হয়েছিল। সফরের নামায সেভাবেই রাখা হয়েছে, আর মুকীমের নামায বাড়ানো হয়েছে।',
+          'নামায প্রথমে দুই রাকাত করে ফরয হয়েছিল। সফরের নামায সেভাবেই রাখা হয়েছে, আর মুকীমের নামায বাড়ানো হয়েছে।',
         source: 'Ṣaḥīḥ al-Bukhārī 350',
         url: 'https://sunnah.com/bukhari:350',
         grade: 'Ṣaḥīḥ',
@@ -644,7 +644,7 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
       {
         text: 'Ibn ʿUmar: I accompanied the Messenger of Allah ﷺ on journeys and he did not add to two rak’ahs until Allah took him; then Abū Bakr, then ʿUmar, likewise.',
         textBn:
-          'ইবনে উমর (রা.): আমি সফরে রাসূলুল্লাহ ﷺ-এর সাথে ছিলাম, তিনি ইন্তেকাল পর্যন্ত দুই রাকআতের বেশি পড়েননি; আবু বকর ও উমরও একই রকম।',
+          'ইবনে উমর (রা.): আমি সফরে রাসূলুল্লাহ ﷺ-এর সাথে ছিলাম, তিনি ইন্তেকাল পর্যন্ত দুই রাকাতের বেশি পড়েননি; আবু বকর ও উমরও একই রকম।',
         source: 'Ṣaḥīḥ Muslim 689a',
         url: 'https://sunnah.com/muslim:689a',
         grade: 'Ṣaḥīḥ',
@@ -661,7 +661,7 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
     points: [
       {
         en: 'Not at home while packing: the Prophet ﷺ prayed Ẓuhr as four in Madinah and ʿAṣr as two at Dhul-Ḥulayfah, once he had left the city.',
-        bn: 'ঘরে গোছগাছের সময় নয়: নবী ﷺ মদীনায় যোহর চার রাকআত আর শহর ছেড়ে যুল-হুলাইফায় আসর দুই রাকআত পড়েছেন।',
+        bn: 'ঘরে গোছগাছের সময় নয়: নবী ﷺ মদীনায় যুহর চার রাকাত আর শহর ছেড়ে যুল-হুলাইফায় আসর দুই রাকাত পড়েছেন।',
       },
       {
         en: 'The journey has to be long enough: roughly 77–89 km one way depending on the madhab (see the table below). A trip across town is not safar.',
@@ -672,7 +672,7 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
       {
         text: 'Anas: I prayed Ẓuhr with the Prophet ﷺ in Madinah as four, and ʿAṣr at Dhul-Ḥulayfah as two.',
         textBn:
-          'আনাস (রা.): আমি মদীনায় নবী ﷺ-এর সাথে যোহর চার রাকআত এবং যুল-হুলাইফায় আসর দুই রাকআত পড়েছি।',
+          'আনাস (রা.): আমি মদীনায় নবী ﷺ-এর সাথে যুহর চার রাকাত এবং যুল-হুলাইফায় আসর দুই রাকাত পড়েছি।',
         source: 'Ṣaḥīḥ al-Bukhārī 1089',
         url: 'https://sunnah.com/bukhari:1089',
         grade: 'Ṣaḥīḥ',
@@ -694,7 +694,7 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
       },
       {
         en: 'Set your planned stay on the journey card and Bustandeen will tell you, by your madhab, whether to pray in full once you arrive.',
-        bn: 'সফর কার্ডে থাকার পরিকল্পনা দিলে বুস্তানদীন আপনার মাযহাব অনুযায়ী জানিয়ে দেবে পৌঁছানোর পর পূর্ণ নামায পড়বেন কিনা।',
+        bn: 'সফর কার্ডে থাকার পরিকল্পনা দিলে Bustandeen আপনার মাযহাব অনুযায়ী জানিয়ে দেবে পৌঁছানোর পর পূর্ণ নামায পড়বেন কিনা।',
       },
     ],
     refs: [
@@ -708,7 +708,7 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
       {
         text: 'Anas: We travelled with the Prophet ﷺ from Madinah to Makkah and prayed two rak’ahs until we returned. We stayed in Makkah ten days.',
         textBn:
-          'আনাস (রা.): আমরা নবী ﷺ-এর সাথে মদীনা থেকে মক্কা গিয়েছি এবং ফেরা পর্যন্ত দুই রাকআত পড়েছি। মক্কায় দশ দিন ছিলাম।',
+          'আনাস (রা.): আমরা নবী ﷺ-এর সাথে মদীনা থেকে মক্কা গিয়েছি এবং ফেরা পর্যন্ত দুই রাকাত পড়েছি। মক্কায় দশ দিন ছিলাম।',
         source: 'Ṣaḥīḥ al-Bukhārī 1081',
         url: 'https://sunnah.com/bukhari:1081',
         grade: 'Ṣaḥīḥ',
@@ -729,7 +729,7 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
     titleBn: 'জমা: দুই নামায একসাথে',
     summary:
       'Ẓuhr with ʿAṣr, Maghrib with ʿIshāʾ, in the earlier time (taqdīm) or the later (taʾkhīr).',
-    summaryBn: 'যোহর-আসর, মাগরিব-ইশা; আগের ওয়াক্তে (তাকদীম) বা পরের ওয়াক্তে (তা’খীর)।',
+    summaryBn: 'যুহর-আসর, মাগরিব-এশা; আগের ওয়াক্তে (তাকদীম) বা পরের ওয়াক্তে (তা’খীর)।',
     points: [
       {
         en: 'Majority: allowed for a traveller, especially while on the move. Pray the first, then the second straight after; Fajr is never joined.',
@@ -741,14 +741,14 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
       },
       {
         en: 'In the salat tracker (Musafir mode, majority view): during Ẓuhr or Maghrib time a “Ẓuhr + ʿAṣr” / “Maghrib + ʿIshāʾ” button logs both together; during ʿAṣr or ʿIshāʾ time the same button appears if the earlier prayer is still unprayed.',
-        bn: 'সালাত ট্র্যাকারে (মুসাফির মোড, অধিকাংশ মত): যোহর বা মাগরিবের ওয়াক্তে “যোহর + আসর” / “মাগরিব + ইশা” বাটনে দুটো একসাথে লেখা যায়; আসর বা ইশার ওয়াক্তে আগের নামায বাকি থাকলেও একই বাটন আসে।',
+        bn: 'সালাত ট্র্যাকারে (মুসাফির মোড, অধিকাংশ মত): যুহর বা মাগরিবের ওয়াক্তে “যুহর + আসর” / “মাগরিব + এশা” বোতামে দুটো একসাথে লেখা যায়; আসর বা এশার ওয়াক্তে আগের নামায বাকি থাকলেও একই বোতাম আসে।',
       },
     ],
     refs: [
       {
         text: 'Anas: When the Prophet ﷺ set out before the sun declined, he delayed Ẓuhr to the time of ʿAṣr, then stopped and joined them.',
         textBn:
-          'আনাস (রা.): নবী ﷺ সূর্য ঢলার আগে রওনা হলে যোহরকে আসরের ওয়াক্ত পর্যন্ত বিলম্ব করতেন, তারপর নেমে দুটো একসাথে পড়তেন।',
+          'আনাস (রা.): নবী ﷺ সূর্য ঢলার আগে রওনা হলে যুহরকে আসরের ওয়াক্ত পর্যন্ত বিলম্ব করতেন, তারপর নেমে দুটো একসাথে পড়তেন।',
         source: 'Ṣaḥīḥ al-Bukhārī 1111',
         url: 'https://sunnah.com/bukhari:1111',
         grade: 'Ṣaḥīḥ',
@@ -756,7 +756,7 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
       {
         text: 'Muʿādh (Tabūk): If he set out after the sun had declined, he brought ʿAṣr forward to Ẓuhr and prayed Ẓuhr and ʿAṣr together, then travelled. If he set out after Maghrib, he brought ʿIshāʾ forward and prayed it with Maghrib.',
         textBn:
-          'মুআয (রা., তাবুক): সূর্য ঢলার পরে রওনা হলে তিনি আসরকে যোহরের সময়ে এগিয়ে এনে যোহর ও আসর একসাথে পড়তেন, তারপর রওনা হতেন। মাগরিবের পরে রওনা হলে ইশাকে এগিয়ে এনে মাগরিবের সাথে পড়তেন।',
+          'মুআয (রা., তাবুক): সূর্য ঢলার পরে রওনা হলে তিনি আসরকে যুহরের সময়ে এগিয়ে এনে যুহর ও আসর একসাথে পড়তেন, তারপর রওনা হতেন। মাগরিবের পরে রওনা হলে এশাকে এগিয়ে এনে মাগরিবের সাথে পড়তেন।',
         source: 'Jāmiʿ al-Tirmidhī 553',
         url: 'https://sunnah.com/tirmidhi:553',
         grade: 'Ṣaḥīḥ (al-Albānī); at-Tirmidhī: ḥasan gharīb',
@@ -764,7 +764,7 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
       {
         text: 'Muʿādh: On the Tabūk expedition the Prophet ﷺ joined Ẓuhr with ʿAṣr and Maghrib with ʿIshāʾ; he wanted his Ummah not to be put in hardship.',
         textBn:
-          'মুআয (রা.): তাবুক অভিযানে নবী ﷺ যোহর-আসর ও মাগরিব-ইশা একসাথে পড়েছেন; তিনি চেয়েছেন উম্মাহ যেন কষ্টে না পড়ে।',
+          'মুআয (রা.): তাবুক অভিযানে নবী ﷺ যুহর-আসর ও মাগরিব-এশা একসাথে পড়েছেন; তিনি চেয়েছেন উম্মাহ যেন কষ্টে না পড়ে।',
         source: 'Ṣaḥīḥ Muslim 706b',
         url: 'https://sunnah.com/muslim:706b',
         grade: 'Ṣaḥīḥ',
@@ -777,7 +777,7 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
     title: 'Sunnah prayers: lighten, but keep two',
     titleBn: 'সুন্নাত নামায: হালকা করুন, তবে দুটি রাখুন',
     summary: 'The rawātib may be left on a journey. Keep Fajr’s two sunnah and Witr.',
-    summaryBn: 'সফরে সুন্নাতে রাতিবা ছাড়া যায়। ফজরের দুই রাকআত সুন্নাত ও বিতর রাখুন।',
+    summaryBn: 'সফরে সুন্নাতে রাতিবা ছাড়া যায়। ফজরের দুই রাকাত সুন্নাত ও বিতর রাখুন।',
     points: [
       {
         en: 'Ibn ʿUmar did not pray the regular sunnah on journeys: “If I were to pray them, I would have completed the fard.”',
@@ -785,7 +785,7 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
       },
       {
         en: 'But the two before Fajr were never dropped, not even the morning the caravan overslept, and the Prophet ﷺ prayed Witr on his mount.',
-        bn: 'কিন্তু ফজরের আগের দুই রাকআত কখনো ছাড়েননি, এমনকি কাফেলা ঘুমিয়ে পড়ার সকালেও নয়; আর নবী ﷺ বাহনের উপর বিতর পড়েছেন।',
+        bn: 'কিন্তু ফজরের আগের দুই রাকাত কখনো ছাড়েননি, এমনকি কাফেলা ঘুমিয়ে পড়ার সকালেও নয়; আর নবী ﷺ বাহনের উপর বিতর পড়েছেন।',
       },
       {
         en: 'Voluntary prayer (Tahajjud, Ḍuḥā, any nafl) is still open, and can even be prayed seated on a bus, train or plane, facing the way you travel.',
@@ -804,7 +804,7 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
       {
         text: 'The caravan overslept on a journey; Bilāl called the adhān, the Prophet ﷺ prayed two rak’ahs, then prayed Fajr as on every day.',
         textBn:
-          'সফরে কাফেলা ঘুমিয়ে পড়েছিল; বিলাল আযান দিলেন, নবী ﷺ দুই রাকআত পড়লেন, তারপর প্রতিদিনের মতো ফজর পড়লেন।',
+          'সফরে কাফেলা ঘুমিয়ে পড়েছিল; বিলাল আযান দিলেন, নবী ﷺ দুই রাকাত পড়লেন, তারপর প্রতিদিনের মতো ফজর পড়লেন।',
         source: 'Ṣaḥīḥ Muslim 681',
         url: 'https://sunnah.com/muslim:681',
         grade: 'Ṣaḥīḥ',
@@ -857,18 +857,18 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
     titleBn: 'মুকীম ইমামের পেছনে',
     summary:
       'Follow the imam and pray all four. Shorten only when you pray alone or lead other travellers.',
-    summaryBn: 'ইমামের অনুসরণে চার রাকআতই পড়ুন। একা পড়লে বা মুসাফিরদের ইমাম হলে কসর।',
+    summaryBn: 'ইমামের অনুসরণে চার রাকাতই পড়ুন। একা পড়লে বা মুসাফিরদের ইমাম হলে কসর।',
     points: [
       {
         en: 'A traveller who leads residents prays two and the residents stand up to complete their own four.',
-        bn: 'মুসাফির ইমাম হলে দুই রাকআত পড়বেন, আর মুকীম মুক্তাদিরা উঠে নিজেদের চার রাকআত পূর্ণ করবেন।',
+        bn: 'মুসাফির ইমাম হলে দুই রাকাত পড়বেন, আর মুকীম মুক্তাদিরা উঠে নিজেদের চার রাকাত পূর্ণ করবেন।',
       },
     ],
     refs: [
       {
         text: 'Mūsā ibn Salamah asked Ibn ʿAbbās how to pray in Makkah when not praying with the imam. He said: “Two rak’ahs, the Sunnah of Abul-Qāsim ﷺ.” (In Musnad Aḥmad he adds: praying four behind the imam and two alone is that same Sunnah.)',
         textBn:
-          'মূসা ইবনে সালামাহ ইবনে আব্বাসকে জিজ্ঞেস করলেন, ইমামের সাথে না পড়লে মক্কায় কিভাবে পড়বেন। তিনি বললেন: “দুই রাকআত, আবুল কাসিম ﷺ-এর সুন্নাত।” (মুসনাদ আহমাদে: ইমামের পেছনে চার আর একা দুই, এটিই সেই সুন্নাত।)',
+          'মূসা ইবনে সালামাহ ইবনে আব্বাসকে জিজ্ঞেস করলেন, ইমামের সাথে না পড়লে মক্কায় কিভাবে পড়বেন। তিনি বললেন: “দুই রাকাত, আবুল কাসিম ﷺ-এর সুন্নাত।” (মুসনাদ আহমাদে: ইমামের পেছনে চার আর একা দুই, এটিই সেই সুন্নাত।)',
         source: 'Ṣaḥīḥ Muslim 688',
         url: 'https://sunnah.com/muslim:688',
         grade: 'Ṣaḥīḥ',
@@ -879,21 +879,21 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
     id: 'jumuah',
     emoji: '📿',
     title: 'Friday on the road',
-    titleBn: 'সফরে জুমআর দিন',
+    titleBn: 'সফরে জুমুআর দিন',
     summary:
       'Jumuʿah is not obligatory on a traveller: pray Ẓuhr (2). If you can join a Jumuʿah, it counts.',
-    summaryBn: 'মুসাফিরের উপর জুমআ ফরয নয়: যোহর (২) পড়ুন। জুমআয় শরীক হতে পারলে তা যথেষ্ট।',
+    summaryBn: 'মুসাফিরের উপর জুমুআ ফরয নয়: যুহর (২) পড়ুন। জুমুআয় শরীক হতে পারলে তা যথেষ্ট।',
     points: [
       {
         en: 'At ʿArafah, on a Friday, the Prophet ﷺ prayed Ẓuhr and then ʿAṣr, not a Jumuʿah. The tracker labels your Friday prayer “Ẓuhr” while Musafir mode is on, and you pick where you prayed it.',
-        bn: 'আরাফায়, এক শুক্রবারে, নবী ﷺ জুমআ নয়, যোহর তারপর আসর পড়েছেন। মুসাফির মোডে ট্র্যাকার শুক্রবারের নামাযকে “যোহর” দেখায় এবং কোথায় পড়েছেন তা আপনি বেছে নেন।',
+        bn: 'আরাফায়, এক শুক্রবারে, নবী ﷺ জুমুআ নয়, যুহর তারপর আসর পড়েছেন। মুসাফির মোডে ট্র্যাকার শুক্রবারের নামাযকে “যুহর” দেখায় এবং কোথায় পড়েছেন তা আপনি বেছে নেন।',
       },
     ],
     refs: [
       {
         text: 'Jābir (the Farewell Ḥajj, at ʿArafah): Bilāl called the adhān and iqāmah and he led Ẓuhr, then the iqāmah and he led ʿAṣr, praying nothing between them.',
         textBn:
-          'জাবির (বিদায় হজ্জ, আরাফায়): বিলাল আযান ও ইকামত দিলেন, তিনি যোহর পড়ালেন, তারপর ইকামত দিয়ে আসর পড়ালেন, মাঝে কিছু পড়েননি।',
+          'জাবির (বিদায় হজ্জ, আরাফায়): বিলাল আযান ও ইকামত দিলেন, তিনি যুহর পড়ালেন, তারপর ইকামত দিয়ে আসর পড়ালেন, মাঝে কিছু পড়েননি।',
         // That the day was a Friday: ʿUmar in Ṣaḥīḥ al-Bukhārī 45.
         source: 'Ṣaḥīḥ Muslim 1218a; Ṣaḥīḥ al-Bukhārī 45 (the day was a Friday)',
         url: 'https://sunnah.com/muslim:1218a',
@@ -908,23 +908,23 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
     titleBn: 'সফরে নামায ছুটে গেছে?',
     summary:
       'Make it up as a travel prayer: 2 rak’ahs while travelling. Back home, the schools differ.',
-    summaryBn: 'সফরের নামায হিসেবেই কাযা করুন: সফরে থাকলে দুই রাকআত। বাড়িতে ফিরলে মাযহাবে মতভেদ আছে।',
+    summaryBn: 'সফরের নামায হিসেবেই কাযা করুন: সফরে থাকলে দুই রাকাত। বাড়িতে ফিরলে মাযহাবে মতভেদ আছে।',
     points: [
       {
         en: 'No hadith names this exact case. Scholars reason from the rule that a missed prayer is made up when remembered, as it was owed (on a journey, Fajr missed in sleep was prayed “just as he did every day”).',
-        bn: 'এই নির্দিষ্ট অবস্থা নিয়ে সরাসরি কোনো হাদীস নেই। আলিমগণ মূলনীতি থেকে সিদ্ধান্ত নেন: ছুটে যাওয়া নামায মনে পড়লে যেভাবে ফরয ছিল সেভাবে কাযা করা হয় (সফরে ঘুমে ছুটে যাওয়া ফজর “ঠিক প্রতিদিনের মতো” পড়া হয়েছিল)।',
+        bn: 'এই নির্দিষ্ট অবস্থা নিয়ে সরাসরি কোনো হাদীস নেই। আলেমগণ মূলনীতি থেকে সিদ্ধান্ত নেন: ছুটে যাওয়া নামায মনে পড়লে যেভাবে ফরয ছিল সেভাবে কাযা করা হয় (সফরে ঘুমে ছুটে যাওয়া ফজর “ঠিক প্রতিদিনের মতো” পড়া হয়েছিল)।',
       },
       {
         en: 'Made up while still travelling: 2 rak’ahs, by agreement.',
-        bn: 'সফর চলাকালীন কাযা করলে: সর্বসম্মতভাবে দুই রাকআত।',
+        bn: 'সফর চলাকালীন কাযা করলে: সর্বসম্মতভাবে দুই রাকাত।',
       },
       {
         en: 'Made up at home: 2 rak’ahs in the Ḥanafī and Mālikī schools (and the old Shāfiʿī view), since the make-up follows what was owed; 4 in the later Shāfiʿī and the Ḥanbalī view, since shortening belongs to the journey. Pick yours in the travel-kaza card on the salat tracker.',
-        bn: 'বাড়িতে কাযা করলে: হানাফী ও মালিকী মাযহাবে (এবং শাফিঈর পুরনো মতে) দুই রাকআত, কারণ কাযা যা ফরয ছিল তা-ই অনুসরণ করে; শাফিঈর পরবর্তী মত ও হাম্বলী মাযহাবে চার রাকআত, কারণ কসর সফরের সাথে সম্পৃক্ত। সালাত ট্র্যাকারের সফরের কাযা কার্ডে আপনার মত বেছে নিন।',
+        bn: 'বাড়িতে কাযা করলে: হানাফী ও মালিকী মাযহাবে (এবং শাফিঈর পুরনো মতে) দুই রাকাত, কারণ কাযা যা ফরয ছিল তা-ই অনুসরণ করে; শাফিঈর পরবর্তী মত ও হাম্বলী মাযহাবে চার রাকাত, কারণ কসর সফরের সাথে সম্পৃক্ত। সালাত ট্র্যাকারের সফরের কাযা কার্ডে আপনার মত বেছে নিন।',
       },
       {
         en: 'A prayer missed at home and made up on a journey is prayed in full (4).',
-        bn: 'বাড়িতে ছুটে যাওয়া নামায সফরে কাযা করলে পূর্ণ (চার রাকআত) পড়তে হবে।',
+        bn: 'বাড়িতে ছুটে যাওয়া নামায সফরে কাযা করলে পূর্ণ (চার রাকাত) পড়তে হবে।',
       },
     ],
     refs: [
@@ -938,14 +938,14 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
     id: 'fasting',
     emoji: '🍽️',
     title: 'Fasting on a journey',
-    titleBn: 'সফরে রোযা',
+    titleBn: 'সফরে রোজা',
     summary:
       'You may fast or break it, and make up the missed days later. If it is hard, breaking it is better.',
-    summaryBn: 'রোযা রাখতে বা ভাঙতে পারেন, পরে কাযা করবেন। কষ্ট হলে না রাখাই উত্তম।',
+    summaryBn: 'রোজা রাখতে বা ভাঙতে পারেন, পরে কাযা করবেন। কষ্ট হলে না রাখাই উত্তম।',
     points: [
       {
         en: 'Log a Ramadan day you did not fast on the Fasting page and add it to your qaḍāʾ counter, so nothing is forgotten after the trip.',
-        bn: 'রমযানের যে দিন রোযা রাখেননি, রোযা পাতায় লিখে কাযা কাউন্টারে যোগ করুন, যেন সফরের পরে কিছু ভুলে না যান।',
+        bn: 'রমযানের যে দিন রোজা রাখেননি, রোজা পাতায় লিখে কাযা কাউন্টারে যোগ করুন, যেন সফরের পরে কিছু ভুলে না যান।',
       },
     ],
     refs: [
@@ -960,14 +960,14 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
       {
         text: 'Ḥamzah al-Aslamī asked about fasting while travelling. The Prophet ﷺ said: “Fast if you wish, and break your fast if you wish.”',
         textBn:
-          'হামযা আল-আসলামী সফরে রোযা সম্পর্কে জিজ্ঞেস করলে নবী ﷺ বললেন: “চাইলে রোযা রাখো, চাইলে ভাঙো।”',
+          'হামযা আল-আসলামী সফরে রোজা সম্পর্কে জিজ্ঞেস করলে নবী ﷺ বললেন: “চাইলে রোজা রাখো, চাইলে ভাঙো।”',
         source: 'Ṣaḥīḥ al-Bukhārī 1943',
         url: 'https://sunnah.com/bukhari:1943',
         grade: 'Ṣaḥīḥ',
       },
       {
         text: 'Seeing a man shaded from the heat because he was fasting, the Prophet ﷺ said: “It is not righteousness to fast on a journey.”',
-        textBn: 'রোযার কারণে গরমে কাতর এক লোককে দেখে নবী ﷺ বললেন: “সফরে রোযা রাখা নেকির কাজ নয়।”',
+        textBn: 'রোজার কারণে গরমে কাতর এক লোককে দেখে নবী ﷺ বললেন: “সফরে রোজা রাখা নেকির কাজ নয়।”',
         source: 'Ṣaḥīḥ al-Bukhārī 1946',
         url: 'https://sunnah.com/bukhari:1946',
         grade: 'Ṣaḥīḥ',
@@ -985,7 +985,7 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
     points: [
       {
         en: 'The period starts from the first wiping after breaking the wuḍūʾ (most scholars). Ghusl still requires taking them off. Which socks qualify differs by madhab: leather khuffs by agreement; thick socks per many scholars.',
-        bn: 'উযু ভাঙার পর প্রথম মাসেহ থেকে সময় গণনা (অধিকাংশের মতে)। গোসলের জন্য খুলতে হবে। কোন মোজায় মাসেহ চলে তা মাযহাবভেদে ভিন্ন: চামড়ার মোজায় সর্বসম্মত; মোটা মোজায় অনেক আলিমের মতে।',
+        bn: 'উযু ভাঙার পর প্রথম মাসেহ থেকে সময় গণনা (অধিকাংশের মতে)। গোসলের জন্য খুলতে হবে। কোন মোজায় মাসেহ চলে তা মাযহাবভেদে ভিন্ন: চামড়ার মোজায় সর্বসম্মত; মোটা মোজায় অনেক আলেমের মতে।',
       },
     ],
     refs: [
@@ -1122,7 +1122,7 @@ export const MUSAFIR_DUAS: MusafirDua[] = [
     id: 'returning',
     emoji: '🏡',
     when: 'On the way home (the riding du‘ā, then add this)',
-    whenBn: 'ফেরার পথে (বাহনের দু‘আর পর এটি যোগ করুন)',
+    whenBn: 'ফেরার পথে (বাহনের দোয়ার পর এটি যোগ করুন)',
     arabic: 'آيِبُونَ، تَائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ',
     translit: 'Āyibūna, tāʾibūna, ʿābidūna, li-rabbinā ḥāmidūn',
     meaning: 'We return, repenting, worshipping, and praising our Lord.',

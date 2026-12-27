@@ -20,6 +20,13 @@ import { SPECIAL_DAYS } from './islamicCalendar.js';
 // Laylat al-Barā'ah 2026-11-30: one reference removed (its link does not mention Ibn Rajab), no other word.
 // Arafah 2026-12-24: "the best day of the year" had no source (Abū Dāwūd 1765 names the Day of
 // Sacrifice); replaced by Muslim 1348, now in its references.
+// 2026-12-27 (language audit): the Bangla was rewritten to read naturally and spelled one way
+// throughout; every line was compared with the one before it, and no ruling, number or citation
+// changed. Quran 5:3 (en), 9:36 and 97:3 now quote published translations (Saheeh International;
+// Rawai Al-Bayan). "Do not miss it" became the reason itself (Muslim 1162; Friday's hour).
+// 2026-12-27 (owner's answers): the ruling of the Eid prayer left the Eid al-Fiṭr texts for
+// /references (fiqh:eid-prayer-ruling); the 15 Shaʿbān fast says scholars differ; the Bangla uses
+// the owner's spellings (যুহর, রোজা, ইদ, জাকাত, তারাবি, দ্বীন, জুমুআ), 5:3 and 9:36 kept verbatim.
 type Dict = Record<string, unknown>;
 
 const strings = (v: unknown): string[] =>
@@ -49,32 +56,32 @@ const wordsFingerprint = (v: unknown) =>
 
 const FINGERPRINTS = {
   en: {
-    arafah: 'ab2cdc73',
+    arafah: 'cf424923',
     ashura: '45f26ec3',
     ayyam_al_bid: '39a8efaf',
     dhul_hijjah_first10: '09c6fe9f',
     eid_adha: '4f7e1764',
-    eid_fitr: '1a05457b',
+    eid_fitr: 'e8f39f07',
     fast_mon_thu: 'd5f918b7',
-    friday: '4a0760eb',
-    islamic_new_year: 'b32b49f8',
-    laylat_qadr: 'c1c14633',
-    shab_e_barat: '10cfe0d6',
+    friday: '06322126',
+    islamic_new_year: '8f575c4f',
+    laylat_qadr: '096aa66d',
+    shab_e_barat: '5443a371',
     typeBadge: '5bfd8f7e',
   },
   bn: {
-    arafah: 'c3a601d5',
-    ashura: 'f5a954ee',
-    ayyam_al_bid: '94c14779',
-    dhul_hijjah_first10: '238d1f0f',
-    eid_adha: '90be8d72',
-    eid_fitr: '168248af',
-    fast_mon_thu: 'b4698aeb',
-    friday: '15b7e4d5',
-    islamic_new_year: '32540f2b',
-    laylat_qadr: 'ceb80c5b',
-    shab_e_barat: '306bcf2a',
-    typeBadge: '6ccd5a4d',
+    arafah: '48122984',
+    ashura: 'c99f8ef6',
+    ayyam_al_bid: '1787f5ce',
+    dhul_hijjah_first10: '1f26c983',
+    eid_adha: '02e97173',
+    eid_fitr: '60ce3865',
+    fast_mon_thu: '91182963',
+    friday: '93c7441b',
+    islamic_new_year: 'af49aad4',
+    laylat_qadr: '1379938c',
+    shab_e_barat: '6470f6e1',
+    typeBadge: 'd30cca49',
   },
 } as const;
 

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import type { SeoLang } from '../locales/chrome.js';
 import { CHROME, RTL_LANGS, SEO_LANGS } from '../locales/chrome.js';
 import { BrandMark } from '../../components/BrandMark.js';
+import SiteFooter from '../../components/SiteFooter.js';
 import LanguageMenu from './LanguageMenu.js';
 
 // Deliberately not importing AnimatedBackground, Zustand, Firebase or
@@ -29,34 +30,27 @@ interface LayoutProps {
   children: ReactNode;
   /** Languages this page exists in (default: English and Bangla). */
   langs?: readonly SeoLang[];
-  /** 'bustan': the app's Bustan Arch tokens, dark or light (T4.4 pages);
-   * default: the original slate SEO palette, dark only. */
-  look?: 'slate' | 'bustan';
   /** The page has an A4 print sheet ("Download PDF", T4.4): global.css
    * prints it black on white and drops the site chrome. */
   printable?: boolean;
 }
 
-const LOOKS = {
-  slate: {
-    page: 'min-h-screen bg-[#080c12] text-[#f1f5f9]',
-    header: 'border-b border-[#1e2d42]',
-    logo: 'text-[#f1f5f9]',
-    muted: 'text-[#94a3b8]',
-    link: 'hover:text-[#10b981]',
-    current: 'text-[#f1f5f9]',
-    footer: 'border-t border-[#1e2d42]',
-  },
-  bustan: {
-    page: 'min-h-screen bg-brand-void text-white',
-    header: 'border-b border-brand-border',
-    logo: 'text-white font-display',
-    muted: 'text-white/70',
-    link: 'hover:text-brand-emerald',
-    current: 'text-white',
-    footer: 'border-t border-brand-border',
-  },
-} as const;
+const MUTED = 'text-white/70';
+const LINK = 'inline-flex items-center min-h-[44px] no-underline hover:text-brand-emerald';
+
+const PlainLink = ({
+  href,
+  className,
+  children,
+}: {
+  href: string;
+  className?: string;
+  children: ReactNode;
+}) => (
+  <a href={href} className={className}>
+    {children}
+  </a>
+);
 
 export default function Layout({
   lang,
@@ -64,53 +58,36 @@ export default function Layout({
   breadcrumbs,
   children,
   langs = SEO_LANGS,
-  look = 'slate',
   printable = false,
 }: LayoutProps) {
   const t = CHROME[lang];
-  const s = LOOKS[look];
   const dir = RTL_LANGS.includes(lang) ? 'rtl' : 'ltr';
 
   return (
     <div
       dir={dir}
-      className={s.page}
+      className="min-h-screen flex flex-col bg-brand-void text-white"
       // static-entry.ts applies the visitor's light/dark theme to these pages.
-      data-follow-theme={look === 'bustan' ? '' : undefined}
+      data-follow-theme=""
       data-print-page={printable ? '' : undefined}
     >
-      {look === 'slate' && (
-        <div
-          aria-hidden
-          className="pointer-events-none fixed inset-0 opacity-40 print:hidden"
-          style={{
-            background:
-              'radial-gradient(ellipse 60% 40% at 20% 10%, rgba(16,185,129,0.15), transparent), radial-gradient(ellipse 50% 40% at 80% 90%, rgba(245,158,11,0.08), transparent)',
-          }}
-        />
-      )}
-      <div className="relative">
-        <header className={`print:hidden ${s.header}`}>
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+      <div className="relative flex-1 flex flex-col">
+        <header className="print:hidden sticky top-0 z-40 border-b border-brand-border/60 bg-brand-deep/75 backdrop-blur-md backdrop-saturate-150 shadow-elev-1">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 py-1.5 flex items-center justify-between gap-3">
             <a
               href="https://bustandeen.com/"
-              className={`flex items-center gap-2 font-black text-lg no-underline ${s.logo}`}
+              className="flex items-center gap-2 font-display font-bold text-lg no-underline text-white"
             >
               <BrandMark variant="small" className="h-7 w-7" />
               {t.siteName}
             </a>
-            <LanguageMenu
-              lang={lang}
-              langs={langs}
-              hrefFor={(l) => langPath(l, barePath)}
-              look={look}
-            />
+            <LanguageMenu lang={lang} langs={langs} hrefFor={(l) => langPath(l, barePath)} />
           </div>
         </header>
 
         <nav
           aria-label="Breadcrumb"
-          className={`max-w-3xl mx-auto px-4 sm:px-6 pt-4 text-xs print:hidden ${s.muted}`}
+          className={`w-full max-w-3xl mx-auto px-4 sm:px-6 pt-3 text-xs print:hidden ${MUTED}`}
         >
           <ol className="flex flex-wrap items-center gap-1.5">
             {breadcrumbs.map((crumb, i) => (
@@ -119,65 +96,51 @@ export default function Layout({
                 {crumb.path ? (
                   // inline-flex: touch screens give links a 44px tap height
                   // (global.css); this keeps the label level with the "/".
-                  <a
-                    href={crumb.path}
-                    className={`inline-flex items-center no-underline ${s.link}`}
-                  >
+                  <a href={crumb.path} className={`${LINK} min-w-0`}>
                     {crumb.label}
                   </a>
                 ) : (
-                  <span className={s.current}>{crumb.label}</span>
+                  <span className="text-white">{crumb.label}</span>
                 )}
               </li>
             ))}
           </ol>
         </nav>
 
-        <main className="max-w-3xl mx-auto px-4 sm:px-6 py-6 pb-16 print:max-w-none print:p-0">
+        <main className="w-full max-w-3xl mx-auto px-4 sm:px-6 py-5 pb-12 print:max-w-none print:p-0">
           {children}
         </main>
 
-        <footer className={`mt-12 print:hidden ${s.footer}`}>
-          <div className={`max-w-3xl mx-auto px-4 sm:px-6 py-8 text-xs space-y-2 ${s.muted}`}>
-            <p>
-              {t.siteName} - {t.tagline}
-            </p>
-            <p className="flex flex-wrap gap-x-4 gap-y-1">
+        <SiteFooter
+          labels={t.footer}
+          lang={lang}
+          A={PlainLink}
+          extra={
+            <nav
+              aria-label={t.footer.library}
+              className="flex gap-x-4 overflow-x-auto whitespace-nowrap sm:flex-wrap sm:justify-center sm:gap-x-3 border-b border-brand-border/60 mb-1 text-white/70"
+            >
               {/* /prayer-times and /qibla are the app's live pages: no language
                   prefix. The Ramadan index has no Arabic page (2026-10-15). */}
-              <a href="/prayer-times" className={`no-underline ${s.link}`}>
-                {t.breadcrumbPrayerTimes}
-              </a>
-              <a href="/qibla" className={`no-underline ${s.link}`}>
-                {t.breadcrumbQibla}
-              </a>
-              <a
-                href={langPath(lang === 'ar' ? 'en' : lang, '/ramadan-calendar')}
-                className={`no-underline ${s.link}`}
-              >
-                {t.breadcrumbRamadan}
-              </a>
-              <a href={langPath(lang, '/duas')} className={`no-underline ${s.link}`}>
-                {t.breadcrumbDuas}
-              </a>
-              <a href={langPath(lang, '/adhkar/morning')} className={`no-underline ${s.link}`}>
-                {t.breadcrumbAdhkar}
-              </a>
-              <a
-                href={langPath(lang, '/hijri-date-converter')}
-                className={`no-underline ${s.link}`}
-              >
-                {t.breadcrumbHijri}
-              </a>
-              <a href={langPath(lang, '/asma-ul-husna')} className={`no-underline ${s.link}`}>
-                {t.breadcrumbAsmaUlHusna}
-              </a>
-              <a href={langPath(lang, '/zakat-calculator')} className={`no-underline ${s.link}`}>
-                {t.breadcrumbZakat}
-              </a>
-            </p>
-          </div>
-        </footer>
+              {(
+                [
+                  ['/prayer-times', t.breadcrumbPrayerTimes],
+                  ['/qibla', t.breadcrumbQibla],
+                  [langPath(lang === 'ar' ? 'en' : lang, '/ramadan-calendar'), t.breadcrumbRamadan],
+                  [langPath(lang, '/duas'), t.breadcrumbDuas],
+                  [langPath(lang, '/adhkar/morning'), t.breadcrumbAdhkar],
+                  [langPath(lang, '/hijri-date-converter'), t.breadcrumbHijri],
+                  [langPath(lang, '/asma-ul-husna'), t.breadcrumbAsmaUlHusna],
+                  [langPath(lang, '/zakat-calculator'), t.breadcrumbZakat],
+                ] as const
+              ).map(([href, label]) => (
+                <a key={href} href={href} className={LINK}>
+                  {label}
+                </a>
+              ))}
+            </nav>
+          }
+        />
       </div>
     </div>
   );

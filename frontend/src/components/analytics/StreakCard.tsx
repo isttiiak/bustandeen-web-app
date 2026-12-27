@@ -171,7 +171,7 @@ export default function StreakCard({
               <p className="text-xs font-bold text-brand-gold leading-tight">
                 {t(
                   'zikrAnalytics.streakCard.atRisk',
-                  '{{remaining}} more to protect your {{streak}}-day streak!',
+                  '{{remaining}} more to keep your {{streak}}-day streak',
                   {
                     remaining: formatLocaleNumber(remaining),
                     streak: formatLocaleNumber(currentStreak ?? 0),
@@ -193,12 +193,12 @@ export default function StreakCard({
           <div className="text-center py-3 mb-3 border-y border-brand-border">
             <p className="text-sm font-bold text-white/80 inline-flex items-center gap-1.5">
               <LeafIcon className="w-4 h-4 text-brand-emerald" aria-hidden="true" />
-              {t('zikrAnalytics.streakCard.newUserTitle', 'Start your first streak today')}
+              {t('zikrAnalytics.streakCard.newUserTitle', 'Begin today')}
             </p>
             <p className="text-xs text-white/70 mt-1">
               {t(
                 'zikrAnalytics.streakCard.newUserHint',
-                'Meet your daily goal once to light the fire. Every streak starts at day one.'
+                'Meet your daily goal once and it starts. Every streak begins with one day.'
               )}
             </p>
           </div>
@@ -416,7 +416,7 @@ export default function StreakCard({
                     <span>
                       {t(
                         'zikrAnalytics.streakCard.howItWorks2',
-                        'Miss 1 day? No problem! You get a 24-hour grace period'
+                        "Missed a day? That's all right. You have 24 hours to keep the streak"
                       )}
                     </span>
                   </p>

@@ -83,7 +83,7 @@ const ZIKR_DISPLAY_BN: Record<string, string> = {
   'SubhanAllah wal hamdulillah wa la ilaha illAllah wa Allahu akbar':
     'সুবহানাল্লাহি ওয়াল হামদুলিল্লাহি ওয়ালা ইলাহা ইল্লাল্লাহু ওয়াল্লাহু আকবার',
   'Ayatul Kursi': 'আয়াতুল কুরসি',
-  'Durud Ibrahim': 'দরুদে ইব্রাহীম',
+  'Durud Ibrahim': 'দরূদে ইব্রাহীম',
   // Extended coverage: every remaining unique `name` across ZIKR_LIBRARY's
   // categories (the ones above are the built-in predefined types; these are
   // the rest of the curated library).
@@ -413,7 +413,7 @@ export const ZIKR_LIBRARY: ZikrCategory[] = [
     titleBn: 'তাঁর নামসমূহে আহ্বান',
     emoji: '✨',
     blurb: 'Duʿā-dhikr built on al-Asmāʾ al-Ḥusnā (Bukhārī 2736).',
-    blurbBn: 'আল-আসমাউল হুসনার (আল্লাহর সুন্দর নামসমূহ) ভিত্তিতে গঠিত দুআ-যিকির (বুখারী ২৭৩৬)।',
+    blurbBn: 'আল-আসমাউল হুসনার (আল্লাহর সুন্দর নামসমূহ) ভিত্তিতে গঠিত দোয়া-যিকির (বুখারী ২৭৩৬)।',
     items: [
       {
         name: 'Ya Hayyu Ya Qayyum',

@@ -21,7 +21,7 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
-    version: '5.234.6',
+    version: '5.235.1',
     date: '2026-12-27',
     text: {
       en: {
@@ -38,6 +38,44 @@ export const RELEASES: Release[] = [
           'কুড়িগ্রাম, খাগড়াছড়ি ও রাঙ্গামাটির মতো সীমান্তের কাছের কিছু জায়গাকে অ্যাপ ভারতের জায়গা ধরে নিত। তাই ইফতারসহ সব সময় ৩০ মিনিট আগে দেখাত, আর সেহরি ও ইফতারের ৩ মিনিটের সতর্কতাও বাদ পড়ত। এখন এসব জায়গায় বাংলাদেশের সময় দেখায়। আপনি সীমান্তের কাছে থাকলে আপনার সময়গুলো আবার দেখে নিন।',
           'ভারতের সীমান্তঘেঁষা কিছু জায়গায়, যেমন খোয়াই ও কমলপুরে, বাংলাদেশের ঘড়িতে ৩০ মিনিট পরে সময় দেখাত। এখন সেখানে ভারতের সময় দেখায়।',
           'একেবারে সীমান্তে, প্রায় ৫০০ মিটারের মধ্যে, অ্যাপ আপনার ফোনের নিজের ঘড়ি মেনে চলে, আর সেহরি ও ইফতারের ৩ মিনিটের সতর্কতা সব সময় রাখে। এই সব হিসাব আপনার ডিভাইসেই হয়।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.235.0',
+    date: '2026-12-27',
+    text: {
+      en: {
+        title: 'Calmer words and a quieter Quran reader',
+        added: [
+          'We read every screen again, in English and Bangla. The Bangla now sounds like Bangla, and each word is spelled one way everywhere.',
+          'The Quran reader has fewer buttons. Tap the āyah number at the top to jump to another āyah. Pause, volume and speed appear only while an āyah is being recited.',
+          'Tabs and buttons you have chosen are now easy to see.',
+          'The footer is much smaller, and links to our other free apps, Pencekeep and Foldline, and to our Facebook page.',
+          'In Bangla, the time left until a prayer is now written in Bangla.',
+        ],
+        fixed: [
+          'The Witr and Eid prayer reminders no longer state one school’s ruling for everyone. What each school holds is on the "Sources & checks" page.',
+          'The browser tab now shows the name of the page you are on, and in the reader the name of the surah.',
+          'Screen readers now read the Bangla app as Bangla.',
+          'In Bangla, the list of data you can erase in Settings is now in Bangla.',
+        ],
+      },
+      bn: {
+        title: 'আরও সহজ ভাষা, আরও শান্ত কুরআন পাঠ',
+        added: [
+          'বাংলা ও ইংরেজি, দুই ভাষাতেই প্রতিটি পাতা আমরা আবার পড়ে দেখেছি। বাংলা এখন সহজ ও স্বাভাবিক, আর একই শব্দের বানান সব জায়গায় একই।',
+          'কুরআন পড়ার পাতায় বোতাম কমেছে। অন্য আয়াতে যেতে উপরের আয়াত নম্বরে চাপুন। বিরতি, ভলিউম ও গতির বোতাম আসে শুধু তিলাওয়াত চলার সময়।',
+          'কোন ট্যাব বা বোতাম বেছে নিয়েছেন, তা এখন সহজেই চোখে পড়ে।',
+          'পাতার নিচের অংশ এখন অনেক ছোট। সেখানে আমাদের অন্য দুটি ফ্রি অ্যাপ Pencekeep ও Foldline এবং ফেসবুক পেজের লিংক আছে।',
+          'নামাযের কত সময় বাকি, তা এখন বাংলায় লেখা থাকে।',
+        ],
+        fixed: [
+          'বিতর ও ইদের নামাযের কার্ডে এখন শুধু মনে করিয়ে দেওয়া হয়। কোন মাযহাবের কী মত, তা "উৎস ও যাচাই" পাতায় আছে।',
+          'ব্রাউজারের ট্যাবে এখন যে পাতায় আছেন তার নাম দেখা যায়, আর কুরআন পড়ার সময় সূরার নাম।',
+          'স্ক্রিন রিডার এখন বাংলা অ্যাপকে বাংলা হিসেবেই পড়ে।',
+          'সেটিংসে কোন কোন তথ্য মুছতে পারেন, সেই তালিকা এখন বাংলায়।',
         ],
       },
     },
@@ -392,7 +430,7 @@ export const RELEASES: Release[] = [
           'গোপনীয়তা পাতায় আমাদের ফোনের অ্যাপ নিয়ে একটি নতুন অংশ যোগ হয়েছে। অ্যাপটি এখনো তৈরি হচ্ছে। এটি আপনার অবস্থান, কম্পাস, রিমাইন্ডার ও তিলাওয়াত কীভাবে ব্যবহার করে, তা সেখানে লেখা আছে।',
         ],
         fixed: [
-          'গোপনীয়তা পাতায় লেখা ছিল, ভাষা ও গোপন মোডের মতো সেটিংস শুধু আপনার ডিভাইসেই থাকে। আসলে সাইন ইন করা থাকলে বেশির ভাগ সেটিংস আপনার অ্যাকাউন্টে রাখা হয়, যাতে আপনার অন্য ডিভাইসেও একই থাকে। পাতায় এখন তা তালিকাসহ লেখা আছে। আমরা যা সংরক্ষণ করি, তা বদলায়নি।',
+          'গোপনীয়তা পাতায় লেখা ছিল, ভাষা ও সংযত মোডের মতো সেটিংস শুধু আপনার ডিভাইসেই থাকে। আসলে সাইন ইন করা থাকলে বেশির ভাগ সেটিংস আপনার অ্যাকাউন্টে রাখা হয়, যাতে আপনার অন্য ডিভাইসেও একই থাকে। পাতায় এখন তা তালিকাসহ লেখা আছে। আমরা যা সংরক্ষণ করি, তা বদলায়নি।',
           'Google ও কুরআন ফাউন্ডেশন কখন আপনার আইপি ঠিকানা দেখতে পায়, তা-ও এখন লেখা আছে।',
         ],
       },

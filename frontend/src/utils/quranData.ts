@@ -52,12 +52,12 @@ export function ayahWithoutBasmala(a: AyahText): string {
 /** Translations the reader can show (up to two at once — Istiak's spec). */
 export const TRANSLATIONS = [
   { id: 'en.sahih', label: 'English: Ṣaḥīḥ International' },
-  { id: 'bn.bengali', label: 'Bengali: মুহিউদ্দীন খান' },
-  { id: 'bn.hoque', label: 'Bengali: জহুরুল হক' },
-  { id: 'qf.213', label: 'Bengali: আবু বকর জাকারিয়া' },
-  { id: 'qf.161', label: 'Bengali: তাইসীরুল কুরআন' },
-  { id: 'qf.162', label: 'Bengali: রাওয়াই আল-বায়ান' },
-  { id: 'qf.163', label: 'Bengali: মুজিবুর রহমান' },
+  { id: 'bn.bengali', label: 'বাংলা: মুহিউদ্দীন খান' },
+  { id: 'bn.hoque', label: 'বাংলা: জহুরুল হক' },
+  { id: 'qf.213', label: 'বাংলা: আবু বকর জাকারিয়া' },
+  { id: 'qf.161', label: 'বাংলা: তাইসীরুল কুরআন' },
+  { id: 'qf.162', label: 'বাংলা: রাওয়াই আল-বায়ান' },
+  { id: 'qf.163', label: 'বাংলা: মুজিবুর রহমান' },
 ] as const;
 
 /** Surah display name in the app's current language — the Bengali table is a

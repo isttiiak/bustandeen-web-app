@@ -71,7 +71,7 @@ test('an admin schedules a banner for one country, in two languages', async ({ p
   await page.goto('/admin/broadcast');
   await page.getByLabel('Banner title').fill('Eid hours');
   await page.getByLabel('Banner details').fill('Details');
-  await page.getByLabel('Title in Bangla').fill('ঈদের সময়');
+  await page.getByLabel('Title in Bangla').fill('ইদের সময়');
   await page.getByLabel('Link').fill('http://example.test');
   await page.getByRole('button', { name: 'Publish', exact: true }).click();
   await expect(page.getByText('Write both the Bangla title')).toBeVisible();
@@ -83,7 +83,7 @@ test('an admin schedules a banner for one country, in two languages', async ({ p
   await page.getByLabel(/^Ends/).fill('2099-01-03T10:00');
   const preview = page.getByRole('region', { name: 'Preview' });
   await preview.getByRole('button', { name: 'In Bangla' }).click();
-  await expect(preview.getByText('ঈদের সময়')).toBeVisible();
+  await expect(preview.getByText('ইদের সময়')).toBeVisible();
   await expect
     .poll(async () => (await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id))
     .toEqual([]);
@@ -94,7 +94,7 @@ test('an admin schedules a banner for one country, in two languages', async ({ p
   expect(request.postDataJSON()).toEqual({
     title: 'Eid hours',
     body: 'Details',
-    titleBn: 'ঈদের সময়',
+    titleBn: 'ইদের সময়',
     bodyBn: 'বিস্তারিত',
     link: '/calendar',
     country: 'BD',

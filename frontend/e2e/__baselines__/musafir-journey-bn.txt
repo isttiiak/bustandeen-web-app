@@ -13,8 +13,8 @@
      "সংরক্ষণ করতে সাইন আপ →"
    <nav aria-label="প্রধান" class="sticky top-0 z-40 bg-brand-deep/70 backdrop-blur-md backdrop-saturate-150 border-b border-brand-border/60 shadow-elev-1">
     <div class="flex items-center h-14 px-2 sm:px-4 gap-1 sm:gap-2">
-     <div class="flex items-center gap-0.5 flex-shrink-0 min-w-0">
-      <a class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl hover:bg-white/10 hover:shadow-hover transition-all group" data-discover="true" href="/">
+     <div class="flex items-center gap-0.5 min-w-0 flex-1">
+      <a class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl hover:bg-white/10 hover:shadow-hover transition-all group shrink-0" data-discover="true" href="/">
        <svg aria-label="Bustandeen" class="w-6 h-6 flex-shrink-0" role="img" viewBox="0 0 512 512">
         <defs>
          <lineargradient id="id2" x1="0" x2="1" y1="0" y2="1">
@@ -53,9 +53,9 @@
         <span aria-hidden="true" class="text-sm shrink-0">
          <svg aria-hidden="true" class="w-4 h-4 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path d="<587:fc8297e1>" stroke-linecap="round" stroke-linejoin="round">
-        <span class="font-semibold text-white/70 text-xs sm:text-sm truncate max-w-[70px] sm:max-w-[130px]">
+        <span class="font-semibold text-white/70 text-xs sm:text-sm truncate">
          "মুসাফির মোড"
-     <div class="flex-1 flex justify-center items-center overflow-hidden px-1">
+     <div class="hidden justify-center items-center overflow-hidden px-1">
      <div class="flex items-center gap-0.5 flex-shrink-0">
       <button aria-label="লাইট মোডে যান" class="flex items-center justify-center w-8 h-8 rounded-xl border border-brand-border/60 bg-brand-deep/60 hover:shadow-hover text-white/80 hover:text-white hover:bg-white/10 transition-all" title="লাইট মোডে যান" type="button">
        <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -119,7 +119,7 @@
          <svg aria-hidden="true" class="w-4 h-4 mt-0.5 shrink-0 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path d="<573:bd7b4ae2>" stroke-linecap="round" stroke-linejoin="round">
          <span>
-          "কসর প্রযোজ্য: যোহর, আসর ও ইশা দুই রাকআত। আপনার সালাত ট্র্যাকার এটি জানে।"
+          "কসর প্রযোজ্য: যুহর, আসর ও এশা দুই রাকাত। আপনার সালাত ট্র্যাকার এটি জানে।"
         <div class="flex flex-wrap justify-center gap-2 mt-4">
          <a class="btn-solid inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-on-color bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 transition disabled:opacity-50 disabled:cursor-not-allowed" data-discover="true" href="/salat">
           <svg aria-hidden="true" class="w-4 h-4" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
@@ -140,7 +140,7 @@
            <path d="<105:cc4257f9>">
           "সফরে আপনার নামায"
          <span class="text-brand-emerald text-[11px] font-bold">
-          "দিনে ৬ রাকআত হালকা"
+          "দিনে ৬ রাকাত হালকা"
         <div class="grid grid-cols-5 gap-1.5 sm:gap-2 mt-3">
          <div class="min-w-0 rounded-control border text-center py-2.5 sm:py-3 px-0.5 sm:px-1 border-brand-border bg-brand-surface/50">
           <svg aria-hidden="true" class="w-5 h-5 sm:w-6 sm:h-6 mx-auto text-white/70" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
@@ -157,7 +157,7 @@
            <circle cx="12" cy="12" r="4">
            <path d="<87:743e93f6>">
           <p class="text-white/80 text-[9px] min-[360px]:text-[10px] sm:text-[11px] font-bold mt-1 leading-tight tracking-tight sm:tracking-normal whitespace-nowrap">
-           "যোহর"
+           "যুহর"
           <p class="mt-1 leading-none">
            <span class="text-white/50 text-[10px] sm:text-xs line-through mr-0.5 sm:mr-1">
             "৪"
@@ -208,7 +208,7 @@
             <path d="<169:50f54e3a>" stroke-linecap="round" stroke-linejoin="round">
            "জমা করা যায়:"
           <span class="px-2 py-0.5 rounded-lg bg-brand-gold/15 text-brand-gold font-bold">
-           "যোহর"
+           "যুহর"
            "+"
            "আসর"
           <span class="px-2 py-0.5 rounded-lg bg-brand-gold/15 text-brand-gold font-bold">
@@ -222,7 +222,7 @@
            <path d="<611:a68d29de>" stroke-linecap="round" stroke-linejoin="round">
           "আপনার নেক আমল চলতেই থাকে"
          <p class="text-white/70 text-[11px] mt-0.5 mb-2">
-          "পথে নিয়মিত যিকর বা নফল করতে পারছেন না? সওয়াব তবুও লেখা হচ্ছে।"
+          "পথে নিয়মিত যিকির বা নফল করতে পারছেন না? সওয়াব তবুও লেখা হচ্ছে।"
          <div>
           <p class="text-white/80 text-xs sm:text-sm leading-relaxed">
            "“"
@@ -240,13 +240,13 @@
           <svg aria-hidden="true" class="w-5 h-5 text-brand-gold" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
            <path d="<95:b6cd9399>">
            <path d="<97:b115fe97>">
-          "আপনার দু‘আ কবুল হয়"
+          "আপনার দোয়া কবুল হয়"
          <p class="text-white/70 text-[11px] mt-0.5 mb-2">
           "সফরকে কাজে লাগান: বাবা-মা, পরিবার, উম্মাহ ও নিজের অন্তরের জন্য চান।"
          <div>
           <p class="text-white/80 text-xs sm:text-sm leading-relaxed">
            "“"
-           "তিনটি দু‘আ নিঃসন্দেহে কবুল হয়: মাযলুমের দু‘আ, মুসাফিরের দু‘আ এবং সন্তানের জন্য পিতার দু‘আ।"
+           "তিনটি দোয়া নিঃসন্দেহে কবুল হয়: মাযলুমের দোয়া, মুসাফিরের দোয়া এবং সন্তানের জন্য পিতার দোয়া।"
            "”"
           <a class="inline-flex items-center gap-1 mt-1 text-[11px] text-brand-gold underline underline-offset-2" href="https://sunnah.com/tirmidhi:1905" rel="noreferrer" target="_blank">
            <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -261,7 +261,7 @@
           <svg aria-hidden="true" class="w-5 h-5 text-brand-gold" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
            <path d="<95:b6cd9399>">
            <path d="<97:b115fe97>">
-          "সফরের দু‘আসমূহ"
+          "সফরের দোয়াসমূহ"
          <span class="text-brand-emerald text-xs font-bold tabular-nums">
           "০"
           "/"
@@ -364,7 +364,7 @@
              <path d="<233:5f4926ff>" stroke-linecap="round" stroke-linejoin="round">
             <span class="min-w-0">
              <span class="block text-sm font-bold leading-tight text-white/90">
-              "ফেরার পথে (বাহনের দু‘আর পর এটি যোগ করুন)"
+              "ফেরার পথে (বাহনের দোয়ার পর এটি যোগ করুন)"
              <span class="text-brand-gold text-[10px] font-bold uppercase tracking-wide">
               "ফেরার সময়"
             <svg aria-hidden="true" class="ml-auto w-4 h-4 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -384,9 +384,9 @@
              <path d="<573:bd7b4ae2>" stroke-linecap="round" stroke-linejoin="round">
            <span class="flex-1 min-w-0">
             <span class="block text-white font-bold text-sm leading-snug">
-             "কসর: চার রাকআতের নামায দুই রাকআত"
+             "কসর: চার রাকাতের নামায দুই রাকাত"
             <span class="block text-white/70 text-xs mt-0.5 leading-relaxed">
-             "যোহর, আসর ও ইশা দুই রাকআত। ফজর দুই আর মাগরিব তিন রাকআতই থাকে।"
+             "যুহর, আসর ও এশা দুই রাকাত। ফজর দুই আর মাগরিব তিন রাকাতই থাকে।"
            <svg aria-hidden="true" class="w-4 h-4 mt-1 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
          <div class="rounded-control border bg-brand-deep shadow-elev-1 overflow-hidden transition-colors border-brand-border">
@@ -422,7 +422,7 @@
             <span class="block text-white font-bold text-sm leading-snug">
              "জমা: দুই নামায একসাথে"
             <span class="block text-white/70 text-xs mt-0.5 leading-relaxed">
-             "যোহর-আসর, মাগরিব-ইশা; আগের ওয়াক্তে (তাকদীম) বা পরের ওয়াক্তে (তা’খীর)।"
+             "যুহর-আসর, মাগরিব-এশা; আগের ওয়াক্তে (তাকদীম) বা পরের ওয়াক্তে (তা’খীর)।"
            <svg aria-hidden="true" class="w-4 h-4 mt-1 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
          <div class="rounded-control border bg-brand-deep shadow-elev-1 overflow-hidden transition-colors border-brand-border">
@@ -434,7 +434,7 @@
             <span class="block text-white font-bold text-sm leading-snug">
              "সুন্নাত নামায: হালকা করুন, তবে দুটি রাখুন"
             <span class="block text-white/70 text-xs mt-0.5 leading-relaxed">
-             "সফরে সুন্নাতে রাতিবা ছাড়া যায়। ফজরের দুই রাকআত সুন্নাত ও বিতর রাখুন।"
+             "সফরে সুন্নাতে রাতিবা ছাড়া যায়। ফজরের দুই রাকাত সুন্নাত ও বিতর রাখুন।"
            <svg aria-hidden="true" class="w-4 h-4 mt-1 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
          <div class="rounded-control border bg-brand-deep shadow-elev-1 overflow-hidden transition-colors border-brand-border">
@@ -458,7 +458,7 @@
             <span class="block text-white font-bold text-sm leading-snug">
              "মুকীম ইমামের পেছনে"
             <span class="block text-white/70 text-xs mt-0.5 leading-relaxed">
-             "ইমামের অনুসরণে চার রাকআতই পড়ুন। একা পড়লে বা মুসাফিরদের ইমাম হলে কসর।"
+             "ইমামের অনুসরণে চার রাকাতই পড়ুন। একা পড়লে বা মুসাফিরদের ইমাম হলে কসর।"
            <svg aria-hidden="true" class="w-4 h-4 mt-1 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
          <div class="rounded-control border bg-brand-deep shadow-elev-1 overflow-hidden transition-colors border-brand-border">
@@ -468,9 +468,9 @@
              <path d="<555:678fdcb9>" stroke-linecap="round" stroke-linejoin="round">
            <span class="flex-1 min-w-0">
             <span class="block text-white font-bold text-sm leading-snug">
-             "সফরে জুমআর দিন"
+             "সফরে জুমুআর দিন"
             <span class="block text-white/70 text-xs mt-0.5 leading-relaxed">
-             "মুসাফিরের উপর জুমআ ফরয নয়: যোহর (২) পড়ুন। জুমআয় শরীক হতে পারলে তা যথেষ্ট।"
+             "মুসাফিরের উপর জুমুআ ফরয নয়: যুহর (২) পড়ুন। জুমুআয় শরীক হতে পারলে তা যথেষ্ট।"
            <svg aria-hidden="true" class="w-4 h-4 mt-1 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
          <div class="rounded-control border bg-brand-deep shadow-elev-1 overflow-hidden transition-colors border-brand-border">
@@ -482,7 +482,7 @@
             <span class="block text-white font-bold text-sm leading-snug">
              "সফরে নামায ছুটে গেছে?"
             <span class="block text-white/70 text-xs mt-0.5 leading-relaxed">
-             "সফরের নামায হিসেবেই কাযা করুন: সফরে থাকলে দুই রাকআত। বাড়িতে ফিরলে মাযহাবে মতভেদ আছে।"
+             "সফরের নামায হিসেবেই কাযা করুন: সফরে থাকলে দুই রাকাত। বাড়িতে ফিরলে মাযহাবে মতভেদ আছে।"
            <svg aria-hidden="true" class="w-4 h-4 mt-1 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
          <div class="rounded-control border bg-brand-deep shadow-elev-1 overflow-hidden transition-colors border-brand-border">
@@ -492,9 +492,9 @@
              <path d="<48:f4c03581>">
            <span class="flex-1 min-w-0">
             <span class="block text-white font-bold text-sm leading-snug">
-             "সফরে রোযা"
+             "সফরে রোজা"
             <span class="block text-white/70 text-xs mt-0.5 leading-relaxed">
-             "রোযা রাখতে বা ভাঙতে পারেন, পরে কাযা করবেন। কষ্ট হলে না রাখাই উত্তম।"
+             "রোজা রাখতে বা ভাঙতে পারেন, পরে কাযা করবেন। কষ্ট হলে না রাখাই উত্তম।"
            <svg aria-hidden="true" class="w-4 h-4 mt-1 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
          <div class="rounded-control border bg-brand-deep shadow-elev-1 overflow-hidden transition-colors border-brand-border">
@@ -535,7 +535,7 @@
           <p class="text-white/75 text-[11px] font-bold uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
            <svg aria-hidden="true" class="w-4 h-4 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<324:631e4b82>" stroke-linecap="round" stroke-linejoin="round">
-           "ন্যূনতম দূরত্ব"
+           "সবচেয়ে কম দূরত্ব"
           <div class="grid sm:grid-cols-2 gap-2">
            <div class="rounded-control border p-2.5 border-brand-emerald/60 bg-brand-emerald/10">
             <p class="text-[10px] font-bold uppercase text-brand-emerald">
@@ -573,12 +573,12 @@
             <p class="text-[10px] font-bold uppercase text-brand-emerald">
              "শাফিঈ · মালিকী · হাম্বলী"
             <p class="text-white/80 text-xs mt-0.5 leading-relaxed">
-             "জায়েয: যোহর-আসর ও মাগরিব-ইশা, যেকোনো একটির ওয়াক্তে।"
+             "জায়েয: যুহর-আসর ও মাগরিব-এশা, যেকোনো একটির ওয়াক্তে।"
            <div class="rounded-control border p-2.5 border-brand-border bg-shade/20">
             <p class="text-[10px] font-bold uppercase text-white/60">
              "হানাফী"
             <p class="text-white/80 text-xs mt-0.5 leading-relaxed">
-             "প্রত্যেক নামায নিজ ওয়াক্তে। শুধু “বাহ্যিক জমা”: যোহর তার শেষ ওয়াক্তে, আসর তার প্রথম ওয়াক্তে।"
+             "প্রত্যেক নামায নিজ ওয়াক্তে। শুধু “বাহ্যিক জমা”: যুহর তার শেষ ওয়াক্তে, আসর তার প্রথম ওয়াক্তে।"
        <section class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4 sm:p-5 space-y-3">
         <h3 class="font-display text-white font-bold text-base flex items-center gap-2">
          <svg aria-hidden="true" class="w-5 h-5 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -599,7 +599,7 @@
         <div>
          <p class="text-white/80 text-xs sm:text-sm leading-relaxed">
           "“"
-          "নবী ﷺ সফর থেকে ফিরে প্রথমে মসজিদে যেতেন এবং বসার আগে দুই রাকআত নামায পড়তেন।"
+          "নবী ﷺ সফর থেকে ফিরে প্রথমে মসজিদে যেতেন এবং বসার আগে দুই রাকাত নামায পড়তেন।"
           "”"
          <a class="inline-flex items-center gap-1 mt-1 text-[11px] text-brand-gold underline underline-offset-2" href="https://sunnah.com/bukhari:3088" rel="noreferrer" target="_blank">
           <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -609,7 +609,7 @@
           <svg aria-hidden="true" class="w-3 h-3 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
            <path d="<132:60070bd8>" stroke-linecap="round" stroke-linejoin="round">
        <p class="text-white/60 text-[11px] leading-relaxed px-1">
-        "প্রতিটি রেফারেন্স মূল উৎসের সাথে যুক্ত। কিছু খুঁটিনাটি (সঠিক দূরত্ব, মোজা, সারাক্ষণ ভ্রমণের চাকরির মতো বিশেষ ক্ষেত্র) নিয়ে আলিমদের মতভেদ আছে: সন্দেহ হলে আস্থাভাজন আলিমকে জিজ্ঞেস করুন। আপনার সফরের তথ্য অ্যাকাউন্টের সেটিংসে সংরক্ষিত ও গোপন থাকে।"
+        "প্রতিটি রেফারেন্স মূল উৎসের সাথে যুক্ত। কিছু খুঁটিনাটি (সঠিক দূরত্ব, মোজা, সারাক্ষণ ভ্রমণের চাকরির মতো বিশেষ ক্ষেত্র) নিয়ে আলেমদের মতভেদ আছে: সন্দেহ হলে আস্থাভাজন আলেমকে জিজ্ঞেস করুন। আপনার সফরের তথ্য অ্যাকাউন্টের সেটিংসে সংরক্ষিত ও গোপন থাকে।"
        <section class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4 sm:p-5">
         <div class="flex items-baseline justify-between gap-2 flex-wrap">
          <h3 class="font-display text-white font-bold text-base flex items-center gap-2">
@@ -654,56 +654,62 @@
            <button aria-label="এই সফর মুছুন" class="shrink-0 w-7 h-7 rounded-lg grid place-items-center text-white/60 hover:text-red-400 hover:bg-red-400/10" title="এই সফর মুছুন">
             <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
              <path d="<20:bdc9e2a5>" stroke-linecap="round" stroke-linejoin="round">
-   <footer class="bg-brand-deep text-white border-t border-brand-border mt-auto">
-    <div class="footer footer-center p-6 sm:p-8">
-     <div class="flex flex-col items-center gap-3">
-      <div class="flex items-center gap-2 text-sm sm:text-base">
-       <span>
-        "ভালোবাসায় তৈরি"
-       <svg aria-hidden="true" class="w-4 h-4 text-red-300" data-slot="icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path d="<384:b0396863>">
-       <span>
-        "উম্মাহর জন্য"
-      <nav aria-label="ফুটার" class="flex flex-wrap justify-center items-center gap-x-3 gap-y-1.5 text-xs">
-       <a class="inline-flex items-center text-white/60 hover:text-brand-emerald underline underline-offset-2 transition-colors" data-discover="true" href="/feedback">
-        "মতামত ও যোগাযোগ"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-brand-gold underline underline-offset-2 transition-colors" data-discover="true" href="/about">
+   <footer class="mt-auto border-t border-brand-border bg-brand-deep text-white text-xs print:hidden">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+     <div class="flex flex-col items-center sm:flex-row sm:justify-between gap-x-6">
+      <p class="flex items-center gap-2 py-1.5 font-display text-sm text-white/85 text-center sm:text-start">
+       <svg aria-hidden="true" class="w-5 h-5 shrink-0" viewBox="0 0 512 512">
+        <defs>
+         <lineargradient id="id5" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" style="stop-color: var(--logo-moon-1)">
+          <stop offset="1" style="stop-color: var(--logo-moon-2)">
+         <lineargradient id="id6" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" style="stop-color: var(--logo-star-1)">
+          <stop offset="1" style="stop-color: var(--logo-star-2)">
+        <g transform="translate(-8 -4)">
+         <path d="<32:15a35a5e>" fill="none" stroke-linecap="round" stroke-width="12" style="stroke: var(--logo-leaf)">
+         <path d="<65:992db646>" fill="url(#bmr1-moon)">
+         <path d="<57:9a50a3b4>" style="fill: var(--logo-leaf)">
+         <path d="<57:673f977d>" style="fill: var(--logo-leaf-warm)">
+         <g>
+          <g style="fill: var(--logo-petal-a)">
+           <circle cx="296.7" cy="303.9" r="14">
+           <circle cx="311.6" cy="314.8" r="14">
+           <circle cx="305.9" cy="332.3" r="14">
+           <circle cx="287.5" cy="332.3" r="14">
+           <circle cx="281.8" cy="314.8" r="14">
+          <circle cx="296.7" cy="319.6" r="9.5" style="fill: var(--logo-flower-centre)">
+         <path d="<71:93e0361f>" fill="url(#bmr1-star)">
+       "দ্বীনের বাগান, প্রতিদিন একটু একটু যত্নে।"
+      <nav aria-label="ফুটার" class="flex flex-wrap justify-center">
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/about">
         "সম্পর্কে"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" data-discover="true" href="/references">
-        "উৎস ও যাচাই"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" data-discover="true" href="/privacy">
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/references">
+        "তথ্যসূত্র"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" href="https://bayan.bustandeen.com/bn/home">
+        "সাহায্য"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/privacy">
         "গোপনীয়তা"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" data-discover="true" href="/terms">
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/terms">
         "শর্তাবলি"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" href="https://bayan.bustandeen.com/bn/home">
-        "সাহায্য ও আপডেট"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" href="https://status.bustandeen.com" rel="noopener noreferrer" target="_blank">
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/feedback">
+        "মতামত"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" href="https://status.bustandeen.com" rel="noopener noreferrer" target="_blank">
         "স্ট্যাটাস"
-      <p class="text-xs sm:text-sm text-white/70">
-       "Bustandeen"
-      <div class="flex gap-4 text-xs opacity-70">
-       <span>
-        "অবাণিজ্যিক"
-       <span>
-        "•"
-       <span>
-        "ফ্রি · বিজ্ঞাপনমুক্ত · ওপেন-সোর্স"
-       <span>
-        "•"
-       <span>
-        "আপনার ডেটা আপনার"
-      <p class="text-[10px] text-white/60 tabular-nums">
-       "v"
+     <div class="flex flex-col items-center sm:flex-row sm:justify-between gap-x-6 text-white/70">
+      <p class="flex flex-wrap items-center justify-center">
+       <span class="pe-1">
+        "আমাদের আরও কিছু"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors font-semibold" href="https://pencekeep.bustandeen.com" rel="noopener noreferrer" target="_blank">
+        "Pencekeep"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors font-semibold" href="https://foldline.bustandeen.com" rel="noopener noreferrer" target="_blank">
+        "Foldline"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors font-semibold" href="https://www.facebook.com/people/Bustandeen/61595283584027/" rel="noopener noreferrer" target="_blank">
+        "ফেসবুক"
+      <p class="tabular-nums text-center pb-1 sm:pb-0">
+       "©"
+       "২০২৬"
+       "Bustandeen ·"
+       "ফ্রি, বিজ্ঞাপন নেই, ওপেন সোর্স"
+       "· v"
        "<version>"

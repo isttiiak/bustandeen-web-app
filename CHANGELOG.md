@@ -2,7 +2,7 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
-## v5.234.6 - The right clock near the border of Bangladesh - 2026-12-27
+## v5.235.1 - The right clock near the border of Bangladesh - 2026-12-27
 
 ### Fixed
 
@@ -13,6 +13,36 @@ All notable changes to Ihsan are documented here. Format is loosely [Keep a Chan
 ### Added
 
 - `npm run data:bd-border` builds the outline from OpenStreetMap's border (through `geo-tz`). The file is under the ODbL, named in `NOTICE` and in Bayan's credits.
+
+## v5.235.0 - Calmer words, a quieter reader, and a small footer - 2026-12-27
+
+A language and usability audit of every screen, in English and Bangla (`docs/UX-LANGUAGE-AUDIT-2026-12-27.md`).
+
+### Added
+
+- **Our other sites**: Pencekeep, Foldline and the Facebook page in the footer and on About; one line to Pencekeep on both Zakat calculators. Plain links: nothing loads from them until they are opened (`components/SisterSites.tsx`, `utils/siteLinks.ts`).
+- **Every page has its own tab title** (`components/RouteTitle.tsx`). Profile, Settings, Friends, analytics and the Quran tabs kept the title of the page before them. The reader shows the surah; in discreet mode the cycle pages say "Wellness".
+
+### Changed
+
+- **Bangla**: 921 lines rewritten or respelled, 63 added. One spelling for each word everywhere (নামায, রোজা, রমযান, জাকাত, ইদ, জুমুআ, যুহর, তারাবি, দ্বীন ...; the owner's choice), and word-for-word lines rewritten in natural Bangla. Discreet mode has one name, সংযত মোড (the Privacy page said গোপন মোড). English was softened where it pushed ("light the fire", "Danger zone").
+- **Quran quotes in Bangla use published translations**: 2:148 (Abu Bakr Zakaria), 7:204, 9:36 and 97:3 (Rawai Al-Bayan). English: Saheeh International, and Abdel Haleem for 2:148.
+- **Rulings are not on the reminder cards**: Witr and the Eid prayer are only reminded of. What each school holds is on /references (`fiqh:witr-ruling`, `fiqh:eid-prayer-ruling`).
+- Ishraq says its reward is reported and the grade disputed; Awwābīn says its hadith is very weak; 15 Shaʿbān says scholars differ on the fast. Two lines for excused days no longer make a claim about Allah without a source.
+- **Footer**: one component for the app and the public pages, 209px on a phone instead of 329, with a new line in place of "Made with love for the ummah".
+- **Quran reader**: two lines at the top in all three views, the place is the jump menu, and pause, volume, speed and stop come up only while an āyah is recited. 16 controls instead of 21.
+- **What is chosen looks chosen**: solid green tabs and buttons, a ring on the chosen day.
+- Public pages (prayer times, Ramadan, duas, zakat) use the app's own colours, cards and header.
+- The navbar names About, Privacy, Terms, Feedback and Contact in Bangla too; the khatam card no longer says "begin" when part of the Quran is already read.
+- Lengths of time, hours of the day and the prayer clock are in Bangla ("১ ঘণ্টা ৫ মিনিট"). "Press Space to count" shows only where there is a keyboard.
+
+### Fixed
+
+- In Bangla, the list of data to erase in Settings and the notes under the sunnah prayers were in English (`settings.erase.*`, `salatTracker.sunnahNote.*`).
+- `<html lang>` did not follow the app's language, so screen readers read Bangla with an English voice.
+- The fasting calendar had two days with the same letter in Bangla.
+- On phones narrower than 360px the Done button covered the names Dhuhr and Maghrib.
+- An empty card in the privacy section of the landing page, and no footer on it.
 
 ## v5.234.5 - The Salat screens match the phone app - 2026-12-27
 

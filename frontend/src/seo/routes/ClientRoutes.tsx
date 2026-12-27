@@ -35,10 +35,10 @@ wireLanguageRequest();
 
 function NotFoundInline({ lang }: { lang: SeoLang }) {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#080c12] text-[#f1f5f9] p-6 text-center">
+    <div className="min-h-screen flex items-center justify-center bg-brand-void text-white p-6 text-center">
       <div>
         <p className="text-2xl font-black">404</p>
-        <a href={lang === 'en' ? '/' : `/${lang}`} className="text-[#10b981] no-underline">
+        <a href={lang === 'en' ? '/' : `/${lang}`} className="text-brand-emerald no-underline">
           {CHROME[lang].home}
         </a>
       </div>

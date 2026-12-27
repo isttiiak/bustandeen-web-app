@@ -54,28 +54,22 @@ interface Props {
   lang: MonthlyLang;
   /** The page's path without the language: the saved shift's key. */
   barePath: string;
-  look: 'world' | 'bustan';
 }
 
 /** "Did Ramadan begin on a different day where you live?" Hidden until the
  * script runs (no script, no control); never on paper. */
-export function RamadanShiftControl({ lang, barePath, look }: Props) {
+export function RamadanShiftControl({ lang, barePath }: Props) {
   const s = RAMADAN_SHIFT[lang];
   // In the app the router draws the page: wire it here. Prerendered pages
   // are wired by static-entry.ts (no effects run in renderToStaticMarkup).
   useEffect(() => wireRamadanShift(), []);
-  const bustan = look === 'bustan';
   return (
     <div
       data-ramadan-shift={barePath}
       hidden
-      className={`print:hidden mt-4 text-sm ${
-        bustan
-          ? 'rounded-card border border-brand-border bg-brand-deep px-4 py-3 text-white/80'
-          : 'rounded-xl border border-[#1e2d42] bg-[#0d1520] p-3 text-[#94a3b8]'
-      }`}
+      className="print:hidden mt-4 text-sm rounded-card border border-brand-border bg-brand-deep px-4 py-3 text-white/80"
     >
-      <p className={`font-semibold ${bustan ? 'text-white' : 'text-[#f1f5f9]'}`}>{s.question}</p>
+      <p className="font-semibold text-white">{s.question}</p>
       <p className="mt-0.5 text-xs">{s.explain}</p>
       <div role="group" aria-label={s.question} className="mt-2.5 flex flex-wrap gap-2">
         {RAMADAN_SHIFTS.map((v, i) => (
@@ -84,11 +78,7 @@ export function RamadanShiftControl({ lang, barePath, look }: Props) {
             type="button"
             data-shift-value={v}
             aria-pressed={v === 0}
-            className={`min-h-11 px-3 py-2 text-xs font-semibold border ${
-              bustan
-                ? 'rounded-control border-brand-border text-white aria-pressed:border-brand-emerald aria-pressed:bg-brand-emerald/15'
-                : 'rounded-lg border-[#1e2d42] text-[#f1f5f9] aria-pressed:border-[#10b981] aria-pressed:bg-[#10b981]/15'
-            }`}
+            className="min-h-11 px-3 py-2 text-xs font-semibold border rounded-control border-brand-border text-white aria-pressed:border-brand-emerald-dim aria-pressed:bg-brand-emerald-dim aria-pressed:text-on-color aria-pressed:shadow-elev-1"
           >
             {s.options[i]}
           </button>

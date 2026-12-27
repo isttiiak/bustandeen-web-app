@@ -15,19 +15,14 @@ import {
   PRAYER_META,
   type PrayerTimesResult,
 } from '@bustandeen/core';
+import { formatDuration, formatLocaleTime } from '../../utils/localeDate.js';
 import { type TLEntry, type ForbiddenTLEntry, type NaflTLEntry } from './timeline.js';
 
 // ─── Live clock card ─────────────────────────────────────────────────────────
 // Owns its own 1-second tick so the rest of the page (timeline, ~20 animated
 // cards) doesn't re-render every second.
 
-function formatCountdown(ms: number): string {
-  const totalSec = Math.max(0, Math.floor(ms / 1000));
-  const hh = Math.floor(totalSec / 3600);
-  const mm = Math.floor((totalSec % 3600) / 60);
-  const ss = totalSec % 60;
-  return `${hh > 0 ? `${hh}h ` : ''}${String(mm).padStart(2, '0')}m ${String(ss).padStart(2, '0')}s`;
-}
+const formatCountdown = (ms: number) => formatDuration(ms, true);
 
 export default function LiveClockCard({
   times,
@@ -102,7 +97,7 @@ export default function LiveClockCard({
     <section className="rounded-arch border border-brand-border bg-gradient-to-b from-hero to-brand-deep shadow-hero px-5 sm:px-7 pt-10 pb-6 text-center">
       {header}
       <div className="font-display text-5xl sm:text-6xl font-bold text-white tabular-nums tracking-tight mt-4">
-        {now.toLocaleTimeString('en-US', {
+        {formatLocaleTime(now, {
           hour: '2-digit',
           minute: '2-digit',
           second: '2-digit',

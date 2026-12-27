@@ -112,7 +112,7 @@ const NAFL: Record<DayTimelineNaflId, (t: T) => Omit<NaflTLEntry, 'kind' | 'star
     arabicName: 'صلاة الإشراق / صلاة الضحى',
     note: t(
       'prayerTimes.ishraqDuhaNote',
-      "2–8 voluntary rak'ahs. Best time is when the sun has risen well (Ishraq = 20 min after sunrise). Duha can continue until just before the solar zenith. Immense reward equivalent to Hajj and 'Umrah."
+      "2–8 voluntary rak'ahs. Best time is when the sun has risen well (Ishraq = 20 min after sunrise). Duha can continue until just before the solar zenith. A hadith reports a reward like Hajj and 'Umrah; scholars differ on its grade (see below)."
     ),
     hadith: t(
       'prayerTimes.ishraqDuhaHadith',
@@ -126,7 +126,7 @@ const NAFL: Record<DayTimelineNaflId, (t: T) => Omit<NaflTLEntry, 'kind' | 'star
     arabicName: 'صلاة الأوابين',
     note: t(
       'prayerTimes.awwabinNote',
-      "2–6 voluntary rak'ahs between Maghrib and Isha. Recommended for those who often return (awwab) to Allah with remembrance and repentance."
+      "2–6 voluntary rak'ahs between Maghrib and Isha. Voluntary prayer here is good; the hadith about its special reward is very weak."
     ),
     hadith: t(
       'prayerTimes.awwabinHadith',

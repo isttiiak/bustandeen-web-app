@@ -10,6 +10,8 @@ import {
   SparklesIcon,
 } from '@heroicons/react/24/outline';
 import AnimatedBackground from '../components/AnimatedBackground.js';
+import { SisterNote } from '../components/SisterSites.js';
+import { PENCEKEEP_URL } from '../utils/siteLinks.js';
 import Seo from '../components/Seo.js';
 import { CARD, SECTION_TITLE } from '../components/bustanStyles.js';
 import { INPUT, LibraryHero, OPTION_OFF, OPTION_ON } from '../components/library/libraryParts.js';
@@ -239,6 +241,8 @@ export default function ZakatCalculatorLibrary() {
               <p className="text-xs text-white/70 mt-2">{z.rateNote}</p>
             </div>
           </section>
+
+          <SisterNote href={PENCEKEEP_URL}>{t('family.pencekeepZakat')}</SisterNote>
 
           {/* Hawl tracker */}
           <section className={`${CARD} p-5 space-y-3`}>

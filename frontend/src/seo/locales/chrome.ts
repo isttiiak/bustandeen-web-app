@@ -1,3 +1,4 @@
+import type { FooterLabels } from '../../components/SiteFooter.js';
 // UI chrome strings for the standalone SEO page tree (frontend/src/seo/).
 // Deliberately separate from the app-wide src/i18n.ts (see CLAUDE.md-style
 // note in Phase E of the SEO plan) — these three languages back only the
@@ -14,6 +15,8 @@ export const RTL_LANGS: SeoLang[] = ['ar'];
 export interface ChromeStrings {
   siteName: string;
   tagline: string;
+  /** The shared footer (components/SiteFooter.tsx) and its library row. */
+  footer: FooterLabels & { library: string };
   home: string;
   backToLiveApp: string;
   languageLabel: string;
@@ -178,6 +181,8 @@ export interface ChromeStrings {
     pricesAsOfLabel: (date: string) => string;
     disclaimerTitle: string;
     disclaimer: string;
+    /** One line under the totals, linking to Pencekeep (our money tracker). */
+    moneyTracker: string;
     liveAppCta: string;
     faqTitle: string;
     faq: { q: string; a: string }[];
@@ -187,6 +192,21 @@ export interface ChromeStrings {
 const en: ChromeStrings = {
   siteName: 'Bustandeen',
   tagline: 'Nourish Your Deen',
+  footer: {
+    tagline: 'A garden for your deen, tended a little every day.',
+    nav: 'Footer',
+    library: 'Library',
+    about: 'About',
+    references: 'Sources',
+    help: 'Help',
+    privacy: 'Privacy',
+    terms: 'Terms',
+    feedback: 'Feedback',
+    status: 'Status',
+    moreFrom: 'More from us',
+    facebook: 'Facebook',
+    promise: 'Free, no ads, open source',
+  },
   home: 'Home',
   backToLiveApp: 'Open the live, on-device calculator in the app',
   languageLabel: 'Language',
@@ -258,7 +278,7 @@ const en: ChromeStrings = {
       },
       {
         q: 'Do these times account for daylight saving or local timezone changes?',
-        a: "Yes — times are shown in the city's own local time. For guaranteed live accuracy on any date, open the app's prayer-time tracker, which recalculates on your device.",
+        a: "Yes, times are shown in the city's own local time. For guaranteed live accuracy on any date, open the app's prayer-time tracker, which recalculates on your device.",
       },
       {
         q: 'What calculation method and Asr convention are used?',
@@ -327,8 +347,8 @@ const en: ChromeStrings = {
   adhkar: {
     morningTitle: 'Morning Adhkar',
     eveningTitle: 'Evening Adhkar',
-    morningSubtitle: "Adhkār aṣ-Ṣabāḥ — the Prophet's ﷺ remembrances for the start of the day.",
-    eveningSubtitle: "Adhkār al-Masā' — the Prophet's ﷺ remembrances for the end of the day.",
+    morningSubtitle: "Adhkār aṣ-Ṣabāḥ: the Prophet's ﷺ remembrances for the start of the day.",
+    eveningSubtitle: "Adhkār al-Masā': the Prophet's ﷺ remembrances for the end of the day.",
     switchToMorning: 'Morning',
     switchToEvening: 'Evening',
     repeatLabel: (n) => (n > 1 ? `Recite ${n} times` : 'Recite once'),
@@ -344,7 +364,7 @@ const en: ChromeStrings = {
     adjustmentLabel: 'Moon-sighting adjustment',
     adjustmentNone: 'Standard',
     adjustmentNote:
-      "The Hijri month's start can genuinely differ by a day between regions depending on local moon-sighting announcements — adjust here if your local authority differs from the standard calculation.",
+      "The Hijri month's start can genuinely differ by a day between regions depending on local moon-sighting announcements. Adjust here if your local authority differs from the standard calculation.",
   },
   asmaUlHusna: {
     title: '99 Names of Allah',
@@ -400,6 +420,8 @@ const en: ChromeStrings = {
     hawlDueDateLabel: 'Hawl completes on',
     pricesAsOfLabel: (date) =>
       `Gold/silver prices last checked ${date} - not live, for estimation only.`,
+    moneyTracker:
+      'Not sure what you own and owe? Pencekeep, our free money tracker, keeps the numbers this page asks for.',
     disclaimerTitle: 'Important',
     disclaimer:
       'This calculator gives an estimate to help you plan, not a fatwa. Nisab weights, jewelry rulings and asset treatment genuinely differ between madhabs, and getting zakat wrong is a real responsibility - please verify your specific situation with a qualified local scholar or a trusted zakat organization before paying, especially for business assets, debts, or unusual holdings.',
@@ -452,6 +474,21 @@ export function bnIn(name: string): string {
 const bn: ChromeStrings = {
   siteName: 'Bustandeen',
   tagline: 'আপনার দ্বীনকে সমৃদ্ধ করুন',
+  footer: {
+    tagline: 'দ্বীনের বাগান, প্রতিদিন একটু একটু যত্নে।',
+    nav: 'ফুটার',
+    library: 'লাইব্রেরি',
+    about: 'আমাদের কথা',
+    references: 'তথ্যসূত্র',
+    help: 'সাহায্য',
+    privacy: 'গোপনীয়তা',
+    terms: 'শর্তাবলি',
+    feedback: 'মতামত',
+    status: 'স্ট্যাটাস',
+    moreFrom: 'আমাদের আরও কিছু',
+    facebook: 'ফেসবুক',
+    promise: 'ফ্রি, বিজ্ঞাপন নেই, ওপেন সোর্স',
+  },
   home: 'হোম',
   backToLiveApp: 'অ্যাপে লাইভ, অন-ডিভাইস ক্যালকুলেটর খুলুন',
   languageLabel: 'ভাষা',
@@ -476,11 +513,11 @@ const bn: ChromeStrings = {
   breadcrumbAdhkar: 'আযকার',
   breadcrumbHijri: 'হিজরি তারিখ কনভার্টার',
   breadcrumbAsmaUlHusna: 'আল্লাহর ৯৯ নাম',
-  breadcrumbZakat: 'যাকাত ক্যালকুলেটর',
+  breadcrumbZakat: 'জাকাত ক্যালকুলেটর',
   prayerTimes: {
     heading: (city) => `${BN_SCRIPT.test(city) ? bnOf(city) : `${city}-এ`} আজকের নামাজের সময়`,
     subheading: (city, country) =>
-      `${city}, ${bnOf(country)} ফজর, যুহর, আসর, মাগরিব ও ইশার নামাজের সময়।`,
+      `${city}, ${bnOf(country)} ফজর, যুহর, আসর, মাগরিব ও এশার নামাজের সময়।`,
     todayLabel: 'আজকের নামাজের সময়',
     methodNote: (method, country) =>
       `${method} পদ্ধতিতে হিসাব করা হয়েছে, ${bnOf(country)} বেশিরভাগ মসজিদ যে পদ্ধতি অনুসরণ করে। Bustandeen অ্যাপেও একই হিসাব আপনার ডিভাইসেই হয়।`,
@@ -492,7 +529,7 @@ const bn: ChromeStrings = {
       dhuhr: 'যুহর',
       asr: 'আসর',
       maghrib: 'মাগরিব',
-      isha: 'ইশা',
+      isha: 'এশা',
     },
     asrStandardLabel: 'আসর (সাধারণ)',
     asrHanafiLabel: 'আসর (হানাফী)',
@@ -523,7 +560,7 @@ const bn: ChromeStrings = {
       },
       {
         q: 'এতে কি ডে-লাইট সেভিং বা স্থানীয় টাইমজোন পরিবর্তন হিসাবে ধরা হয়েছে?',
-        a: 'হ্যাঁ — সময়গুলো শহরের নিজস্ব স্থানীয় সময় অনুযায়ী দেখানো হয়েছে। যেকোনো তারিখে নিশ্চিতভাবে সঠিক সময়ের জন্য, অ্যাপের নামাজ ট্র্যাকার খুলুন, যা আপনার ডিভাইসে পুনরায় হিসাব করে।',
+        a: 'হ্যাঁ, সময়গুলো শহরের নিজস্ব স্থানীয় সময় অনুযায়ী দেখানো হয়েছে। যেকোনো তারিখে নিশ্চিতভাবে সঠিক সময়ের জন্য, অ্যাপের নামাজ ট্র্যাকার খুলুন, যা আপনার ডিভাইসে পুনরায় হিসাব করে।',
       },
       {
         q: 'কোন হিসাব পদ্ধতি ও আসরের মত ব্যবহার করা হয়েছে?',
@@ -591,8 +628,8 @@ const bn: ChromeStrings = {
   adhkar: {
     morningTitle: 'সকালের আযকার',
     eveningTitle: 'সন্ধ্যার আযকার',
-    morningSubtitle: 'আযকারুস সাবাহ — দিন শুরুর জন্য নবী ﷺ-এর শেখানো যিকির।',
-    eveningSubtitle: 'আযকারুল মাসা — দিন শেষের জন্য নবী ﷺ-এর শেখানো যিকির।',
+    morningSubtitle: 'আযকারুস সাবাহ: দিন শুরুর জন্য নবী ﷺ-এর শেখানো যিকির।',
+    eveningSubtitle: 'আযকারুল মাসা: দিন শেষের জন্য নবী ﷺ-এর শেখানো যিকির।',
     switchToMorning: 'সকাল',
     switchToEvening: 'সন্ধ্যা',
     repeatLabel: (n) => (n > 1 ? `${n} বার পড়ুন` : 'একবার পড়ুন'),
@@ -617,22 +654,22 @@ const bn: ChromeStrings = {
     noResults: 'আপনার অনুসন্ধানের সাথে মিলে এমন কোনো নাম নেই।',
     sourceNote:
       "নবী ﷺ বলেছেন, আল্লাহর ৯৯টি নাম আছে, যে ব্যক্তি এগুলো সংরক্ষণ করবে সে জান্নাতে প্রবেশ করবে (সহীহ বুখারী ৭৩৯২, সহীহ মুসলিম ২৬৭৭ - সহীহ)। জামি' আত-তিরমিযী ৩৫০৭-এ উল্লেখিত এই নির্দিষ্ট ৯৯টি নামের তালিকাটি বর্তমানে সর্বাধিক প্রচলিত; ইবনে তাইমিয়াসহ অনেক হাদীসবিশারদ উল্লেখ করেছেন যে এই তালিকাটি নবী ﷺ-এর নিজের বাক্য নয়, বরং পরবর্তী সংযোজন - যদিও নামগুলো কুরআন ও সহীহ সুন্নাহ থেকে নেওয়া। বিভিন্ন নির্ভরযোগ্য সংকলনে কিছু নামের ক্রম বা বানান সামান্য ভিন্ন হতে পারে।",
-    liveAppCta: 'যিকর, সালাত ও কুরআন ট্র্যাকিংয়ের জন্য Bustandeen অ্যাপ খুলুন',
+    liveAppCta: 'যিকির, সালাত ও কুরআন ট্র্যাকিংয়ের জন্য Bustandeen অ্যাপ খুলুন',
   },
   zakat: {
-    title: 'যাকাত ক্যালকুলেটর',
+    title: 'জাকাত ক্যালকুলেটর',
     subtitle:
-      'আপনার যাকাত হিসাব করুন: স্বর্ণ বা রৌপ্যের মানদণ্ডে নিসাব, আপনার সম্পদ ও ঋণ, এবং কবে আপনার হাওল পূর্ণ হবে।',
+      'আপনার জাকাত হিসাব করুন: স্বর্ণ বা রৌপ্যের মানদণ্ডে নিসাব, আপনার সম্পদ ও ঋণ, এবং কবে আপনার হাওল পূর্ণ হবে।',
     nisabTitle: 'নিসাবের পরিমাণ',
     nisabGoldLabel: 'স্বর্ণের মানদণ্ড (৮৭.৪৮ গ্রাম)',
     nisabSilverLabel: 'রৌপ্যের মানদণ্ড (৬১২.৩৬ গ্রাম)',
     nisabStandardHint: 'কোন নিসাব মানদণ্ড ব্যবহার করবেন বেছে নিন - নিচে মাযহাবভিত্তিক নোট দেখুন।',
     madhabTitle: 'কোন মানদণ্ড ব্যবহার করব?',
     madhabNote:
-      'আলেমদের মধ্যে মতভেদ রয়েছে। রৌপ্যের মানদণ্ডে নিসাবের পরিমাণ কম হয়, ফলে বেশি মানুষ যাকাত দেওয়ার আওতায় আসেন - অনেক হানাফি আলেম এই মতকেই প্রাধান্য দেন, কারণ এতে গরীবদের বেশি উপকার হয়। স্বর্ণের মানদণ্ডে নিসাবের পরিমাণ বেশি হয়, এবং অনেক সমসাময়িক আলেম ও যাকাত প্রতিষ্ঠান নগদ সঞ্চয়ের ক্ষেত্রে এটিই সুপারিশ করেন, যাতে সীমিত সামর্থ্যের মানুষের উপর অহেতুক দায় না পড়ে। এই ক্যালকুলেটরে আপনি বেছে নিতে পারবেন; নিশ্চিত না হলে আপনার এলাকার বিশ্বস্ত আলেমের পরামর্শ নিন।',
+      'আলেমদের মধ্যে মতভেদ রয়েছে। রৌপ্যের মানদণ্ডে নিসাবের পরিমাণ কম হয়, ফলে বেশি মানুষ জাকাত দেওয়ার আওতায় আসেন - অনেক হানাফি আলেম এই মতকেই প্রাধান্য দেন, কারণ এতে গরীবদের বেশি উপকার হয়। স্বর্ণের মানদণ্ডে নিসাবের পরিমাণ বেশি হয়, এবং অনেক সমসাময়িক আলেম ও জাকাত প্রতিষ্ঠান নগদ সঞ্চয়ের ক্ষেত্রে এটিই সুপারিশ করেন, যাতে সীমিত সামর্থ্যের মানুষের উপর অহেতুক দায় না পড়ে। এই ক্যালকুলেটরে আপনি বেছে নিতে পারবেন; নিশ্চিত না হলে আপনার এলাকার বিশ্বস্ত আলেমের পরামর্শ নিন।',
     jewelryLabel: 'ব্যক্তিগত ব্যবহারের স্বর্ণ/রৌপ্য গহনা অন্তর্ভুক্ত করবেন?',
     jewelryNote:
-      'হানাফি মত: ব্যবহার নির্বিশেষে স্বর্ণ/রৌপ্য গহনার উপর যাকাত ফরজ। সংখ্যাগরিষ্ঠ মত (শাফেয়ী, মালেকী, হাম্বলী): প্রচলিত মাত্রায় ব্যবহৃত গহনা যাকাতমুক্ত। আপনি যে মত অনুসরণ করেন তা গহনা অন্তর্ভুক্ত করলে তবেই এটি চালু করুন।',
+      'হানাফি মত: ব্যবহার নির্বিশেষে স্বর্ণ/রৌপ্য গহনার উপর জাকাত ফরজ। অধিকাংশ আলেমের মত (শাফেয়ী, মালেকী, হাম্বলী): প্রচলিত মাত্রায় ব্যবহৃত গহনা জাকাতমুক্ত। আপনি যে মত অনুসরণ করেন তা গহনা অন্তর্ভুক্ত করলে তবেই এটি চালু করুন।',
     jewelryIncludedHint: 'নিচের স্বর্ণ/রৌপ্যের ঘরে গহনার মূল্যও যোগ করুন।',
     jewelryExcludedHint: 'নিচের স্বর্ণ/রৌপ্যের ঘরে শুধু বিনিয়োগ/সঞ্চয়ের অংশ লিখুন, গহনা বাদ দিন।',
     assetsTitle: 'আপনার সম্পদ ও ঋণ',
@@ -643,28 +680,30 @@ const bn: ChromeStrings = {
     receivablesLabel: 'আপনার পাওনা টাকা (ফেরত পাওয়ার প্রত্যাশিত)',
     liabilitiesLabel: 'আপনার দেনা (এখনই পরিশোধযোগ্য)',
     totalLabel: 'মোট সম্পদ',
-    netZakatableLabel: 'নিট যাকাতযোগ্য সম্পদ',
-    belowNisabMsg: 'আপনার নিট সম্পদ নিসাবের নিচে - এ বছর যাকাত ফরজ নয়, তবে বৃদ্ধি পেলে খেয়াল রাখুন।',
-    aboveNisabMsg: (amount) => `আপনার নিট সম্পদ নিসাবের বেশি। আনুমানিক যাকাত (২.৫%): ${amount}`,
-    zakatDueLabel: 'প্রদেয় যাকাত (২.৫%)',
+    netZakatableLabel: 'নিট জাকাতযোগ্য সম্পদ',
+    belowNisabMsg: 'আপনার নিট সম্পদ নিসাবের নিচে - এ বছর জাকাত ফরজ নয়, তবে বৃদ্ধি পেলে খেয়াল রাখুন।',
+    aboveNisabMsg: (amount) => `আপনার নিট সম্পদ নিসাবের বেশি। আনুমানিক জাকাত (২.৫%): ${amount}`,
+    zakatDueLabel: 'প্রদেয় জাকাত (২.৫%)',
     rateNote:
-      'নগদ, স্বর্ণ, রৌপ্য, ব্যবসায়িক ও পাওনা সম্পদের উপর যাকাতের হার নিট যাকাতযোগ্য পরিমাণের ২.৫% (৪০ ভাগের ১ ভাগ), যখন নিসাবের উপরে পূর্ণ এক হিজরি (চন্দ্র) বছর অতিবাহিত হয়।',
+      'নগদ, স্বর্ণ, রৌপ্য, ব্যবসায়িক ও পাওনা সম্পদের উপর জাকাতের হার নিট জাকাতযোগ্য পরিমাণের ২.৫% (৪০ ভাগের ১ ভাগ), যখন নিসাবের উপরে পূর্ণ এক হিজরি (চন্দ্র) বছর অতিবাহিত হয়।',
     hawlTitle: 'হাওল ট্র্যাকার',
     hawlStartLabel: 'যে তারিখে আপনার সম্পদ প্রথম নিসাবে পৌঁছেছে',
     hawlNote:
-      'নিসাবের উপরে সম্পদ পূর্ণ এক হিজরি (চন্দ্র) বছর অবস্থান করলে যাকাত ফরজ হয় - গ্রেগরিয়ান ক্যালেন্ডার বছর নয়।',
+      'নিসাবের উপরে সম্পদ পূর্ণ এক হিজরি (চন্দ্র) বছর অবস্থান করলে জাকাত ফরজ হয় - গ্রেগরিয়ান ক্যালেন্ডার বছর নয়।',
     hawlNotSetMsg: 'আপনার হাওলের বার্ষিকী দেখতে একটি শুরুর তারিখ দিন।',
     hawlDaysLeftMsg: (n) =>
       n === 1 ? 'আপনার হাওল পূর্ণ হতে আর ১ দিন বাকি।' : `আপনার হাওল পূর্ণ হতে আর ${n} দিন বাকি।`,
     hawlPastDueMsg: (date) =>
-      `আপনার হাওল ${date}-এ পূর্ণ হয়েছে। এরপর থেকে সম্পদ নিসাবের উপরে থাকলে এখন যাকাত ফরজ।`,
+      `আপনার হাওল ${date}-এ পূর্ণ হয়েছে। এরপর থেকে সম্পদ নিসাবের উপরে থাকলে এখন জাকাত ফরজ।`,
     hawlDueDateLabel: 'হাওল পূর্ণ হবে',
     pricesAsOfLabel: (date) =>
       `স্বর্ণ/রৌপ্যের মূল্য সর্বশেষ যাচাই করা হয়েছে ${date} তারিখে - লাইভ নয়, শুধু আনুমানিক হিসাবের জন্য।`,
+    moneyTracker:
+      'কত আছে আর কত দেনা, হিসাব মনে নেই? আমাদের ফ্রি হিসাবের অ্যাপ Pencekeep এই সংখ্যাগুলোই গুছিয়ে রাখে।',
     disclaimerTitle: 'গুরুত্বপূর্ণ',
     disclaimer:
-      'এই ক্যালকুলেটরটি পরিকল্পনায় সহায়তার জন্য একটি আনুমানিক হিসাব দেয়, এটি কোনো ফতোয়া নয়। নিসাবের পরিমাণ, গহনার বিধান ও সম্পদের হিসাব মাযহাবভেদে সত্যিই ভিন্ন হয়, আর যাকাতে ভুল হওয়া একটি বড় দায়িত্বের বিষয় - তাই পরিশোধের আগে, বিশেষত ব্যবসায়িক সম্পদ, ঋণ বা অস্বাভাবিক সম্পদের ক্ষেত্রে, দয়া করে যোগ্য স্থানীয় আলেম বা বিশ্বস্ত যাকাত প্রতিষ্ঠানের সাথে আপনার নির্দিষ্ট পরিস্থিতি যাচাই করুন।',
-    liveAppCta: 'যিকর, সালাত ও কুরআন ট্র্যাকিংয়ের জন্য Bustandeen অ্যাপ খুলুন',
+      'এই ক্যালকুলেটরটি পরিকল্পনায় সহায়তার জন্য একটি আনুমানিক হিসাব দেয়, এটি কোনো ফতোয়া নয়। নিসাবের পরিমাণ, গহনার বিধান ও সম্পদের হিসাব মাযহাবভেদে সত্যিই ভিন্ন হয়, আর জাকাতে ভুল হওয়া একটি বড় দায়িত্বের বিষয় - তাই পরিশোধের আগে, বিশেষত ব্যবসায়িক সম্পদ, ঋণ বা অস্বাভাবিক সম্পদের ক্ষেত্রে, দয়া করে যোগ্য স্থানীয় আলেম বা বিশ্বস্ত জাকাত প্রতিষ্ঠানের সাথে আপনার নির্দিষ্ট পরিস্থিতি যাচাই করুন।',
+    liveAppCta: 'যিকির, সালাত ও কুরআন ট্র্যাকিংয়ের জন্য Bustandeen অ্যাপ খুলুন',
     faqTitle: 'সাধারণ প্রশ্ন',
     faq: [
       {
@@ -677,7 +716,7 @@ const bn: ChromeStrings = {
       },
       {
         q: 'পূর্ণ এক বছর হওয়ার আগেই যদি সম্পদ নিসাবের নিচে নেমে যায়?',
-        a: 'অধিকাংশ আলেমের মতে হাওল পুনরায় শুরু হয় - সেই সম্পদের উপর যাকাত ফরজ হওয়ার জন্য আবার নিসাবে পৌঁছাতে হবে এবং নতুন করে এক পূর্ণ হিজরি বছর পার করতে হবে।',
+        a: 'অধিকাংশ আলেমের মতে হাওল পুনরায় শুরু হয় - সেই সম্পদের উপর জাকাত ফরজ হওয়ার জন্য আবার নিসাবে পৌঁছাতে হবে এবং নতুন করে এক পূর্ণ হিজরি বছর পার করতে হবে।',
       },
     ],
   },
@@ -686,6 +725,21 @@ const bn: ChromeStrings = {
 const ar: ChromeStrings = {
   siteName: 'Bustandeen',
   tagline: 'نمِّ دينك',
+  footer: {
+    tagline: 'بستانٌ لدينك، ترعاه قليلًا كل يوم.',
+    nav: 'تذييل الصفحة',
+    library: 'المكتبة',
+    about: 'من نحن',
+    references: 'المصادر',
+    help: 'المساعدة',
+    privacy: 'الخصوصية',
+    terms: 'الشروط',
+    feedback: 'ملاحظاتك',
+    status: 'الحالة',
+    moreFrom: 'المزيد منا',
+    facebook: 'فيسبوك',
+    promise: 'مجاني، بلا إعلانات، مفتوح المصدر',
+  },
   home: 'الرئيسية',
   backToLiveApp: 'افتح الحاسبة المباشرة في التطبيق',
   languageLabel: 'اللغة',
@@ -896,6 +950,8 @@ const ar: ChromeStrings = {
     hawlDueDateLabel: 'يكتمل الحول في',
     pricesAsOfLabel: (date) =>
       `آخر تحقق من أسعار الذهب/الفضة كان في ${date} - ليست أسعارًا مباشرة، للتقدير فقط.`,
+    moneyTracker:
+      'لست متأكدًا مما تملك وما عليك؟ تطبيقنا المجاني Pencekeep لإدارة المال يحفظ لك الأرقام التي تطلبها هذه الصفحة.',
     disclaimerTitle: 'تنبيه مهم',
     disclaimer:
       'تقدم هذه الحاسبة تقديرًا يساعدك على التخطيط، وليست فتوى. تختلف أوزان النصاب وأحكام الحلي ومعاملة الأصول فعليًا بين المذاهب، والخطأ في الزكاة مسؤولية حقيقية - لذا يُرجى التحقق من وضعك الخاص مع عالم موثوق أو جهة زكاة موثوقة قبل الدفع، خصوصًا في الأصول التجارية والديون والممتلكات غير المعتادة.',

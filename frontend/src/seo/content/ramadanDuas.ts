@@ -17,7 +17,7 @@ export const LAYLAT_AL_QADR_DUA = {
   },
   source: {
     en: 'Tirmidhi 3513 (Sahih, Darussalam), Ibn Majah 3850',
-    bn: 'তিরমিজি ৩৫১৩ (সহিহ, দারুসসালাম), ইবনে মাজাহ ৩৮৫০',
+    bn: 'তিরমিজি ৩৫১৩ (সহীহ, দারুসসালাম), ইবনে মাজাহ ৩৮৫০',
   },
   url: 'https://sunnah.com/tirmidhi:3513',
 } as const;

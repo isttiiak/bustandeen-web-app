@@ -80,7 +80,7 @@ const SADAQAH_VIRTUE_DAYS: SadaqahVirtueDay[] = [
     title: 'An odd night of the last ten: seek Laylat al-Qadr',
     desc: 'Nobody knows for certain which night it is. The Prophet ﷺ told us to seek it in the odd nights of the last ten of Ramadan. Laylat al-Qadr is better than a thousand months.',
     reference: {
-      text: '"Laylat al-Qadr is better than a thousand months." · Quran 97:3 · "Seek it in the odd nights of the last ten of Ramadan." · Ṣaḥīḥ al-Bukhārī 2017',
+      text: '"The Night of Decree is better than a thousand months." · Quran 97:3 · "Seek it in the odd nights of the last ten of Ramadan." · Ṣaḥīḥ al-Bukhārī 2017',
       url: 'https://sunnah.com/bukhari:2017',
       grade: 'Ṣaḥīḥ',
     },

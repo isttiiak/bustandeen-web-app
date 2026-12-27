@@ -1,8 +1,8 @@
-import type { CSSProperties } from 'react';
+import { Fragment, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { m as motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
-import { surahDisplayName, surahMeaningDisplay } from '../../utils/quranData.js';
+import { surahDisplayName } from '../../utils/quranData.js';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 import type { useSignInGate } from '../SignInSheet.js';
 import { AyahActions } from './AyahActions.js';
@@ -43,6 +43,7 @@ export function ReaderAyahPane({
     goPrev,
     goNext,
   } = reader;
+  const basmalaEnd = current?.bismillah ? current.bismillah.split(' ').length - 1 : -1;
   const { act, isNoted } = useAyahActions(reader, gate);
   const tafsirShown = fullscreen ? splitTafsir : reader.tafsirOpen;
   // At the surah's end: on to the next one, or back to the one before.
@@ -70,25 +71,18 @@ export function ReaderAyahPane({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className={`${fullscreen ? 'max-w-4xl' : ''} w-full text-center space-y-6 sm:space-y-8 pt-2 sm:pt-8`}
+            className={`${fullscreen ? 'max-w-4xl' : ''} w-full text-center space-y-6 sm:space-y-8 ${fullscreen ? 'pt-2' : 'pt-12 sm:pt-8'}`}
           >
-            <div className="space-y-0.5">
-              <p className="text-white/50 text-xs font-bold tracking-widest">
-                {surahMeta?.name} ·{' '}
-                <span className="text-brand-emerald/80 text-sm">
-                  {formatLocaleNumber(current.numberInSurah)}
-                </span>
-                <span className="text-white/50">
-                  /{surahMeta ? formatLocaleNumber(surahMeta.numberOfAyahs) : ''}
-                </span>
+            {/* On the card the header above says where we are; fullscreen hides it. */}
+            {fullscreen && surahMeta && (
+              <p className="text-white/70 text-xs font-bold tracking-wide">
+                {surahDisplayName(surahMeta, i18n.language)} ·{' '}
+                {t('quranReader.placeOf', {
+                  n: formatLocaleNumber(current.numberInSurah),
+                  total: formatLocaleNumber(surahMeta.numberOfAyahs),
+                })}
               </p>
-              {surahMeta?.englishNameTranslation && (
-                <p className="text-white/60 text-[11px]">
-                  {surahDisplayName(surahMeta, i18n.language)}: “
-                  {surahMeaningDisplay(surahMeta, i18n.language)}”
-                </p>
-              )}
-            </div>
+            )}
 
             {/* Arabic — word hover highlight; timed highlight while reciting */}
             <p
@@ -98,12 +92,15 @@ export function ReaderAyahPane({
               style={{ fontSize: fs.arabic, fontFamily: arabicFont.stack }}
             >
               {words.map((w, i) => (
-                <span
-                  key={i}
-                  className={`transition-colors duration-150 rounded px-0.5 cursor-default ${playing && i === wordIdx ? 'bg-brand-emerald/30 text-white' : 'hover:bg-shade/15'}`}
-                >
-                  {w}{' '}
-                </span>
+                <Fragment key={i}>
+                  <span
+                    className={`transition-colors duration-150 rounded px-0.5 cursor-default ${playing && i === wordIdx ? 'bg-brand-emerald/30 text-white' : 'hover:bg-shade/15'}`}
+                  >
+                    {w}{' '}
+                  </span>
+                  {/* The basmala opens the surah on a line of its own. */}
+                  {i === basmalaEnd && <br />}
+                </Fragment>
               ))}
             </p>
 

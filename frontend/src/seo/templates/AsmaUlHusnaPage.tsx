@@ -33,40 +33,42 @@ export default function AsmaUlHusnaPage({ lang }: Props) {
         { label: t.breadcrumbAsmaUlHusna },
       ]}
     >
-      <h1 className="text-2xl sm:text-3xl font-black text-[#f1f5f9]">{t.asmaUlHusna.title}</h1>
-      <p className="text-[#94a3b8] mt-2">{t.asmaUlHusna.subtitle}</p>
+      <h1 className="font-display text-2xl sm:text-3xl font-bold text-white">
+        {t.asmaUlHusna.title}
+      </h1>
+      <p className="text-white/75 mt-2">{t.asmaUlHusna.subtitle}</p>
 
       <input
         type="search"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder={t.asmaUlHusna.searchPlaceholder}
-        className="mt-6 w-full rounded-xl bg-[#0d1520] border border-[#1e2d42] text-[#f1f5f9] px-4 py-3 text-sm placeholder:text-[#94a3b8]"
+        className="mt-6 w-full rounded-control bg-brand-deep border border-brand-border text-white px-4 py-3 text-sm placeholder:text-white/75"
       />
 
       {filtered.length === 0 ? (
-        <p className="text-[#94a3b8] text-sm mt-8 text-center">{t.asmaUlHusna.noResults}</p>
+        <p className="text-white/75 text-sm mt-8 text-center">{t.asmaUlHusna.noResults}</p>
       ) : (
         <div className="mt-6 grid sm:grid-cols-2 gap-3">
           {filtered.map((n) => (
             <div
               key={n.id}
-              className="rounded-2xl border border-[#1e2d42] bg-[#0d1520] p-4 flex items-center gap-4"
+              className="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4 flex items-center gap-4"
             >
-              <span className="shrink-0 w-8 h-8 rounded-full bg-[#10b981]/10 text-[#10b981] text-xs font-bold flex items-center justify-center">
+              <span className="shrink-0 w-8 h-8 rounded-full bg-brand-emerald/10 text-brand-emerald text-xs font-bold flex items-center justify-center">
                 {n.number}
               </span>
               <div className="min-w-0">
                 <p
                   dir="rtl"
                   lang="ar"
-                  className="text-xl leading-relaxed text-[#f1f5f9]"
+                  className="text-xl leading-relaxed text-white"
                   style={{ fontFamily: "'Amiri', serif" }}
                 >
                   {n.arabic}
                 </p>
-                <p className="text-sm font-bold text-[#f1f5f9] mt-1">{n.transliteration}</p>
-                <p className="text-xs text-[#94a3b8] mt-0.5">
+                <p className="text-sm font-bold text-white mt-1">{n.transliteration}</p>
+                <p className="text-xs text-white/75 mt-0.5">
                   {lang === 'bn' ? n.meaning.bn : n.meaning.en}
                 </p>
               </div>
@@ -75,15 +77,15 @@ export default function AsmaUlHusnaPage({ lang }: Props) {
         </div>
       )}
 
-      <div className="mt-8 rounded-2xl border border-[#1e2d42] bg-[#0d1520] p-4">
-        <p dir={lang === 'ar' ? 'rtl' : 'ltr'} className="text-xs text-[#94a3b8] leading-relaxed">
+      <div className="mt-8 rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4">
+        <p dir={lang === 'ar' ? 'rtl' : 'ltr'} className="text-xs text-white/75 leading-relaxed">
           {t.asmaUlHusna.sourceNote}
         </p>
       </div>
 
       <a
         href="https://bustandeen.com/"
-        className="mt-5 inline-block rounded-xl bg-[#10b981] text-[#080c12] font-bold text-sm px-4 py-2.5 no-underline"
+        className="mt-5 inline-flex items-center justify-center min-h-[44px] rounded-control bg-brand-emerald-dim text-on-color font-bold text-sm px-4 py-2.5 no-underline shadow-elev-1 hover:brightness-110 transition"
       >
         {t.asmaUlHusna.liveAppCta}
       </a>

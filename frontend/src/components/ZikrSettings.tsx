@@ -137,7 +137,7 @@ export default function ZikrSettings({
                           aria-pressed={tasbihTarget === n}
                           className={`px-3 py-1.5 rounded-control text-xs font-bold border transition-colors ${
                             tasbihTarget === n
-                              ? 'border-brand-emerald bg-brand-emerald/10 text-white'
+                              ? 'border-brand-emerald bg-brand-emerald/20 text-white ring-1 ring-inset ring-brand-emerald'
                               : 'border-brand-border bg-brand-deep text-white/80 hover:border-brand-emerald/40'
                           }`}
                         >
@@ -277,7 +277,7 @@ export default function ZikrSettings({
                       aria-pressed={fixDays === n}
                       className={`px-3 py-1.5 rounded-control text-xs font-bold border transition-colors ${
                         fixDays === n
-                          ? 'border-brand-emerald bg-brand-emerald/10 text-white'
+                          ? 'border-brand-emerald bg-brand-emerald/20 text-white ring-1 ring-inset ring-brand-emerald'
                           : 'border-brand-border bg-brand-deep text-white/80 hover:border-brand-emerald/40'
                       }`}
                     >
@@ -304,7 +304,7 @@ export default function ZikrSettings({
                   href="/settings"
                   className="text-brand-emerald hover:brightness-110 underline underline-offset-2"
                 >
-                  {t('zikr.dangerZoneLink', 'Settings → Danger zone')}
+                  {t('zikr.dangerZoneLink', 'Settings → Erase my data')}
                 </a>
                 .
               </p>

@@ -21,8 +21,8 @@
      "Sign up to save →"
    <nav aria-label="Main" class="sticky top-0 z-40 bg-brand-deep/70 backdrop-blur-md backdrop-saturate-150 border-b border-brand-border/60 shadow-elev-1">
     <div class="flex items-center h-14 px-2 sm:px-4 gap-1 sm:gap-2">
-     <div class="flex items-center gap-0.5 flex-shrink-0 min-w-0">
-      <a class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl hover:bg-white/10 hover:shadow-hover transition-all group" data-discover="true" href="/">
+     <div class="flex items-center gap-0.5 min-w-0 flex-1">
+      <a class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl hover:bg-white/10 hover:shadow-hover transition-all group shrink-0" data-discover="true" href="/">
        <svg aria-label="Bustandeen" class="w-6 h-6 flex-shrink-0" role="img" viewBox="0 0 512 512">
         <defs>
          <lineargradient id="id2" x1="0" x2="1" y1="0" y2="1">
@@ -62,9 +62,9 @@
          <svg aria-hidden="true" class="w-4 h-4 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path d="<999:41ef0701>" stroke-linecap="round" stroke-linejoin="round">
           <path d="<35:449f351c>" stroke-linecap="round" stroke-linejoin="round">
-        <span class="font-semibold text-white/70 text-xs sm:text-sm truncate max-w-[70px] sm:max-w-[130px]">
+        <span class="font-semibold text-white/70 text-xs sm:text-sm truncate">
          "Settings"
-     <div class="flex-1 flex justify-center items-center overflow-hidden px-1">
+     <div class="hidden justify-center items-center overflow-hidden px-1">
      <div class="flex items-center gap-0.5 flex-shrink-0">
       <button aria-label="Switch to light" class="flex items-center justify-center w-8 h-8 rounded-xl border border-brand-border/60 bg-brand-deep/60 hover:shadow-hover text-white/80 hover:text-white hover:bg-white/10 transition-all" title="Switch to light" type="button">
        <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -103,7 +103,7 @@
          <p class="text-white/70 text-xs mt-1 mb-4 leading-relaxed">
           "Choose the app's language: English or বাংলা"
          <div class="grid grid-cols-2 gap-3">
-          <button aria-pressed="true" class="p-3 rounded-control border text-sm font-bold transition-colors bg-brand-emerald/10 border-brand-emerald text-white">
+          <button aria-pressed="true" class="p-3 rounded-control border text-sm font-bold transition-colors bg-brand-emerald/20 border-brand-emerald text-white ring-1 ring-inset ring-brand-emerald shadow-elev-1">
            "English"
           <button aria-pressed="false" class="p-3 rounded-control border text-sm font-bold transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40">
            "বাংলা (Bengali)"
@@ -147,7 +147,7 @@
          <p class="text-white/70 text-xs mt-1 mb-4 leading-relaxed">
           "Match your country's moon sighting. Affects special days and fasting rules everywhere"
          <div>
-          <button aria-pressed="true" class="w-full text-left p-3 rounded-control border transition-colors bg-brand-emerald/10 border-brand-emerald text-white" type="button">
+          <button aria-pressed="true" class="w-full text-left p-3 rounded-control border transition-colors bg-brand-emerald/20 border-brand-emerald text-white ring-1 ring-inset ring-brand-emerald shadow-elev-1" type="button">
            <span class="block font-semibold text-sm">
             "Automatic"
            <span class="block text-xs text-white/70 mt-0.5 leading-snug">
@@ -175,11 +175,11 @@
          <h2 class="font-display text-white font-bold text-base flex items-center gap-2">
           <svg aria-hidden="true" class="w-5 h-5 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
            <path d="<48:d9d3fbc7>" stroke-linecap="round" stroke-linejoin="round">
-          "Tracking day boundary"
+          "When your day starts"
          <p class="text-white/70 text-xs mt-1 mb-4 leading-relaxed">
           "Choose when your daily zikr and Quran tracking day begins"
          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <div class="relative rounded-control border transition-colors bg-brand-emerald/10 border-brand-emerald text-white">
+          <div class="relative rounded-control border transition-colors bg-brand-emerald/20 border-brand-emerald text-white ring-1 ring-inset ring-brand-emerald shadow-elev-1">
            <button aria-pressed="true" class="w-full text-left p-3 pr-9">
             <p class="font-semibold text-sm">
              "Fajr to Fajr"
@@ -218,7 +218,7 @@
          <p class="text-white/70 text-xs mt-1 mb-4 leading-relaxed">
           "Choose how Bustandeen looks. Dark is the classic look; light is a sage paper for reading in daylight."
          <div aria-label="Appearance" class="grid grid-cols-1 sm:grid-cols-2 gap-2" role="radiogroup">
-          <button aria-checked="true" class="flex items-start gap-3 text-left p-3 rounded-control border transition-colors bg-brand-emerald/10 border-brand-emerald text-white" role="radio">
+          <button aria-checked="true" class="flex items-start gap-3 text-left p-3 rounded-control border transition-colors bg-brand-emerald/20 border-brand-emerald text-white ring-1 ring-inset ring-brand-emerald shadow-elev-1" role="radio">
            <svg aria-hidden="true" class="w-5 h-5 mt-0.5 shrink-0 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<164:d9d6791e>" stroke-linecap="round" stroke-linejoin="round">
            <span class="min-w-0">
@@ -266,7 +266,7 @@
              "Detailed"
             <span class="block text-xs text-white/70 mt-0.5 leading-snug">
              "Every special-day card right under the prayer times: virtues, the Friday hour and al-Kahf."
-          <button aria-checked="true" class="flex items-start gap-3 text-left p-3 rounded-control border transition-colors bg-brand-emerald/10 border-brand-emerald text-white" role="radio">
+          <button aria-checked="true" class="flex items-start gap-3 text-left p-3 rounded-control border transition-colors bg-brand-emerald/20 border-brand-emerald text-white ring-1 ring-inset ring-brand-emerald shadow-elev-1" role="radio">
            <svg aria-hidden="true" class="w-5 h-5 mt-0.5 shrink-0 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<117:912c1428>" stroke-linecap="round" stroke-linejoin="round">
            <span class="min-w-0">
@@ -515,7 +515,7 @@
            <div aria-labelledby="id5" class="grid grid-cols-3 gap-1.5 mt-2.5" role="radiogroup">
             <button aria-checked="false" class="min-h-[44px] rounded-control border text-xs font-bold transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" role="radio" type="button">
              "Auto"
-            <button aria-checked="true" class="min-h-[44px] rounded-control border text-xs font-bold transition-colors bg-brand-emerald/10 border-brand-emerald text-white" role="radio" type="button">
+            <button aria-checked="true" class="min-h-[44px] rounded-control border text-xs font-bold transition-colors bg-brand-emerald/20 border-brand-emerald text-white ring-1 ring-inset ring-brand-emerald shadow-elev-1" role="radio" type="button">
              "On"
             <button aria-checked="false" class="min-h-[44px] rounded-control border text-xs font-bold transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" role="radio" type="button">
              "Off"
@@ -536,9 +536,9 @@
             <span aria-hidden="true" class="absolute left-[3px] top-1/2 -translate-y-1/2 rounded-full bg-white/60 shadow-elev-1 transition-transform motion-reduce:transition-none peer-checked:bg-on-color peer-disabled:opacity-50 w-[18px] h-[18px] peer-checked:translate-x-5">
            <div class="min-w-0">
             <p class="font-semibold text-white text-sm">
-             "Vibration feedback"
+             "Vibration"
             <p class="text-white/70 text-xs leading-snug mt-0.5">
-             "Haptic pulse on each zikr tap (supported mobile browsers)"
+             "A light vibration on each zikr tap (on mobile browsers that support it)"
         <section class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-5 sm:p-6" style="opacity: 1; transform: none">
          <h2 class="font-display text-white font-bold text-base flex items-center gap-2">
           <svg aria-hidden="true" class="w-5 h-5 text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
@@ -554,7 +554,7 @@
            <path d="<27:5bfdcc38>">
           "Zikr library"
          <p class="text-white/70 text-xs mt-1 mb-4 leading-relaxed">
-          "Ṣalawāt, istighfār, the weighty words: verified adhkār to add to your counter"
+          "Ṣalawāt, istighfār and more: verified adhkār to add to your counter"
          <div class="space-y-3">
           <p class="text-white/70 text-xs leading-relaxed">
            "Add any of these to your counter's dropdown. Every reference is verified, and your existing list stays exactly as it is."
@@ -722,7 +722,7 @@
           <span class="inline-flex items-center gap-1.5 text-red-400 text-[11px] uppercase tracking-widest font-bold">
            <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<176:6eca8969>" stroke-linecap="round" stroke-linejoin="round">
-           "Danger zone"
+           "Erase my data"
           <div class="flex-1 border-t border-red-400/30">
          <div class="rounded-card bg-red-500/[0.06] border border-red-400/30 p-3 space-y-3">
           <p class="text-red-400 text-[11px] font-semibold">
@@ -746,7 +746,7 @@
              <p class="text-sm text-white font-semibold">
               "All zikr data"
              <p class="text-white/70 text-[11px]">
-              "Counts, daily history, goal & streak"
+              "Counts, daily history, goal and streak"
             <button aria-label="Delete: All zikr data" class="inline-flex items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-bold text-red-400 hover:bg-red-500/10 transition-colors shrink-0">
              <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="<413:79e5785c>" stroke-linecap="round" stroke-linejoin="round">
@@ -776,7 +776,7 @@
              <p class="text-sm text-white font-semibold">
               "All fasting data"
              <p class="text-white/70 text-[11px]">
-              "Every fast, qaḍā/kaffārah progress & vows"
+              "Every fast, qaḍā and kaffārah progress, and vows"
             <button aria-label="Delete: All fasting data" class="inline-flex items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-bold text-red-400 hover:bg-red-500/10 transition-colors shrink-0">
              <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="<413:79e5785c>" stroke-linecap="round" stroke-linejoin="round">
@@ -786,7 +786,7 @@
              <p class="text-sm text-white/85">
               "Qaḍā only"
              <p class="text-white/70 text-[11px]">
-              "Make-up fast logs + the owed counter"
+              "Make-up fasts and the count still owed"
             <button aria-label="Delete: Qaḍā only" class="inline-flex items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-bold text-red-400 hover:bg-red-500/10 transition-colors shrink-0">
              <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="<413:79e5785c>" stroke-linecap="round" stroke-linejoin="round">
@@ -796,7 +796,7 @@
              <p class="text-sm text-white/85">
               "Kaffārah only"
              <p class="text-white/70 text-[11px]">
-              "Expiation logs + its settings"
+              "Kaffārah fasts and their settings"
             <button aria-label="Delete: Kaffārah only" class="inline-flex items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-bold text-red-400 hover:bg-red-500/10 transition-colors shrink-0">
              <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="<413:79e5785c>" stroke-linecap="round" stroke-linejoin="round">
@@ -806,7 +806,7 @@
              <p class="text-sm text-white/85">
               "Voluntary only"
              <p class="text-white/70 text-[11px]">
-              "Mon/Thu, white days, Arafah… logs"
+              "Mondays and Thursdays, white days, Arafah and others"
             <button aria-label="Delete: Voluntary only" class="inline-flex items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-bold text-red-400 hover:bg-red-500/10 transition-colors shrink-0">
              <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="<413:79e5785c>" stroke-linecap="round" stroke-linejoin="round">
@@ -816,7 +816,7 @@
              <p class="text-sm text-white/85">
               "Ramadan only"
              <p class="text-white/70 text-[11px]">
-              "Ramadan tracker logs (incl. tarawih)"
+              "The Ramadan tracker, tarawih included"
             <button aria-label="Delete: Ramadan only" class="inline-flex items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-bold text-red-400 hover:bg-red-500/10 transition-colors shrink-0">
              <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="<413:79e5785c>" stroke-linecap="round" stroke-linejoin="round">
@@ -826,7 +826,7 @@
              <p class="text-sm text-white/85">
               "Vows (nadhr) only"
              <p class="text-white/70 text-[11px]">
-              "Vow fasts + the vow list itself"
+              "Vow fasts and the list of vows"
             <button aria-label="Delete: Vows (nadhr) only" class="inline-flex items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-bold text-red-400 hover:bg-red-500/10 transition-colors shrink-0">
              <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="<413:79e5785c>" stroke-linecap="round" stroke-linejoin="round">
@@ -841,7 +841,7 @@
              <p class="text-sm text-white font-semibold">
               "All Quran data"
              <p class="text-white/70 text-[11px]">
-              "Reading logs, streak, bookmarks, notes on āyāt & khatm"
+              "Reading logs, streak, bookmarks, notes on āyāt and khatms"
             <button aria-label="Delete: All Quran data" class="inline-flex items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-bold text-red-400 hover:bg-red-500/10 transition-colors shrink-0">
              <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="<413:79e5785c>" stroke-linecap="round" stroke-linejoin="round">
@@ -851,7 +851,7 @@
              <p class="text-sm text-white/85">
               "Reset khatam journey"
              <p class="text-white/70 text-[11px]">
-              "Bookmark → 1:1, journey un-starts; completed count stays"
+              "Your place goes back to 1:1. Completed khatms stay counted."
             <button aria-label="Reset: Reset khatam journey" class="inline-flex items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-bold text-red-400 hover:bg-red-500/10 transition-colors shrink-0">
              <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="<413:79e5785c>" stroke-linecap="round" stroke-linejoin="round">
@@ -861,7 +861,7 @@
              <p class="text-sm text-white/85">
               "Remove reading goal"
              <p class="text-white/70 text-[11px]">
-              "Back to no daily target; history stays"
+              "No daily goal. Your history stays."
             <button aria-label="Remove: Remove reading goal" class="inline-flex items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-bold text-red-400 hover:bg-red-500/10 transition-colors shrink-0">
              <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="<413:79e5785c>" stroke-linecap="round" stroke-linejoin="round">
@@ -876,7 +876,7 @@
              <p class="text-sm text-white font-semibold">
               "All Hifz data"
              <p class="text-white/70 text-[11px]">
-              "Memorised āyāt, revision schedule & daily targets"
+              "Memorised āyāt, revision schedule and daily targets"
             <button aria-label="Delete: All Hifz data" class="inline-flex items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-bold text-red-400 hover:bg-red-500/10 transition-colors shrink-0">
              <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="<413:79e5785c>" stroke-linecap="round" stroke-linejoin="round">
@@ -884,10 +884,10 @@
            <div class="flex items-center gap-3 py-1.5 pl-4 border-l-2 border-brand-border ml-1">
             <div class="flex-1 min-w-0">
              <p class="text-sm text-white/85">
-              "Restart "add next āyah" cursor"
+              "Start new āyāt from 1:1 again"
              <p class="text-white/70 text-[11px]">
-              "Back to 1:1; already-memorised āyāt keep their progress"
-            <button aria-label="Remove: Restart "add next āyah" cursor" class="inline-flex items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-bold text-red-400 hover:bg-red-500/10 transition-colors shrink-0">
+              "Āyāt you have memorised keep their progress."
+            <button aria-label="Remove: Start new āyāt from 1:1 again" class="inline-flex items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-bold text-red-400 hover:bg-red-500/10 transition-colors shrink-0">
              <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="<413:79e5785c>" stroke-linecap="round" stroke-linejoin="round">
              "Remove"
@@ -916,59 +916,65 @@
           <button class="btn-solid inline-flex items-center justify-center gap-1.5 rounded-control px-3 py-1.5 text-xs font-bold text-on-color bg-red-600 hover:bg-red-700 shadow-elev-1 transition-colors disabled:opacity-50">
            "Delete account"
     <div class="fixed right-4 z-40 flex flex-col items-center gap-3 pointer-events-none" style="bottom: calc(5rem + env(safe-area-inset-bottom, 0px))">
-     <button aria-label="Go to top" class="pointer-events-auto w-11 h-11 rounded-full grid place-items-center bg-brand-deep text-white border border-brand-border shadow-elev-2 hover:border-brand-emerald hover:text-brand-emerald transition-colors" title="Go to top" type="button">
+     <button aria-label="Go to top" class="pointer-events-auto w-11 h-11 rounded-full grid place-items-center bg-brand-deep/80 backdrop-blur-md text-white border border-brand-border shadow-elev-2 hover:border-brand-emerald hover:text-brand-emerald transition-colors" title="Go to top" type="button">
       <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
        <path clip-rule="evenodd" d="<143:a4c237d7>" fill-rule="evenodd">
-   <footer class="bg-brand-deep text-white border-t border-brand-border mt-auto">
-    <div class="footer footer-center p-6 sm:p-8">
-     <div class="flex flex-col items-center gap-3">
-      <div class="flex items-center gap-2 text-sm sm:text-base">
-       <span>
-        "Made with love"
-       <svg aria-hidden="true" class="w-4 h-4 text-red-300" data-slot="icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path d="<384:b0396863>">
-       <span>
-        "for the ummah"
-      <nav aria-label="Footer" class="flex flex-wrap justify-center items-center gap-x-3 gap-y-1.5 text-xs">
-       <a class="inline-flex items-center text-white/60 hover:text-brand-emerald underline underline-offset-2 transition-colors" data-discover="true" href="/feedback">
-        "Feedback & Contact"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-brand-gold underline underline-offset-2 transition-colors" data-discover="true" href="/about">
+   <footer class="mt-auto border-t border-brand-border bg-brand-deep text-white text-xs print:hidden">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+     <div class="flex flex-col items-center sm:flex-row sm:justify-between gap-x-6">
+      <p class="flex items-center gap-2 py-1.5 font-display text-sm text-white/85 text-center sm:text-start">
+       <svg aria-hidden="true" class="w-5 h-5 shrink-0" viewBox="0 0 512 512">
+        <defs>
+         <lineargradient id="id13" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" style="stop-color: var(--logo-moon-1)">
+          <stop offset="1" style="stop-color: var(--logo-moon-2)">
+         <lineargradient id="id14" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" style="stop-color: var(--logo-star-1)">
+          <stop offset="1" style="stop-color: var(--logo-star-2)">
+        <g transform="translate(-8 -4)">
+         <path d="<32:15a35a5e>" fill="none" stroke-linecap="round" stroke-width="12" style="stroke: var(--logo-leaf)">
+         <path d="<65:992db646>" fill="url(#bmr1-moon)">
+         <path d="<57:9a50a3b4>" style="fill: var(--logo-leaf)">
+         <path d="<57:673f977d>" style="fill: var(--logo-leaf-warm)">
+         <g>
+          <g style="fill: var(--logo-petal-a)">
+           <circle cx="296.7" cy="303.9" r="14">
+           <circle cx="311.6" cy="314.8" r="14">
+           <circle cx="305.9" cy="332.3" r="14">
+           <circle cx="287.5" cy="332.3" r="14">
+           <circle cx="281.8" cy="314.8" r="14">
+          <circle cx="296.7" cy="319.6" r="9.5" style="fill: var(--logo-flower-centre)">
+         <path d="<71:93e0361f>" fill="url(#bmr1-star)">
+       "A garden for your deen, tended a little every day."
+      <nav aria-label="Footer" class="flex flex-wrap justify-center">
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/about">
         "About"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" data-discover="true" href="/references">
-        "Sources & checks"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" data-discover="true" href="/privacy">
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/references">
+        "Sources"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" href="https://bayan.bustandeen.com/home">
+        "Help"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/privacy">
         "Privacy"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" data-discover="true" href="/terms">
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/terms">
         "Terms"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" href="https://bayan.bustandeen.com/home">
-        "Help & updates"
-       <span aria-hidden="true" class="text-white/60">
-        "•"
-       <a class="inline-flex items-center text-white/60 hover:text-white underline underline-offset-2 transition-colors" href="https://status.bustandeen.com" rel="noopener noreferrer" target="_blank">
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/feedback">
+        "Feedback"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" href="https://status.bustandeen.com" rel="noopener noreferrer" target="_blank">
         "Status"
-      <p class="text-xs sm:text-sm text-white/70">
-       "Bustandeen"
-      <div class="flex gap-4 text-xs opacity-70">
-       <span>
-        "Non-commercial"
-       <span>
-        "•"
-       <span>
-        "Free · Ad-free · Open-source"
-       <span>
-        "•"
-       <span>
-        "Your data is yours"
-      <p class="text-[10px] text-white/60 tabular-nums">
-       "v"
+     <div class="flex flex-col items-center sm:flex-row sm:justify-between gap-x-6 text-white/70">
+      <p class="flex flex-wrap items-center justify-center">
+       <span class="pe-1">
+        "More from us"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors font-semibold" href="https://pencekeep.bustandeen.com" rel="noopener noreferrer" target="_blank">
+        "Pencekeep"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors font-semibold" href="https://foldline.bustandeen.com" rel="noopener noreferrer" target="_blank">
+        "Foldline"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors font-semibold" href="https://www.facebook.com/people/Bustandeen/61595283584027/" rel="noopener noreferrer" target="_blank">
+        "Facebook"
+      <p class="tabular-nums text-center pb-1 sm:pb-0">
+       "©"
+       "2026"
+       "Bustandeen ·"
+       "Free, no ads, open source"
+       "· v"
        "<version>"

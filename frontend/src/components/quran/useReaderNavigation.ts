@@ -190,7 +190,7 @@ export function useReaderNavigation({
         if (whole) celebrateSmall();
         if (whole)
           toast.success(
-            t('quranReader.surahDone', '{{name}} completed. Onward!', {
+            t('quranReader.surahDone', '{{name}} completed, alhamdulillah', {
               name: surahMeta
                 ? surahDisplayName(surahMeta, i18n.language)
                 : t('quranReader.surah', 'Surah'),
