@@ -89,6 +89,8 @@ export function useQuranReader() {
   const carriedRef = useRef<CarriedSurah | null>(null);
   // Words on screen in a scrolling view, for how long the page may lie still
   const wordsOnScreenRef = useRef(0);
+  // A scrolling view with nothing to read on it: its page is loading, or cannot be had
+  const [pageEmpty, setPageEmpty] = useState(false);
   const suppressSaveRef = useRef(false);
 
   const {
@@ -158,7 +160,7 @@ export function useQuranReader() {
   const readingSession = useQuranReadingSession({
     mode,
     // Designing a share card isn't reading time either.
-    paused: shareOpen || loading,
+    paused: shareOpen || loading || pageEmpty,
     enabled: !!user && !isDemoMode,
     screen: onScreen && {
       surah: onScreen.surah,
@@ -312,6 +314,7 @@ export function useQuranReader() {
     readingOf,
     enterSurah,
     wordsOnScreenRef,
+    setPageEmpty,
     player,
     navigation,
     readingSession,

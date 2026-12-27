@@ -2,6 +2,13 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.237.2 - The reading clock waits for the page - 2026-12-28
+
+### Fixed
+
+- **The reading clock ran on an empty muṣḥaf page.** It waited for the surah's text only, so while a page of the muṣḥaf was loading or could not be had, that time was saved as reading. It now stands still until a page, or our text, is on screen (`pageEmpty` in `useQuranReader.ts`). No āyāt were counted: there were none on the page.
+- **A false alarm in Ops health.** A page left open across a deploy asks for a file that is gone; `staleChunkReload` then updates and reloads it, but the crash in between ("reading 'default'") was reported as an app error. Render crashes are no longer reported while that update is under way.
+
 ## v5.237.1 - Suhoor at the Myanmar border, and setup follows the place - 2026-12-28
 
 ### Fixed
