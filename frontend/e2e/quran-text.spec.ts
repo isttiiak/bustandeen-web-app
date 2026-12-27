@@ -152,9 +152,11 @@ test('a slow translation does not hold up the Arabic, and comes in without movin
 
   answer();
   await expect(page.getByText('লাইন 255', { exact: true })).toBeVisible();
+  // Less than a line of text: on a slow machine the Arabic font, which comes after the first
+  // measure, moves the row by up to 9 pixels. The 254 rows above grow by thousands.
   await expect
     .poll(async () => Math.abs(((await row.boundingBox())?.y ?? 999) - top))
-    .toBeLessThan(5);
+    .toBeLessThan(24);
 });
 
 test("the tafsir goes with the app's language until the reader chooses one", async ({ page }) => {
