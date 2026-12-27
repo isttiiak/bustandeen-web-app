@@ -258,6 +258,11 @@ export const CREDITS: Record<BayanLang, Credit[]> = {
       href: 'https://github.com/batoulapps/adhan-js',
     },
     {
+      what: 'The city list on your device',
+      who: 'GeoNames, under the Creative Commons Attribution 4.0 licence, with some names changed',
+      href: 'https://www.geonames.org',
+    },
+    {
       what: 'Place names (only if you turn it on)',
       who: 'OpenStreetMap contributors',
       href: 'https://www.openstreetmap.org/copyright',
@@ -304,6 +309,11 @@ export const CREDITS: Record<BayanLang, Credit[]> = {
       what: 'নামাযের সময়',
       who: 'Batoul Apps-এর adhan, ওপেন সোর্স',
       href: 'https://github.com/batoulapps/adhan-js',
+    },
+    {
+      what: 'আপনার ডিভাইসে থাকা শহরের তালিকা',
+      who: 'GeoNames, Creative Commons Attribution 4.0 লাইসেন্সের অধীনে, কিছু নাম বদলানো',
+      href: 'https://www.geonames.org',
     },
     {
       what: 'স্থানের নাম (শুধু চালু করলে)',

@@ -5,7 +5,6 @@ import { PrayerGlyph } from '../icons/IslamicIcons.js';
 import {
   addDaysYmd,
   foreignPlaceZone,
-  placeShortName,
   placeYmd,
   readSavedPlace,
   calcPrayerTimesForDay,
@@ -16,6 +15,7 @@ import {
   type PrayerTimesResult,
 } from '@bustandeen/core';
 import { formatDuration, formatLocaleTime } from '../../utils/localeDate.js';
+import { placeOf, placeShortLabel } from '../../utils/placeLabel.js';
 import { type TLEntry, type ForbiddenTLEntry, type NaflTLEntry } from './timeline.js';
 
 // ─── Live clock card ─────────────────────────────────────────────────────────
@@ -38,7 +38,7 @@ export default function LiveClockCard({
   /** Title and dates, drawn at the top of the arch. */
   header: React.ReactNode;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [now, setNow] = useState(new Date());
   useEffect(() => {
     const iv = setInterval(() => setNow(new Date()), 1000);
@@ -109,7 +109,10 @@ export default function LiveClockCard({
       {placeZone && (
         <p className="text-brand-gold/80 text-xs font-medium mt-1">
           {t('home.placeClock', '{{place}} time', {
-            place: placeShortName(readSavedPlace(), placeZone),
+            place: placeOf(
+              placeShortLabel(readSavedPlace(), placeZone, i18n.language),
+              i18n.language
+            ),
           })}
         </p>
       )}

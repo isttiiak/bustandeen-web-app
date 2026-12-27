@@ -13,6 +13,7 @@ import {
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { salatToday } from '../../utils/salatDay.js';
 import type { HomeState } from './useHomeData.js';
+import { placeLabel } from '../../utils/placeLabel.js';
 
 /** Musafir mode: the journey at a glance, or a hint to turn it on when you are far from home. */
 export function HomeMusafirGlance({
@@ -20,7 +21,7 @@ export function HomeMusafirGlance({
   travelHint,
   setHintDismissed,
 }: Pick<HomeState, 'musafir' | 'travelHint' | 'setHintDismissed'>) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   return (
     <>
       {musafir ? (
@@ -42,7 +43,7 @@ export function HomeMusafirGlance({
                 {travelHint.from
                   ? t('home.musafirHintDesc', 'You are about {{km}} km from {{place}}.', {
                       km: formatLocaleNumber(travelHint.km),
-                      place: travelHint.from,
+                      place: placeLabel(travelHint.from, i18n.language),
                     })
                   : t(
                       'home.musafirHintDescNoName',

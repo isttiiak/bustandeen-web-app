@@ -7,20 +7,15 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { GlobeAltIcon } from '@heroicons/react/24/outline';
-import {
-  dismissZoneMismatch,
-  placeShortName,
-  readSavedPlace,
-  zoneMismatch,
-  formatTime,
-} from '@bustandeen/core';
+import { dismissZoneMismatch, readSavedPlace, zoneMismatch, formatTime } from '@bustandeen/core';
+import { placeShortLabel } from '../../utils/placeLabel.js';
 
 export default function ZoneMismatchCard({ now }: { now: Date }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [dismissed, setDismissed] = useState(false);
   const mismatch = dismissed ? null : zoneMismatch(now);
   if (!mismatch) return null;
-  const place = placeShortName(readSavedPlace(), mismatch.zone);
+  const place = placeShortLabel(readSavedPlace(), mismatch.zone, i18n.language);
 
   return (
     <div className="mb-4 rounded-card border border-brand-gold/30 bg-brand-gold/[0.08] px-4 py-3">

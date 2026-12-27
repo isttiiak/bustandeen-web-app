@@ -45,7 +45,16 @@ below are NOT covered by it, or carry terms of their own.
    It is made by frontend/scripts/build-bd-border.mjs from the data of
    timezone-boundary-builder, through the geo-tz package.
 
-7. Content from other services
+7. City list and place names (GeoNames)
+   frontend/src/data/cities.generated.json, seoCities.generated.json,
+   placeIndex.generated.json and the coordinates in
+   frontend/src/seo/data/bdDistricts.ts are made from GeoNames data
+   (https://www.geonames.org), licensed under the Creative Commons Attribution
+   4.0 licence (https://creativecommons.org/licenses/by/4.0/). We chose the
+   cities, rounded the coordinates and changed some names to the present
+   official ones.
+
+8. Content from other services
    Translations, tafsir and recitation audio loaded at run time from quran.com,
    alquran.cloud, the Islamic Network and mp3quran remain under those
    services' terms. They are not part of this repository.

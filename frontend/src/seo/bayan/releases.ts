@@ -21,6 +21,34 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.238.0',
+    date: '2026-12-28',
+    text: {
+      en: {
+        title: 'Every district town of Bangladesh in the city search',
+        added: [
+          'All 64 district towns of Bangladesh are now in the city list on your device. You can type the new or the old spelling (Cumilla or Comilla), or the name in Bangla.',
+          'Cities appear while you type, and a small spelling mistake still finds the town. What you type is not sent anywhere until you press Search with OpenStreetMap chosen.',
+          'On a Bangla page, your saved district town now shows its Bangla name. Places you saved before stay as they are, and their prayer times do not change.',
+        ],
+        fixed: [
+          'When you use your location in Narayanganj, Munshiganj, Uttara or a district town that was missing, the place now gets its right name.',
+        ],
+      },
+      bn: {
+        title: 'শহর খোঁজায় বাংলাদেশের সব জেলা শহর',
+        added: [
+          'বাংলাদেশের ৬৪টি জেলা শহরই এখন আপনার ডিভাইসে থাকা শহরের তালিকায় আছে। ইংরেজিতে নতুন বা পুরোনো বানান (Cumilla বা Comilla), অথবা বাংলা নাম, যেকোনোটি লিখলেই হবে।',
+          'লিখতে শুরু করলেই মিলে যাওয়া শহর দেখা যায়, আর বানান একটু ভুল হলেও শহরটি পাওয়া যায়। OpenStreetMap বেছে নিয়ে "খুঁজুন" না চাপলে আপনার লেখা কোথাও পাঠানো হয় না।',
+          'বাংলা পাতায় আপনার সংরক্ষিত জেলা শহরের নাম এখন বাংলায় দেখা যায়। আগে সংরক্ষণ করা স্থান যেমন ছিল তেমনই থাকে, নামাযের সময়ও বদলায় না।',
+        ],
+        fixed: [
+          'নারায়ণগঞ্জ, মুন্সীগঞ্জ, উত্তরা বা আগে তালিকায় না থাকা কোনো জেলা শহরে নিজের অবস্থান ব্যবহার করলে এখন জায়গার সঠিক নাম দেখা যায়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.237.1',
     date: '2026-12-28',
     text: {
