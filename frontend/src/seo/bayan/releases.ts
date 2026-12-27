@@ -49,6 +49,24 @@ export const RELEASES: Release[] = [
     },
   },
   {
+    version: '5.237.2',
+    date: '2026-12-28',
+    text: {
+      en: {
+        title: 'The reading timer waits for the page',
+        fixed: [
+          'In the Quran reader, the timer could run while a muṣḥaf page was still loading or could not be loaded. It now starts only when there is something to read on the screen.',
+        ],
+      },
+      bn: {
+        title: 'পৃষ্ঠা এলে তবেই পড়ার সময় গোনা শুরু',
+        fixed: [
+          'কুরআন পড়ার পাতায় মুসহাফের পৃষ্ঠা লোড হওয়ার সময়, বা লোড না হলেও, পড়ার সময় গোনা চলতে পারত। এখন পর্দায় পড়ার মতো কিছু এলে তবেই সময় গোনা শুরু হয়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.237.1',
     date: '2026-12-28',
     text: {
