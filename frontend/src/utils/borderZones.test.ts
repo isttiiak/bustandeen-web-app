@@ -15,6 +15,7 @@ import {
   setAsrMadhab,
   setCalcMethod,
 } from '@bustandeen/core';
+import { BANGLADESH_RINGS } from '../../../packages/core/src/bangladeshBorder.generated.js';
 import { BD_DISTRICTS } from '../seo/data/bdDistricts.js';
 import { cityBySlug } from '../seo/data/cities.js';
 import { MemoryStorage } from '../test/memoryStorage.js';
@@ -223,6 +224,69 @@ describe('suhoor and iftar on 9 February 2027', () => {
     expect(t.sehri.getTime() - p.fajr.getTime()).toBe(-3 * 60_000);
     expect(t.maghrib.getTime() - p.maghrib.getTime()).toBe(3 * 60_000);
   });
+
+  // Myanmar has no usual method in the table, so on these phones the default there was not Bangladesh's, and suhoor
+  // lost its 3 minutes. Nobody has chosen a method here.
+  it.each(
+    [
+      ['20.6 N', 20.6, 92.404, '2027-02-08T23:06'],
+      ['21.31 N', 21.31, 92.578, '2027-02-08T23:05'],
+    ].flatMap(([name, lat, lng, suhoor]) =>
+      ['Asia/Yangon', 'Asia/Dhaka', 'Asia/Kolkata', 'Europe/London'].map(
+        (phone) => [name, phone, lat, lng, suhoor] as [string, string, number, number, string]
+      )
+    )
+  )('at the Myanmar border, %s, a phone on %s keeps them too', (name, phone, lat, lng, suhoor) => {
+    process.env.TZ = phone;
+    const place: Place = [name, lat, lng];
+    save(place);
+    const t = calcPrayerTimesForDay(lat, lng, DAY);
+    const p = plain(place);
+    expect(t.sehri.toISOString().slice(0, 16)).toBe(suhoor);
+    expect(t.sehri.getTime() - t.fajr.getTime()).toBe(-3 * 60_000);
+    expect(t.fajr.getTime()).toBe(p.fajr.getTime());
+    expect(t.maghrib.getTime() - p.maghrib.getTime()).toBe(3 * 60_000);
+  });
+
+  it.each(['Asia/Dhaka', 'Asia/Kolkata', 'Asia/Yangon', 'Europe/London'])(
+    'the whole line, on both sides, with nothing chosen, on a phone on %s',
+    (phone) => {
+      process.env.TZ = phone;
+      // About 330 m from a point of the outline, so always within the 500 m.
+      const around = [
+        [0, 0],
+        [0.003, 0],
+        [-0.003, 0],
+        [0, 0.003],
+        [0, -0.003],
+      ] as const;
+      let checked = 0;
+      const wrong: string[] = [];
+      for (const ring of BANGLADESH_RINGS) {
+        let x = 0;
+        let y = 0;
+        for (const step of ring.split(' ')) {
+          const [dx, dy] = step.split(',').map(Number);
+          x += dx!;
+          y += dy!;
+          for (const [a, b] of around) {
+            const place: Place = ['', y / 1000 + a, x / 1000 + b];
+            save(place);
+            const t = calcPrayerTimesForDay(place[1], place[2], DAY);
+            const p = plain(place);
+            checked++;
+            const suhoor = (t.sehri.getTime() - p.fajr.getTime()) / 60_000;
+            const iftar = (t.maghrib.getTime() - p.maghrib.getTime()) / 60_000;
+            if (suhoor !== -3 || iftar !== 3 || t.fajr.getTime() !== p.fajr.getTime())
+              wrong.push(`${place[1]},${place[2]} ${suhoor}/${iftar}`);
+          }
+        }
+      }
+      expect(checked).toBeGreaterThan(5000);
+      expect(wrong).toEqual([]);
+    },
+    60_000
+  );
 
   it('Khowai, India: India clock and none of Bangladesh minutes', () => {
     process.env.TZ = 'Asia/Kolkata';

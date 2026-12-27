@@ -21,6 +21,26 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.236.3',
+    date: '2026-12-28',
+    text: {
+      en: {
+        title: 'Suhoor near the Myanmar border, and a better setup',
+        fixed: [
+          'Within 500 m of the border between Bangladesh and Myanmar, on a phone not set to Bangladesh time, suhoor could end 3 minutes later than it should. If you never chose a calculation method, the usual method and ʿAṣr time of Bangladesh are now used there. A method or ʿAṣr time you chose yourself does not change.',
+          'When you set up the app, the suggested calculation method and ʿAṣr time now follow the place you choose, not the country your phone is set to. If you set up the app on a phone from another country, please check both in Prayer time settings.',
+        ],
+      },
+      bn: {
+        title: 'মিয়ানমার সীমান্তের কাছে সেহরি, আর আরও ঠিকঠাক শুরু',
+        fixed: [
+          'বাংলাদেশ ও মিয়ানমার সীমান্তের ৫০০ মিটারের মধ্যে, ফোনে বাংলাদেশের সময় সেট করা না থাকলে, সেহরির শেষ সময় ৩ মিনিট দেরিতে দেখাতে পারত। আপনি নিজে গণনা পদ্ধতি বেছে না নিয়ে থাকলে সেখানে এখন বাংলাদেশে প্রচলিত পদ্ধতি ও আসরের সময় ব্যবহার হয়। আপনার নিজের বেছে নেওয়া পদ্ধতি বা আসরের সময় বদলায় না।',
+          'অ্যাপ সাজানোর সময় গণনা পদ্ধতি ও আসরের সময় এখন আপনার বেছে নেওয়া জায়গা অনুযায়ী দেখানো হয়, ফোনে সেট করা দেশ অনুযায়ী নয়। অন্য দেশের সময়ে সেট করা ফোনে অ্যাপ সাজিয়ে থাকলে নামাযের সময়ের সেটিংসে এই দুটি একবার দেখে নিন।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.236.2',
     date: '2026-12-28',
     text: {

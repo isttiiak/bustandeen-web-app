@@ -7,7 +7,16 @@ import {
   placeZone,
   resetZoneLookupForTests,
 } from '../src/placeClock.js';
-import { countryAt, timetableCountryAt } from '../src/prayerSettings.js';
+import {
+  countryAt,
+  getAsrMadhab,
+  getCalcMethod,
+  regionCountry,
+  regionPrayerDefaults,
+  setAsrMadhab,
+  setCalcMethod,
+  timetableCountryAt,
+} from '../src/prayerSettings.js';
 import { configureCore, resetCoreForTests } from '../src/env.js';
 
 // The zone near the border of Bangladesh (WEB-12). Core has no zone map of its own, so the map here gives the
@@ -113,6 +122,51 @@ describe('the country whose suhoor and iftar minutes apply', () => {
     expect(timetableCountryAt(...KURIGRAM)).toBe('BD');
     expect(timetableCountryAt(...KHOWAI)).toBe('IN');
     expect(timetableCountryAt(23.057, 88.7814)).toBe('IN'); // Bongaon
+  });
+});
+
+// Bangladesh's minutes only go with its own method, so near Myanmar, which has no usual method in the table, the
+// default there must be Bangladesh's too, or suhoor loses its 3 minutes (owner, 2026-12-28).
+describe('the default method and ʿAṣr school at the Myanmar border', () => {
+  const AT_THE_LINE = [21.31, 92.578] as const;
+  const save = ([latitude, longitude]: readonly [number, number]) =>
+    store.set('bustandeen_location', JSON.stringify({ latitude, longitude }));
+  beforeEach(() => {
+    mapSays = 'Asia/Yangon';
+  });
+  afterEach(() => {
+    mapSays = 'Asia/Kolkata';
+  });
+
+  it.each(['Asia/Yangon', 'Asia/Dhaka', 'Asia/Kolkata', 'Europe/London', 'Asia/Dubai'])(
+    "are Bangladesh's, on a phone on %s, before and after the map loads",
+    async (phone) => {
+      process.env.TZ = phone;
+      save(AT_THE_LINE);
+      for (const loaded of [false, true]) {
+        if (loaded) await loadZoneLookup();
+        expect(regionPrayerDefaults()).toEqual({ method: 'Karachi', asr: 'hanafi' });
+        expect([getCalcMethod(), getAsrMadhab()]).toEqual(['Karachi', 'hanafi']);
+      }
+    }
+  );
+
+  it('never replace a saved choice', async () => {
+    process.env.TZ = 'Asia/Yangon';
+    await loadZoneLookup();
+    save(AT_THE_LINE);
+    setCalcMethod('MoonsightingCommittee');
+    setAsrMadhab('standard');
+    expect([getCalcMethod(), getAsrMadhab()]).toEqual(['MoonsightingCommittee', 'standard']);
+  });
+
+  it("leave the place's own country as it is, and every place further away", async () => {
+    process.env.TZ = 'Asia/Yangon';
+    await loadZoneLookup();
+    save(AT_THE_LINE);
+    expect(regionCountry()).toBeNull();
+    save([21.8, 92.75]);
+    expect(regionPrayerDefaults()).toEqual({ method: 'MoonsightingCommittee', asr: 'standard' });
   });
 });
 

@@ -2,6 +2,13 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.236.3 - Suhoor at the Myanmar border, and setup follows the place - 2026-12-28
+
+### Fixed
+
+- **Suhoor at the Myanmar border had lost Bangladesh's 3 minutes** on a phone that is not on Bangladesh time, for someone who never chose a calculation method: Myanmar has no usual method in our table, so the worldwide default was used, and the 3 minutes only go with Karachi. Within 500 m of the border the default method and ʿAṣr school are now Bangladesh's (Karachi, Ḥanafī), on both sides and on any phone (core 0.18.0, `regionPrayerDefaults`; owner, 2026-12-28). A saved choice, the Hijri date and every place further away are unchanged. Musafir mode starts from the ʿAṣr school, so there it now starts on Ḥanafī too (it can be changed in the mode). `borderZones.test.ts` walks the whole line on four phone zones.
+- **The setup page suggested the phone's country's times, not the chosen place's**: the method and ʿAṣr school were read when the page opened, before the place was set, and Next saved them. Someone on a London phone who picked Dhaka saved the worldwide method and standard ʿAṣr. Both now follow the place until the person picks one (`Onboarding.tsx`).
+
 ## v5.236.2 - The fast of Shaʿbān says what its hadith says - 2026-12-28
 
 ### Fixed

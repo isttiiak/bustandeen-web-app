@@ -1,4 +1,4 @@
-import { useMemo, useState, type ComponentType, type SVGProps } from 'react';
+import { useEffect, useMemo, useState, type ComponentType, type SVGProps } from 'react';
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import toast from 'react-hot-toast';
@@ -101,11 +101,16 @@ export default function Onboarding() {
     setChangingLocation(false);
     try {
       localStorage.setItem(LOCATION_KEY, JSON.stringify(loc));
-      void loadZoneLookup();
     } catch {
       /* private mode: times work for this visit only */
     }
   };
+
+  // The place's country is known once the zone map is here: render again then.
+  const [, setZoneMapReady] = useState(false);
+  useEffect(() => {
+    if (location) void loadZoneLookup().then(() => setZoneMapReady(true));
+  }, [location]);
 
   // Step 2: calculation method + ʿAṣr school, preselected to the saved
   // choice or this country's usual one (regionPrayerDefaults).
@@ -114,8 +119,12 @@ export default function Onboarding() {
   const usualLabel = country
     ? t('salatSettings.usualIn', 'Usual in {{country}}', { country: countryName(country, lang) })
     : null;
-  const [method, setMethod] = useState<CalculationMethodId>(getCalcMethod);
-  const [madhab, setMadhab] = useState<AsrMadhab>(getAsrMadhab);
+  // Until the person picks one, both follow the place set in step 1, not the
+  // phone's country: Next saves what is shown.
+  const [methodPick, setMethod] = useState<CalculationMethodId | null>(null);
+  const [madhabPick, setMadhab] = useState<AsrMadhab | null>(null);
+  const method = methodPick ?? getCalcMethod();
+  const madhab = madhabPick ?? getAsrMadhab();
   const asrTimes = useMemo(() => {
     if (!location) return null;
     // The picked method, not the saved one: nothing is saved until Next.
