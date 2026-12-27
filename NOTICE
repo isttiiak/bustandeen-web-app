@@ -37,7 +37,15 @@ below are NOT covered by it, or carry terms of their own.
    Third-party packages keep their own licences (mainly MIT, Apache-2.0, ISC,
    OFL-1.1, CC0-1.0 and MIT-0). See each package's licence in node_modules.
 
-6. Content from other services
+6. Outline of Bangladesh (OpenStreetMap)
+   packages/core/src/bangladeshBorder.generated.ts contains information from
+   OpenStreetMap, (c) OpenStreetMap contributors
+   (https://www.openstreetmap.org/copyright), and is made available under the
+   Open Database License 1.0 (https://opendatacommons.org/licenses/odbl/1-0/).
+   It is made by frontend/scripts/build-bd-border.mjs from the data of
+   timezone-boundary-builder, through the geo-tz package.
+
+7. Content from other services
    Translations, tafsir and recitation audio loaded at run time from quran.com,
    alquran.cloud, the Islamic Network and mp3quran remain under those
    services' terms. They are not part of this repository.

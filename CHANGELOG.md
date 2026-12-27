@@ -2,6 +2,18 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.234.6 - The right clock near the border of Bangladesh - 2026-12-27
+
+### Fixed
+
+- **Places in Bangladesh near the border were taken for India or Myanmar** (WEB-12): the zone map (`@photostructure/tz-lookup`) is coarse, and was wrong for about 9% of the country, up to 59 km inside it, among them the district towns Kurigram, Khagrachhari and Rangamati. Every time was shown on India's clock, 30 minutes behind, and suhoor and iftar went without Bangladesh's 3 minutes of care. Core 0.17.0 now asks an outline of Bangladesh first (`bangladeshBorder.ts`). Within 500 m of the line the phone's own zone decides the clock, and Bangladesh's 3 minutes for suhoor and iftar stay on, on both sides and on any phone (`timetableCountryAt`).
+- The same the other way: parts of India and Myanmar (Khowai, Kamalpur, Mankachar) were shown on Bangladesh's clock with its minutes, so suhoor looked about 30 minutes later than it is.
+- A wrong zone saved on a device (`bustandeen_place_zone`) is corrected when it is read, before the map loads. No other country changes: `borderZones.test.ts` compares every town of the GeoNames list.
+
+### Added
+
+- `npm run data:bd-border` builds the outline from OpenStreetMap's border (through `geo-tz`). The file is under the ODbL, named in `NOTICE` and in Bayan's credits.
+
 ## v5.234.4 - Cycle sharing ends with the friendship, and no untrue zeros - 2026-12-27
 
 ### Fixed
