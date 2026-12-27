@@ -28,7 +28,7 @@ async function go(page: Page, path: string) {
     window.history.pushState({}, '', p);
     window.dispatchEvent(new PopStateEvent('popstate'));
   }, path);
-  await expect(page).toHaveURL(new RegExp(`${path}$`));
+  await expect(page).toHaveURL(new RegExp(`${path.replace('?', '\\?')}$`));
 }
 
 test('the reader shows the Tanzil Arabic without alquran.cloud, credited', async ({ page }) => {
@@ -123,4 +123,36 @@ test('a translation from Quran Foundation: chosen in settings, credited, kept on
   await go(page, '/quran/read/112');
   await expect(page.getByText('লাইন এক [১]')).toBeVisible();
   expect(asked).toBe(1);
+});
+
+test('a slow translation does not hold up the Arabic, and comes in without moving the reader', async ({
+  page,
+  context,
+}) => {
+  let answer = () => {};
+  const asked = new Promise<void>((resolve) => {
+    answer = resolve;
+  });
+  await context.route('**/api/quran/translation?**', async (route) => {
+    await asked;
+    await route.fulfill({
+      json: { ok: true, ayat: Array.from({ length: 286 }, (_, i) => `লাইন ${i + 1}`) },
+    });
+  });
+  await page.addInitScript(() => {
+    localStorage.setItem('bustandeen_quran_translations', JSON.stringify(['qf.161']));
+    localStorage.setItem('bustandeen_quran_view', 'list');
+  });
+  await enterDemo(page);
+  await go(page, '/quran/read/2?start=255');
+  const row = page.locator('[data-ayah="2:254"]');
+  await expect(row).toBeInViewport();
+  await expect(page.getByText('লাইন 255', { exact: true })).toHaveCount(0);
+  const top = (await row.boundingBox())?.y ?? 0;
+
+  answer();
+  await expect(page.getByText('লাইন 255', { exact: true })).toBeVisible();
+  await expect
+    .poll(async () => Math.abs(((await row.boundingBox())?.y ?? 999) - top))
+    .toBeLessThan(5);
 });

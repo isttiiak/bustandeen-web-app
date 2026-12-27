@@ -225,7 +225,6 @@
              "তাফসীর আবু বকর জাকারিয়া"
           <button class="text-white/60 hover:text-white text-xs shrink-0">
            "Close"
-         <div class="max-h-96 overflow-y-auto pr-2 whitespace-pre-line" style="color: rgb(var(--c-reader-soft)); font-size: 17px; line-height: 1.95">
          <p class="text-white/60 text-[11px]">
           <svg aria-hidden="true" class="w-3.5 h-3.5 inline -mt-0.5 mr-1" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
            <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">

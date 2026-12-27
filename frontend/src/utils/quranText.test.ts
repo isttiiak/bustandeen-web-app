@@ -276,23 +276,76 @@ describe('loadSurahText', () => {
     });
   });
 
-  it('does not let a slow answer hold up the Arabic', async () => {
-    vi.useFakeTimers();
-    try {
+  describe('when an answer is slow', () => {
+    /** Both sites answer after `ms`; the Arabic is in the app itself. */
+    const slow = (ms: number) => {
+      const quick = fetch;
       vi.stubGlobal('fetch', (input: string, init?: RequestInit) =>
         input.startsWith('/quran/uthmani/')
-          ? Promise.resolve(new Response(rawSurah(110)))
-          : new Promise((_, reject) => {
-              if (!init?.signal) reject(new TypeError('Failed to fetch'));
+          ? quick(input)
+          : new Promise((resolve, reject) => {
+              setTimeout(() => resolve(quick(input)), ms);
               init?.signal?.addEventListener('abort', () => reject(new Error('aborted')));
             })
       );
-      const loading = loadSurahText(110, ['en.sahih'], true);
-      await vi.advanceTimersByTimeAsync(5000);
-      expect((await loading).map((a) => a.arabic)).toEqual(arabicAyahs(surahFile(110)));
-    } finally {
-      vi.useRealTimers();
-    }
+    };
+    beforeEach(() => {
+      serverAnswer = lines(3);
+      vi.useFakeTimers();
+    });
+    afterEach(() => vi.useRealTimers());
+
+    it('the Arabic comes first, and the lines when they arrive', async () => {
+      slow(8000);
+      const onLate = vi.fn();
+      const loading = loadSurahText(110, ['qf.161', 'en.sahih'], true, onLate);
+      await vi.advanceTimersByTimeAsync(1500);
+      const now = await loading;
+      expect(now.map((a) => a.arabic)).toEqual(arabicAyahs(surahFile(110)));
+      expect(now[0]).toMatchObject({ translations: ['', ''], transliteration: '' });
+      expect(onLate).not.toHaveBeenCalled();
+
+      await vi.advanceTimersByTimeAsync(7000);
+      expect(onLate).toHaveBeenCalledTimes(1);
+      expect(onLate.mock.calls[0]?.[0]).toMatchObject([
+        { ...now[0], translations: ['line 1', 'en.sahih 1'], transliteration: 'line 1' },
+        { translations: ['line 2', 'en.sahih 2'], transliteration: 'line 2' },
+        { translations: ['line 3', 'en.sahih 3'], transliteration: 'line 3' },
+      ]);
+    });
+
+    it('a quick answer is not given twice', async () => {
+      slow(300);
+      const onLate = vi.fn();
+      const loading = loadSurahText(110, ['qf.162'], false, onLate);
+      await vi.advanceTimersByTimeAsync(300);
+      expect((await loading)[0]?.translations).toEqual(['line 1']);
+      await vi.advanceTimersByTimeAsync(30_000);
+      expect(onLate).not.toHaveBeenCalled();
+    });
+
+    it('a copy on the device is shown meanwhile, and renewed for the next visit', async () => {
+      slow(8000);
+      const key = 'bustandeen_quran_qf_qf.163_110';
+      store.set(key, {
+        at: Date.now() - 2 * 24 * 60 * 60 * 1000,
+        ayat: ['old 1', 'old 2', 'old 3'],
+      });
+      const loading = loadSurahText(110, ['qf.163']);
+      await vi.advanceTimersByTimeAsync(1500);
+      expect((await loading)[0]?.translations).toEqual(['old 1']);
+      await vi.advanceTimersByTimeAsync(7000);
+      expect(store.get(key)).toMatchObject({ ayat: ['line 1', 'line 2', 'line 3'] });
+    });
+
+    it('our server is given up after 20 seconds', async () => {
+      slow(60_000);
+      const loading = loadSurahText(110, ['qf.213']);
+      await vi.advanceTimersByTimeAsync(20_000);
+      const ayat = await loading;
+      expect(ayat[0]?.translations).toEqual(['']);
+      expect(ayat[0]?.arabic).toBeTruthy();
+    });
   });
 
   it.each([

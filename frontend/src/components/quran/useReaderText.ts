@@ -102,18 +102,25 @@ export function useReaderText({
     setResumeAyah(null);
     resumePromptDoneRef.current = false;
     suppressSaveRef.current = false;
-    loadedEditionsRef.current = `${selectedTranslations().join(',')}|${showTranslit ? 'tr' : ''}`;
+    const key = `${selectedTranslations().join(',')}|${showTranslit ? 'tr' : ''}`;
+    loadedEditionsRef.current = key;
+    // The lines that came after the Arabic, perhaps before the list
+    let late: AyahText[] | undefined;
     // The surah list is only the header (name, ayah count); the Arabic is
     // bundled, so a failed list (offline before it was ever cached) must not
     // stop the surah from opening.
     Promise.all([
       loadSurahList().catch((): SurahMeta[] => []),
-      loadSurahText(surahNo, undefined, showTranslit),
+      loadSurahText(surahNo, undefined, showTranslit, (text) => {
+        late = text;
+        // Not over a translation chosen in the meantime
+        if (alive && loadedEditionsRef.current === key) setAyat(text);
+      }),
     ])
       .then(([list, text]) => {
         if (!alive) return;
         setSurahs(list);
-        setAyat(text);
+        setAyat(late ?? text);
         const initialIdx = Math.min(text.length - 1, Math.max(0, startAyah - 1));
         setIdx(initialIdx);
         reading.restart(initialIdx);
@@ -141,7 +148,9 @@ export function useReaderText({
   useEffect(() => {
     if (loadedEditionsRef.current === null || loadedEditionsRef.current === editionsKey) return;
     let alive = true;
-    loadSurahText(surahNo, undefined, showTranslit)
+    loadSurahText(surahNo, undefined, showTranslit, (text) => {
+      if (alive) setAyat(text);
+    })
       .then((text) => {
         if (!alive) return;
         loadedEditionsRef.current = editionsKey;

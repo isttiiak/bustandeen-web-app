@@ -2,6 +2,15 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.233.1 - Late translations still appear, and tafsir is easier to read - 2026-12-27
+
+### Fixed
+
+- **After a quiet time our server can need 8 seconds for its first answer, and the reader stopped waiting after 5**: the translation or transliteration then stayed away until the surah was opened again. The Arabic now waits 1.5 seconds at most, and the other lines are added when they arrive (up to 20 seconds), without moving the reader. The same goes for the translations of alquran.cloud, and for share cards, Hifz, saved āyāt and notes (`loadSurahText`, `onLate`).
+- A translation kept on the device is shown when its renewal is slow; the renewed one is there at the next visit.
+- **Tafsir** (`TafsirText.tsx`): headings are bold, a quote that is all Arabic is set from the right, and "no text for this āyah" is also in Bangla. The words are unchanged.
+- The line about the numbers in Zakaria's translation wrote [১]; the text has [1].
+
 ## v5.233.0 - Four Bangla translations from Quran Foundation - 2026-12-27
 
 ### Added

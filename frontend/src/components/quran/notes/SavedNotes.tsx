@@ -49,10 +49,11 @@ export function SavedNotes({ surahs }: { surahs: SurahMeta[] }) {
   useEffect(() => {
     let alive = true;
     for (const surah of needed ? needed.split(',').map(Number) : []) {
-      loadSurahText(surah)
-        .then((text) => {
-          if (alive) setTexts((prev) => ({ ...prev, [surah]: text }));
-        })
+      const show = (text: AyahText[]) => {
+        if (alive) setTexts((prev) => ({ ...prev, [surah]: text }));
+      };
+      loadSurahText(surah, undefined, false, show)
+        .then(show)
         .catch(() => {
           /* the note still shows, without its āyah */
         });

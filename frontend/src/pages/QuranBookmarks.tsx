@@ -92,10 +92,11 @@ export default function QuranBookmarks() {
   useEffect(() => {
     if (openSurah == null || texts[openSurah]) return;
     let alive = true;
-    loadSurahText(openSurah)
-      .then((t) => {
-        if (alive) setTexts((prev) => ({ ...prev, [openSurah]: t }));
-      })
+    const show = (t: AyahText[]) => {
+      if (alive) setTexts((prev) => ({ ...prev, [openSurah]: t }));
+    };
+    loadSurahText(openSurah, undefined, false, show)
+      .then(show)
       .catch(() => {});
     return () => {
       alive = false;

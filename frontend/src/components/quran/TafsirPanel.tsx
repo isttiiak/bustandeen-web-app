@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { BookOpenIcon } from '@heroicons/react/24/outline';
 import { TAFSIRS } from '../../utils/tafsir.js';
+import { TafsirText } from './TafsirText.js';
 import type { QuranReaderState } from './useQuranReader.js';
 
 /** The edition, its text and its source. Calm reading surface: warm dark ground
@@ -58,12 +59,11 @@ export function TafsirPanel({
         </p>
       ) : (
         <>
-          <div
-            className={`${sheet ? '' : 'max-h-96 overflow-y-auto pr-2 '}whitespace-pre-line`}
+          <TafsirText
+            tafsir={tafsir.data}
             style={tafsirTextStyle}
-          >
-            {tafsir.data?.text}
-          </div>
+            className={sheet ? '' : 'max-h-96 overflow-y-auto pr-2'}
+          />
           <p className="text-white/60 text-[11px]">
             <BookOpenIcon className="w-3.5 h-3.5 inline -mt-0.5 mr-1" aria-hidden="true" />
             {tafsir.data?.resourceName} · {t('quranReader.sourcedFromLower', 'sourced from')}{' '}

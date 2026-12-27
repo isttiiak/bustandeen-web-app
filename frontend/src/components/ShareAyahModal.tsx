@@ -98,15 +98,12 @@ export default function ShareAyahModal({
     if (!open || editions.length === 0) return;
     let alive = true;
     setLoading(true);
-    loadSurahText(surahNo, editions, translitOn)
-      .then((text) => {
-        if (!alive) return;
-        setAyah(text.find((a) => a.numberInSurah === ayahNumberInSurah) ?? null);
-        setLoading(false);
-      })
-      .catch(() => {
-        if (alive) setLoading(false);
-      });
+    const show = (text: AyahText[]) => {
+      if (!alive) return;
+      setAyah(text.find((a) => a.numberInSurah === ayahNumberInSurah) ?? null);
+      setLoading(false);
+    };
+    loadSurahText(surahNo, editions, translitOn, show).then(show, () => alive && setLoading(false));
     return () => {
       alive = false;
     };

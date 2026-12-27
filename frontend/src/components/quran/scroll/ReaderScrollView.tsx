@@ -92,7 +92,14 @@ export function ReaderScrollView({
       fs.arabic,
       arabicFont.stack,
       ...(view === 'list'
-        ? [fs.translit, fs.translation, showTranslit, ayat[0]?.translations.length]
+        ? [
+            fs.translit,
+            fs.translation,
+            showTranslit,
+            // Lines that come after the Arabic move everything below them.
+            !!ayat[0]?.transliteration,
+            ...(ayat[0]?.translations.map(Boolean) ?? []),
+          ]
         : []),
     ].join('|'),
     paused: loading || sheetOpen || reader.resumeAyah !== null,

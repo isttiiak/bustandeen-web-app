@@ -207,7 +207,6 @@
           ":"
           "1"
           "·"
-         <div class="whitespace-pre-line" style="color: rgb(var(--c-reader-soft)); font-size: 17px; line-height: 1.95">
          <p class="text-white/50 text-[10px] mt-4">
           "Sourced from"
           <a class="underline" rel="noreferrer" target="_blank">

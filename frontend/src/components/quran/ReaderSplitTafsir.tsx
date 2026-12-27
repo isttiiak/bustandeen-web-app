@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { BookOpenIcon } from '@heroicons/react/24/outline';
 import { TAFSIRS } from '../../utils/tafsir.js';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
+import { TafsirText } from './TafsirText.js';
 import type { QuranReaderState } from './useQuranReader.js';
 
 /** Fullscreen only: the draggable divider and the tafsir beside the āyah (stacked below on mobile). */
@@ -76,9 +77,7 @@ export function ReaderSplitTafsir({ reader }: { reader: QuranReaderState }) {
                   {formatLocaleNumber(surahNo)}:{formatLocaleNumber(ayahNo)} ·{' '}
                   {tafsir.data?.resourceName}
                 </p>
-                <div className={`whitespace-pre-line`} style={tafsirTextStyle}>
-                  {tafsir.data?.text}
-                </div>
+                <TafsirText tafsir={tafsir.data} style={tafsirTextStyle} />
                 <p className="text-white/50 text-[10px] mt-4">
                   {t('quranReader.sourcedFromPrefix', 'Sourced from')}{' '}
                   <a className="underline" href={tafsir.data?.url} target="_blank" rel="noreferrer">

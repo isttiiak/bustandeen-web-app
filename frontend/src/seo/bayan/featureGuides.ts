@@ -418,7 +418,7 @@ export const FEATURE_GUIDES: Guide[] = [
           {
             heading: 'Numbers in brackets',
             paragraphs: [
-              "Abu Bakr Zakaria's translation has numbers such as [১]. They point to the notes in his tafsir, which you can choose in the tafsir panel. They are not part of the āyah.",
+              "Abu Bakr Zakaria's translation has numbers such as [1]. They point to the notes in his tafsir, which you can choose in the tafsir panel. They are not part of the āyah.",
             ],
           },
           {
@@ -465,7 +465,7 @@ export const FEATURE_GUIDES: Guide[] = [
           {
             heading: 'বন্ধনীর সংখ্যা',
             paragraphs: [
-              'আবু বকর জাকারিয়ার অনুবাদে [১]-এর মতো সংখ্যা আছে। এগুলো তাঁর তাফসীরের টীকার নম্বর। তাফসীর অংশে সেই তাফসীর বেছে নিতে পারেন। সংখ্যাগুলো আয়াতের অংশ নয়।',
+              'আবু বকর জাকারিয়ার অনুবাদে [1]-এর মতো সংখ্যা আছে। এগুলো তাঁর তাফসীরের টীকার নম্বর। তাফসীর অংশে সেই তাফসীর বেছে নিতে পারেন। সংখ্যাগুলো আয়াতের অংশ নয়।',
             ],
           },
           {
