@@ -8,7 +8,7 @@ import {
   QuestionMarkCircleIcon,
   CheckCircleIcon,
 } from '@heroicons/react/24/outline';
-import { loadSurahText, surahDisplayName, type SurahMeta } from '../utils/quranData.js';
+import { loadSurahArabic, surahDisplayName, type SurahMeta } from '../utils/quranData.js';
 import type { HifzResult } from '../hooks/useHifz.js';
 
 interface Props {
@@ -44,7 +44,7 @@ export default function HifzReviewModal({
     setLoadError(false);
     setRevealPct(0);
     setTappedOpen(new Set());
-    loadSurahText(surah)
+    loadSurahArabic(surah)
       .then((ayat) => {
         if (!alive) return;
         const found = ayat.find((a) => a.numberInSurah === ayah);

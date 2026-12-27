@@ -21,6 +21,26 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.234.1',
+    date: '2026-12-27',
+    text: {
+      en: {
+        title: 'Translations that arrive late still appear',
+        fixed: [
+          'When the connection or our server is slow, the Arabic opens first and the translation and transliteration are added when they arrive. Before, they could stay away until you opened the surah again.',
+          'In a tafsir, headings are now bold and Arabic quotes are set from the right. The words are the same.',
+        ],
+      },
+      bn: {
+        title: 'দেরিতে এলেও অনুবাদ দেখা যাবে',
+        fixed: [
+          'ইন্টারনেট বা আমাদের সার্ভার ধীর হলে আগে আরবি খুলবে, আর অনুবাদ ও উচ্চারণ এলেই যোগ হবে। আগে সূরাটি আবার না খোলা পর্যন্ত সেগুলো না-ও আসতে পারত।',
+          'তাফসীরে শিরোনাম এখন মোটা অক্ষরে, আর আরবি উদ্ধৃতি ডান দিক থেকে শুরু হয়। লেখা একই আছে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.234.0',
     date: '2026-12-27',
     text: {

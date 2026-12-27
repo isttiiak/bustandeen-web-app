@@ -82,7 +82,7 @@ export function TranslationSettings({
         <p className="text-white/70 text-[11px] leading-relaxed">
           {t(
             'quranSettings.zakariaNotes',
-            "Abu Bakr Zakaria's translation has numbers in brackets, such as [১]. They belong to the notes in his tafsir, not to the āyah."
+            "Abu Bakr Zakaria's translation has numbers in brackets, such as [1]. They belong to the notes in his tafsir, not to the āyah."
           )}
         </p>
       )}

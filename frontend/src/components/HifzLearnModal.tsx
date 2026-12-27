@@ -5,6 +5,7 @@ import { m as motion } from 'framer-motion';
 import { BookOpenIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import {
   loadSurahText,
+  type AyahText,
   surahDisplayName,
   selectedTranslations,
   TRANSLATIONS,
@@ -52,20 +53,21 @@ export default function HifzLearnModal({
     let alive = true;
     setAyat(null);
     setLoadError(false);
-    loadSurahText(surah, editions, true)
-      .then((list) => {
-        if (!alive) return;
-        const found = list.find((a) => a.numberInSurah === ayah);
-        if (!found) {
-          setLoadError(true);
-          return;
-        }
-        setAyat({
-          arabic: found.arabic,
-          transliteration: found.transliteration,
-          translations: found.translations,
-        });
-      })
+    const show = (list: AyahText[]) => {
+      if (!alive) return;
+      const found = list.find((a) => a.numberInSurah === ayah);
+      if (!found) {
+        setLoadError(true);
+        return;
+      }
+      setAyat({
+        arabic: found.arabic,
+        transliteration: found.transliteration,
+        translations: found.translations,
+      });
+    };
+    loadSurahText(surah, editions, true, show)
+      .then(show)
       .catch(() => {
         if (alive) setLoadError(true);
       });

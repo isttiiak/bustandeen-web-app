@@ -16,6 +16,7 @@ import { SURAH_MEANINGS_BN } from './surahMeaningsBn.js';
 import { mendTranslation } from './translationFixes.js';
 import { isQfTranslation, loadQfTranslation } from './quranTranslationQf.js';
 import { loadTransliteration } from './quranTransliteration.js';
+import { soonOr } from './soonOr.js';
 import { idbGet, idbRemove, idbSet } from './idbCache.js';
 
 export interface SurahMeta {
@@ -270,33 +271,57 @@ export async function loadSurahArabic(surah: number): Promise<AyahText[]> {
  * for one surah, plus the transliteration when requested (pronunciation aid).
  * If the translations can't be fetched (offline and not cached yet) the Arabic
  * still loads, with empty translations; the next open tries again. The same
- * goes for the transliteration, which is not kept for offline. */
+ * goes for the transliteration, which is not kept for offline.
+ *
+ * With `onLate` the Arabic waits for those lines only a moment. What was not there by
+ * then is empty in the answer, and `onLate` gets the surah again once all have come. */
 export async function loadSurahText(
   surah: number,
   editions?: string[],
-  withTranslit = false
+  withTranslit = false,
+  onLate?: (ayat: AyahText[]) => void
 ): Promise<AyahText[]> {
   const eds = (editions?.length ? editions : selectedTranslations()).slice(0, 2);
 
   const count = SURAH_AYAH_COUNTS[surah] ?? 0;
   const fromApi = eds.filter((id) => !isQfTranslation(id));
 
-  const [text, extras, fromQf, translit] = await Promise.all([
-    loadTanzilSurah(surah),
-    fromApi.length ? loadAyahExtras(surah, fromApi).catch(() => undefined) : undefined,
-    Promise.all(eds.map((id) => (isQfTranslation(id) ? loadQfTranslation(id, surah, count) : []))),
-    withTranslit ? loadTransliteration(surah, count) : undefined,
-  ]);
-  return arabicOf(text).map((a, i) => ({
-    ...a,
-    // Mended here and not when saving, so copies already on a device are too.
-    translations: eds.map((id, e) =>
-      isQfTranslation(id)
-        ? (fromQf[e]?.[i] ?? '')
-        : mendTranslation(id, surah, i + 1, extras?.[i]?.translations[fromApi.indexOf(id)] ?? '')
+  // Each is filled in when it comes.
+  let extras: AyahExtras[] | undefined;
+  const fromQf: Array<string[] | undefined> = [];
+  let translit: string[] | undefined;
+  let whole = false;
+  const lines = Promise.all([
+    fromApi.length &&
+      loadAyahExtras(surah, fromApi).then(
+        (got) => (extras = got),
+        () => undefined
+      ),
+    ...eds.map(
+      async (id, e) =>
+        isQfTranslation(id) && (fromQf[e] = await loadQfTranslation(id, surah, count))
     ),
-    ...(withTranslit ? { transliteration: translit?.[i] ?? '' } : {}),
-  }));
+    withTranslit && loadTransliteration(surah, count).then((got) => (translit = got)),
+  ]).then(() => (whole = true));
+
+  const [text] = await Promise.all([
+    loadTanzilSurah(surah),
+    onLate ? soonOr(lines, undefined) : lines,
+  ]);
+  const compose = (): AyahText[] =>
+    arabicOf(text).map((a, i) => ({
+      ...a,
+      // Mended here and not when saving, so copies already on a device are too.
+      translations: eds.map((id, e) =>
+        isQfTranslation(id)
+          ? (fromQf[e]?.[i] ?? '')
+          : mendTranslation(id, surah, i + 1, extras?.[i]?.translations[fromApi.indexOf(id)] ?? '')
+      ),
+      ...(withTranslit ? { transliteration: translit?.[i] ?? '' } : {}),
+    }));
+  // In a turn of its own, so that it never comes before the answer itself.
+  if (!whole && onLate) void lines.then(() => setTimeout(() => onLate(compose())));
+  return compose();
 }
 
 /** EveryAyah's per-āyah folders, one per reciter in Quran settings. Each was

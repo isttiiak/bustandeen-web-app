@@ -303,6 +303,10 @@ export interface TafsirResult {
   editionId: number;
   language: 'en' | 'bn';
   url: string;
+  /** False when this edition has no text for the āyah */
+  available?: boolean;
+  /** Which paragraphs of `text` are headings */
+  headings?: number[];
 }
 
 /** Authentic tafsir for an āyah (Quran Foundation, through our server). */

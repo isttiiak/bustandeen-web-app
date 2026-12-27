@@ -1,0 +1,3 @@
+# False alarms of the secret scan, one finding per line (commit:file:rule:line).
+# The name of an IndexedDB entry in a test, not a secret. The line itself is gone since.
+a47488f2a5b96ed304f2f0b56900307f4a33367e:frontend/src/utils/quranText.test.ts:generic-api-key:329

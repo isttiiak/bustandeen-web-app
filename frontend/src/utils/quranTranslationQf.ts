@@ -6,6 +6,7 @@
 // connection: we ask again after a day, and copies nobody has renewed for 7 days are deleted.
 
 import { fetchQfSurah } from './qfSurah.js';
+import { soonOr } from './soonOr.js';
 import { idbGet, idbKeys, idbRemove, idbSet } from './idbCache.js';
 
 /** Something of Quran Foundation's on the device */
@@ -39,15 +40,8 @@ export async function removeOld(): Promise<void> {
   }
 }
 
-/** One text per āyah. Undefined when there is neither an answer nor a copy. */
-export async function loadQfTranslation(
-  id: string,
-  surah: number,
-  ayahCount: number
-): Promise<string[] | undefined> {
-  const key = `${PREFIX}${id}_${surah}`;
-  const saved = await idbGet<Saved>(key);
-  if (saved && isWithin(saved, 1)) return saved.ayat;
+/** Asks our server again and keeps the answer on the device. */
+async function renew(id: string, surah: number, ayahCount: number, key: string, saved?: Saved) {
   const number = id.slice('qf.'.length);
   const ayat = await fetchQfSurah(`translation?id=${number}&surah=${surah}`, ayahCount);
   if (ayat === undefined) return saved?.ayat;
@@ -58,4 +52,18 @@ export async function loadQfTranslation(
   await idbSet(key, { at: Date.now(), ayat } satisfies Saved);
   void removeOld();
   return ayat;
+}
+
+/** One text per āyah. Undefined when there is neither an answer nor a copy. */
+export async function loadQfTranslation(
+  id: string,
+  surah: number,
+  ayahCount: number
+): Promise<string[] | undefined> {
+  const key = `${PREFIX}${id}_${surah}`;
+  const saved = await idbGet<Saved>(key);
+  if (saved && isWithin(saved, 1)) return saved.ayat;
+  const renewed = renew(id, surah, ayahCount, key, saved);
+  // A copy at hand is shown when the answer is slow; the next visit has the new one.
+  return saved ? soonOr(renewed, saved.ayat) : renewed;
 }
