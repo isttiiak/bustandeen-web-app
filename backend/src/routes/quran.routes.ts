@@ -13,6 +13,8 @@ import {
   quranTafsirSchema,
   quranTranslationSchema,
   quranTransliterationSchema,
+  quranMushafPageSchema,
+  quranMushafFontSchema,
   quranRecitationSchema,
   quranResumeSchema,
   quranDuaBookmarkSchema,
@@ -73,6 +75,15 @@ router.get(
 
 // GET /api/quran/translation?id=&surah= — a surah in one of our Bangla translations
 router.get('/translation', validate(quranTranslationSchema), quranController.getTranslation);
+
+// GET /api/quran/mushaf/index — the first āyah that begins on each page of the muṣḥaf
+router.get('/mushaf/index', quranController.getMushafIndex);
+
+// GET /api/quran/mushaf/page?page= — which word stands on which line (codes for the page's font)
+router.get('/mushaf/page', validate(quranMushafPageSchema), quranController.getMushafPage);
+
+// GET /api/quran/mushaf/font?font=&page= — the font of one page, for our own reader
+router.get('/mushaf/font', validate(quranMushafFontSchema), quranController.getMushafFont);
 
 // GET /api/quran/recitation?reciter=&surah= — where a surah's audio is
 router.get('/recitation', validate(quranRecitationSchema), quranController.getRecitation);

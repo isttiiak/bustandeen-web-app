@@ -4,6 +4,8 @@ import { QURAN_NOTE_MAX } from '../models/QuranNote.js';
 import { QURAN_SESSION_MODES } from '../models/QuranReadingSession.js';
 import { RECITER_KEYS } from '../services/recitation.service.js';
 import { isTafsirEdition, TRANSLATION_IDS } from '../services/quranText.service.js';
+import { MUSHAF_FONTS } from '../services/quranMushaf.service.js';
+import { MUSHAF_PAGES } from '../services/quranMushaf.shape.js';
 import { clientToday, replayedClientToday } from './clientDay.js';
 
 /**
@@ -164,6 +166,18 @@ export const quranTranslationSchema = z.object({
 
 export const quranTransliterationSchema = z.object({
   query: z.object({ surah: surahInQuery }),
+  body: z.object({}).optional(),
+});
+
+const pageInQuery = digits.pipe(z.number().int().min(1).max(MUSHAF_PAGES));
+
+export const quranMushafPageSchema = z.object({
+  query: z.object({ page: pageInQuery }),
+  body: z.object({}).optional(),
+});
+
+export const quranMushafFontSchema = z.object({
+  query: z.object({ font: z.enum(MUSHAF_FONTS), page: pageInQuery }),
   body: z.object({}).optional(),
 });
 

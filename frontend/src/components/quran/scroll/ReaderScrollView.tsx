@@ -11,12 +11,17 @@ import { DuaContext } from '../DuaContext.js';
 import { useAyahActions } from '../useAyahActions.js';
 import type { QuranReaderState } from '../useQuranReader.js';
 import { AyahRow, type ReaderTextStyle } from './AyahRow.js';
+import { MushafMissing, MushafPages } from './MushafPages.js';
+import { LOOK_BAR_PX } from './PageLookBar.js';
 import { PageText } from './PageText.js';
 import { RecitationBar } from './RecitationBar.js';
 import { ScrollHeader } from './ScrollHeader.js';
 import { SurahArch } from './SurahArch.js';
 import { SurahEnd } from './SurahEnd.js';
+import { TajwidKey } from './TajwidKey.js';
 import { TafsirSheet } from './TafsirSheet.js';
+import { useMushafPages } from './useMushafPages.js';
+import { usePageLook } from './usePageLook.js';
 import { useScrollAudio } from './useScrollAudio.js';
 import { HEADER_PX, useScrollPlace, type ScrollSpot } from './useScrollPlace.js';
 import { useScrollSections } from './useScrollSections.js';
@@ -27,7 +32,8 @@ const same = (a: ScrollSpot | null, b: ScrollSpot | null) =>
 
 /**
  * Reading by scrolling. List: one surah, an āyah per row with its pronunciation
- * and meaning. Page: Arabic only, flowing on from surah to surah.
+ * and meaning. Page: Arabic only, flowing on from surah to surah, in our own text or
+ * as the pages of the muṣḥaf.
  */
 export function ReaderScrollView({
   reader,
@@ -40,6 +46,7 @@ export function ReaderScrollView({
 }) {
   const { t, i18n } = useTranslation();
   const {
+    mode,
     surahNo,
     idx,
     ayat,
@@ -60,13 +67,25 @@ export function ReaderScrollView({
     wordsOnScreenRef,
   } = reader;
   const boxRef = useRef<HTMLDivElement>(null);
-  const { sections, endless, hasMore, failed, loadNext } = useScrollSections(reader);
+  const flowing = useScrollSections(reader);
+  const page = usePageLook();
+  // A selection of a few āyāt stays our text: it is not whole pages.
+  const hasLooks = view === 'page' && mode !== 'bundle';
+  const isMushaf = hasLooks && page.look === 'mushaf';
+  const { colours, dark } = page;
+  const look = useMemo(() => ({ colours, dark }), [colours, dark]);
+  const mushaf = useMushafPages(reader, isMushaf, look);
+  const { sections, hasMore, failed, loadNext } = isMushaf ? mushaf : flowing;
+  const { endless } = flowing;
+  const [keyOpen, setKeyOpen] = useState(false);
+  const headerPx = HEADER_PX + (hasLooks ? LOOK_BAR_PX : 0);
   const { act, isSaved, isNoted } = useAyahActions(reader, gate);
   const [picked, setPicked] = useState<ScrollSpot | null>(null);
   // A green number the moment an āyah is counted
   const [, setCountedAt] = useState(0);
 
-  const sheetOpen = reader.shareOpen || reader.noteOpen || reader.tafsirOpen || reader.settingsOpen;
+  const sheetOpen =
+    keyOpen || reader.shareOpen || reader.noteOpen || reader.tafsirOpen || reader.settingsOpen;
 
   const markSpots = (spots: ScrollSpot[]) => {
     for (const s of sections) {
@@ -88,7 +107,10 @@ export function ReaderScrollView({
     sections,
     view,
     start: { surah: surahNo, idx },
+    origin: isMushaf ? mushaf.origin : sections[0]?.surah,
+    headerPx,
     layoutKey: [
+      isMushaf,
       fs.arabic,
       arabicFont.stack,
       ...(view === 'list'
@@ -104,7 +126,7 @@ export function ReaderScrollView({
       wordsOnScreenRef.current = words;
     },
   });
-  const { scrollTo, inView, userScrollRef } = place;
+  const { scrollTo, inView, userScrollRef, addedAbove } = place;
 
   // Taken to an āyah by the jump menu or "Continue": the page goes there.
   const movesSeen = useRef(moves);
@@ -154,7 +176,7 @@ export function ReaderScrollView({
     (spot: ScrollSpot) => setPicked((p) => (same(p, spot) ? null : spot)),
     []
   );
-  useEffect(() => setPicked(null), [view]);
+  useEffect(() => setPicked(null), [view, isMushaf]);
   useEffect(() => {
     if (!picked || sheetOpen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -176,12 +198,16 @@ export function ReaderScrollView({
     [fs, arabicFont]
   );
 
-  const nameOf = (surah: number) => {
-    const meta = surahs.find((s) => s.number === surah);
-    return meta
-      ? surahDisplayName(meta, i18n.language)
-      : `${t('quranReader.surah')} ${formatLocaleNumber(surah)}`;
-  };
+  const nameOf = useCallback(
+    (surah: number) => {
+      const meta = surahs.find((s) => s.number === surah);
+      return meta
+        ? surahDisplayName(meta, i18n.language)
+        : `${t('quranReader.surah')} ${formatLocaleNumber(surah)}`;
+    },
+    [surahs, i18n.language, t]
+  );
+  const openKey = useCallback(() => setKeyOpen(true), []);
   const titleOf = (spot: ScrollSpot) =>
     `${nameOf(spot.surah)} · ${formatLocaleNumber(spot.idx + 1)}`;
 
@@ -194,7 +220,7 @@ export function ReaderScrollView({
 
   return createPortal(
     <div className="fixed inset-0 z-[45] bg-reader-via">
-      <ScrollHeader reader={reader} away={place.headerAway} />
+      <ScrollHeader reader={reader} away={place.headerAway} page={hasLooks ? page : null} />
       {/* How far into the surah */}
       <div aria-hidden="true" className="absolute inset-x-0 top-0 z-30 h-0.5 pointer-events-none">
         <div
@@ -209,15 +235,18 @@ export function ReaderScrollView({
         tabIndex={0}
         role="region"
         aria-label={t(`quranReader.view.${view}`)}
-        className="absolute inset-0 overflow-y-auto overscroll-contain outline-none"
+        // On the muṣḥaf pages we keep the place ourselves when one is added above
+        className={`absolute inset-0 overflow-y-auto overscroll-contain outline-none ${isMushaf ? '[overflow-anchor:none]' : ''}`}
       >
         <div
           className="max-w-3xl mx-auto pb-44"
-          style={{ paddingTop: `calc(${HEADER_PX}px + 0.5rem)` }}
+          style={{ paddingTop: `calc(${headerPx}px + 0.5rem)` }}
         >
           {!first && (
             <div className="min-h-[60dvh] grid place-items-center px-6 text-center">
-              {loading || ayat.length > 0 ? (
+              {isMushaf && failed ? (
+                <MushafMissing onRetry={mushaf.retry} onText={() => page.changeLook('text')} />
+              ) : loading || ayat.length > 0 ? (
                 <span className="loading loading-spinner loading-lg text-brand-emerald" />
               ) : (
                 <p role="alert" className="text-white/80 text-sm">
@@ -227,7 +256,21 @@ export function ReaderScrollView({
             </div>
           )}
 
-          {sections.map((s, n) => {
+          {isMushaf && (
+            <MushafPages
+              mushaf={mushaf}
+              boxRef={boxRef}
+              addedAbove={addedAbove}
+              look={look}
+              picked={picked}
+              reciting={reciting}
+              onPick={onPick}
+              nameOf={nameOf}
+              onKey={openKey}
+            />
+          )}
+
+          {(isMushaf ? [] : sections).map((s, n) => {
             const reading = readingOf(s.surah);
             return (
               <section key={s.surah} aria-label={nameOf(s.surah)}>
@@ -376,6 +419,7 @@ export function ReaderScrollView({
       </div>
 
       {reader.tafsirOpen && <TafsirSheet reader={reader} />}
+      {keyOpen && <TajwidKey dark={dark} onClose={() => setKeyOpen(false)} />}
     </div>,
     document.body
   );

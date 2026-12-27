@@ -2,6 +2,19 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.234.0 - The pages of the muṣḥaf - 2026-12-27
+
+### Added
+
+- **The Page view can show the pages of the muṣḥaf** (Muṣḥaf | Text in the header; Text stays the default): Quran Foundation's 604 pages with their QCF V4 tajwid fonts, the printed lines, one page under another. A few chosen āyāt (`bundle`) stay text. Listening, saving, notes, sharing, tafsir, place, count and timer work as before.
+- **Tajwid colours** only from the fonts themselves (their palettes 0 and 1), with a switch (their plain palettes 3 and 4) and a colour key with Quran.com's names. No colour is ours.
+- `mushafs:19` joins the daily content sync. `services/quranMushaf.shape.ts` checks every word, line and heading and refuses a copy that is not whole. It is always synced last, so one that fails cannot take the time of the other texts.
+- `GET /api/quran/mushaf/index`, `/mushaf/page?page=` and `/mushaf/font?font=&page=`, open to guests. Fonts are handed on by our server, so Quran Foundation does not see the reader's device. Without a copy: 503 (`mushaf_unavailable`).
+- The codes of a page are other Arabic letters in any other font, so nothing of a page is shown before its font is there. Screen readers and the keyboard get our Tanzil text, an āyah at a time.
+- Opened pages work offline: the lines in IndexedDB (asked again after a day, deleted when not renewed for 7 days), the fonts in their own cache of the service worker (`mushaf-fonts`).
+- `npm run check:mushaf-sync` (backend) says whether our account may sync the pages. It uses no database.
+- Bayan guide `mushaf-pages`, Privacy page, credits and references updated.
+
 ## v5.233.0 - Four Bangla translations from Quran Foundation - 2026-12-27
 
 ### Added

@@ -1989,6 +1989,21 @@
       "frontend/src/seo/locales/ramadanSheet.ts"
     ]
   },
+  "data:qf-mushaf": {
+    "places": [
+      {
+        "page": "bayan",
+        "section": "Credits and How we calculate",
+        "sectionBn": "কৃতজ্ঞতা ও হিসাব পদ্ধতি",
+        "text": "The muṣḥaf pages"
+      }
+    ],
+    "files": [
+      "backend/src/services/quranMushaf.service.ts",
+      "frontend/src/components/quran/scroll/MushafPages.tsx",
+      "frontend/src/seo/bayan/featureGuides.ts"
+    ]
+  },
   "data:qf-translations": {
     "places": [
       {

@@ -11,6 +11,12 @@ import {
   getTransliteration as findTransliteration,
   listTafsirEditions,
 } from '../services/quranText.service.js';
+import {
+  getMushafFont as findMushafFont,
+  getMushafIndex as findMushafIndex,
+  getMushafPage as findMushafPage,
+  type MushafFont,
+} from '../services/quranMushaf.service.js';
 import { QfUnavailableError } from '../services/quranFoundation.client.js';
 import { runIdempotent } from '../middleware/idempotency.js';
 
@@ -302,13 +308,15 @@ export const getTimeOfDay = async (
  * The reason goes to the log only.
  */
 const answerFromQf = async (
-  what: 'recitation' | 'tafsir' | 'translation' | 'transliteration',
+  what: 'mushaf' | 'recitation' | 'tafsir' | 'translation' | 'transliteration',
   find: () => Promise<object>,
   res: Response,
   next: NextFunction
 ): Promise<void> => {
   try {
-    res.json({ ok: true, ...(await find()) });
+    const found = await find();
+    if (Buffer.isBuffer(found)) res.send(found);
+    else res.json({ ok: true, ...found });
   } catch (err) {
     if (!(err instanceof QfUnavailableError)) {
       next(err);
@@ -357,4 +365,32 @@ export const getTransliteration = (
 export const getTranslation = (req: Request, res: Response, next: NextFunction): Promise<void> => {
   const { id, surah } = req.query as unknown as { id: number; surah: number };
   return answerFromQf('translation', () => findTranslation(id, surah), res, next);
+};
+
+// GET /api/quran/mushaf/index — the first āyah that begins on each page
+export const getMushafIndex = (_req: Request, res: Response, next: NextFunction): Promise<void> =>
+  answerFromQf('mushaf', findMushafIndex, res, next);
+
+// GET /api/quran/mushaf/page?page= — the lines of a page
+export const getMushafPage = (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  const { page } = req.query as unknown as { page: number };
+  return answerFromQf('mushaf', () => findMushafPage(page), res, next);
+};
+
+// GET /api/quran/mushaf/font?font=&page= — the font of a page
+export const getMushafFont = (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  const { font, page } = req.query as unknown as { font: MushafFont; page: number };
+  return answerFromQf(
+    'mushaf',
+    async () => {
+      const file = await findMushafFont(font, page);
+      // Vercel's own cache keeps it too, so Quran Foundation is asked for a page now and then
+      // only. A month: they correct a font at times.
+      res.set('Cache-Control', 'public, max-age=2592000, s-maxage=2592000');
+      res.type('font/woff2');
+      return file;
+    },
+    res,
+    next
+  );
 };

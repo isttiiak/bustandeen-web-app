@@ -279,6 +279,7 @@ export const FEATURE_GUIDES: Guide[] = [
             paragraphs: [
               'Only the Arabic, for those who read fast. The āyāt follow each other without a break. When a surah ends, the next one begins under an arch with its name, for as long as you want to read.',
               'Nothing else is on the page. Tap an āyah to bring up its buttons, and tap it again to hide them.',
+              'At the top you can choose between Text and Muṣḥaf. Muṣḥaf shows the pages as they are printed. It has its own guide.',
             ],
           },
           {
@@ -343,6 +344,7 @@ export const FEATURE_GUIDES: Guide[] = [
             paragraphs: [
               'শুধু আরবি, যারা দ্রুত পড়েন তাদের জন্য। আয়াতগুলো একটির পর একটি একটানা চলে। একটি সূরা শেষ হলে পরেরটি তার নাম লেখা খিলানের নিচে শুরু হয়, যতক্ষণ আপনি পড়তে চান।',
               'পাতায় আর কিছু থাকে না। বোতাম দেখতে আয়াতে ট্যাপ করুন, আবার ট্যাপ করলে চলে যাবে।',
+              'উপরে লেখা ও মুসহাফের মধ্যে বেছে নিতে পারেন। মুসহাফে পৃষ্ঠাগুলো ছাপা মুসহাফের মতো দেখায়। এর আলাদা গাইড আছে।',
             ],
           },
           {
@@ -374,6 +376,129 @@ export const FEATURE_GUIDES: Guide[] = [
             heading: 'উচ্চারণ ও অর্থ',
             paragraphs: [
               'ল্যাটিন হরফে উচ্চারণ শুরুতে চালু থাকে। কুরআন সেটিংসে এটি বন্ধ করতে, পছন্দের অনুবাদ বেছে নিতে এবং লেখার আকার বদলাতে পারেন।',
+            ],
+          },
+        ],
+        cta: 'কুরআন খুলুন',
+      },
+    },
+  },
+  {
+    slug: 'mushaf-pages',
+    parent: 'quran-habit',
+    icon: 'book',
+    appPath: '/quran/read',
+    updated: '2026-12-27',
+    text: {
+      en: {
+        title: 'The muṣḥaf pages',
+        summary: 'Read the Quran page by page as in print, with or without tajwid colours.',
+        sections: [
+          {
+            heading: 'Opening the muṣḥaf',
+            paragraphs: ['The muṣḥaf is part of the Page view.'],
+            steps: [
+              'Open any surah.',
+              'At the top, tap the third icon, Page.',
+              'Under it, choose Muṣḥaf. To go back, choose Text.',
+            ],
+          },
+          {
+            heading: 'How it looks',
+            paragraphs: [
+              'There are 604 pages. Almost every page has 15 lines, and each line has the same words as in the muṣḥaf printed in Madinah. If you learn by heart from that one, every āyah is in the place you know. Other printings, such as many in Bangladesh, can have other lines and pages.',
+              'The letters are as large as your screen allows, so the letter size in Quran settings does not change them. Turn your phone sideways for larger letters.',
+              'A few āyāt chosen for you, such as a duʿā, are shown as text, because they are not whole pages.',
+            ],
+          },
+          {
+            heading: 'Moving through the pages',
+            paragraphs: [
+              'The page with your āyah opens first. Scroll down and the next pages follow. The button at the top adds the page before.',
+              'The menu with the āyah number takes you to any āyah of the surah. The page number and the juz are under each page.',
+            ],
+          },
+          {
+            heading: 'Tajwid colours',
+            paragraphs: [
+              'The colours show where a rule of tajwid applies, such as a madd or a ghunna. They come from Quran Foundation, the makers of Quran.com, and are part of its fonts. We did not choose them.',
+              'Tap Colour key under a page to see what each colour means. The numbers in it are counts, the length of a madd.',
+              'The switch Tajwid colours at the top turns them off and on. The colours are a help. They do not replace learning to recite with a teacher.',
+            ],
+          },
+          {
+            heading: 'The buttons of an āyah',
+            paragraphs: [
+              'Tap an āyah to recite, save, share or note it, or to read its tafsir. Tap it again to hide the buttons. Your place, your daily goal and the timer work as in the other views.',
+            ],
+          },
+          {
+            heading: 'Without internet',
+            paragraphs: [
+              'A page needs the internet the first time you open it. Pages you have opened before also open without it. If a page cannot be loaded, you can read on as text at once.',
+            ],
+          },
+          {
+            heading: 'With a screen reader',
+            paragraphs: [
+              'A screen reader reads the same āyāt from our Arabic text, one at a time, and each one is a button.',
+            ],
+          },
+        ],
+        cta: 'Open the Quran',
+      },
+      bn: {
+        title: 'মুসহাফের পৃষ্ঠা',
+        summary: 'ছাপা মুসহাফের মতো পৃষ্ঠা ধরে কুরআন পড়ুন, তাজবীদের রংসহ বা রং ছাড়া।',
+        sections: [
+          {
+            heading: 'মুসহাফ খোলা',
+            paragraphs: ['মুসহাফ পাবেন পৃষ্ঠা ধরনের ভেতরে।'],
+            steps: [
+              'যেকোনো সূরা খুলুন।',
+              'উপরে তৃতীয় আইকন, পৃষ্ঠা, চাপুন।',
+              'তার নিচে মুসহাফ বেছে নিন। ফিরে যেতে লেখা বেছে নিন।',
+            ],
+          },
+          {
+            heading: 'দেখতে কেমন',
+            paragraphs: [
+              'মোট ৬০৪টি পৃষ্ঠা। প্রায় সব পৃষ্ঠায় ১৫টি লাইন, আর প্রতি লাইনে মদীনায় ছাপা মুসহাফের একই শব্দ থাকে। সেই মুসহাফ দেখে হিফজ করলে প্রতিটি আয়াত আপনার চেনা জায়গাতেই পাবেন। বাংলাদেশের অনেক মুসহাফসহ অন্য ছাপায় লাইন ও পৃষ্ঠা আলাদা হতে পারে।',
+              'পর্দায় যতটা জায়গা আছে, হরফ ততটাই বড় হয়। তাই কুরআন সেটিংসের লেখার আকারে এটি বদলায় না। আরও বড় হরফের জন্য ফোন আড়াআড়ি ধরুন।',
+              'দুআর মতো বেছে দেওয়া কয়েকটি আয়াত লেখা হিসেবেই দেখায়, কারণ সেগুলো পুরো পৃষ্ঠা নয়।',
+            ],
+          },
+          {
+            heading: 'এক পৃষ্ঠা থেকে অন্য পৃষ্ঠায়',
+            paragraphs: [
+              'প্রথমে আপনার আয়াতের পৃষ্ঠাটি খোলে। নিচে স্ক্রল করলে পরের পৃষ্ঠাগুলো আসে। উপরের বোতামে আগের পৃষ্ঠা যোগ হয়।',
+              'আয়াত নম্বরের মেনু থেকে সূরার যেকোনো আয়াতে যেতে পারেন। প্রতি পৃষ্ঠার নিচে পৃষ্ঠা নম্বর ও জুয লেখা থাকে।',
+            ],
+          },
+          {
+            heading: 'তাজবীদের রং',
+            paragraphs: [
+              'কোথায় তাজবীদের কোন নিয়ম আছে, যেমন মাদ বা গুন্নাহ, রং তা দেখায়। রংগুলো Quran.com-এর নির্মাতা কুরআন ফাউন্ডেশনের, তাদের ফন্টেরই অংশ। আমরা এগুলো বেছে নিইনি।',
+              'কোন রঙের কী অর্থ, তা দেখতে পৃষ্ঠার নিচে "রঙের অর্থ" চাপুন। সেখানে সংখ্যাগুলো মাদ কতটুকু লম্বা হবে তার মাত্রা।',
+              'উপরের "তাজবীদের রং" সুইচ দিয়ে রং বন্ধ বা চালু করুন। রং শুধু সহায়ক। শিক্ষকের কাছে তিলাওয়াত শেখার বিকল্প নয়।',
+            ],
+          },
+          {
+            heading: 'আয়াতের বোতামগুলো',
+            paragraphs: [
+              'আয়াতে ট্যাপ করে তিলাওয়াত শুনুন, সেভ করুন, শেয়ার করুন, নোট লিখুন বা তাফসীর পড়ুন। আবার ট্যাপ করলে বোতামগুলো চলে যায়। আপনার পড়ার জায়গা, দৈনিক লক্ষ্য ও টাইমার অন্য ধরনগুলোর মতোই চলে।',
+            ],
+          },
+          {
+            heading: 'ইন্টারনেট ছাড়া',
+            paragraphs: [
+              'কোনো পৃষ্ঠা প্রথমবার খুলতে ইন্টারনেট লাগে। আগে খোলা পৃষ্ঠা ইন্টারনেট ছাড়াও খোলে। কোনো পৃষ্ঠা লোড না হলে তখনই লেখা হিসেবে পড়তে পারেন।',
+            ],
+          },
+          {
+            heading: 'স্ক্রিন রিডারে',
+            paragraphs: [
+              'স্ক্রিন রিডার একই আয়াতগুলো আমাদের আরবি লেখা থেকে একটি একটি করে পড়ে, আর প্রতিটি আয়াত একটি বোতাম।',
             ],
           },
         ],

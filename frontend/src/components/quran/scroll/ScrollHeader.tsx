@@ -13,6 +13,8 @@ import { formatReadingTime } from '../ReaderChips.js';
 import { ReaderViewSwitch } from '../ReaderViewSwitch.js';
 import { useReaderBack } from '../ReaderTopBar.js';
 import type { QuranReaderState } from '../useQuranReader.js';
+import { PageLookBar } from './PageLookBar.js';
+import type { PageLookState } from './usePageLook.js';
 
 const ICON_BTN =
   'w-11 h-11 shrink-0 grid place-items-center rounded-control text-white/80 hover:text-white hover:bg-brand-surface';
@@ -20,7 +22,16 @@ const ICON_BTN =
 /** Back, the surah, the views and settings; under them the place, the juz,
  * today's count and the timer. It slides away while reading on (and out of the
  * tab order with it). */
-export function ScrollHeader({ reader, away }: { reader: QuranReaderState; away: boolean }) {
+export function ScrollHeader({
+  reader,
+  away,
+  page,
+}: {
+  reader: QuranReaderState;
+  away: boolean;
+  /** In the Page view: how it looks */
+  page: PageLookState | null;
+}) {
   const { t, i18n } = useTranslation();
   const {
     surahNo,
@@ -149,6 +160,7 @@ export function ScrollHeader({ reader, away }: { reader: QuranReaderState; away:
             )}
           </span>
         </div>
+        {page && <PageLookBar page={page} />}
       </div>
     </header>
   );
