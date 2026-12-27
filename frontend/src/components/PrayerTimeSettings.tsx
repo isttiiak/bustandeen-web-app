@@ -18,6 +18,7 @@ import LocationPicker from './LocationPicker.js';
 import { BTN_SECONDARY, ITEM, SECTION_TITLE } from './bustanStyles.js';
 import { useMusafir } from '../utils/musafir.js';
 import type { StoredLocation } from '../utils/geocode.js';
+import { placeLabel } from '../utils/placeLabel.js';
 import {
   countryName,
   countryTimeAdjustments,
@@ -205,7 +206,9 @@ export default function PrayerTimeSettings({
                     <span className="flex items-center gap-1.5 text-white/80 text-sm min-w-0">
                       <MapPinIcon className="w-4 h-4 text-brand-emerald shrink-0" />
                       <span className="truncate">
-                        {location?.name || t('prayerTimeSettings.noLocation', 'Not set')}
+                        {location?.name
+                          ? placeLabel(location.name, i18n.language)
+                          : t('prayerTimeSettings.noLocation', 'Not set')}
                       </span>
                     </span>
                     <button

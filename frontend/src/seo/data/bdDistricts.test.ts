@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { BD_DISTRICTS, BD_DIVISIONS, BD_PART_OF, bdDistrictForCity } from './bdDistricts.js';
 import { CITIES, cityBySlug, cityCountry, cityLabel, cityName } from './cities.js';
-import { CHROME, bnIn, bnOf } from '../locales/chrome.js';
+import { CHROME } from '../locales/chrome.js';
+import { bnIn, bnOf } from '../../utils/bnCase.js';
 
 const BENGALI = /^[ঀ-৿\s]+$/;
 

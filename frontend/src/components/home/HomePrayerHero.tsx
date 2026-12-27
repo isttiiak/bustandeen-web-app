@@ -7,7 +7,6 @@ import PrayerRow from './PrayerRow.js';
 import TodayHighlights from './TodayHighlights.js';
 import {
   foreignPlaceZone,
-  placeShortName,
   placeToday,
   readSavedPlace,
   ymdNoon,
@@ -17,6 +16,7 @@ import {
 } from '@bustandeen/core';
 import { formatDuration, formatLocaleDate } from '../../utils/localeDate.js';
 import { formatHijriDate, getHijriToday } from '../../utils/islamicCalendar.js';
+import { placeOf, placeShortLabel } from '../../utils/placeLabel.js';
 import type { HomeState } from './useHomeData.js';
 
 /** The prayer arch links to /prayer-times as a stretched link: an overlay
@@ -60,7 +60,7 @@ function ArchNow() {
 
 /** The prayer window under the screen's one arch, or the invitation to set a place. */
 export function HomePrayerHero({ home }: { home: HomeState }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const {
     prayerWidgetData,
     prayerNow,
@@ -154,7 +154,10 @@ export function HomePrayerHero({ home }: { home: HomeState }) {
               {placeClockZone && (
                 <p className="text-[11px] text-brand-gold/80 font-medium mt-0.5">
                   {t('home.placeClock', '{{place}} time', {
-                    place: placeShortName(readSavedPlace(), placeClockZone),
+                    place: placeOf(
+                      placeShortLabel(readSavedPlace(), placeClockZone, i18n.language),
+                      i18n.language
+                    ),
                   })}
                 </p>
               )}

@@ -27,13 +27,14 @@ import {
 } from '../utils/geocode.js';
 import { buildTimeline } from '../components/prayerTimes/timeline.js';
 import LiveClockCard from '../components/prayerTimes/LiveClockCard.js';
+import { placeLabel } from '../utils/placeLabel.js';
 import PrayerTimeline from '../components/prayerTimes/PrayerTimeline.js';
 import PrayerSources from '../components/prayerTimes/PrayerSources.js';
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export default function PrayerTimes() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [now, setNow] = useState(new Date());
   const [location, setLocation] = useState<StoredLocation | null>(() => {
     const s = localStorage.getItem('bustandeen_location');
@@ -117,7 +118,9 @@ export default function PrayerTimes() {
             {location && (
               <div className="flex items-center gap-1.5 text-white/75 text-xs min-w-0">
                 <MapPinIcon className="w-3.5 h-3.5 text-brand-emerald shrink-0" aria-hidden />
-                <span className="truncate max-w-[100px] sm:max-w-[160px]">{location.name}</span>
+                <span className="truncate max-w-[100px] sm:max-w-[160px]">
+                  {placeLabel(location.name, i18n.language)}
+                </span>
               </div>
             )}
             <button

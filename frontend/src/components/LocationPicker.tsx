@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { GlobeAltIcon, LockClosedIcon, SignalIcon } from '@heroicons/react/24/outline';
 import { BTN_PRIMARY, ITEM } from './bustanStyles.js';
@@ -8,10 +8,12 @@ import {
   reverseGeocodeCity,
   searchPlaces,
   setPlaceLookup,
+  suggestPlaces,
   type PlaceLookup,
-  type PlaceResult,
   type StoredLocation,
 } from '../utils/geocode.js';
+import { placeLabel } from '../utils/placeLabel.js';
+import type { PlaceMatch } from '../utils/placeSearch.js';
 
 /**
  * GPS + city-search location picker for prayer-time calculations. Shared
@@ -24,19 +26,36 @@ export default function LocationPicker({
 }: {
   onLocationChange: (loc: StoredLocation) => void;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [locLoading, setLocLoading] = useState(false);
   const [locError, setLocError] = useState('');
   const [cityInput, setCityInput] = useState('');
   const [citySearching, setCitySearching] = useState(false);
   const [cityError, setCityError] = useState('');
-  const [citySuggestions, setCitySuggestions] = useState<PlaceResult[]>([]);
+  const [citySuggestions, setCitySuggestions] = useState<PlaceMatch[]>([]);
+  // The suggestion the arrow keys stand on; -1 = none, Enter then searches.
+  const [active, setActive] = useState(-1);
+  const listId = useId();
+  // Only the answer to the latest text may fill the list.
+  const latest = useRef(0);
+  useEffect(
+    () => () => {
+      latest.current = -1;
+    },
+    []
+  );
+
+  const showSuggestions = (list: PlaceMatch[]) => {
+    setCitySuggestions(list);
+    setActive(-1);
+  };
   const [lookup, setLookup] = useState<PlaceLookup>(getPlaceLookup);
 
   const chooseLookup = (mode: PlaceLookup) => {
     setLookup(mode);
     setPlaceLookup(mode);
-    setCitySuggestions([]);
+    latest.current++;
+    showSuggestions([]);
     setCityError('');
   };
 
@@ -70,40 +89,84 @@ export default function LocationPicker({
     );
   }, [onLocationChange, t]);
 
-  const searchByCity = useCallback(async () => {
+  const pickPlace = ({ match: _match, ...place }: PlaceMatch) => {
+    latest.current++;
+    showSuggestions([]);
+    // How it was found is not saved; the name is always the English one.
+    onLocationChange(place);
+  };
+
+  /** Suggestions while typing, from the list on the device in both modes. */
+  const onType = (value: string) => {
+    setCityInput(value);
+    setCityError('');
+    const turn = ++latest.current;
+    void suggestPlaces(value)
+      .then((list) => {
+        if (latest.current === turn) showSuggestions(list);
+      })
+      .catch(() => {
+        /* the list could not load: the Search button says so */
+      });
+  };
+
+  const searchByCity = async () => {
     if (!cityInput.trim()) return;
+    const turn = ++latest.current;
     setCitySearching(true);
     setCityError('');
-    setCitySuggestions([]);
+    showSuggestions([]);
     try {
       const results = await searchPlaces(cityInput);
-      if (!results.length) {
-        setCityError(
-          lookup === 'device'
-            ? t(
-                'prayerTimes.cityNotFoundDevice',
-                'Not in the on-device city list. Try a nearby larger city, or switch place names to OpenStreetMap below.'
-              )
-            : t('prayerTimes.cityNotFound', 'City not found. Try a different name.')
-        );
-        setCitySearching(false);
-        return;
+      if (latest.current === turn) {
+        const exact = results.filter((r) => r.match === 'exact');
+        const sure = exact.length === 1 ? exact[0] : results.length === 1 ? results[0] : undefined;
+        if (!results.length) {
+          setCityError(
+            lookup === 'device'
+              ? t(
+                  'prayerTimes.cityNotFoundDevice',
+                  'Not in the on-device city list. Try a nearby larger city, or switch place names to OpenStreetMap below.'
+                )
+              : t('prayerTimes.cityNotFound', 'City not found. Try a different name.')
+          );
+        }
+        // A similar spelling is only offered: the person says if it is right.
+        else if (sure && sure.match !== 'close') pickPlace(sure);
+        else showSuggestions(results);
       }
-      if (results.length === 1) onLocationChange(results[0]);
-      else setCitySuggestions(results);
     } catch {
-      setCityError(t('prayerTimes.searchFailed', 'Search failed. Check your internet connection.'));
+      if (latest.current === turn)
+        setCityError(
+          t('prayerTimes.searchFailed', 'Search failed. Check your internet connection.')
+        );
     }
-    setCitySearching(false);
-  }, [cityInput, lookup, onLocationChange, t]);
+    if (latest.current !== -1) setCitySearching(false);
+  };
 
-  const pickSuggestion = useCallback(
-    (s: PlaceResult) => {
-      onLocationChange(s);
-      setCitySuggestions([]);
-    },
-    [onLocationChange]
-  );
+  const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    // Enter that only finishes a word on a Bangla keyboard is not a choice.
+    if (e.nativeEvent.isComposing) return;
+    const count = citySuggestions.length;
+    if (e.key === 'Enter') {
+      const chosen = citySuggestions[active];
+      if (chosen) pickPlace(chosen);
+      else void searchByCity();
+    } else if (count && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      e.preventDefault();
+      // From the field to the first or last one, round and back to the field.
+      const step = e.key === 'ArrowDown' ? 1 : -1;
+      setActive((i) => ((i + 1 + step + count + 1) % (count + 1)) - 1);
+    } else if (count && e.key === 'Escape') {
+      // Closes the list, not the drawer it stands in.
+      e.preventDefault();
+      e.stopPropagation();
+      latest.current++;
+      showSuggestions([]);
+    }
+  };
+
+  const onlyClose = citySuggestions.length > 0 && citySuggestions.every((s) => s.match === 'close');
 
   return (
     <div className="space-y-3">
@@ -150,10 +213,16 @@ export default function LocationPicker({
           <input
             type="text"
             value={cityInput}
-            onChange={(e) => setCityInput(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') void searchByCity();
-            }}
+            onChange={(e) => onType(e.target.value)}
+            onKeyDown={onKeyDown}
+            role="combobox"
+            aria-expanded={citySuggestions.length > 0}
+            aria-controls={citySuggestions.length > 0 ? listId : undefined}
+            aria-autocomplete="list"
+            aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
             placeholder={t('prayerTimes.cityPlaceholder', 'e.g. Dhaka, London, Karachi...')}
             aria-label={t('prayerTimes.citySearchDesc', 'Search by city')}
             className="input h-11 text-sm flex-1 min-w-0 bg-shade/30 border border-brand-border rounded-control text-white placeholder-white/50 focus:border-brand-emerald/50 focus:outline-none"
@@ -173,18 +242,34 @@ export default function LocationPicker({
         {cityError && <p className="text-red-400 text-xs mt-1">{cityError}</p>}
         {citySuggestions.length > 0 && (
           <div className="mt-2 space-y-1.5">
-            <p className="text-white/70 text-[11px]">
-              {t('prayerTimes.pickCity', 'Pick your city:')}
+            <p id={`${listId}-label`} className="text-white/70 text-[11px]">
+              {onlyClose
+                ? t('prayerTimes.pickCloseCity', 'Did you mean:')
+                : t('prayerTimes.pickCity', 'Pick your city:')}
             </p>
-            {citySuggestions.map((s, i) => (
-              <button
-                key={i}
-                onClick={() => pickSuggestion(s)}
-                className={`${ITEM} w-full !py-2 text-white/80 hover:text-white text-xs`}
-              >
-                {s.name}
-              </button>
-            ))}
+            <div
+              id={listId}
+              role="listbox"
+              aria-labelledby={`${listId}-label`}
+              className="space-y-1.5"
+            >
+              {citySuggestions.map((s, i) => (
+                <button
+                  key={`${s.latitude},${s.longitude}`}
+                  id={`${listId}-${i}`}
+                  type="button"
+                  role="option"
+                  aria-selected={i === active}
+                  tabIndex={-1}
+                  onClick={() => pickPlace(s)}
+                  className={`${ITEM} w-full min-h-[44px] !py-2 text-white/80 hover:text-white text-sm ${
+                    i === active ? '!border-brand-emerald !bg-brand-emerald/20' : ''
+                  }`}
+                >
+                  {placeLabel(s.name, i18n.language)}
+                </button>
+              ))}
+            </div>
           </div>
         )}
       </div>
@@ -219,7 +304,7 @@ export default function LocationPicker({
                 </span>
                 <span className="block text-[11px] mt-0.5">
                   {mode === 'device'
-                    ? t('prayerTimes.placeLookupDeviceHint', 'Private, ~1,450 cities')
+                    ? t('prayerTimes.placeLookupDeviceHint', 'Private, ~1,480 cities')
                     : t('prayerTimes.placeLookupOsmHint', 'Any town or village')}
                 </span>
               </button>

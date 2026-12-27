@@ -74,6 +74,7 @@ import { autoHijriCountry } from '../utils/hijriCountry.js';
 import { addDays } from '../utils/hijriOffset.js';
 import { moonOpen } from '../utils/openDay.js';
 import { openNote } from '../utils/openDayText.js';
+import { placeLabel } from '../utils/placeLabel.js';
 import { HIJRI_COUNTRY_KEY, readHijriInputs, writeHijriInput } from '../utils/islamicCalendar.js';
 import { getIslamicDay } from '@bustandeen/core';
 import { calcPrayerTimesForDay, formatTime } from '@bustandeen/core';
@@ -609,7 +610,7 @@ export default function IslamicCalendar() {
         onPrefs={updatePrefs}
         holidaysHint={holidaysHint}
         holidaySourceLinks={prefs.show.holidays ? holidaySources(country) : []}
-        placeName={place?.name ?? null}
+        placeName={place?.name ? placeLabel(place.name, i18n.language) : null}
         onLocation={onLocation}
         onHijriChange={redraw}
         onRequestCalendar={hasHolidays(country) ? undefined : () => setRequestOpen(true)}

@@ -65,7 +65,7 @@ const MAIN_GUIDES: Guide[] = [
           {
             heading: 'Your place and prayer times',
             paragraphs: [
-              'Open Prayer times and choose your city, or allow your location once. Times are worked out on your phone, and your location never leaves it.',
+              'Open Prayer times and choose your city, or allow your location once. Cities appear while you type, also when the spelling is a little off. All 64 district towns of Bangladesh are there, in English and Bangla. Times are worked out on your phone, and your location never leaves it.',
               'The calculation method and ʿAṣr school that most mosques in your country use are set for you. You can change both in Salat settings.',
             ],
           },
@@ -98,7 +98,7 @@ const MAIN_GUIDES: Guide[] = [
           {
             heading: 'আপনার স্থান ও নামাযের সময়',
             paragraphs: [
-              'নামাযের সময় পাতা খুলে আপনার শহর বেছে নিন, অথবা একবার অবস্থান ব্যবহারের অনুমতি দিন। সময় আপনার ফোনেই হিসাব হয়, আর আপনার অবস্থান ফোনের বাইরে যায় না।',
+              'নামাযের সময় পাতা খুলে আপনার শহর বেছে নিন, অথবা একবার অবস্থান ব্যবহারের অনুমতি দিন। লিখতে শুরু করলেই মিলে যাওয়া শহর দেখা যায়, বানান একটু ভুল হলেও। বাংলাদেশের ৬৪ জেলা শহরের সবই আছে, বাংলা ও ইংরেজি দুই নামেই। সময় আপনার ফোনেই হিসাব হয়, আর আপনার অবস্থান ফোনের বাইরে যায় না।',
               'আপনার দেশের বেশিরভাগ মসজিদ যে হিসাব পদ্ধতি ও আসরের মাযহাব মেনে চলে, সেটিই ঠিক করে দেওয়া থাকে। দুটোই নামাযের সেটিংসে বদলানো যায়।',
             ],
           },

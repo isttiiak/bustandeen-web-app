@@ -22,13 +22,8 @@ import {
 } from '../utils/ramadanSheet.js';
 import { ramadanStartBasis, type RamadanWindow } from '../utils/ramadan.js';
 import { getHijriOffsetSource } from '../utils/islamicCalendar.js';
-import {
-  countryName,
-  placeShortName,
-  placeZone,
-  readSavedPlace,
-  formatTime,
-} from '@bustandeen/core';
+import { placeLabel, placeOf, placeShortLabel } from '../utils/placeLabel.js';
+import { countryName, placeZone, readSavedPlace, formatTime } from '@bustandeen/core';
 import { formatLocaleDate, formatLocaleNumber } from '../utils/localeDate.js';
 
 /** What Ramadan's first day rests on, in the words of the Ramadan calendars. */
@@ -66,7 +61,7 @@ export default function RamadanSheetCard({ window: w }: { window: RamadanWindow 
   const lang = (i18n.language || 'en').split('-')[0] === 'bn' ? 'bn' : 'en';
   const place = useMemo(() => readSavedPlace(), []);
   const shortName = place
-    ? placeShortName(place, placeZone(place.latitude, place.longitude)) ||
+    ? placeShortLabel(place, placeZone(place.latitude, place.longitude), lang) ||
       formatCoordinates(place.latitude, place.longitude)
     : '';
   const [printing, setPrinting] = useState<{ variant: SheetVariant; ink: SheetInk } | null>(null);
@@ -139,7 +134,7 @@ export default function RamadanSheetCard({ window: w }: { window: RamadanWindow 
           lang={lang}
           title={s.title(year)}
           checklistTitle={s.checklistTitle(year)}
-          place={`${place?.name || shortName} (${formatCoordinates(
+          place={`${place?.name ? placeLabel(place.name, lang) : shortName} (${formatCoordinates(
             sheet.place.latitude,
             sheet.place.longitude
           )})`}
@@ -184,7 +179,7 @@ export default function RamadanSheetCard({ window: w }: { window: RamadanWindow 
       {place ? (
         <>
           <p className="text-white/75 text-sm leading-snug">
-            {t('ramadan.sheetLede', { place: shortName })}
+            {t('ramadan.sheetLede', { place: placeOf(shortName, lang) })}
           </p>
           <RamadanDownloads lang={lang} onPrint={(variant, ink) => setPrinting({ variant, ink })} />
         </>
