@@ -325,18 +325,30 @@
             "("
             <a class="underline underline-offset-2" href="https://sunnah.com/muslim:335" rel="noreferrer" target="_blank">
              "মুসলিম ৩৩৫"
+            <span class="whitespace-nowrap">
+             "·"
+             <a class="underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/3449" rel="noopener noreferrer" target="_blank">
+              "HadeethEnc বাংলা"
             ")"
            <li>
             "রোজা: এখন ছাড়, পরে কাযা"
             "("
             <a class="underline underline-offset-2" href="https://sunnah.com/muslim:335" rel="noreferrer" target="_blank">
              "মুসলিম ৩৩৫"
+            <span class="whitespace-nowrap">
+             "·"
+             <a class="underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/3449" rel="noopener noreferrer" target="_blank">
+              "HadeethEnc বাংলা"
             ")"
            <li>
             "কাবাঘরের চারপাশে তাওয়াফ"
             "("
             <a class="underline underline-offset-2" href="https://sunnah.com/bukhari:305" rel="noreferrer" target="_blank">
              "বুখারী ৩০৫"
+            <span class="whitespace-nowrap">
+             "·"
+             <a class="underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/10010" rel="noopener noreferrer" target="_blank">
+              "HadeethEnc বাংলা"
             ")"
            <li>
             "মাসিকের সময় সহবাস"
@@ -360,6 +372,10 @@
             "("
             <a class="underline underline-offset-2" href="https://sunnah.com/muslim:373" rel="noreferrer" target="_blank">
              "মুসলিম ৩৭৩"
+            <span class="whitespace-nowrap">
+             "·"
+             <a class="underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/8402" rel="noopener noreferrer" target="_blank">
+              "HadeethEnc বাংলা"
             ")"
            <li>
             "কুরআন, তাফসীর ও জ্ঞান শোনা"
@@ -368,6 +384,10 @@
             "("
             <a class="underline underline-offset-2" href="https://sunnah.com/bukhari:971" rel="noreferrer" target="_blank">
              "বুখারী ৯৭১"
+            <span class="whitespace-nowrap">
+             "·"
+             <a class="underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/7200" rel="noopener noreferrer" target="_blank">
+              "HadeethEnc বাংলা"
             ")"
            <li>
             "দান, দয়া, এবং অন্যের সেবা করা"
@@ -376,6 +396,10 @@
          "("
          <a class="underline underline-offset-2" href="https://sunnah.com/bukhari:305" rel="noreferrer" target="_blank">
           "সহীহ বুখারী ৩০৫"
+         <span class="whitespace-nowrap">
+          "·"
+          <a class="underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/10010" rel="noopener noreferrer" target="_blank">
+           "HadeethEnc বাংলা"
          ")."
          "মুখস্থ থেকে কুরআন তিলাওয়াত করা আলেমদের মতভেদের বিষয়; শোনা সবার ঐক্যমতে সম্মত। বিশ্বস্ত একজন আলেমের কাছে জিজ্ঞাসা করুন।"
         <details class="group rounded-control bg-brand-gold/10 border border-brand-gold/40 p-4">
@@ -402,6 +426,10 @@
            "("
            <a class="underline underline-offset-2" href="https://sunnah.com/bukhari:306" rel="noreferrer" target="_blank">
             "বুখারী ৩০৬"
+           <span class="whitespace-nowrap">
+            "·"
+            <a class="underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/3029" rel="noopener noreferrer" target="_blank">
+             "HadeethEnc বাংলা"
            ")"
           <div class="rounded-control bg-brand-deep/60 border border-brand-border p-3 space-y-1.5">
            <p class="font-bold text-brand-gold">

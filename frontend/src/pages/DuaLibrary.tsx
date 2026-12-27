@@ -9,6 +9,7 @@ import { DuaHandsIcon } from '../components/icons/IslamicIcons.js';
 import { ARABIC_STYLE, LibraryHero, LibrarySearch } from '../components/library/libraryParts.js';
 import { DUAS } from '../seo/content/duas.js';
 import { translateReference } from '../utils/localeReference.js';
+import HadeethEncLink from '../components/HadeethEncLink.js';
 
 export default function DuaLibrary() {
   const { t, i18n } = useTranslation();
@@ -95,17 +96,24 @@ export default function DuaLibrary() {
                             </p>
                             <div className="pt-2 border-t border-brand-border flex items-center justify-between gap-3 text-xs">
                               <span className="text-white/60">{t('library.sourceLabel')}</span>
-                              <a
-                                href={d.reference.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-brand-gold underline underline-offset-2 text-right"
-                              >
-                                {translateReference(
-                                  `${d.reference.text} · ${d.reference.grade}`,
-                                  i18n.language
-                                )}
-                              </a>
+                              <span className="text-right">
+                                <a
+                                  href={d.reference.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="text-brand-gold underline underline-offset-2 text-right"
+                                >
+                                  {translateReference(
+                                    `${d.reference.text} · ${d.reference.grade}`,
+                                    i18n.language
+                                  )}
+                                </a>
+                                <HadeethEncLink
+                                  url={d.reference.url}
+                                  lang={lang}
+                                  className="text-brand-gold underline underline-offset-2"
+                                />
+                              </span>
                             </div>
                           </div>
                         </motion.div>

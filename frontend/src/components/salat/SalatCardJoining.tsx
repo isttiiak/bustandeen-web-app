@@ -7,6 +7,7 @@ import { translateSalatName } from '@bustandeen/core';
 import { translateReference } from '../../utils/localeReference.js';
 import { useMusafir, updateMusafir, jamPartner } from '../../utils/musafir.js';
 import { isFuturePrayer, RefIcon } from './salatParts.js';
+import HadeethEncLink from '../HadeethEncLink.js';
 
 /** Musafir jamʿ: the offer to pray a pair together, and the Ḥanafī note. */
 export default function SalatCardJoining({
@@ -115,6 +116,13 @@ export default function SalatCardJoining({
                   i18n.language
                 )}
               </a>
+              <HadeethEncLink
+                url={
+                  isFirst ? 'https://sunnah.com/tirmidhi:553' : 'https://sunnah.com/bukhari:1111'
+                }
+                lang={i18n.language}
+                className="text-brand-gold/80 text-[11px] underline hover:text-brand-gold"
+              />
             </div>
           );
         })()}

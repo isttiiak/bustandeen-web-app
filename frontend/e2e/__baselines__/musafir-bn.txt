@@ -227,6 +227,10 @@
            "· সহীহ"
            <svg aria-hidden="true" class="w-3 h-3 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<132:60070bd8>" stroke-linecap="round" stroke-linejoin="round">
+          <span class="whitespace-nowrap">
+           "·"
+           <a class="text-brand-gold text-[11px] underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/3553" rel="noopener noreferrer" target="_blank">
+            "HadeethEnc বাংলা"
         <div class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4">
          <h3 class="font-display text-white font-bold text-base flex items-center gap-2 !text-sm">
           <svg aria-hidden="true" class="w-5 h-5 text-brand-gold" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
@@ -240,11 +244,11 @@
            "“"
            "তিনটি দোয়া নিঃসন্দেহে কবুল হয়: মাযলুমের দোয়া, মুসাফিরের দোয়া এবং সন্তানের জন্য পিতার দোয়া।"
            "”"
-          <a class="inline-flex items-center gap-1 mt-1 text-[11px] text-brand-gold underline underline-offset-2" href="https://sunnah.com/tirmidhi:1905" rel="noreferrer" target="_blank">
+          <a class="inline-flex items-center gap-1 mt-1 text-[11px] text-brand-gold underline underline-offset-2" href="https://sunnah.com/ibnmajah:3862" rel="noreferrer" target="_blank">
            <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">
-           "জামিʼ আত-তিরমিযী ১৯০৫"
-           "· হাসান (আলবানী)"
+           "সুনান ইবনে মাজাহ ৩৮৬২"
+           "· হাসান (আলবানী, দারুসসালাম)"
            <svg aria-hidden="true" class="w-3 h-3 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<132:60070bd8>" stroke-linecap="round" stroke-linejoin="round">
        <section class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4 sm:p-5">
@@ -588,6 +592,10 @@
           "· সহীহ"
           <svg aria-hidden="true" class="w-3 h-3 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
            <path d="<132:60070bd8>" stroke-linecap="round" stroke-linejoin="round">
+         <span class="whitespace-nowrap">
+          "·"
+          <a class="text-brand-gold text-[11px] underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/5404" rel="noopener noreferrer" target="_blank">
+           "HadeethEnc বাংলা"
         <div>
          <p class="text-white/80 text-xs sm:text-sm leading-relaxed">
           "“"

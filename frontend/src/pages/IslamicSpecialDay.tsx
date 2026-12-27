@@ -19,6 +19,7 @@ import { BTN_PRIMARY, CARD, SECTION_TITLE } from '../components/bustanStyles.js'
 import { SPECIAL_DAYS } from '../utils/islamicCalendar.js';
 import { groupTodos } from '../utils/specialDayAudience.js';
 import { useAuthStore } from '../store/useAuthStore.js';
+import HadeethEncLink from '../components/HadeethEncLink.js';
 
 const TYPE_BADGE: Record<string, string> = {
   weekly: 'Weekly Sunnah',
@@ -45,7 +46,7 @@ const DAIF_TOPICS_BY_DAY: Partial<Record<string, DaifTopic[]>> = {
 
 export default function IslamicSpecialDay() {
   const { id } = useParams<{ id: string }>();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const day = SPECIAL_DAYS.find((d) => d.id === id);
   // Brothers and sisters each see their own guidance; a guest sees both, labelled.
   const gender = useAuthStore((s) => s.user?.gender);
@@ -203,6 +204,11 @@ export default function IslamicSpecialDay() {
                         {t('specialDays.viewSource', 'View source')}
                         <ArrowTopRightOnSquareIcon className="w-3 h-3" aria-hidden="true" />
                       </a>
+                      <HadeethEncLink
+                        url={ref.url}
+                        lang={i18n.language}
+                        className="text-brand-gold text-xs underline underline-offset-2"
+                      />
                     </div>
                   </div>
                 </div>

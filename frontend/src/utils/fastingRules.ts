@@ -175,7 +175,7 @@ export const VOLUNTARY_META: VoluntaryMeta[] = [
     when: '10 Muḥarram — add the 9th to differ from the People of the Book',
     virtue: 'Expiates the sins of the previous year.',
     ref: {
-      text: '"Fasting the day of ʿĀshūrā expiates the sins of the preceding year." · "If I live until next year, I will fast the ninth (too)."',
+      text: '"Fasting the day of ʿĀshūrā expiates the sins of the preceding year." · "If I live until next year, I will fast the ninth."',
       source: 'Ṣaḥīḥ Muslim 1162 · 1134',
       url: 'https://sunnah.com/muslim:1162',
       grade: 'Ṣaḥīḥ',

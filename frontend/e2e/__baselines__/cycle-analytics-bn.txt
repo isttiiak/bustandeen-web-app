@@ -398,6 +398,10 @@
          "("
          <a class="underline" href="https://sunnah.com/muslim:335" rel="noreferrer" target="_blank">
           "মুসলিম ৩৩৫"
+         <span class="whitespace-nowrap">
+          "·"
+          <a class="underline" href="https://hadeethenc.com/bn/browse/hadith/3449" rel="noopener noreferrer" target="_blank">
+           "HadeethEnc বাংলা"
          ")."
         <div class="mt-3 grid grid-cols-3 gap-3">
          <div class="rounded-control border border-brand-border bg-brand-surface/50 p-3 text-center">

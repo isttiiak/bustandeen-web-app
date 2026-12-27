@@ -206,7 +206,6 @@ export const API_CHECKED: ReadonlySet<string> = new Set([
   'tirmidhi:744',
   'tirmidhi:747',
   'tirmidhi:757',
-  'tirmidhi:1905',
   'tirmidhi:2083',
   'tirmidhi:2140',
   'tirmidhi:2891',

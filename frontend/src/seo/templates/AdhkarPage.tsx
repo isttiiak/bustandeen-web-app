@@ -2,6 +2,7 @@ import { MORNING_ADHKAR, EVENING_ADHKAR, type AdhkarItem } from '../content/adhk
 import { CHROME, type SeoLang } from '../locales/chrome.js';
 import Layout, { langPath } from '../components/Layout.js';
 import JsonLd, { breadcrumbJsonLd } from '../components/JsonLd.js';
+import HadeethEncLink from '../../components/HadeethEncLink.js';
 
 interface Props {
   lang: SeoLang;
@@ -82,12 +83,19 @@ export default function AdhkarPage({ lang, period }: Props) {
             )}
             <div className="pt-2 border-t border-brand-border flex items-center justify-between text-xs">
               <span className="text-white/75">{t.adhkar.sourceLabel}</span>
-              <a
-                href={item.reference.url}
-                className="inline-flex items-center text-brand-emerald no-underline hover:underline"
-              >
-                {item.reference.text} · {item.reference.grade}
-              </a>
+              <span className="text-right">
+                <a
+                  href={item.reference.url}
+                  className="inline-flex items-center text-brand-emerald no-underline hover:underline"
+                >
+                  {item.reference.text} · {item.reference.grade}
+                </a>
+                <HadeethEncLink
+                  url={item.reference.url}
+                  lang={lang}
+                  className="text-brand-emerald no-underline hover:underline"
+                />
+              </span>
             </div>
           </div>
         ))}

@@ -349,11 +349,11 @@
            <p class="text-brand-gold font-bold text-xs leading-tight">
             "Don't forget Witr."
            <p class="text-white/60 text-xs leading-relaxed mt-0.5">
-            "Pray Witr after Isha before Fajr, usually 3 rak'ahs with Qunūt du'ā. The Prophet ﷺ never abandoned it, even while travelling."
-           <a class="text-brand-gold/80 text-xs underline hover:text-brand-gold transition-colors mt-0.5 inline-block" href="https://sunnah.com/bukhari:998" rel="noopener noreferrer" target="_blank">
+            "Pray Witr after Isha before Fajr, usually 3 rak'ahs with Qunūt du'ā. The Prophet ﷺ prayed it on journeys too, even while riding."
+           <a class="text-brand-gold/80 text-xs underline hover:text-brand-gold transition-colors mt-0.5 inline-block" href="https://sunnah.com/bukhari:1000" rel="noopener noreferrer" target="_blank">
             <svg aria-hidden="true" class="inline w-3.5 h-3.5 mr-1 -mt-0.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
              <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">
-            "Ṣaḥīḥ al-Bukhārī 998"
+            "Ṣaḥīḥ al-Bukhārī 1000"
        <section aria-labelledby="id5" class="rounded-card border overflow-hidden shadow-elev-1 bg-brand-deep border-brand-border" data-testid="tahajjud-card">
         <p class="px-3.5 pt-3 text-[11px] font-bold uppercase tracking-wide text-brand-info">
          "Night of Wednesday, Oct 14"

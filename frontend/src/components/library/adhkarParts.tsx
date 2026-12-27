@@ -4,6 +4,7 @@ import type { AdhkarItem, QuranPart } from '../../seo/content/adhkar.js';
 import { arabicAyahs, loadTanzilSurah } from '../../utils/quranData.js';
 import { translateReference } from '../../utils/localeReference.js';
 import { ARABIC_STYLE } from './libraryParts.js';
+import HadeethEncLink from '../HadeethEncLink.js';
 
 // Parts of the guided adhkar routine (T4.3, /library/adhkar).
 
@@ -59,6 +60,11 @@ export function AdhkarText({ item, lang }: { item: AdhkarItem; lang: 'en' | 'bn'
                   i18n.language
                 )}
           </a>
+          <HadeethEncLink
+            url={item.reference.url}
+            lang={lang}
+            className="text-brand-gold underline underline-offset-2"
+          />
           {item.quran && (
             <span className="block text-white/60 mt-1">
               {t('library.adhkarArabicText')}{' '}

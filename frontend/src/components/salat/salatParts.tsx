@@ -27,6 +27,7 @@ import {
   UserGroupIcon,
 } from '@heroicons/react/24/outline';
 import { MosqueIcon, type IconProps } from '../icons/IslamicIcons.js';
+import HadeethEncLink from '../HadeethEncLink.js';
 
 // ─── helpers ────────────────────────────────────────────────────────────────
 
@@ -141,6 +142,7 @@ export function SunnahGuidanceRow({
             defaultValue: translateReference(slot.grade, lang),
           })}
         </a>
+        <HadeethEncLink url={slot.sourceUrl} lang={lang} className={cls.link} />
       </div>
     </div>
   );

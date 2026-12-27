@@ -33,6 +33,7 @@ import {
 } from '../utils/birthday.js';
 import { formatLocaleDate, formatLocaleNumber } from '../utils/localeDate.js';
 import { translateReference } from '../utils/localeReference.js';
+import HadeethEncLink from '../components/HadeethEncLink.js';
 
 type SvgIcon = (p: { className?: string }) => ReactNode;
 
@@ -72,6 +73,7 @@ function Sourced({
         {about && `${about}: `}
         {excerpt ? t('birthday.fromRef', 'From {{ref}}', { ref: text }) : text}
       </a>
+      <HadeethEncLink url={ref.url} lang={i18n.language} />
     </div>
   );
 }

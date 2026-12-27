@@ -94,9 +94,10 @@ export default function RayhanahArch({
             </span>{' '}
             {t('rayhanah.istihadaNote', 'Bleeding beyond the maximum is usually')}{' '}
             <span className="font-bold">{t('rayhanah.istihadaLabel', 'istiḥāḍa')}</span>:{' '}
-            {t('rayhanah.istihadaResume', 'prayer resumes with fresh wuḍū for each prayer')} (
+            {t('rayhanah.istihadaResume', 'prayer resumes')} (
             <Ref href="https://sunnah.com/bukhari:306" label="Bukhārī 306" />
-            ). {t('rayhanah.scholarAdvice', 'Please confirm with a scholar you trust.')}
+            ), {t('rayhanah.istihadaResumeWudu', 'with fresh wuḍū for each prayer')}.{' '}
+            {t('rayhanah.scholarAdvice', 'Please confirm with a scholar you trust.')}
           </p>
         </div>
       )}

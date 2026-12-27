@@ -30,6 +30,7 @@ import { getRamadanWindow } from '../utils/ramadan.js';
 import { useHijriInputsVersion } from '../components/MoonSightingSync.js';
 import { fastDate } from '@bustandeen/core';
 import { useDiscreet } from '../hooks/useDiscreet.js';
+import HadeethEncLink from '../components/HadeethEncLink.js';
 
 /**
  * Ramadan analytics — how the month actually went, not a scoreboard.
@@ -391,6 +392,11 @@ export default function RamadanAnalytics() {
                 >
                   {translateReference('Ṣaḥīḥ al-Bukhārī 2024', i18n.language)}
                 </a>
+                <HadeethEncLink
+                  url="https://sunnah.com/bukhari:2024"
+                  lang={i18n.language}
+                  className="underline text-brand-gold"
+                />
                 .{t('ramadanAnalytics.lastTenNote')}
               </p>
               <div className="grid grid-cols-2 gap-2.5 mt-3">
@@ -496,6 +502,11 @@ export default function RamadanAnalytics() {
                   >
                     {translateReference('Muslim 335', i18n.language)}
                   </a>
+                  <HadeethEncLink
+                    url="https://sunnah.com/muslim:335"
+                    lang={i18n.language}
+                    className="underline text-brand-gold"
+                  />
                   ).{' '}
                 </>
               )}

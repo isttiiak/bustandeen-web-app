@@ -27,6 +27,8 @@ import { SPECIAL_DAYS } from './islamicCalendar.js';
 // 2026-12-27 (owner's answers): the ruling of the Eid prayer left the Eid al-Fiṭr texts for
 // /references (fiqh:eid-prayer-ruling); the 15 Shaʿbān fast says scholars differ; the Bangla uses
 // the owner's spellings (যুহর, রোজা, ইদ, জাকাত, তারাবি, দ্বীন, জুমুআ), 5:3 and 9:36 kept verbatim.
+// 2026-12-28 (citations checked in their context): Muslim 1134 is quoted without "as well"
+// (en + bn), and the Bangla of Muslim 443b says it is addressed to women. Both read on sunnah.com.
 type Dict = Record<string, unknown>;
 
 const strings = (v: unknown): string[] =>
@@ -57,7 +59,7 @@ const wordsFingerprint = (v: unknown) =>
 const FINGERPRINTS = {
   en: {
     arafah: 'cf424923',
-    ashura: '45f26ec3',
+    ashura: 'd40b1af3',
     ayyam_al_bid: '39a8efaf',
     dhul_hijjah_first10: '09c6fe9f',
     eid_adha: '4f7e1764',
@@ -71,13 +73,13 @@ const FINGERPRINTS = {
   },
   bn: {
     arafah: '48122984',
-    ashura: 'c99f8ef6',
+    ashura: '72a75821',
     ayyam_al_bid: '1787f5ce',
     dhul_hijjah_first10: '1f26c983',
     eid_adha: '02e97173',
     eid_fitr: '60ce3865',
     fast_mon_thu: '91182963',
-    friday: '93c7441b',
+    friday: '3a6a44ac',
     islamic_new_year: 'af49aad4',
     laylat_qadr: '1379938c',
     shab_e_barat: '6470f6e1',
