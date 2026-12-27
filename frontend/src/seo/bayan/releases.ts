@@ -21,6 +21,32 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.236.1',
+    date: '2026-12-28',
+    text: {
+      en: {
+        title: 'Deleting cycle data, and what friends can see',
+        removed: [
+          'Friends no longer see your fasting, in any month. It is also left out of the Noor they see, so that can be a little lower than your own. You still see all of your own fasts.',
+        ],
+        fixed: [
+          'Rayhanah: after "Delete all cycle data", the prayers of your excused days are no longer counted as missed or marked as done. A fast you had only planned on one of those days is removed with the data.',
+          'Rayhanah: a period can no longer be started on a date that runs into one you already logged.',
+        ],
+      },
+      bn: {
+        title: 'চক্রের তথ্য মুছে ফেলা, আর বন্ধুরা যা দেখতে পান',
+        removed: [
+          'বন্ধুরা এখন আর কোনো মাসেই আপনার রোজা দেখতে পান না। তারা আপনার যে নূর দেখেন, তাতেও রোজা ধরা হয় না, তাই সেটি আপনার নিজের দেখা নূরের চেয়ে একটু কম হতে পারে। আপনি নিজের সব রোজা আগের মতোই দেখতে পাবেন।',
+        ],
+        fixed: [
+          'রায়হানাহ: চক্রের সব তথ্য মুছে ফেললে আপনার ছাড়ের দিনগুলোর নামায এখন আর ছুটে যাওয়া হিসেবে ধরা হয় না, আদায় হয়েছে বলেও চিহ্নিত হয় না। ওই দিনগুলোর কোনোটিতে শুধু নিয়ত করা রোজা থাকলে তা তথ্যের সাথে মুছে যায়।',
+          'রায়হানাহ: আগে লগ করা কোনো মাসিকের সাথে মিলে যায়, এমন তারিখে এখন আর নতুন মাসিক শুরু করা যায় না।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.236.0',
     date: '2026-12-28',
     text: {
