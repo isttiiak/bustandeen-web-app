@@ -127,6 +127,7 @@ describe('core package', () => {
       'setDayStartModeLocal',
       'specialDayIds',
       'stepMonth',
+      'timetableCountryAt',
       'translateSalatName',
       'ummAlQura',
       'upcomingEvents',

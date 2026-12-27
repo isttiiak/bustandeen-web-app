@@ -11,7 +11,9 @@
 // a place within 3 h of the phone's own offset is taken to share the phone's
 // zone (civil time runs up to ~3 h from solar time: Spain, western China, DST),
 // anything further gets the offset of its longitude (15° ≈ 1 h).
+// The map is coarse: near the border of Bangladesh its answer is corrected (bangladeshBorder.ts).
 
+import { correctBorderZone } from './bangladeshBorder.js';
 import { coreEnv, type ZoneLookup } from './env.js';
 
 let lookup: ZoneLookup | null = null;
@@ -97,7 +99,7 @@ export function placeZone(lat: number, lng: number): string | null {
   const kv = coreEnv().kv;
   if (lookup) {
     try {
-      const zone = lookup(lat, lng);
+      const zone = correctBorderZone(lookup(lat, lng), lat, lng, deviceZone);
       if (offsetFormat(zone)) {
         if (cachedZone(lat, lng) !== zone) {
           try {
@@ -112,8 +114,9 @@ export function placeZone(lat: number, lng: number): string | null {
       /* invalid coordinates: estimate below */
     }
   }
+  // Corrected too: a device can still hold a wrong answer saved before core 0.17.0.
   const cached = cachedZone(lat, lng);
-  return cached && offsetFormat(cached) ? cached : null;
+  return cached && offsetFormat(cached) ? correctBorderZone(cached, lat, lng, deviceZone) : null;
 }
 
 /** Largest gap between a zone's civil offset and its longitude's solar offset. */
