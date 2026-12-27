@@ -65,6 +65,7 @@ export function ReaderScrollView({
     enterSurah,
     moves,
     wordsOnScreenRef,
+    setPageEmpty,
   } = reader;
   const boxRef = useRef<HTMLDivElement>(null);
   const flowing = useScrollSections(reader);
@@ -77,6 +78,12 @@ export function ReaderScrollView({
   const mushaf = useMushafPages(reader, isMushaf, look);
   const { sections, hasMore, failed, loadNext } = isMushaf ? mushaf : flowing;
   const { endless } = flowing;
+  // No page, no reading time: a page of the muṣḥaf can be missing while the text is here.
+  const isEmpty = sections.length === 0;
+  useEffect(() => {
+    setPageEmpty(isEmpty);
+    return () => setPageEmpty(false);
+  }, [isEmpty, setPageEmpty]);
   const [keyOpen, setKeyOpen] = useState(false);
   const headerPx = HEADER_PX + (hasLooks ? LOOK_BAR_PX : 0);
   const { act, isSaved, isNoted } = useAyahActions(reader, gate);
