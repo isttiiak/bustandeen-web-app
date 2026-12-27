@@ -22,8 +22,7 @@ import { useExcusedOn } from '../../hooks/useExcusedDays.js';
 import {
   activeExcuses,
   asksStillGoing,
-  lastDayQuestion,
-  lastDayUnanswered,
+  lastDayWaits,
   restsFromFast,
 } from '../../utils/rayhanahState.js';
 import { useUiStore } from '../../store/useUiStore.js';
@@ -191,12 +190,11 @@ export function useHomeData() {
   // A fast is a civil date, and the day a period began after Maghrib keeps its fast
   const fastExcused = restsFromFast(cycleSummary, fastDate());
   // A question waits on her page (the banner says so; in discreet mode there is no banner)
-  const cycleQuestion: 'lastDay' | 'stillGoing' | null =
-    cycleActive && lastDayUnanswered(lastDayQuestion(cycleSummary, salatToday()))
-      ? 'lastDay'
-      : asksStillGoing(cycleSummary, salatToday())
-        ? 'stillGoing'
-        : null;
+  const cycleQuestion: 'lastDay' | 'stillGoing' | null = lastDayWaits(cycleSummary, salatToday())
+    ? 'lastDay'
+    : asksStillGoing(cycleSummary, salatToday())
+      ? 'stillGoing'
+      : null;
   // The whole ummah counts down to Ramadan — a small pill on the fasting card
   // eslint-disable-next-line react-hooks/exhaustive-deps -- recalculated when the date or the moon records change: getRamadanWindow reads both itself
   const ramadan = useMemo(() => getRamadanWindow(), [fastToday, moon]);

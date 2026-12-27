@@ -96,6 +96,10 @@ export function lastDayQuestion(
 export const lastDayUnanswered = (q: LastDayQuestion | null): boolean =>
   q !== null && !q.log.lastExcusedDay;
 
+/** The same question while the period goes on: Home and the rest cards lead her to it. */
+export const lastDayWaits = (summary: CycleSummary | undefined, today: string): boolean =>
+  !!summary?.active && lastDayUnanswered(lastDayQuestion(summary, today));
+
 /** Days past her usual length before "Is it still going?", and between two such questions. */
 const ASK_AFTER = 2;
 

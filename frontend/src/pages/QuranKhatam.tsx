@@ -21,6 +21,7 @@ import LoadFailed from '../components/LoadFailed.js';
 import { loadFailed } from '../utils/loadFailed.js';
 import { useSignInGate } from '../components/SignInSheet.js';
 import { GUEST_QURAN_SUMMARY } from '../utils/guestRecords.js';
+import HadeethEncLink from '../components/HadeethEncLink.js';
 
 /**
  * The Khatam journey: a serial, self-paced read-through of the whole Quran.
@@ -224,6 +225,11 @@ export default function QuranKhatam() {
                 >
                   {translateReference('Ṣaḥīḥ Muslim 804', i18n.language)}
                 </a>
+                <HadeethEncLink
+                  url="https://sunnah.com/muslim:804a"
+                  lang={i18n.language}
+                  className="underline"
+                />
                 )
               </p>
             </div>

@@ -4,6 +4,10 @@ import { translateReference } from '../utils/localeReference.js';
 import { FlowerIcon } from './icons/IslamicIcons.js';
 import { CARD, REF_LINK } from './bustanStyles.js';
 import { useDiscreet } from '../hooks/useDiscreet.js';
+import { useCycleSummary } from '../hooks/useCycle.js';
+import { lastDayWaits } from '../utils/rayhanahState.js';
+import { salatToday } from '../utils/salatDay.js';
+import HadeethEncLink from './HadeethEncLink.js';
 
 /**
  * Shown in place of salat/fasting logging while a Rayhanah cycle is active.
@@ -14,6 +18,7 @@ import { useDiscreet } from '../hooks/useDiscreet.js';
 export default function ExcusedCard({ feature }: { feature: 'salat' | 'fasting' }) {
   const { t, i18n } = useTranslation();
   const discreet = useDiscreet();
+  const { data: cycle } = useCycleSummary();
   if (discreet)
     return (
       <div className={`${CARD} p-6 sm:p-8 text-center space-y-3`}>
@@ -52,7 +57,17 @@ export default function ExcusedCard({ feature }: { feature: 'salat' | 'fasting' 
         >
           {translateReference('Ṣaḥīḥ Muslim 335', i18n.language)}
         </a>
+        <HadeethEncLink url="https://sunnah.com/muslim:335" lang={i18n.language} />
       </p>
+      {/* Past the longest days she reads more than "rest": her answer decides what counts. */}
+      {lastDayWaits(cycle, salatToday()) && (
+        <Link
+          to="/cycle"
+          className="block max-w-md mx-auto rounded-control px-4 py-3 text-sm font-bold border border-brand-gold/40 bg-brand-gold/10 hover:bg-brand-gold/20 text-white transition-colors"
+        >
+          {t('home.rayhanahLastDay')}
+        </Link>
+      )}
       <div className="flex flex-wrap justify-center gap-2 pt-2">
         <Link
           to="/cycle"

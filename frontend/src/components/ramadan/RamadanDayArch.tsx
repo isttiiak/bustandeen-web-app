@@ -12,6 +12,7 @@ import { UNKNOWN } from '../../utils/loadFailed.js';
 import { openNote } from '../../utils/openDayText.js';
 import { INSET } from './ramadanShared.js';
 import { type RamadanPage } from './useRamadanPage.js';
+import HadeethEncLink from '../HadeethEncLink.js';
 
 export default function RamadanDayArch({ page }: { page: RamadanPage }) {
   const { t, i18n } = useTranslation();
@@ -181,6 +182,11 @@ export default function RamadanDayArch({ page }: { page: RamadanPage }) {
                 >
                   {translateReference(s.ref, i18n.language)}
                 </a>
+                <HadeethEncLink
+                  url={s.href}
+                  lang={i18n.language}
+                  className="text-brand-gold underline underline-offset-2"
+                />
               </p>
             </div>
           ))}

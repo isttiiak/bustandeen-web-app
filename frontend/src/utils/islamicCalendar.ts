@@ -139,7 +139,7 @@ export const SPECIAL_DAYS: SpecialDayInfo[] = [
       },
       {
         text: '"Whoever reads Surah Al-Kahf on Friday will be illuminated between the two Fridays." · al-Mustadrak 2/399',
-        url: 'https://sunnah.com/nawawi40',
+        url: 'https://sunnah.com/virtues:36',
         grade: 'Ṣaḥīḥ by al-Albānī',
       },
       {
@@ -311,7 +311,7 @@ export const SPECIAL_DAYS: SpecialDayInfo[] = [
         grade: 'Ṣaḥīḥ',
       },
       {
-        text: '"If I live until next year, I will fast the 9th as well." · Ṣaḥīḥ Muslim 1134',
+        text: '"If I live until next year, I will fast the 9th." · Ṣaḥīḥ Muslim 1134',
         url: 'https://sunnah.com/muslim:1134',
         grade: 'Ṣaḥīḥ',
       },

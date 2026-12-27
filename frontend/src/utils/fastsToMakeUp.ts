@@ -1,6 +1,6 @@
 // The fasts still to be made up: a list of dates worked out from her own periods, and the number
-// she entered herself for earlier years. Nothing is asked and nothing is added to a counter: when
-// a period is corrected or removed, the list follows.
+// she entered herself for her other fasts (earlier years, illness, travel). Nothing is asked and
+// nothing is added to a counter: when a period is corrected or removed, the list follows.
 //
 // It is worked out on the device, because only the device knows her Hijri dates (moon sighting,
 // country or her own correction). GitHub issue 431 holds what a scholar still has to look at.
@@ -73,7 +73,7 @@ export function fastsToMakeUp({
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([date, hijriYear]) => ({ date, hijriYear, done: false }));
 
-  // The earlier years first, then the oldest date. A fast cannot make up a day that came after it.
+  // The entered number first, then the oldest date. A fast cannot make up a day that came after it.
   let enteredLeft = Math.max(0, entered - Math.max(0, madeUp - madeUpDates.length));
   for (const kept of [...madeUpDates].sort()) {
     if (enteredLeft > 0) {

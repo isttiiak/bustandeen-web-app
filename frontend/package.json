@@ -1,6 +1,6 @@
 {
   "name": "bustandeen-frontend",
-  "version": "5.236.0",
+  "version": "5.237.0",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.worker.json && tsc --noEmit -p tsconfig.e2e.json",
     "data:cities": "node scripts/build-cities.mjs && node scripts/build-place-index.mjs",
     "data:seo-cities": "node scripts/build-seo-cities.mjs",
+    "data:bd-border": "node scripts/build-bd-border.mjs",
     "quran:text": "node scripts/build-quran-text.mjs",
     "brand:assets": "node scripts/generate-brand-assets.mjs",
     "pretest": "node ../scripts/check-deps.mjs frontend",

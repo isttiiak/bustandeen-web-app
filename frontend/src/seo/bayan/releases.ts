@@ -21,7 +21,7 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
-    version: '5.236.0',
+    version: '5.237.0',
     date: '2026-12-28',
     text: {
       en: {
@@ -30,7 +30,7 @@ export const RELEASES: Release[] = [
           'When bleeding goes on past the longest days of your school, Rayhanah asks for your last excused day and shows what each choice changes. Until you choose, nothing is counted as missed. After it, prayers and fasts are open again, and you can go on noting the bleeding.',
           'If a period goes on longer than usual, Rayhanah asks if it is still going. With discreet mode on, this is only on your Rayhanah page.',
           'Before your next period starts, Rayhanah asks once which school you follow. You can change it later in Rayhanah settings.',
-          'Fasts to make up are now a list of dates, from this coming Ramadan on. If you correct a period, the list follows. The number you entered before stays, as "From earlier years".',
+          'Fasts to make up are now a list of dates, from this coming Ramadan on. If you correct a period, the list follows. The number you entered before stays, as "Other fasts".',
           'When a period starts after Maghrib on a day of fasting, Rayhanah asks if you completed that fast.',
         ],
         fixed: [
@@ -44,7 +44,7 @@ export const RELEASES: Release[] = [
           'রক্তস্রাব আপনার মাযহাবের সর্বোচ্চ দিন পেরিয়ে গেলে রায়হানাহ জিজ্ঞেস করে আপনার ছাড়ের শেষ দিন কোনটি ছিল, আর কোনটি বেছে নিলে কী বদলাবে তা দেখায়। আপনি বেছে না নেওয়া পর্যন্ত কোনো নামায ছুটে যাওয়া হিসেবে ধরা হয় না। এরপর নামায ও রোজা আবার খুলে যায়, আর রক্তস্রাবের নোটও লিখে যেতে পারেন।',
           'মাসিক স্বাভাবিক সময়ের চেয়ে বেশি দিন চললে রায়হানাহ জিজ্ঞেস করে এখনো চলছে কি না। সংযত মোড চালু থাকলে প্রশ্নটি শুধু রায়হানাহ পাতায় থাকে।',
           'পরের মাসিক শুরুর আগে রায়হানাহ একবার জিজ্ঞেস করে আপনি কোন মাযহাব মানেন। পরে রায়হানাহ সেটিংসে এটি বদলাতে পারবেন।',
-          'আসছে রমযান থেকে কাযা রোজা তারিখের তালিকা হিসেবে দেখা যাবে। কোনো মাসিকের তারিখ ঠিক করলে তালিকাটিও ঠিক হয়ে যাবে। আগে যে সংখ্যা লিখেছিলেন, তা "আগের বছরগুলোর" হিসেবে থাকবে।',
+          'আসছে রমযান থেকে কাযা রোজা তারিখের তালিকা হিসেবে দেখা যাবে। কোনো মাসিকের তারিখ ঠিক করলে তালিকাটিও ঠিক হয়ে যাবে। আগে যে সংখ্যা লিখেছিলেন, তা "অন্যান্য রোজা" হিসেবে থাকবে।',
           'রোজার দিনে মাগরিবের পরে মাসিক শুরু হলে রায়হানাহ জিজ্ঞেস করে সেই রোজাটি পূর্ণ করেছিলেন কি না।',
         ],
         fixed: [
@@ -55,8 +55,8 @@ export const RELEASES: Release[] = [
     },
   },
   {
-    version: '5.235.2',
-    date: '2026-12-27',
+    version: '5.236.1',
+    date: '2026-12-28',
     text: {
       en: {
         title: 'Deleting cycle data, and what friends can see',
@@ -76,6 +76,56 @@ export const RELEASES: Release[] = [
         fixed: [
           'রায়হানাহ: চক্রের সব তথ্য মুছে ফেললে আপনার ছাড়ের দিনগুলোর নামায এখন আর ছুটে যাওয়া হিসেবে ধরা হয় না, আদায় হয়েছে বলেও চিহ্নিত হয় না। ওই দিনগুলোর কোনোটিতে শুধু নিয়ত করা রোজা থাকলে তা তথ্যের সাথে মুছে যায়।',
           'রায়হানাহ: আগে লগ করা কোনো মাসিকের সাথে মিলে যায়, এমন তারিখে এখন আর নতুন মাসিক শুরু করা যায় না।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.236.0',
+    date: '2026-12-28',
+    text: {
+      en: {
+        title: 'Every hadith checked again, and Bangla links',
+        added: [
+          'In Bangla, many hadith now have a second link, "HadeethEnc বাংলা", beside sunnah.com. It opens the same hadith with a Bangla translation and explanation.',
+        ],
+        fixed: [
+          'We read all 207 hadith in the app again, each beside the screen that uses it. Where our words said more than the hadith, we corrected them: the Witr reminder, the prayer after wuḍūʾ, the sunnah on a journey and the fast of ʿĀshūrāʾ.',
+          'Some lines now cite the hadith that really has those words: the traveller’s duʿā, one dhikr in the library, and the steps of ghusl in Rayhanah.',
+          'The link for Sūrat al-Kahf on Friday opened the wrong page. It now opens the hadith.',
+        ],
+      },
+      bn: {
+        title: 'প্রতিটি হাদীস আবার যাচাই, সাথে বাংলা লিংক',
+        added: [
+          'বাংলায় অনেক হাদীসের সূত্রে sunnah.com-এর পাশে এখন আরেকটি লিংক আছে: "HadeethEnc বাংলা"। সেখানে একই হাদীসের বাংলা অনুবাদ ও ব্যাখ্যা পড়া যায়।',
+        ],
+        fixed: [
+          'অ্যাপের ২০৭টি হাদীসই আমরা আবার পড়েছি, যে পাতায় আছে তার সাথে মিলিয়ে। যেখানে আমাদের কথা হাদীসের চেয়ে বেশি বলে ফেলেছিল, তা ঠিক করা হয়েছে: বিতরের কার্ড, ওযুর পরের নামায, সফরের সুন্নাত ও আশূরার রোজা।',
+          'কিছু কথার পাশে এখন ঠিক সেই হাদীসের সূত্র আছে, যেখানে কথাটি এসেছে: মুসাফিরের দোয়া, যিকির লাইব্রেরির একটি যিকির এবং রায়হানায় গোসলের ধাপগুলো।',
+          'জুমুআর দিনে সূরা কাহফের লিংকটি ভুল পাতা খুলত। এখন ঠিক হাদীসটিই খোলে।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.235.1',
+    date: '2026-12-27',
+    text: {
+      en: {
+        title: 'Right prayer times near the border of Bangladesh',
+        fixed: [
+          "In some places near the border, such as Kurigram, Khagrachhari and Rangamati, the app took the place for India. Every time was shown 30 minutes early, iftar too, and the 3 minutes of care for suhoor and iftar were missing. These places now show Bangladesh's time. If you live near the border, please look at your times again.",
+          "Some places in India close to the border, such as Khowai and Kamalpur, were shown on Bangladesh's clock, 30 minutes late. They now show India's time.",
+          "Right at the border, within about 500 metres, the app follows your phone's own clock and always keeps the 3 minutes of care for suhoor and iftar. All of this is worked out on your device.",
+        ],
+      },
+      bn: {
+        title: 'বাংলাদেশের সীমান্ত এলাকায় নামাযের সঠিক সময়',
+        fixed: [
+          'কুড়িগ্রাম, খাগড়াছড়ি ও রাঙ্গামাটির মতো সীমান্তের কাছের কিছু জায়গাকে অ্যাপ ভারতের জায়গা ধরে নিত। তাই ইফতারসহ সব সময় ৩০ মিনিট আগে দেখাত, আর সেহরি ও ইফতারের ৩ মিনিটের সতর্কতাও বাদ পড়ত। এখন এসব জায়গায় বাংলাদেশের সময় দেখায়। আপনি সীমান্তের কাছে থাকলে আপনার সময়গুলো আবার দেখে নিন।',
+          'ভারতের সীমান্তঘেঁষা কিছু জায়গায়, যেমন খোয়াই ও কমলপুরে, বাংলাদেশের ঘড়িতে ৩০ মিনিট পরে সময় দেখাত। এখন সেখানে ভারতের সময় দেখায়।',
+          'একেবারে সীমান্তে, প্রায় ৫০০ মিটারের মধ্যে, অ্যাপ আপনার ফোনের নিজের ঘড়ি মেনে চলে, আর সেহরি ও ইফতারের ৩ মিনিটের সতর্কতা সব সময় রাখে। এই সব হিসাব আপনার ডিভাইসেই হয়।',
         ],
       },
     },

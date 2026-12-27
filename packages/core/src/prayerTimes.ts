@@ -11,9 +11,9 @@ import {
 import { coreEnv } from './env.js';
 import { addDaysYmd, foreignPlaceZone, placeYmd, type SavedPlace } from './placeClock.js';
 import {
-  countryAt,
   getAsrMadhab,
   getCalcMethod,
+  timetableCountryAt,
   type CalculationMethodId,
 } from './prayerSettings.js';
 
@@ -90,7 +90,7 @@ function placeAdjustments(
   lng: number,
   method: CalculationMethodId
 ): TimeAdjustments | null {
-  return countryTimeAdjustments(countryAt(lat, lng), method);
+  return countryTimeAdjustments(timetableCountryAt(lat, lng), method);
 }
 
 function methodParams(method: CalculationMethodId, adjustments: TimeAdjustments | null) {

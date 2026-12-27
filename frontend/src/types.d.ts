@@ -20,3 +20,14 @@ interface ImportMeta {
 
 /** Injected at build time from the root package.json (see vite.config.ts). */
 declare const __APP_VERSION__: string;
+
+/** GeoNames towns, used by the data scripts and borderZones.test.ts only. */
+declare module 'all-the-cities' {
+  const cities: {
+    name: string;
+    country: string;
+    population: number;
+    loc: { coordinates: [lng: number, lat: number] };
+  }[];
+  export default cities;
+}

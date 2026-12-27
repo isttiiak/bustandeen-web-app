@@ -40,6 +40,7 @@ import LoadFailed from '../components/LoadFailed.js';
 import { loadFailed, UNKNOWN } from '../utils/loadFailed.js';
 import { useSignInGate } from '../components/SignInSheet.js';
 import { GUEST_QURAN_SUMMARY } from '../utils/guestRecords.js';
+import HadeethEncLink from '../components/HadeethEncLink.js';
 
 const RING = 2 * Math.PI * 42;
 
@@ -300,14 +301,21 @@ export default function QuranHabit() {
                   {i18n.language === 'bn' && sp.noteBn ? sp.noteBn : sp.note}
                 </p>
                 {sp.ref && (
-                  <a
-                    className={`${REF_LINK} relative z-10`}
-                    href={sp.ref.url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {translateReference(sp.ref.text, i18n.language)}
-                  </a>
+                  <>
+                    <a
+                      className={`${REF_LINK} relative z-10`}
+                      href={sp.ref.url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {translateReference(sp.ref.text, i18n.language)}
+                    </a>
+                    <HadeethEncLink
+                      url={sp.ref.url}
+                      lang={i18n.language}
+                      className="relative z-10 text-brand-gold text-[11px] underline underline-offset-2"
+                    />
+                  </>
                 )}
               </div>
             ))}
@@ -352,6 +360,11 @@ export default function QuranHabit() {
                 >
                   {translateReference(b.ref.text, i18n.language)}
                 </a>
+                <HadeethEncLink
+                  url={b.ref.url}
+                  lang={i18n.language}
+                  className="relative z-10 text-brand-gold text-[11px] underline underline-offset-2"
+                />
               </div>
             ))}
           </div>
@@ -431,6 +444,11 @@ export default function QuranHabit() {
           >
             {translateReference('Tirmidhi 2910 (sahih)', i18n.language)}
           </a>
+          <HadeethEncLink
+            url="https://sunnah.com/tirmidhi:2910"
+            lang={i18n.language}
+            className="underline"
+          />
           ). {t('quranHabit.hadithBest')} (
           <a
             className="underline"
@@ -440,6 +458,11 @@ export default function QuranHabit() {
           >
             {translateReference('Bukhari 5027', i18n.language)}
           </a>
+          <HadeethEncLink
+            url="https://sunnah.com/bukhari:5027"
+            lang={i18n.language}
+            className="underline"
+          />
           ).
         </p>
       </div>

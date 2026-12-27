@@ -110,6 +110,10 @@
            ""সাহরি খাও, কারণ সাহরিতে বরকত রয়েছে।""
            <a class="text-brand-gold underline underline-offset-2" href="https://sunnah.com/bukhari:1923" rel="noreferrer" target="_blank">
             "বুখারী ১৯২৩"
+           <span class="whitespace-nowrap">
+            "·"
+            <a class="text-brand-gold underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/4498" rel="noopener noreferrer" target="_blank">
+             "HadeethEnc বাংলা"
          <div class="rounded-control bg-shade/20 border border-brand-border p-3">
           <p class="flex items-center justify-center gap-1.5 text-white/75 text-[10px] font-bold uppercase tracking-wide">
            <svg aria-hidden="true" class="w-3.5 h-3.5 text-brand-gold" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
@@ -121,6 +125,10 @@
            ""মানুষ ততদিন কল্যাণে থাকবে যতদিন তারা ইফতার তাড়াতাড়ি করবে।""
            <a class="text-brand-gold underline underline-offset-2" href="https://sunnah.com/bukhari:1957" rel="noreferrer" target="_blank">
             "বুখারী ১৯৫৭"
+           <span class="whitespace-nowrap">
+            "·"
+            <a class="text-brand-gold underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/4438" rel="noopener noreferrer" target="_blank">
+             "HadeethEnc বাংলা"
         <button class="btn-solid inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-on-color bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 transition disabled:opacity-50 disabled:cursor-not-allowed w-full h-12 text-base">
          <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path d="<21:2edcb7cd>" stroke-linecap="round" stroke-linejoin="round">
@@ -207,6 +215,10 @@
          ", যঈফ সনদ, ব্যাপকভাবে উদ্ধৃত; মাসের সাধারণ ফযীলত"
          <a class="underline text-brand-gold" href="https://sunnah.com/bukhari:1899" rel="noopener noreferrer" target="_blank">
           "বুখারী ১৮৯৯"
+         <span class="whitespace-nowrap">
+          "·"
+          <a class="underline text-brand-gold" href="https://hadeethenc.com/bn/browse/hadith/10107" rel="noopener noreferrer" target="_blank">
+           "HadeethEnc বাংলা"
          "-এ প্রতিষ্ঠিত)।"
        <section class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-5">
         <div class="flex items-center justify-between gap-3 mb-3">
@@ -370,6 +382,10 @@
          ","
          <a class="underline text-brand-gold" href="https://sunnah.com/bukhari:2017" rel="noopener noreferrer" target="_blank">
           "বুখারী ২০১৭"
+         <span class="whitespace-nowrap">
+          "·"
+          <a class="underline text-brand-gold" href="https://hadeethenc.com/bn/browse/hadith/4540" rel="noopener noreferrer" target="_blank">
+           "HadeethEnc বাংলা"
          ")। এই রাতের দোয়া:"
          <span class="italic text-white">
           "আল্লাহুম্মা ইন্নাকা আফুওউন তুহিব্বুল আফওয়া ফাফু আন্নী"
@@ -695,6 +711,10 @@
          "রায়হানাহর দিনগুলোতে রোজা থেকে ছাড়, এতে মন খারাপের কিছু নেই। রমযানের ওই দিনগুলো নিজে থেকেই আপনার কাযা রোজার তালিকায় যোগ হয় ("
          <a class="underline text-brand-gold" href="https://sunnah.com/muslim:335" rel="noopener noreferrer" target="_blank">
           "মুসলিম ৩৩৫"
+         <span class="whitespace-nowrap">
+          "·"
+          <a class="underline text-brand-gold" href="https://hadeethenc.com/bn/browse/hadith/3449" rel="noopener noreferrer" target="_blank">
+           "HadeethEnc বাংলা"
          ")।"
        <section class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-5 space-y-3" data-testid="ramadan-sheet-card">
         <h2 class="font-display text-white font-bold text-base flex items-center gap-2">

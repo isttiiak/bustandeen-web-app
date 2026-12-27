@@ -4,6 +4,7 @@ import { m as motion, AnimatePresence } from 'framer-motion';
 import { ChevronDownIcon, InformationCircleIcon } from '@heroicons/react/24/outline';
 import { CARD } from '../bustanStyles.js';
 import { translateReference } from '../../utils/localeReference.js';
+import HadeethEncLink from '../HadeethEncLink.js';
 
 const SOURCE_REFS: {
   key: string;
@@ -110,6 +111,11 @@ export default function PrayerSources({
                       >
                         {ref.url.replace('https://', '')}
                       </a>
+                      <HadeethEncLink
+                        url={ref.url}
+                        lang={i18n.language}
+                        className="text-brand-gold underline underline-offset-2"
+                      />
                     </span>
                   ))}
                 </p>

@@ -6,7 +6,7 @@ import { celebrateSmall } from '../../utils/celebrate.js';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { DropIcon, FlowerIcon } from '../icons/IslamicIcons.js';
 import { BTN_PRIMARY } from '../bustanStyles.js';
-import { GHUSL_STEPS, NOTE, DIALOG, BACKDROP } from './rayhanahShared.js';
+import { GHUSL_SOURCES, GHUSL_STEPS, NOTE, DIALOG, BACKDROP } from './rayhanahShared.js';
 import { Ref } from './RayhanahBits.js';
 import RayhanahStartDialog from './RayhanahStartDialog.js';
 import CycleDayPicker from './CycleDayPicker.js';
@@ -161,6 +161,18 @@ export default function RayhanahDialogs({ page }: { page: RayhanahPage }) {
                   </button>
                 ))}
               </div>
+              {/* Bukhārī 248 describes the Prophet's ﷺ ghusl; these steps come
+                  from other hadith, each named with its own. */}
+              <p className="text-white/70 text-[11px] leading-relaxed">
+                {t('rayhanah.ghuslSourcesIntro', 'Also in these steps')}:{' '}
+                {GHUSL_SOURCES.map((s, i) => (
+                  <span key={s.url}>
+                    {i > 0 && '; '}
+                    {t(s.forKey, s.forText)} (<Ref href={s.url} label={s.text} />)
+                  </span>
+                ))}
+                .
+              </p>
               <p className="text-brand-emerald text-xs leading-relaxed">
                 {ghuslPastOwed ? (
                   // Days after her last excused day count, so "no past prayers" would be wrong.

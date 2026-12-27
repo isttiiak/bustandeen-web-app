@@ -10,6 +10,7 @@ import LoadFailed from '../LoadFailed.js';
 import { loadFailed } from '../../utils/loadFailed.js';
 import { CircleRow, type Board } from './CircleRow.js';
 import { OPTION_OFF, OPTION_ON, Spinner } from './friendsParts.js';
+import HadeethEncLink from '../HadeethEncLink.js';
 
 /** The circle: loading, nobody yet, or the leaderboard with its Today / week / all-time tabs. */
 export function FriendsCircleSection({
@@ -42,7 +43,7 @@ export function FriendsCircleSection({
   nudgedMe: Map<string, IncomingNudge>;
   onOpenNudge: (f: FriendStats) => void;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   return (
     <>
       {isLoading ? (
@@ -144,6 +145,7 @@ export function FriendsCircleSection({
               >
                 {t('friends.framingRef')}
               </a>
+              <HadeethEncLink url="https://sunnah.com/bukhari:6464" lang={i18n.language} />
             </figcaption>
           </figure>
         </section>

@@ -17,6 +17,7 @@ import {
   countryTimeAdjustments,
   type TimeAdjustments,
   countryAt,
+  timetableCountryAt,
   getCalcMethod,
   type CalculationMethodId,
   calcPrayerTimesForDay,
@@ -81,7 +82,10 @@ export function buildRamadanSheet(window: RamadanWindow, place: SavedPlace): Ram
     possible30,
     method,
     country,
-    calibration: countryTimeAdjustments(country, method),
+    calibration: countryTimeAdjustments(
+      timetableCountryAt(place.latitude, place.longitude),
+      method
+    ),
   };
 }
 

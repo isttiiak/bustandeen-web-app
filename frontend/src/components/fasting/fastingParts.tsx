@@ -5,6 +5,7 @@ import { ArrowTopRightOnSquareIcon } from '@heroicons/react/24/outline';
 import { FastingCategory, FastingStatus, FastingRef } from '../../utils/fastingRules.js';
 import { formatLocaleDate } from '../../utils/localeDate.js';
 import { translateReference } from '../../utils/localeReference.js';
+import HadeethEncLink from '../HadeethEncLink.js';
 import { fastDate } from '@bustandeen/core';
 
 // ─── date helpers ─────────────────────────────────────────────────────────────
@@ -53,6 +54,11 @@ export function RefLink({ r, inline = false }: { r: FastingRef; inline?: boolean
         {translateReference(r.source, i18n.language)}
         <ArrowTopRightOnSquareIcon className="w-3 h-3" aria-hidden="true" />
       </a>
+      <HadeethEncLink
+        url={r.url}
+        lang={i18n.language}
+        className="text-brand-gold text-xs underline underline-offset-2"
+      />
     </span>
   );
 }

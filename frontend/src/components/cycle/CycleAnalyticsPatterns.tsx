@@ -8,6 +8,7 @@ import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { translateReference } from '../../utils/localeReference.js';
 import { SYMPTOM_LABEL, type CycleStats } from '../../utils/cycleStats.js';
 import { BAR_TRACK, NOTE, TILE_LABEL, fmt } from './cycleAnalyticsParts.js';
+import HadeethEncLink from '../HadeethEncLink.js';
 
 /** Cycle and period length history, the last eight of each. */
 export function CycleLengthHistory({ stats }: { stats: CycleStats }) {
@@ -168,6 +169,11 @@ export function CycleFastingMakeup({ stats }: { stats: CycleStats }) {
             >
               {translateReference('Muslim 335', i18n.language)}
             </a>
+            <HadeethEncLink
+              url="https://sunnah.com/muslim:335"
+              lang={i18n.language}
+              className="underline"
+            />
             ).
           </p>
           <div className="mt-3 grid grid-cols-3 gap-3">

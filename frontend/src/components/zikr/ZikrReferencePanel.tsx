@@ -11,6 +11,7 @@ import {
 import { Star8Icon } from '../icons/IslamicIcons.js';
 import { DHIKR_HADITHS, FULL_PREDEFINED } from './zikrCounterData.js';
 import { safeHttpsUrl } from '../../utils/safeHttpsUrl.js';
+import HadeethEncLink from '../HadeethEncLink.js';
 
 export interface ZikrReferencePanelProps {
   customMeanings: Record<string, import('../../store/useZikrStore.js').CustomMeaning>;
@@ -172,6 +173,10 @@ export default function ZikrReferencePanel({
                             {translateReference(full.source, i18n.language)}
                           </span>
                         ) : null}
+                        <HadeethEncLink
+                          url={builtin?.url ?? full?.sourceUrl}
+                          lang={i18n.language}
+                        />
                       </div>
                     )}
                     {/* FIQH-04: an optional Sunnah way of counting, shown for every
@@ -192,6 +197,7 @@ export default function ZikrReferencePanel({
                         {t('zikr.fingertipCite', 'Sunan Abī Dāwūd 1501 · ḥasan (al-Albānī)')}
                         <ExternalMark />
                       </a>
+                      <HadeethEncLink url="https://sunnah.com/abudawud:1501" lang={i18n.language} />
                       <p className="text-white/50 text-xs leading-relaxed">
                         {t('zikr.fingertipHand', 'He ﷺ counted tasbīḥ on his own hand.')}
                       </p>
@@ -204,6 +210,7 @@ export default function ZikrReferencePanel({
                         {t('zikr.fingertipHandCite', 'Sunan Abī Dāwūd 1502 · ṣaḥīḥ (al-Albānī)')}
                         <ExternalMark />
                       </a>
+                      <HadeethEncLink url="https://sunnah.com/abudawud:1502" lang={i18n.language} />
                     </div>
                   </div>
                 </motion.div>

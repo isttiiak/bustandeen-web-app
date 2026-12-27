@@ -2,30 +2,30 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
-## v5.236.0 - Rayhanah asks instead of guessing - 2026-12-28
+## v5.237.0 - Rayhanah asks instead of guessing - 2026-12-28
 
 Findings A1, A4, A5, A6 and B5 of the Rayhanah review, before Ramadan 1448. Each design was chosen by the owner from pictures. The product still rules on nothing: which days count once bleeding passes the longest days is open for a scholar (issue 431).
 
 ### Added
 
-- **Her last excused day.** Past the longest days of her school the page asks, with no default: her usual length, the longest length, or a day she picks, and what each changes. Until she answers, nothing counts as missed. Afterwards prayers and fasts are open again while she goes on noting the bleeding, and the choice can be changed. A period that already ended past the longest days is asked about for 30 days (`CycleLog.lastExcusedDay`, `RayhanahLastDay.tsx`).
+- **Her last excused day.** Past the longest days of her school the page asks, with no default: her usual length, the longest length, or a day she picks, and what each changes. Until she answers, nothing counts as missed. Afterwards prayers and fasts are open again while she goes on noting the bleeding, and the choice can be changed. The rest card on Salat, Fasting and Ramadan carries the question too, never in discreet mode. A period that already ended past the longest days is asked about for 30 days (`CycleLog.lastExcusedDay`, `RayhanahLastDay.tsx`).
 - **"Is it still going?"** two days after her usual length, again every two days: on her page and as one line on Home, never on Home in discreet mode (`CycleLog.stillGoingOn`).
 - **Her school is asked once**, before the next period is started, instead of standing on "majority" unasked (`CycleProfile.madhabChosen`). Those who never chose are asked too.
-- **Fasts to make up, as dates.** From Ramadan 1448 on they are worked out from her periods (`fastEpisodes` in the cycle summary, `utils/fastsToMakeUp.ts`), so correcting or removing a period corrects the list. The number she entered stays, as "From earlier years", and is made up first. On her device, because the Hijri dates follow her own settings.
+- **Fasts to make up, as dates.** From Ramadan 1448 on they are worked out from her periods (`fastEpisodes` in the cycle summary, `utils/fastsToMakeUp.ts`), so correcting or removing a period corrects the list. The number she entered stays, as "Other fasts" (earlier years, illness, travel), and is made up first. On her device, because the Hijri dates follow her own settings.
 - **The fast of the day it began.** When a period begins in Maghrib or Isha time of a fasting day, the start window asks if she completed that fast. It had already ended, so it is no longer lost or listed as missed.
 
 ### Changed
 
 - The question "add these days to your qaḍā counter?" after a period is gone: closing it lost the days, and reopening a period counted them twice.
 - Removing one period, and deleting all cycle data, say what happens to prayers, fasts and streaks. Deleting all keeps how many fasts are left, as a number (`DELETE /api/cycle/all` takes an optional `fastsLeft`).
-- The "Fasting" switch under Secret deeds is gone, and the privacy page and guides say that friends never see fasting (v5.235.2).
+- The "Fasting" switch under Secret deeds is gone, and the privacy page and guides say that friends never see fasting (v5.236.1).
 - In discreet mode a running period is left out of the number of fasts outside her own pages.
 
 ### Notes
 
 - The API only adds fields. Older clients keep working: they show the entered number alone, and keep the rest card on days she has opened again. The phone app follows in its own repository.
 
-## v5.235.2 - Deleting cycle data, and what friends can see - 2026-12-27
+## v5.236.1 - Deleting cycle data, and what friends can see - 2026-12-28
 
 ### Changed
 
@@ -36,6 +36,38 @@ Findings A1, A4, A5, A6 and B5 of the Rayhanah review, before Ramadan 1448. Each
 - **"Delete all cycle data" turned her excused days into missed prayers**, or marked them as done with "Auto-mark prayers" on. They now stay open, today and the days not settled yet included (`cycleDelete.service.ts`; `SalatDebt.leftOpen` holds those until the next salat read, and is in no answer and no data export). A fast only planned on one of her days is removed with the record instead of completing itself; tarawih and fasts she marked herself stay. Removing ONE period still makes its days ordinary again. `DELETE /api/cycle/all` accepts an optional `today`.
 - Starting a period before one that is already logged is refused, as adding and correcting already did.
 - The first visit to Rayhanah could fail when several requests created the profile at once.
+
+## v5.236.0 - Every hadith checked where it is used, and HadeethEnc links in Bangla - 2026-12-28
+
+All 207 hadith the app cites were read again beside the place that cites them (sunnah.com's text): does the hadith say what the screen says?
+
+### Added
+
+- **HadeethEnc beside sunnah.com, in Bangla**: a "HadeethEnc বাংলা" link opens the same hadith with a Bangla translation and explanation. sunnah.com stays the reference; its own Bangla covers Ṣaḥīḥ al-Bukhārī only. 120 hadith have one (`data/references/hadeethEnc.ts`, `components/HadeethEncLink.tsx`). Four are left out because their Bangla does not match the Arabic (Muslim 831, Bukhārī 1946, Abū Dāwūd 1517, Tirmidhī 3577). None of HadeethEnc's text is stored, and nothing loads from it until the link is opened.
+
+### Fixed
+
+- **Taḥiyyat al-wuḍūʾ**: Bilāl (RA) was quoted as saying "two rakʿahs"; Bukhārī 1149 says "as much as was written for me". The two rakʿahs are quoted from Bukhārī 159.
+- **Witr reminder**: "never abandoned it, even while travelling" was not in Bukhārī 998. It now says the Prophet ﷺ prayed it on journeys, even while riding (Bukhārī 1000).
+- **Sunnah on a journey**: Fajr's two rakʿahs and Witr have their own sources (Muslim 681, Bukhārī 1000) beside Muslim 689a.
+- **Musafir, three accepted duʿās**: "a father for his child" is Ibn Mājah 3862; the cited Tirmidhī 1905 says "against his child".
+- **Zikr library, Subḥānallāhil-ʿAẓīm wa biḥamdih**: cites Tirmidhī 3464, which has this phrase, with its own virtue and both grades (ṣaḥīḥ, al-Albānī; ḍaʿīf, Darussalam), instead of Bukhārī 6682.
+- **Friday, Sūrat al-Kahf**: the link opened the Forty Hadith of an-Nawawī; it opens the hadith.
+- **ʿĀshūrāʾ**: "as well" was our word inside the quote of Muslim 1134.
+- **Rayhanah**: the ghusl steps that Bukhārī 248 does not mention name their sources (Bukhārī 1, 306 and 168, Muslim 332c), and Bukhārī 306 sits on "prayer resumes" only. The fresh wuḍūʾ for each prayer still waits for a scholar's answer.
+- The Bangla of Muslim 443b says that it is addressed to women.
+
+## v5.235.1 - The right clock near the border of Bangladesh - 2026-12-27
+
+### Fixed
+
+- **Places in Bangladesh near the border were taken for India or Myanmar** (WEB-12): the zone map (`@photostructure/tz-lookup`) is coarse, and was wrong for about 9% of the country, up to 59 km inside it, among them the district towns Kurigram, Khagrachhari and Rangamati. Every time was shown on India's clock, 30 minutes behind, and suhoor and iftar went without Bangladesh's 3 minutes of care. Core 0.17.0 now asks an outline of Bangladesh first (`bangladeshBorder.ts`). Within 500 m of the line the phone's own zone decides the clock, and Bangladesh's 3 minutes for suhoor and iftar stay on, on both sides and on any phone (`timetableCountryAt`).
+- The same the other way: parts of India and Myanmar (Khowai, Kamalpur, Mankachar) were shown on Bangladesh's clock with its minutes, so suhoor looked about 30 minutes later than it is.
+- A wrong zone saved on a device (`bustandeen_place_zone`) is corrected when it is read, before the map loads. No other country changes: `borderZones.test.ts` compares every town of the GeoNames list.
+
+### Added
+
+- `npm run data:bd-border` builds the outline from OpenStreetMap's border (through `geo-tz`). The file is under the ODbL, named in `NOTICE` and in Bayan's credits.
 
 ## v5.235.0 - Calmer words, a quieter reader, and a small footer - 2026-12-27
 

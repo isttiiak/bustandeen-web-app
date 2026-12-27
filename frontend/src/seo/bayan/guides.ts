@@ -512,7 +512,7 @@ const MAIN_GUIDES: Guide[] = [
             heading: 'Fasts to make up',
             paragraphs: [
               'From Ramadan 2027 (1448) on, Rayhanah works out from your periods which fasts are to be made up, and shows them as a list of dates. If you correct or remove a period, the list follows. When you log a qaḍāʾ fast, the oldest one is ticked.',
-              'A number you entered yourself stays as "From earlier years" and is made up first. From now on, enter only the fasts of earlier years.',
+              'A number you entered yourself stays as "Other fasts" and is made up first. From now on, enter only your other fasts there, such as those of earlier years, an illness or a journey, not the ones from your Rayhanah days.',
             ],
           },
           {
@@ -567,7 +567,7 @@ const MAIN_GUIDES: Guide[] = [
             heading: 'কাযা রোজা',
             paragraphs: [
               '২০২৭ সালের রমযান (১৪৪৮) থেকে রায়হানাহ আপনার মাসিকের দিন দেখে হিসাব করে কোন রোজাগুলো কাযা করতে হবে, আর তারিখের তালিকা দেখায়। কোনো মাসিকের তারিখ ঠিক করলে বা বাদ দিলে তালিকাটিও ঠিক হয়ে যায়। কাযা রোজা লিখলে সবচেয়ে পুরোনোটিতে টিক পড়ে।',
-              'আপনি নিজে যে সংখ্যা লিখেছিলেন, তা "আগের বছরগুলোর" হিসেবে থাকে এবং আগে আদায় হয়। এখন থেকে শুধু আগের বছরগুলোর রোজা লিখুন।',
+              'আপনি নিজে যে সংখ্যা লিখেছিলেন, তা "অন্যান্য রোজা" হিসেবে থাকে এবং আগে আদায় হয়। এখন থেকে সেখানে শুধু অন্য কাযা রোজা লিখুন, যেমন আগের বছরের, অসুস্থতার বা সফরের। রায়হানাহর দিনগুলোর রোজা নয়।',
             ],
           },
           {

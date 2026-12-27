@@ -30,11 +30,10 @@ import {
 } from '../utils/zikrLibrary.js';
 import { hasZikrAudio, getZikrAudioUrl } from '../utils/zikrAudio.js';
 import { formatLocaleNumber } from '../utils/localeDate.js';
-import { translateReference } from '../utils/localeReference.js';
 import ConfirmDialog from './ConfirmDialog.js';
 import EditZikrModal from './EditZikrModal.js';
 import ZikrSuggestForm from './ZikrSuggestForm.js';
-import { safeHttpsUrl } from '../utils/safeHttpsUrl.js';
+import LibrarySource from './zikr/LibrarySource.js';
 
 /**
  * 📿 The zikr library (Istiak's plan) — a curated, categorized, hadith-
@@ -347,17 +346,7 @@ export default function ZikrLibrarySection() {
                                   : item.virtue}
                               </p>
                             )}
-                            <a
-                              className="inline-flex items-center mt-1 text-brand-gold text-[11px] underline underline-offset-2"
-                              href={safeHttpsUrl(item.sourceUrl) ?? undefined}
-                              target="_blank"
-                              rel="noreferrer"
-                            >
-                              {translateReference(item.source, i18n.language)}
-                              {item.grade
-                                ? ` · ${translateReference(item.grade, i18n.language)}`
-                                : ''}
-                            </a>
+                            <LibrarySource item={item} />
                           </div>
                           <button
                             className={`inline-flex items-center gap-1 rounded-control border px-2.5 py-1.5 text-xs font-bold shrink-0 transition-colors ${added ? 'bg-brand-emerald-dim border-brand-emerald-dim text-on-color cursor-default' : 'bg-brand-surface/60 border-brand-border text-white/85 hover:border-brand-emerald/50 hover:text-white'}`}
@@ -477,15 +466,7 @@ export default function ZikrLibrarySection() {
                                       {item.virtue}
                                     </p>
                                   )}
-                                  <a
-                                    className="inline-flex items-center mt-1 text-brand-gold text-[11px] underline underline-offset-2"
-                                    href={safeHttpsUrl(item.sourceUrl) ?? undefined}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                  >
-                                    {item.source}
-                                    {item.grade ? ` · ${item.grade}` : ''}
-                                  </a>
+                                  <LibrarySource item={item} />
                                 </div>
                                 <button
                                   className={`inline-flex items-center gap-1 rounded-control border px-2.5 py-1.5 text-xs font-bold shrink-0 transition-colors ${added ? 'bg-brand-emerald-dim border-brand-emerald-dim text-on-color cursor-default' : 'bg-brand-surface/60 border-brand-border text-white/85 hover:border-brand-emerald/50 hover:text-white'}`}

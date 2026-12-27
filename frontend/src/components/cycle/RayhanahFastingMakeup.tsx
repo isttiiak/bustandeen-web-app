@@ -91,7 +91,7 @@ export default function RayhanahFastingMakeup({
       {fasts.enteredLeft > 0 && (
         <div className="rounded-control border border-brand-border bg-brand-surface/50 p-3">
           <p className="text-sm font-bold text-white/85">
-            {t('rayhanah.fasts.earlier', 'From earlier years')}
+            {t('rayhanah.fasts.other', 'Other fasts')}
           </p>
           <p className={NOTE}>
             {t('rayhanah.fasts.entered', '{{count, number}}, the number you entered', {

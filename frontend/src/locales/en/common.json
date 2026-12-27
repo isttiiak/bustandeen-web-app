@@ -179,6 +179,7 @@
     "authenticityOr": "or",
     "authenticityText1": "Every verse and hadith in this app links to its exact source on",
     "authenticityText2": "with the grading shown where it matters. Nothing is quoted from memory, so verify everything yourself, always. For personal rulings, please consult a qualified scholar.",
+    "hadeethEncNote": "In Bangla, the links marked HadeethEnc open the same hadith with a Bangla translation and explanation on <1>HadeethEnc.com</1>. sunnah.com stays our reference.",
     "quranTextSource": "The Arabic Quran text is the Tanzil Project's Uthmani text (version 1.1), used exactly as published and never altered. It is part of the app, so it also reads offline. Updates are listed at <1>tanzil.net</1>.",
     "dataDesc": "Export or delete everything, feature by feature, anytime. Available in English and Bengali, and installable on your phone.",
     "dataTitle": "Your data stays yours",
@@ -704,7 +705,8 @@
     "vowPlaceholder": "e.g. 3 days for shifa",
     "weekdayInitials": "S,M,T,W,T,F,S",
     "whatKindOfFast": "What kind of fast?",
-    "qadaFromPeriods": "Enter only the fasts of earlier years. The {{count, number}} from your Rayhanah days are added by themselves."
+    "qadaFromPeriods_one": "Enter your other fasts here, not the one from your Rayhanah days. That one is added by itself.",
+    "qadaFromPeriods_other": "Enter your other fasts here, not the ones from your Rayhanah days. Those {{count, number}} are added by themselves."
   },
   "fastingAnalytics": {
     "allTime": "All time",
@@ -2483,6 +2485,11 @@
     "genderGate": "Rayhanah Cycle is a private space for our sisters. Set your gender to female in",
     "genderGateLink": "your profile",
     "genderGateSuffix": "to open it.",
+    "ghuslSourcesIntro": "Also in these steps",
+    "ghuslSourceIntention": "the intention",
+    "ghuslSourceBlood": "washing the blood away",
+    "ghuslSourceHair": "rubbing to the roots of the hair after a period",
+    "ghuslSourceRight": "starting from the right",
     "ghuslStep0": "Make the intention (niyyah) in your heart to purify yourself",
     "ghuslStep1": "Wash both hands, then wash away any traces of blood",
     "ghuslStep2": "Perform a complete wuḍū as for prayer",
@@ -2702,7 +2709,7 @@
       "title": "Fasts to make up",
       "left": "{{count, number}} left",
       "year": "Ramadan {{year}}, worked out from your periods",
-      "earlier": "From earlier years",
+      "other": "Other fasts",
       "entered": "{{count, number}}, the number you entered",
       "enteredMadeUp": "{{count, number}} made up",
       "follows": "If you correct a period, this list follows."
@@ -3082,7 +3089,7 @@
     "tooEarly": "This prayer's time hasn't arrived yet.",
     "voluntaryPrayers": "voluntary prayers",
     "whereLabel": "Where:",
-    "witrReminderDesc": "Pray Witr after Isha before Fajr, usually 3 rak'ahs with Qunūt du'ā. The Prophet ﷺ never abandoned it, even while travelling.",
+    "witrReminderDesc": "Pray Witr after Isha before Fajr, usually 3 rak'ahs with Qunūt du'ā. The Prophet ﷺ prayed it on journeys too, even while riding.",
     "witrReminderTitle": "Don't forget Witr.",
     "istihadaReminderTitle": "Fresh wuḍū for this prayer",
     "istihadaReminderDesc": "You're in istiḥāḍa. Perform wuḍū again right before this prayer, then pray as usual.",
@@ -3130,6 +3137,9 @@
     "asJumuah": "Jumu'ah",
     "asFull": "4 · behind a local imam",
     "joinedWith": "Joined with {{name}}",
+    "travelSunnahRefLeft": "the sunnah he left",
+    "travelSunnahRefFajr": "Fajr's two",
+    "travelSunnahRefWitr": "Witr",
     "travelSunnahTitle": "On a journey, the sunnah is light",
     "travelSunnahDesc": "The Prophet ﷺ left the regular sunnah of Ẓuhr, Maghrib and ʿIshāʾ on journeys; he kept Fajr's two and Witr. Any nafl is still yours to pray.",
     "jamOfferTaqdim": "On the move? Pray {{a}} and {{b}} together now, in {{a}} time (jamʿ taqdīm).",
@@ -3570,7 +3580,7 @@
         },
         "1": {
           "grade": "Ṣaḥīḥ",
-          "text": "\"If I live until next year, I will fast the 9th as well.\" · Ṣaḥīḥ Muslim 1134"
+          "text": "\"If I live until next year, I will fast the 9th.\" · Ṣaḥīḥ Muslim 1134"
         }
       },
       "shortDesc": "10th Muharram: fasting expiates the previous year's sins. Also fast the 9th.",

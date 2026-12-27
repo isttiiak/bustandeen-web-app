@@ -141,11 +141,13 @@ export default function FastingSettingsSheet({
                     </div>
                     {qadaFromPeriods > 0 && (
                       <p className="text-white/70 text-[11px] leading-relaxed">
-                        {t(
-                          'fasting.qadaFromPeriods',
-                          'Enter only the fasts of earlier years. The {{count, number}} from your Rayhanah days are added by themselves.',
-                          { count: qadaFromPeriods }
-                        )}
+                        {t('fasting.qadaFromPeriods', {
+                          defaultValue_one:
+                            'Enter your other fasts here, not the one from your Rayhanah days. That one is added by itself.',
+                          defaultValue_other:
+                            'Enter your other fasts here, not the ones from your Rayhanah days. Those {{count, number}} are added by themselves.',
+                          count: qadaFromPeriods,
+                        })}
                       </p>
                     )}
                     {qadaOwed > 0 && (
