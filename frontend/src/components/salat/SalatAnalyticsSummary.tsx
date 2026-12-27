@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { useCalendarFlowers } from '../../hooks/useDiscreet.js';
+import { useCalendarFlowers, useDiscreetStats } from '../../hooks/useDiscreet.js';
 import { FlowerIcon } from '../icons/IslamicIcons.js';
 import { m as motion } from 'framer-motion';
 import { ArrowPathIcon, InformationCircleIcon } from '@heroicons/react/24/outline';
@@ -23,7 +23,9 @@ export function SalatAnalyticsSummary({
   const { t } = useTranslation();
   const flowers = useCalendarFlowers();
   const isSister = useAuthStore((s) => s.user?.gender === 'female');
-  const { whole } = useExcusedDates();
+  const { whole, known } = useExcusedDates();
+  // Discreet mode: no number of days, which would tell how many were left out.
+  const discreet = useDiscreetStats();
   // Excused days of the window: the server leaves them out of every number. The window is the
   // last `periodDays` cells of the calendar (a longer one than the calendar: the whole calendar).
   const excusedCount = data.calendarData
@@ -44,16 +46,18 @@ export function SalatAnalyticsSummary({
         </div>
       )}
       {/* Period note — shown when tracking start or a reset shortened the window (not for "All time", which is expected to) */}
-      {data.totalDays + excusedCount < data.periodDays && days !== ALL_TIME_DAYS && (
+      {known && data.totalDays + excusedCount < data.periodDays && days !== ALL_TIME_DAYS && (
         <div className="flex items-center gap-3 px-4 py-3 rounded-control bg-brand-emerald/10 border border-brand-emerald/20">
           <ArrowPathIcon className="w-5 h-5 shrink-0 text-brand-emerald" aria-hidden="true" />
           <p className="text-sm text-white/70">
-            {t('salatAnalytics.resetNote', {
-              actual: formatLocaleNumber(data.totalDays),
-              requested: formatLocaleNumber(data.periodDays),
-              defaultValue:
-                'Showing {{actual}} of {{requested}} days: analytics count only from when you started tracking or last reset.',
-            })}
+            {discreet
+              ? t('salatAnalytics.countsFromStart')
+              : t('salatAnalytics.resetNote', {
+                  actual: formatLocaleNumber(data.totalDays),
+                  requested: formatLocaleNumber(data.periodDays),
+                  defaultValue:
+                    'Showing {{actual}} of {{requested}} days: analytics count only from when you started tracking or last reset.',
+                })}
           </p>
         </div>
       )}
@@ -117,12 +121,14 @@ export function SalatAnalyticsSummary({
         <div className="p-5 space-y-3">
           <div className="flex items-center gap-2">
             <h2 className={SECTION_TITLE}>{t('salatAnalytics.overallBreakdown')}</h2>
-            <span className="text-white/70 text-xs">
-              {t('salatAnalytics.totalSummary', {
-                days: formatLocaleNumber(data.totalDays),
-                total: formatLocaleNumber(data.totalPossiblePrayers),
-              })}
-            </span>
+            {!discreet && (
+              <span className="text-white/70 text-xs">
+                {t('salatAnalytics.totalSummary', {
+                  days: formatLocaleNumber(data.totalDays),
+                  total: formatLocaleNumber(data.totalPossiblePrayers),
+                })}
+              </span>
+            )}
           </div>
           <div className="w-full h-4 rounded-full overflow-hidden flex bg-track">
             {data.totalPossiblePrayers > 0 && (
@@ -194,9 +200,11 @@ export function SalatAnalyticsSummary({
           <div className="space-y-0.5 pt-1 border-t border-brand-emerald/10">
             <p className="text-white/70 text-xs flex items-center gap-1">
               <InformationCircleIcon className="w-3 h-3 shrink-0" />
-              {t('salatAnalytics.completionFormula', {
-                days: formatLocaleNumber(data.totalDays),
-              })}{' '}
+              {discreet
+                ? t('salatAnalytics.completionFormulaPlain')
+                : t('salatAnalytics.completionFormula', {
+                    days: formatLocaleNumber(data.totalDays),
+                  })}{' '}
               <strong className="text-white/70">{formatLocaleNumber(data.completionRate)}%</strong>
             </p>
             <p className="text-white/70 text-xs flex items-center gap-1">

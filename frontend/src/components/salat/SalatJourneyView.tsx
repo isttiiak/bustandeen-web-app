@@ -5,6 +5,7 @@ import ResetTracker from '../journey/ResetTracker.js';
 import { CARD, SECTION_TITLE } from '../bustanStyles.js';
 import { InfoButton } from '../ChartInfoModal.js';
 import type { useSalatJourney } from '../../hooks/useSalatLog.js';
+import { useDiscreetStats } from '../../hooks/useDiscreet.js';
 import { formatLocaleDate, formatLocaleNumber } from '../../utils/localeDate.js';
 import type { ChartInfo, SetInfoTopic } from './useSalatAnalyticsPage.js';
 
@@ -21,6 +22,8 @@ export function SalatJourneyView({
   setInfoTopic: SetInfoTopic;
 }) {
   const { t } = useTranslation();
+  // Discreet mode: no number of days beside the dates, which would tell how many were left out.
+  const discreet = useDiscreetStats();
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-2">
@@ -108,11 +111,13 @@ export function SalatJourneyView({
                     >
                       {formatLocaleNumber(phase.completionRate)}%
                     </p>
-                    <p className="text-white/70 text-[10px]">
-                      {t('salatAnalytics.journeyDays', '{{n}} days', {
-                        n: formatLocaleNumber(phase.days),
-                      })}
-                    </p>
+                    {!discreet && (
+                      <p className="text-white/70 text-[10px]">
+                        {t('salatAnalytics.journeyDays', '{{n}} days', {
+                          n: formatLocaleNumber(phase.days),
+                        })}
+                      </p>
+                    )}
                   </div>
                 </div>
 

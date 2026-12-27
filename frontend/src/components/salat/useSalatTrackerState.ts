@@ -36,6 +36,7 @@ import { isRamadanNow, todayStr } from './salatParts.js';
 import { useSalatAuto } from '../../hooks/useSalatAuto.js';
 import { autoMarkAt, salatOpenDay } from '../../utils/salatDay.js';
 import { firstDayOpen } from '../../utils/firstDay.js';
+import { usePastDayWaits } from './PastDayWaits.js';
 
 // Audit P4-1: the Salat tracker's state, queries and derived values, moved verbatim
 // from pages/SalatTracker.tsx. The page calls this first, then useSalatNaflDebt,
@@ -167,6 +168,7 @@ export function useSalatTrackerState() {
   };
 
   const { data: log, isLoading } = useSalatLog(selectedDate);
+  const dayWaits = usePastDayWaits(selectedDate < todayStr());
   const updatePrayer = useUpdatePrayer();
   const updateNafl = useUpdateNafl();
 
@@ -276,6 +278,7 @@ export function useSalatTrackerState() {
     isOverdueToday,
     log,
     isLoading,
+    dayWaits,
     updatePrayer,
     updateNafl,
     weekDays,

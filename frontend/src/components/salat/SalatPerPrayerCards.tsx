@@ -13,11 +13,14 @@ import { MosqueIcon, PrayerGlyph, TasbihIcon } from '../icons/IslamicIcons.js';
 import { CARD, SECTION_TITLE } from '../bustanStyles.js';
 import type { SalatAnalytics } from '../../hooks/useSalatLog.js';
 import { PRAYER_META } from '@bustandeen/core';
+import { useDiscreetStats } from '../../hooks/useDiscreet.js';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 
 /** One card per prayer: completion, the stats and the streaks. */
 export function SalatPerPrayerCards({ data }: { data: SalatAnalytics }) {
   const { t } = useTranslation();
+  // Discreet mode: no "23/24 days", which would tell how many were left out.
+  const discreet = useDiscreetStats();
   return (
     <div className="space-y-3">
       <h2 className={SECTION_TITLE}>
@@ -70,12 +73,14 @@ export function SalatPerPrayerCards({ data }: { data: SalatAnalytics }) {
                 <div className="text-3xl font-black text-white mb-0.5 tabular-nums">
                   {formatLocaleNumber(pct)}%
                 </div>
-                <p className="text-white/60 text-xs mb-2">
-                  {t('salatAnalytics.prayedFormula', {
-                    done: formatLocaleNumber(done),
-                    total: formatLocaleNumber(total),
-                  })}
-                </p>
+                {!discreet && (
+                  <p className="text-white/60 text-xs mb-2">
+                    {t('salatAnalytics.prayedFormula', {
+                      done: formatLocaleNumber(done),
+                      total: formatLocaleNumber(total),
+                    })}
+                  </p>
+                )}
                 <div className="w-full bg-track rounded-full h-1.5 mb-3">
                   <motion.div
                     initial={{ width: 0 }}

@@ -2,6 +2,14 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.234.5 - The Salat screens match the phone app - 2026-12-27
+
+### Fixed
+
+- **For a sister, a past day read as "Not logged" or a Miss, with buttons, before her excused days were known.** The Salat tracker now waits for them, or says "Connect to the internet to see this day." with "Try again". Until then past days have no dot in the week strip and the month calendar, and the prayer calendar in the statistics is left out. Today can always be marked, and nothing changes for a brother, who can still mark a past day without a connection (`components/salat/PastDayWaits.tsx`).
+- **Discreet mode, tracker and Ramadan page:** an excused prayer looked different from one that was done. Every Done prayer is now the same short row, for a screen reader too. A tap opens it, or says that there is nothing to change; one just marked stays open. An excused prayer whose time has not come looks like the others, Nafl and Tahajjud no longer disappear on an excused day, and the lines of "Auto-mark prayers" are left out (`components/salat/DiscreetPrayerRow.tsx`).
+- **Discreet mode, statistics:** no number of tracked days (summary, prayer cards, Journey), no weekday card and no mosque trend, for any period. For a sister it counts as on until her days and the setting itself have been read (`useDiscreetStats`, `utils/prefsPulled.ts`).
+
 ## v5.234.4 - Cycle sharing ends with the friendship, and no untrue zeros - 2026-12-27
 
 ### Fixed
