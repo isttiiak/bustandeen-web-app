@@ -182,12 +182,12 @@ export const NAFL_TYPE_META: NaflTypeMeta[] = [
     shortNote: "2 rak'ahs after wudu",
     shortNoteBn: 'ওযুর পর ২ রাকাত',
     fullNote:
-      'Bilāl (RA) was asked about his deed in Paradise. He said: "I do not do anything except that whenever I perform wudu, I pray two rak\'ahs."',
+      '"Whoever performs wudu like this wudu of mine, then prays two rak\'ahs without letting his mind wander, his past sins are forgiven." Bilāl (RA) said the deed he hoped in most was that after every wudu, day or night, he prayed as much as was written for him.',
     fullNoteBn:
-      'বিলাল (রা)-কে জান্নাতে তাঁর আমল সম্পর্কে জিজ্ঞাসা করা হয়েছিল। তিনি বলেছিলেন: "আমি এছাড়া আর কিছু করি না যে, যখনই ওযু করি, দুই রাকাত নামায পড়ি।"',
-    hadith: 'Ṣaḥīḥ al-Bukhārī 1149, 159',
-    hadithBn: 'সহীহ বুখারী ১১৪৯, ১৫৯',
-    hadithUrl: 'https://sunnah.com/bukhari:1149',
+      '"যে আমার এই ওযুর মতো ওযু করে, তারপর মনকে অন্যদিকে যেতে না দিয়ে দুই রাকাত নামায পড়ে, তার আগের গুনাহ মাফ করে দেওয়া হয়।" বিলাল (রা) বলেছিলেন, তাঁর সবচেয়ে আশার আমল হলো: দিনে বা রাতে যখনই ওযু করেছেন, সেই ওযু দিয়ে যতটুকু তাঁর ভাগ্যে লেখা ছিল ততটুকু নামায পড়েছেন।',
+    hadith: 'Ṣaḥīḥ al-Bukhārī 159, 1149',
+    hadithBn: 'সহীহ বুখারী ১৫৯, ১১৪৯',
+    hadithUrl: 'https://sunnah.com/bukhari:159',
     defaultRakat: 2,
   },
   {

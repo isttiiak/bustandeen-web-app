@@ -9,6 +9,29 @@ import { SUNNAH_GUIDE, JUMUAH_SUNNAH_GUIDE, type SunnahSlot } from '../../utils/
 import { translateReference } from '../../utils/localeReference.js';
 import { SunnahGuidanceRow, RefIcon } from './salatParts.js';
 import { useDiscreet } from '../../hooks/useDiscreet.js';
+import HadeethEncLink from '../HadeethEncLink.js';
+
+/** Each part of the travel sunnah note, with the hadith that says it. */
+const TRAVEL_SUNNAH_REFS = [
+  {
+    text: 'Ṣaḥīḥ Muslim 689a',
+    url: 'https://sunnah.com/muslim:689a',
+    forKey: 'salatTracker.travelSunnahRefLeft',
+    forText: 'the sunnah he left',
+  },
+  {
+    text: 'Ṣaḥīḥ Muslim 681',
+    url: 'https://sunnah.com/muslim:681',
+    forKey: 'salatTracker.travelSunnahRefFajr',
+    forText: "Fajr's two",
+  },
+  {
+    text: 'Ṣaḥīḥ al-Bukhārī 1000',
+    url: 'https://sunnah.com/bukhari:1000',
+    forKey: 'salatTracker.travelSunnahRefWitr',
+    forText: 'Witr',
+  },
+];
 
 /** The travel sunnah note, the sunnah guidance, the Witr reminder and the istiḥāḍa reminder. */
 export default function SalatCardGuidance({
@@ -50,16 +73,27 @@ export default function SalatCardGuidance({
                 "The Prophet ﷺ left the regular sunnah of Ẓuhr, Maghrib and ʿIshāʾ on journeys; he kept Fajr's two and Witr. Any nafl is still yours to pray."
               )}
             </p>
-            <a
-              href="https://sunnah.com/muslim:689a"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="text-brand-info/80 text-xs underline hover:text-brand-info transition-colors mt-0.5 inline-block"
-            >
-              <RefIcon />
-              {translateReference('Ṣaḥīḥ Muslim 689a', i18n.language)}
-            </a>
+            {TRAVEL_SUNNAH_REFS.map((ref) => (
+              <p key={ref.url} className="mt-0.5 text-white/60 text-xs">
+                <a
+                  href={ref.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="text-brand-info/80 underline hover:text-brand-info transition-colors"
+                >
+                  <RefIcon />
+                  {translateReference(ref.text, i18n.language)}
+                </a>
+                <HadeethEncLink
+                  url={ref.url}
+                  lang={i18n.language}
+                  className="text-brand-info/80 underline hover:text-brand-info"
+                />
+                {' · '}
+                {t(ref.forKey, ref.forText)}
+              </p>
+            ))}
           </div>
         </div>
       )}
@@ -103,19 +137,24 @@ export default function SalatCardGuidance({
             <p className="text-white/60 text-xs leading-relaxed mt-0.5">
               {t(
                 'salatTracker.witrReminderDesc',
-                "Pray Witr after Isha before Fajr, usually 3 rak'ahs with Qunūt du'ā. The Prophet ﷺ never abandoned it, even while travelling."
+                "Pray Witr after Isha before Fajr, usually 3 rak'ahs with Qunūt du'ā. The Prophet ﷺ prayed it on journeys too, even while riding."
               )}
             </p>
             <a
-              href="https://sunnah.com/bukhari:998"
+              href="https://sunnah.com/bukhari:1000"
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
               className="text-brand-gold/80 text-xs underline hover:text-brand-gold transition-colors mt-0.5 inline-block"
             >
               <RefIcon />
-              {translateReference('Ṣaḥīḥ al-Bukhārī 998', i18n.language)}
+              {translateReference('Ṣaḥīḥ al-Bukhārī 1000', i18n.language)}
             </a>
+            <HadeethEncLink
+              url="https://sunnah.com/bukhari:1000"
+              lang={i18n.language}
+              className="text-brand-gold/80 text-xs underline hover:text-brand-gold"
+            />
           </div>
         </div>
       )}

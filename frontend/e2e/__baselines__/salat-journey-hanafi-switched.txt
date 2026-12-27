@@ -344,10 +344,27 @@
             "On a journey, the sunnah is light"
            <p class="text-white/60 text-xs leading-relaxed mt-0.5">
             "The Prophet ﷺ left the regular sunnah of Ẓuhr, Maghrib and ʿIshāʾ on journeys; he kept Fajr's two and Witr. Any nafl is still yours to pray."
-           <a class="text-brand-info/80 text-xs underline hover:text-brand-info transition-colors mt-0.5 inline-block" href="https://sunnah.com/muslim:689a" rel="noopener noreferrer" target="_blank">
-            <svg aria-hidden="true" class="inline w-3.5 h-3.5 mr-1 -mt-0.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">
-            "Ṣaḥīḥ Muslim 689a"
+           <p class="mt-0.5 text-white/60 text-xs">
+            <a class="text-brand-info/80 underline hover:text-brand-info transition-colors" href="https://sunnah.com/muslim:689a" rel="noopener noreferrer" target="_blank">
+             <svg aria-hidden="true" class="inline w-3.5 h-3.5 mr-1 -mt-0.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">
+             "Ṣaḥīḥ Muslim 689a"
+            "·"
+            "the sunnah he left"
+           <p class="mt-0.5 text-white/60 text-xs">
+            <a class="text-brand-info/80 underline hover:text-brand-info transition-colors" href="https://sunnah.com/muslim:681" rel="noopener noreferrer" target="_blank">
+             <svg aria-hidden="true" class="inline w-3.5 h-3.5 mr-1 -mt-0.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">
+             "Ṣaḥīḥ Muslim 681"
+            "·"
+            "Fajr's two"
+           <p class="mt-0.5 text-white/60 text-xs">
+            <a class="text-brand-info/80 underline hover:text-brand-info transition-colors" href="https://sunnah.com/bukhari:1000" rel="noopener noreferrer" target="_blank">
+             <svg aria-hidden="true" class="inline w-3.5 h-3.5 mr-1 -mt-0.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">
+             "Ṣaḥīḥ al-Bukhārī 1000"
+            "·"
+            "Witr"
         <div class="rounded-card border overflow-hidden shadow-elev-1 hover:shadow-hover transition-[border-color,box-shadow] bg-brand-deep border-brand-border" style="opacity: 1; transform: none">
          <div class="p-3 flex items-center gap-3">
           <div class="flex items-center gap-3 flex-1 min-w-0">

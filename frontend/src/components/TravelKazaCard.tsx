@@ -37,6 +37,7 @@ import {
   REF_ESTABLISH_FOR_REMEMBRANCE,
   type TravelKazaRule,
 } from '../utils/musafir.js';
+import HadeethEncLink from './HadeethEncLink.js';
 
 const INITIAL_ROWS = 6;
 
@@ -322,6 +323,11 @@ export default function TravelKazaCard() {
                               {r.grade !== 'Quran' && ` · ${translateReference(r.grade, lang)}`}
                               <ArrowTopRightOnSquareIcon className="w-3 h-3" aria-hidden="true" />
                             </a>
+                            <HadeethEncLink
+                              url={r.url}
+                              lang={lang}
+                              className="text-[11px] text-brand-info underline underline-offset-2"
+                            />
                           </div>
                         ))}
                       </div>

@@ -12,6 +12,7 @@ import { translateReference } from '../../utils/localeReference.js';
 import { MEDALLION, formatGregorian, type Icon } from './ramadanShared.js';
 import { type RamadanWindow } from '../../utils/ramadan.js';
 import { openNote } from '../../utils/openDayText.js';
+import HadeethEncLink from '../HadeethEncLink.js';
 
 export default function RamadanCountdown({
   window_,
@@ -115,6 +116,7 @@ export default function RamadanCountdown({
             >
               {translateReference('Ṣaḥīḥ Muslim 1079a', i18n.language)}
             </a>
+            <HadeethEncLink url="https://sunnah.com/muslim:1079a" lang={i18n.language} />
           </p>
         </motion.section>
 
@@ -145,6 +147,11 @@ export default function RamadanCountdown({
                       >
                         {p.cite.label}
                       </a>
+                      <HadeethEncLink
+                        url={p.cite.href}
+                        lang={i18n.language}
+                        className="relative z-10 text-brand-gold underline underline-offset-2"
+                      />
                     </>
                   )}
                 </span>
@@ -178,6 +185,7 @@ export default function RamadanCountdown({
                   <a className={REF_LINK} href={v.href} target="_blank" rel="noreferrer">
                     {translateReference(v.ref, i18n.language)}
                   </a>
+                  <HadeethEncLink url={v.href} lang={i18n.language} />
                 </span>
               </li>
             ))}

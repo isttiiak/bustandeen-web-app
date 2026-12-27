@@ -2,6 +2,7 @@ import type { DuaEntry } from '../content/duas.js';
 import { CHROME, type SeoLang } from '../locales/chrome.js';
 import Layout, { langPath } from '../components/Layout.js';
 import JsonLd, { breadcrumbJsonLd } from '../components/JsonLd.js';
+import HadeethEncLink from '../../components/HadeethEncLink.js';
 
 interface Props {
   lang: SeoLang;
@@ -64,12 +65,19 @@ export default function DuaSituationPage({ lang, dua }: Props) {
         )}
         <div className="pt-3 border-t border-brand-border flex items-center justify-between text-xs">
           <span className="text-white/75">{t.duas.sourceLabel}</span>
-          <a
-            href={dua.reference.url}
-            className="inline-flex items-center text-brand-emerald no-underline hover:underline"
-          >
-            {dua.reference.text} · {dua.reference.grade}
-          </a>
+          <span className="text-right">
+            <a
+              href={dua.reference.url}
+              className="inline-flex items-center text-brand-emerald no-underline hover:underline"
+            >
+              {dua.reference.text} · {dua.reference.grade}
+            </a>
+            <HadeethEncLink
+              url={dua.reference.url}
+              lang={lang}
+              className="text-brand-emerald no-underline hover:underline"
+            />
+          </span>
         </div>
       </div>
 

@@ -2,6 +2,26 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.236.0 - Every hadith checked where it is used, and HadeethEnc links in Bangla - 2026-12-28
+
+All 207 hadith the app cites were read again beside the place that cites them (sunnah.com's text): does the hadith say what the screen says?
+
+### Added
+
+- **HadeethEnc beside sunnah.com, in Bangla**: a "HadeethEnc বাংলা" link opens the same hadith with a Bangla translation and explanation. sunnah.com stays the reference; its own Bangla covers Ṣaḥīḥ al-Bukhārī only. 120 hadith have one (`data/references/hadeethEnc.ts`, `components/HadeethEncLink.tsx`). Four are left out because their Bangla does not match the Arabic (Muslim 831, Bukhārī 1946, Abū Dāwūd 1517, Tirmidhī 3577). None of HadeethEnc's text is stored, and nothing loads from it until the link is opened.
+
+### Fixed
+
+- **Taḥiyyat al-wuḍūʾ**: Bilāl (RA) was quoted as saying "two rakʿahs"; Bukhārī 1149 says "as much as was written for me". The two rakʿahs are quoted from Bukhārī 159.
+- **Witr reminder**: "never abandoned it, even while travelling" was not in Bukhārī 998. It now says the Prophet ﷺ prayed it on journeys, even while riding (Bukhārī 1000).
+- **Sunnah on a journey**: Fajr's two rakʿahs and Witr have their own sources (Muslim 681, Bukhārī 1000) beside Muslim 689a.
+- **Musafir, three accepted duʿās**: "a father for his child" is Ibn Mājah 3862; the cited Tirmidhī 1905 says "against his child".
+- **Zikr library, Subḥānallāhil-ʿAẓīm wa biḥamdih**: cites Tirmidhī 3464, which has this phrase, with its own virtue and both grades (ṣaḥīḥ, al-Albānī; ḍaʿīf, Darussalam), instead of Bukhārī 6682.
+- **Friday, Sūrat al-Kahf**: the link opened the Forty Hadith of an-Nawawī; it opens the hadith.
+- **ʿĀshūrāʾ**: "as well" was our word inside the quote of Muslim 1134.
+- **Rayhanah**: the ghusl steps that Bukhārī 248 does not mention name their sources (Bukhārī 1, 306 and 168, Muslim 332c), and Bukhārī 306 sits on "prayer resumes" only. The fresh wuḍūʾ for each prayer still waits for a scholar's answer.
+- The Bangla of Muslim 443b says that it is addressed to women.
+
 ## v5.235.0 - Calmer words, a quieter reader, and a small footer - 2026-12-27
 
 A language and usability audit of every screen, in English and Bangla (`docs/UX-LANGUAGE-AUDIT-2026-12-27.md`).

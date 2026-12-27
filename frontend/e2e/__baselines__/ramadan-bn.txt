@@ -96,6 +96,10 @@
          <br>
          <a class="inline-flex items-center mt-1 text-brand-gold text-[11px] underline underline-offset-2" href="https://sunnah.com/muslim:1079a" rel="noreferrer" target="_blank">
           "সহীহ মুসলিম ১০৭৯a"
+         <span class="whitespace-nowrap">
+          "·"
+          <a class="text-brand-gold text-[11px] underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/10107" rel="noopener noreferrer" target="_blank">
+           "HadeethEnc বাংলা"
        <section class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-5 space-y-3" data-testid="ramadan-sheet-card">
         <h2 class="font-display text-white font-bold text-base flex items-center gap-2">
          <svg aria-hidden="true" class="w-5 h-5 text-brand-gold" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
@@ -162,6 +166,10 @@
             "শাবানের রোজায় প্রস্তুতি নিন, কুরআন বাড়ান, এবং নিয়্যত নবায়ন করুন।"
            <a class="relative z-10 text-brand-gold underline underline-offset-2" href="https://sunnah.com/bukhari:1969" rel="noreferrer" target="_blank">
             "বুখারী ১৯৬৯"
+           <span class="whitespace-nowrap">
+            "·"
+            <a class="relative z-10 text-brand-gold underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/6213" rel="noopener noreferrer" target="_blank">
+             "HadeethEnc বাংলা"
           <span aria-hidden="true" class="flex items-center gap-0.5 text-brand-gold text-xs font-bold shrink-0">
            "খুলুন"
            <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -190,6 +198,10 @@
            <br>
            <a class="inline-flex items-center mt-1 text-brand-gold text-[11px] underline underline-offset-2" href="https://sunnah.com/muslim:1079a" rel="noreferrer" target="_blank">
             "মুসলিম ১০৭৯a"
+           <span class="whitespace-nowrap">
+            "·"
+            <a class="text-brand-gold text-[11px] underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/10107" rel="noopener noreferrer" target="_blank">
+             "HadeethEnc বাংলা"
          <li class="flex gap-2.5 text-sm text-white/80 leading-relaxed">
           <span aria-hidden="true" class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-gold shrink-0">
           <span>
@@ -204,6 +216,10 @@
            <br>
            <a class="inline-flex items-center mt-1 text-brand-gold text-[11px] underline underline-offset-2" href="https://sunnah.com/bukhari:1901" rel="noreferrer" target="_blank">
             "বুখারী ১৯০১"
+           <span class="whitespace-nowrap">
+            "·"
+            <a class="text-brand-gold text-[11px] underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/4202" rel="noopener noreferrer" target="_blank">
+             "HadeethEnc বাংলা"
    <footer class="mt-auto border-t border-brand-border bg-brand-deep text-white text-xs print:hidden">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
      <div class="flex flex-col items-center sm:flex-row sm:justify-between gap-x-6">

@@ -21,6 +21,34 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.236.0',
+    date: '2026-12-28',
+    text: {
+      en: {
+        title: 'Every hadith checked again, and Bangla links',
+        added: [
+          'In Bangla, many hadith now have a second link, "HadeethEnc বাংলা", beside sunnah.com. It opens the same hadith with a Bangla translation and explanation.',
+        ],
+        fixed: [
+          'We read all 207 hadith in the app again, each beside the screen that uses it. Where our words said more than the hadith, we corrected them: the Witr reminder, the prayer after wuḍūʾ, the sunnah on a journey and the fast of ʿĀshūrāʾ.',
+          'Some lines now cite the hadith that really has those words: the traveller’s duʿā, one dhikr in the library, and the steps of ghusl in Rayhanah.',
+          'The link for Sūrat al-Kahf on Friday opened the wrong page. It now opens the hadith.',
+        ],
+      },
+      bn: {
+        title: 'প্রতিটি হাদীস আবার যাচাই, সাথে বাংলা লিংক',
+        added: [
+          'বাংলায় অনেক হাদীসের সূত্রে sunnah.com-এর পাশে এখন আরেকটি লিংক আছে: "HadeethEnc বাংলা"। সেখানে একই হাদীসের বাংলা অনুবাদ ও ব্যাখ্যা পড়া যায়।',
+        ],
+        fixed: [
+          'অ্যাপের ২০৭টি হাদীসই আমরা আবার পড়েছি, যে পাতায় আছে তার সাথে মিলিয়ে। যেখানে আমাদের কথা হাদীসের চেয়ে বেশি বলে ফেলেছিল, তা ঠিক করা হয়েছে: বিতরের কার্ড, ওযুর পরের নামায, সফরের সুন্নাত ও আশূরার রোজা।',
+          'কিছু কথার পাশে এখন ঠিক সেই হাদীসের সূত্র আছে, যেখানে কথাটি এসেছে: মুসাফিরের দোয়া, যিকির লাইব্রেরির একটি যিকির এবং রায়হানায় গোসলের ধাপগুলো।',
+          'জুমুআর দিনে সূরা কাহফের লিংকটি ভুল পাতা খুলত। এখন ঠিক হাদীসটিই খোলে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.235.0',
     date: '2026-12-27',
     text: {

@@ -131,6 +131,10 @@
          "("
          <a class="underline underline-offset-2" href="https://sunnah.com/muslim:373" rel="noreferrer" target="_blank">
           "মুসলিম ৩৭৩"
+         <span class="whitespace-nowrap">
+          "·"
+          <a class="underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/8402" rel="noopener noreferrer" target="_blank">
+           "HadeethEnc বাংলা"
          ")."
         <div class="mt-3 space-y-1.5">
          <div class="flex items-center gap-3 rounded-control border border-brand-border bg-brand-surface/50 px-3 py-2.5">
@@ -319,6 +323,10 @@
          "("
          <a class="underline underline-offset-2" href="https://sunnah.com/muslim:373" rel="noreferrer" target="_blank">
           "মুসলিম ৩৭৩"
+         <span class="whitespace-nowrap">
+          "·"
+          <a class="underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/8402" rel="noopener noreferrer" target="_blank">
+           "HadeethEnc বাংলা"
          ")."
         <div class="space-y-2">
          <details class="group rounded-control border border-brand-border bg-brand-surface/50 overflow-hidden">
@@ -341,6 +349,10 @@
             "Allāhumma anta rabbī, lā ilāha illā anta, khalaqtanī wa ana ʿabduka…"
            <a class="inline-flex items-center mt-1 text-brand-gold text-[11px] underline underline-offset-2" href="https://sunnah.com/bukhari:6306" rel="noreferrer" target="_blank">
             "বুখারী ৬৩০৬"
+           <span class="whitespace-nowrap">
+            "·"
+            <a class="text-brand-gold text-[11px] underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/5503" rel="noopener noreferrer" target="_blank">
+             "HadeethEnc বাংলা"
          <details class="group rounded-control border border-brand-border bg-brand-surface/50 overflow-hidden">
           <summary class="flex items-center gap-3 px-4 py-3 cursor-pointer list-none">
            <span class="w-8 h-8 shrink-0 rounded-full grid place-items-center bg-brand-gold/10 text-brand-gold">
@@ -360,6 +372,10 @@
             "Allāhumma ṣalli ʿalā Muḥammad wa ʿalā āli Muḥammad…"
            <a class="inline-flex items-center mt-1 text-brand-gold text-[11px] underline underline-offset-2" href="https://sunnah.com/bukhari:3370" rel="noreferrer" target="_blank">
             "বুখারী ৩৩৭০"
+           <span class="whitespace-nowrap">
+            "·"
+            <a class="text-brand-gold text-[11px] underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/5377" rel="noopener noreferrer" target="_blank">
+             "HadeethEnc বাংলা"
          <details class="group rounded-control border border-brand-border bg-brand-surface/50 overflow-hidden">
           <summary class="flex items-center gap-3 px-4 py-3 cursor-pointer list-none">
            <span class="w-8 h-8 shrink-0 rounded-full grid place-items-center bg-brand-gold/10 text-brand-gold">
@@ -379,6 +395,10 @@
             "Bismillāhilladhī lā yaḍurru maʿasmihi shayʾun fil-arḍi wa lā fis-samāʾ…"
            <a class="inline-flex items-center mt-1 text-brand-gold text-[11px] underline underline-offset-2" href="https://sunnah.com/abudawud:5088" rel="noreferrer" target="_blank">
             "Abū Dāwūd ৫০৮৮"
+           <span class="whitespace-nowrap">
+            "·"
+            <a class="text-brand-gold text-[11px] underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/6093" rel="noopener noreferrer" target="_blank">
+             "HadeethEnc বাংলা"
          <details class="group rounded-control border border-brand-border bg-brand-surface/50 overflow-hidden">
           <summary class="flex items-center gap-3 px-4 py-3 cursor-pointer list-none">
            <span class="w-8 h-8 shrink-0 rounded-full grid place-items-center bg-brand-gold/10 text-brand-gold">
@@ -399,6 +419,10 @@
             "Aʿūdhu billāhi wa qudratihi min sharri mā ajidu wa uḥādhiru"
            <a class="inline-flex items-center mt-1 text-brand-gold text-[11px] underline underline-offset-2" href="https://sunnah.com/muslim:2202a" rel="noreferrer" target="_blank">
             "মুসলিম ২২০২"
+           <span class="whitespace-nowrap">
+            "·"
+            <a class="text-brand-gold text-[11px] underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/6018" rel="noopener noreferrer" target="_blank">
+             "HadeethEnc বাংলা"
          <details class="group rounded-control border border-brand-border bg-brand-surface/50 overflow-hidden">
           <summary class="flex items-center gap-3 px-4 py-3 cursor-pointer list-none">
            <span class="w-8 h-8 shrink-0 rounded-full grid place-items-center bg-brand-gold/10 text-brand-gold">
@@ -418,6 +442,10 @@
             "Astaghfirullāha wa atūbu ilayh"
            <a class="inline-flex items-center mt-1 text-brand-gold text-[11px] underline underline-offset-2" href="https://sunnah.com/muslim:2702a" rel="noreferrer" target="_blank">
             "মুসলিম ২৭০২"
+           <span class="whitespace-nowrap">
+            "·"
+            <a class="text-brand-gold text-[11px] underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/4809" rel="noopener noreferrer" target="_blank">
+             "HadeethEnc বাংলা"
          <details class="group rounded-control border border-brand-border bg-brand-surface/50 overflow-hidden">
           <summary class="flex items-center gap-3 px-4 py-3 cursor-pointer list-none">
            <span class="w-8 h-8 shrink-0 rounded-full grid place-items-center bg-brand-gold/10 text-brand-gold">
@@ -437,6 +465,10 @@
             "SubḥānAllāhi wa biḥamdih, SubḥānAllāhil-ʿAẓīm"
            <a class="inline-flex items-center mt-1 text-brand-gold text-[11px] underline underline-offset-2" href="https://sunnah.com/bukhari:6682" rel="noreferrer" target="_blank">
             "বুখারী ৬৬৮২"
+           <span class="whitespace-nowrap">
+            "·"
+            <a class="text-brand-gold text-[11px] underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/5507" rel="noopener noreferrer" target="_blank">
+             "HadeethEnc বাংলা"
         <div class="rounded-control bg-brand-info/10 border border-brand-info/40 p-3 space-y-1.5">
          <p class="text-brand-info text-xs font-bold flex items-center gap-1.5">
           <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -655,18 +687,30 @@
             "("
             <a class="underline underline-offset-2" href="https://sunnah.com/muslim:335" rel="noreferrer" target="_blank">
              "মুসলিম ৩৩৫"
+            <span class="whitespace-nowrap">
+             "·"
+             <a class="underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/3449" rel="noopener noreferrer" target="_blank">
+              "HadeethEnc বাংলা"
             ")"
            <li>
             "রোজা: এখন ছাড়, পরে কাযা"
             "("
             <a class="underline underline-offset-2" href="https://sunnah.com/muslim:335" rel="noreferrer" target="_blank">
              "মুসলিম ৩৩৫"
+            <span class="whitespace-nowrap">
+             "·"
+             <a class="underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/3449" rel="noopener noreferrer" target="_blank">
+              "HadeethEnc বাংলা"
             ")"
            <li>
             "কাবাঘরের চারপাশে তাওয়াফ"
             "("
             <a class="underline underline-offset-2" href="https://sunnah.com/bukhari:305" rel="noreferrer" target="_blank">
              "বুখারী ৩০৫"
+            <span class="whitespace-nowrap">
+             "·"
+             <a class="underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/10010" rel="noopener noreferrer" target="_blank">
+              "HadeethEnc বাংলা"
             ")"
            <li>
             "মাসিকের সময় সহবাস"
@@ -690,6 +734,10 @@
             "("
             <a class="underline underline-offset-2" href="https://sunnah.com/muslim:373" rel="noreferrer" target="_blank">
              "মুসলিম ৩৭৩"
+            <span class="whitespace-nowrap">
+             "·"
+             <a class="underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/8402" rel="noopener noreferrer" target="_blank">
+              "HadeethEnc বাংলা"
             ")"
            <li>
             "কুরআন, তাফসীর ও জ্ঞান শোনা"
@@ -698,6 +746,10 @@
             "("
             <a class="underline underline-offset-2" href="https://sunnah.com/bukhari:971" rel="noreferrer" target="_blank">
              "বুখারী ৯৭১"
+            <span class="whitespace-nowrap">
+             "·"
+             <a class="underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/7200" rel="noopener noreferrer" target="_blank">
+              "HadeethEnc বাংলা"
             ")"
            <li>
             "দান, দয়া, এবং অন্যের সেবা করা"
@@ -706,6 +758,10 @@
          "("
          <a class="underline underline-offset-2" href="https://sunnah.com/bukhari:305" rel="noreferrer" target="_blank">
           "সহীহ বুখারী ৩০৫"
+         <span class="whitespace-nowrap">
+          "·"
+          <a class="underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/10010" rel="noopener noreferrer" target="_blank">
+           "HadeethEnc বাংলা"
          ")."
          "মুখস্থ থেকে কুরআন তিলাওয়াত করা আলেমদের মতভেদের বিষয়; শোনা সবার ঐক্যমতে সম্মত। বিশ্বস্ত একজন আলেমের কাছে জিজ্ঞাসা করুন।"
         <details class="group rounded-control bg-brand-gold/10 border border-brand-gold/40 p-4">
@@ -732,6 +788,10 @@
            "("
            <a class="underline underline-offset-2" href="https://sunnah.com/bukhari:306" rel="noreferrer" target="_blank">
             "বুখারী ৩০৬"
+           <span class="whitespace-nowrap">
+            "·"
+            <a class="underline underline-offset-2" href="https://hadeethenc.com/bn/browse/hadith/3029" rel="noopener noreferrer" target="_blank">
+             "HadeethEnc বাংলা"
            ")"
           <div class="rounded-control bg-brand-deep/60 border border-brand-border p-3 space-y-1.5">
            <p class="font-bold text-brand-gold">

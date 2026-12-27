@@ -103,7 +103,7 @@ const SALAT_RECITATIONS: SalatRecitation[] = [
     // what the weak chain carries.
     note: 'Ibn Masʿūd (ra) told his daughters to read it each night.',
     source: 'al-Bayhaqī, Shuʿab al-Īmān 2269',
-    sourceUrl: 'https://quran.com/56',
+    sourceUrl: 'https://islamweb.net/en/fatwa/348835/',
     grade: 'Ḍaʿīf — weak chain',
     weak: true,
     caveat:

@@ -38,6 +38,7 @@ import KazaDebtReset from './KazaDebtReset.js';
 import FreshStart from './FreshStart.js';
 import AutoMarkSettings from './salat/AutoMarkSettings.js';
 import Switch from './Switch.js';
+import HadeethEncLink from './HadeethEncLink.js';
 
 /**
  * Salat settings: a right-side DRAWER in Bustan Arch (T3.2), same shape as
@@ -222,6 +223,7 @@ export default function SalatSettings({ open, onClose }: { open: boolean; onClos
                           {translateReference(m.grade, i18n.language)}
                           <ArrowTopRightOnSquareIcon className="w-3 h-3" aria-hidden="true" />
                         </a>
+                        <HadeethEncLink url={m.sourceUrl} lang={i18n.language} />
                       </div>
                     );
                   })}

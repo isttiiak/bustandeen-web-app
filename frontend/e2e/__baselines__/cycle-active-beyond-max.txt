@@ -110,11 +110,13 @@
           <span class="font-bold">
            "istiḥāḍa"
           ":"
-          "prayer resumes with fresh wuḍū for each prayer"
+          "prayer resumes"
           "("
           <a class="underline underline-offset-2" href="https://sunnah.com/bukhari:306" rel="noreferrer" target="_blank">
            "Bukhārī 306"
-          ")."
+          "),"
+          "with fresh wuḍū for each prayer"
+          "."
           "Please confirm with a scholar you trust."
         <div class="text-left">
          <div class="rounded-control border border-brand-pink/40 bg-brand-pink/10 p-3.5" style="opacity: 1; transform: none">

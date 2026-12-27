@@ -201,11 +201,11 @@ export const ZIKR_LIBRARY: ZikrCategory[] = [
         transliteration: 'Subḥāna-llāhil-ʿAẓīmi wa bi-ḥamdih',
         meaning: 'Glory be to Allah the Magnificent, and praise Him',
         meaningBn: 'মহান আল্লাহর পবিত্রতা ঘোষণা এবং তাঁর প্রশংসা করা',
-        virtue: 'Two phrases light on the tongue, heavy on the Scale, beloved to ar-Raḥmān.',
-        virtueBn:
-          'দুটি বাক্য — জিহ্বায় হালকা, কিন্তু আমলের পাল্লায় ভারী, এবং পরম দয়াময়ের (আর-রাহমান) নিকট প্রিয়।',
-        source: 'Bukhārī 6682',
-        sourceUrl: 'https://sunnah.com/bukhari:6682',
+        virtue: 'A date palm is planted in Paradise for whoever says it.',
+        virtueBn: 'যে এটি বলে, তার জন্য জান্নাতে একটি খেজুর গাছ লাগানো হয়।',
+        source: 'Tirmidhī 3464',
+        sourceUrl: 'https://sunnah.com/tirmidhi:3464',
+        grade: 'Ṣaḥīḥ (al-Albānī); ḍaʿīf (Darussalam)',
       },
       {
         name: "SubhanAllahi 'adada khalqihi",
