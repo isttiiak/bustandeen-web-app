@@ -13,7 +13,7 @@ A language and usability audit of every screen, in English and Bangla (`docs/UX-
 
 ### Changed
 
-- **Bangla**: 921 lines rewritten or respelled, 63 added. One spelling for each word everywhere (নামায, রোজা, রমযান, জাকাত, ইদ, জুমুআ, যুহর, তারাবি, দ্বীন ...; the owner's choice), and word-for-word lines rewritten in natural Bangla. English was softened where it pushed ("light the fire", "Danger zone").
+- **Bangla**: 921 lines rewritten or respelled, 63 added. One spelling for each word everywhere (নামায, রোজা, রমযান, জাকাত, ইদ, জুমুআ, যুহর, তারাবি, দ্বীন ...; the owner's choice), and word-for-word lines rewritten in natural Bangla. Discreet mode has one name, সংযত মোড (the Privacy page said গোপন মোড). English was softened where it pushed ("light the fire", "Danger zone").
 - **Quran quotes in Bangla use published translations**: 2:148 (Abu Bakr Zakaria), 7:204, 9:36 and 97:3 (Rawai Al-Bayan). English: Saheeh International, and Abdel Haleem for 2:148.
 - **Rulings are not on the reminder cards**: Witr and the Eid prayer are only reminded of. What each school holds is on /references (`fiqh:witr-ruling`, `fiqh:eid-prayer-ruling`).
 - Ishraq says its reward is reported and the grade disputed; Awwābīn says its hadith is very weak; 15 Shaʿbān says scholars differ on the fast. Two lines for excused days no longer make a claim about Allah without a source.
