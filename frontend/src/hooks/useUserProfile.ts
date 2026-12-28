@@ -153,6 +153,29 @@ export function useDeleteAccount() {
   });
 }
 
+/** Closes the signed-in account and has it deleted after 30 days
+ * (`POST /api/user/me/close`). Refused for the same reasons as useDeleteAccount. */
+export function useCloseAccount() {
+  return useMutation({
+    networkMode: 'always',
+    mutationFn: async () => {
+      const uid = useAuthStore.getState().user?.uid;
+      const { data } = await api.post<{ deleteAfter: string }>('/api/user/me/close');
+      // They live on this device only, where nothing could remove them later.
+      if (uid) forgetBirthdayNotes(uid);
+      return data.deleteAfter;
+    },
+  });
+}
+
+/** Brings back an account its owner closed. */
+export function useReopenAccount() {
+  return useMutation({
+    networkMode: 'always',
+    mutationFn: () => api.post('/api/user/me/reopen'),
+  });
+}
+
 /** Stores a Google account the user just linked in Firebase. */
 export function useLinkGoogle() {
   return useUserMutation((vars: { googleEmail: string; googleUid: string }) =>

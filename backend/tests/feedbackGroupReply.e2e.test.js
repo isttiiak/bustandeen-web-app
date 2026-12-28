@@ -77,6 +77,21 @@ test('the other open messages of the same address are offered, whatever its capi
   expect((await call('get', `${ids['Font please']}/same-sender`, 'sadaqah')).status).toBe(403);
 });
 
+test('the list says how many more are open from the same address', async () => {
+  const counts = async (query = '') => (await call('get', query)).body.moreOpen;
+  expect(await counts()).toEqual({
+    [ids['Logo please']]: 2,
+    [ids['Font please']]: 2,
+    [ids['I can help']]: 2,
+    [ids['Old one']]: 3,
+  });
+  // The others count too when they are on another page.
+  expect(await counts('?status=open&sort=oldest&limit=1')).toEqual({ [ids['Logo please']]: 2 });
+
+  await FeedbackMessage.updateMany({}, { $set: { email: '' } });
+  expect(await counts()).toEqual({});
+});
+
 test('one email answers the chosen ones; the one left out stays open', async () => {
   const res = await reply(ids['Font please'], [ids['Logo please'], ids['Logo please']]);
   expect(res.status).toBe(200);

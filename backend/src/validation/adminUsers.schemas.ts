@@ -1,5 +1,8 @@
 import { z } from 'zod';
 
+/** The waits an admin may choose besides deleting at once. */
+const ADMIN_WAIT_DAYS = [7, 15, 30] as const;
+
 /** Firebase uids are at most 128 characters. */
 const uidParams = z.object({ uid: z.string().trim().min(1).max(128) });
 
@@ -16,6 +19,15 @@ export const adminUserEmailSchema = z.object({
 export const adminUserReasonSchema = z.object({
   params: uidParams,
   body: z.object({ reason: z.string().trim().max(500).optional() }).optional(),
+});
+
+/** Deleting after a wait. The days have no default: an incomplete request does nothing. */
+export const adminUserDeleteLaterSchema = z.object({
+  params: uidParams,
+  body: z.object({
+    days: z.union(ADMIN_WAIT_DAYS.map((d) => z.literal(d))),
+    reason: z.string().trim().max(500).optional(),
+  }),
 });
 
 export const adminUserParamSchema = z.object({ params: uidParams });

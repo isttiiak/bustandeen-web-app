@@ -2,7 +2,7 @@ import { noteModeChange } from './prayerDateSwitch.service.js';
 import PendingSignup from '../models/PendingSignup.js';
 import admin from 'firebase-admin';
 import { isFirebaseInitialized } from '../config/firebaseAdmin.js';
-import User, { IUser, ILinkedProvider } from '../models/User.js';
+import User, { type AccountCloser, IUser, ILinkedProvider } from '../models/User.js';
 import { isAvatarId, type AvatarId } from '../utils/avatars.js';
 import ZikrDaily from '../models/ZikrDaily.js';
 import ZikrGoal from '../models/ZikrGoal.js';
@@ -40,8 +40,9 @@ import UpdateEmailCampaign from '../models/UpdateEmailCampaign.js';
 export const DELETED_ACCOUNT_ID = 'deleted-account';
 const DELETED_ACCOUNT_NAME = 'Deleted account';
 /** What is left of a feedback message when its sender deletes their account. */
-const ANONYMOUS_FEEDBACK = {
+const anonymousFeedback = (by?: AccountCloser) => ({
   $set: {
+    ...(by ? { accountDeletedBy: by } : {}),
     userId: null,
     name: DELETED_ACCOUNT_NAME,
     email: '',
@@ -50,7 +51,9 @@ const ANONYMOUS_FEEDBACK = {
     adminNote: null,
     replies: [],
   },
-};
+});
+/** Email addresses are matched whatever their capitals. */
+const ANY_CASE = { locale: 'en', strength: 2 };
 
 // Belt-and-braces: the Zod schema catches invalid photoUrls at the HTTP boundary;
 // this helper protects direct service calls (backup restore, future callers).
@@ -225,27 +228,7 @@ export async function setPrimaryEmail(uid: string, email: string): Promise<IUser
  * target of past admin actions and, when an admin deleted the account, its join
  * date and the admin's reason.
  */
-export async function deleteAccount(uid: string): Promise<void> {
-  await purgeAccountData(uid);
-
-  // Skip in environments without Firebase Admin credentials (local dev without
-  // a service account, DEV_AUTH_BYPASS) — admin.auth() throws synchronously
-  // there ("app/no-app"), which would otherwise surface as a 500 even though
-  // the Mongo purge above already succeeded.
-  if (!isFirebaseInitialized()) return;
-
-  try {
-    await admin.auth().deleteUser(uid);
-  } catch (err: unknown) {
-    const code = (err as { code?: string })?.code;
-    // auth/user-not-found is fine — the Firebase user may already be gone
-    if (code !== 'auth/user-not-found') throw err;
-  }
-}
-
-/** The database half of deleteAccount. Also used by the orphan cleanup
- * script for accounts deleted before v5.128.1 (scripts/cleanupOrphans.ts). */
-export async function purgeAccountData(uid: string): Promise<void> {
+export async function purgeAccountData(uid: string, by?: AccountCloser): Promise<void> {
   // The sign-in record goes LAST (audit P1-11). It used to be deleted in the same
   // parallel batch, so a failure elsewhere could leave the person's data behind
   // with no account to retry the deletion from. Everything below is safe to run
@@ -275,15 +258,14 @@ export async function purgeAccountData(uid: string): Promise<void> {
       }
     ),
     // Admin records that are kept, unlinked from the person.
-    FeedbackMessage.updateMany({ userId: uid }, ANONYMOUS_FEEDBACK),
+    FeedbackMessage.updateMany({ userId: uid }, anonymousFeedback(by)),
     // Sent before v5.243.0 (no account was saved) or while signed out: known only
     // by the address, whatever its capitals.
     ...(email
       ? [
-          FeedbackMessage.updateMany({ userId: null, email }, ANONYMOUS_FEEDBACK).collation({
-            locale: 'en',
-            strength: 2,
-          }),
+          FeedbackMessage.updateMany({ userId: null, email }, anonymousFeedback(by)).collation(
+            ANY_CASE
+          ),
         ]
       : []),
     ZikrRequest.updateMany(
@@ -328,6 +310,32 @@ export async function purgeAccountData(uid: string): Promise<void> {
     removeNudgesOf(uid),
   ]);
   await User.deleteOne({ uid });
+}
+
+/** Marks the messages of an account that closed, for the admins; null takes the mark off. */
+export async function tagFeedbackOf(
+  uid: string,
+  email: string | undefined,
+  by: AccountCloser | null
+): Promise<void> {
+  const tag = { $set: { accountDeletedBy: by } };
+  await FeedbackMessage.updateMany({ userId: uid }, tag);
+  if (email) await FeedbackMessage.updateMany({ userId: null, email }, tag).collation(ANY_CASE);
+}
+
+/** Removes the Firebase sign-in. */
+export async function deleteLogin(uid: string): Promise<void> {
+  // Skip in environments without Firebase Admin credentials (local dev without
+  // a service account, DEV_AUTH_BYPASS): admin.auth() throws synchronously there
+  // ("app/no-app").
+  if (!isFirebaseInitialized()) return;
+  try {
+    await admin.auth().deleteUser(uid);
+  } catch (err: unknown) {
+    const code = (err as { code?: string })?.code;
+    // auth/user-not-found is fine: the Firebase user may already be gone
+    if (code !== 'auth/user-not-found') throw err;
+  }
 }
 
 /** A recipient still pending in a campaign that is mid-send is marked failed

@@ -18,6 +18,9 @@ interface AdminUserListItem {
   lastActiveAt?: string | null;
   welcomeEmailSentAt?: string | null;
   disabled: boolean;
+  /** Set = closed, and deleted for good after this moment. */
+  deleteAfter?: string | null;
+  closedBy?: 'user' | 'admin' | null;
   /** Set when this uid is also a staff account (AdminAccount). Staff are
    *  listed but left out of the overview user counts. */
   admin: { role: 'servant' | 'ansar'; active: boolean } | null;
@@ -186,6 +189,27 @@ export function useDeleteUser() {
     mutationFn: ({ uid, reason }: { uid: string; reason?: string }) =>
       api.delete(`/api/admin/users/${uid}`, { data: { reason } }),
     onSuccess: (_data, { uid }) => refresh(uid, true),
+  });
+}
+
+/** Closes the account now and has it deleted after 7, 15 or 30 days. */
+export function useDeleteUserLater() {
+  const refresh = useRefreshUser();
+  return useMutation({
+    meta: { success: 'Account closed.' },
+    mutationFn: ({ uid, days, reason }: { uid: string; days: number; reason?: string }) =>
+      api.post(`/api/admin/users/${uid}/delete-later`, { days, reason }),
+    onSuccess: (_data, { uid }) => refresh(uid),
+  });
+}
+
+/** Takes back useDeleteUserLater. */
+export function useKeepUser() {
+  const refresh = useRefreshUser();
+  return useMutation({
+    meta: { success: 'Account kept.' },
+    mutationFn: (uid: string) => api.post(`/api/admin/users/${uid}/keep`),
+    onSuccess: (_data, uid) => refresh(uid),
   });
 }
 

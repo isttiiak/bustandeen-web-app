@@ -1,6 +1,14 @@
 import { useQuery } from '@tanstack/react-query';
 import api from '../lib/api.js';
 
+/** How many accounts were deleted, and how many are closed and wait (accountDeletion.service). */
+export interface DeletionNumbers {
+  /** Newest first; a month with none is not listed. */
+  months: { month: string; byUser: number; byAdmin: number }[];
+  total: { byUser: number; byAdmin: number };
+  waiting: { byUser: number; byAdmin: number };
+}
+
 export interface AdminOverviewStats {
   servant?: {
     totalVerifiedAmount: number;
@@ -15,6 +23,7 @@ export interface AdminOverviewStats {
       signupsByWeek: number[];
       cameBack: { cohort: number; returned: number };
     };
+    deletions: DeletionNumbers;
   };
 }
 

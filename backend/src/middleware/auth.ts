@@ -34,13 +34,16 @@ export const devAuthBypassAllowed = (): boolean =>
  * runs on every authenticated request, which is a real but small added cost
  * accepted deliberately so a Servant-disabled account is actually locked out
  * everywhere, not just wherever a developer remembered to add the check.
- * Returns false (never blocks) when no User doc exists yet — a brand-new
+ * Returns null (never blocks) when no User doc exists yet — a brand-new
  * sign-in's first-ever call may race ahead of /api/auth/verify's upsert, and
  * "not yet provisioned" must never be confused with "disabled".
  */
-const isUserDisabled = async (uid: string): Promise<boolean> => {
-  const user = await User.findOne({ uid }).select('disabled').lean();
-  return user?.disabled === true;
+const accountRefusal = async (uid: string, allowClosed: boolean): Promise<string | null> => {
+  const user = await User.findOne({ uid }).select('disabled deleteAfter').lean();
+  if (user?.disabled === true) return 'account_disabled';
+  // Its owner or an admin deleted it; the data waits for its day (accountDeletion.service.ts).
+  if (user?.deleteAfter && !allowClosed) return 'account_closed';
+  return null;
 };
 
 /**
@@ -60,8 +63,17 @@ export const isUnverifiedPasswordAccount = (decoded: {
 
 type AuthResult = { user: Request['user'] } | { status: number; error: string };
 
+/** What a route lets through that others refuse. */
+interface AuthAllowances {
+  allowUnverified?: boolean;
+  allowClosed?: boolean;
+}
+
 /** Who a request's Bearer token belongs to, or why it cannot be accepted. */
-const authenticate = async (req: Request, allowUnverified: boolean): Promise<AuthResult> => {
+const authenticate = async (
+  req: Request,
+  { allowUnverified = false, allowClosed = false }: AuthAllowances = {}
+): Promise<AuthResult> => {
   try {
     const authHeader = req.headers.authorization ?? '';
     const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : null;
@@ -72,7 +84,8 @@ const authenticate = async (req: Request, allowUnverified: boolean): Promise<Aut
       if (!allowUnverified && isUnverifiedPasswordAccount(decoded)) {
         return { status: 403, error: 'email_not_verified' };
       }
-      if (await isUserDisabled(decoded.uid)) return { status: 403, error: 'account_disabled' };
+      const refusal = await accountRefusal(decoded.uid, allowClosed);
+      if (refusal) return { status: 403, error: refusal };
       return { user: { ...(decoded as Record<string, unknown>), uid: decoded.uid } };
     }
 
@@ -84,7 +97,8 @@ const authenticate = async (req: Request, allowUnverified: boolean): Promise<Aut
       // query as a MongoDB operator (CodeQL js/sql-injection, triage 2026-11-28).
       const uid = payload?.['uid'];
       if (typeof uid !== 'string' || !uid) return { status: 401, error: 'Invalid token' };
-      if (await isUserDisabled(uid)) return { status: 403, error: 'account_disabled' };
+      const refusal = await accountRefusal(uid, allowClosed);
+      if (refusal) return { status: 403, error: refusal };
       // uid last, so nothing else in the token can replace it.
       return { user: { ...payload, uid } };
     }
@@ -96,9 +110,9 @@ const authenticate = async (req: Request, allowUnverified: boolean): Promise<Aut
 };
 
 const makeRequireAuth =
-  (allowUnverified: boolean) =>
+  (allow: AuthAllowances = {}) =>
   async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-    const result = await authenticate(req, allowUnverified);
+    const result = await authenticate(req, allow);
     if ('error' in result) {
       res.status(result.status).json({ ok: false, error: result.error });
       return;
@@ -110,16 +124,19 @@ const makeRequireAuth =
 /** For a public route that offers a signed-in person something extra: the uid,
  *  or null. It never refuses the request, so it must never guard anything. */
 export const signedInUid = async (req: Request): Promise<string | null> => {
-  const result = await authenticate(req, false);
+  const result = await authenticate(req);
   return 'user' in result ? result.user.uid : null;
 };
 
 /** Every protected route: a signed-in user with a confirmed email. */
-export const requireAuth = makeRequireAuth(false);
+export const requireAuth = makeRequireAuth();
 
 /** Only for what an unconfirmed account may still do: resend the
  *  confirmation email and delete itself. */
-export const requireAuthAllowUnverified = makeRequireAuth(true);
+export const requireAuthAllowUnverified = makeRequireAuth({ allowUnverified: true });
+
+/** Only for bringing back an account that is waiting to be deleted. */
+export const requireAuthAllowClosed = makeRequireAuth({ allowClosed: true });
 
 const REAUTH_MAX_AGE_SECONDS = 5 * 60;
 /** For what an admin does several times in a row, such as writing emails. */

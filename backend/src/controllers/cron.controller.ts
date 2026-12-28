@@ -4,6 +4,7 @@ import * as cronService from '../services/cron.service.js';
 import { runAdminMorning } from '../services/adminMorning.service.js';
 import { runMoonReminder } from '../services/moonReminder.service.js';
 import { sendWaitingCampaigns } from '../services/updateEmail.service.js';
+import { deleteDueAccounts } from '../services/accountDeletion.service.js';
 import { syncQuranTexts } from '../services/quranSync.service.js';
 
 /** GET /api/cron/email-check (Vercel Cron, daily). 502 when a sender fails. */
@@ -105,6 +106,26 @@ export const quranTextsHandler = async (
     res.status(result.ok ? 200 : 502).json({ ok: result.ok, detail: result.detail });
   } catch (err) {
     await cronService.recordCronRun('quran-texts', { ok: false, detail: 'It stopped halfway' });
+    next(err);
+  }
+};
+
+/** GET /api/cron/account-deletions (Vercel Cron, daily): deletes the closed accounts whose
+ *  day has come. 502 when one could not be deleted. */
+export const accountDeletionsHandler = async (
+  _req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const result = await deleteDueAccounts();
+    await cronService.recordCronRun('account-deletions', result);
+    res.status(result.ok ? 200 : 502).json({ ok: result.ok, detail: result.detail });
+  } catch (err) {
+    await cronService.recordCronRun('account-deletions', {
+      ok: false,
+      detail: 'It stopped halfway',
+    });
     next(err);
   }
 };

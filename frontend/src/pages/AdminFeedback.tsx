@@ -119,7 +119,7 @@ export default function AdminFeedback() {
             empty={data?.messages.length === 0 && t('adminZikr.empty', 'Nothing here.')}
           />
           {data?.messages.map((m) => (
-            <FeedbackCard key={m._id} message={m} />
+            <FeedbackCard key={m._id} message={m} moreOpen={data?.moreOpen?.[m._id]} />
           ))}
         </div>
 

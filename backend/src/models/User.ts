@@ -13,6 +13,9 @@ export interface ILinkedProvider {
   providerUid: string; // Google's sub-UID
 }
 
+/** Who asked for an account to be deleted. */
+export type AccountCloser = 'user' | 'admin';
+
 interface ISalatResetEntry {
   date: string; // YYYY-MM-DD — first day of the new phase
   note: string;
@@ -117,6 +120,11 @@ export interface IUser extends Document {
   disabled: boolean;
   disabledAt?: Date | null;
   disabledReason?: string | null;
+  /** Set = closed, and deleted for good after this moment (accountDeletion.service.ts).
+   * Until then it cannot be used, friends do not see it and it gets no update emails. */
+  deleteAfter?: Date | null;
+  closedAt?: Date | null;
+  closedBy?: AccountCloser | null;
   /** First-run onboarding (audit T3.3). Set to true only on accounts created
    * after onboarding shipped (auth.controller.ts $setOnInsert), so those get
    * the full-screen flow; older accounts leave it unset and are offered a
@@ -198,6 +206,9 @@ const userSchema = new Schema(
     disabled: { type: Boolean, default: false },
     disabledAt: { type: Date, default: null },
     disabledReason: { type: String, default: null, maxlength: 500 },
+    deleteAfter: { type: Date, default: null },
+    closedAt: { type: Date, default: null },
+    closedBy: { type: String, enum: ['user', 'admin', null], default: null },
     onboardingRequired: { type: Boolean },
     onboardedAt: { type: Date, default: null },
     salatResetDate: { type: String, default: undefined },

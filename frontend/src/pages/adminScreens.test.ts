@@ -55,6 +55,7 @@ import zikrEntryFields from '../components/admin/ZikrEntryFields.tsx?raw';
 import updateEmailRow from '../components/admin/UpdateEmailRow.tsx?raw';
 import reauthDialog from '../components/admin/AdminReauthDialog.tsx?raw';
 import passwordDialog from '../components/admin/AdminPasswordDialog.tsx?raw';
+import accountDeletions from '../components/admin/AccountDeletions.tsx?raw';
 import dailyActivity from '../components/admin/DailyActivityPanel.tsx?raw';
 import adminTable from '../components/admin/AdminTable.tsx?raw';
 import deleteUserDialog from '../components/admin/DeleteUserDialog.tsx?raw';
@@ -140,6 +141,7 @@ const FILES: Record<string, string> = {
   AdminOpsHealth: opsHealth,
   AdminReauthDialog: reauthDialog,
   AdminPasswordDialog: passwordDialog,
+  AccountDeletions: accountDeletions,
   DailyActivityPanel: dailyActivity,
   AdminMfaStep: mfaStep,
   FounderMailbox: founderMailbox,

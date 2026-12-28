@@ -56,7 +56,9 @@ test('deleting an account: what goes, what stays, their email typed, and the rea
 
   const yes = dialog.getByRole('button', { name: 'Delete for good' });
   const typed = dialog.getByRole('textbox', { name: /to confirm$/ });
-  await expect(typed).toBeFocused();
+  const when = dialog.getByRole('combobox', { name: 'When to delete it' });
+  await expect(when).toBeFocused();
+  await expect(when).toHaveValue('0');
   await expect(yes).toBeDisabled();
   await typed.fill('person2@example.test');
   await typed.press('Enter');
@@ -69,6 +71,42 @@ test('deleting an account: what goes, what stays, their email typed, and the rea
   await yes.click();
   expect((await sent).postDataJSON()).toEqual({ reason: 'Asked us to' });
   await expect(page).toHaveURL(/\/admin\/users$/);
+});
+
+test('an admin can delete an account after a wait, and keep it until then', async ({ page }) => {
+  let closed = false;
+  await mockAdmin(page, {
+    api: (path, method) => {
+      if (path.endsWith('/delete-later')) closed = true;
+      if (path.endsWith('/keep')) closed = false;
+      const answer = read(path);
+      if (method !== 'GET' || !path.endsWith('/users/uid1') || !answer || answer === 'abort')
+        return answer;
+      const { user } = answer[1] as { user: object };
+      const wait = { deleteAfter: '2027-01-12T06:00:00Z', closedBy: 'admin' };
+      return [200, { ok: true, user: { ...user, ...(closed ? wait : {}) } }];
+    },
+  });
+  await openPanel(page);
+  await page.goto('/admin/users/uid1');
+  await page.getByRole('button', { name: 'Delete this account' }).click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByRole('combobox', { name: 'When to delete it' }).selectOption('15');
+  await expect(dialog).toContainText('It is deleted after 15 days');
+  await expect(dialog).not.toContainText('cannot be undone');
+  await dialog.getByRole('textbox', { name: /to confirm$/ }).fill('person1@example.test');
+  const sent = page.waitForRequest((r) => r.url().endsWith('/delete-later'));
+  await dialog.getByRole('button', { name: 'Close, delete after 15 days' }).click();
+  expect((await sent).postDataJSON()).toEqual({ days: 15 });
+
+  // The page stays open, says so, and offers the way back.
+  await expect(page.getByText('An admin deleted this account.')).toBeVisible();
+  await expect(page.getByRole('button', { name: /welcome email|re-engagement/ })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Delete it now' }).click();
+  await expect(dialog.getByRole('combobox')).toHaveCount(0);
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
+  await page.getByRole('button', { name: 'Keep this account' }).click();
+  await expect(page.getByRole('button', { name: 'Delete this account' })).toBeVisible();
 });
 
 test('the audit log names sign-ins, re-linked logins and opened people', async ({ page }) => {

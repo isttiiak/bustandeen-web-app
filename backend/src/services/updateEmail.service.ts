@@ -1,3 +1,4 @@
+import { NOT_CLOSED } from './accountDeletion.service.js';
 import User from '../models/User.js';
 import UpdateEmailCampaign, {
   CampaignState,
@@ -36,7 +37,11 @@ const groupOf = (gender?: string | null): Group =>
 const firstNameOf = (u: { firstName?: string | null; displayName?: string | null }): string =>
   (u.firstName?.trim() || u.displayName?.trim() || '').split(/\s+/)[0] ?? '';
 
-const REACHABLE = { disabled: { $ne: true }, email: { $exists: true, $ne: '' } };
+const REACHABLE = {
+  disabled: { $ne: true },
+  ...NOT_CLOSED,
+  email: { $exists: true, $ne: '' },
+};
 
 /** Accounts a group send may reach: open, and not opted out. */
 async function loadAudienceUsers(): Promise<AudienceUser[]> {
@@ -249,12 +254,12 @@ export async function findCampaign(id: string): Promise<IUpdateEmailCampaign> {
 async function skipUnwilling(batch: IUpdateEmailRecipient[]): Promise<IUpdateEmailRecipient[]> {
   const accounts = batch.filter((r) => !r.uid.startsWith(NO_ACCOUNT));
   const rows = await User.find({ uid: { $in: accounts.map((r) => r.uid) } })
-    .select('uid disabled emailOptOutAt')
+    .select('uid disabled deleteAfter emailOptOutAt')
     .lean();
   const byUid = new Map(rows.map((u) => [u.uid, u]));
   for (const r of accounts) {
     const user = byUid.get(r.uid);
-    if (user && !user.disabled && !user.emailOptOutAt) continue;
+    if (user && !user.disabled && !user.deleteAfter && !user.emailOptOutAt) continue;
     r.status = 'skipped';
     r.error = user?.emailOptOutAt ? OPTED_OUT : 'Account blocked or deleted';
   }

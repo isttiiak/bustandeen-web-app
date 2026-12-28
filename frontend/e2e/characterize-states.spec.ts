@@ -1684,7 +1684,7 @@ test('settings: delete account asks, then asks who you are', async ({ page }) =>
   await open(page, { as: 'brother' }, '/settings');
   await press(page, 'Delete account');
   await expectBaseline(page, 'settings.delete-account-confirm');
-  await press(page, 'Yes, delete my account');
+  await press(page, 'Close my account');
   await expectBaseline(page, 'settings.delete-account-reauth');
 });
 
