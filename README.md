@@ -61,8 +61,16 @@ Architecture, local setup and contributor notes: [**docs/README.md**](docs/READM
 
 ## 🤝 Contributing
 
-Issues and pull requests are welcome. Any Quran or hadith addition must link to quran.com or
-sunnah.com with the exact number and grade; if it cannot be verified, it does not ship.
+Issues and pull requests are welcome. New here? After you fork:
+
+1. Read [**CONTRIBUTING.md**](CONTRIBUTING.md). It starts with the first steps.
+2. Run `npm run sync-deps` and `npm run dev:frontend`, then open <http://localhost:5173/demo/brother>. No keys needed.
+3. Using an AI agent? Have it read [AGENTS.md](AGENTS.md) first, then [CONTRIBUTING.md](CONTRIBUTING.md), then
+   [docs/README.md](docs/README.md). CONTRIBUTING.md has a message to paste.
+4. One task, one branch, one pull request. `main` is protected, and every change is reviewed.
+
+Any Quran or hadith addition must link to quran.com or sunnah.com with the exact number and grade; if it
+cannot be verified, it does not ship.
 Spotted a mis-cited reference in the app? Use the "Report it" link beside it.
 
 ### Help verify references
