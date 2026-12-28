@@ -2,6 +2,18 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.241.0 - A past period asks before or after which prayer - 2026-12-28
+
+"Log a past period" sent only the two dates, so the whole first and last day counted as excused and a prayer she owes there was never shown. Starting, ending and editing already asked (WEB-13).
+
+### Added
+
+- **`POST /api/cycle/logs` takes `startMark`, `endMark` and `madhab`**, all optional and checked as in the start, end and edit requests. Without them everything is as before: released apps and queued offline requests send none.
+- **The two questions in the dialog**, by her school, once each date is chosen. "I don't remember" is an answer too: no mark is sent and that whole day stays excused, as the dialog says. Another date clears the answer of its day.
+- **Her school is asked first** when she never chose one, as before her first period (`RayhanahSchoolQuestion.tsx`, now shared by both dialogs).
+
+The excusal rules (`utils/cycleExcusal.ts`) are unchanged and still wait for a scholar (issue 431). Periods already logged stay as they are.
+
 ## v5.239.0 - The admin panel sees what stopped - 2026-12-28
 
 Wave 1 of the admin plan: notice what breaks, and always have a way back in.

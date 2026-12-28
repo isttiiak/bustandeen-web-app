@@ -458,11 +458,20 @@ async function duplicateCycleAnswer(
 
 /**
  * Log a COMPLETED past episode in one step (history backfill) — start and end
- * together. Rejects overlap with any existing episode and future dates.
+ * together. Rejects overlap with any existing episode and future dates. A day
+ * without an answer (she does not remember, or an older app) stays excused as a whole.
  */
 export async function addPastCycle(
   userId: string,
-  input: { startDate: string; endDate: string; type: 'hayd' | 'nifas'; today: string }
+  input: {
+    startDate: string;
+    endDate: string;
+    type: 'hayd' | 'nifas';
+    today: string;
+    startMark?: StartMark;
+    endMark?: EndMark;
+    madhab?: ICycleProfile['madhab'];
+  }
 ): Promise<{ ok: boolean; error?: string; log?: ICycleLog }> {
   const { startDate, endDate, type, today } = input;
   if (!DAY_STR_RE.test(startDate) || !DAY_STR_RE.test(endDate))
@@ -485,7 +494,15 @@ export async function addPastCycle(
   });
   if (clash) return { ok: false, error: 'Those dates overlap an already-logged cycle.' };
 
-  const log = await CycleLog.create({ userId, type, startDate, endDate });
+  const log = await CycleLog.create({
+    userId,
+    type,
+    startDate,
+    endDate,
+    startMark: input.startMark ?? null,
+    endMark: input.endMark ?? null,
+  });
+  if (input.madhab) await setMadhab(userId, input.madhab);
   return { ok: true, log };
 }
 

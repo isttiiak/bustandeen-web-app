@@ -256,12 +256,23 @@ export function useSetPregnancy() {
   });
 }
 
+export interface AddPastCycleVars {
+  startDate: string;
+  endDate: string;
+  type: 'hayd' | 'nifas';
+  /** Left out when she does not remember: that whole day then stays excused. */
+  startMark?: StartMark;
+  endMark?: EndMark;
+  /** Her school, when she is asked for it in the same dialog: saved offline too. */
+  madhab?: 'hanafi' | 'majority';
+}
+
 /** Backfill a completed past episode (history import). */
 export function useAddPastCycle() {
   const qc = useQueryClient();
   return useMutation({
     networkMode: 'always',
-    mutationFn: (vars: { startDate: string; endDate: string; type: 'hayd' | 'nifas' }) =>
+    mutationFn: (vars: AddPastCycleVars) =>
       sendOrQueue({
         tracker: 'cycle',
         method: 'post',
