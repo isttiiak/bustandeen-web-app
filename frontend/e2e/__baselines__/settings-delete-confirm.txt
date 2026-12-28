@@ -903,7 +903,7 @@
           <p class="text-red-400 font-bold text-sm mb-1">
            "Delete account"
           <p class="text-white/75 text-[11px] mb-3">
-           "Permanently removes everything you logged and your login. Messages you sent us stay without your name or email (see Privacy). This cannot be undone."
+           "Permanently removes everything you logged and your login. Messages you sent us stay without your name or email (see Privacy). Emails with those messages stay in our mailbox only as long as we need them; if you want them deleted too, write to ansar@bustandeen.com. This cannot be undone."
           <button class="btn-solid inline-flex items-center justify-center gap-1.5 rounded-control px-3 py-1.5 text-xs font-bold text-on-color bg-red-600 hover:bg-red-700 shadow-elev-1 transition-colors disabled:opacity-50">
            "Delete account"
     <div class="fixed right-4 z-40 flex flex-col items-center gap-3 pointer-events-none" style="bottom: calc(5rem + env(safe-area-inset-bottom, 0px))">
