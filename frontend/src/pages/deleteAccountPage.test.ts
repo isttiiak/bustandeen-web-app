@@ -27,7 +27,7 @@ describe('Delete account page', () => {
   });
 
   it('links to the delete account panel, and the panel scrolls to that link', () => {
-    expect(page).toContain('to="/settings#delete-account"');
+    expect(page).toContain('to="/settings/erase#delete-account"');
     expect(panel).toContain("useScrollToHash('delete-account')");
   });
 

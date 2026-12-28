@@ -118,7 +118,7 @@ const PARENT_ROUTES: Record<string, string> = {
 };
 
 /** A page inside a section goes back to the section when it is not listed above. */
-const SECTIONS = ['/quran', '/sadaqah'];
+const SECTIONS = ['/quran', '/sadaqah', '/settings'];
 const parentOf = (path: string) =>
   PARENT_ROUTES[path] ?? SECTIONS.find((s) => path.startsWith(`${s}/`)) ?? '/';
 /** An open surah has its own back button (to where it was opened from), next to its name. */

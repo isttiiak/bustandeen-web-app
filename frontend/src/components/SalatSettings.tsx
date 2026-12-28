@@ -365,7 +365,7 @@ export default function SalatSettings({ open, onClose }: { open: boolean; onClos
                   'Looking for data deletion? Everything lives in'
                 )}{' '}
                 <Link
-                  to="/settings"
+                  to="/settings/erase"
                   onClick={onClose}
                   className="text-brand-emerald hover:brightness-110 underline underline-offset-2"
                 >

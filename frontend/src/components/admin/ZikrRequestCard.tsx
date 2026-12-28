@@ -199,7 +199,7 @@ export function ZikrRequestCard({ request }: { request: ZikrRequest }) {
                 {' '}
                 <a
                   className="underline"
-                  href={`/settings#zikr-lib-${request.possibleDuplicateOf._id}`}
+                  href={`/settings/zikr-library#zikr-lib-${request.possibleDuplicateOf._id}`}
                   target="_blank"
                   rel="noreferrer"
                 >

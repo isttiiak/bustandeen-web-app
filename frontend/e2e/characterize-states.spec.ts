@@ -1602,20 +1602,21 @@ test('friends: the all-time board', async ({ page }) => {
   await expectBaseline(page, 'friends.all-time');
 });
 
-test('settings: a delete confirmation, and a day-start explainer', async ({ page }) => {
-  await open(page, { as: 'brother' }, '/settings');
-  await press(page, 'More about Midnight');
+test('settings: a day-start explainer', async ({ page }) => {
+  await open(page, { as: 'brother' }, '/settings/dates');
+  await press(page, 'What does this mean? Midnight');
   await expectBaseline(page, 'settings.day-start-info');
 });
 
 test('settings: the delete-all-zikr confirmation', async ({ page }) => {
-  await open(page, { as: 'brother' }, '/settings');
+  await open(page, { as: 'brother' }, '/settings/erase');
+  await press(page, 'Zikr');
   await press(page, 'Delete: All zikr data');
   await expectBaseline(page, 'settings.delete-confirm');
 });
 
-// Settings: every control the split will move. English only; the Bangla dump of
-// the page as it opens is in characterize.spec.ts.
+// Settings: the main list and its small pages. English only; the Bangla dumps of
+// the pages as they open are in characterize.spec.ts.
 const radio = (page: Page, name: string | RegExp) =>
   page.getByRole('radio', { name, exact: typeof name === 'string' });
 
@@ -1633,29 +1634,31 @@ async function toggle(page: Page, name: RegExp) {
 }
 
 test('settings: theme, motion and Home layout choices', async ({ page }) => {
-  await open(page, { as: 'brother' }, '/settings');
+  await open(page, { as: 'brother' }, '/settings/look');
   await pick(page, /^Light/);
   await pick(page, 'Auto');
+  await expectBaseline(page, 'settings.look-choices');
+  await go(page, '/settings/home');
   await pick(page, /^Minimal/);
   await expectBaseline(page, 'settings.display-choices');
 });
 
 test('settings: the accessibility toggles', async ({ page }) => {
-  await open(page, { as: 'brother' }, '/settings');
+  await open(page, { as: 'brother' }, '/settings/look');
   await toggle(page, /High contrast/);
   await toggle(page, /^Vibration/);
   await expectBaseline(page, 'settings.accessibility');
 });
 
 test('settings: the day starts at midnight', async ({ page }) => {
-  await open(page, { as: 'brother' }, '/settings');
+  await open(page, { as: 'brother' }, '/settings/dates');
   await press(page, /^Midnight/);
   await expectBaseline(page, 'settings.day-start-midnight');
 });
 
 test('settings: switching to Bangla', async ({ page }) => {
   await open(page, { as: 'brother' }, '/settings');
-  await press(page, 'বাংলা (Bengali)');
+  await press(page, 'বাংলা');
   await expectBaseline(page, 'settings.language-bn');
 });
 
@@ -1666,13 +1669,14 @@ test('settings: Musafir mode on from Settings', async ({ page }) => {
 });
 
 test('settings: the saved location is cleared', async ({ page }) => {
-  await open(page, { as: 'brother' }, '/settings');
+  await open(page, { as: 'brother' }, '/settings/location');
   await press(page, 'Clear');
   await expectBaseline(page, 'settings.location-cleared');
 });
 
 test('settings: a danger row runs after its confirmation', async ({ page }) => {
-  await open(page, { as: 'brother' }, '/settings');
+  await open(page, { as: 'brother' }, '/settings/erase');
+  await press(page, 'Zikr');
   await press(page, 'Delete: All zikr data');
   await press(page, 'Yes, do it');
   // The row spins until every query has loaded again; how long depends on the machine.
@@ -1681,15 +1685,16 @@ test('settings: a danger row runs after its confirmation', async ({ page }) => {
 });
 
 test('settings: delete account asks, then asks who you are', async ({ page }) => {
-  await open(page, { as: 'brother' }, '/settings');
+  await open(page, { as: 'brother' }, '/settings/erase');
   await press(page, 'Delete account');
   await expectBaseline(page, 'settings.delete-account-confirm');
   await press(page, 'Close my account');
   await expectBaseline(page, 'settings.delete-account-reauth');
 });
 
-test('settings (sister): the cycle row of "Erase my data"', async ({ page }) => {
-  await open(page, { as: 'sister' }, '/settings');
+test('settings (sister): the cycle row of "Delete by part"', async ({ page }) => {
+  await open(page, { as: 'sister' }, '/settings/erase');
+  await press(page, 'Rayhanah Cycle');
   await press(page, 'Delete: All cycle data');
   await expectBaseline(page, 'settings.sister-danger-confirm');
 });

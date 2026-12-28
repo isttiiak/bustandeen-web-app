@@ -1,0 +1,148 @@
+<body>
+ <div id="id1">
+  <div class="min-h-screen flex flex-col bg-base-100">
+   <div data-rht-toaster="" style="position: fixed; z-index: 9999; inset: 16px; pointer-events: none">
+   <a class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-3 focus:rounded-control focus:bg-brand-deep focus:text-white focus:border focus:border-brand-emerald" href="#main">
+    "Skip to main content"
+   <div aria-label="Demo Mode" class="sticky top-0 z-[45] flex items-center justify-center gap-3 px-4 py-2 bg-brand-gold/15 border-b border-brand-gold/20 text-sm backdrop-blur-sm" role="region">
+    <span class="text-brand-gold font-semibold">
+     "Demo Mode"
+    <span class="text-white/50 hidden sm:inline">
+     "Changes won't be saved"
+    <button class="hit-44 ml-2 px-3 py-0.5 rounded-full bg-brand-emerald-dim text-on-color text-xs font-bold hover:brightness-110 transition" type="button">
+     "Sign up to save →"
+   <nav aria-label="Main" class="sticky top-0 z-40 bg-brand-deep/70 backdrop-blur-md backdrop-saturate-150 border-b border-brand-border/60 shadow-elev-1">
+    <div class="flex items-center h-14 px-2 sm:px-4 gap-1 sm:gap-2">
+     <div class="flex items-center gap-0.5 min-w-0 flex-1">
+      <a class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl hover:bg-white/10 hover:shadow-hover transition-all group shrink-0" data-discover="true" href="/">
+       <svg aria-label="Bustandeen" class="w-6 h-6 flex-shrink-0" role="img" viewBox="0 0 512 512">
+        <defs>
+         <lineargradient id="id2" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" style="stop-color: var(--logo-moon-1)">
+          <stop offset="1" style="stop-color: var(--logo-moon-2)">
+         <lineargradient id="id3" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" style="stop-color: var(--logo-star-1)">
+          <stop offset="1" style="stop-color: var(--logo-star-2)">
+        <g transform="translate(-8 -4)">
+         <path d="<32:15a35a5e>" fill="none" stroke-linecap="round" stroke-width="12" style="stroke: var(--logo-leaf)">
+         <path d="<65:992db646>" fill="url(#bmr0-moon)">
+         <path d="<57:9a50a3b4>" style="fill: var(--logo-leaf)">
+         <path d="<57:673f977d>" style="fill: var(--logo-leaf-warm)">
+         <g>
+          <g style="fill: var(--logo-petal-a)">
+           <circle cx="296.7" cy="303.9" r="14">
+           <circle cx="311.6" cy="314.8" r="14">
+           <circle cx="305.9" cy="332.3" r="14">
+           <circle cx="287.5" cy="332.3" r="14">
+           <circle cx="281.8" cy="314.8" r="14">
+          <circle cx="296.7" cy="319.6" r="9.5" style="fill: var(--logo-flower-centre)">
+         <path d="<71:93e0361f>" fill="url(#bmr0-star)">
+       <span class="font-display font-bold text-white text-sm hidden sm:inline group-hover:text-brand-emerald transition-colors">
+        "Bustandeen"
+      <div class="flex items-center gap-0.5 min-w-0">
+       <button aria-label="Back: Settings" class="flex items-center gap-1 px-2 py-1.5 rounded-xl border border-brand-border/60 bg-brand-deep/60 hover:shadow-hover text-white/80 hover:text-white hover:bg-white/10 transition-all text-xs font-medium flex-shrink-0">
+        <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+         <path d="<35:e79ca031>" stroke-linecap="round" stroke-linejoin="round">
+        <span class="hidden sm:inline">
+         <svg aria-hidden="true" class="inline w-3.5 h-3.5 -mt-0.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="<999:41ef0701>" stroke-linecap="round" stroke-linejoin="round">
+          <path d="<35:449f351c>" stroke-linecap="round" stroke-linejoin="round">
+         "Settings"
+     <div class="hidden justify-center items-center overflow-hidden px-1">
+     <div class="flex items-center gap-0.5 flex-shrink-0">
+      <button aria-label="Switch to light" class="flex items-center justify-center w-8 h-8 rounded-xl border border-brand-border/60 bg-brand-deep/60 hover:shadow-hover text-white/80 hover:text-white hover:bg-white/10 transition-all" title="Switch to light" type="button">
+       <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="<193:b72741e0>" stroke-linecap="round" stroke-linejoin="round">
+      <button aria-label="Switch language" class="flex items-center justify-center w-8 h-8 rounded-xl border border-brand-border/60 bg-brand-deep/60 hover:shadow-hover text-white/80 hover:text-white hover:bg-white/10 transition-all" title="Switch language">
+       <svg aria-hidden="true" class="w-4 h-4 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="<475:a1eb6981>" stroke-linecap="round" stroke-linejoin="round">
+      <div class="relative shrink-0">
+       <button aria-expanded="false" aria-label="Open account menu" class="flex items-center justify-center w-8 h-8 rounded-full transition-all ring-2 ring-brand-emerald/30 hover:ring-brand-emerald/70 hover:shadow-hover">
+        <span class="inline-flex items-center justify-center rounded-full bg-brand-emerald/20 text-brand-emerald font-bold w-8 h-8 text-xs">
+         "K"
+   <main class="flex-1 focus:outline-none" id="id4" tabindex="-1">
+    <div class="min-h-screen relative bg-gradient-to-br from-brand-void to-brand-void via-brand-deep">
+     <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="absolute top-0 left-0 w-96 h-96 rounded-full bg-gradient-to-r from-brand-emerald/10 to-brand-info/[0.07] blur-3xl" style="transform: none">
+      <div class="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-gradient-to-r from-brand-gold/[0.07] to-brand-gold/5 blur-3xl" style="transform: none">
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full bg-gradient-to-r from-brand-warm/5 to-purple-800/[0.03] blur-3xl" style="transform: rotate(360deg)">
+      <div class="absolute inset-0 opacity-[0.015]" style="background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px); background-size: 50px 50px">
+     <div class="relative z-10">
+      <div class="px-4 pt-4 pb-16 sm:p-6 lg:p-8">
+       <div class="max-w-2xl mx-auto space-y-4">
+        <h1 class="font-display text-xl sm:text-2xl font-bold text-white px-1">
+         "Prayer times location"
+        <section class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4 sm:p-5">
+         <div class="flex items-start gap-3">
+          <svg aria-hidden="true" class="w-5 h-5 mt-0.5 shrink-0 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+           <path d="<37:85aca009>" stroke-linecap="round" stroke-linejoin="round">
+           <path d="<78:3543606e>" stroke-linecap="round" stroke-linejoin="round">
+          <div class="flex-1 min-w-0">
+           <p class="text-white text-sm font-bold break-words">
+            "Dhaka"
+           <p class="text-white/75 text-xs mt-0.5 leading-relaxed">
+            "Used for prayer times, Fajr and Maghrib. It never leaves this device."
+         <div class="flex items-center gap-2 mt-4">
+          <button class="btn-solid inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-on-color bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 transition disabled:opacity-50 disabled:cursor-not-allowed flex-1 min-h-[44px]">
+           "Change"
+          <button class="inline-flex items-center gap-1 min-h-[44px] rounded-control px-2.5 text-xs font-bold text-red-400 hover:bg-red-400/10 transition-colors shrink-0 min-w-[44px] justify-center">
+           "Clear"
+   <footer class="mt-auto border-t border-brand-border bg-brand-deep text-white text-xs print:hidden">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+     <div class="flex flex-col items-center sm:flex-row sm:justify-between gap-x-6">
+      <p class="flex items-center gap-2 py-1.5 font-display text-sm text-white/85 text-center sm:text-start">
+       <svg aria-hidden="true" class="w-5 h-5 shrink-0" viewBox="0 0 512 512">
+        <defs>
+         <lineargradient id="id5" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" style="stop-color: var(--logo-moon-1)">
+          <stop offset="1" style="stop-color: var(--logo-moon-2)">
+         <lineargradient id="id6" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" style="stop-color: var(--logo-star-1)">
+          <stop offset="1" style="stop-color: var(--logo-star-2)">
+        <g transform="translate(-8 -4)">
+         <path d="<32:15a35a5e>" fill="none" stroke-linecap="round" stroke-width="12" style="stroke: var(--logo-leaf)">
+         <path d="<65:992db646>" fill="url(#bmr1-moon)">
+         <path d="<57:9a50a3b4>" style="fill: var(--logo-leaf)">
+         <path d="<57:673f977d>" style="fill: var(--logo-leaf-warm)">
+         <g>
+          <g style="fill: var(--logo-petal-a)">
+           <circle cx="296.7" cy="303.9" r="14">
+           <circle cx="311.6" cy="314.8" r="14">
+           <circle cx="305.9" cy="332.3" r="14">
+           <circle cx="287.5" cy="332.3" r="14">
+           <circle cx="281.8" cy="314.8" r="14">
+          <circle cx="296.7" cy="319.6" r="9.5" style="fill: var(--logo-flower-centre)">
+         <path d="<71:93e0361f>" fill="url(#bmr1-star)">
+       "A garden for your deen, tended a little every day."
+      <nav aria-label="Footer" class="flex flex-wrap justify-center">
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/about">
+        "About"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/references">
+        "Sources"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" href="https://bayan.bustandeen.com/home">
+        "Help"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/privacy">
+        "Privacy"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/terms">
+        "Terms"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" data-discover="true" href="/feedback">
+        "Feedback"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors" href="https://status.bustandeen.com" rel="noopener noreferrer" target="_blank">
+        "Status"
+     <div class="flex flex-col items-center sm:flex-row sm:justify-between gap-x-6 text-white/70">
+      <p class="flex flex-wrap items-center justify-center">
+       <span class="pe-1">
+        "More from us"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors font-semibold" href="https://pencekeep.bustandeen.com" rel="noopener noreferrer" target="_blank">
+        "Pencekeep"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors font-semibold" href="https://foldline.bustandeen.com" rel="noopener noreferrer" target="_blank">
+        "Foldline"
+       <a class="inline-flex items-center justify-center min-h-[44px] px-1 text-white/75 hover:text-white no-underline hover:underline underline-offset-4 transition-colors font-semibold" href="https://www.facebook.com/people/Bustandeen/61595283584027/" rel="noopener noreferrer" target="_blank">
+        "Facebook"
+      <p class="tabular-nums text-center pb-1 sm:pb-0">
+       "©"
+       "2026"
+       "Bustandeen ·"
+       "Free, no ads, open source"
+       "· v"
+       "<version>"

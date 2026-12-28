@@ -4,6 +4,7 @@ import { m as motion, AnimatePresence } from 'framer-motion';
 import toast from 'react-hot-toast';
 import { XMarkIcon, ArrowPathIcon, BookOpenIcon, Cog6ToothIcon } from '@heroicons/react/24/outline';
 import { Trans, useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 import { useResetKhatam } from '../hooks/useQuran.js';
 import ConfirmDialog from './ConfirmDialog.js';
 import FreshStart from './FreshStart.js';
@@ -352,9 +353,13 @@ export default function QuranSettings({ open, onClose }: { open: boolean; onClos
 
               <p className="text-white/70 text-[11px] leading-relaxed">
                 {t('quranSettings.dangerZoneHint', 'Looking for full data deletion? That lives in')}{' '}
-                <a href="/settings" className="underline text-white/85 hover:text-white">
-                  {t('nav.settingsDangerZone', 'Settings → Erase my data')}
-                </a>
+                <Link
+                  to="/settings/erase"
+                  onClick={onClose}
+                  className="underline text-white/85 hover:text-white"
+                >
+                  {t('nav.settingsDangerZone', 'Settings → Delete data or account')}
+                </Link>
                 .
               </p>
 

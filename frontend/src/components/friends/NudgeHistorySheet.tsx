@@ -23,7 +23,7 @@ type Entry = { id: string; displayName: string; at: Date; message: string } & Pi
 >;
 
 /** Where "delete all" lives: the Settings delete area (its Friends group). */
-const NUDGE_DELETE_ALL_PATH = '/settings#nudge-history';
+const NUDGE_DELETE_ALL_PATH = '/settings/erase#nudge-history';
 
 const fromReceived = (n: NudgeHistoryItem): Entry => ({ ...n, at: new Date(n.nudgedAt) });
 const fromSent = (n: SentNudgeItem): Entry => ({ ...n, at: new Date(n.nudgedAt) });

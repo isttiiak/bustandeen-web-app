@@ -11,7 +11,9 @@ import {
   PencilSquareIcon,
 } from '@heroicons/react/24/outline';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 import FreshStart from './FreshStart.js';
+import { useAuthStore } from '../store/useAuthStore.js';
 import { FIX_DAY_CHOICES, getFixDays, setFixDays } from '../utils/zikrLog.js';
 import ZikrQuickSettings from './zikr/ZikrQuickSettings.js';
 import { useUiStore } from '../store/useUiStore.js';
@@ -30,6 +32,8 @@ export default function ZikrSettings({
   onManageList?: () => void;
 }) {
   const { t } = useTranslation();
+  // A guest (from the main Settings page) sees what is kept on the device only.
+  const user = useAuthStore((s) => s.user);
   const tasbihMode = useUiStore((s) => s.tasbihMode);
   const setTasbihMode = useUiStore((s) => s.setTasbihMode);
   const tasbihTarget = useUiStore((s) => s.tasbihTarget);
@@ -80,7 +84,7 @@ export default function ZikrSettings({
             </div>
 
             <div className="p-5 space-y-4">
-              {onManageList && (
+              {user && onManageList && (
                 <button
                   onClick={onManageList}
                   className="w-full flex items-center gap-3 rounded-card border border-brand-emerald/30 bg-brand-emerald/[0.08] shadow-elev-1 p-4 text-left hover:border-brand-emerald/60 transition-colors"
@@ -287,27 +291,32 @@ export default function ZikrSettings({
                 </div>
               </section>
 
-              <section className="rounded-card border border-brand-border bg-brand-surface/50 shadow-elev-1 p-4">
-                <div className="flex items-center gap-2 mb-2">
-                  <ArrowPathIcon className="w-4 h-4 text-brand-gold" />
-                  <h3 className="text-white font-bold text-sm">{t('freshStart.title')}</h3>
-                </div>
-                <p className="text-white/75 text-xs leading-relaxed mb-3">
-                  {t('freshStart.subOne')}
-                </p>
-                <FreshStart areas={['zikr']} />
-              </section>
+              {user && (
+                <>
+                  <section className="rounded-card border border-brand-border bg-brand-surface/50 shadow-elev-1 p-4">
+                    <div className="flex items-center gap-2 mb-2">
+                      <ArrowPathIcon className="w-4 h-4 text-brand-gold" />
+                      <h3 className="text-white font-bold text-sm">{t('freshStart.title')}</h3>
+                    </div>
+                    <p className="text-white/75 text-xs leading-relaxed mb-3">
+                      {t('freshStart.subOne')}
+                    </p>
+                    <FreshStart areas={['zikr']} />
+                  </section>
 
-              <p className="text-white/70 text-[11px] leading-relaxed border-t border-brand-border pt-4">
-                {t('zikr.dangerZoneHint', 'Looking for data deletion? Everything lives in')}{' '}
-                <a
-                  href="/settings"
-                  className="text-brand-emerald hover:brightness-110 underline underline-offset-2"
-                >
-                  {t('zikr.dangerZoneLink', 'Settings → Erase my data')}
-                </a>
-                .
-              </p>
+                  <p className="text-white/70 text-[11px] leading-relaxed border-t border-brand-border pt-4">
+                    {t('zikr.dangerZoneHint', 'Looking for data deletion? Everything lives in')}{' '}
+                    <Link
+                      to="/settings/erase"
+                      onClick={onClose}
+                      className="text-brand-emerald hover:brightness-110 underline underline-offset-2"
+                    >
+                      {t('zikr.dangerZoneLink', 'Settings → Delete data or account')}
+                    </Link>
+                    .
+                  </p>
+                </>
+              )}
             </div>
           </motion.aside>
         </>

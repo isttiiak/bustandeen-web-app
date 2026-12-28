@@ -2,6 +2,27 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.247.0 - A shorter, simpler Settings page - 2026-12-28
+
+### Changed
+
+- **The main Settings page is one short list** (about two phone screens instead of more than ten). Language and Musafir mode change in place at the top; the rest opens on nine small pages under `/settings/…` (`components/settings/settingsPages.ts`, `pages/SettingsPage.tsx`). On a computer the list has two columns. No stored value, key or rule changed.
+- **Delete rows are folded per feature**, on their own page with a link to the backup. Deleting the account sits in its own card below them. The same confirmations as before.
+- What each day start means is explained in place instead of in a pop-up window. The form to suggest a zikr opens on a tap.
+- Links into Settings lead to the right page. The old ones (`/settings#delete-account`, `#nudge-history`, `#zikr-lib-…`, also in emails already sent) are sent on, hash included.
+
+### Added
+
+- **Settings works without an account**: language, location, travelling, theme, font, comfort, special days on Home, Hijri date, day start, visit counting and the shortcuts, with one small sign-in link. Pages that need an account still show the reason for one.
+- **The prayer times location can be changed in Settings**; before it could only be cleared there.
+- **Shortcuts open the settings of each part** (`?settings=1`, `hooks/useSettingsLink.ts`). A guest's zikr settings show only what is kept on the device.
+- A guide on Bayan: Finding your way in Settings.
+
+### Fixed
+
+- In discreet mode Settings says "Wellness" instead of Rayhanah, also in the delete rows and the note about the Excel report.
+- The links to data deletion in the Quran and Zikr settings no longer reload the whole app.
+
 ## v5.246.0 - 30 days to come back after deleting an account - 2026-12-28
 
 ### Added

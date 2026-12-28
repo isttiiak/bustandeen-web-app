@@ -56,17 +56,19 @@ export function DeleteAccountPanel() {
     reauthWithPassword,
     reauthWithGoogle,
   } = useAccountDeletion();
-  // /settings#delete-account (the link on the public /delete-account page)
+  // /settings/erase#delete-account (the link on the public /delete-account page)
   const panelRef = useScrollToHash('delete-account');
   return (
     <div
       ref={panelRef}
-      className="mt-4 rounded-card border border-red-400/40 bg-red-500/[0.06] p-4"
+      className="rounded-card border border-red-400/40 bg-red-500/[0.06] p-4 sm:p-5"
     >
-      <p className="text-red-400 font-bold text-sm mb-1">
+      <h2 className="font-display text-red-400 font-bold text-base mb-1">
         {t('settings.deleteAccount', 'Delete account')}
+      </h2>
+      <p className="text-white/75 text-xs leading-relaxed mb-3">
+        {t('settings.deleteAccountDetail')}
       </p>
-      <p className="text-white/75 text-[11px] mb-3">{t('settings.deleteAccountDetail')}</p>
       {deleteAccountStep === 'idle' && (
         <button onClick={() => setDeleteAccountStep('confirm')} className={BTN_DANGER}>
           {t('settings.deleteAccount', 'Delete account')}

@@ -7,6 +7,7 @@ import AnimatedBackground from '../components/AnimatedBackground.js';
 import TabNav from '../components/TabNav.js';
 import { useAuthStore } from '../store/useAuthStore.js';
 import { celebrateFast } from '../utils/celebrate.js';
+import { useSettingsLink } from '../hooks/useSettingsLink.js';
 import { useCycleSummary } from '../hooks/useCycle.js';
 import { useFastsToMakeUp } from '../hooks/useFastsToMakeUp.js';
 import { restsFromFast } from '../utils/rayhanahState.js';
@@ -133,7 +134,7 @@ export default function FastingTracker() {
     vars: UpsertFastingVars;
   } | null>(null);
   const [showTypeSheet, setShowTypeSheet] = useState(false);
-  const [showManage, setShowManage] = useState(false);
+  const [showManage, setShowManage] = useState(useSettingsLink());
   const [celebrate, setCelebrate] = useState(false);
   const [learnOpen, setLearnOpen] = useState(false);
 

@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 // The public account deletion page (Google Play's link): it opens signed out, by
 // its own address, in both languages, and its link lands on the one deletion
-// flow at the bottom of Settings.
+// flow, in Settings under Delete data or account.
 
 test.use({ viewport: { width: 375, height: 812 } });
 
@@ -45,7 +45,7 @@ test('signed out, its Settings link asks to sign in and keeps the place to retur
   await page.getByTestId('preview-gate').getByRole('button', { name: 'Sign in' }).click();
   await expect(page).toHaveURL(/\/login$/);
   expect(await page.evaluate(() => sessionStorage.getItem('bustandeen_redirect'))).toBe(
-    '/settings#delete-account'
+    '/settings/erase#delete-account'
   );
 });
 

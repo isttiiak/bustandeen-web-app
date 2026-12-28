@@ -8,6 +8,7 @@ import toast from 'react-hot-toast';
 import { unsyncedCounts, useZikrStore } from '../store/useZikrStore.js';
 import { useAuthStore } from '../store/useAuthStore.js';
 import { useUiStore } from '../store/useUiStore.js';
+import { useSettingsLink } from '../hooks/useSettingsLink.js';
 import { useZikrTypes, useDeleteZikrType } from '../hooks/useZikrTypes.js';
 import { useAnalytics } from '../hooks/useAnalytics.js';
 import AnimatedBackground from '../components/AnimatedBackground.js';
@@ -111,7 +112,7 @@ export default function ZikrCounter() {
   const [editZikr, setEditZikr] = useState<string | null>(null);
   const [showSetCount, setShowSetCount] = useState(false);
   const [setCountValue, setSetCountValue] = useState('');
-  const [showSettings, setShowSettings] = useState(false);
+  const [showSettings, setShowSettings] = useState(useSettingsLink());
   const [refExpanded, setRefExpanded] = useState(false);
 
   // Collapse the full-text card when switching dhikr

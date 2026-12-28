@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router';
 import { useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '../../store/useAuthStore.js';
+import { useSettingsLink } from '../../hooks/useSettingsLink.js';
 import {
   useSalatLog,
   useUpdatePrayer,
@@ -211,7 +212,7 @@ export function useSalatTrackerState() {
   const flushZikr = useZikrStore((s) => s.flush);
   const hydrateZikr = useZikrStore((s) => s.hydrate);
   const queryClient = useQueryClient();
-  const [showSettings, setShowSettings] = useState(false);
+  const [showSettings, setShowSettings] = useState(useSettingsLink());
 
   // Nafl state
   const [naflExpanded, setNaflExpanded] = useState(false);
