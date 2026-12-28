@@ -50,6 +50,7 @@ import {
 } from './musafir.js';
 import { addDaysYmd, setAsrMadhab, calcPrayerTimes } from '@bustandeen/core';
 import { MemoryStorage } from '../test/memoryStorage.js';
+import { clearPlace } from '../components/settings/savedPlace.js';
 
 // Audit T2.1. The rules musafir.ts encodes (sources are in the file):
 // - Qaṣr: Ẓuhr, ʿAṣr, ʿIshāʾ become 2 rakʿahs; Fajr (2) and Maghrib (3) never change.
@@ -728,5 +729,41 @@ describe('the place the journey began from', () => {
     restoreHomePlace();
     expect(JSON.parse(store.getItem('bustandeen_location')!)).toEqual(DHAKA);
     expect(placeChangedOnJourney()).toBeNull();
+  });
+});
+
+describe('the copy of the place a journey began from', () => {
+  const HOME = 'bustandeen_musafir_home_place';
+  const SYLHET = { latitude: 24.8949, longitude: 91.8687, name: 'Sylhet' };
+  const begin = () => {
+    store.setItem('bustandeen_location', JSON.stringify(DHAKA));
+    startMusafir({ today: '2026-06-10', startAfter: 'fajr', school: 'majority' });
+    expect(store.getItem(HOME)).not.toBeNull();
+  };
+
+  it('goes when the journey ends and prayer times never moved', () => {
+    begin();
+    const before = getMusafir()!;
+    const trip = endMusafir('2026-06-12', { date: '2026-06-12', last: 'asr' });
+    expect(trip).not.toBeNull();
+    expect(store.getItem(HOME)).toBeNull();
+    resumeMusafir(before, trip); // the journey goes on: remembered again
+    expect(store.getItem(HOME)).toBe(JSON.stringify(DHAKA));
+    discardMusafir();
+    expect(store.getItem(HOME)).toBeNull();
+  });
+
+  it('stays after the journey only while there is a place to set back', () => {
+    begin();
+    store.setItem('bustandeen_location', JSON.stringify(SYLHET));
+    endMusafir('2026-06-12', { date: '2026-06-12', last: 'asr' });
+    expect(placeChangedOnJourney()?.home.name).toBe('Dhaka');
+  });
+
+  it('is removed when the saved location is cleared', () => {
+    begin();
+    clearPlace();
+    expect(store.getItem('bustandeen_location')).toBeNull();
+    expect(store.getItem(HOME)).toBeNull();
   });
 });

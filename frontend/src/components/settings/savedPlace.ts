@@ -1,5 +1,6 @@
 import { coordinatesLabel, type StoredLocation } from '../../utils/geocode.js';
 import { loadZoneLookup } from '@bustandeen/core';
+import { forgetHomePlace } from '../../utils/musafir.js';
 
 // The prayer times location, kept in this browser only (never sent to us).
 const KEY = 'bustandeen_location';
@@ -20,6 +21,8 @@ export function savePlace(place: StoredLocation): void {
   void loadZoneLookup();
 }
 
+/** Also the copy Musafir keeps of the place a journey began from. */
 export function clearPlace(): void {
   localStorage.removeItem(KEY);
+  forgetHomePlace();
 }

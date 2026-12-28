@@ -183,7 +183,9 @@ export function updateMusafir(patch: Partial<Omit<MusafirState, 'active'>>): voi
 
 /** Turns the mode off without filing a journey: it was turned on by mistake. */
 export function discardMusafir(): void {
-  if (getMusafir()) writeMusafir(null);
+  if (!getMusafir()) return;
+  writeMusafir(null);
+  dropUnneededHomePlace();
 }
 
 function writeHistory(history: PastJourney[]): void {
@@ -217,6 +219,7 @@ export function endMusafir(
   const endPoint = pointOf(end.date, end.last ?? 'isha');
   if (endPoint <= upTo(cur.startedAt, cur.startAfter)) {
     writeMusafir(null);
+    dropUnneededHomePlace();
     return null;
   }
   const stays = (cur.stays ?? [])
@@ -234,6 +237,7 @@ export function endMusafir(
   };
   writeHistory([trip, ...getMusafirHistory()]);
   writeMusafir(null);
+  dropUnneededHomePlace();
   return trip;
 }
 
@@ -244,6 +248,7 @@ export function resumeMusafir(before: MusafirState, trip: PastJourney | null): v
   if (trip && history[0]?.from === trip.from && history[0].to === trip.to) {
     writeHistory(history.slice(1));
   }
+  if (!homePlace()) rememberHomePlace();
   writeMusafir(before);
 }
 
@@ -615,6 +620,11 @@ export function forgetHomePlace(): void {
     /* private mode */
   }
   window.dispatchEvent(new Event(CHANGE_EVENT));
+}
+
+/** After a journey the copy is only kept while there is a place to set back. */
+function dropUnneededHomePlace(): void {
+  if (homePlace() && !placeChangedOnJourney()) forgetHomePlace();
 }
 
 export function dismissBackHomeHint(today: string): void {
