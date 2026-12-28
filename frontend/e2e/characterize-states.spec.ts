@@ -552,6 +552,7 @@ test('cycle analytics: a past nifas filled in and added', async ({ page }) => {
   await page.locator('#past-start').fill('2026-06-01');
   await page.locator('#past-end').fill('2026-06-20');
   await page.getByRole('button', { name: 'Nifās', exact: true }).click();
+  for (const nth of [0, 1]) await page.getByTestId('moment-morning').nth(nth).click();
   await expectBaseline(page, 'cycle-analytics.past-filled');
   await press(page, 'Add to my history');
   await expectBaseline(page, 'cycle-analytics.past-added');

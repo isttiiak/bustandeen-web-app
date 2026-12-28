@@ -4,15 +4,14 @@ import { m as motion } from 'framer-motion';
 import { OfflineQueuedError } from '../../utils/syncOutbox.js';
 import { getHijriDate } from '../../utils/islamicCalendar.js';
 import { FlowerIcon } from '../icons/IslamicIcons.js';
-import { BTN_PRIMARY, OPTION_OFF, OPTION_ON } from '../bustanStyles.js';
+import { BTN_PRIMARY } from '../bustanStyles.js';
 import { useFastingLog, useUpsertFastingLog } from '../../hooks/useFasting.js';
 import type { StartMark } from '../../hooks/useCycle.js';
-import { BACKDROP, CHIP, CHIP_IDLE, CHIP_PINK, DIALOG, NOTE } from './rayhanahShared.js';
+import { BACKDROP, CHIP, CHIP_IDLE, CHIP_PINK, DIALOG } from './rayhanahShared.js';
 import CycleDayPicker from './CycleDayPicker.js';
 import CycleMomentQuestions, { YesNo, isMarkComplete } from './CycleMomentQuestions.js';
+import RayhanahSchoolQuestion, { type School } from './RayhanahSchoolQuestion.js';
 import type { RayhanahPage } from './useRayhanahPage.js';
-
-type School = 'hanafi' | 'majority';
 
 /** "My period started": her school first when she never chose one, then the day and the prayer.
  * Mounted only while it is open, so each time starts with fresh questions. */
@@ -89,59 +88,11 @@ export default function RayhanahStartDialog({ page }: { page: RayhanahPage }) {
           {t('rayhanah.logTheStart', 'Log the start')}
         </h3>
         {!schoolDone ? (
-          <>
-            <p className="font-display text-lg font-bold text-white">
-              {t('rayhanah.school.ask', 'Which school do you follow?')}
-            </p>
-            <p className={NOTE}>
-              {t(
-                'rayhanah.school.why',
-                'It decides the longest number of days, and what we ask about the first and last day.'
-              )}
-            </p>
-            <div
-              role="radiogroup"
-              aria-label={t('rayhanah.school.ask', 'Which school do you follow?')}
-              className="space-y-2"
-            >
-              {(['hanafi', 'majority'] as const).map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  role="radio"
-                  aria-checked={school === m}
-                  data-testid={`school-${m}`}
-                  onClick={() => setSchool(m)}
-                  className={`block w-full rounded-control border p-3 text-left transition-colors ${school === m ? OPTION_ON : OPTION_OFF}`}
-                >
-                  <span className="block text-sm font-bold">
-                    {m === 'hanafi'
-                      ? t('rayhanah.madhabHanafi', 'Ḥanafī')
-                      : t('rayhanah.madhabMajority', 'Majority')}
-                  </span>
-                  <span className="block text-xs text-white/70 mt-0.5 leading-relaxed">
-                    {m === 'hanafi'
-                      ? t('rayhanah.school.hanafiNote', 'The longest is 10 days')
-                      : t(
-                          'rayhanah.school.majorityNote',
-                          'Shāfiʿī, Ḥanbalī, Mālikī: the longest is 15 days'
-                        )}
-                  </span>
-                </button>
-              ))}
-            </div>
-            <button
-              type="button"
-              className={`${BTN_PRIMARY} w-full`}
-              disabled={school === null}
-              onClick={() => setSchoolDone(true)}
-            >
-              {t('rayhanah.school.continue', 'Continue')}
-            </button>
-            <p className="text-white/70 text-[11px] text-center leading-relaxed">
-              {t('rayhanah.school.later', 'You can change this later in Rayhanah settings.')}
-            </p>
-          </>
+          <RayhanahSchoolQuestion
+            school={school}
+            setSchool={setSchool}
+            onContinue={() => setSchoolDone(true)}
+          />
         ) : (
           <>
             <CycleDayPicker

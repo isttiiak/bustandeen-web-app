@@ -125,17 +125,17 @@ export const addPastCycle = async (
   next: NextFunction
 ): Promise<void> => {
   try {
-    const { startDate, endDate, type, today } = req.body as {
-      startDate: string;
-      endDate: string;
-      type: 'hayd' | 'nifas';
-      today: string;
-    };
+    const { startDate, endDate, type, today, startMark, endMark, madhab } = req.body as Parameters<
+      typeof cycleService.addPastCycle
+    >[1];
     const result = await cycleService.addPastCycle(req.user.uid, {
       startDate,
       endDate,
       type,
       today,
+      startMark,
+      endMark,
+      madhab,
     });
     if (!result.ok) {
       res.status(400).json({ ok: false, error: result.error });

@@ -57,6 +57,11 @@ export const pastCycleSchema = z.object({
     endDate: replayedClientToday,
     type: z.enum(['hayd', 'nifas']).default('hayd'),
     today: replayedClientToday,
+    // Optional: released apps and queued requests send none, and "I don't remember" is none.
+    startMark: startMarkField.optional(),
+    endMark: endMarkField.optional(),
+    /** Her school, when she is asked for it before this period. */
+    madhab: madhabField.optional(),
   }),
 });
 
