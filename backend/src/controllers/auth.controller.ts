@@ -89,7 +89,7 @@ export const verifyHandler = async (req: Request, res: Response): Promise<void> 
         // Frontend only reads displayName/photoUrl here — don't ship the
         // zikr lifetime map and the rest of the doc on every session start.
         projection:
-          'uid email displayName photoUrl avatarId gender hijriOffset hijriOffsetSet dayStartMode onboardingRequired onboardedAt disabled',
+          'uid email displayName photoUrl avatarId gender hijriOffset hijriOffsetSet dayStartMode onboardingRequired onboardedAt disabled deleteAfter closedBy',
       }
     );
 
@@ -101,6 +101,18 @@ export const verifyHandler = async (req: Request, res: Response): Promise<void> 
     // shell and only failing on whatever API call happens to run first.
     if (user.disabled) {
       res.status(403).json({ ok: false, error: 'account_disabled' });
+      return;
+    }
+
+    // Waiting to be deleted. Opening the app must not bring it back by itself (it may be
+    // an old session on another device): the person is asked, then /api/user/me/reopen.
+    if (user.deleteAfter) {
+      res.status(403).json({
+        ok: false,
+        error: 'account_closed',
+        deleteAfter: user.deleteAfter,
+        canReopen: user.closedBy === 'user' && user.deleteAfter > new Date(),
+      });
       return;
     }
 

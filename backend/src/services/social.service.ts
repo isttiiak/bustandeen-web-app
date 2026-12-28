@@ -18,6 +18,7 @@ import { getStreakStatus } from './streak.service.js';
 import { getNoorSummary, getAllTimeNoor, type NoorMask } from './noor.service.js';
 import { endPartnerShareBetween, getExcusedSet, getPartnerShareSet } from './cycle.service.js';
 import { DEFAULT_TIMEZONE_OFFSET, getTodayString } from '../utils/timezone-flexible.js';
+import { closedAmong } from './accountDeletion.service.js';
 import { getNudgeStatuses, removeNudgesBetween } from './nudgeStore.service.js';
 
 function shiftDateStr(dateStr: string, delta: number): string {
@@ -77,7 +78,12 @@ export async function connectByCode(userId: string, code: string): Promise<Conne
 
   // Blocked in either direction — identical message to "not found" so a
   // blocking user is never tipped off that they were specifically blocked.
-  if (owner.blocked.includes(userId) || mine.blocked.includes(owner.userId)) {
+  // A closed account (waiting to be deleted) is not found either.
+  if (
+    owner.blocked.includes(userId) ||
+    mine.blocked.includes(owner.userId) ||
+    (await closedAmong([owner.userId])).size
+  ) {
     return { ok: false, message: 'This invite link is not valid.' };
   }
 
@@ -162,8 +168,8 @@ export interface InvitePreview {
 export async function getInvitePreview(code: string): Promise<InvitePreview | null> {
   const owner = await SocialProfile.findOne({ inviteCode: code }).select('userId');
   if (!owner) return null;
-  const user = await User.findOne({ uid: owner.userId }).select('displayName');
-  if (!user?.displayName) return null;
+  const user = await User.findOne({ uid: owner.userId }).select('displayName deleteAfter');
+  if (!user?.displayName || user.deleteAfter) return null;
   return { displayName: user.displayName };
 }
 
@@ -194,19 +200,26 @@ function toPendingItems(
   });
 }
 
+/** Without the accounts that are closed and wait to be deleted. */
+async function openOnly(uids: string[]): Promise<string[]> {
+  const closed = await closedAmong(uids);
+  return uids.filter((uid) => !closed.has(uid));
+}
+
 /** Incoming requests awaiting my accept/reject (people who opened my link). */
 export async function getPendingIncoming(userId: string): Promise<PendingRequestItem[]> {
   const profile = await getOrCreateProfile(userId);
-  if (!profile.pendingIncoming.length) return [];
-  const users = await User.find({ uid: { $in: profile.pendingIncoming } }).select(
+  const waiting = await openOnly(profile.pendingIncoming);
+  if (!waiting.length) return [];
+  const users = await User.find({ uid: { $in: waiting } }).select(
     'uid displayName photoUrl avatarId'
   );
-  return toPendingItems(profile.pendingIncoming, users);
+  return toPendingItems(waiting, users);
 }
 
 export async function acceptRequest(userId: string, requesterUid: string): Promise<ConnectResult> {
   const mine = await getOrCreateProfile(userId);
-  if (!mine.pendingIncoming.includes(requesterUid)) {
+  if (!(await openOnly(mine.pendingIncoming)).includes(requesterUid)) {
     return { ok: false, message: 'No pending request from this user.' };
   }
   const now = new Date();
@@ -395,14 +408,15 @@ export interface FriendListItem {
 
 export async function getFriendsList(userId: string): Promise<FriendListItem[]> {
   const profile = await getOrCreateProfile(userId);
-  if (profile.friends.length === 0) return [];
+  const friends = await openOnly(profile.friends);
+  if (friends.length === 0) return [];
 
-  const users = await User.find({ uid: { $in: profile.friends } }).select(
+  const users = await User.find({ uid: { $in: friends } }).select(
     'uid displayName photoUrl avatarId'
   );
   const byUid = new Map(users.map((u) => [u.uid, u]));
 
-  const list = profile.friends.map((uid) => {
+  const list = friends.map((uid) => {
     const u = byUid.get(uid);
     const since = profile.friendSince?.get(uid);
     return {
@@ -662,12 +676,13 @@ export interface SocialSummary {
 
 /**
  * The privacy of each friend the viewer may see. A hidden friend is a full
- * opt-out: excluded from EVERY friend's circle, not just new ones.
+ * opt-out: excluded from EVERY friend's circle, not just new ones. So is a
+ * friend whose account is closed and waits to be deleted.
  */
 export async function visibleFriendPrivacy(
   friends: string[]
 ): Promise<Map<string, PrivacySettings>> {
-  const friendUids = friends.slice(0, MAX_FRIENDS);
+  const friendUids = await openOnly(friends.slice(0, MAX_FRIENDS));
   const friendProfiles = friendUids.length
     ? await SocialProfile.find({ userId: { $in: friendUids } }).select(
         'userId invisible visibility secret'
@@ -748,7 +763,7 @@ export async function getSummary(
     inviteCode: profile.inviteCode,
     circle: stats,
     privacy,
-    pendingCount: profile.pendingIncoming.length,
+    pendingCount: (await openOnly(profile.pendingIncoming)).length,
   };
 }
 

@@ -2,6 +2,19 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.246.0 - 30 days to come back after deleting an account - 2026-12-28
+
+### Added
+
+- **An account deleted on the website closes at once and is deleted after 30 days** (`accountDeletion.service.ts`, `User.deleteAfter`). Until then nobody can use it, friends do not see it, its invite link is not found and it gets no update, welcome or re-engagement emails. Signing in shows a page with the day and "Bring my account back". It never comes back by itself: a session still open on another device must not undo the choice. "Delete now, for good" stays as the second choice.
+- The wait has its own address (`POST /api/user/me/close`). `DELETE /api/user/me` still deletes at once: the Android app calls it and tells the person so.
+- **An admin can delete an account now, or after 7, 15 or 30 days**, and can keep one they closed until its day. What a person asked for themselves only that person can take back.
+- **Feedback shows "Account deleted by the user" or "by an admin"** on the messages of someone whose account is closed or deleted. Accounts deleted before this version have no tag.
+- **Admin overview, Deleted accounts**: numbers per month, by the user and by an admin, and how many are closed and waiting. `DeletionCount` holds only numbers and starts with this version.
+- **A feedback card says "3 more open messages from this person"** next to Reply, so it is clear before clicking that one reply can answer several. It opens the same reply box; nothing is ticked beforehand. The list sends the numbers in one query (`moreOpen`).
+- A daily job (`/api/cron/account-deletions`, 01:00 in Bangladesh, watched on Ops health) deletes the accounts whose day has come. It removes the sign-in first, so a failed run finds the account again the next day. A login that became an admin meanwhile is never deleted, and is reported.
+- A guide on Bayan, and the new rules on `/privacy`, `/delete-account`, the terms and in Settings.
+
 ## v5.245.0 - One reply to several messages - 2026-12-28
 
 ### Added

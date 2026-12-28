@@ -132,86 +132,91 @@ export function UserEmails({ user }: { user: AdminUserDetail }) {
 
   return (
     <>
-      <EmailCard
-        kind="founder"
-        form={welcomeForm}
-        setForm={setWelcomeForm}
-        uid={uid}
-        send={sendWelcome}
-        rows={9}
-        note={t(
-          'adminUserDetail.welcomeEditable',
-          'Editable draft: review and change anything before sending'
-        )}
-        start={{
-          label: user.welcomeEmailSentAt
-            ? t('adminUserDetail.resendWelcome', 'Resend welcome email')
-            : t('adminUserDetail.sendWelcome', 'Send welcome email'),
-          busy: welcomeDraft.isPending,
-          onClick: () => welcomeDraft.mutate(uid, { onSuccess: setWelcomeForm }),
-        }}
-      >
-        <p className="text-white/70 text-sm">
-          {t(
-            'adminUserDetail.welcomeDesc',
-            "Welcome email is sent manually. You'll see and can edit the predefined text (e.g. to call out something specific to this person) before anything sends."
-          )}
-        </p>
-      </EmailCard>
-
-      {user.emailOptOutAt ? (
-        <div className={`${CARD} p-4 space-y-3`}>
-          <p className="text-white/70 text-sm">
-            This person turned update emails off, so a re-engagement email cannot be sent. Replies
-            and receipts still reach them.
-          </p>
-          <SendError error={sendReengagement.error} />
-        </div>
-      ) : (
-        <EmailCard
-          kind="reengagement"
-          form={reengagementForm}
-          setForm={setReengagementForm}
-          uid={uid}
-          send={sendReengagement}
-          rows={7}
-          note={t(
-            'adminUserDetail.reengagementEditable',
-            'Editable draft: review and change anything before sending'
-          )}
-          start={{
-            label: t('adminUserDetail.draftReengagement', 'Draft re-engagement email'),
-            busy: reengagementDraft.isPending,
-            onClick: () => reengagementDraft.mutate(uid, { onSuccess: setReengagementForm }),
-          }}
-        >
-          <div className="space-y-1">
+      {/* The server refuses these two for an account that waits to be deleted. */}
+      {!user.deleteAfter && (
+        <>
+          <EmailCard
+            kind="founder"
+            form={welcomeForm}
+            setForm={setWelcomeForm}
+            uid={uid}
+            send={sendWelcome}
+            rows={9}
+            note={t(
+              'adminUserDetail.welcomeEditable',
+              'Editable draft: review and change anything before sending'
+            )}
+            start={{
+              label: user.welcomeEmailSentAt
+                ? t('adminUserDetail.resendWelcome', 'Resend welcome email')
+                : t('adminUserDetail.sendWelcome', 'Send welcome email'),
+              busy: welcomeDraft.isPending,
+              onClick: () => welcomeDraft.mutate(uid, { onSuccess: setWelcomeForm }),
+            }}
+          >
             <p className="text-white/70 text-sm">
               {t(
-                'adminUserDetail.reengagementDesc',
-                "It's been {{count}} days since this person was last active. Draft a gentle re-engagement email. You'll see and can edit the exact text before anything sends.",
-                { count }
+                'adminUserDetail.welcomeDesc',
+                "Welcome email is sent manually. You'll see and can edit the predefined text (e.g. to call out something specific to this person) before anything sends."
               )}
             </p>
-            {count < 7 && (
-              <p className="text-brand-gold text-xs">
-                This person was here in the last 7 days, so they may not need this email.
+          </EmailCard>
+
+          {user.emailOptOutAt ? (
+            <div className={`${CARD} p-4 space-y-3`}>
+              <p className="text-white/70 text-sm">
+                This person turned update emails off, so a re-engagement email cannot be sent.
+                Replies and receipts still reach them.
               </p>
-            )}
-            {user.reengagementEmailCount > 0 && (
-              <p className="text-white/70 text-xs">
-                {t(
-                  'adminUserDetail.reengagementHistory',
-                  "Already sent {{count}} times, most recently {{date}}. That doesn't mean they came back, so it's fine to send again.",
-                  {
-                    count: user.reengagementEmailCount,
-                    date: new Date(user.reengagementEmailSentAt!).toLocaleDateString(),
-                  }
+              <SendError error={sendReengagement.error} />
+            </div>
+          ) : (
+            <EmailCard
+              kind="reengagement"
+              form={reengagementForm}
+              setForm={setReengagementForm}
+              uid={uid}
+              send={sendReengagement}
+              rows={7}
+              note={t(
+                'adminUserDetail.reengagementEditable',
+                'Editable draft: review and change anything before sending'
+              )}
+              start={{
+                label: t('adminUserDetail.draftReengagement', 'Draft re-engagement email'),
+                busy: reengagementDraft.isPending,
+                onClick: () => reengagementDraft.mutate(uid, { onSuccess: setReengagementForm }),
+              }}
+            >
+              <div className="space-y-1">
+                <p className="text-white/70 text-sm">
+                  {t(
+                    'adminUserDetail.reengagementDesc',
+                    "It's been {{count}} days since this person was last active. Draft a gentle re-engagement email. You'll see and can edit the exact text before anything sends.",
+                    { count }
+                  )}
+                </p>
+                {count < 7 && (
+                  <p className="text-brand-gold text-xs">
+                    This person was here in the last 7 days, so they may not need this email.
+                  </p>
                 )}
-              </p>
-            )}
-          </div>
-        </EmailCard>
+                {user.reengagementEmailCount > 0 && (
+                  <p className="text-white/70 text-xs">
+                    {t(
+                      'adminUserDetail.reengagementHistory',
+                      "Already sent {{count}} times, most recently {{date}}. That doesn't mean they came back, so it's fine to send again.",
+                      {
+                        count: user.reengagementEmailCount,
+                        date: new Date(user.reengagementEmailSentAt!).toLocaleDateString(),
+                      }
+                    )}
+                  </p>
+                )}
+              </div>
+            </EmailCard>
+          )}
+        </>
       )}
 
       <EmailCard

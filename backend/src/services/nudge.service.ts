@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import Nudge, { NUDGE_MESSAGE_MAX } from '../models/Nudge.js';
 import User from '../models/User.js';
+import { closedAmong, NOT_CLOSED } from './accountDeletion.service.js';
 import { getOrCreateProfile, visibleFriendPrivacy, publicPicture } from './social.service.js';
 import { NUDGE_GAP_MS, getNudgeStatuses } from './nudgeStore.service.js';
 
@@ -94,8 +95,11 @@ export async function sendNudge(
   }
 }
 
+/** A closed account keeps its place in the history, without its name. */
 async function sendersOf(uids: string[]): Promise<Map<string, NudgeSender>> {
-  const users = await User.find({ uid: { $in: uids } }).select('uid displayName photoUrl avatarId');
+  const users = await User.find({ uid: { $in: uids }, ...NOT_CLOSED }).select(
+    'uid displayName photoUrl avatarId'
+  );
   return new Map(
     users.map((u) => [
       u.uid,
@@ -129,6 +133,7 @@ export async function getIncomingNudges(userId: string): Promise<IncomingNudge[]
   for (const r of rows) {
     if (profile.friends.includes(r.fromUid) && !latest.has(r.fromUid)) latest.set(r.fromUid, r);
   }
+  for (const uid of await closedAmong([...latest.keys()])) latest.delete(uid);
   const senders = await sendersOf([...latest.keys()]);
   return Promise.all(
     [...latest.entries()].slice(0, 20).map(async ([fromUid, r]) => ({

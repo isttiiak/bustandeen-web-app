@@ -138,6 +138,8 @@ export const submitCalendarRequest = async (
 
 export interface FeedbackListResult {
   messages: IFeedbackMessage[];
+  /** By message id: how many other open messages came from the same address. */
+  moreOpen: Record<string, number>;
   total: number;
   page: number;
   limit: number;
@@ -171,6 +173,30 @@ export interface FeedbackListFilter {
   id?: string;
 }
 
+/** The same address, whatever its capitals. */
+const SAME_ADDRESS = { locale: 'en', strength: 2 } as const;
+const MOST_TOGETHER = 20;
+
+/** One query for a whole page of messages. Only those that have others are named. */
+const moreOpenOf = async (messages: IFeedbackMessage[]): Promise<Record<string, number>> => {
+  const emails = [...new Set(messages.map((m) => m.email).filter(Boolean))];
+  if (emails.length === 0) return {};
+  const counts = await FeedbackMessage.aggregate<{ _id: string; open: number }>([
+    { $match: { status: 'open', email: { $in: emails } } },
+    { $group: { _id: { $toLower: '$email' }, open: { $sum: 1 } } },
+  ]).collation(SAME_ADDRESS);
+  const openOf = new Map(counts.map((c) => [c._id, c.open]));
+  return Object.fromEntries(
+    messages
+      .filter((m) => m.email)
+      .map((m) => {
+        const others = (openOf.get(m.email.toLowerCase()) ?? 0) - (m.status === 'open' ? 1 : 0);
+        return [m._id.toString(), Math.min(others, MOST_TOGETHER)] as const;
+      })
+      .filter(([, others]) => others > 0)
+  );
+};
+
 const SEARCH_FIELDS = ['name', 'email', 'message', 'replies.body', 'adminNote'];
 
 export const listFeedback = async (
@@ -193,12 +219,8 @@ export const listFeedback = async (
       .limit(limit),
     FeedbackMessage.countDocuments(filter),
   ]);
-  return { messages, total, page, limit };
+  return { messages, moreOpen: await moreOpenOf(messages), total, page, limit };
 };
-
-/** The same address, whatever its capitals. */
-const SAME_ADDRESS = { locale: 'en', strength: 2 } as const;
-const MOST_TOGETHER = 20;
 
 /** The other open messages from the address this one came from, oldest first. By
  *  address, not by account: the address is where the answer goes. */

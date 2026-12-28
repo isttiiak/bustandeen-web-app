@@ -11,6 +11,7 @@ export type CronJob =
   | 'moon-night'
   | 'update-emails'
   | 'quran-texts'
+  | 'account-deletions'
   | 'database-backup';
 
 export interface CronResult {
@@ -30,6 +31,10 @@ const DAILY = 26;
 /** Every job, so that one which stopped, or never started, is seen (NL2).
  *  The times are in /vercel.json; cron.e2e.test.js checks none is missing. */
 export const JOBS: Record<CronJob, JobPlan> = {
+  'account-deletions': {
+    name: 'Closed accounts to delete (daily, 01:00 BD)',
+    lateAfterHours: DAILY,
+  },
   'admin-morning': { name: 'Emails to the admins (daily, 08:00 BD)', lateAfterHours: DAILY },
   'database-backup': { name: 'Database backup (daily, 03:00 BD)', lateAfterHours: 48 },
   'email-check': { name: 'Email login check (daily, 07:00 BD)', lateAfterHours: DAILY },

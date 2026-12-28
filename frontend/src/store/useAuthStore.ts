@@ -9,12 +9,21 @@ import {
   writeDemoSession,
 } from '../utils/demoSession.js';
 
+/** The signed-in account is closed and waits to be deleted (403 `account_closed`). */
+export interface ClosedAccount {
+  deleteAfter: string;
+  /** False when an admin closed it: only an admin can keep it. */
+  canReopen: boolean;
+}
+
 interface AuthState {
   user: AuthUser | null;
+  closedAccount: ClosedAccount | null;
   redirectPath: string;
   authLoading: boolean;
   isDemoMode: boolean;
   setUser: (user: AuthUser | null) => void;
+  setClosedAccount: (account: ClosedAccount | null) => void;
   setRedirectPath: (path: string) => void;
   setAuthLoading: (authLoading: boolean) => void;
   enterDemoMode: (gender: string) => void;
@@ -24,6 +33,7 @@ interface AuthState {
 
 export const useAuthStore = create<AuthState>((set) => ({
   user: null,
+  closedAccount: null,
   redirectPath: '/',
   // Starts true; overridden synchronously by the self-init call below so
   // returning users with a cached session never see the "Preparing…" spinner.
@@ -31,6 +41,8 @@ export const useAuthStore = create<AuthState>((set) => ({
   isDemoMode: false,
 
   setUser: (user) => set({ user }),
+
+  setClosedAccount: (closedAccount) => set({ closedAccount }),
 
   setRedirectPath: (path) => set({ redirectPath: path || '/' }),
 

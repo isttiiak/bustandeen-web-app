@@ -6,6 +6,7 @@ import User from '../models/User.js';
 import AdminAuditLog from '../models/AdminAuditLog.js';
 import { countOpenFeedback } from './feedback.service.js';
 import { awaitedMonth, type AwaitedMonth } from './moonSighting.service.js';
+import { getDeletionNumbers, NOT_CLOSED, type DeletionNumbers } from './accountDeletion.service.js';
 import { bangladeshDay } from '../utils/bangladeshDay.js';
 import { excludeAdminUids } from './adminAccount.service.js';
 import type { AdminRole, AnsarDomain } from '../models/AdminAccount.js';
@@ -22,12 +23,13 @@ export interface AdminOverviewStats {
     totalUsers: number;
     recentAuditLog: { actorEmail: string; action: string; createdAt: Date }[];
     activity: UserActivity;
+    deletions: DeletionNumbers;
   };
 }
 
 /**
  * How many people use the app, from User.lastActiveAt (stamped on every app
- * open by /api/auth/verify, and on zikr logs). Staff and disabled accounts are
+ * open by /api/auth/verify, and on zikr logs). Staff, disabled and closed accounts are
  * left out. "Came back" looks at people who signed up 8 to 35 days ago and
  * counts those seen again at least 7 days after signing up.
  */
@@ -44,7 +46,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const SIGNUP_WEEKS = 8;
 
 const getUserActivity = async (now = new Date()): Promise<UserActivity> => {
-  const base = { ...(await excludeAdminUids()), disabled: { $ne: true } };
+  const base = { ...(await excludeAdminUids()), disabled: { $ne: true }, ...NOT_CLOSED };
   const ago = (days: number) => new Date(now.getTime() - days * DAY_MS);
   const activeSince = (days: number) =>
     User.countDocuments({ ...base, lastActiveAt: { $gte: ago(days) } });
@@ -212,7 +214,7 @@ export const getOverview = async (
   if (isServant) {
     const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
     // Staff accounts (AdminAccount) that also signed into the app are not users.
-    const notAdmin = await excludeAdminUids();
+    const notAdmin = { ...(await excludeAdminUids()), ...NOT_CLOSED };
     tasks.push(
       Promise.all([
         DonationStats.findById('current'),
@@ -224,7 +226,10 @@ export const getOverview = async (
           .limit(5)
           .select('actorEmail action createdAt'),
         getUserActivity(),
-      ]).then(([donationStats, newUsersThisWeek, totalUsers, recentAuditLog, activity]) => {
+        getDeletionNumbers(),
+      ]).then((numbers) => {
+        const [donationStats, newUsersThisWeek, totalUsers, recentAuditLog, activity, deletions] =
+          numbers;
         stats.servant = {
           totalVerifiedAmount: donationStats?.totalVerifiedAmount ?? 0,
           newUsersThisWeek,
@@ -235,6 +240,7 @@ export const getOverview = async (
             createdAt: e.createdAt,
           })),
           activity,
+          deletions,
         };
       })
     );

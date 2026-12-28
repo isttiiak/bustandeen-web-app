@@ -61,7 +61,7 @@ export default function AdminUserDetail() {
               }
               subtitle={user.email && <Copyable text={user.email} what="email address" />}
             >
-              {(user.admin || user.disabled) && (
+              {(user.admin || user.disabled || user.deleteAfter) && (
                 <div className="flex gap-2 mt-2">
                   {user.admin && (
                     <span
@@ -75,6 +75,9 @@ export default function AdminUserDetail() {
                     <span className={`${PILL_RED} uppercase tracking-wide`}>
                       {t('adminUserDetail.disabledBadge', 'Disabled')}
                     </span>
+                  )}
+                  {user.deleteAfter && (
+                    <span className={`${PILL_RED} uppercase tracking-wide`}>Closed</span>
                   )}
                 </div>
               )}

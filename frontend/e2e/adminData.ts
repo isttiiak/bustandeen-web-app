@@ -104,6 +104,14 @@ const READS: [RegExp, object][] = [
           signupsByWeek: [9, 7, 12, 3, 8, 5, 4, 2],
           cameBack: { cohort: 30, returned: 11 },
         },
+        deletions: {
+          months: [
+            { month: '2026-12', byUser: 3, byAdmin: 1 },
+            { month: '2026-11', byUser: 2, byAdmin: 0 },
+          ],
+          total: { byUser: 5, byAdmin: 1 },
+          waiting: { byUser: 2, byAdmin: 1 },
+        },
       },
     },
   ],

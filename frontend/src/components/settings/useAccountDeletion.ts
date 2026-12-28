@@ -11,13 +11,17 @@ import {
   type AuthError,
 } from 'firebase/auth';
 import { auth, googleProvider } from '../../firebase.js';
-import { useDeleteAccount } from '../../hooks/useUserProfile.js';
+import { formatLocaleDate } from '../../utils/localeDate.js';
+import { useCloseAccount, useDeleteAccount } from '../../hooks/useUserProfile.js';
 
-/** Delete account: the confirm step, the fresh re-authentication, and the purge. */
+/** Delete account: now or after 30 days, the fresh re-authentication, and the request. */
 export function useAccountDeletion() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const deleteAccount = useDeleteAccount();
+  const closeAccount = useCloseAccount();
+  // Closing with the way back is what is offered first; deleting now is a choice.
+  const [deleteNow, setDeleteNow] = useState(false);
   const [deleteAccountStep, setDeleteAccountStep] = useState<
     'idle' | 'confirm' | 'reauth' | 'deleting'
   >('idle');
@@ -28,8 +32,8 @@ export function useAccountDeletion() {
   // to verify with instead of always defaulting to password.
   const [reauthMethod, setReauthMethod] = useState<'password' | 'google'>('password');
 
-  // ── Delete account: full GDPR purge + Firebase auth removal ─────────────
-  // Irreversible and full data loss — requires a fresh re-authentication
+  // ── Delete account ──────────────────────────────────────────────────────
+  // Locks the person out, and with "now" loses everything — requires a fresh re-authentication
   // (not just the existing session token) immediately beforehand, so a
   // shared/unlocked device with a live session can't be used to wipe the
   // account. See docs on requireRecentAuth in the backend for the matching
@@ -46,7 +50,15 @@ export function useAccountDeletion() {
   const runDeleteAccount = async () => {
     setDeleteAccountStep('deleting');
     try {
-      await deleteAccount.mutateAsync();
+      if (deleteNow) await deleteAccount.mutateAsync();
+      else {
+        const date = formatLocaleDate(new Date(await closeAccount.mutateAsync()), {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+        });
+        toast.success(t('settings.toast.accountClosed', { date }), { duration: 10_000 });
+      }
       localStorage.removeItem('bustandeen_idToken');
       await signOut(auth);
       // Without this, staying on /settings after sign-out hits the Protected
@@ -130,6 +142,8 @@ export function useAccountDeletion() {
   };
 
   return {
+    deleteNow,
+    setDeleteNow,
     deleteAccountStep,
     setDeleteAccountStep,
     reauthPassword,

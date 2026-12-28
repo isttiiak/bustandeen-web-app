@@ -25,5 +25,6 @@ router.get('/moon-evening', cronController.moonEveningHandler);
 router.get('/moon-night', cronController.moonNightHandler);
 router.get('/update-emails', cronController.updateEmailsHandler);
 router.get('/quran-texts', cronController.quranTextsHandler);
+router.get('/account-deletions', cronController.accountDeletionsHandler);
 
 export default router;

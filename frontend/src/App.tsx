@@ -1,4 +1,4 @@
-﻿import { Suspense, useEffect, useRef, type ReactNode } from 'react';
+﻿import { lazy, Suspense, useEffect, useRef, type ReactNode } from 'react';
 import toast, { Toaster } from 'react-hot-toast';
 import { useNavigate, useLocation } from 'react-router';
 import { useQueryClient } from '@tanstack/react-query';
@@ -12,7 +12,7 @@ import {
   whenFirebaseLoaded,
 } from './authClient.js';
 import { API_BASE } from './lib/api.js';
-import { useAuthStore } from './store/useAuthStore.js';
+import { useAuthStore, type ClosedAccount } from './store/useAuthStore.js';
 import { useZikrStore, flushZikrLocalPersistence } from './store/useZikrStore.js';
 import { replaySalatOutbox } from './hooks/useSalatLog.js';
 import { clearSalatOutbox } from './utils/salatOutbox.js';
@@ -41,6 +41,9 @@ import { isSeoPagePath } from './seo/staticPaths.js';
 import AppRoutes from './routes.js';
 import RouteErrorBoundary from './components/RouteErrorBoundary.js';
 import { RouteFallback } from './routeGuards.js';
+
+// Lazy: it imports Firebase, which a guest never downloads (e2e/app-lazy).
+const ClosedAccountGate = lazy(() => import('./components/ClosedAccountGate.js'));
 
 // `body { overflow-x: hidden }` (styles/global.css, added to stop mobile
 // horizontal bounce) makes the browser compute `overflow-y: auto` on <body>
@@ -376,6 +379,11 @@ export default function App() {
             console.error('Verify failed:', { status: verifyRes.status, body: errorText });
             // Only sign out on genuine auth failures — not rate limits (429) or server errors (5xx)
             if (verifyRes.status === 401 || verifyRes.status === 403) {
+              if (errorText.includes('account_closed')) {
+                // Stays signed in: ClosedAccountGate offers the way back.
+                useAuthStore.getState().setClosedAccount(JSON.parse(errorText) as ClosedAccount);
+                return;
+              }
               if (errorText.includes('account_disabled')) {
                 toast.error(t('common.accountDisabled', { email: 'ansar@bustandeen.com' }), {
                   duration: 8000,
@@ -468,7 +476,7 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- subscribe to Firebase auth once: t changes with the language and a re-subscribe would replay the sign-in sync; queryClient is stable
   }, [setUser, init, resetAll, hydrate, setAuthLoading]);
 
-  const { authLoading } = useAuthStore();
+  const { authLoading, closedAccount } = useAuthStore();
   // Bumped when a sign-in sync changed settings, so screens re-read them.
   const prefsRevision = useUiStore((s) => s.prefsRevision);
   // A new moon-sighting record or country redraws every Hijri date (no remount)
@@ -523,6 +531,10 @@ export default function App() {
             <div className="text-sm text-white/50">Preparing your session…</div>
           </div>
         </div>
+      ) : closedAccount && !isAdminPage && !isSeoPage ? (
+        <Suspense fallback={<RouteFallback />}>
+          <ClosedAccountGate account={closedAccount} />
+        </Suspense>
       ) : (
         <>
           {!isSeoPage && !isAdminPage && (

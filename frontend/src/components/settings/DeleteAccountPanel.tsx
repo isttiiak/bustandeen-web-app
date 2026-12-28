@@ -3,10 +3,45 @@ import { BTN_DANGER, BTN_QUIET } from './settingsParts.js';
 import { useAccountDeletion } from './useAccountDeletion.js';
 import { useScrollToHash } from '../../hooks/useScrollToHash.js';
 
-/** Delete the whole account: confirm, then verify it is really you, then erase. */
+/** One of the two ways to delete. */
+function WayToDelete({
+  checked,
+  onChoose,
+  title,
+  body,
+}: {
+  checked: boolean;
+  onChoose: () => void;
+  title: string;
+  body: string;
+}) {
+  return (
+    <label
+      className={`flex gap-3 rounded-control border p-3 cursor-pointer ${
+        checked ? 'border-red-400/60 bg-red-500/[0.08]' : 'border-brand-border'
+      }`}
+    >
+      <input
+        type="radio"
+        name="delete-account-way"
+        checked={checked}
+        onChange={onChoose}
+        className="radio radio-sm mt-0.5 shrink-0"
+      />
+      <span className="min-w-0">
+        <span className="block text-white text-sm font-bold">{title}</span>
+        <span className="block text-white/80 text-xs leading-relaxed mt-0.5">{body}</span>
+      </span>
+    </label>
+  );
+}
+
+/** Delete the whole account: now or after 30 days, then verify it is really you. */
 export function DeleteAccountPanel() {
   const { t } = useTranslation();
   const {
+    deleteNow,
+    setDeleteNow,
     deleteAccountStep,
     setDeleteAccountStep,
     reauthPassword,
@@ -31,44 +66,50 @@ export function DeleteAccountPanel() {
       <p className="text-red-400 font-bold text-sm mb-1">
         {t('settings.deleteAccount', 'Delete account')}
       </p>
-      <p className="text-white/75 text-[11px] mb-3">
-        {t(
-          'settings.deleteAccountDetail',
-          'Permanently removes all your data and your login. This cannot be undone.'
-        )}
-      </p>
+      <p className="text-white/75 text-[11px] mb-3">{t('settings.deleteAccountDetail')}</p>
       {deleteAccountStep === 'idle' && (
         <button onClick={() => setDeleteAccountStep('confirm')} className={BTN_DANGER}>
           {t('settings.deleteAccount', 'Delete account')}
         </button>
       )}
       {deleteAccountStep === 'confirm' && (
-        <div className="flex gap-2 items-center flex-wrap">
-          <span className="text-red-400 text-xs font-semibold">
-            {t('settings.deleteAccountConfirm', 'This will erase everything. Are you sure?')}
-          </span>
-          <button
-            onClick={() => {
-              setReauthError(null);
-              setDeleteAccountStep('reauth');
-            }}
-            className={BTN_DANGER}
-          >
-            {t('settings.yesDeleteAccount', 'Yes, delete my account')}
-          </button>
-          <button onClick={() => setDeleteAccountStep('idle')} className={BTN_QUIET}>
-            {t('common.cancel')}
-          </button>
+        <div className="space-y-3">
+          <fieldset className="space-y-2">
+            <legend className="text-white text-xs font-semibold mb-2">
+              {t('settings.deleteAccountConfirm')}
+            </legend>
+            <WayToDelete
+              checked={!deleteNow}
+              onChoose={() => setDeleteNow(false)}
+              title={t('settings.deleteLaterTitle')}
+              body={t('settings.deleteLaterBody')}
+            />
+            <WayToDelete
+              checked={deleteNow}
+              onChoose={() => setDeleteNow(true)}
+              title={t('settings.deleteNowTitle')}
+              body={t('settings.deleteNowBody')}
+            />
+          </fieldset>
+          <div className="flex gap-2 items-center flex-wrap">
+            <button
+              onClick={() => {
+                setReauthError(null);
+                setDeleteAccountStep('reauth');
+              }}
+              className={BTN_DANGER}
+            >
+              {deleteNow ? t('settings.yesDeleteAccount') : t('settings.yesCloseAccount')}
+            </button>
+            <button onClick={() => setDeleteAccountStep('idle')} className={BTN_QUIET}>
+              {t('common.cancel')}
+            </button>
+          </div>
         </div>
       )}
       {deleteAccountStep === 'reauth' && (
         <div className="space-y-2">
-          <p className="text-white/85 text-xs">
-            {t(
-              'settings.reauthPrompt',
-              'For your security, please verify it’s really you before we delete everything.'
-            )}
-          </p>
+          <p className="text-white/85 text-xs">{t('settings.reauthPrompt')}</p>
           {canChooseReauthMethod && (
             <div className="flex gap-1.5">
               <button
@@ -111,7 +152,7 @@ export function DeleteAccountPanel() {
                 {reauthBusy ? (
                   <span className="loading loading-spinner loading-xs" />
                 ) : (
-                  t('settings.reauthAndDelete', 'Verify & delete')
+                  t(deleteNow ? 'settings.reauthAndDelete' : 'settings.reauthAndClose')
                 )}
               </button>
             </form>
@@ -124,7 +165,7 @@ export function DeleteAccountPanel() {
               {reauthBusy ? (
                 <span className="loading loading-spinner loading-xs" />
               ) : (
-                t('settings.reauthWithGoogle', 'Re-verify with Google & delete')
+                t(deleteNow ? 'settings.reauthWithGoogle' : 'settings.reauthCloseWithGoogle')
               )}
             </button>
           )}
