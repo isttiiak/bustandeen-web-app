@@ -224,3 +224,28 @@ for (const scheme of ['dark', 'light'] as const) {
     await expect.poll(violations).toEqual([]);
   });
 }
+
+test('a wide screen has the rail: the open page is marked, and one click changes it', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await demo(page, 'sister', '/settings');
+  const rail = page.getByRole('navigation', { name: 'Settings' });
+  await expect(rail.getByRole('link', { name: 'Everyday' })).toHaveAttribute(
+    'aria-current',
+    'page'
+  );
+  await rail.getByRole('link', { name: 'Theme, font and comfort' }).click();
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Theme, font and comfort' })
+  ).toBeVisible();
+  await expect(rail.locator('[aria-current=page]')).toHaveText('Theme, font and comfort');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+  const violations = (await new AxeBuilder({ page }).include('main').analyze()).violations.map(
+    (v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`
+  );
+  expect(violations).toEqual([]);
+  // A phone keeps the list, without the rail.
+  await page.setViewportSize({ width: 375, height: 812 });
+  await expect(rail).toBeHidden();
+});

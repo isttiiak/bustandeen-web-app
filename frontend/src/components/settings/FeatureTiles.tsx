@@ -73,12 +73,12 @@ export function FeatureTiles() {
       tone: discreet ? 'text-brand-emerald' : 'text-brand-pink',
     });
   return (
-    <div className="grid grid-cols-2 gap-2 p-3">
+    <div className="grid grid-cols-2 gap-2 p-3 lg:grid-cols-3 lg:gap-3 lg:p-5">
       {tiles.map(({ to, label, Icon, tone }) => (
         <Link
           key={to}
           to={`${to}?settings=1`}
-          className="flex items-center gap-2.5 min-h-[52px] rounded-control border border-brand-border bg-brand-surface/50 px-3 py-2 text-white text-sm font-bold leading-snug hover:border-brand-emerald/40 hover:bg-brand-surface transition-colors [&:last-child:nth-child(odd)]:col-span-2"
+          className="flex items-center gap-2.5 min-h-[52px] rounded-control border border-brand-border bg-brand-surface/50 px-3 py-2 text-white text-sm font-bold leading-snug hover:border-brand-emerald/40 hover:bg-brand-surface transition-colors max-lg:[&:last-child:nth-child(odd)]:col-span-2 lg:min-h-[64px] lg:px-4 lg:text-base"
         >
           <Icon className={`w-5 h-5 shrink-0 ${tone}`} aria-hidden="true" />
           <span className="min-w-0">{label}</span>
