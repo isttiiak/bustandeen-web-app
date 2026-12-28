@@ -593,25 +593,66 @@
        "· v"
        "<version>"
  <div class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm grid place-items-center p-4" role="presentation">
-  <div aria-label="Log a past period" class="w-full max-w-sm rounded-card bg-brand-deep border border-brand-pink/40 shadow-elev-3 p-6 space-y-4" role="dialog">
+  <div aria-label="Log a past period" class="w-full max-w-sm rounded-card bg-brand-deep border border-brand-pink/40 shadow-elev-3 p-6 space-y-4 max-h-[90vh] overflow-y-auto" role="dialog">
    <h3 class="font-display text-white font-bold text-xl flex items-center gap-2">
     <svg aria-hidden="true" class="w-6 h-6 text-brand-pink" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
      <path d="<555:678fdcb9>" stroke-linecap="round" stroke-linejoin="round">
     "Log a past period"
-   <div class="grid grid-cols-2 gap-3">
-    <div>
-     <label class="text-white/75 text-xs font-bold" for="id7">
-      "Started"
-     <input class="input input-bordered input-sm w-full mt-1 rounded-control bg-brand-surface/50 border-brand-border text-white" id="id7" max="2026-10-15" type="date" value="2026-06-01" value="2026-06-01">
-    <div>
-     <label class="text-white/75 text-xs font-bold" for="id8">
-      "Ended"
-     <input class="input input-bordered input-sm w-full mt-1 rounded-control bg-brand-surface/50 border-brand-border text-white" id="id8" max="2026-10-15" type="date" value="2026-06-20" value="2026-06-20">
    <div class="flex gap-2">
     <button aria-pressed="false" class="flex-1 rounded-control border px-3 py-2 text-xs font-bold transition-colors bg-brand-surface/50 border-brand-border text-white/75 hover:text-white">
      "Period"
     <button aria-pressed="true" class="flex-1 rounded-control border px-3 py-2 text-xs font-bold transition-colors bg-brand-pink/15 border-brand-pink/60 text-brand-pink">
      "Nifās"
+   <div aria-label="Started" class="space-y-3" role="group">
+    <div>
+     <label class="text-white/75 text-xs font-bold" for="id7">
+      "Started"
+     <input class="input input-bordered w-full mt-1 rounded-control bg-brand-surface/50 border-brand-border text-white" id="id7" max="2026-10-15" type="date" value="2026-06-01" value="2026-06-01">
+    <div class="space-y-3">
+     <div aria-label="Which time of day?" class="space-y-1.5" role="radiogroup">
+      <p class="text-white/85 text-xs font-bold">
+       "Before or after which prayer did it start?"
+      <div class="grid grid-cols-1 gap-1.5">
+       <button aria-checked="false" class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors rounded-control py-2 px-3 text-left bg-brand-surface/50 border-brand-border text-white/75 hover:text-white hover:border-brand-pink/40" data-testid="moment-fajr" role="radio" type="button">
+        "In Fajr time (before sunrise)"
+       <button aria-checked="true" class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors rounded-control py-2 px-3 text-left bg-brand-pink/15 border-brand-pink/60 text-brand-pink" data-testid="moment-morning" role="radio" type="button">
+        "After sunrise, before Dhuhr"
+       <button aria-checked="false" class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors rounded-control py-2 px-3 text-left bg-brand-surface/50 border-brand-border text-white/75 hover:text-white hover:border-brand-pink/40" data-testid="moment-dhuhr" role="radio" type="button">
+        "In Dhuhr time"
+       <button aria-checked="false" class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors rounded-control py-2 px-3 text-left bg-brand-surface/50 border-brand-border text-white/75 hover:text-white hover:border-brand-pink/40" data-testid="moment-asr" role="radio" type="button">
+        "In Asr time"
+       <button aria-checked="false" class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors rounded-control py-2 px-3 text-left bg-brand-surface/50 border-brand-border text-white/75 hover:text-white hover:border-brand-pink/40" data-testid="moment-maghrib" role="radio" type="button">
+        "In Maghrib time"
+       <button aria-checked="false" class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors rounded-control py-2 px-3 text-left bg-brand-surface/50 border-brand-border text-white/75 hover:text-white hover:border-brand-pink/40" data-testid="moment-isha" role="radio" type="button">
+        "In Isha time (night, until Fajr)"
+       <button aria-checked="false" class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors rounded-control py-2 px-3 text-left bg-brand-surface/50 border-brand-border text-white/75 hover:text-white hover:border-brand-pink/40" data-testid="moment-forgotten" role="radio" type="button">
+        "I don't remember"
+   <div aria-label="Ended" class="space-y-3" role="group">
+    <div>
+     <label class="text-white/75 text-xs font-bold" for="id8">
+      "Ended"
+     <input class="input input-bordered w-full mt-1 rounded-control bg-brand-surface/50 border-brand-border text-white" id="id8" max="2026-10-15" type="date" value="2026-06-20" value="2026-06-20">
+    <div class="space-y-3">
+     <div aria-label="Which time of day?" class="space-y-1.5" role="radiogroup">
+      <p class="text-white/85 text-xs font-bold">
+       "Before or after which prayer did it stop?"
+      <div class="grid grid-cols-1 gap-1.5">
+       <button aria-checked="false" class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors rounded-control py-2 px-3 text-left bg-brand-surface/50 border-brand-border text-white/75 hover:text-white hover:border-brand-pink/40" data-testid="moment-fajr" role="radio" type="button">
+        "In Fajr time (before sunrise)"
+       <button aria-checked="true" class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors rounded-control py-2 px-3 text-left bg-brand-pink/15 border-brand-pink/60 text-brand-pink" data-testid="moment-morning" role="radio" type="button">
+        "After sunrise, before Dhuhr"
+       <button aria-checked="false" class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors rounded-control py-2 px-3 text-left bg-brand-surface/50 border-brand-border text-white/75 hover:text-white hover:border-brand-pink/40" data-testid="moment-dhuhr" role="radio" type="button">
+        "In Dhuhr time"
+       <button aria-checked="false" class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors rounded-control py-2 px-3 text-left bg-brand-surface/50 border-brand-border text-white/75 hover:text-white hover:border-brand-pink/40" data-testid="moment-asr" role="radio" type="button">
+        "In Asr time"
+       <button aria-checked="false" class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors rounded-control py-2 px-3 text-left bg-brand-surface/50 border-brand-border text-white/75 hover:text-white hover:border-brand-pink/40" data-testid="moment-maghrib" role="radio" type="button">
+        "In Maghrib time"
+       <button aria-checked="false" class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors rounded-control py-2 px-3 text-left bg-brand-surface/50 border-brand-border text-white/75 hover:text-white hover:border-brand-pink/40" data-testid="moment-isha" role="radio" type="button">
+        "In Isha time (night, until Fajr)"
+       <button aria-checked="false" class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors rounded-control py-2 px-3 text-left bg-brand-surface/50 border-brand-border text-white/75 hover:text-white hover:border-brand-pink/40" data-testid="moment-forgotten" role="radio" type="button">
+        "I don't remember"
+   <p class="text-white/70 text-[11px] leading-relaxed">
+    "Your answers decide which of that day’s prayers are not owed, following the school chosen in Rayhanah settings. The time you tap is not used."
    <button class="btn-solid inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-on-color bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 transition disabled:opacity-50 disabled:cursor-not-allowed w-full">
     "Add to my history"
    <p class="text-white/70 text-[10px] text-center">

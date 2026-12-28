@@ -172,6 +172,7 @@ export default function CycleAnalytics() {
         setPastType={setPastType}
         addPast={addPast}
         today={today}
+        summary={summary}
       />
 
       <CycleEditModal target={editTarget} today={today} onClose={() => setEditTarget(null)} />

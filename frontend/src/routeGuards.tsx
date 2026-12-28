@@ -1,7 +1,7 @@
 // Route guards and the root route (audit T2.4: moved out of App.tsx unchanged).
 import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate, useParams, useSearchParams } from 'react-router';
+import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router';
 import { EnvelopeIcon } from '@heroicons/react/24/outline';
 import { BTN_SECONDARY } from './components/bustanStyles.js';
 import PreviewGate from './components/PreviewGate.js';
@@ -10,7 +10,7 @@ import { useVerificationEmail } from './hooks/useAuthEmails.js';
 import { demoTarget } from './utils/demoTarget.js';
 import Home from './pages/Home.js';
 
-const Landing = lazy(() => import('./pages/Landing.js'));
+const GuestHome = lazy(() => import('./pages/GuestHome.js'));
 
 // Full height (audit PERF-01): at 60vh the Footer below it showed on screen
 // and was then pushed down when the page arrived (CLS 0.278 on Home).
@@ -110,14 +110,23 @@ export const BanglaEntry = () => {
   return <RouteFallback />;
 };
 
-/** "/" shows the marketing landing to guests and the app home to users. */
+/** "/" is the app's Home for a signed-in user. A guest inside the app goes to their own Home
+ * (`/home`), never back to the landing: that is the prerendered page the site itself serves at `/`. */
 export const RootRoute = () => {
   const { user, authLoading } = useAuthStore();
   if (user) return <Home />;
   if (authLoading) return <RouteFallback />;
+  return <Navigate to="/home" replace />;
+};
+
+/** "/home": Home without an account. Signed in, Home is "/". */
+export const GuestHomeRoute = () => {
+  const { user, authLoading } = useAuthStore();
+  if (user) return <Navigate to="/" replace />;
+  if (authLoading) return <RouteFallback />;
   return (
     <Suspense fallback={<RouteFallback />}>
-      <Landing />
+      <GuestHome />
     </Suspense>
   );
 };

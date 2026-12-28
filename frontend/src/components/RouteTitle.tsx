@@ -6,6 +6,7 @@ import Seo from './Seo.js';
 /** Pages that set no title of their own. Without this they kept the title of
  *  whichever page was open before them (Profile was called "Salat Tracker"). */
 const TITLE_KEYS: Record<string, string> = {
+  '/home': 'nav.home',
   '/friends': 'nav.friends',
   '/settings': 'nav.settings',
   '/profile': 'nav.myProfile',
@@ -32,7 +33,7 @@ export function RouteTitle({ signedIn }: { signedIn: boolean }) {
   const discreet = useUiStore((s) => s.discreetMode);
 
   const title = (() => {
-    if (pathname === '/') return signedIn ? 'Bustandeen' : null;
+    if (pathname === '/') return signedIn ? 'Bustandeen' : null; // a guest is on the way to /home
     // Browser history is a shared screen too: discreet mode hides the name there.
     if (pathname.startsWith('/cycle')) {
       return t(discreet ? 'nav.wellness' : 'nav.rayhanahCycle');

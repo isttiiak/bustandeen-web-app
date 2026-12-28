@@ -21,7 +21,7 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
-    version: '5.241.0',
+    version: '5.243.0',
     date: '2026-12-28',
     text: {
       en: {
@@ -44,6 +44,64 @@ export const RELEASES: Release[] = [
         fixed: [
           'অ্যাকাউন্ট মুছলে আপনার পাঠানো মতামত থেকেও এখন আপনার নাম ও ইমেইল মুছে যায়। আগে তা থেকে যেতে পারত।',
           'সাইন ইন করা অবস্থায় মতামত পাঠালে তা এখন আপনার ব্যাকআপেও থাকে।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.242.0',
+    date: '2026-12-28',
+    text: {
+      en: {
+        title: 'A Home for everyone, no account needed',
+        added: [
+          'You can now use Bustandeen without signing in, starting from a real Home: the prayer time now, the Quran, zikr, Qibla, fasting, duas and more, each one tap away. The logo and the back button bring you back there.',
+          'If you installed Bustandeen on your phone, it opens on this Home too.',
+          'In Quran settings, Reading view is now near the top, right after your daily goal.',
+        ],
+        fixed: [
+          'Full screen in the Quran reader now fills the whole screen on iPhone.',
+          'The app opened from our Bangla page is now always in Bangla.',
+        ],
+        removed: [
+          'The zoom buttons no longer show on a phone, so the reading area stays clear. You can still change the text sizes in Quran settings.',
+          'The large sign-in button is now a small, quiet link, and the pop-up about unsaved zikr counts is gone. Your counts still stay on your device.',
+        ],
+      },
+      bn: {
+        title: 'সবার জন্য হোম, অ্যাকাউন্ট ছাড়াই',
+        added: [
+          'এখন সাইন ইন না করেই একটি পূর্ণ হোম থেকে Bustandeen ব্যবহার করতে পারবেন: এখনকার নামাযের সময়, কুরআন, যিকির, কিবলা, রোজা, দোয়া ও আরও অনেক কিছু, সব এক চাপেই। লোগো বা পেছনে যাওয়ার বোতাম আপনাকে এখানেই ফিরিয়ে আনবে।',
+          'ফোনে Bustandeen ইনস্টল করা থাকলে সেটিও এই হোমেই খুলবে।',
+          'কুরআন সেটিংসে পড়ার ধরন এখন উপরের দিকে, দৈনিক লক্ষ্যের ঠিক পরেই।',
+        ],
+        fixed: [
+          'আইফোনে কুরআন পড়ার পাতা ফুল স্ক্রিন করলে এখন পুরো স্ক্রিন জুড়ে দেখা যায়।',
+          'আমাদের বাংলা পাতা থেকে খোলা অ্যাপ এখন সবসময় বাংলাতেই খোলে।',
+        ],
+        removed: [
+          'ফোনে জুম বোতাম আর দেখা যায় না, তাই পড়ার জায়গা পরিষ্কার থাকে। লেখার আকার আগের মতোই কুরআন সেটিংসে বদলানো যায়।',
+          'বড় সাইন ইন বোতামটি এখন ছোট, শান্ত একটি লিংক। যিকিরের গণনা নিয়ে যে বার্তা ভেসে উঠত, সেটিও আর নেই। আপনার গণনা আগের মতোই ডিভাইসে থাকে।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.241.0',
+    date: '2026-12-28',
+    text: {
+      en: {
+        title: 'A past period asks about its first and last day',
+        added: [
+          'When you log a past period, Rayhanah now asks before or after which prayer it started and stopped, so the prayers you owe on those two days are counted.',
+          'If you do not remember, choose "I don\'t remember". Then the whole day counts as excused. Periods you logged before stay as they are.',
+        ],
+      },
+      bn: {
+        title: 'আগের মাসিক যোগ করলে প্রথম ও শেষ দিনের কথাও জিজ্ঞেস করা হয়',
+        added: [
+          'আগের মাসিক যোগ করার সময় রায়হানাহ এখন জিজ্ঞেস করে, কোন নামাযের আগে বা পরে তা শুরু ও বন্ধ হয়েছিল। তাই ওই দুই দিনের যে নামায আপনার ওপর থেকে যায়, তা হিসাবে আসে।',
+          'মনে না থাকলে "মনে নেই" বেছে নিন। তাহলে পুরো দিনটি ছাড়ের দিন হিসেবে ধরা হবে। আগে যোগ করা মাসিক যেমন ছিল তেমনই থাকে।',
         ],
       },
     },

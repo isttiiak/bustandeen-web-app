@@ -48,8 +48,8 @@ const MAIN_GUIDES: Guide[] = [
   {
     slug: 'getting-started',
     icon: 'start',
-    appPath: '/',
-    updated: '2026-10-14',
+    appPath: '/home',
+    updated: '2026-12-28',
     text: {
       en: {
         title: 'Getting started',
@@ -58,8 +58,9 @@ const MAIN_GUIDES: Guide[] = [
           {
             heading: 'Look around first',
             paragraphs: [
-              'Every page is open to explore. You are asked to sign in only when you save something, like marking a prayer or starting a khatam. Reading and listening to the Quran, prayer times, Qibla and Musafir never ask.',
-              'An account keeps your record safe on every device. Sign up with your email (we send a link to confirm it first) or with Google. It is free.',
+              'You do not need an account. Tap Open the app and you are on Home: the prayer time now, the Quran, zikr, Qibla, fasting, duas and more, each one tap away. The logo at the top always brings you back there.',
+              'You are asked to sign in only when you save to a record, like marking a prayer or starting a khatam. Reading and listening to the Quran, prayer times, Qibla and Musafir never ask.',
+              'An account is your choice. It keeps your record safe on every device. Sign up with your email (we send a link to confirm it first) or with Google. It is free.',
             ],
           },
           {
@@ -91,8 +92,9 @@ const MAIN_GUIDES: Guide[] = [
           {
             heading: 'আগে ঘুরে দেখুন',
             paragraphs: [
-              'প্রতিটি পাতা ঘুরে দেখার জন্য খোলা। কিছু সংরক্ষণ করতে গেলেই শুধু সাইন ইন চাওয়া হয়, যেমন নামায চিহ্নিত করা বা খতম শুরু করা। কুরআন পড়া ও শোনা, নামাযের সময়, কিবলা ও মুসাফির কখনো সাইন ইন চায় না।',
-              'অ্যাকাউন্ট থাকলে আপনার রেকর্ড সব ডিভাইসে নিরাপদ থাকে। ইমেইল দিয়ে সাইন আপ করুন (আগে একটি লিংক পাঠিয়ে ইমেইলটি নিশ্চিত করা হয়), অথবা Google দিয়ে। এটি ফ্রি।',
+              'শুরু করতে অ্যাকাউন্ট লাগে না। অ্যাপ খুলুন চাপলেই হোম: এখনকার নামাযের সময়, কুরআন, যিকির, কিবলা, রোজা, দোয়া ও আরও অনেক কিছু, সব এক চাপেই। উপরের লোগোতে চাপ দিলে যেকোনো পাতা থেকে এখানেই ফিরে আসবেন।',
+              'কিছু সংরক্ষণ করতে গেলেই শুধু সাইন ইন চাওয়া হয়, যেমন নামায চিহ্নিত করা বা খতম শুরু করা। কুরআন পড়া ও শোনা, নামাযের সময়, কিবলা ও মুসাফির কখনো সাইন ইন চায় না।',
+              'অ্যাকাউন্ট খোলা আপনার ইচ্ছা। থাকলে আপনার রেকর্ড সব ডিভাইসে নিরাপদ থাকে। ইমেইল দিয়ে সাইন আপ করুন (আগে একটি লিংক পাঠিয়ে ইমেইলটি নিশ্চিত করা হয়), অথবা Google দিয়ে। এটি ফ্রি।',
             ],
           },
           {
@@ -481,7 +483,7 @@ const MAIN_GUIDES: Guide[] = [
     slug: 'rayhanah',
     icon: 'leaf',
     appPath: '/cycle',
-    updated: '2026-12-27',
+    updated: '2026-12-28',
     text: {
       en: {
         title: 'Rayhanah',
@@ -499,6 +501,7 @@ const MAIN_GUIDES: Guide[] = [
               'Before your first period Rayhanah asks once which school you follow, Ḥanafī or the majority. You can change it later in Rayhanah settings.',
               'It then asks before or after which prayer the period started. If that was in Maghrib or Isha time on a day of Ramadan, or on a day you had planned to fast, it also asks if you completed the fast, because that fast had already ended.',
               'When a period goes on two days longer than usual, the page asks if it is still going, and asks again every two days. Home shows the question as one line. With discreet mode on, it is only on your Rayhanah page.',
+              'You can add earlier periods in Rayhanah Analytics, under Full history. It asks the same about the first and last day. If you do not remember, say so, and the whole day counts as excused.',
             ],
           },
           {
@@ -554,6 +557,7 @@ const MAIN_GUIDES: Guide[] = [
               'প্রথম মাসিকের আগে রায়হানাহ একবার জিজ্ঞেস করে আপনি কোন মাযহাব মানেন, হানাফী নাকি অধিকাংশ আলেমের মত। পরে রায়হানাহ সেটিংসে এটি বদলাতে পারবেন।',
               'এরপর জিজ্ঞেস করে, কোন নামাযের আগে বা পরে মাসিক শুরু হয়েছিল। রমযানের কোনো দিনে, বা রোজার নিয়ত করা কোনো দিনে মাগরিব বা এশার সময়ে শুরু হলে জিজ্ঞেস করে রোজাটি পূর্ণ করেছিলেন কি না, কারণ সেই রোজা ততক্ষণে শেষ হয়ে গিয়েছিল।',
               'মাসিক স্বাভাবিক সময়ের চেয়ে দুই দিন বেশি চললে পাতাটি জিজ্ঞেস করে এখনো চলছে কি না, আর প্রতি দুই দিন পর আবার জিজ্ঞেস করে। হোমে প্রশ্নটি এক লাইনে দেখা যায়। সংযত মোড চালু থাকলে প্রশ্নটি শুধু রায়হানাহ পাতায় থাকে।',
+              'আগের মাসিক রায়হানাহ বিশ্লেষণের সম্পূর্ণ ইতিহাস অংশে যোগ করতে পারবেন। তখন প্রথম ও শেষ দিন নিয়ে একই কথা জিজ্ঞেস করা হয়। মনে না থাকলে "মনে নেই" বেছে নিন, তাহলে পুরো দিনটি ছাড়ের দিন হিসেবে ধরা হবে।',
             ],
           },
           {

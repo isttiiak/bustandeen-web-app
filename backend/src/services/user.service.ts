@@ -276,7 +276,7 @@ export async function purgeAccountData(uid: string): Promise<void> {
     ),
     // Admin records that are kept, unlinked from the person.
     FeedbackMessage.updateMany({ userId: uid }, ANONYMOUS_FEEDBACK),
-    // Sent before v5.241.0 (no account was saved) or while signed out: known only
+    // Sent before v5.243.0 (no account was saved) or while signed out: known only
     // by the address, whatever its capitals.
     ...(email
       ? [

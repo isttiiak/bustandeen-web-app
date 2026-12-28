@@ -3,9 +3,9 @@ import en from '../locales/en/common.json';
 import bn from '../locales/bn/common.json';
 import code from './InstallPwaBanner.tsx?raw';
 
-// T3.2 InstallPwaBanner: the install card on the landing uses the shared
-// button classes and theme tokens, is portaled out of the page's z-10 layer,
-// keeps text readable (no ink below /70) and its copy has no emoji or em dash
+// T3.2 InstallPwaBanner: the install card on the guest Home uses the shared
+// button classes and theme tokens, sits in the page (never over it), keeps
+// text readable (no ink below /70) and its copy has no emoji or em dash
 // in en + bn.
 const DASH_OR_EMOJI = /—|\p{Extended_Pictographic}|[×✓✔→]/u;
 const stripComments = (src: string) => src.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
@@ -19,7 +19,7 @@ describe('InstallPwaBanner', () => {
     expect(src).not.toMatch(/rgba\(|#[0-9a-fA-F]{3,8}\b|shadow-\[0_0_/);
     expect(src).toContain('BTN_PRIMARY');
     expect(src).toContain('BTN_SECONDARY');
-    expect(src).toContain('createPortal');
+    expect(src).not.toMatch(/createPortal|\bfixed\b/);
   });
 
   it.each([
