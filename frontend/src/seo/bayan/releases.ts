@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.248.2',
+    date: '2026-12-29',
+    text: {
+      en: {
+        title: 'Taking back a Done or Kaza mark',
+        fixed: [
+          'If you mark an owed prayer as Done or Kaza and then take the mark back, it is counted as owed again.',
+        ],
+      },
+      bn: {
+        title: 'সম্পন্ন বা কাযা চিহ্ন তুলে নেওয়া',
+        fixed: [
+          'বাকি থাকা কোনো নামায সম্পন্ন বা কাযা হিসেবে চিহ্নিত করে পরে চিহ্নটি তুলে নিলে, নামাযটি আবার বাকি হিসেবে গোনা হয়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.248.1',
     date: '2026-12-29',
     text: {

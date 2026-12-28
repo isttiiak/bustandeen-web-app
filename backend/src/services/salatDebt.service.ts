@@ -165,6 +165,52 @@ async function isInCount(userId: string, prayer: PrayerId, date: string): Promis
 }
 
 /**
+ * Whether a prayer is owed once its mark is taken back: the count held it, and what took it out
+ * was the mark itself. Then it goes back to what it was before, "not logged, counted as owed"
+ * (still true when the same un-mark is sent twice). Not for a day that is still open or was
+ * never counted (the sweep has not passed it), a day outside the count, an excused prayer, one
+ * that was never owed, or one paid back by hand, whose mark had lowered nothing.
+ */
+export async function isOwedUnmarked(
+  userId: string,
+  prayer: PrayerId,
+  date: string
+): Promise<boolean> {
+  const debt = await SalatDebt.findOne({ userId })
+    .select('since lastAccrualDate')
+    .lean<ISalatDebt>();
+  if (!debt || date < (debt.since ?? '') || date > (debt.lastAccrualDate ?? '')) return false;
+  const unit = await KazaUnit.findOne({
+    userId,
+    prayer: { $eq: prayer },
+    missedDate: { $eq: String(date) },
+    clearedByReset: { $ne: true },
+  }).lean();
+  if (!unit) return false;
+  if (unit.status === 'paid' && !(unit.paidByMark ?? (await wasPaidByMark(unit)))) return false;
+  return !(await getExcusedPrayersByDay(userId, date, date)).get(date)?.has(prayer);
+}
+
+/** For a unit paid before `paidByMark` existed: a mark's event has the prayer's own date and
+ * was written together with the payment. */
+async function wasPaidByMark(unit: {
+  userId: string;
+  prayer: PrayerId;
+  missedDate: string;
+  paidAt?: Date;
+}): Promise<boolean> {
+  if (!unit.paidAt) return false;
+  const at = unit.paidAt.getTime();
+  return !!(await SalatDebtEvent.exists({
+    userId: unit.userId,
+    prayer: unit.prayer,
+    date: unit.missedDate,
+    delta: -1,
+    createdAt: { $gte: new Date(at - 5000), $lte: new Date(at + 5000) },
+  }));
+}
+
+/**
  * Add `delta` to one prayer's owed count, clamped at 0 so payback taps can
  * never go negative. Used both for the manual "+/-" controls and for the
  * automatic missed <-> non-missed transition hook in salat.service.ts.
@@ -197,7 +243,8 @@ export async function adjustDebt(
   }
   // One prayer of a known day, paid back once: by its mark, or by a number lowered by hand
   // before that. The second of the two changes nothing (it hid another prayer still owed).
-  const ownUnit = delta === -1 && prayerDate ? await payUnit(userId, prayer, prayerDate) : null;
+  const ownUnit =
+    delta === -1 && prayerDate ? await payUnit(userId, prayer, prayerDate, ownDate) : null;
   if (ownUnit === 'already-paid') return getDebtReadOnly(userId);
 
   const { doc, actualDelta } = await applyOwedDelta(userId, prayer, delta);
@@ -220,7 +267,10 @@ export async function adjustDebt(
   return toSummary(doc);
 }
 
-const OWED_AGAIN = { $set: { status: 'owed' as const }, $unset: { paidAt: '' as const } };
+const OWED_AGAIN = {
+  $set: { status: 'owed' as const },
+  $unset: { paidAt: '' as const, paidByMark: '' as const },
+};
 /** Owed, and in the running count from now on. */
 const COUNTED = {
   $set: OWED_AGAIN.$set,
@@ -271,12 +321,13 @@ export async function listOwedKazaUnits(userId: string, limit = 300): Promise<Ow
 async function payUnit(
   userId: string,
   prayer: PrayerId,
-  date: string
+  date: string,
+  paidByMark: boolean
 ): Promise<'paid' | 'already-paid' | 'none'> {
   const own = { userId, prayer: { $eq: prayer }, missedDate: { $eq: String(date) } };
   const paid = await KazaUnit.updateOne(
     { ...own, status: 'owed' },
-    { $set: { status: 'paid', paidAt: new Date() } }
+    { $set: { status: 'paid', paidAt: new Date(), paidByMark } }
   );
   if (paid.modifiedCount === 1) return 'paid';
   return (await KazaUnit.exists(own)) ? 'already-paid' : 'none';
@@ -306,7 +357,7 @@ async function followByHand(userId: string, prayer: PrayerId, delta: number): Pr
       .lean();
     await KazaUnit.updateMany(
       { _id: { $in: oldest.map((u) => u._id) }, status: 'owed' },
-      { $set: { status: 'paid', paidAt: new Date() } }
+      { $set: { status: 'paid', paidAt: new Date(), paidByMark: false } }
     );
     return;
   }
