@@ -142,11 +142,14 @@ export async function updatePrayerStatus(
   /** The moment of the tap, from the app (older apps: the server's clock). */
   prayedAt?: string
 ) {
+  // One of our own five names, never the caller's string, is what picks the entry written to.
+  const own = PRAYER_IDS.find((p) => p === prayer);
+  if (!own) throw Object.assign(new Error('Unknown prayer'), { statusCode: 400 });
   const d = date ?? todayDateString();
   return withLogRace(async () => {
     const log = await getOrCreateLog(userId, d);
 
-    const entry = log.prayers[prayer];
+    const entry = log.prayers[own];
     const wasMissed = entry.status === 'missed';
     // Taking back a Done or Kaza that had paid back an owed prayer: owed again, below. The
     // sweep's own "missed" is no mark of the person's, so there is nothing to take back.
@@ -159,9 +162,9 @@ export async function updatePrayerStatus(
     // Only a new status is a new moment: an edit (place, tasbih) or a replay is not.
     if (status === 'pending') entry.prayedAt = undefined;
     else if (entry.status !== status) entry.prayedAt = believableMoment(prayedAt) ?? new Date();
-    entry.status = status;
+    entry.status = owedAgain ? 'missed' : status;
     // Any mark of the person's own, a Miss included, replaces the sweep's automatic one.
-    entry.auto = undefined;
+    entry.auto = owedAgain ? true : undefined;
 
     // Jumu'ah, for brothers (a sister's Friday Ẓuhr is an ordinary Ẓuhr, see isSister):
     // Friday's Dhuhr is only valid as a congregational mosque prayer,
@@ -217,11 +220,6 @@ export async function updatePrayerStatus(
       entry.missedReason = undefined;
       entry.qasr = undefined;
       entry.jam = undefined;
-    }
-
-    if (owedAgain) {
-      entry.status = 'missed';
-      entry.auto = true;
     }
 
     // Counts that auto-mark added go with the tag they were added for.

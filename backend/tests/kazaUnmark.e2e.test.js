@@ -164,3 +164,11 @@ test('counting off: what was counted before comes back, a later day stays open',
   expect(await fajr(uid)).toBe(4);
   expect(await entry(uid, TODAY)).toEqual(['pending', false]);
 });
+
+test('only the five prayers can be marked', async () => {
+  const uid = await person();
+  await expect(updatePrayerStatus(uid, '__proto__', 'completed', PAST)).rejects.toMatchObject({
+    statusCode: 400,
+  });
+  expect({}.status).toBeUndefined();
+});
