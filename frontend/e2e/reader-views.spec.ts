@@ -73,3 +73,43 @@ test('a note is written in the reader and found in the Saved tab', async ({ page
   await page.getByRole('button', { name: /^Notes/ }).click();
   await expect(page.getByText('He is enough')).toBeVisible();
 });
+
+// An iPhone has no native fullscreen for a page: the card itself has to cover the screen.
+test('fullscreen covers a small phone without the browser helping, and has no zoom buttons', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(Element.prototype, 'requestFullscreen', { value: undefined });
+    localStorage.setItem('bustandeen_reader_zoom', '1.4');
+  });
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto('/quran/read/112');
+  const zoomIn = page.getByRole('button', { name: 'Zoom in' });
+  await expect(page.getByRole('button', { name: 'Fullscreen' })).toBeVisible();
+  await expect(zoomIn).toHaveCount(0);
+  await page.getByRole('button', { name: 'Fullscreen' }).click();
+  const exit = page.getByRole('button', { name: 'Exit fullscreen' });
+  const card = exit.locator('xpath=ancestor::div[contains(@class,"fixed")]');
+  expect(await card.boundingBox()).toEqual({ x: 0, y: 0, width: 375, height: 667 });
+  await expect(zoomIn).toHaveCount(0);
+  // Nothing of the page behind is on top of it.
+  expect(await page.evaluate(() => !!document.elementFromPoint(40, 20)?.closest('nav'))).toBe(
+    false
+  );
+  await exit.click();
+  await expect(card).toHaveCount(0);
+
+  // A wide screen keeps the buttons and the saved size.
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(zoomIn).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Reset zoom' })).toHaveText('140%');
+});
+
+test('Quran settings: the reading view comes right after the daily goal', async ({ page }) => {
+  await page.goto('/quran/read/112');
+  await page.getByRole('button', { name: 'Quran settings' }).click();
+  const text = await page.getByRole('dialog', { name: 'Quran settings' }).innerText();
+  const at = ['Daily Quran goal', 'Reading view', 'Reciter'].map((s) => text.indexOf(s));
+  expect(at.every((n) => n >= 0)).toBe(true);
+  expect(at).toEqual([...at].sort((a, b) => a - b));
+});

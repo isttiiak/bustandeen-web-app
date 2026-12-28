@@ -21,6 +21,44 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.242.0',
+    date: '2026-12-28',
+    text: {
+      en: {
+        title: 'A Home for everyone, no account needed',
+        added: [
+          'You can now use Bustandeen without signing in, starting from a real Home: the prayer time now, the Quran, zikr, Qibla, fasting, duas and more, each one tap away. The logo and the back button bring you back there.',
+          'If you installed Bustandeen on your phone, it opens on this Home too.',
+          'In Quran settings, Reading view is now near the top, right after your daily goal.',
+        ],
+        fixed: [
+          'Full screen in the Quran reader now fills the whole screen on iPhone.',
+          'The app opened from our Bangla page is now always in Bangla.',
+        ],
+        removed: [
+          'The zoom buttons no longer show on a phone, so the reading area stays clear. You can still change the text sizes in Quran settings.',
+          'The large sign-in button is now a small, quiet link, and the pop-up about unsaved zikr counts is gone. Your counts still stay on your device.',
+        ],
+      },
+      bn: {
+        title: 'সবার জন্য হোম, অ্যাকাউন্ট ছাড়াই',
+        added: [
+          'এখন সাইন ইন না করেই একটি পূর্ণ হোম থেকে Bustandeen ব্যবহার করতে পারবেন: এখনকার নামাযের সময়, কুরআন, যিকির, কিবলা, রোজা, দোয়া ও আরও অনেক কিছু, সব এক চাপেই। লোগো বা পেছনে যাওয়ার বোতাম আপনাকে এখানেই ফিরিয়ে আনবে।',
+          'ফোনে Bustandeen ইনস্টল করা থাকলে সেটিও এই হোমেই খুলবে।',
+          'কুরআন সেটিংসে পড়ার ধরন এখন উপরের দিকে, দৈনিক লক্ষ্যের ঠিক পরেই।',
+        ],
+        fixed: [
+          'আইফোনে কুরআন পড়ার পাতা ফুল স্ক্রিন করলে এখন পুরো স্ক্রিন জুড়ে দেখা যায়।',
+          'আমাদের বাংলা পাতা থেকে খোলা অ্যাপ এখন সবসময় বাংলাতেই খোলে।',
+        ],
+        removed: [
+          'ফোনে জুম বোতাম আর দেখা যায় না, তাই পড়ার জায়গা পরিষ্কার থাকে। লেখার আকার আগের মতোই কুরআন সেটিংসে বদলানো যায়।',
+          'বড় সাইন ইন বোতামটি এখন ছোট, শান্ত একটি লিংক। যিকিরের গণনা নিয়ে যে বার্তা ভেসে উঠত, সেটিও আর নেই। আপনার গণনা আগের মতোই ডিভাইসে থাকে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.241.0',
     date: '2026-12-28',
     text: {

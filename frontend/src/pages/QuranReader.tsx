@@ -80,11 +80,13 @@ export default function QuranReader() {
 
           {/* ── THE CARD ──
             Fullscreen uses the `fullscreen` STATE (CSS fixed-inset) so it works
-            on iOS too; native Fullscreen API is a progressive bonus. On mobile
+            on iOS too; native Fullscreen API is a progressive bonus. `relative` and
+            `fixed` must never be on it together: `relative` wins in the built CSS,
+            and an iPhone, with no native fullscreen, stayed on the card. On mobile
             the split becomes a vertical stack — āyah first, tafsir below. */}
           <div
             ref={cardRef}
-            className={`relative rounded-card border border-brand-border shadow-elev-2 bg-gradient-to-br from-reader-from via-reader-via to-reader-to ${fullscreen ? 'fixed inset-0 z-[9999] rounded-none flex flex-col md:flex-row overflow-y-auto overflow-x-hidden md:overflow-hidden' : 'overflow-hidden p-4 sm:p-10'}`}
+            className={`border border-brand-border shadow-elev-2 bg-gradient-to-br from-reader-from via-reader-via to-reader-to ${fullscreen ? 'fixed inset-0 !m-0 z-[9999] flex flex-col md:flex-row overflow-y-auto overflow-x-hidden md:overflow-hidden' : 'relative rounded-card overflow-hidden p-4 sm:p-10'}`}
           >
             <ReaderCardControls reader={reader} />
 

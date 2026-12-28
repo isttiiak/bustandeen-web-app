@@ -76,7 +76,15 @@ const isLanding = isLandingPath(path);
 const servedLanding = !!document.querySelector('[data-prerendered-landing]');
 const isStaticPage = isLanding ? servedLanding : isSeoPagePath(path) && !servedLanding;
 
-if (isLanding && signedIn && path !== '/') {
+/** Opened from the home screen as an installed app. iOS says so only through `navigator.standalone`. */
+const installed =
+  !!window.matchMedia?.('(display-mode: standalone)').matches ||
+  (navigator as Navigator & { standalone?: boolean }).standalone === true;
+
+if (isLanding && !signedIn && installed) {
+  // They already have the app: Home, not the page that introduces it.
+  window.location.replace('/home');
+} else if (isLanding && signedIn && path !== '/') {
   // The app lives at `/`; there is no Bangla app route.
   window.location.replace('/');
 } else if (!isStaticPage || (isLanding && signedIn)) {
@@ -106,6 +114,17 @@ if (isLanding && signedIn && path !== '/') {
         }
       })
     );
+    // Someone reading the Bangla page opens a Bangla app, whatever the browser's language.
+    if (path !== '/')
+      document.addEventListener('click', (e) => {
+        if (!(e.target instanceof Element) || !e.target.closest('a:not([data-set-lang])')) return;
+        try {
+          if (!localStorage.getItem('bustandeen_lang'))
+            localStorage.setItem('bustandeen_lang', 'bn');
+        } catch {
+          /* storage blocked: the link still works */
+        }
+      });
   } else if (document.getElementById('seo-page')) {
     void import('./seo/entry-client.js').then((m) => m.renderSeoPage());
   }

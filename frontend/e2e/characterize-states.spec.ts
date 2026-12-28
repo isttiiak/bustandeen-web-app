@@ -1841,7 +1841,9 @@ test('quran reader: start over from the resume prompt', async ({ page }) => {
 });
 
 // Zoom belongs to fullscreen since v5.235.0; a size the reader chose stays after leaving it.
+// Only on a wide screen since v5.242.0.
 test('quran reader: zoom in fullscreen, the jump menu and keyboard shortcuts', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 900 });
   await open(page, { as: 'brother' }, '/quran/read/1');
   await press(page, 'Fullscreen');
   await press(page, 'Zoom in');

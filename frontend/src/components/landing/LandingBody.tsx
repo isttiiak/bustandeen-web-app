@@ -22,13 +22,11 @@ import { translateReference } from '../../utils/localeReference.js';
 import LandingSeoSections, { type LandingT } from '../LandingSeoSections.js';
 import { BrandMark } from '../BrandMark.js';
 
-// The landing page body in the Bustan Arch design (audit T3.2), shared by the
-// prerendered `/` and `/bn` (seo/templates/LandingPage.tsx, what signed-out
-// visitors get) and the in-app Landing (pages/Landing.tsx, shown when the app
-// itself answers `/` for a guest). Pure: no hooks, strings through the `t` it
-// is given, links through `A` (plain <a> in the static page, the router's Link
-// in the app). Theme tokens only: the static page is `data-static` (dark), the
-// app page follows the visitor's theme.
+// The landing page body in the Bustan Arch design (audit T3.2), the same for the
+// prerendered `/` and `/bn` (seo/templates/LandingPage.tsx). Inside the app a
+// guest has a Home of their own (pages/GuestHome.tsx) and never comes back
+// here. Pure: no hooks, strings through the `t` it is given, links through `A`
+// (plain <a>). Theme tokens only: the page is `data-static` (dark).
 
 export type LandingLink = ComponentType<{ href: string; className?: string; children: ReactNode }>;
 
@@ -84,16 +82,16 @@ export default function LandingBody({
           {t('landing.heroDesc', '')}
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <A href="/signup" className={`${BTN_PRIMARY} ${BIG}`}>
-            {t('landing.cta', 'Start free')}
+          {/* The app first, the account second (owner, 2026-12-28): Home works without one. */}
+          <A href="/home" className={`${BTN_PRIMARY} ${BIG}`}>
+            {t('landing.cta', 'Open the app')}
           </A>
-          {/* U10: the app itself, open to explore (the demo now lives behind
-              "See an example" on the pages that need an account). */}
-          <A href="/salat" className={`${BTN_SECONDARY} ${BIG}`}>
-            {t('landing.ctaExplore', 'Explore the app first')}
+          <A href="/signup" className={`${BTN_SECONDARY} ${BIG}`}>
+            {t('landing.ctaAccount', 'Create a free account')}
           </A>
         </div>
-        <p className="text-white/70 text-xs mt-5">{t('landing.noAds', '')}</p>
+        <p className="text-white/80 text-sm mt-5">{t('landing.noAccount', '')}</p>
+        <p className="text-white/70 text-xs mt-1">{t('landing.noAds', '')}</p>
       </section>
 
       <section className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -206,8 +204,8 @@ export default function LandingBody({
           {translateReference('Quran 2:148', lang)}
         </a>
         <div className="flex flex-wrap justify-center gap-3 mt-7">
-          <A href="/signup" className={`${BTN_PRIMARY} ${BIG}`}>
-            {t('landing.finalCta', 'Create your free account')}
+          <A href="/home" className={`${BTN_PRIMARY} ${BIG}`}>
+            {t('landing.cta', 'Open the app')}
           </A>
           <A href="/about" className={`${BTN_SECONDARY} ${BIG}`}>
             {t('landing.readOurStory', 'Read our story')}

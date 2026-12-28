@@ -25,6 +25,7 @@ import ExtLink from './ExtLink.js';
 import { DailyGoalSettings } from './quran/DailyGoalSettings.js';
 import { ReciterSettings } from './quran/ReciterSettings.js';
 import { RecitationSpeedSettings } from './quran/RecitationSpeedSettings.js';
+import { ReaderViewSettings } from './quran/ReaderViewSettings.js';
 import { ReaderPlaybackSettings } from './quran/ReaderPlaybackSettings.js';
 import { SettingsToggleCard } from './quran/SettingsToggleCard.js';
 import { TranslationSettings } from './quran/TranslationSettings.js';
@@ -165,6 +166,8 @@ export default function QuranSettings({ open, onClose }: { open: boolean; onClos
 
             <div className="p-5 space-y-5">
               <DailyGoalSettings open={open} />
+
+              <ReaderViewSettings open={open} />
 
               <div className="border-t border-brand-border pt-4">
                 <p className="text-white/70 text-[11px] font-bold uppercase tracking-wider mb-3">

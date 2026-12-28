@@ -64,8 +64,17 @@ export function useQuranReader() {
   // How the āyāt are laid out; the place in the surah is the same in each view.
   const [view, setView] = useState<ReaderView>(getReaderView);
   const scrolls = view !== 'one';
-  const { arabicFont, showTranslit, zoom, changeZoom, fs, editions, editionLabel, reloadPrefs } =
-    useReaderPrefs();
+  const {
+    arabicFont,
+    showTranslit,
+    canZoom,
+    zoom,
+    changeZoom,
+    fs,
+    editions,
+    editionLabel,
+    reloadPrefs,
+  } = useReaderPrefs();
   // The Quran settings drawer, opened from the reader's top bar.
   const [settingsOpen, setSettingsOpen] = useState(false);
 
@@ -320,6 +329,7 @@ export function useQuranReader() {
     readingSession,
     arabicFont,
     showTranslit,
+    canZoom,
     zoom,
     changeZoom,
     fs,

@@ -110,16 +110,8 @@
           <span aria-hidden="true">
            "7"
            "/ 10"
-      <div class="relative rounded-card border border-brand-border shadow-elev-2 bg-gradient-to-br from-reader-from via-reader-via to-reader-to fixed inset-0 z-[9999] rounded-none flex flex-col md:flex-row overflow-y-auto overflow-x-hidden md:overflow-hidden">
-       <div class="flex items-center justify-end gap-2 z-20 absolute top-3 right-3 sm:top-4 sm:right-4">
-        <div class="flex items-center rounded-full bg-brand-deep/80 backdrop-blur-md border border-brand-border shadow-elev-1 overflow-hidden">
-         <button aria-label="Zoom out" class="w-11 h-11 grid place-items-center text-white/70 hover:text-white disabled:opacity-25 text-base font-black">
-          "−"
-         <button aria-label="Reset zoom" class="px-1 text-[10px] font-bold tabular-nums text-white/70" title="Reset zoom">
-          "100"
-          "%"
-         <button aria-label="Zoom in" class="w-11 h-11 grid place-items-center text-white/70 hover:text-white disabled:opacity-25 text-base font-black">
-          "＋"
+      <div class="border border-brand-border shadow-elev-2 bg-gradient-to-br from-reader-from via-reader-via to-reader-to fixed inset-0 !m-0 z-[9999] flex flex-col md:flex-row overflow-y-auto overflow-x-hidden md:overflow-hidden">
+       <div class="flex items-center justify-end gap-2 z-20 absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3 sm:right-4">
         <button aria-label="Exit fullscreen" class="w-11 h-11 rounded-full grid place-items-center border bg-brand-deep/80 backdrop-blur-md border-brand-border shadow-elev-1 text-white/70 hover:text-white">
          <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path d="<133:a1eacac5>" stroke-linecap="round" stroke-linejoin="round">

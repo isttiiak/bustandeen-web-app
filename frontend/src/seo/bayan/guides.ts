@@ -48,8 +48,8 @@ const MAIN_GUIDES: Guide[] = [
   {
     slug: 'getting-started',
     icon: 'start',
-    appPath: '/',
-    updated: '2026-10-14',
+    appPath: '/home',
+    updated: '2026-12-28',
     text: {
       en: {
         title: 'Getting started',
@@ -58,8 +58,9 @@ const MAIN_GUIDES: Guide[] = [
           {
             heading: 'Look around first',
             paragraphs: [
-              'Every page is open to explore. You are asked to sign in only when you save something, like marking a prayer or starting a khatam. Reading and listening to the Quran, prayer times, Qibla and Musafir never ask.',
-              'An account keeps your record safe on every device. Sign up with your email (we send a link to confirm it first) or with Google. It is free.',
+              'You do not need an account. Tap Open the app and you are on Home: the prayer time now, the Quran, zikr, Qibla, fasting, duas and more, each one tap away. The logo at the top always brings you back there.',
+              'You are asked to sign in only when you save to a record, like marking a prayer or starting a khatam. Reading and listening to the Quran, prayer times, Qibla and Musafir never ask.',
+              'An account is your choice. It keeps your record safe on every device. Sign up with your email (we send a link to confirm it first) or with Google. It is free.',
             ],
           },
           {
@@ -91,8 +92,9 @@ const MAIN_GUIDES: Guide[] = [
           {
             heading: 'আগে ঘুরে দেখুন',
             paragraphs: [
-              'প্রতিটি পাতা ঘুরে দেখার জন্য খোলা। কিছু সংরক্ষণ করতে গেলেই শুধু সাইন ইন চাওয়া হয়, যেমন নামায চিহ্নিত করা বা খতম শুরু করা। কুরআন পড়া ও শোনা, নামাযের সময়, কিবলা ও মুসাফির কখনো সাইন ইন চায় না।',
-              'অ্যাকাউন্ট থাকলে আপনার রেকর্ড সব ডিভাইসে নিরাপদ থাকে। ইমেইল দিয়ে সাইন আপ করুন (আগে একটি লিংক পাঠিয়ে ইমেইলটি নিশ্চিত করা হয়), অথবা Google দিয়ে। এটি ফ্রি।',
+              'শুরু করতে অ্যাকাউন্ট লাগে না। অ্যাপ খুলুন চাপলেই হোম: এখনকার নামাযের সময়, কুরআন, যিকির, কিবলা, রোজা, দোয়া ও আরও অনেক কিছু, সব এক চাপেই। উপরের লোগোতে চাপ দিলে যেকোনো পাতা থেকে এখানেই ফিরে আসবেন।',
+              'কিছু সংরক্ষণ করতে গেলেই শুধু সাইন ইন চাওয়া হয়, যেমন নামায চিহ্নিত করা বা খতম শুরু করা। কুরআন পড়া ও শোনা, নামাযের সময়, কিবলা ও মুসাফির কখনো সাইন ইন চায় না।',
+              'অ্যাকাউন্ট খোলা আপনার ইচ্ছা। থাকলে আপনার রেকর্ড সব ডিভাইসে নিরাপদ থাকে। ইমেইল দিয়ে সাইন আপ করুন (আগে একটি লিংক পাঠিয়ে ইমেইলটি নিশ্চিত করা হয়), অথবা Google দিয়ে। এটি ফ্রি।',
             ],
           },
           {

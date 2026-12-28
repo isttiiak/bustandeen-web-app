@@ -174,7 +174,56 @@ test('the landing opens the real pages, no brother/sister demo', async ({ page }
   await expect(page.locator('a[href^="/demo/"]')).toHaveCount(0);
   for (const href of ['/salat', '/zikr', '/quran/read', '/fasting', '/friends', '/cycle'])
     await expect(page.locator(`a[href="${href}"]`).first()).toBeVisible();
-  await page.getByRole('link', { name: 'Explore the app first' }).click();
-  await expect(page).toHaveURL(/\/salat$/);
-  await expect(page.getByRole('button', { name: 'Done' }).first()).toBeVisible();
+  await page.getByRole('link', { name: 'Open the app' }).first().click();
+  await expect(page).toHaveURL(/\/home$/);
+  await expect(page.getByTestId('guest-home')).toBeVisible();
+});
+
+test('a guest has a Home: every free page is one tap away, and Home stays Home', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/home');
+  const home = page.getByTestId('guest-home');
+  for (const href of [
+    '/quran/read',
+    '/zikr',
+    '/prayer-times',
+    '/qibla',
+    '/salat',
+    '/fasting',
+    '/quran/listen',
+    '/musafir',
+    '/library/duas',
+    '/library/adhkar',
+  ])
+    await expect(home.locator(`a[href="${href}"]`).first()).toBeVisible();
+  expect(await smallTargets(page, '[data-testid=guest-home]')).toEqual([]);
+  expect(await axe(page, '[data-testid=guest-home]')).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+
+  // The back button and the logo come back here, never to the landing page.
+  await home.locator('a[href="/qibla"]').click();
+  await page.getByRole('button', { name: /^Back/ }).click();
+  await expect(page).toHaveURL(/\/prayer-times$/);
+  await page.getByRole('button', { name: /^Back/ }).click();
+  await expect(page).toHaveURL(/\/home$/);
+  await home.locator('a[href="/salat"]').click();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link').first().click();
+  await expect(page).toHaveURL(/\/home$/);
+});
+
+test('counting without an account is never followed by a pop-up; Home shows the count', async ({
+  page,
+}) => {
+  await page.goto('/zikr');
+  await page
+    .getByRole('button', { name: /^Count/ })
+    .first()
+    .click();
+  await expect(page.getByTestId('zikr-guest-note')).toBeVisible();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link').first().click();
+  await expect(page.getByTestId('guest-home').getByText('1 counted today')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Sign In' })).toHaveCount(1);
+  await expect(page.getByRole('button', { name: /Sign In to Save/i })).toHaveCount(0);
 });

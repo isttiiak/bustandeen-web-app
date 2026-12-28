@@ -26,10 +26,10 @@ test('a signed-out visitor of / gets the static landing, without the app', async
   const seen = scripts(page);
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  // U10: the landing opens the real app to explore, no demo buttons.
-  await expect(page.getByRole('link', { name: 'Explore the app first' })).toHaveAttribute(
+  // The landing opens the app's own Home, no account and no demo buttons.
+  await expect(page.getByRole('link', { name: 'Open the app' }).first()).toHaveAttribute(
     'href',
-    '/salat'
+    '/home'
   );
   await expect(page.locator('a[href^="/demo/"]')).toHaveCount(0);
   await page.waitForLoadState('networkidle');
@@ -59,6 +59,23 @@ test('the Bangla landing, and the language links remember the choice', async ({ 
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   expect(await page.evaluate(() => localStorage.getItem('bustandeen_lang'))).toBe('en');
+});
+
+test('the app opened from the Bangla landing is in Bangla', async ({ page }) => {
+  await page.goto('/bn/');
+  await page.getByRole('link', { name: 'অ্যাপ খুলুন' }).first().click();
+  await expect(page).toHaveURL(/\/home$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'bn');
+  await expect(page.getByRole('heading', { name: 'কুরআন পড়ুন' })).toBeVisible();
+});
+
+test('the installed app opens on Home for a guest, not on the landing', async ({ page }) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, 'standalone', { get: () => true })
+  );
+  await page.goto('/');
+  await expect(page).toHaveURL(/\/home$/);
+  await expect(page.getByTestId('guest-home')).toBeVisible();
 });
 
 test('a signed-in visitor of / gets the app', async ({ page }) => {
