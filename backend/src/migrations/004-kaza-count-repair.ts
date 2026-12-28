@@ -2,7 +2,7 @@ import type mongoose from 'mongoose';
 import type { Migration } from './runner.js';
 
 /**
- * Puts right the kaza counts that a fault before v5.247.1 changed. Run it only AFTER that
+ * Puts right the kaza counts that a fault before v5.248.1 changed. Run it only AFTER that
  * version is live: the old code would go on making the same changes.
  *
  * A count covers the prayers from `since` on. Every change of it is an event with the prayer's

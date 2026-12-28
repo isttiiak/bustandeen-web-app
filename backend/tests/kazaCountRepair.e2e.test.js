@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import { kazaCountRepair } from '../src/migrations/004-kaza-count-repair.js';
 
-// The repair of counts that a mark outside the count changed before v5.247.1. Each person here
+// The repair of counts that a mark outside the count changed before v5.248.1. Each person here
 // is written as the old code left them. Dates: A before the reset, R its day, C and D after it.
 const [A, R, C, D] = ['2026-12-01', '2026-12-10', '2026-12-14', '2026-12-16'];
 const at = (date, time = '12:00:00') => new Date(`${date}T${time}Z`);

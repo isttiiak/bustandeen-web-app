@@ -21,7 +21,7 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
-    version: '5.247.1',
+    version: '5.248.1',
     date: '2026-12-29',
     text: {
       en: {
@@ -39,6 +39,26 @@ export const RELEASES: Release[] = [
           'হাতে সংখ্যা কমানোর পর একই নামায কাযা হিসেবে চিহ্নিত করলে এখন তা একবারই গোনা হয়, দুবার নয়।',
           '"কাযা দ্রুত চিহ্নিত করুন" অংশে এখন শুধু আপনার হিসাবের দিনগুলোই দেখা যায়।',
         ],
+      },
+    },
+  },
+  {
+    version: '5.248.0',
+    date: '2026-12-29',
+    text: {
+      en: {
+        title: 'Settings on a computer',
+        added: [
+          'On a computer, Settings now has a menu at the side, and the page you choose opens next to it. On a phone nothing changes.',
+        ],
+        fixed: ['The bottom of the front page shows the right version number again.'],
+      },
+      bn: {
+        title: 'কম্পিউটারে সেটিংস',
+        added: [
+          'কম্পিউটারে সেটিংসের পাশে এখন একটি মেনু আছে, যে পাতা বেছে নেবেন তা তার পাশেই খোলে। ফোনে কিছু বদলায়নি।',
+        ],
+        fixed: ['প্রথম পাতার নিচে আবার সঠিক সংস্করণ নম্বর দেখা যায়।'],
       },
     },
   },

@@ -32,7 +32,7 @@ export function SectionCard({
     <motion.section
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className={`${CARD} p-4 sm:p-5`}
+      className={`${CARD} p-4 sm:p-5 lg:p-6`}
     >
       <h2 className={SECTION_TITLE}>{title}</h2>
       {subtitle && <p className="text-white/75 text-xs mt-1 leading-relaxed">{subtitle}</p>}
@@ -47,7 +47,10 @@ export function SettingsGroup({ title, children }: { title?: string; children: R
   return (
     <section aria-labelledby={title ? id : undefined}>
       {title && (
-        <h2 id={id} className="font-display text-white font-bold text-[15px] mx-1 mb-2">
+        <h2
+          id={id}
+          className="font-display text-white font-bold text-[15px] mx-1 mb-2 lg:text-lg lg:mb-3"
+        >
           {title}
         </h2>
       )}
@@ -57,7 +60,7 @@ export function SettingsGroup({ title, children }: { title?: string; children: R
 }
 
 const ROW =
-  'flex w-full items-center gap-3 min-h-[60px] px-4 py-2.5 text-left transition-colors hover:bg-brand-surface/70';
+  'flex w-full items-center gap-3 min-h-[60px] px-4 py-2.5 lg:gap-4 lg:min-h-[72px] lg:px-6 text-left transition-colors hover:bg-brand-surface/70';
 
 interface RowText {
   Icon: SvgIcon;
@@ -74,14 +77,16 @@ function RowBody({ Icon, tone = 'text-brand-emerald', title, detail, value }: Ro
     <>
       <Icon className={`w-5 h-5 shrink-0 ${tone}`} aria-hidden="true" />
       <span className="flex-1 min-w-0">
-        <span className="block text-white font-bold text-sm">{title}</span>
+        <span className="block text-white font-bold text-sm lg:text-base">{title}</span>
         {value && (
-          <span className="block text-brand-gold font-semibold text-xs mt-0.5 break-words">
+          <span className="block text-brand-gold font-semibold text-xs lg:text-[13px] mt-0.5 break-words">
             {value}
           </span>
         )}
         {detail && (
-          <span className="block text-white/75 text-xs mt-0.5 leading-snug">{detail}</span>
+          <span className="block text-white/75 text-xs lg:text-[13px] mt-0.5 leading-snug">
+            {detail}
+          </span>
         )}
       </span>
     </>
@@ -127,8 +132,10 @@ export function SwitchRow({
     <label className={`${ROW} cursor-pointer`}>
       {Icon && <Icon className={`w-5 h-5 shrink-0 ${iconTone}`} aria-hidden="true" />}
       <span className="flex-1 min-w-0">
-        <span className="block text-white font-bold text-sm">{title}</span>
-        <span className="block text-white/75 text-xs mt-0.5 leading-snug">{detail}</span>
+        <span className="block text-white font-bold text-sm lg:text-base">{title}</span>
+        <span className="block text-white/75 text-xs lg:text-[13px] mt-0.5 leading-snug">
+          {detail}
+        </span>
       </span>
       <Switch tone={tone} checked={checked} onChange={(e) => onChange(e.target.checked)} />
     </label>

@@ -22,9 +22,11 @@ export function LanguageRow() {
   // Each language by its own name only; the list's label adds "(Bengali)".
   const name = (label: string) => label.replace(/\s*\(.*\)$/, '');
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 min-h-[60px] px-4 py-2.5">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 min-h-[60px] px-4 py-2.5 lg:gap-x-4 lg:min-h-[72px] lg:px-6">
       <LanguageIcon className="w-5 h-5 shrink-0 text-brand-emerald" aria-hidden="true" />
-      <span className="flex-1 text-white font-bold text-sm">{t('settings.language')}</span>
+      <span className="flex-1 text-white font-bold text-sm lg:text-base">
+        {t('settings.language')}
+      </span>
       <div role="group" aria-label={t('settings.language')} className="grid grid-cols-2 gap-1.5">
         {LANGUAGES.map((l) => {
           const on = i18n.resolvedLanguage === l.id;

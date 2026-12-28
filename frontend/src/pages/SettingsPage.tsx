@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { Navigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import AnimatedBackground from '../components/AnimatedBackground.js';
 import { CARD } from '../components/bustanStyles.js';
 import FreshStart from '../components/FreshStart.js';
 import HomeLayoutEditor from '../components/home/HomeLayoutEditor.js';
@@ -22,6 +21,7 @@ import {
   type SettingsPageId,
 } from '../components/settings/settingsPages.js';
 import { SectionCard } from '../components/settings/settingsParts.js';
+import { SettingsShell } from '../components/settings/SettingsShell.js';
 import ZikrLibrarySection from '../components/ZikrLibrarySection.js';
 import { useAuthStore } from '../store/useAuthStore.js';
 
@@ -114,15 +114,13 @@ export default function SettingsPage() {
   const titleKey =
     page === 'privacy' && privacy.titleKey ? privacy.titleKey : SETTINGS_PAGES[page].titleKey;
   return (
-    <AnimatedBackground variant="dark">
-      <div className="px-4 pt-4 pb-16 sm:p-6 lg:p-8">
-        <div className="max-w-2xl mx-auto space-y-4">
-          <h1 className="font-display text-xl sm:text-2xl font-bold text-white px-1">
-            {t(titleKey)}
-          </h1>
-          {BODY[page]()}
-        </div>
+    <SettingsShell>
+      <div className="space-y-4 lg:space-y-6 pt-1 lg:pt-0">
+        <h1 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold text-white px-1 lg:px-0">
+          {t(titleKey)}
+        </h1>
+        {BODY[page]()}
       </div>
-    </AnimatedBackground>
+    </SettingsShell>
   );
 }
