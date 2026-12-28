@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { useDiscreet } from '../../hooks/useDiscreet.js';
 import { BookOpenIcon, ChevronDownIcon } from '@heroicons/react/24/outline';
 import { CrescentIcon, DropIcon, FlowerIcon } from '../icons/IslamicIcons.js';
 import { CARD, SECTION_TITLE } from '../bustanStyles.js';
@@ -6,6 +7,7 @@ import { Ref } from './RayhanahBits.js';
 
 export default function RayhanahFiqhCompanion() {
   const { t } = useTranslation();
+  const discreet = useDiscreet();
 
   return (
     <section className={`${CARD} p-5 space-y-4`}>
@@ -137,10 +139,15 @@ export default function RayhanahFiqhCompanion() {
             </ul>
           </div>
           <p className="text-white/70 text-[11px]">
-            {t(
-              'rayhanah.istihadaAutoFlag',
-              "Rayhanah automatically flags when your cycle exceeds the maximum for your chosen madhab. If you're unsure, consult a scholar you trust."
-            )}
+            {discreet
+              ? t(
+                  'rayhanah.istihadaAutoFlagWellness',
+                  "This page automatically flags when your cycle exceeds the maximum for your chosen madhab. If you're unsure, consult a scholar you trust."
+                )
+              : t(
+                  'rayhanah.istihadaAutoFlag',
+                  "Rayhanah automatically flags when your cycle exceeds the maximum for your chosen madhab. If you're unsure, consult a scholar you trust."
+                )}
           </p>
         </div>
       </details>

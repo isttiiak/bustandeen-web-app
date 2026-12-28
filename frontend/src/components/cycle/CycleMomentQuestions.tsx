@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { useDiscreet } from '../../hooks/useDiscreet.js';
 import { translateSalatName } from '@bustandeen/core';
 import type { EndMark, MomentSlot, StartMark } from '../../hooks/useCycle.js';
 import { CHIP, CHIP_IDLE, CHIP_PINK } from './rayhanahShared.js';
@@ -208,12 +209,18 @@ export default function CycleMomentQuestions({
 /** What her answers are used for. */
 export function MomentWhy() {
   const { t } = useTranslation();
+  const discreet = useDiscreet();
   return (
     <p className="text-white/70 text-[11px] leading-relaxed">
-      {t(
-        'rayhanah.moment.why',
-        'Your answers decide which of that day’s prayers are not owed, following the school chosen in Rayhanah settings. The time you tap is not used.'
-      )}
+      {discreet
+        ? t(
+            'rayhanah.moment.whyWellness',
+            'Your answers decide which of that day’s prayers are not owed, following the school chosen in Wellness settings. The time you tap is not used.'
+          )
+        : t(
+            'rayhanah.moment.why',
+            'Your answers decide which of that day’s prayers are not owed, following the school chosen in Rayhanah settings. The time you tap is not used.'
+          )}
     </p>
   );
 }

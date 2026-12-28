@@ -156,12 +156,22 @@ export default function RayhanahSettingsDrawer({ open, onClose }: Props) {
             className="fixed right-0 top-0 bottom-0 z-[70] w-full max-w-md bg-brand-deep border-l border-brand-border shadow-elev-3 overflow-y-auto overscroll-contain"
             role="dialog"
             aria-modal="true"
-            aria-label={t('rayhanah.settingsTitle', 'Rayhanah settings')}
+            aria-label={
+              discreetMode
+                ? t('rayhanah.settingsTitleWellness', 'Wellness settings')
+                : t('rayhanah.settingsTitle', 'Rayhanah settings')
+            }
           >
             <div className="sticky top-0 z-10 flex items-center justify-between px-5 pt-5 pb-3 bg-brand-deep/95 backdrop-blur border-b border-brand-border">
               <h2 className="font-display text-white font-bold text-xl flex items-center gap-2">
-                <FlowerIcon className="w-5 h-5 text-brand-pink" aria-hidden="true" />
-                {t('rayhanah.settingsTitle', 'Rayhanah settings')}
+                {discreetMode ? (
+                  <LeafIcon className="w-5 h-5 text-brand-emerald" aria-hidden="true" />
+                ) : (
+                  <FlowerIcon className="w-5 h-5 text-brand-pink" aria-hidden="true" />
+                )}
+                {discreetMode
+                  ? t('rayhanah.settingsTitleWellness', 'Wellness settings')
+                  : t('rayhanah.settingsTitle', 'Rayhanah settings')}
               </h2>
               <button
                 onClick={onClose}
