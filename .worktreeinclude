@@ -3,3 +3,5 @@
 # listed: it points at the LIVE database, so a worktree must not pick it up.
 frontend/.env
 frontend/.env.local
+# The maintainer's private notes for Claude Code, if there are any.
+CLAUDE.local.md

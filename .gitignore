@@ -61,8 +61,8 @@ Desktop.ini
 # TypeScript build output
 backend/dist/
 
-# Local AI/dev context
-CLAUDE.md
+# Local AI/dev context (AGENTS.md, CLAUDE.md and GEMINI.md are public, see below)
+CLAUDE.local.md
 
 ihsan-feature-audit-2026.md
 
@@ -75,6 +75,12 @@ docs/design/ramadan-print-sheet/
 !README.md
 # Repo-facing policy files (P3-3): the security policy is public.
 !SECURITY.md
+# Guides for contributors and their AI agents.
+!CONTRIBUTING.md
+!AGENTS.md
+!CLAUDE.md
+!GEMINI.md
+!.github/PULL_REQUEST_TEMPLATE.md
 # Core has its own changelog: the native app reads it when it syncs.
 !packages/core/CHANGELOG.md
 # GitHub issue templates are repo-facing too (SEC-06).
