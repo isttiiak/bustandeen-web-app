@@ -88,12 +88,17 @@ const calendar = () =>
     chartInfo: { prayerCalendar: { title: 'c', body: '' } },
     setInfoTopic: () => {},
   });
-function Chips() {
+function Chips({
+  since = back(20),
+  days = [...cells, { date: back(12), completed: 2 }],
+}: {
+  since?: string | null;
+  days?: { date: string; completed: number }[];
+}) {
   return createElement(MissedDayChips, {
-    calendarDataMap: new Map(
-      [...cells, { date: back(12), completed: 2 }].map((c) => [c.date, c.completed])
-    ),
+    calendarDataMap: new Map(days.map((c) => [c.date, c.completed])),
     excused: useExcusedDates(),
+    since,
     t: ((k: string) => k) as never,
     setSelectedDate: () => {},
     setExpandedPrayer: () => {},
@@ -179,6 +184,34 @@ describe('the kaza shortcuts', () => {
   it('do not wait for anyone else', () => {
     session.user = { gender: 'male' };
     expect(chips(render(createElement(Chips), null))).toBe(4);
+  });
+
+  // The count starts on `since`: the day the person began, or their last reset.
+  const ninety = Array.from({ length: 90 }, (_, i) => ({ date: back(i), completed: 0 }));
+  const offered = (since: string | null, days = ninety) =>
+    chips(render(createElement(Chips, { since, days }), []));
+
+  it('offer nothing to an account made today', () => {
+    expect(offered(back(0))).toBe(0);
+  });
+
+  it('offer only the days from a reset on, the day itself included', () => {
+    expect(offered(back(4))).toBe(offered(back(4), ninety.slice(0, 5)));
+    expect(offered(back(4), ninety.slice(4))).toBe(1);
+    expect(offered(back(4), ninety.slice(5))).toBe(0);
+  });
+
+  it('never offer a partly marked day from before it, but do offer one after', () => {
+    const days = [
+      { date: back(8), completed: 3 },
+      { date: back(3), completed: 3 },
+    ];
+    expect(offered(back(5), days)).toBe(1);
+    expect(offered(back(9), days)).toBe(2);
+  });
+
+  it('offer nothing while the start of the count is not known', () => {
+    expect(offered(null)).toBe(0);
   });
 });
 

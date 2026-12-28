@@ -132,6 +132,39 @@ async function applyOwedDelta(
 }
 
 /**
+ * Whether the running count covers this day's prayer. It starts on `since` (the person's first
+ * day, or their last reset), so an earlier prayer was never in it, or was zeroed with the rest;
+ * so was one that already read "missed" on the day of the reset itself. A change to such a
+ * prayer must not touch the count in either direction: lowering it would hide a prayer that is
+ * still owed, raising it would add one from before the count began. What a person owes from
+ * before is typed in by hand. A record with no `since` covers every day.
+ */
+async function isInCount(userId: string, prayer: PrayerId, date: string): Promise<boolean> {
+  // lean: a hydrated document would fill a missing `since` with the schema's default, today.
+  const debt = await SalatDebt.findOne({ userId }).select('since').lean<ISalatDebt>();
+  if (!debt) {
+    // A mark by hand before any salat screen was read: no start is known yet, so it counts, and
+    // the record starts no later than its day. With the default (the server's date) undoing
+    // the mark would find it outside the count. The sweep's cursor keeps its default, so
+    // nothing else of the days before is counted.
+    const utcToday = todayDateString();
+    await SalatDebt.updateOne(
+      { userId },
+      { $setOnInsert: { userId, since: date < utcToday ? date : utcToday } },
+      { upsert: true, setDefaultsOnInsert: true }
+    );
+    return true;
+  }
+  if (date < (debt.since ?? '')) return false;
+  return !(await KazaUnit.exists({
+    userId,
+    prayer: { $eq: prayer },
+    missedDate: { $eq: String(date) },
+    clearedByReset: true,
+  }));
+}
+
+/**
  * Add `delta` to one prayer's owed count, clamped at 0 so payback taps can
  * never go negative. Used both for the manual "+/-" controls and for the
  * automatic missed <-> non-missed transition hook in salat.service.ts.
@@ -152,6 +185,16 @@ export async function adjustDebt(
   ownDate = false
 ): Promise<SalatDebtSummary> {
   if (delta === 0) return getDebtReadOnly(userId);
+  // The prayer this change is about, when it is about one: its mark, or a "made it up" tap.
+  const prayerDate = ownDate ? date : delta < 0 ? missedDate : undefined;
+  if (prayerDate && !(await isInCount(userId, prayer, prayerDate))) {
+    // Only its own unit follows, when there is one. No count, no history event.
+    await KazaUnit.updateOne(
+      { userId, prayer: { $eq: prayer }, missedDate: { $eq: String(prayerDate) } },
+      delta > 0 ? OWED_AGAIN : { $set: { status: 'paid', paidAt: new Date() } }
+    );
+    return getDebtReadOnly(userId);
+  }
   const { doc, actualDelta } = await applyOwedDelta(userId, prayer, delta);
   await logEvent(userId, prayer, actualDelta, date);
 
@@ -162,7 +205,7 @@ export async function adjustDebt(
   if (actualDelta === 1 && ownDate && date) {
     await KazaUnit.updateOne(
       { userId, prayer: { $eq: prayer }, missedDate: { $eq: String(date) } },
-      OWED_AGAIN,
+      COUNTED,
       { upsert: true }
     );
   } else if (actualDelta === -1) {
@@ -173,6 +216,11 @@ export async function adjustDebt(
 }
 
 const OWED_AGAIN = { $set: { status: 'owed' as const }, $unset: { paidAt: '' as const } };
+/** Owed, and in the running count from now on. */
+const COUNTED = {
+  $set: OWED_AGAIN.$set,
+  $unset: { ...OWED_AGAIN.$unset, clearedByReset: '' as const },
+};
 
 export interface OwedKazaUnit {
   prayer: PrayerId;
@@ -190,7 +238,7 @@ export interface OwedKazaUnit {
 export async function listOwedKazaUnits(userId: string, limit = 300): Promise<OwedKazaUnit[]> {
   const [summary, units] = await Promise.all([
     getDebtReadOnly(userId),
-    KazaUnit.find({ userId, status: 'owed' })
+    KazaUnit.find({ userId, status: 'owed', clearedByReset: { $ne: true } })
       .sort({ missedDate: -1 })
       .limit(2000)
       .select('prayer missedDate')
@@ -215,7 +263,8 @@ export async function listOwedKazaUnits(userId: string, limit = 300): Promise<Ow
  * Marks one owed KazaUnit paid. Prefers the exact (prayer, date) match —
  * correct when the caller is undoing that SPECIFIC day's missed mark —
  * falling back to the oldest owed unit for this prayer (FIFO) for the
- * generic "pay back one" tap, which has no specific date to target.
+ * generic "pay back one" tap, which has no specific date to target. Only
+ * units in the running count: one from before a reset is not what was paid.
  */
 async function resolveKazaUnit(userId: string, prayer: PrayerId, date?: string): Promise<void> {
   const exact =
@@ -230,8 +279,15 @@ async function resolveKazaUnit(userId: string, prayer: PrayerId, date?: string):
       { $set: { status: 'paid', paidAt: new Date() } }
     ));
   if (exact) return;
+  const debt = await SalatDebt.findOne({ userId }).select('since').lean<ISalatDebt>();
   await KazaUnit.findOneAndUpdate(
-    { userId, prayer: { $eq: prayer }, status: 'owed' },
+    {
+      userId,
+      prayer: { $eq: prayer },
+      status: 'owed',
+      missedDate: { $gte: debt?.since ?? '' },
+      clearedByReset: { $ne: true },
+    },
     { $set: { status: 'paid', paidAt: new Date() } },
     { sort: { missedDate: 1 } }
   );
@@ -286,9 +342,33 @@ export async function resetDebt(userId: string, date?: string): Promise<SalatDeb
     { $set: { owed: EMPTY_OWED(), since: d, lastAccrualDate: shiftDateStr(d, -1) } },
     { upsert: true, setDefaultsOnInsert: true }
   );
+  await markClearedByReset(userId, d);
   // The reset tracker (Journey page) counts every Kaza debt reset.
   await logKazaReset(userId, d, before.totalOwed);
   return getDebtReadOnly(userId);
+}
+
+/**
+ * The new count starts on the day of the reset, but a prayer that already reads "missed" on
+ * that day was zeroed with the rest: its unit remembers that it is not in the count.
+ */
+async function markClearedByReset(userId: string, from: string): Promise<void> {
+  const logs = await SalatLog.find({ userId, date: { $gte: String(from) } })
+    .select('date prayers')
+    .lean();
+  const missed = logs.flatMap((l) =>
+    PRAYER_IDS.filter((p) => l.prayers?.[p]?.status === 'missed').map((prayer) => ({
+      userId,
+      prayer,
+      missedDate: l.date,
+    }))
+  );
+  if (missed.length === 0) return;
+  await KazaUnit.bulkWrite(
+    missed.map((filter) => ({
+      updateOne: { filter, update: { $set: { clearedByReset: true } }, upsert: true },
+    }))
+  );
 }
 
 /**
@@ -343,7 +423,7 @@ export async function releaseExcusedDebt(userId: string, today: string): Promise
         }
       : { missedDate: { $gte: intervals.reduce((m, iv) => (iv.start < m ? iv.start : m), today) } };
   const owedUnits = await KazaUnit.find({ userId, status: 'owed', ...dateFilter }).select(
-    'prayer missedDate'
+    'prayer missedDate clearedByReset'
   );
   // A manual reset zeroes the counter but leaves older ledger entries behind, so a
   // unit dated before `since` is not in the counter any more: remove the unit,
@@ -358,7 +438,7 @@ export async function releaseExcusedDebt(userId: string, today: string): Promise
     const claimed = await KazaUnit.findOneAndDelete({ _id: u._id, status: 'owed' });
     if (!claimed) continue; // another call released it first
     released++;
-    if (u.missedDate >= since) {
+    if (u.missedDate >= since && !u.clearedByReset) {
       await SalatDebt.updateOne(
         { userId, [`owed.${u.prayer}`]: { $gt: 0 } },
         { $inc: { [`owed.${u.prayer}`]: -1 } }
@@ -708,7 +788,7 @@ async function sweepChunk(
         events.map((e) => ({
           updateOne: {
             filter: { userId: e.userId, prayer: e.prayer, missedDate: e.date },
-            update: OWED_AGAIN,
+            update: COUNTED,
             upsert: true,
           },
         })),

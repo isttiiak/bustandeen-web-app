@@ -217,6 +217,7 @@ export default function SalatKazaDebtCard({
                   <MissedDayChips
                     calendarDataMap={calendarDataMap}
                     excused={excusedDates}
+                    since={debt?.since}
                     t={t}
                     setSelectedDate={setSelectedDate}
                     setExpandedPrayer={setExpandedPrayer}

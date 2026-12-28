@@ -21,6 +21,26 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.247.1',
+    date: '2026-12-29',
+    text: {
+      en: {
+        title: 'A correct kaza count after a reset',
+        fixed: [
+          'After you reset your kaza count, marking a prayer from before the reset no longer changes the new count.',
+          'Quick-mark kaza now shows only days that are part of your count.',
+        ],
+      },
+      bn: {
+        title: 'রিসেটের পরেও কাযার সঠিক হিসাব',
+        fixed: [
+          'কাযার হিসাব রিসেট করার পর, রিসেটের আগের কোনো নামায চিহ্নিত করলে নতুন হিসাব আর বদলায় না।',
+          '"কাযা দ্রুত চিহ্নিত করুন" অংশে এখন শুধু আপনার হিসাবের দিনগুলোই দেখা যায়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.247.0',
     date: '2026-12-28',
     text: {
