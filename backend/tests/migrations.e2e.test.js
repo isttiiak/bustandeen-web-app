@@ -67,13 +67,19 @@ describe('runMigrations', () => {
         status: 'would-apply',
         counts: { usersWithGroqKey: 0, usersWithKeyFields: 0, usersWithAiOn: 0 },
       },
+      {
+        // Its own cases: kazaCountRepair.e2e.test.js
+        id: '004-kaza-count-repair',
+        status: 'would-apply',
+        counts: expect.objectContaining({ checked: 0, people: 0 }),
+      },
     ]);
   });
 
   it('apply encrypts legacy cycle days, drops the audio data, and records both', async () => {
     await seed();
     const results = await runMigrations(db, MIGRATIONS, { apply: true });
-    expect(results.map((r) => r.status)).toEqual(['applied', 'applied', 'applied']);
+    expect(results.map((r) => r.status)).toEqual(['applied', 'applied', 'applied', 'applied']);
 
     const days = await db.collection('cycledays').find().sort({ date: 1 }).toArray();
     expect(days[0].flow).toBeUndefined();
@@ -102,6 +108,7 @@ describe('runMigrations', () => {
       '001-cycle-day-encryption',
       '002-remove-zikr-audio-links',
       '003-retire-naseeh',
+      '004-kaza-count-repair',
     ]);
   });
 
@@ -109,6 +116,7 @@ describe('runMigrations', () => {
     const before = await dump();
     const results = await runMigrations(db, MIGRATIONS, { apply: true });
     expect(results.map((r) => r.status)).toEqual([
+      'already-applied',
       'already-applied',
       'already-applied',
       'already-applied',

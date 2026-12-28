@@ -236,7 +236,7 @@ export function suggestedRakat(types: NaflType[]): number {
 
 // ─── MissedDayChips ──────────────────────────────────────────────────────────
 // Clickable date chips inside the kaza debt panel. Shows recent days that had
-// at least one missed prayer (completed < 5). First row is always visible;
+// at least one missed prayer (completed < 5), from the day the count starts on. First row is always visible;
 // extra rows expand on demand.
 
 const CHIPS_PER_ROW = 5;
@@ -246,6 +246,7 @@ const MAX_EXPANDED_ROWS = 3;
 export function MissedDayChips({
   calendarDataMap,
   excused,
+  since,
   t,
   setSelectedDate,
   setExpandedPrayer,
@@ -255,6 +256,9 @@ export function MissedDayChips({
   /** Excused days are not owed, so their kaza is never offered; while they are not known yet
    * no day is. */
   excused: { whole: ReadonlySet<string>; known: boolean };
+  /** The day the kaza count starts on. Earlier days are not in it, so they are not offered;
+   * while it is not known no day is. */
+  since: string | null | undefined;
   t: TFunction;
   setSelectedDate: (d: string) => void;
   setExpandedPrayer: (p: PrayerId | null) => void;
@@ -264,6 +268,7 @@ export function MissedDayChips({
   const openDay = salatOpenDay();
   const missedDays = Array.from(calendarDataMap.entries())
     .filter(([d, c]) => excused.known && d < openDay && c < 5 && !excused.whole.has(d))
+    .filter(([d]) => !!since && d >= since)
     .sort(([a], [b]) => b.localeCompare(a)); // newest first
 
   if (missedDays.length === 0) return null;

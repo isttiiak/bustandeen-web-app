@@ -26,6 +26,9 @@ interface IKazaUnit extends Document {
   status: 'owed' | 'paid';
   /** When it was marked paid — null/undefined while still owed. */
   paidAt?: Date;
+  /** This prayer already read "missed" on the day of a reset, so the new count, which starts
+   * on that same day, does not hold it (see resetDebt). Goes once the sweep counts it. */
+  clearedByReset?: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -37,6 +40,7 @@ const kazaUnitSchema = new Schema<IKazaUnit>(
     missedDate: { type: String, required: true },
     status: { type: String, enum: ['owed', 'paid'], default: 'owed' },
     paidAt: { type: Date },
+    clearedByReset: { type: Boolean },
   },
   { timestamps: true }
 );
