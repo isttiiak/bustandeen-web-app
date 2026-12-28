@@ -114,8 +114,27 @@ describe('ops health in one answer (E24)', () => {
       emailSenders: { sadaqah: { configured: false, resolvedUser: null } },
       senderCollisions: [{ resolvedUser: 'a', senders: ['x', 'y'] }],
       recentEmailFailures: [failure(1)],
-      cronRuns: [{ job: 'rebuild', ok: false }],
+      cronRuns: [{ name: 'Rebuild', ok: false, ranAt: '2026-12-01T00:30:00Z', late: null }],
     } as unknown as typeof health;
     expect(opsProblems({ health: bad }, now)).toHaveLength(6);
+  });
+
+  it('a job that stopped or never ran, and server errors of today (NL2, NL3)', () => {
+    const cronRuns = [
+      { name: 'A', ok: true, ranAt: '2026-12-01T00:30:00Z', late: 'A is late.' },
+      { name: 'B', ok: false, ranAt: null, late: 'B has never run.' },
+      { name: 'C', ok: true, ranAt: '2026-12-01T00:30:00Z', late: null },
+    ];
+    const today = new Date(now).toISOString().slice(0, 10);
+    const daily = [
+      { day: '2000-01-01', count: 9 },
+      { day: today, count: 1 },
+    ];
+    const input = { health: { ...health, cronRuns }, serverErrors: { daily } };
+    expect(opsProblems(input as unknown as Parameters<typeof opsProblems>[0], now)).toEqual([
+      'A is late.',
+      'B has never run.',
+      'The server failed 1 time today.',
+    ]);
   });
 });

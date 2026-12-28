@@ -21,16 +21,20 @@ export interface OpsHealth {
   }[];
   mongoConnected: boolean;
   firebaseInitialized: boolean;
-  /** Last run of each Vercel Cron job (LT-1). */
+  /** Last run of every scheduled job (LT-1, NL2), and of the backup (NL6). */
   cronRuns?: CronRunSummary[];
 }
 
 export interface CronRunSummary {
   job: string;
+  name: string;
   ok: boolean;
   detail: string;
-  ranAt: string;
+  /** Null: it has never run. */
+  ranAt: string | null;
   lastOkAt: string | null;
+  /** Why it counts as late, in plain words; null when it is on time. */
+  late: string | null;
 }
 
 export function useOpsHealth() {
@@ -150,6 +154,41 @@ export function useClientErrors() {
     queryFn: async () => {
       const res = await api.get<{ ok: boolean } & ClientErrorReport>(
         '/api/admin/ops/client-errors'
+      );
+      return res.data;
+    },
+    staleTime: 60_000,
+    refetchInterval: REFRESH_MS,
+  });
+}
+
+interface ServerErrorSummary {
+  method: string;
+  route: string;
+  status: number;
+  message: string;
+  where: string;
+  version: string;
+  count: number;
+  days: number;
+  lastSeen: string;
+}
+
+export interface ServerErrorReport {
+  sinceDay: string;
+  daily: { day: string; count: number }[];
+  top: ServerErrorSummary[];
+  /** Answers that took longer than 3 seconds. */
+  slow: Pick<ServerErrorSummary, 'method' | 'route' | 'count' | 'days' | 'lastSeen'>[];
+}
+
+/** Servant-only: failed and slow answers of our server (NL3, scrubbed counts). */
+export function useServerErrors() {
+  return useQuery<ServerErrorReport>({
+    queryKey: ['admin', 'ops', 'server-errors'],
+    queryFn: async () => {
+      const res = await api.get<{ ok: boolean } & ServerErrorReport>(
+        '/api/admin/ops/server-errors'
       );
       return res.data;
     },

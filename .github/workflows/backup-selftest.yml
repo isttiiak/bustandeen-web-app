@@ -1,7 +1,7 @@
 name: Backup self-test
 
 # LT-6: proves ops/backup/backup.sh on seeded data, with no secrets: dump,
-# encrypt, decrypt, restore and compare. The real weekly backup runs in the
+# encrypt, decrypt, restore and compare. The real daily backup runs in the
 # PRIVATE backups repo (ops/backup/README.md), never here: this repo is public.
 
 on:
@@ -44,7 +44,11 @@ jobs:
           RESTORE_URI: mongodb://localhost:27017
           BACKUP_PASSPHRASE: selftest-passphrase-not-a-secret
           OUT_DIR: out
-        run: set -o pipefail; bash ops/backup/backup.sh | tee run.log
+        run: |
+          set -o pipefail
+          bash ops/backup/backup.sh | tee run.log
+          grep -q '^documents=53$' "$GITHUB_OUTPUT"
+          grep -qE '^bytes=[1-9][0-9]*$' "$GITHUB_OUTPUT"
 
       - name: Check the result
         run: |

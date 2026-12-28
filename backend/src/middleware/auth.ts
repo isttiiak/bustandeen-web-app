@@ -122,6 +122,8 @@ export const requireAuth = makeRequireAuth(false);
 export const requireAuthAllowUnverified = makeRequireAuth(true);
 
 const REAUTH_MAX_AGE_SECONDS = 5 * 60;
+/** For what an admin does several times in a row, such as writing emails. */
+const ADMIN_PUBLISH_MAX_AGE_SECONDS = 30 * 60;
 
 /** An admin signs in again after this long, whatever they are doing. The
  *  panel keeps its Firebase sign-in on the device, so without a limit a
@@ -358,14 +360,26 @@ export const requireDomain =
  * A token without auth_time (dev bypass) passes, like requireRecentAuth.
  * Must run after requireAdminAuth.
  */
-export const requireAdminRecentAuth = (req: Request, res: Response, next: NextFunction): void => {
-  const authTime = req.admin?.authTime;
-  if (authTime !== undefined && Date.now() / 1000 - authTime > REAUTH_MAX_AGE_SECONDS) {
-    res.status(401).json({ ok: false, error: 'admin_reauth_required' });
-    return;
-  }
-  next();
-};
+const requirePasswordWithin =
+  (seconds: number) =>
+  (req: Request, res: Response, next: NextFunction): void => {
+    const authTime = req.admin?.authTime;
+    if (authTime !== undefined && Date.now() / 1000 - authTime > seconds) {
+      res.status(401).json({ ok: false, error: 'admin_reauth_required' });
+      return;
+    }
+    next();
+  };
+
+export const requireAdminRecentAuth = requirePasswordWithin(REAUTH_MAX_AGE_SECONDS);
+
+/**
+ * The same with half an hour, for what goes out in Bustandeen's name and
+ * cannot be called back: an email to a person, a banner, a moon record, a
+ * published quarter (NL8). A panel left open is not enough for these, but
+ * writing five emails should not ask five times.
+ */
+export const requireAdminPublishAuth = requirePasswordWithin(ADMIN_PUBLISH_MAX_AGE_SECONDS);
 
 /**
  * For the account-level actions (export everything, restore a backup, delete the account, change

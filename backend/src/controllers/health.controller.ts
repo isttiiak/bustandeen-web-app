@@ -1,4 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
+import type { CronJob } from '../services/cron.service.js';
 import * as healthService from '../services/health.service.js';
 
 /** GET /api/health/deep (LT-3): 200 when MongoDB answers, else 503, so an
@@ -21,18 +22,22 @@ export const deepHandler = async (
   }
 };
 
+const jobHandler =
+  (job: CronJob) =>
+  async (_req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const health = await healthService.jobHealth(job);
+      res.setHeader('Cache-Control', 'no-store');
+      res.status(health.state === 'ok' ? 200 : 503).json({ ok: health.state === 'ok', ...health });
+    } catch (err) {
+      next(err);
+    }
+  };
+
 /** GET /api/health/email (LT-2): 200 when today's SMTP login check passed,
  *  else 503 (failed, stale or never run), for a status-page monitor. */
-export const emailHandler = async (
-  _req: Request,
-  res: Response,
-  next: NextFunction
-): Promise<void> => {
-  try {
-    const email = await healthService.emailHealth();
-    res.setHeader('Cache-Control', 'no-store');
-    res.status(email.state === 'ok' ? 200 : 503).json({ ok: email.state === 'ok', ...email });
-  } catch (err) {
-    next(err);
-  }
-};
+export const emailHandler = jobHandler('email-check');
+
+/** GET /api/health/alerts (NL2): the same for the morning job that emails the
+ *  Servant about everything else. */
+export const alertsHandler = jobHandler('admin-morning');

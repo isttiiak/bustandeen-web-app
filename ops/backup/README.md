@@ -1,21 +1,23 @@
 # Database backups (LT-6)
 
 Atlas M0 (free) has no backups and no point-in-time restore, and local dev writes
-to the live database. So once a week a GitHub Action makes an **encrypted**
+to the live database. So once a day a GitHub Action makes an **encrypted**
 `mongodump` of the `ihsan` database, **restores it into a throwaway MongoDB to prove
 it opens**, and commits the encrypted file to a **private** repo.
 
-| What                                 | Where                                                                                                                                 |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Script (dump, encrypt, test restore) | `ops/backup/backup.sh` (this public repo)                                                                                             |
-| Weekly workflow                      | private repo `isttiiak/bustandeen-backups`, `.github/workflows/backup.yml` (a reviewed copy is `ops/backup/backup-workflow.yml` here) |
-| Backups                              | private repo, `backups/ihsan-<UTC time>.archive.gz.gpg` + `.sha256`; newest 12 in the tree, older ones in git history                 |
-| Self-test without secrets            | `.github/workflows/backup-selftest.yml` (runs when `ops/backup/` changes)                                                             |
+| What                                 | Where                                                                                                                                        |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Script (dump, encrypt, test restore) | `ops/backup/backup.sh` (this public repo)                                                                                                    |
+| Report to the admin panel            | `ops/backup/report.sh`: Ops health shows the last run, and the morning email says when it failed or the last good one is older than two days |
+| Daily workflow                       | private repo `isttiiak/bustandeen-backups`, `.github/workflows/backup.yml` (a reviewed copy is `ops/backup/backup-workflow.yml` here)        |
+| Backups                              | private repo, `backups/ihsan-<UTC time>.archive.gz.gpg` + `.sha256`; newest 30 in the tree, older ones in git history                        |
+| Self-test without secrets            | `.github/workflows/backup-selftest.yml` (runs when `ops/backup/` changes)                                                                    |
 
 Why a private repo: this repo is public, so its Action logs and artifacts are public,
 and GitHub turns off a public repo's schedules after 60 days without a commit. A
 private repo's schedule keeps running, and every backup is a commit anyway.
-GitHub emails you when a scheduled run fails.
+GitHub emails you when a scheduled run fails, but that email is easy to miss, so the admin panel
+watches it too.
 
 The file is `gzip` inside `gpg` (AES-256, symmetric). Without the passphrase it is
 useless, so **the passphrase lives in your password manager, not only in GitHub.**
@@ -35,7 +37,7 @@ If it is lost, every backup is lost with it.
    password manager as "Bustandeen backup passphrase".
 3. **Private repo** (`gh` in PowerShell, one line each):
    ```
-   gh repo create isttiiak/bustandeen-backups --private --description "Encrypted weekly database backups"
+   gh repo create isttiiak/bustandeen-backups --private --description "Encrypted database backups"
    ```
    Then add the workflow: copy `ops/backup/backup-workflow.yml` to
    `.github/workflows/backup.yml` in that repo and push.
@@ -43,16 +45,24 @@ If it is lost, every backup is lost with it.
    ```
    gh secret set MONGODB_URI -R isttiiak/bustandeen-backups
    gh secret set BACKUP_PASSPHRASE -R isttiiak/bustandeen-backups
+   gh secret set BACKUP_REPORT_KEY -R isttiiak/bustandeen-backups
    ```
+   `BACKUP_REPORT_KEY` is a long random text of its own (`openssl rand -hex 32`). Put the same value in Vercel >
+   Settings > Environment Variables (Production), then redeploy. It can only report a result, nothing else.
 5. **First run:** `gh workflow run backup.yml -R isttiiak/bustandeen-backups`, then
    `gh run watch -R isttiiak/bustandeen-backups`. The log must end with
-   `restored N documents, 0 failed` and `Done: backups/ihsan-....archive.gz.gpg`.
+   `restored N documents, 0 failed` and `Done: backups/ihsan-....archive.gz.gpg`, and Ops health in the
+   admin panel must show "Database backup" as ok.
+
+**The repo grows.** Encrypted files do not compress against each other, so the history keeps the full size of
+every day. Ops health shows the size, and says so when it passes 1 GB (GitHub's advice). Then make a new
+private repo in the same way, and keep the old one, archived, for as long as you want its backups.
 
 ---
 
 ## Restore (tested)
 
-Every weekly run already decrypts its own file and restores it into a throwaway
+Every run already decrypts its own file and restores it into a throwaway
 MongoDB (`<db>_restorecheck`), checks that no document failed and every
 collection came back, then drops it. CI's self-test does the same on seeded data.
 To restore by hand:

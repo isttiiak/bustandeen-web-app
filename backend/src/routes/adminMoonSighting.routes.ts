@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { requireAdminAuth, requireDomain } from '../middleware/auth.js';
+import { requireAdminAuth, requireAdminPublishAuth, requireDomain } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 import {
   createMoonSightingSchema,
@@ -16,9 +16,15 @@ const router = Router();
 router.use(requireAdminAuth, requireDomain('general'));
 
 router.get('/', moonSightingController.listAdminHandler);
-router.post('/', validate(createMoonSightingSchema), moonSightingController.createHandler);
+router.post(
+  '/',
+  requireAdminPublishAuth,
+  validate(createMoonSightingSchema),
+  moonSightingController.createHandler
+);
 router.patch(
   '/:id/deactivate',
+  requireAdminPublishAuth,
   validate(moonSightingIdSchema),
   moonSightingController.deactivateHandler
 );

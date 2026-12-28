@@ -59,6 +59,7 @@ const ACTION_LABELS: Record<string, string> = {
   'donation.reopen': 'Reopened a decided donation',
   'zikrRequest.reopen': 'Reopened a decided zikr request',
   'account.signIn': 'Entered their password (sign-in)',
+  'account.spareCreated': 'Made the spare Servant (command line)',
   'account.relinked': 'Connected to a new Firebase login',
   'account.emailChoices': 'Changed which emails they get',
   'account.passwordChanged': 'Changed their own admin password',

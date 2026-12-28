@@ -4,7 +4,6 @@ import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import app from '../src/app.js';
 import CronRun from '../src/models/CronRun.js';
-import { EMAIL_CHECK_MAX_AGE_MS } from '../src/services/health.service.js';
 
 // LT-2: a daily SMTP login check per sender, and a status-page endpoint.
 let mongo;
@@ -111,10 +110,21 @@ describe('Email health (LT-2)', () => {
     await runCheck();
     await CronRun.updateOne(
       { _id: 'email-check' },
-      { ranAt: new Date(Date.now() - EMAIL_CHECK_MAX_AGE_MS - 60_000) }
+      { ranAt: new Date(Date.now() - 36 * 3_600_000 - 60_000) }
     );
     const health = await request(app).get('/api/health/email');
     expect(health.status).toBe(503);
     expect(health.body.state).toBe('stale');
+  });
+
+  test('the job that reports the others is watched the same way (NL2)', async () => {
+    const alerts = () => request(app).get('/api/health/alerts');
+    expect((await alerts()).body).toEqual({ ok: false, state: 'never-run', checkedAt: null });
+    await CronRun.create({ _id: 'admin-morning', ok: true, detail: 'x', ranAt: new Date() });
+    expect((await alerts()).status).toBe(200);
+    await CronRun.updateOne({ _id: 'admin-morning' }, { ranAt: new Date(Date.now() - 37 * 3.6e6) });
+    const late = await alerts();
+    expect(late.status).toBe(503);
+    expect(late.body.state).toBe('stale');
   });
 });

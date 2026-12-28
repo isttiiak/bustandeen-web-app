@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import {
   requireAdminAuth,
+  requireAdminPublishAuth,
   requireAdminRecentAuth,
   requireServant,
   requireDomain,
@@ -76,6 +77,7 @@ router.post(
 router.post(
   '/donor-email-send',
   requireServant,
+  requireAdminPublishAuth,
   validate(donorEmailSendSchema),
   adminSadaqahController.donorEmailSendHandler
 );
@@ -118,6 +120,7 @@ router.get(
 router.post(
   '/quarterly/:quarter/publish',
   requireServant,
+  requireAdminPublishAuth,
   validate(publishQuarterlySchema),
   adminSadaqahController.publishQuarterlyHandler
 );

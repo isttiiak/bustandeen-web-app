@@ -61,6 +61,7 @@ export const listHandler = async (
         role: a.role,
         ansarDomain: a.ansarDomain,
         active: a.active,
+        spare: !!a.spare,
         createdBy: a.createdBy,
         createdAt: a.createdAt,
         lastActiveAt: a.lastLoginAt,

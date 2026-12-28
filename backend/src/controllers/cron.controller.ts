@@ -1,4 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
+import { recordBackup } from '../services/backupReport.service.js';
 import * as cronService from '../services/cron.service.js';
 import { runAdminMorning } from '../services/adminMorning.service.js';
 import { runMoonReminder } from '../services/moonReminder.service.js';
@@ -104,6 +105,20 @@ export const quranTextsHandler = async (
     res.status(result.ok ? 200 : 502).json({ ok: result.ok, detail: result.detail });
   } catch (err) {
     await cronService.recordCronRun('quran-texts', { ok: false, detail: 'It stopped halfway' });
+    next(err);
+  }
+};
+
+/** POST /api/cron/backup-report: how the daily backup went (ops/backup/report.sh). */
+export const backupReportHandler = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const { detail } = await recordBackup(req.body);
+    res.json({ ok: true, detail });
+  } catch (err) {
     next(err);
   }
 };

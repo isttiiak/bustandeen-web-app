@@ -2,7 +2,7 @@ import AdminAccount from '../models/AdminAccount.js';
 import CronRun from '../models/CronRun.js';
 import { bangladeshDay } from '../utils/bangladeshDay.js';
 import { countOf, oncePer, type Outcome } from './adminMailOnce.js';
-import { mailAdmin } from './adminNotify.service.js';
+import { mailAdmin, opsAlertAdmins } from './adminNotify.service.js';
 import { getQueue, type AdminQueue } from './adminStats.service.js';
 import type { CronResult } from './cron.service.js';
 import { sendMoonReminder } from './moonReminder.service.js';
@@ -65,13 +65,8 @@ const sendOpsAlerts = async (now: Date, day: string): Promise<Outcome[]> => {
   const last = await CronRun.findById('admin-morning').lean();
   const problems = await findOpsProblems(now, last?.ranAt ?? new Date(now.getTime() - DAY_MS));
   if (!problems.length) return [];
-  const servants = await AdminAccount.find({
-    active: true,
-    role: 'servant',
-    'emailChoices.opsAlerts': { $ne: false },
-  });
   return Promise.all(
-    servants.map((servant) =>
+    (await opsAlertAdmins()).map((servant) =>
       oncePer(servant, 'opsAlertDay', day, () =>
         mailAdmin({
           to: servant.email,

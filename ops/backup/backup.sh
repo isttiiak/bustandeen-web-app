@@ -94,3 +94,7 @@ echo "    $(wc -l < "$WORK/restored.counts") collections restored"
 
 echo "4/4 Done: $OUT ($(du -h "$OUT" | cut -f1))"
 sha256sum "$OUT" | tee "$OUT.sha256"
+# For the report to the admin panel (ops/backup/report.sh).
+if [ -n "${GITHUB_OUTPUT:-}" ]; then
+  { echo "bytes=$(wc -c < "$OUT" | tr -d ' ')"; echo "documents=$restored"; } >> "$GITHUB_OUTPUT"
+fi

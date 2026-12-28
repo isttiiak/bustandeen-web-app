@@ -36,7 +36,7 @@ Browser ──► Vercel edge (bustandeen.com → 308 → www.bustandeen.com)
 
 Local dev runs the same Express app via `backend/src/index.ts` (listens on 5000, then connects to
 Mongo), and Vite on 5173. Seven Vercel crons call `/api/cron/rebuild` (monthly), `/api/cron/email-check`,
-`/api/cron/admin-morning`, `/api/cron/moon-evening`, `/api/cron/moon-night`, `/api/cron/update-emails` and `/api/cron/quran-texts` (daily, the most the Hobby plan allows) with the `CRON_SECRET` bearer. Update emails run in a second function, `api/send.ts` (300 s), because they
+`/api/cron/admin-morning`, `/api/cron/moon-evening`, `/api/cron/moon-night`, `/api/cron/update-emails` and `/api/cron/quran-texts` (daily, the most the Hobby plan allows) with the `CRON_SECRET` bearer. The private backups repo posts its daily result to `/api/cron/backup-report` with its own `BACKUP_REPORT_KEY`. Every job is in `JOBS` (`services/cron.service.ts`) with the time after which it is late: Ops health and the morning email then say so, and `/api/health/alerts` lets an outside monitor watch the morning email itself. Update emails run in a second function, `api/send.ts` (300 s), because they
 go on after the answer. The sync of the Quran texts runs there too, because some are large.
 
 ### Inside the Express app (`backend/src/app.ts`)
@@ -49,7 +49,7 @@ Order matters:
    this project under this account: `utils/corsOrigins.ts`)
 4. `/api/csp-report`, `/api/client-errors`, `/api/email` and `/api/app/config` (the native app's update check: a
    constant from `config/appConfig.ts`, no DB, no limiter), mounted before the general limiter
-5. `generalLimiter`, then the JSON/urlencoded body parsers (1 MB) and `/api/health` (no DB; `/deep` and `/email` do check)
+5. `generalLimiter`, then the JSON/urlencoded body parsers (1 MB) and `/api/health` (no DB; `/deep`, `/email` and `/alerts` do check)
 6. Per-domain routers, some with their own limiter (`authLimiter`, `zikrLimiter`, `aiLimiter`)
 7. Error handler `middleware/errorHandler.ts` (`globalErrorHandler`)
 
@@ -92,7 +92,7 @@ suite (or a local database with `MONGO_AUTO_INDEX=1`): indexes reach Atlas only 
 | Sadaqah     | `Donation`, `DonationStats`, `SadaqahExpense`                                                                                                                                                                  | `Donation.transactionId` unique while pending/verified; `{status,createdAt}`                                                                                 |
 | Calendar    | `MoonSighting`                                                                                                                                                                                                 | one active sighting per country and Hijri month                                                                                                              |
 | Admin / ops | `AdminAccount`, `AdminAuditLog`, `AdminSetting`, `Announcement`, `FeedbackMessage`, `MailboxMessage`, `MailboxSyncState`, `UpdateEmailCampaign`, `EmailFailureLog`, `CronRun`, `SyncedText`, `SyncedTextSurah` | `EmailFailureLog` TTL 90 days                                                                                                                                |
-| Plumbing    | `ClientOp`, `RateLimitCounter`, `RateLimitHit`, `ClientErrorDaily`, `CspViolationDaily`                                                                                                                        | TTLs: `ClientOp` 30 days, `RateLimitHit` 30 days, `ClientErrorDaily` / `CspViolationDaily` 30 days, `RateLimitCounter` on `resetAt`                          |
+| Plumbing    | `ClientOp`, `RateLimitCounter`, `RateLimitHit`, `ClientErrorDaily`, `ServerErrorDaily`, `CspViolationDaily`                                                                                                    | TTLs: `ClientOp` 30 days, `RateLimitHit` 30 days, `ClientErrorDaily` / `ServerErrorDaily` / `CspViolationDaily` 30 days, `RateLimitCounter` on `resetAt`     |
 
 Every daily log is one document per user per day (the "day" is the client's tracking day, see §3).
 Profile-style collections are one document per user.
@@ -211,7 +211,7 @@ npm run dev            # backend :5000 + frontend :5173 (the CORS allowlist expe
   deploy uses the separate Atlas project `bustandeen-staging` (its own cluster, its own `readWrite` user, no real data).
   Set these for the **Preview scope only**: `MONGODB_URI` (staging), a different `FIELD_ENCRYPTION_KEY`,
   `DEV_AUTH_BYPASS=0`, and `PRODUCTION_MONGO_HOST` (the production host only, no credentials). Keep the mailbox/SMTP,
-  `CRON_SECRET`, `VERCEL_DEPLOY_HOOK_URL` and bootstrap-password variables Production-only.
+  `CRON_SECRET`, `BACKUP_REPORT_KEY`, `VERCEL_DEPLOY_HOOK_URL` and bootstrap-password variables Production-only.
   `config/database.ts` `assertNotProductionOnPreview` makes a preview refuse to start if its database host is the
   production host, or if `PRODUCTION_MONGO_HOST` is missing. A new staging cluster has no indexes: run
   `npm run sync-indexes --prefix backend` (dry run), then `-- --apply --production`, with its URI in `MONGODB_URI`.

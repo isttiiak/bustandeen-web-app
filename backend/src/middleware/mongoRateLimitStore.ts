@@ -50,6 +50,15 @@ function isDuplicateKey(err: unknown): boolean {
   return typeof err === 'object' && err !== null && (err as { code?: number }).code === 11000;
 }
 
+/** Counts events of one kind across every instance: each call adds one and
+ *  answers how many there were in the window that began with the first. */
+export const sharedCounter = (name: string, windowMs: number): (() => Promise<number>) => {
+  const store = new MongoRateLimitStore(name);
+  // The stores read only windowMs from the options.
+  store.init({ windowMs } as Options);
+  return async () => (await store.increment('all')).totalHits;
+};
+
 export class MongoRateLimitStore implements Store {
   /** Counters are shared across instances (not local to this process). */
   localKeys = false;

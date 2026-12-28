@@ -31,7 +31,9 @@ const MOUNTS = {
 };
 
 // who: 'servant' only, or the Ansar of that area as well as the Servant.
-const RECENT = true;
+// The password must have been entered in the last 5 minutes, or 30 (NL8).
+const RECENT = 5;
+const PUBLISH = 30;
 const WRITES = [
   ['PUT /accounts/mfa-policy', 'servant', RECENT],
   ['POST /accounts/invites', 'servant', RECENT],
@@ -41,8 +43,8 @@ const WRITES = [
   ['PATCH /accounts/:id/domain', 'servant', RECENT],
   ['POST /accounts/:id/password-reset', 'servant', RECENT],
   ['POST /accounts/:id/mfa-reset', 'servant', RECENT],
-  ['POST /announcements', 'general'],
-  ['PATCH /announcements/:id', 'general'],
+  ['POST /announcements', 'general', PUBLISH],
+  ['PATCH /announcements/:id', 'general', PUBLISH],
   ['PATCH /announcements/:id/deactivate', 'general'],
   ['POST /feedback/:id/reply', 'general'],
   ['PATCH /feedback/:id/note', 'general'],
@@ -54,8 +56,8 @@ const WRITES = [
   ['PATCH /feedback/mailbox/:id/archive', 'servant'],
   ['PATCH /feedback/mailbox/:id/mark-replied-external', 'servant'],
   ['DELETE /feedback/mailbox/:id', 'servant', RECENT],
-  ['POST /moon-sighting', 'general'],
-  ['PATCH /moon-sighting/:id/deactivate', 'general'],
+  ['POST /moon-sighting', 'general', PUBLISH],
+  ['PATCH /moon-sighting/:id/deactivate', 'general', PUBLISH],
   ['PUT /references/checks', 'general'],
   ['DELETE /references/checks/:refId', 'general'],
   ['PATCH /sadaqah/:id/verify', 'sadaqah'],
@@ -64,20 +66,20 @@ const WRITES = [
   ['DELETE /sadaqah/:id', 'servant', RECENT],
   // Reads only; a POST keeps the donor's address out of the URL.
   ['POST /sadaqah/donor-email-draft', 'servant'],
-  ['POST /sadaqah/donor-email-send', 'servant'],
+  ['POST /sadaqah/donor-email-send', 'servant', PUBLISH],
   ['POST /sadaqah/expenses', 'sadaqah'],
   // Files with personal data (N12).
   ['POST /sadaqah/export', 'servant', RECENT],
   ['POST /sadaqah/expenses/export', 'servant', RECENT],
   ['POST /audit-log/export', 'servant', RECENT],
   ['DELETE /sadaqah/expenses/:id', 'servant', RECENT],
-  ['POST /sadaqah/quarterly/:quarter/publish', 'servant'],
+  ['POST /sadaqah/quarterly/:quarter/publish', 'servant', PUBLISH],
   ['PATCH /sadaqah/quarterly/:quarter/unpublish', 'servant'],
   ['DELETE /sadaqah/quarterly/:quarter', 'servant', RECENT],
-  ['POST /users/welcome-backfill', 'servant'],
-  ['POST /users/:uid/welcome-send', 'servant'],
-  ['POST /users/:uid/reengagement-send', 'servant'],
-  ['POST /users/:uid/custom-email', 'servant'],
+  ['POST /users/welcome-backfill', 'servant', PUBLISH],
+  ['POST /users/:uid/welcome-send', 'servant', PUBLISH],
+  ['POST /users/:uid/reengagement-send', 'servant', PUBLISH],
+  ['POST /users/:uid/custom-email', 'servant', PUBLISH],
   ['POST /users/:uid/disable', 'servant', RECENT],
   ['POST /users/:uid/enable', 'servant'],
   ['DELETE /users/:uid', 'servant', RECENT],
@@ -87,7 +89,7 @@ const WRITES = [
   ['PATCH /zikr-requests/library/:id', 'servant'],
   ['DELETE /zikr-requests/library/:id', 'servant', RECENT],
   ['PATCH /zikr-requests/library/:id/category', 'servant'],
-  ['POST /compose-email/send', 'servant'],
+  ['POST /compose-email/send', 'servant', PUBLISH],
   // The text alone, or an email to the admin's own address.
   ['POST /email-preview', 'general'],
   ['POST /email-preview/test', 'general'],
@@ -121,19 +123,20 @@ const OWN_SESSION = [
 const PUBLIC = ['POST /auth/forgot-password', 'POST /auth/invite/open', 'POST /auth/invite/accept'];
 
 const part = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
-// Signed in an hour ago: a valid session, but not a recent password.
-const authTime = Math.floor(Date.now() / 1000) - 3600;
-const token = (uid) =>
-  `${part({ alg: 'none', typ: 'JWT' })}.${part({ uid, auth_time: authTime })}.`;
+const token = (uid, minutesAgo) => {
+  const auth_time = Math.floor(Date.now() / 1000) - minutesAgo * 60;
+  return `${part({ alg: 'none', typ: 'JWT' })}.${part({ uid, auth_time })}.`;
+};
 
-const send = (write, admin) => {
+// Signed in an hour ago: a valid session, but not a recent password.
+const send = (write, admin, minutesAgo = 60) => {
   const [method, path] = write.split(' ');
   const url = path
     .replace(':quarter', '2020-Q1')
     .replace(/:uid|:refId/, 'nobody')
     .replace(':id', '5f0000000000000000000001');
   const req = request(app)[method.toLowerCase()](`/api/admin${url}`);
-  return (admin ? req.set('X-Admin-Token', token(admin)) : req).send({});
+  return (admin ? req.set('X-Admin-Token', token(admin, minutesAgo)) : req).send({});
 };
 
 let mongo;
@@ -180,7 +183,7 @@ test('every admin write has a row here', async () => {
   expect(found.sort()).toEqual([...WRITES.map(([w]) => w), ...OWN_SESSION, ...PUBLIC].sort());
 });
 
-test.each(WRITES)('%s: %s', async (write, who, recent = false) => {
+test.each(WRITES)('%s: %s', async (write, who, recent = 0) => {
   expect((await send(write)).status).toBe(401);
   for (const admin of ['general', 'sadaqah', 'servant']) {
     const res = await send(write, admin);
@@ -194,5 +197,10 @@ test.each(WRITES)('%s: %s', async (write, who, recent = false) => {
     expect([admin, got]).toEqual([admin, refusal]);
     if (refusal) expect(res.status).toBe(refusal === 'refused' ? 403 : 401);
     else expect(res.status).not.toBe(401);
+  }
+  if (recent) {
+    const error = async (minutes) => (await send(write, 'servant', minutes)).body.error;
+    expect(await error(recent + 1)).toBe('admin_reauth_required');
+    expect(await error(recent - 1)).not.toBe('admin_reauth_required');
   }
 });

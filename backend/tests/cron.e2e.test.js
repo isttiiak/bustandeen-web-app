@@ -1,10 +1,13 @@
 import { jest } from '@jest/globals';
+import { execFile } from 'node:child_process';
 import fs from 'node:fs';
+import { promisify } from 'node:util';
 import request from 'supertest';
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import app from '../src/app.js';
 import CronRun from '../src/models/CronRun.js';
+import { JOBS, getCronRuns } from '../src/services/cron.service.js';
 
 // LT-1: the monthly rebuild runs from a Vercel Cron, not a GitHub schedule.
 let mongo;
@@ -86,6 +89,88 @@ describe('Vercel Cron jobs', () => {
     expect(fetchSpy).not.toHaveBeenCalled();
     const run = await CronRun.findById('rebuild').lean();
     expect(run).toMatchObject({ ok: false, lastOkAt: null });
+  });
+
+  test('every job in vercel.json is watched, and every watched job is scheduled (NL2)', () => {
+    const vercel = JSON.parse(fs.readFileSync(new URL('../../vercel.json', import.meta.url)));
+    const scheduled = vercel.crons.map((c) => c.path.replace('/api/cron/', ''));
+    // The backup runs in the private repo.
+    const watched = Object.keys(JOBS).filter((job) => JOBS[job].lateAfterHours !== null);
+    expect([...scheduled, 'database-backup'].sort()).toEqual(watched.sort());
+    const daily = vercel.crons.filter((c) => / \* \* \*$/.test(c.schedule));
+    for (const { path } of daily)
+      expect(JOBS[path.replace('/api/cron/', '')].lateAfterHours).toBe(26);
+  });
+
+  describe('the backup reports how it went (NL6)', () => {
+    const KEY = 'test-backup-key-0123456789';
+    const backup = async () => (await getCronRuns()).find((r) => r.job === 'database-backup');
+    let server;
+    const script = (env) =>
+      promisify(execFile)(
+        'bash',
+        [new URL('../../ops/backup/report.sh', import.meta.url).pathname],
+        {
+          env: {
+            PATH: process.env.PATH,
+            REPORT_KEY: KEY,
+            REPORT_URL: `http://127.0.0.1:${server.address().port}/api/cron/backup-report`,
+            ...env,
+          },
+        }
+      );
+    beforeAll(async () => {
+      server = app.listen(0, '127.0.0.1');
+      await new Promise((resolve) => server.once('listening', resolve));
+    });
+    afterAll(() => new Promise((resolve) => server.close(resolve)));
+    beforeEach(() => {
+      process.env.BACKUP_REPORT_KEY = KEY;
+    });
+
+    test('before the first one, the panel says that there is none', async () => {
+      expect(await backup()).toMatchObject({
+        ok: false,
+        ranAt: null,
+        late: 'There is no good database backup yet.',
+      });
+    });
+
+    test('the script of the workflow tells a success and a failure', async () => {
+      await script({
+        OUTCOME: 'success',
+        BYTES: '3145728',
+        DOCUMENTS: '4200',
+        REPO_BYTES: '2147483648',
+      });
+      const good = await backup();
+      expect(good).toMatchObject({ ok: true, late: null });
+      expect(good.detail).toMatch(/^4200 documents restored, file 3\.0 MB, .* over 1 GB/);
+      await script({ OUTCOME: 'failure', BYTES: '', DOCUMENTS: '' });
+      const bad = await backup();
+      expect(bad).toMatchObject({ ok: false, late: null });
+      expect(bad.lastOkAt).toEqual(good.lastOkAt);
+      // Without its key the workflow goes on, with a warning.
+      const { stdout } = await script({ REPORT_KEY: '', OUTCOME: 'success' });
+      expect(stdout).toContain('BACKUP_REPORT_KEY is not set');
+      await expect(script({ REPORT_KEY: 'wrong', OUTCOME: 'success' })).rejects.toThrow(/HTTP 401/);
+      await expect(
+        script({ REPORT_URL: 'http://127.0.0.1:1/', OUTCOME: 'success' })
+      ).rejects.toThrow(/HTTP 000/);
+      expect((await backup()).ok).toBe(false);
+    });
+
+    test('its key opens nothing else, and nothing else opens it', async () => {
+      const report = (auth, body = { ok: true }) =>
+        request(app).post('/api/cron/backup-report').set('Authorization', auth).send(body);
+      expect((await report(`Bearer ${SECRET}`)).status).toBe(401);
+      expect((await call(`Bearer ${KEY}`)).status).toBe(401);
+      expect((await report(`Bearer ${KEY}`, { ok: 'yes' })).status).toBe(400);
+      expect((await report(`Bearer ${KEY}`, { ok: true, detail: 'x' })).status).toBe(400);
+      delete process.env.BACKUP_REPORT_KEY;
+      expect((await report(`Bearer ${KEY}`)).status).toBe(503);
+      expect((await backup()).ranAt).toBeNull();
+    });
   });
 
   test('vercel.json schedules the job monthly, and GitHub has no schedule left', () => {
