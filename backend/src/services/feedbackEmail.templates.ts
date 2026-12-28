@@ -60,6 +60,21 @@ export const RECEIVED_SUBJECT = (kind: Kind, id: string, lang: FeedbackLang): st
 export const REPLY_SUBJECT = (kind: Kind, id: string, lang: FeedbackLang): string =>
   `Re: ${RECEIVED_SUBJECT(kind, id, lang)}`;
 
+/** The most of one message that is repeated in an answer to several. */
+const QUOTE_MAX = 500;
+
+/** Below an answer to several messages: which ones it answers. */
+export const answeredMessagesText = (messages: string[], lang: FeedbackLang): string => {
+  const title =
+    lang === 'bn' ? 'এই ইমেইলে আপনার যে বার্তাগুলোর উত্তর আছে:' : 'Your messages this email answers:';
+  const quotes = messages.map((m, i) => {
+    const text = m.trim().replace(/\n{2,}/g, '\n');
+    const nth = (i + 1).toLocaleString(lang === 'bn' ? 'bn-BD' : 'en');
+    return `${nth}. ${text.length > QUOTE_MAX ? `${text.slice(0, QUOTE_MAX).trimEnd()}…` : text}`;
+  });
+  return [title, ...quotes].join('\n\n');
+};
+
 /** Confirmation to the sender, in the language they used the app in.
  *  Establishes the thread every later reply hangs on. */
 export const feedbackReceivedText = (kind: Kind, lang: FeedbackLang): string => {

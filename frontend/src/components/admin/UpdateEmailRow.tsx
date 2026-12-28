@@ -10,6 +10,7 @@ import {
 import { useAdminStore } from '../../store/useAdminStore.js';
 import { BTN_SMALL } from './adminParts.js';
 import { QueryState } from './QueryState.js';
+import { Copyable } from './CopyButton.js';
 
 const AUDIENCE_LABEL: Record<UpdateAudience, string> = {
   brother: 'Brothers',
@@ -175,8 +176,9 @@ export default function UpdateEmailRow({ c }: { c: UpdateEmailCampaignSummary })
               <ul className="max-h-56 overflow-y-auto divide-y divide-white/5">
                 {detail.data.recipients.map((r) => (
                   <li key={r.uid} className="flex items-center justify-between gap-2 py-1 text-xs">
-                    <span className="text-white/70 truncate">
-                      {r.name || '(no name)'} <span className="text-white/70">{r.email}</span>
+                    <span className="text-white/70 min-w-0">
+                      {r.name || '(no name)'}{' '}
+                      {r.email && <Copyable text={r.email} what="email address" />}
                     </span>
                     <span
                       className={

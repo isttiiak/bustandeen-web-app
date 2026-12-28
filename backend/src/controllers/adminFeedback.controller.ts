@@ -33,16 +33,45 @@ export const listHandler = async (
   }
 };
 
+/** The other open messages of the person who sent this one. */
+export const sameSenderHandler = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const messages = await feedbackService.openFromSameSender(paramString(req.params.id));
+    res.json({ ok: true, messages });
+  } catch (err) {
+    handleServiceError(err, res, next);
+  }
+};
+
 export const replyHandler = async (
   req: Request,
   res: Response,
   next: NextFunction
 ): Promise<void> => {
   try {
-    const { body } = req.body as { body: string };
+    const { body, also } = req.body as { body: string; also: string[] };
     const id = paramString(req.params.id);
-    const message = await feedbackService.replyToFeedback(id, body, req.admin!.email);
-    await audit(req, 'feedback.reply', 'FeedbackMessage', id);
+    const ids = [...new Set([id, ...also])];
+    const message = await feedbackService.replyToFeedback(
+      id,
+      body,
+      req.admin!.email,
+      'ansar',
+      ids.slice(1)
+    );
+    // One line for each message, so each one still shows who answered it.
+    for (const one of ids)
+      await audit(
+        req,
+        'feedback.reply',
+        'FeedbackMessage',
+        one,
+        ids.length > 1 ? { answeredTogether: ids.length } : undefined
+      );
     res.json({ ok: true, message });
   } catch (err) {
     handleServiceError(err, res, next);

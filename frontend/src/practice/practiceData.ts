@@ -146,6 +146,14 @@ export const practiceData = () => ({
       category: ['Bug'],
       message: 'Assalamu alaikum. The counter went back to zero after I closed the app.',
     }),
+    // The same person again: both can be answered in one email.
+    message(5, {
+      hours: 50,
+      name: 'Practice Writer',
+      email: 'writer1@practice.example',
+      category: ['Idea'],
+      message: 'One more thing: could the counter have a larger button?',
+    }),
     message(2, {
       hours: 30,
       name: 'Someone With A Question',

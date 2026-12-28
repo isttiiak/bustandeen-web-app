@@ -1,6 +1,7 @@
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import AnimatedBackground from '../components/AnimatedBackground.js';
+import { Copyable } from '../components/admin/CopyButton.js';
 import { ArrowLeftIcon, UserCircleIcon } from '@heroicons/react/24/outline';
 import Seo from '../components/Seo.js';
 import { UserTimeline } from '../components/admin/UserTimeline.js';
@@ -58,7 +59,7 @@ export default function AdminUserDetail() {
                 [user.firstName, user.lastName].filter(Boolean).join(' ') ||
                 user.email
               }
-              subtitle={<span className="break-all">{user.email}</span>}
+              subtitle={user.email && <Copyable text={user.email} what="email address" />}
             >
               {(user.admin || user.disabled) && (
                 <div className="flex gap-2 mt-2">
@@ -129,7 +130,11 @@ export default function AdminUserDetail() {
               />
               <Field
                 label={t('adminUserDetail.uid', 'UID')}
-                value={<span className="font-mono text-xs break-all">{user.uid}</span>}
+                value={
+                  <span className="font-mono text-xs">
+                    <Copyable text={user.uid} what="user ID" />
+                  </span>
+                }
               />
             </div>
 

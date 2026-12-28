@@ -189,3 +189,24 @@ test('a filter shows its new value at once, also on a slow device', async ({ pag
   await expect(page).toHaveURL(/\/admin\/users$/);
   await expect(page.getByLabel('Country')).toHaveValue('');
 });
+
+test('an email address and a user ID are copied with one click', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await mockAdmin(page, { api: adminRead });
+  await openPanel(page);
+  await page.goto('/admin/users');
+  const copied = () => page.evaluate(() => navigator.clipboard.readText());
+
+  const row = page.getByRole('row', { name: /person1@/ });
+  await row.getByRole('button', { name: 'Copy the email address' }).click();
+  await expect(page.getByText('Copied the email address.')).toBeVisible();
+  expect(await copied()).toMatch(/^person1@\S+$/);
+  // The row itself is a link to the person; its button is not.
+  expect(new URL(page.url()).pathname).toBe('/admin/users');
+
+  await row.getByRole('link', { name: /person1@/ }).click();
+  await expect(page).toHaveURL(/\/admin\/users\/[^/]+$/);
+  await page.getByRole('button', { name: 'Copy the user ID' }).click();
+  await expect(page.getByText('Copied the user ID.')).toBeVisible();
+  expect(await copied()).toMatch(/^[\w-]+$/);
+});

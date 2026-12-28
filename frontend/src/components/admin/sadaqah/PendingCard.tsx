@@ -19,7 +19,7 @@ import {
 import type { Donation } from '../../../types/api.js';
 import type { StatementMatch } from '../../../utils/statement.js';
 import { waitingTime } from '../../../utils/adminWaiting.js';
-import { CopyButton } from '../CopyButton.js';
+import { CopyButton, Copyable } from '../CopyButton.js';
 import { donorLabel, pendingCardId } from './adminSadaqahUtils.js';
 
 const MATCH: Record<StatementMatch['kind'], { text: string; pill: string }> = {
@@ -102,7 +102,7 @@ export function PendingCard({
             )}
           </p>
           <p className="text-white/70 text-xs mt-0.5">
-            <span className="break-all">{donation.email}</span>
+            <Copyable text={donation.email} what="email address" />
           </p>
           <p className="text-white/70 text-xs flex items-center">
             {donation.phone}

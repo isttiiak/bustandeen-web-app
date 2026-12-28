@@ -47,6 +47,7 @@ import invitePage from './AdminInvite.tsx?raw';
 import emailChoices from '../components/admin/EmailChoices.tsx?raw';
 import emailPreview from '../components/admin/EmailPreview.tsx?raw';
 import feedbackCard from '../components/admin/FeedbackCard.tsx?raw';
+import feedbackReplyForm from '../components/admin/FeedbackReplyForm.tsx?raw';
 import oneEntryNote from '../components/admin/OneEntryNote.tsx?raw';
 import replyTemplates from '../components/admin/ReplyTemplates.tsx?raw';
 import libraryItemRow from '../components/admin/LibraryItemRow.tsx?raw';
@@ -123,6 +124,7 @@ const FILES: Record<string, string> = {
   AdminInvite: invitePage,
   EmailPreview: emailPreview,
   FeedbackCard: feedbackCard,
+  FeedbackReplyForm: feedbackReplyForm,
   OneEntryNote: oneEntryNote,
   ReplyTemplates: replyTemplates,
   ZikrEntryFields: zikrEntryFields,

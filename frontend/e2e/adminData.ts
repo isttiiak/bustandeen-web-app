@@ -211,6 +211,7 @@ const READS: [RegExp, object][] = [
     /\/email-preview$/,
     { from: 'ansar@example.test', to: 'servant@example.test', html: '<p>The email itself</p>' },
   ],
+  [/\/same-sender$/, { messages: [] }],
   [/\/feedback$/, { messages: [1, 2, 3].map(message), total: 3, page: 1, limit: 50 }],
   [/\/mfa-policy$/, { mfaRequired: false, updatedBy: null, updatedAt: null }],
   [

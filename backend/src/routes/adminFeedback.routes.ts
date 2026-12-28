@@ -16,6 +16,7 @@ const router = Router();
 router.use(requireAdminAuth, requireDomain('general'));
 
 router.get('/', adminFeedbackController.listHandler);
+router.get('/:id/same-sender', adminFeedbackController.sameSenderHandler);
 router.post('/:id/reply', validate(replyFeedbackSchema), adminFeedbackController.replyHandler);
 router.patch('/:id/note', validate(feedbackNoteSchema), adminFeedbackController.noteHandler);
 router.patch('/:id/archive', adminFeedbackController.archiveHandler);

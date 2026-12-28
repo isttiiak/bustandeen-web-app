@@ -16,6 +16,8 @@ export interface AdminFeedbackMessage {
   category: string[];
   kind: FeedbackKind;
   userId: string | null;
+  /** The language they used the site in. Not on messages from before v5.243.0. */
+  lang?: 'en' | 'bn';
   status: FeedbackStatus;
   /** For the team only, never sent. */
   adminNote?: string | null;
@@ -75,14 +77,28 @@ export function useAdminFeedback(
   });
 }
 
+/** The other open messages of the person who sent this one. */
+export function useSameSender(id: string) {
+  return useQuery({
+    queryKey: [...KEY, 'same-sender', id],
+    queryFn: async () => {
+      const res = await api.get<{ messages: AdminFeedbackMessage[] }>(
+        `/api/admin/feedback/${id}/same-sender`
+      );
+      return res.data.messages;
+    },
+    staleTime: 10_000,
+  });
+}
+
 export function useReplyFeedback() {
   const queryClient = useQueryClient();
   return useMutation({
     meta: { success: 'Reply sent.' },
-    mutationFn: async ({ id, body }: { id: string; body: string }) => {
+    mutationFn: async ({ id, body, also }: { id: string; body: string; also: string[] }) => {
       const res = await api.post<{ message: AdminFeedbackMessage }>(
         `/api/admin/feedback/${id}/reply`,
-        { body }
+        { body, also }
       );
       return res.data.message;
     },

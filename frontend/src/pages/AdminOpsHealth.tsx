@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import AnimatedBackground from '../components/AnimatedBackground.js';
+import { Copyable } from '../components/admin/CopyButton.js';
 import { CARD } from '../components/bustanStyles.js';
 import {
   CheckIcon,
@@ -485,7 +486,8 @@ export default function AdminOpsHealth() {
                       className="border-b border-brand-border/60 pb-2 last:border-0 last:pb-0"
                     >
                       <p className="text-white/70 text-xs">
-                        <span className="font-bold">{f.sender}</span> to {f.to} · {f.subject}
+                        <span className="font-bold">{f.sender}</span> to{' '}
+                        <Copyable text={f.to} what="email address" /> · {f.subject}
                       </p>
                       <p className="text-red-400 text-xs font-mono mt-0.5">{f.error}</p>
                       <p className="text-white/70 text-[10px] mt-0.5">

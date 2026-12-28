@@ -1,6 +1,7 @@
 import { Link, useLocation, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import AnimatedBackground from '../components/AnimatedBackground.js';
+import { CopyButton } from '../components/admin/CopyButton.js';
 import { CheckIcon, UsersIcon } from '@heroicons/react/24/outline';
 import Seo from '../components/Seo.js';
 import {
@@ -225,6 +226,7 @@ export default function AdminUsers() {
                     >
                       {u.email || t('adminUsers.noEmail', '(no email)')}
                     </Link>
+                    {u.email && <CopyButton text={u.email} what="email address" />}
                     {u.admin && (
                       <span
                         title={`${u.admin.role}${u.admin.active ? '' : ', inactive'}`}

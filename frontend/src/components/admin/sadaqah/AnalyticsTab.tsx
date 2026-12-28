@@ -5,6 +5,7 @@ import { useDonorAnalytics } from '../../../hooks/useAdminSadaqah.js';
 import { DonorEmailAction } from './DonorEmailAction.js';
 import { QuarterlyPublisher } from './QuarterlyPublisher.js';
 import { AdminTable } from '../AdminTable.js';
+import { Copyable } from '../CopyButton.js';
 import { QueryState } from '../QueryState.js';
 
 export function AnalyticsTab({ isServant }: { isServant: boolean }) {
@@ -86,7 +87,9 @@ export function AnalyticsTab({ isServant }: { isServant: boolean }) {
             >
               {donorAnalytics.topDonors.map((d) => (
                 <tr key={d.email} className="border-b border-brand-border/60 last:border-0">
-                  <td className="px-3 py-2 text-white/80 truncate max-w-[200px]">{d.email}</td>
+                  <td className="px-3 py-2 text-white/80 max-w-[240px]">
+                    <Copyable text={d.email} what="email address" />
+                  </td>
                   <td data-label="Donations" className="px-3 py-2 text-white text-right font-bold">
                     {d.donationCount}
                   </td>

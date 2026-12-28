@@ -25,6 +25,7 @@ import {
   PILL_MUTED,
 } from './admin/adminParts.js';
 import { QueryState } from './admin/QueryState.js';
+import { Copyable } from './admin/CopyButton.js';
 
 const FILTERS = { status: ['open', 'replied', 'archived', 'all'] } as const;
 
@@ -64,10 +65,10 @@ function MailboxCard({ message }: { message: AdminMailboxMessage }) {
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-white font-bold text-sm">
-            {message.fromName || message.fromEmail}{' '}
-            {message.fromName && (
-              <span className="text-white/70 font-normal">· {message.fromEmail}</span>
-            )}
+            {message.fromName && `${message.fromName} · `}
+            <span className={message.fromName ? 'text-white/70 font-normal' : ''}>
+              <Copyable text={message.fromEmail} what="email address" />
+            </span>
           </p>
           <p className="text-white/70 text-xs mt-0.5 break-words">
             {message.subject || t('adminFeedback.noSubject', '(no subject)')}

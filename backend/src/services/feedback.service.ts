@@ -6,6 +6,7 @@ import FeedbackMessage, {
 } from '../models/FeedbackMessage.js';
 import { sendMail, EmailSender } from './email.service.js';
 import {
+  answeredMessagesText,
   feedbackNotifyAdminEmail,
   feedbackReceivedText,
   RECEIVED_SUBJECT,
@@ -195,11 +196,30 @@ export const listFeedback = async (
   return { messages, total, page, limit };
 };
 
+/** The same address, whatever its capitals. */
+const SAME_ADDRESS = { locale: 'en', strength: 2 } as const;
+const MOST_TOGETHER = 20;
+
+/** The other open messages from the address this one came from, oldest first. By
+ *  address, not by account: the address is where the answer goes. */
+export const openFromSameSender = async (id: string): Promise<IFeedbackMessage[]> => {
+  const doc = await FeedbackMessage.findById(id);
+  if (!doc) throw httpError(404, 'Feedback message not found');
+  if (!doc.email) return [];
+  return FeedbackMessage.find({ email: doc.email, status: 'open', _id: { $ne: doc._id } })
+    .collation(SAME_ADDRESS)
+    .sort({ createdAt: 1, _id: 1 })
+    .limit(MOST_TOGETHER);
+};
+
+/** One email, in the conversation of `id`. `also`: other open messages of the same
+ *  person that it answers too; they are listed below the text. */
 export const replyToFeedback = async (
   id: string,
   body: string,
   repliedBy: string,
-  sender: EmailSender = 'ansar'
+  sender: EmailSender = 'ansar',
+  also: string[] = []
 ): Promise<IFeedbackMessage> => {
   const doc = await FeedbackMessage.findById(id);
   if (!doc) throw httpError(404, 'Feedback message not found');
@@ -210,11 +230,30 @@ export const replyToFeedback = async (
       'No address to reply to: the sender deleted their account, or sent a language request without an email.'
     );
 
+  const others = also.length
+    ? await FeedbackMessage.find({ _id: { $in: also }, email: doc.email, status: 'open' })
+        .collation(SAME_ADDRESS)
+        .sort({ createdAt: 1, _id: 1 })
+    : [];
+  // Nothing is sent when a colleague was faster, or the message is someone else's.
+  if (others.length !== also.length)
+    throw httpError(
+      409,
+      'One of the chosen messages was already answered or is gone. Nothing was sent. Load the page again and choose once more.'
+    );
+  const answered = [doc, ...others].sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
+  const text = others.length
+    ? `${body}\n\n${answeredMessagesText(
+        answered.map((m) => m.message),
+        doc.lang
+      )}`
+    : body;
+
   const messageId = await sendMail({
     to: doc.email,
     subject: REPLY_SUBJECT(doc.kind, doc._id.toString(), doc.lang),
-    text: body,
-    html: toSimpleHtml(body),
+    text,
+    html: toSimpleHtml(text),
     from: sender,
     inReplyTo: doc.emailMessageId ?? undefined,
     references: doc.emailMessageId ?? undefined,
@@ -224,12 +263,16 @@ export const replyToFeedback = async (
   }
 
   const sentAt = new Date();
-  doc.status = 'replied';
-  doc.repliedAt = sentAt;
-  doc.repliedBy = repliedBy;
-  doc.replies.push({ body, sentAt, sentBy: repliedBy });
-  await doc.save();
-  return doc;
+  await FeedbackMessage.updateMany(
+    // Not one whose sender deleted their account while the email went out.
+    { _id: { $in: answered.map((m) => m._id) }, email: { $ne: '' } },
+    {
+      $set: { status: 'replied', repliedAt: sentAt, repliedBy },
+      $push: { replies: { body, sentAt, sentBy: repliedBy } },
+    },
+    { runValidators: true }
+  );
+  return (await FeedbackMessage.findById(doc._id)) ?? doc;
 };
 
 /**

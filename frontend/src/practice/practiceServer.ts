@@ -232,14 +232,18 @@ export function createPracticeServer(area: PracticeArea) {
     const message = find(db.messages, id);
     if (!message) return NOT_HERE;
     const answered = { status: 'replied' as const, repliedBy: ME, repliedAt: now() };
-    if (method === 'post' && step === 'reply')
-      Object.assign(message, answered, {
-        replies: [
-          ...(message.replies ?? []),
-          { body: String(body.body), sentAt: now(), sentBy: ME },
-        ],
-      });
-    else if (method === 'patch' && step === 'note') message.adminNote = String(body.note);
+    const others = db.messages.filter(
+      (m) => m !== message && m.status === 'open' && m.email === message.email
+    );
+    if (method === 'get' && step === 'same-sender')
+      return [200, { messages: [...others].sort(byAge) }];
+    if (method === 'post' && step === 'reply') {
+      const also = Array.isArray(body.also) ? body.also : [];
+      for (const m of [message, ...others.filter((o) => also.includes(o._id))])
+        Object.assign(m, answered, {
+          replies: [...(m.replies ?? []), { body: String(body.body), sentAt: now(), sentBy: ME }],
+        });
+    } else if (method === 'patch' && step === 'note') message.adminNote = String(body.note);
     else if (method === 'patch' && step === 'archive') message.status = 'archived';
     else if (method === 'patch' && step === 'mark-replied-external')
       Object.assign(message, answered);
