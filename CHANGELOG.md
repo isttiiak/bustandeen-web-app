@@ -2,12 +2,24 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.248.3 - Small fixes around Settings - 2026-12-29
+
+### Fixed
+
+- **Discreet mode on the Rayhanah pages themselves.** The page names, the settings title and every sentence there that named Rayhanah now use the neutral name (Wellness, সুস্থতা) or none. Only the wording changes; the rules, days and numbers are the same. The explanation of discreet mode says so.
+- **Settings > Home, "Quick sections": names are shown in full.** A long name takes a second line, and on a very narrow phone (320px) the buttons go under the name.
+- **A guest no longer sees "Fresh start", "Reset progress" or the link to delete data** in the Salat and Quran settings: there is nothing saved to reset. Zikr settings already did this.
+
 ## v5.248.2 - Taking back a Done or Kaza mark - 2026-12-29
 
 ### Fixed
 
 - **Un-marking an owed prayer makes it owed again.** Done or Kaza on an owed prayer lowers the kaza count; taking the mark back left the count one too low. The prayer now goes back to "not logged, counted as owed", as before the mark (`isOwedUnmarked` in `salatDebt.service.ts`). Nothing is added for a day before the count began, an excused day, a day that has not ended, a prayer that was never owed, or one already paid back by hand.
 - The same un-mark sent twice changes the count once.
+
+### Data
+
+- Migration `004-kaza-count-repair` (v5.248.1) also covers marks that were taken back before this version: those prayers are owed again. Not yet run on live when this was written.
 
 ## v5.248.1 - Kaza count after a reset - 2026-12-29
 

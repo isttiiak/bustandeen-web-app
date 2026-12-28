@@ -18,7 +18,14 @@ afterAll(async () => {
   await mongoose.disconnect();
   await mongo.stop();
 });
-const COLLECTIONS = ['salatdebts', 'salatdebtevents', 'kazaunits', 'salatlogs', 'users'];
+const COLLECTIONS = [
+  'salatdebts',
+  'salatdebtevents',
+  'kazaunits',
+  'salatlogs',
+  'users',
+  'cyclelogs',
+];
 beforeEach(() => Promise.all(COLLECTIONS.map((c) => db.collection(c).deleteMany({}))));
 
 const userId = 'u';
@@ -209,4 +216,83 @@ test('never reset: a mark from before the first day is taken off', async () => {
   });
   expect(await run()).toMatchObject({ people: 1, prayersTakenOff: 1 });
   expect((await debt()).owed.fajr).toBe(0);
+});
+
+describe('a Done or Kaza mark that was taken back (before v5.248.2)', () => {
+  // C was owed; its Kaza on D lowered the count; un-marked an hour later, and not raised again.
+  const marked = at(D);
+  const UNMARKED = {
+    owed: 1,
+    events: [RESET, ev(C, 1, at(C)), ev('2026-12-15', 1, at('2026-12-16')), ev(C, -1, marked)],
+    units: [unit(C, marked), unit('2026-12-15')],
+    logs: { [C]: 'pending', '2026-12-15': 'missed' },
+  };
+  async function unmarked(over = {}, { cursor = D, saved = at(D, '13:00:00') } = {}) {
+    await person({ ...UNMARKED, ...over });
+    await db.collection('salatdebts').updateOne({ userId }, { $set: { lastAccrualDate: cursor } });
+    await db.collection('salatlogs').updateMany({}, { $set: { updatedAt: saved } });
+  }
+  const expectUntouched = async () => {
+    const before = await dump();
+    const counts = await run();
+    expect(counts).toMatchObject({ people: 0, prayersAdded: 0, unmarked: 0 });
+    expect(await dump()).toBe(before);
+    return counts;
+  };
+
+  test('is owed again, reads "not logged, counted as owed", and is put right once', async () => {
+    await unmarked();
+    const before = await dump();
+    const dry = await run(false);
+    expect(await dump()).toBe(before);
+    expect(dry).toMatchObject({ people: 1, prayersAdded: 1, prayersTakenOff: 0, unmarked: 1 });
+    expect(await run()).toEqual(dry);
+    expect((await debt()).owed).toMatchObject({ fajr: 2, dhuhr: 7 });
+    const log = await db.collection('salatlogs').findOne({ date: C });
+    expect(log.prayers.fajr).toEqual({ status: 'missed', auto: true });
+    const u = await db.collection('kazaunits').findOne({ missedDate: C });
+    expect([u.status, u.paidAt]).toEqual(['owed', undefined]);
+    const after = await dump();
+    expect(await run()).toMatchObject({ people: 0, unmarked: 0 });
+    expect(await dump()).toBe(after);
+  });
+
+  test('a mark that stands is left alone', async () => {
+    await unmarked({ logs: { [C]: 'kaza', '2026-12-15': 'missed' } });
+    await expectUntouched();
+  });
+
+  test("the person's own Miss taken back is left alone, and reported", async () => {
+    await unmarked({}, { saved: new Date(marked.getTime() + 20) });
+    expect(await expectUntouched()).toMatchObject({ missTakenBack: 1 });
+  });
+
+  test('a day that had not ended is left to the sweep', async () => {
+    await unmarked({}, { cursor: '2026-12-13' });
+    await expectUntouched();
+  });
+
+  test('a unit of the new version is left alone: un-marking works there', async () => {
+    await unmarked({ units: [{ ...unit(C, marked), paidByMark: true }, unit('2026-12-15')] });
+    await expectUntouched();
+  });
+
+  test('a day from before the count began is left alone', async () => {
+    await unmarked({ since: '2026-12-15', events: UNMARKED.events.slice(1), createdAt: at(D) });
+    await expectUntouched();
+  });
+
+  test('a number typed in afterwards is kept', async () => {
+    await unmarked({ events: [...UNMARKED.events, ev(D, 2, at(D, '18:00:00'))] });
+    expect(await expectUntouched()).toMatchObject({ typedLater: 1 });
+  });
+
+  test.each([
+    ['ended', '2026-12-14'],
+    ['still open', null],
+  ])('a day inside an episode that is %s is left alone', async (_name, endDate) => {
+    await unmarked();
+    await db.collection('cyclelogs').insertOne({ userId, startDate: '2026-12-13', endDate });
+    await expectUntouched();
+  });
 });

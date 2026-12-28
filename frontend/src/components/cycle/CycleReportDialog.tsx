@@ -102,7 +102,9 @@ export default function CycleReportDialog({
         {
           id: 'body',
           label: t('rayhanah.bodyStatsSection', 'Height and weight'),
-          missing: t('cycleReport.missingBody', 'Add them in Rayhanah settings'),
+          missing: discreet
+            ? t('cycleReport.missingBodyWellness', 'Add them in Wellness settings')
+            : t('cycleReport.missingBody', 'Add them in Rayhanah settings'),
         },
         {
           id: 'bmi',

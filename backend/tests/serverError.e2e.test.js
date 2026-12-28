@@ -85,7 +85,10 @@ test('a failed request is counted once per kind, without anything private', asyn
     message: 'Bad value "…" of <email>, id <id>',
   });
   expect(row.where).toMatch(/^serverError\.e2e\.test\.js:\d+$/);
-  expect(JSON.stringify(row)).not.toMatch(/private|2026-12-01|abc|mail\.com|a1a1/);
+  // Without the database's own random id: its hex digits can spell "abc" by chance.
+  const stored = JSON.stringify({ ...row, _id: undefined });
+  expect(stored).toContain('/api/cycle/days/:date');
+  expect(stored).not.toMatch(/private|2026-12-01|abc|mail\.com|a1a1/);
 });
 
 test('an answer over 3 seconds is counted, but not a scheduled job', async () => {

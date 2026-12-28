@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { useDiscreet } from '../../hooks/useDiscreet.js';
 import { m as motion } from 'framer-motion';
 import { HeartIcon } from '@heroicons/react/24/outline';
 import { FlowerIcon, LeafIcon } from '../icons/IslamicIcons.js';
@@ -10,6 +11,7 @@ import { BAR_TRACK, FOOT, NOTE, fmt, fmtFull } from './cycleAnalyticsParts.js';
 /** Expected windows, and the fertile window with the estimated ovulation. */
 export function CyclePredictions({ stats }: { stats: CycleStats }) {
   const { t } = useTranslation();
+  const discreet = useDiscreet();
   return (
     <>
       <section className={`${CARD} p-5`}>
@@ -25,10 +27,12 @@ export function CyclePredictions({ stats }: { stats: CycleStats }) {
         </p>
         {stats.windows.length === 0 ? (
           <p className="text-white/70 text-sm mt-3">
-            {t(
-              'cycleAnalytics.logOneCycle',
-              'Log at least one cycle and Rayhanah starts forecasting.'
-            )}
+            {discreet
+              ? t('cycleAnalytics.logOneCycleWellness', 'Log at least one cycle to see a forecast.')
+              : t(
+                  'cycleAnalytics.logOneCycle',
+                  'Log at least one cycle and Rayhanah starts forecasting.'
+                )}
           </p>
         ) : (
           <div className="mt-3 space-y-2">
