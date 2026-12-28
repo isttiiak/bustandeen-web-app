@@ -9,7 +9,13 @@ All notable changes to Ihsan are documented here. Format is loosely [Keep a Chan
 - **A mark on a prayer from before a reset no longer changes the new kaza count.** The count covers prayers from `since` on (the first day, or the last reset). Changing an older missed prayer to Done or Kaza lowered it, so it could show less than is owed; changing one to Miss raised it. Now neither does, and both directions cancel out. The same holds for "made it up" on such a day, and for days before a person began (`isInCount` in `salatDebt.service.ts`).
 - A prayer already missed on the day of the reset itself is remembered as outside the new count (`KazaUnit.clearedByReset`), also when that day is later excused. A minus tap settles a prayer that is in the count, not one from before the reset.
 - Quick-mark kaza lists only days from `since` on. A new account no longer shows the last 90 days.
-- Plus, minus and typed numbers change the count as before. Counts already stored are not touched.
+- **A prayer paid back by hand and then marked Kaza on its own day is counted once.** Lowering the number by hand settles that many of the oldest missed days (`followByHand`), so their own mark does not lower it again. Raising it again reopens them, so a number typed wrong and put right changes nothing.
+- The kaza insights name only prayers that are in the count, never one from before a reset.
+- Plus, minus and typed numbers change the count by the same amount as before.
+
+### Data
+
+- Migration `004-kaza-count-repair` puts right counts the fault had changed. To be run after this version is live: `npm run migrate --prefix backend` shows what would change.
 
 ## v5.247.0 - A shorter, simpler Settings page - 2026-12-28
 

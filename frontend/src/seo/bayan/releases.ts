@@ -28,6 +28,7 @@ export const RELEASES: Release[] = [
         title: 'A correct kaza count after a reset',
         fixed: [
           'After you reset your kaza count, marking a prayer from before the reset no longer changes the new count.',
+          'If you lower the number by hand and then mark the same prayer as Kaza, it is now counted once, not twice.',
           'Quick-mark kaza now shows only days that are part of your count.',
         ],
       },
@@ -35,6 +36,7 @@ export const RELEASES: Release[] = [
         title: 'রিসেটের পরেও কাযার সঠিক হিসাব',
         fixed: [
           'কাযার হিসাব রিসেট করার পর, রিসেটের আগের কোনো নামায চিহ্নিত করলে নতুন হিসাব আর বদলায় না।',
+          'হাতে সংখ্যা কমানোর পর একই নামায কাযা হিসেবে চিহ্নিত করলে এখন তা একবারই গোনা হয়, দুবার নয়।',
           '"কাযা দ্রুত চিহ্নিত করুন" অংশে এখন শুধু আপনার হিসাবের দিনগুলোই দেখা যায়।',
         ],
       },

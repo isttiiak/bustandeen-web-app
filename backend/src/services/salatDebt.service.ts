@@ -195,6 +195,11 @@ export async function adjustDebt(
     );
     return getDebtReadOnly(userId);
   }
+  // One prayer of a known day, paid back once: by its mark, or by a number lowered by hand
+  // before that. The second of the two changes nothing (it hid another prayer still owed).
+  const ownUnit = delta === -1 && prayerDate ? await payUnit(userId, prayer, prayerDate) : null;
+  if (ownUnit === 'already-paid') return getDebtReadOnly(userId);
+
   const { doc, actualDelta } = await applyOwedDelta(userId, prayer, delta);
   await logEvent(userId, prayer, actualDelta, date);
 
@@ -208,8 +213,8 @@ export async function adjustDebt(
       COUNTED,
       { upsert: true }
     );
-  } else if (actualDelta === -1) {
-    await resolveKazaUnit(userId, prayer, ownDate ? date : missedDate);
+  } else if (!ownDate && ownUnit !== 'paid') {
+    await followByHand(userId, prayer, actualDelta);
   }
 
   return toSummary(doc);
@@ -260,37 +265,65 @@ export async function listOwedKazaUnits(userId: string, limit = 300): Promise<Ow
 }
 
 /**
- * Marks one owed KazaUnit paid. Prefers the exact (prayer, date) match —
- * correct when the caller is undoing that SPECIFIC day's missed mark —
- * falling back to the oldest owed unit for this prayer (FIFO) for the
- * generic "pay back one" tap, which has no specific date to target. Only
- * units in the running count: one from before a reset is not what was paid.
+ * Pays the unit of one exact day. 'already-paid': it was paid before, so the count must not
+ * go down for it again. 'none': the day has no unit (a miss from before units existed).
  */
-async function resolveKazaUnit(userId: string, prayer: PrayerId, date?: string): Promise<void> {
-  const exact =
-    date &&
-    (await KazaUnit.findOneAndUpdate(
-      {
-        userId,
-        prayer: { $eq: prayer },
-        missedDate: { $eq: String(date) },
-        status: 'owed',
-      },
-      { $set: { status: 'paid', paidAt: new Date() } }
-    ));
-  if (exact) return;
-  const debt = await SalatDebt.findOne({ userId }).select('since').lean<ISalatDebt>();
-  await KazaUnit.findOneAndUpdate(
-    {
-      userId,
-      prayer: { $eq: prayer },
-      status: 'owed',
-      missedDate: { $gte: debt?.since ?? '' },
-      clearedByReset: { $ne: true },
-    },
-    { $set: { status: 'paid', paidAt: new Date() } },
-    { sort: { missedDate: 1 } }
+async function payUnit(
+  userId: string,
+  prayer: PrayerId,
+  date: string
+): Promise<'paid' | 'already-paid' | 'none'> {
+  const own = { userId, prayer: { $eq: prayer }, missedDate: { $eq: String(date) } };
+  const paid = await KazaUnit.updateOne(
+    { ...own, status: 'owed' },
+    { $set: { status: 'paid', paidAt: new Date() } }
   );
+  if (paid.modifiedCount === 1) return 'paid';
+  return (await KazaUnit.exists(own)) ? 'already-paid' : 'none';
+}
+
+/**
+ * A count changed by hand (a tap or a typed number) names no day, so the units follow it:
+ * lowered by n, the n oldest are paid (first in, first out), and marking one of those days
+ * Kaza later does not lower the count again. Raised by n, the newest n paid that way are owed
+ * again, so a number typed wrong and put right leaves every day as it was. A unit whose day
+ * was marked prayed stays paid. Only units in the running count: never one from before a reset.
+ */
+async function followByHand(userId: string, prayer: PrayerId, delta: number): Promise<void> {
+  if (delta === 0) return;
+  const debt = await SalatDebt.findOne({ userId }).select('since').lean<ISalatDebt>();
+  const inCount = {
+    userId,
+    prayer: { $eq: prayer },
+    missedDate: { $gte: debt?.since ?? '' },
+    clearedByReset: { $ne: true },
+  };
+  if (delta < 0) {
+    const oldest = await KazaUnit.find({ ...inCount, status: 'owed' })
+      .sort({ missedDate: 1 })
+      .limit(-delta)
+      .select('_id')
+      .lean();
+    await KazaUnit.updateMany(
+      { _id: { $in: oldest.map((u) => u._id) }, status: 'owed' },
+      { $set: { status: 'paid', paidAt: new Date() } }
+    );
+    return;
+  }
+  const paid = await KazaUnit.find({ ...inCount, status: 'paid' })
+    .sort({ missedDate: -1 })
+    .select('missedDate')
+    .lean();
+  if (paid.length === 0) return;
+  const stillMissed = new Set(
+    await SalatLog.distinct('date', {
+      userId,
+      date: { $in: paid.map((u) => u.missedDate) },
+      [`prayers.${prayer}.status`]: 'missed',
+    })
+  );
+  const again = paid.filter((u) => stillMissed.has(u.missedDate)).slice(0, delta);
+  await KazaUnit.updateMany({ _id: { $in: again.map((u) => u._id) } }, OWED_AGAIN);
 }
 
 /** Absolute set — used for the one-time "how many do you estimate you owe" setup. */
@@ -308,6 +341,7 @@ export async function setDebt(
     { upsert: true, returnDocument: 'after' }
   );
   await logEvent(userId, prayer, actualDelta, date);
+  await followByHand(userId, prayer, actualDelta);
   return toSummary(doc);
 }
 
@@ -955,13 +989,21 @@ export async function getKazaInsights(userId: string): Promise<KazaInsights> {
   // Only the fields used, as plain objects, and at most MAX_INSIGHT_UNITS of
   // each kind (the backup import allows 20,000 units): the whole ledger used to
   // be loaded as full documents on every call (audit P1-14).
+  // Owed: only units in the running count, so never one from before a reset.
+  const debt = await SalatDebt.findOne({ userId }).select('since').lean<ISalatDebt>();
+  const owedNow = {
+    userId,
+    status: 'owed' as const,
+    missedDate: { $gte: debt?.since ?? '' },
+    clearedByReset: { $ne: true },
+  };
   const [oldestOwed, paidUnits, owedUnits] = await Promise.all([
-    KazaUnit.findOne({ userId, status: 'owed' }).sort({ missedDate: 1 }).lean(),
+    KazaUnit.findOne(owedNow).sort({ missedDate: 1 }).lean(),
     KazaUnit.find({ userId, status: 'paid', paidAt: { $exists: true } })
       .select('prayer missedDate paidAt')
       .limit(MAX_INSIGHT_UNITS)
       .lean(),
-    KazaUnit.find({ userId, status: 'owed' })
+    KazaUnit.find(owedNow)
       .select('prayer missedDate')
       .sort({ missedDate: 1 })
       .limit(MAX_INSIGHT_UNITS)

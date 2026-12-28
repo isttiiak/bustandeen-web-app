@@ -220,3 +220,94 @@ describe('changes by hand', () => {
     expect((await unit(uid, C)).status).toBe('paid');
   });
 });
+
+describe('paid back by hand, then the same day marked Kaza', () => {
+  /** Two misses in the count, D the older one. */
+  const D = day(3);
+  async function twoMissed() {
+    const uid = await person();
+    await mark(uid, D, 'missed');
+    await mark(uid, C, 'missed');
+    expect(await fajr(uid)).toBe(2);
+    return uid;
+  }
+  const LOWER = [
+    ['a minus', (uid) => debt.adjustDebt(uid, 'fajr', -1, TODAY)],
+    ['a typed number', (uid) => debt.setDebt(uid, 'fajr', 1, TODAY)],
+    ['"made it up" on that day', (uid) => debt.adjustDebt(uid, 'fajr', -1, TODAY, D)],
+  ];
+  test.each(LOWER)('%s, then Kaza: lowered once', async (_name, lower) => {
+    const uid = await twoMissed();
+    await lower(uid);
+    expect(await fajr(uid)).toBe(1);
+    const before = await events(uid);
+    await mark(uid, D, 'kaza');
+    expect(await fajr(uid)).toBe(1); // C is still owed
+    expect(await events(uid)).toBe(before);
+    expect(await debt.listOwedKazaUnits(uid)).toEqual([{ prayer: 'fajr', missedDate: C }]);
+    await mark(uid, C, 'kaza');
+    expect(await fajr(uid)).toBe(0);
+  });
+
+  test('a minus of two settles two days', async () => {
+    const uid = await twoMissed();
+    await debt.adjustDebt(uid, 'fajr', 3, TODAY); // three more from before the app
+    await debt.adjustDebt(uid, 'fajr', -2, TODAY);
+    await mark(uid, D, 'kaza');
+    await mark(uid, C, 'kaza');
+    expect(await fajr(uid)).toBe(3);
+  });
+
+  test('a number typed wrong and put right leaves every day as it was', async () => {
+    const uid = await twoMissed();
+    await debt.setDebt(uid, 'fajr', 0, TODAY);
+    await debt.setDebt(uid, 'fajr', 2, TODAY);
+    await mark(uid, D, 'kaza');
+    expect(await fajr(uid)).toBe(1);
+    await mark(uid, C, 'completed');
+    expect(await fajr(uid)).toBe(0);
+  });
+
+  test('raising the number does not bring back a day that was prayed', async () => {
+    const uid = await twoMissed();
+    await mark(uid, D, 'kaza');
+    await debt.adjustDebt(uid, 'fajr', 1, TODAY);
+    expect((await unit(uid, D)).status).toBe('paid');
+  });
+
+  test('"made it up" twice on one day pays it once', async () => {
+    const uid = await twoMissed();
+    await debt.adjustDebt(uid, 'fajr', -1, TODAY, D);
+    await debt.adjustDebt(uid, 'fajr', -1, TODAY, D);
+    expect(await fajr(uid)).toBe(1);
+  });
+
+  test('marked missed again after that: owed again', async () => {
+    const uid = await twoMissed();
+    await debt.adjustDebt(uid, 'fajr', -1, TODAY);
+    await mark(uid, D, 'completed');
+    await mark(uid, D, 'missed');
+    expect(await fajr(uid)).toBe(2);
+  });
+
+  test('an old miss that has no unit is still lowered by its mark', async () => {
+    const uid = await twoMissed();
+    await KazaUnit.deleteOne({ userId: uid, missedDate: D });
+    await mark(uid, D, 'kaza');
+    expect(await fajr(uid)).toBe(1);
+    expect((await unit(uid, C)).status).toBe('owed');
+  });
+});
+
+test('insights name only prayers that are in the count', async () => {
+  const uid = await person();
+  await mark(uid, A, 'missed');
+  await mark(uid, B, 'missed');
+  await reset(uid, B);
+  expect((await debt.getKazaInsights(uid)).oldestOwed).toBeNull();
+  await mark(uid, C, 'missed');
+  const i = await debt.getKazaInsights(uid);
+  expect(i.oldestOwed).toEqual({ prayer: 'fajr', missedDate: C });
+  expect(i.itemizedOwedCount).toBe(1);
+  expect(i.perPrayer.fajr).toMatchObject({ owedCount: 1, oldestOwedDate: C });
+});
