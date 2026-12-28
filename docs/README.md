@@ -186,6 +186,8 @@ before adding it here.
 
 ## 7. Local development
 
+New here? [CONTRIBUTING.md](../CONTRIBUTING.md) has the short setup, which needs no keys. This section is the full one.
+
 Prerequisites: Node **24** with npm 11 (`.nvmrc`; root `devEngines` refuses other versions), a MongoDB connection
 string and a Firebase project.
 
