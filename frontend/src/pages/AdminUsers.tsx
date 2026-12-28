@@ -32,6 +32,7 @@ const SORTS = [
 const SHOWS = [
   ['all', 'Everyone'],
   ['disabled', 'Disabled accounts'],
+  ['closed', 'Closed, waiting to be deleted'],
   ['staff', 'Staff logins'],
   ['neverWelcomed', 'Never sent a welcome email'],
 ] as const;
@@ -50,7 +51,7 @@ const INACTIVE = [
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const FILTERS = {
   sort: ['newest', 'inactive'],
-  show: ['all', 'disabled', 'staff', 'neverWelcomed'],
+  show: ['all', 'disabled', 'closed', 'staff', 'neverWelcomed'],
   gender: ['', 'brother', 'sister', 'notSet'],
   inactive: ['', '30', '60', '90'],
   country: /^.{1,100}$/,
@@ -255,6 +256,10 @@ export default function AdminUsers() {
                     {u.disabled ? (
                       <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-red-400/15 text-red-400">
                         {t('adminUsers.disabled', 'Disabled')}
+                      </span>
+                    ) : u.deleteAfter ? (
+                      <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-red-400/15 text-red-400">
+                        Closed
                       </span>
                     ) : u.welcomeEmailSentAt ? (
                       <CheckIcon

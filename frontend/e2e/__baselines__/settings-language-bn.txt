@@ -902,7 +902,7 @@
           <p class="text-red-400 font-bold text-sm mb-1">
            "অ্যাকাউন্ট মুছে ফেলুন"
           <p class="text-white/75 text-[11px] mb-3">
-           "আপনার লেখা সবকিছু ও লগইন চিরতরে মুছে যায়। আমাদের পাঠানো বার্তা আপনার নাম ও ইমেইল ছাড়া থেকে যায় (গোপনীয়তা নীতি দেখুন)। সেসব বার্তার ইমেইল আমাদের মেইলবক্সে থাকে শুধু যতদিন দরকার হয়; সেগুলোও মুছে দিতে চাইলে ansar@bustandeen.com ঠিকানায় লিখুন। এটি ফেরানো যাবে না।"
+           "আপনার অ্যাকাউন্ট সঙ্গে সঙ্গে বন্ধ হয়। আপনার লেখা সবকিছু ও লগইন ৩০ দিন পর মুছে যায়, তার আগে সাইন ইন করে অ্যাকাউন্ট ফিরিয়ে আনতে পারবেন। চাইলে এখনই মুছেও ফেলতে পারেন। আমাদের পাঠানো বার্তা আপনার নাম ও ইমেইল ছাড়া থেকে যায় (গোপনীয়তা নীতি দেখুন)। সেসব বার্তার ইমেইল আমাদের মেইলবক্সে থাকে শুধু যতদিন দরকার হয়; সেগুলোও মুছে দিতে চাইলে ansar@bustandeen.com ঠিকানায় লিখুন।"
           <button class="btn-solid inline-flex items-center justify-center gap-1.5 rounded-control px-3 py-1.5 text-xs font-bold text-on-color bg-red-600 hover:bg-red-700 shadow-elev-1 transition-colors disabled:opacity-50">
            "অ্যাকাউন্ট মুছে ফেলুন"
    <footer class="mt-auto border-t border-brand-border bg-brand-deep text-white text-xs print:hidden">

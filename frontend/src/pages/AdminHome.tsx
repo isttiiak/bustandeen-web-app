@@ -19,6 +19,7 @@ import {
   type AdminOverviewStats,
   type AdminQueueKind,
 } from '../hooks/useAdminStats.js';
+import { AccountDeletions } from '../components/admin/AccountDeletions.js';
 import DailyActivityPanel from '../components/admin/DailyActivityPanel.js';
 import { cameBackPercent, weekLabel } from '../utils/adminActivity.js';
 import { auditActionLabel } from '../utils/adminAuditLabels.js';
@@ -244,7 +245,7 @@ function ActivityPanel({ activity }: { activity: Activity }) {
         <p className="text-[11px] text-white/70 mt-3">
           {t(
             'adminHome.activityNote',
-            'Active means the app was opened (or zikr was logged) in that time. Staff and disabled accounts are not counted.'
+            'Active means the app was opened (or zikr was logged) in that time. Staff, disabled and closed accounts are not counted.'
           )}
         </p>
       </div>
@@ -312,6 +313,7 @@ export default function AdminHome() {
           </div>
           <RecentActivity log={numbers.recentAuditLog} />
           <ActivityPanel activity={numbers.activity} />
+          <AccountDeletions numbers={numbers.deletions} />
         </>
       )}
       {isServant && <QueryState query={dailyQuery} what="the daily activity" />}

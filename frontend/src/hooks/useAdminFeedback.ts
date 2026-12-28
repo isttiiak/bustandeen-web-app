@@ -16,6 +16,8 @@ export interface AdminFeedbackMessage {
   category: string[];
   kind: FeedbackKind;
   userId: string | null;
+  /** Set when the sender's account was closed or deleted, and by whom. */
+  accountDeletedBy?: 'user' | 'admin' | null;
   /** The language they used the site in. Not on messages from before v5.243.0. */
   lang?: 'en' | 'bn';
   status: FeedbackStatus;
@@ -30,6 +32,8 @@ export interface AdminFeedbackMessage {
 
 interface FeedbackListResult {
   messages: AdminFeedbackMessage[];
+  /** By message id: how many other open messages the same person sent. */
+  moreOpen?: Record<string, number>;
   total: number;
   page: number;
   limit: number;

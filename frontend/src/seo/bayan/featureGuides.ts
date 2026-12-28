@@ -848,6 +848,146 @@ export const FEATURE_GUIDES: Guide[] = [
     },
   },
   {
+    slug: 'deleting-your-account',
+    parent: 'getting-started',
+    icon: 'start',
+    appPath: '/settings#delete-account',
+    updated: '2026-12-28',
+    text: {
+      en: {
+        title: 'Deleting your account, and coming back',
+        summary:
+          'What happens when you delete your account, and how to bring it back within 30 days.',
+        sections: [
+          {
+            heading: 'What it is for',
+            paragraphs: [
+              'Your account is yours, and you can leave whenever you like. Sometimes people change their mind, or tap something by mistake. That is why the website closes your account first and deletes it only after 30 days.',
+            ],
+          },
+          {
+            heading: 'How to delete it',
+            paragraphs: [
+              'Would you like to keep a copy? Download a full backup in Settings first.',
+            ],
+            steps: [
+              'Sign in, open Settings and go to the very bottom.',
+              'Tap Delete account and choose one of the two ways.',
+              'Verify with your password or with Google that it is you.',
+            ],
+          },
+          {
+            heading: 'The two ways',
+            paragraphs: ['The first one is chosen until you pick the other.'],
+            list: [
+              'Close now, delete after 30 days: nothing is lost yet, and you can come back.',
+              'Delete now, for good: everything is erased right away and cannot be brought back.',
+            ],
+          },
+          {
+            heading: 'During the 30 days',
+            paragraphs: ['Your account is closed on every device. Your records stay as they were.'],
+            list: [
+              'Your friends no longer see you, and your invite link does not work.',
+              'We send you no more update emails.',
+              'Nothing new is recorded.',
+            ],
+          },
+          {
+            heading: 'Coming back',
+            paragraphs: [
+              'Sign in as before and tap "Bring my account back". Your records and your friends are there again. Signing in alone changes nothing: a phone that is still signed in cannot undo your choice.',
+              'The two lines you may have written on the birthday page are kept only on your device, so they are removed at once and do not come back.',
+            ],
+          },
+          {
+            heading: 'After 30 days',
+            paragraphs: [
+              'Everything you logged is deleted, and your login with it. This cannot be undone. You are always welcome to open a new account. What stays, such as donation records, is listed on the page "Delete your account".',
+            ],
+          },
+          {
+            heading: 'In the Android app',
+            paragraphs: [
+              'The app deletes your account right away, without the 30 days. If you want time to think, use the website.',
+            ],
+          },
+          {
+            heading: 'If our team closed your account',
+            paragraphs: [
+              'Signing in then shows the day it will be deleted. If you think it is a mistake, write to ansar@bustandeen.com before that day.',
+            ],
+          },
+        ],
+        cta: 'Open Settings',
+      },
+      bn: {
+        title: 'অ্যাকাউন্ট মুছে ফেলা, আর ফিরে আসা',
+        summary: 'অ্যাকাউন্ট মুছলে কী হয়, আর ৩০ দিনের মধ্যে কীভাবে তা ফিরিয়ে আনবেন।',
+        sections: [
+          {
+            heading: 'এটি কেন',
+            paragraphs: [
+              'অ্যাকাউন্টটি আপনার, যখন ইচ্ছা আপনি চলে যেতে পারেন। কখনো মানুষ মত বদলান, কখনো ভুল করে কিছু চেপে ফেলেন। তাই ওয়েবসাইট আগে আপনার অ্যাকাউন্ট বন্ধ করে, মোছে ৩০ দিন পর।',
+            ],
+          },
+          {
+            heading: 'কীভাবে মুছবেন',
+            paragraphs: ['একটি কপি রাখতে চান? আগে সেটিংস থেকে পুরো ব্যাকআপ নামিয়ে নিন।'],
+            steps: [
+              'সাইন ইন করে সেটিংস খুলুন, একেবারে নিচে যান।',
+              '"অ্যাকাউন্ট মুছে ফেলুন" চাপুন এবং দুটি উপায়ের একটি বেছে নিন।',
+              'পাসওয়ার্ড বা গুগল দিয়ে যাচাই করুন যে এটি আপনিই।',
+            ],
+          },
+          {
+            heading: 'দুটি উপায়',
+            paragraphs: ['আপনি অন্যটি না বাছা পর্যন্ত প্রথমটিই বাছা থাকে।'],
+            list: [
+              'এখন বন্ধ করুন, ৩০ দিন পর মুছে যাবে: এখনই কিছু হারায় না, আপনি ফিরে আসতে পারেন।',
+              'এখনই চিরতরে মুছুন: সবকিছু সঙ্গে সঙ্গে মুছে যায়, আর ফেরানো যায় না।',
+            ],
+          },
+          {
+            heading: 'এই ৩০ দিনে',
+            paragraphs: ['সব ডিভাইসে আপনার অ্যাকাউন্ট বন্ধ থাকে। আপনার রেকর্ড যেমন ছিল তেমনই থাকে।'],
+            list: [
+              'বন্ধুরা আপনাকে আর দেখেন না, আপনার আমন্ত্রণের লিংকও কাজ করে না।',
+              'আমরা আপনাকে আর খবরের ইমেইল পাঠাই না।',
+              'নতুন কিছু রেকর্ড হয় না।',
+            ],
+          },
+          {
+            heading: 'ফিরে আসা',
+            paragraphs: [
+              'আগের মতো সাইন ইন করে "আমার অ্যাকাউন্ট ফিরিয়ে আনুন" চাপুন। আপনার রেকর্ড ও বন্ধুরা আবার আগের মতো থাকবে। শুধু সাইন ইন করলে কিছু বদলায় না: কোনো ফোনে সাইন ইন করা থেকে গেলেও তা আপনার সিদ্ধান্ত বাতিল করতে পারে না।',
+              'জন্মদিনের পাতায় যে দুটি কথা লিখেছিলেন, তা শুধু আপনার ডিভাইসে থাকে। তাই সেগুলো সঙ্গে সঙ্গে মুছে যায়, আর ফিরে আসে না।',
+            ],
+          },
+          {
+            heading: '৩০ দিন পর',
+            paragraphs: [
+              'আপনার লেখা সবকিছু এবং আপনার লগইন মুছে যায়। এটি আর ফেরানো যায় না। চাইলে যেকোনো সময় নতুন অ্যাকাউন্ট খুলতে পারেন। দানের রেকর্ডের মতো যা থেকে যায়, তার তালিকা আছে "আপনার অ্যাকাউন্ট মুছে ফেলুন" পাতায়।',
+            ],
+          },
+          {
+            heading: 'অ্যান্ড্রয়েড অ্যাপে',
+            paragraphs: [
+              'অ্যাপ থেকে মুছলে অ্যাকাউন্ট সঙ্গে সঙ্গেই মুছে যায়, ৩০ দিন সময় থাকে না। ভাবার সময় চাইলে ওয়েবসাইট ব্যবহার করুন।',
+            ],
+          },
+          {
+            heading: 'আমাদের টিম অ্যাকাউন্ট বন্ধ করলে',
+            paragraphs: [
+              'তখন সাইন ইন করলে দেখবেন কোন দিন তা মুছে যাবে। ভুল মনে হলে সেই দিনের আগে ansar@bustandeen.com ঠিকানায় লিখুন।',
+            ],
+          },
+        ],
+        cta: 'সেটিংস খুলুন',
+      },
+    },
+  },
+  {
     slug: 'emails-from-bustandeen',
     parent: 'getting-started',
     icon: 'start',

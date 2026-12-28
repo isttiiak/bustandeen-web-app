@@ -20,6 +20,7 @@ import {
   PILL_EMERALD,
   PILL_GOLD,
   PILL_MUTED,
+  PILL_RED,
 } from './adminParts.js';
 import { FeedbackReplyForm } from './FeedbackReplyForm.js';
 import { Copyable } from './CopyButton.js';
@@ -109,7 +110,14 @@ function Answers({ message }: { message: AdminFeedbackMessage }) {
 const emailRef = (id: string) => id.slice(-6).toUpperCase();
 
 /** One message of the feedback queue. */
-export function FeedbackCard({ message }: { message: AdminFeedbackMessage }) {
+export function FeedbackCard({
+  message,
+  moreOpen = 0,
+}: {
+  message: AdminFeedbackMessage;
+  /** How many other open messages this person sent: one reply can answer them too. */
+  moreOpen?: number;
+}) {
   const { t } = useTranslation();
   const isServant = useAdminStore((s) => s.role) === 'servant';
   const markRepliedExternal = useMarkRepliedExternal();
@@ -137,6 +145,15 @@ export function FeedbackCard({ message }: { message: AdminFeedbackMessage }) {
               </span>
             )}
           </p>
+          {message.accountDeletedBy && (
+            <p className="mt-1">
+              <span className={PILL_RED}>
+                {message.accountDeletedBy === 'user'
+                  ? 'Account deleted by the user'
+                  : 'Account deleted by an admin'}
+              </span>
+            </p>
+          )}
           <p className="text-white/70 text-xs mt-0.5">
             {message.kind === 'contact' ? 'Contact' : 'Feedback'}
             {message.category.length > 0 && `: ${message.category.join(', ')}`}
@@ -177,6 +194,13 @@ export function FeedbackCard({ message }: { message: AdminFeedbackMessage }) {
           {message.status !== 'archived' && message.email && (
             <button onClick={() => setReplying(true)} className={BTN_PRIMARY}>
               {t('adminFeedback.reply', 'Reply')}
+            </button>
+          )}
+          {message.status !== 'archived' && moreOpen > 0 && (
+            <button onClick={() => setReplying(true)} className={BTN_SMALL}>
+              {moreOpen === 1
+                ? '1 more open message from this person'
+                : `${moreOpen} more open messages from this person`}
             </button>
           )}
           {isOpen && message.email && (

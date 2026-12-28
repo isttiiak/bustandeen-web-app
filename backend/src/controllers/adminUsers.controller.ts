@@ -6,7 +6,13 @@ import { adminSearch, queryDate, queryText } from '../utils/adminSearch.js';
 import { audit, isoDate } from '../utils/audit.js';
 import { handleServiceError } from '../utils/httpError.js';
 
-const SHOWS: adminUsersService.UserListShow[] = ['all', 'disabled', 'staff', 'neverWelcomed'];
+const SHOWS: adminUsersService.UserListShow[] = [
+  'all',
+  'disabled',
+  'closed',
+  'staff',
+  'neverWelcomed',
+];
 const GENDERS: adminUsersService.UserListGender[] = ['brother', 'sister', 'notSet'];
 const INACTIVE_DAYS = [30, 60, 90];
 
@@ -212,6 +218,38 @@ export const enableHandler = async (
     const uid = paramString(req.params.uid);
     await adminUsersService.enableUser(uid);
     await audit(req, 'user.enable', 'User', uid);
+    res.json({ ok: true });
+  } catch (err) {
+    handleServiceError(err, res, next);
+  }
+};
+
+/** Closes the account now; the daily job deletes it when the wait is over. */
+export const deleteUserLaterHandler = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const uid = paramString(req.params.uid);
+    const { days, reason } = req.body as { days: number; reason?: string };
+    const deleteAfter = await adminUsersService.deleteUserLater(uid, days);
+    await audit(req, 'user.deleteLater', 'User', uid, { days, ...(reason ? { reason } : {}) });
+    res.json({ ok: true, deleteAfter });
+  } catch (err) {
+    handleServiceError(err, res, next);
+  }
+};
+
+export const keepUserHandler = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const uid = paramString(req.params.uid);
+    await adminUsersService.keepUser(uid);
+    await audit(req, 'user.keep', 'User', uid);
     res.json({ ok: true });
   } catch (err) {
     handleServiceError(err, res, next);

@@ -134,13 +134,16 @@ test('feedback: one reply answers the chosen messages of one person', async ({ p
   await mockAdmin(page, {
     api: (path): Reply | undefined => {
       if (path.endsWith('/same-sender')) return [200, { ok: true, messages: [font, help] }];
-      if (path.endsWith('/admin/feedback')) return [200, { ok: true, messages: [logo], total: 1 }];
+      if (path.endsWith('/admin/feedback'))
+        return [200, { ok: true, messages: [logo], moreOpen: { [logo._id]: 2 }, total: 1 }];
       return adminRead(path);
     },
   });
   await openPanel(page);
   await page.goto('/admin/feedback');
-  await button(page, 'Reply').click();
+  // The card says it before anything is clicked, and that line opens the reply too.
+  await expect(button(page, 'Reply')).toBeVisible();
+  await button(page, '2 more open messages from this person').click();
 
   // The start and the end stand there in the person's language, the cursor between them.
   const box = page.getByLabel('Your reply…');

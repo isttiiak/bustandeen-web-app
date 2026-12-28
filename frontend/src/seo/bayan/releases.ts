@@ -21,6 +21,26 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.246.0',
+    date: '2026-12-28',
+    text: {
+      en: {
+        title: '30 days to change your mind',
+        added: [
+          'If you delete your account on the website, it now closes at once and is deleted after 30 days. Until then you can sign in and bring it back. You can still choose to delete it right away.',
+          'A new guide explains it step by step: Deleting your account, and coming back.',
+        ],
+      },
+      bn: {
+        title: 'মত বদলানোর জন্য ৩০ দিন',
+        added: [
+          'ওয়েবসাইটে অ্যাকাউন্ট মুছলে এখন তা সঙ্গে সঙ্গে বন্ধ হয়, আর মুছে যায় ৩০ দিন পর। তার আগে সাইন ইন করে ফিরিয়ে আনতে পারবেন। চাইলে আগের মতো এখনই মুছেও ফেলতে পারেন।',
+          'নতুন একটি গাইডে ধাপে ধাপে বোঝানো আছে: অ্যাকাউন্ট মুছে ফেলা, আর ফিরে আসা।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.245.0',
     date: '2026-12-28',
     text: {

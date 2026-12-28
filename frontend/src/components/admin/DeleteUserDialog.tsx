@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { BTN_SECONDARY } from '../bustanStyles.js';
 import AdminDialog from './AdminDialog.js';
 import { ADMIN_INPUT_SM } from './adminParts.js';
+import { Choice } from './Choice.js';
 
 const DELETED = [
   'Their profile and sign-in',
@@ -16,30 +17,43 @@ const KEPT = [
   'This deletion in the audit log, with your reason',
 ];
 
-/** Deleting a person for good: their email typed by hand is the yes. */
+/** 0 = now. The other waits are the server's (adminUserDeleteLaterSchema). */
+const WAITS = [
+  ['0', 'Now, for good'],
+  ['7', 'After 7 days'],
+  ['15', 'After 15 days'],
+  ['30', 'After 30 days'],
+] as const;
+
+/** Deleting a person, now or after a wait: their email typed by hand is the yes. */
 export function DeleteUserDialog({
   email,
   uid,
+  closed = false,
   onCancel,
   onDelete,
 }: {
   email: string;
   uid: string;
+  /** Already closed and waiting: what is left is deleting it now. */
+  closed?: boolean;
   onCancel: () => void;
-  onDelete: (reason: string) => void;
+  onDelete: (reason: string, days: number) => void;
 }) {
   const [typed, setTyped] = useState('');
   const [reason, setReason] = useState('');
+  const [wait, setWait] = useState<(typeof WAITS)[number][0]>('0');
+  const days = Number(wait);
   // An account without an email is named by its uid.
   const name = email || uid;
   const matches = typed.trim().toLowerCase() === name.toLowerCase();
 
   return (
-    <AdminDialog title="Delete this account for good?" onClose={onCancel} wide>
+    <AdminDialog title="Delete this account?" onClose={onCancel} wide>
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          if (matches) onDelete(reason.trim());
+          if (matches) onDelete(reason.trim(), days);
         }}
         className="space-y-3 text-sm text-white/80"
       >
@@ -61,7 +75,14 @@ export function DeleteUserDialog({
             </ul>
           </div>
         </div>
-        <p>This cannot be undone.</p>
+        {!closed && (
+          <Choice label="When to delete it" value={wait} options={WAITS} onChange={setWait} />
+        )}
+        <p>
+          {days
+            ? `The account closes now: they cannot use it, friends do not see it and it gets no update emails. It is deleted after ${days} days. Until then you can keep it, they cannot.`
+            : 'This cannot be undone.'}
+        </p>
         <label className="block space-y-1">
           <span>
             Type <strong className="text-white break-all">{name}</strong> to confirm
@@ -102,7 +123,7 @@ export function DeleteUserDialog({
             disabled={!matches}
             className="flex-1 min-h-[44px] px-4 rounded-control text-sm font-bold bg-red-400/15 border border-red-400/50 text-red-400 hover:bg-red-400/25 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            Delete for good
+            {days ? `Close, delete after ${days} days` : 'Delete for good'}
           </button>
         </div>
       </form>

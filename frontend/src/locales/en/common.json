@@ -1314,7 +1314,7 @@
     "verifiedTitle": "Every reference, verified",
     "finalQuote": "Race to do good deeds.",
     "privacyYoursTitle": "Take it, or delete it",
-    "privacyYoursDesc": "Download everything you have logged, or delete it for good, from Settings, whenever you like.",
+    "privacyYoursDesc": "Download everything you have logged, or delete it, from Settings, whenever you like.",
     "ctaAccount": "Create a free account",
     "noAccount": "No account needed to start."
   },
@@ -1667,7 +1667,7 @@
       "title": "Your control",
       "body0": "Export everything as a JSON backup or Excel file from Settings.",
       "body1": "Delete any feature's data separately from the Settings danger zone.",
-      "body2": "Delete your entire account at the bottom of Settings, or in the Android app under More, Account. Everything you logged is removed, and your login with it. Messages you sent us (feedback and zikr requests) are kept as anonymous notes without your name or email. Sadaqah donation records are kept for accountability, with the details you entered on the form, but no longer linked to your account; the network address saved with a donation is removed. Anyone who had added you as their partner no longer points to you. Rate-limit records keep your account ID until they expire after 30 days, and a log of admin actions keeps only that ID. Emails you sent us stay in our mailbox, with your name and address, only as long as we need them to help you or keep a record of your request. Write to us if you want them deleted.",
+      "body2": "Delete your entire account at the bottom of Settings, or in the Android app under More, Account. On the website your account closes at once: friends no longer see you and our update emails stop. Your data is kept for 30 days so that you can sign in and bring your account back, and is then deleted. You can also choose to delete it right away, and the Android app always does. If our team closes an account, it may be deleted at once or after up to 30 days. We keep a count of deleted accounts per month, only as a number. Everything you logged is removed, and your login with it. Messages you sent us (feedback and zikr requests) are kept as anonymous notes without your name or email. Sadaqah donation records are kept for accountability, with the details you entered on the form, but no longer linked to your account; the network address saved with a donation is removed. Anyone who had added you as their partner no longer points to you. Rate-limit records keep your account ID until they expire after 30 days, and a log of admin actions keeps only that ID. Emails you sent us stay in our mailbox, with your name and address, only as long as we need them to help you or keep a record of your request. Write to us if you want them deleted.",
       "body3": "Hide from friends or keep deeds secret, remove your saved height and weight, or use discreet mode, each with a tap.",
       "body4": "Stop update emails: turn them off in Settings, or with the link at the end of each one. Receipts, replies and sign-in emails are still sent."
     },
@@ -3248,10 +3248,18 @@
     "dangerNote": "These actions cannot be undone. Take a full backup first.",
     "dangerZone": "Erase my data",
     "deleteAccount": "Delete account",
-    "deleteAccountDetail": "Permanently removes everything you logged and your login. Messages you sent us stay without your name or email (see Privacy). Emails with those messages stay in our mailbox only as long as we need them; if you want them deleted too, write to ansar@bustandeen.com. This cannot be undone.",
-    "deleteAccountConfirm": "This will erase everything. Are you sure?",
+    "deleteAccountDetail": "Closes your account at once. Everything you logged and your login are deleted after 30 days, and until then you can sign in and bring your account back. You can also delete it right away. Messages you sent us stay without your name or email (see Privacy). Emails with those messages stay in our mailbox only as long as we need them; if you want them deleted too, write to ansar@bustandeen.com.",
+    "deleteAccountConfirm": "How do you want to delete it?",
+    "deleteLaterTitle": "Close now, delete after 30 days",
+    "deleteLaterBody": "Friends no longer see you and our update emails stop. Changed your mind? Sign in within 30 days and bring your account back.",
+    "deleteNowTitle": "Delete now, for good",
+    "deleteNowBody": "Everything is erased right away. This cannot be undone.",
+    "yesCloseAccount": "Close my account",
+    "reauthAndClose": "Verify & close",
+    "reauthCloseWithGoogle": "Verify with Google & close",
     "toast": {
       "reauthRequired": "Your sign-in is too old for this. Please verify again.",
+      "accountClosed": "Your account is closed. To bring it back, sign in before {{date}}.",
       "deleteAccountFailed": "Account deletion failed. Please try again or contact support.",
       "deleteBlockedStaff": "This login is also an admin account. Ask the Servant to deactivate it in the admin panel first.",
       "dangerDone": "{{label}}: done.",
@@ -3259,7 +3267,7 @@
       "locationCleared": "Saved location cleared."
     },
     "yesDeleteAccount": "Yes, delete my account",
-    "reauthPrompt": "For your security, please verify it’s really you before we delete everything.",
+    "reauthPrompt": "For your security, please verify that it is really you first.",
     "reauthPasswordPlaceholder": "Your password",
     "reauthAndDelete": "Verify & delete",
     "reauthWithGoogle": "Re-verify with Google & delete",
@@ -4742,7 +4750,7 @@
     },
     "ending": {
       "title": "Ending your use",
-      "body0": "You can delete your account whenever you like. Your server-side data is then removed.",
+      "body0": "You can delete your account whenever you like. Your server-side data is then removed: on the website after 30 days, or at once if you choose that.",
       "body1": "We may suspend or close an account that seriously or repeatedly breaks these terms."
     },
     "changes": {
@@ -4753,19 +4761,27 @@
     "contactText": "Questions about these terms? Write to",
     "privacyLink": "Read our Privacy Policy"
   },
+  "closedAccount": {
+    "title": "Your account is closed",
+    "body": "It will be deleted on {{date}}, with everything in it. Until then you can bring it back.",
+    "bodyTeam": "It will be deleted on {{date}}, with everything in it. If you think this is a mistake, write to {{email}} before then.",
+    "reopen": "Bring my account back",
+    "signOut": "Sign out",
+    "failed": "Your account could not be brought back. Please try again, or write to {{email}}."
+  },
   "deleteAccountPage": {
     "seoTitle": "Delete your account",
     "seoDescription": "How to delete your Bustandeen account and its data on the website, in the Android app or by email, what is deleted and what stays.",
     "heading": "Delete your Bustandeen account",
-    "subtitle": "You can delete your account and its data at any time. Once it is done, it cannot be undone.",
+    "subtitle": "You can delete your account and its data at any time. On the website you have 30 days to change your mind, or you can delete it right away.",
     "web": {
       "title": "On the website",
-      "body": "Sign in and open Settings. Delete account is at the very bottom. We ask you to confirm, then to verify that it is you with your password or Google.",
+      "body": "Sign in and open Settings. Delete account is at the very bottom. You choose: close it now and have it deleted after 30 days, or delete it right away. Then we verify that it is you with your password or Google.",
       "link": "Open Delete account in Settings"
     },
     "app": {
       "title": "In the Android app",
-      "body": "Open More, then Account, then Delete account. We show what is deleted and ask for your password first."
+      "body": "Open More, then Account, then Delete account. We show what is deleted and ask for your password first. The app deletes your account right away."
     },
     "email": {
       "title": "If you cannot sign in",
@@ -4776,7 +4792,7 @@
       "logs": "Everything you logged, on the website and in the app.",
       "profile": "Your profile, your friends and the settings saved in your account. Anyone who had added you as their partner no longer points to you.",
       "login": "Your login. You will not be able to sign in with it again.",
-      "note": "On the website and in the app, this happens at once. Want a copy first? Download a backup from Settings on the website."
+      "note": "On the website, your account closes at once and all this is deleted after 30 days. Until then, sign in to bring it back. If you choose to delete right away, and always in the app, it happens at once and cannot be undone. Want a copy first? Download a backup from Settings on the website."
     },
     "kept": {
       "title": "What stays",

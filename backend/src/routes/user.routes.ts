@@ -4,6 +4,7 @@ import {
   requireRecentAuth,
   requireAuthAllowUnverified,
   requireNotRevoked,
+  requireAuthAllowClosed,
 } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 import * as userController from '../controllers/user.controller.js';
@@ -59,6 +60,23 @@ router.delete(
   requireNotRevoked,
   requireRecentAuth,
   userController.deleteAccountHandler
+);
+
+// The website's own delete: closes the account now, deletes it after 30 days. A separate
+// address, so that a request that arrives incomplete never deletes at once. The Android app
+// still calls DELETE /me, and says so to the person: that one stays immediate.
+router.post(
+  '/me/close',
+  requireAuth,
+  requireNotRevoked,
+  requireRecentAuth,
+  userController.closeAccountHandler
+);
+router.post(
+  '/me/reopen',
+  requireAuthAllowClosed,
+  requireNotRevoked,
+  userController.reopenAccountHandler
 );
 
 // Backup file v3 (every domain + settings; also feeds the Excel report) and

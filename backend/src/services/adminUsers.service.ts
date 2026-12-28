@@ -1,7 +1,12 @@
 import User, { IUser } from '../models/User.js';
 import { sendWelcomeEmail } from './welcomeEmail.service.js';
 import { welcomeEmail } from './welcomeEmail.templates.js';
-import { deleteAccount } from './user.service.js';
+import {
+  closeAccount,
+  deleteAccount,
+  NOT_CLOSED,
+  reopenAccount,
+} from './accountDeletion.service.js';
 import { WELCOME_BACKFILL_MAX } from '../validation/adminUsers.schemas.js';
 import { sendMail, type SendMailOptions } from './email.service.js';
 import {
@@ -26,13 +31,14 @@ const WELCOME_MANUAL_SINCE = new Date('2026-09-18T00:00:00.000Z');
 const MISSING_WELCOME_FILTER = {
   welcomeEmailSentAt: { $exists: false },
   emailOptOutAt: null,
+  ...NOT_CLOSED,
   // Genuinely old accounts predate `timestamps: true` too and may have no
   // createdAt at all — treat "missing createdAt" the same as "old enough".
   $or: [{ createdAt: { $exists: false } }, { createdAt: { $lt: WELCOME_MANUAL_SINCE } }],
 };
 
 const USER_LIST_FIELDS =
-  'uid email displayName firstName lastName gender country city createdAt lastActiveAt welcomeEmailSentAt disabled';
+  'uid email displayName firstName lastName gender country city createdAt lastActiveAt welcomeEmailSentAt disabled deleteAfter closedBy';
 
 export interface UserListResult {
   users: (Pick<
@@ -49,6 +55,8 @@ export interface UserListResult {
     | 'lastActiveAt'
     | 'welcomeEmailSentAt'
     | 'disabled'
+    | 'deleteAfter'
+    | 'closedBy'
   > & { admin: AdminTag | null })[];
   total: number;
   page: number;
@@ -57,9 +65,9 @@ export interface UserListResult {
 
 export type UserListSort = 'newest' | 'inactive';
 
-/** Narrows the directory: blocked accounts, staff logins, or accounts that
+/** Narrows the directory: blocked accounts, closed ones waiting to be deleted, staff logins, or accounts that
  *  have never been sent the welcome email. */
-export type UserListShow = 'all' | 'disabled' | 'staff' | 'neverWelcomed';
+export type UserListShow = 'all' | 'disabled' | 'closed' | 'staff' | 'neverWelcomed';
 
 /** As on the profile: brother, sister, or neither answered. */
 export type UserListGender = 'brother' | 'sister' | 'notSet';
@@ -90,6 +98,7 @@ const userListQuery = async (filter: UserListFilter): Promise<Record<string, unk
   const and: Record<string, unknown>[] = [];
   if (search) and.push(searchFilter(search));
   if (show === 'disabled') and.push({ disabled: true });
+  if (show === 'closed') and.push({ deleteAfter: { $ne: null } });
   if (show === 'neverWelcomed') and.push({ welcomeEmailSentAt: null });
   if (show === 'staff') and.push({ uid: { $in: [...(await getAdminTagsByUid()).keys()] } });
   if (gender === 'brother') and.push({ gender: 'male' });
@@ -159,7 +168,7 @@ export const countMissingWelcomeEmail = async (): Promise<number> =>
   User.countDocuments({ ...MISSING_WELCOME_FILTER, ...(await excludeAdminUids()) });
 
 const USER_DETAIL_FIELDS =
-  'uid email displayName firstName lastName gender country city createdAt lastActiveAt welcomeEmailSentAt reengagementEmailSentAt reengagementEmailCount emailOptOutAt totalCount salatResetDate disabled disabledAt disabledReason';
+  'uid email displayName firstName lastName gender country city createdAt lastActiveAt welcomeEmailSentAt reengagementEmailSentAt reengagementEmailCount emailOptOutAt totalCount salatResetDate disabled disabledAt disabledReason deleteAfter closedAt closedBy';
 
 export type UserDetail = Pick<
   IUser,
@@ -182,6 +191,9 @@ export type UserDetail = Pick<
   | 'disabled'
   | 'disabledAt'
   | 'disabledReason'
+  | 'deleteAfter'
+  | 'closedAt'
+  | 'closedBy'
 > & { admin: AdminTag | null };
 
 /** Single-user profile summary for the Servant-only detail view — not a full
@@ -225,8 +237,9 @@ export const sendWelcomeEmailEdited = async (
   body: string
 ): Promise<void> => {
   if (!subject?.trim() || !body?.trim()) throw httpError(400, 'Subject and body are required');
-  const user = await User.findOne({ uid }).select('uid email');
+  const user = await User.findOne({ uid }).select('uid email deleteAfter');
   if (!user) throw httpError(404, 'User not found');
+  refuseClosed(user);
   if (!user.email) throw httpError(400, 'User has no email on file');
   await sendOrThrow({
     to: user.email,
@@ -236,6 +249,11 @@ export const sendWelcomeEmailEdited = async (
     from: 'istiak',
   });
   await User.updateOne({ uid }, { $set: { welcomeEmailSentAt: new Date() } });
+};
+
+/** No welcome or "we miss you" to someone whose account waits to be deleted. */
+const refuseClosed = (user: Pick<IUser, 'deleteAfter'>): void => {
+  if (user.deleteAfter) throw httpError(409, 'This account is closed and waits to be deleted.');
 };
 
 /** Fully free-form email to one user — subject and body are entirely
@@ -321,8 +339,9 @@ export const sendReengagementEmail = async (
   body: string
 ): Promise<void> => {
   if (!subject?.trim() || !body?.trim()) throw httpError(400, 'Subject and body are required');
-  const user = await User.findOne({ uid }).select('uid email emailOptOutAt');
+  const user = await User.findOne({ uid }).select('uid email emailOptOutAt deleteAfter');
   if (!user) throw httpError(404, 'User not found');
+  refuseClosed(user);
   if (!user.email) throw httpError(400, 'User has no email on file');
   if (user.emailOptOutAt) throw httpError(409, 'This person has turned these emails off.');
   await sendOrThrow({
@@ -345,9 +364,19 @@ export const deleteUserByAdmin = async (uid: string): Promise<{ joined: Date }> 
   const user = await User.findOne({ uid }).select('uid createdAt');
   if (!user) throw httpError(404, 'User not found');
   await refuseActiveAdmin(uid);
-  await deleteAccount(uid);
+  await deleteAccount(uid, 'admin');
   return { joined: user.createdAt };
 };
+
+/** Servant-only: closes the account now and deletes it after the wait. */
+export const deleteUserLater = async (uid: string, days: number): Promise<Date> => {
+  await refuseActiveAdmin(uid);
+  return closeAccount(uid, 'admin', days);
+};
+
+/** Servant-only: takes back deleteUserLater. A person who closed their own account
+ *  brings it back themselves, by signing in. */
+export const keepUser = (uid: string): Promise<void> => reopenAccount(uid, 'admin');
 
 /**
  * One-time backfill for accounts created before the welcome-email feature

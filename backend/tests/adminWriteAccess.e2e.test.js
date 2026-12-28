@@ -81,6 +81,8 @@ const WRITES = [
   ['POST /users/:uid/reengagement-send', 'servant', PUBLISH],
   ['POST /users/:uid/custom-email', 'servant', PUBLISH],
   ['POST /users/:uid/disable', 'servant', RECENT],
+  ['POST /users/:uid/delete-later', 'servant', RECENT],
+  ['POST /users/:uid/keep', 'servant'],
   ['POST /users/:uid/enable', 'servant'],
   ['DELETE /users/:uid', 'servant', RECENT],
   ['POST /zikr-requests/:id/approve', 'general'],

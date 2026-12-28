@@ -1,6 +1,8 @@
 import { Request, Response, NextFunction } from 'express';
 import * as userService from '../services/user.service.js';
 import { isActiveAdminUid } from '../services/adminAccount.service.js';
+import * as accountDeletion from '../services/accountDeletion.service.js';
+import { handleServiceError } from '../utils/httpError.js';
 import * as userPrefsService from '../services/userPrefs.service.js';
 import { isAdminEmail, devAuthBypassAllowed } from '../middleware/auth.js';
 import { isFirebaseInitialized, getFirebaseProviderData } from '../config/firebaseAdmin.js';
@@ -183,10 +185,46 @@ export const deleteAccountHandler = async (
       res.status(409).json({ ok: false, error: 'staff_account' });
       return;
     }
-    await userService.deleteAccount(req.user.uid);
+    await accountDeletion.deleteAccount(req.user.uid, 'user');
     res.json({ ok: true });
   } catch (err) {
     next(err);
+  }
+};
+
+/** Closes the account now and deletes it after the wait. */
+export const closeAccountHandler = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    if (await isActiveAdminUid(req.user.uid)) {
+      res.status(409).json({ ok: false, error: 'staff_account' });
+      return;
+    }
+    const deleteAfter = await accountDeletion.closeAccount(
+      req.user.uid,
+      'user',
+      accountDeletion.USER_WAIT_DAYS
+    );
+    res.json({ ok: true, deleteAfter });
+  } catch (err) {
+    handleServiceError(err, res, next);
+  }
+};
+
+/** Brings back an account its owner closed. */
+export const reopenAccountHandler = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    await accountDeletion.reopenAccount(req.user.uid, 'user');
+    res.json({ ok: true });
+  } catch (err) {
+    handleServiceError(err, res, next);
   }
 };
 

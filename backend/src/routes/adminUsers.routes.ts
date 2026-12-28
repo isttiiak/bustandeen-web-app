@@ -8,6 +8,7 @@ import {
 import * as adminUsersController from '../controllers/adminUsers.controller.js';
 import { validate } from '../middleware/validate.js';
 import {
+  adminUserDeleteLaterSchema,
   adminUserReasonSchema,
   adminUserEmailSchema,
   adminUserParamSchema,
@@ -58,6 +59,13 @@ router.post(
   adminUsersController.disableHandler
 );
 router.post('/:uid/enable', adminUsersController.enableHandler);
+router.post(
+  '/:uid/delete-later',
+  requireAdminRecentAuth,
+  validate(adminUserDeleteLaterSchema),
+  adminUsersController.deleteUserLaterHandler
+);
+router.post('/:uid/keep', validate(adminUserParamSchema), adminUsersController.keepUserHandler);
 // Single-UID only, explicit confirm required client-side — no bulk-delete
 // variant, per TODO-v3.md's explicit note.
 router.delete(

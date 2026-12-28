@@ -218,6 +218,11 @@ export function createPracticeServer(area: PracticeArea) {
   const feedbackType = (m: AdminFeedbackMessage, type: unknown) =>
     !type || (m.kind === type && (type === 'feedback' || type === 'contact'));
 
+  const othersOpen = (message: AdminFeedbackMessage) =>
+    db.messages.filter(
+      (m) => m !== message && m.status === 'open' && m.email && m.email === message.email
+    );
+
   const feedback = (r: PracticeRequest, [id, step]: string[]): PracticeAnswer => {
     const { method, params = {}, body = {} } = r;
     if (method === 'get' && !id) {
@@ -227,14 +232,13 @@ export function createPracticeServer(area: PracticeArea) {
         .filter((m) => !text || has(text, m.name, m.email, m.message, m.adminNote))
         .sort(byAge);
       if (params.sort !== 'oldest') messages.reverse();
-      return [200, { messages, ...page(messages.length) }];
+      const moreOpen = Object.fromEntries(messages.map((m) => [m._id, othersOpen(m).length]));
+      return [200, { messages, moreOpen, ...page(messages.length) }];
     }
     const message = find(db.messages, id);
     if (!message) return NOT_HERE;
     const answered = { status: 'replied' as const, repliedBy: ME, repliedAt: now() };
-    const others = db.messages.filter(
-      (m) => m !== message && m.status === 'open' && m.email === message.email
-    );
+    const others = othersOpen(message);
     if (method === 'get' && step === 'same-sender')
       return [200, { messages: [...others].sort(byAge) }];
     if (method === 'post' && step === 'reply') {

@@ -4,7 +4,7 @@ import app from '../src/app.js';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import AdhkarDay from '../src/models/AdhkarDay.js';
 import ZikrDaily from '../src/models/ZikrDaily.js';
-import { deleteAccount } from '../src/services/user.service.js';
+import { deleteAccount } from '../src/services/accountDeletion.service.js';
 
 const fakeJwt = (payload) => {
   const header = Buffer.from(JSON.stringify({ alg: 'none', typ: 'JWT' })).toString('base64url');
@@ -96,7 +96,7 @@ describe('Adhkar routine API (T4.3)', () => {
       period: 'morning',
     });
     expect(await AdhkarDay.countDocuments({ userId: 'ad4' })).toBe(1);
-    await deleteAccount('ad4');
+    await deleteAccount('ad4', 'user');
     expect(await AdhkarDay.countDocuments({ userId: 'ad4' })).toBe(0);
   });
 });
