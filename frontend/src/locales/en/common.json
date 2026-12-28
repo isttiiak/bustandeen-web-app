@@ -769,7 +769,7 @@
         "title": "Kept private"
       },
       "realReply": {
-        "text": "No auto-responses. Istiak reads each one personally.",
+        "text": "You get a short note that your message arrived. Real replies are written by a person.",
         "title": "Every message gets a real reply"
       }
     },
@@ -3246,7 +3246,7 @@
     "dangerNote": "These actions cannot be undone. Take a full backup first.",
     "dangerZone": "Erase my data",
     "deleteAccount": "Delete account",
-    "deleteAccountDetail": "Permanently removes everything you logged and your login. Messages you sent us stay without your name or email (see Privacy). This cannot be undone.",
+    "deleteAccountDetail": "Permanently removes everything you logged and your login. Messages you sent us stay without your name or email (see Privacy). Emails with those messages stay in our mailbox only as long as we need them; if you want them deleted too, write to ansar@bustandeen.com. This cannot be undone.",
     "deleteAccountConfirm": "This will erase everything. Are you sure?",
     "toast": {
       "reauthRequired": "Your sign-in is too old for this. Please verify again.",

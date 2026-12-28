@@ -1,4 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
+import { signedInUid } from '../middleware/auth.js';
+import type { FeedbackLang } from '../models/FeedbackMessage.js';
 import * as feedbackService from '../services/feedback.service.js';
 
 export const submitHandler = async (
@@ -7,12 +9,13 @@ export const submitHandler = async (
   next: NextFunction
 ): Promise<void> => {
   try {
-    const { name, email, message, category, kind, botcheck } = req.body as {
+    const { name, email, message, category, kind, lang, botcheck } = req.body as {
       name: string;
       email: string;
       message: string;
       category: string[];
       kind: 'feedback' | 'contact';
+      lang: FeedbackLang;
       botcheck?: string;
     };
     // A filled honeypot means a bot — return success without doing anything,
@@ -21,9 +24,10 @@ export const submitHandler = async (
       res.json({ ok: true });
       return;
     }
-    const userId = req.user?.uid ?? null;
+    // Guests can write too, so the route has no requireAuth and req.user is never set.
+    const userId = await signedInUid(req);
     await feedbackService.submitFeedback(
-      { name, email, message, category, kind },
+      { name, email, message, category, kind, lang },
       req.ip ?? 'unknown',
       userId
     );

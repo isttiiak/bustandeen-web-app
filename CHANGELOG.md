@@ -2,6 +2,20 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.241.0 - Feedback: your language, and forgotten with your account - 2026-12-28
+
+### Fixed
+
+- **Deleting an account now removes the name and email from the feedback that person sent**, as `/privacy` says. The public form never saved whose message it was (`req.user` is not set on a route without `requireAuth`), so the clean-up in `purgeAccountData` found nothing. The form now saves the account with `signedInUid`, and a sign-in that no longer works never refuses a message. Messages without an account (all earlier ones, and those sent while signed out) are found by the account's address. The old test wrote the account id into the database by hand; `feedbackSubmit.e2e` goes through the form.
+- With the account saved, feedback also appears in the person's own backup and in their timeline in the admin panel. Both already asked for it.
+
+### Changed
+
+- **The confirmation of a feedback message is in Bangla for someone who uses the app in Bangla.** `FeedbackMessage.lang` keeps the language, so our answer has the same subject and stays in the same conversation. Messages from before are `en`.
+- **Each message in the admin panel shows the number from its email subject** (`#A1B2C3`), so its emails can be found in Zoho after the sender's name is gone.
+- **Settings, Delete account** says that the emails with someone's messages stay in our mailbox only as long as we need them, and where to write to have them deleted. On purpose only a sentence, no button.
+- The Feedback page no longer says "No auto-responses", because that confirmation is one.
+
 ## v5.239.0 - The admin panel sees what stopped - 2026-12-28
 
 Wave 1 of the admin plan: notice what breaks, and always have a way back in.

@@ -30,8 +30,9 @@ const bodies = {
   zikrApproved: zikrRequestApprovedDraft({ name: 'Ayat al-Kursi' }),
   zikrRejected: zikrRequestRejectedDraft({ name: 'Ayat al-Kursi' }),
   zikrDuplicate: zikrRequestDuplicateRejectedDraft({ name: 'X', existingLibraryItemId: 'abc' }),
-  feedbackReceived: feedbackReceivedText('feedback'),
-  contactReceived: feedbackReceivedText('contact'),
+  feedbackReceived: feedbackReceivedText('feedback', 'en'),
+  contactReceived: feedbackReceivedText('contact', 'en'),
+  feedbackReceivedBn: feedbackReceivedText('feedback', 'bn'),
   welcome: welcomeEmail({ name: 'Amina' }).text,
   reengagement: reengagementDraft({ name: 'Amina', daysInactive: 14 }),
 };
@@ -40,8 +41,10 @@ const subjects = [
   WELCOME_SUBJECT,
   REENGAGEMENT_SUBJECT,
   ZIKR_RECEIVED_SUBJECT(ID),
-  FEEDBACK_RECEIVED_SUBJECT('feedback', ID),
-  FEEDBACK_RECEIVED_SUBJECT('contact', ID),
+  FEEDBACK_RECEIVED_SUBJECT('feedback', ID, 'en'),
+  FEEDBACK_RECEIVED_SUBJECT('feedback', ID, 'bn'),
+  FEEDBACK_RECEIVED_SUBJECT('contact', ID, 'en'),
+  FEEDBACK_RECEIVED_SUBJECT('contact', ID, 'bn'),
 ];
 
 describe('Predefined email copy', () => {

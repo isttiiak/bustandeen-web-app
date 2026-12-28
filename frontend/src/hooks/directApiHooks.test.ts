@@ -88,7 +88,7 @@ describe('useSendFeedback', () => {
     const o = opts(useSendFeedback);
     expect(o.networkMode).toBe('always');
     await o.mutationFn(payload);
-    expect(api.post).toHaveBeenCalledWith('/api/feedback', payload);
+    expect(api.post).toHaveBeenCalledWith('/api/feedback', { ...payload, lang: 'en' });
   });
 
   it('treats ok: false as an error', async () => {

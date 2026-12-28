@@ -46,7 +46,7 @@ export const sendComposedEmail = async (
       repliedBy,
       'istiak'
     );
-    return { to: doc.email, subject: REPLY_SUBJECT(doc.kind, doc._id.toString()) };
+    return { to: doc.email, subject: REPLY_SUBJECT(doc.kind, doc._id.toString(), doc.lang) };
   }
 
   const messageId = await sendMail({

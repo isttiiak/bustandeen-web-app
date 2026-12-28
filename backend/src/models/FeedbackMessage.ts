@@ -7,6 +7,7 @@ import mongoose, { Document, Schema } from 'mongoose';
  * filtering only, the review flow is identical.
  */
 type FeedbackKind = 'feedback' | 'contact';
+export type FeedbackLang = 'en' | 'bn';
 export type FeedbackStatus = 'open' | 'replied' | 'archived';
 
 /** An answer that was sent from the panel, as the person received it. */
@@ -22,7 +23,10 @@ export interface IFeedbackMessage extends Document {
   message: string;
   category: string[];
   kind: FeedbackKind;
+  /** The account it was sent from, or null for a guest. */
   userId: string | null;
+  /** The language of the confirmation email. Answers repeat its subject. */
+  lang: FeedbackLang;
   status: FeedbackStatus;
   /** For the team only, never sent. */
   adminNote?: string | null;
@@ -46,6 +50,7 @@ const feedbackMessageSchema = new Schema<IFeedbackMessage>(
     category: { type: [String], default: [] },
     kind: { type: String, enum: ['feedback', 'contact'], required: true },
     userId: { type: String, default: null },
+    lang: { type: String, enum: ['en', 'bn'], default: 'en' },
     status: { type: String, enum: ['open', 'replied', 'archived'], default: 'open', index: true },
     adminNote: { type: String, default: null, maxlength: 2000 },
     replies: {
