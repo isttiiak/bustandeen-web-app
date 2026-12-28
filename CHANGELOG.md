@@ -2,6 +2,16 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.248.0 - Settings on a wide screen - 2026-12-29
+
+### Changed
+
+- **From 1024px Settings has a side menu** with every page of it, and the open page beside it (`components/settings/SettingsShell.tsx`). Before, the phone's list was stretched into two columns. Phones and tablets keep the list. The rows come from one place for both (`useSettingsRows.ts`).
+
+### Fixed
+
+- The footer of the prerendered landing page said "vdev" instead of the version: the prerender build (`vite.ssr.config.ts`) never got it.
+
 ## v5.247.0 - A shorter, simpler Settings page - 2026-12-28
 
 ### Changed

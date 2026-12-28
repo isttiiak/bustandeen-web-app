@@ -68,18 +68,44 @@
       <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full bg-gradient-to-r from-brand-warm/5 to-purple-800/[0.03] blur-3xl" style="transform: rotate(360deg)">
       <div class="absolute inset-0 opacity-[0.015]" style="background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px); background-size: 50px 50px">
      <div class="relative z-10">
-      <div class="px-4 pt-4 pb-16 sm:p-6 lg:p-8">
-       <div class="max-w-2xl mx-auto space-y-4">
-        <h1 class="font-display text-xl sm:text-2xl font-bold text-white px-1">
-         "যিকির লাইব্রেরি"
-        <section class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4 sm:p-5">
-         <div class="space-y-3">
-          <p class="text-white/70 text-xs leading-relaxed">
-           "এখান থেকে যেকোনোটি আপনার কাউন্টারের তালিকায় যোগ করুন। প্রতিটির সূত্র যাচাই করা, আর আপনার আগের তালিকা যেমন আছে তেমনই থাকবে।"
-          <div class="rounded-control border border-brand-border bg-brand-surface/50 overflow-hidden" id="id5">
-           <button aria-expanded="false" class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left">
-            <span class="flex items-center gap-2 text-white text-sm font-bold">
-             <svg aria-hidden="true" class="w-4 h-4 text-brand-emerald shrink-0" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
+      <div class="px-4 pt-3 pb-16 sm:p-6 lg:px-8 lg:py-10">
+       <div class="mx-auto max-w-2xl lg:max-w-[1080px] lg:grid lg:grid-cols-[272px_minmax(0,1fr)] lg:gap-10 lg:items-start">
+        <aside class="hidden lg:block">
+         <a class="rounded-arch border border-brand-border bg-gradient-to-b from-hero to-brand-deep shadow-hero text-center flex flex-col items-center px-5 pt-9 pb-5 hover:border-brand-gold/40 transition-colors" data-discover="true" href="/profile">
+          <span class="inline-flex items-center justify-center rounded-full bg-brand-emerald/20 text-brand-emerald font-bold w-16 h-16 text-2xl shrink-0">
+           "K"
+          <span class="mt-3 max-w-full truncate font-display text-lg font-bold text-white">
+           "Khadijah"
+          <span class="mt-0.5 text-white/75 text-[13px]">
+           "নাম, ছবি ও ইমেইল"
+         <nav aria-label="সেটিংস" class="mt-6 grid gap-5">
+          <a class="flex items-center gap-3 min-h-[44px] rounded-control border px-3 py-2 text-sm font-semibold leading-snug transition-colors border-transparent hover:bg-brand-surface/60 text-white/80 hover:text-white " data-discover="true" href="/settings">
+           <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="<210:6b5c2022>" stroke-linecap="round" stroke-linejoin="round">
+           "প্রতিদিনের"
+          <div>
+           <p class="px-3 mb-1.5 font-display text-[13px] font-bold text-brand-gold">
+            "অ্যাপ"
+           <div class="grid gap-0.5">
+            <a class="flex items-center gap-3 min-h-[44px] rounded-control border px-3 py-2 text-sm font-semibold leading-snug transition-colors border-transparent hover:bg-brand-surface/60 text-white/80 hover:text-white " data-discover="true" href="/settings/location">
+             <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="<37:85aca009>" stroke-linecap="round" stroke-linejoin="round">
+              <path d="<78:3543606e>" stroke-linecap="round" stroke-linejoin="round">
+             "নামাযের সময়ের অবস্থান"
+            <a class="flex items-center gap-3 min-h-[44px] rounded-control border px-3 py-2 text-sm font-semibold leading-snug transition-colors border-transparent hover:bg-brand-surface/60 text-white/80 hover:text-white " data-discover="true" href="/settings/look">
+             <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="<407:d059f1dc>" stroke-linecap="round" stroke-linejoin="round">
+             "থিম, ফন্ট ও স্বাচ্ছন্দ্য"
+            <a class="flex items-center gap-3 min-h-[44px] rounded-control border px-3 py-2 text-sm font-semibold leading-snug transition-colors border-transparent hover:bg-brand-surface/60 text-white/80 hover:text-white " data-discover="true" href="/settings/home">
+             <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="<234:521fdc1c>" stroke-linecap="round" stroke-linejoin="round">
+             "হোম স্ক্রিন"
+            <a class="flex items-center gap-3 min-h-[44px] rounded-control border px-3 py-2 text-sm font-semibold leading-snug transition-colors border-transparent hover:bg-brand-surface/60 text-white/80 hover:text-white " data-discover="true" href="/settings/dates">
+             <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="<180:c33b6451>" stroke-linecap="round" stroke-linejoin="round">
+             "হিজরি তারিখ ও নতুন দিন"
+            <a aria-current="page" class="flex items-center gap-3 min-h-[44px] rounded-control border px-3 py-2 text-sm font-semibold leading-snug transition-colors border-brand-gold/40 bg-brand-surface text-white shadow-elev-1 " data-discover="true" href="/settings/zikr-library">
+             <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
               <circle cx="8.18" cy="14.26" fill="currentColor" r="1.5" stroke="none">
               <circle cx="5.82" cy="11.01" fill="currentColor" r="1.5" stroke="none">
               <circle cx="5.82" cy="6.99" fill="currentColor" r="1.5" stroke="none">
@@ -90,89 +116,129 @@
               <circle cx="18.18" cy="11.01" fill="currentColor" r="1.5" stroke="none">
               <circle cx="15.82" cy="14.26" fill="currentColor" r="1.5" stroke="none">
               <path d="<27:5bfdcc38>">
-             <span>
-              <bdi>
-               "তাসবীহ ও প্রশংসা"
-              <span class="text-white/60 font-normal">
-               "·"
-               "৬"
-            <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
-          <div class="rounded-control border border-brand-border bg-brand-surface/50 overflow-hidden" id="id6">
-           <button aria-expanded="false" class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left">
-            <span class="flex items-center gap-2 text-white text-sm font-bold">
-             <svg aria-hidden="true" class="w-4 h-4 text-brand-emerald shrink-0" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
-              <path d="<71:0249aea7>">
-              <path d="<31:734cf3fb>">
-             <span>
-              <bdi>
-               "ইস্তিগফার — ক্ষমা প্রার্থনা"
-              <span class="text-white/60 font-normal">
-               "·"
-               "৫"
-            <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
-          <div class="rounded-control border border-brand-border bg-brand-surface/50 overflow-hidden" id="id7">
-           <button aria-expanded="false" class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left">
-            <span class="flex items-center gap-2 text-white text-sm font-bold">
-             <svg aria-hidden="true" class="w-4 h-4 text-brand-emerald shrink-0" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
-              <rect height="11" width="11" x="6.5" y="6.5">
-              <rect height="11" transform="rotate(45 12 12)" width="11" x="6.5" y="6.5">
-             <span>
-              <bdi>
-               "নবী ﷺ-এর প্রতি দরূদ"
-              <span class="text-white/60 font-normal">
-               "·"
-               "২"
-            <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
-          <div class="rounded-control border border-brand-border bg-brand-surface/50 overflow-hidden" id="id8">
-           <button aria-expanded="false" class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left">
-            <span class="flex items-center gap-2 text-white text-sm font-bold">
-             <svg aria-hidden="true" class="w-4 h-4 text-brand-emerald shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path d="<506:b817b43f>" stroke-linecap="round" stroke-linejoin="round">
-             <span>
-              <bdi>
-               "ওজনদার বাক্যসমূহ"
-              <span class="text-white/60 font-normal">
-               "·"
-               "৪"
-            <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
-          <div class="rounded-control border border-brand-border bg-brand-surface/50 overflow-hidden" id="id9">
-           <button aria-expanded="false" class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left">
-            <span class="flex items-center gap-2 text-white text-sm font-bold">
-             <svg aria-hidden="true" class="w-4 h-4 text-brand-emerald shrink-0" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="9.5">
-              <rect height="7.6" width="7.6" x="8.2" y="8.2">
-              <rect height="7.6" transform="rotate(45 12 12)" width="7.6" x="8.2" y="8.2">
-              <circle cx="12" cy="12" r="1.3">
-             <span>
-              <bdi>
-               "তাঁর নামসমূহে আহ্বান"
-              <span class="text-white/60 font-normal">
-               "·"
-               "২"
-            <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
-          <div class="rounded-control border border-brand-border bg-brand-surface/50 overflow-hidden" id="id10">
-           <button aria-expanded="false" class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left">
-            <span class="flex items-center gap-2 text-white text-sm font-bold">
-             <svg aria-hidden="true" class="w-4 h-4 text-brand-emerald shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path d="<210:4c0d6329>" stroke-linecap="round" stroke-linejoin="round">
-             <span>
-              <bdi>
-               "সকাল · সন্ধ্যা · সুরক্ষা"
-              <span class="text-white/60 font-normal">
-               "·"
-               "২"
-            <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
-          <div class="rounded-control border border-brand-border bg-brand-surface/50 p-4">
-           <button aria-expanded="false" class="w-full min-h-[44px] flex items-center justify-between gap-2 text-left text-white text-sm font-bold" type="button">
-            "প্রস্তাব করুন বা নিজেরটি যোগ করুন"
-            <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
+             "যিকির লাইব্রেরি"
+          <div>
+           <p class="px-3 mb-1.5 font-display text-[13px] font-bold text-brand-gold">
+            "আপনার তথ্য"
+           <div class="grid gap-0.5">
+            <a class="flex items-center gap-3 min-h-[44px] rounded-control border px-3 py-2 text-sm font-semibold leading-snug transition-colors border-transparent hover:bg-brand-surface/60 text-white/80 hover:text-white " data-discover="true" href="/settings/backup">
+             <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="<108:fee7c9f9>" stroke-linecap="round" stroke-linejoin="round">
+             "ব্যাকআপ ও পুনরুদ্ধার"
+            <a class="flex items-center gap-3 min-h-[44px] rounded-control border px-3 py-2 text-sm font-semibold leading-snug transition-colors border-transparent hover:bg-brand-surface/60 text-white/80 hover:text-white " data-discover="true" href="/settings/fresh-start">
+             <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="<167:bedeb2e8>" stroke-linecap="round" stroke-linejoin="round">
+             "নতুন শুরু"
+          <div class="border-t border-brand-border pt-3">
+           <a class="flex items-center gap-3 min-h-[44px] rounded-control border px-3 py-2 text-sm font-semibold leading-snug transition-colors border-transparent hover:bg-brand-surface/60  text-red-400" data-discover="true" href="/settings/erase">
+            <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-red-400" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+             <path d="<413:79e5785c>" stroke-linecap="round" stroke-linejoin="round">
+            "তথ্য বা অ্যাকাউন্ট মুছুন"
+        <div class="min-w-0">
+         <div class="space-y-4 lg:space-y-6 pt-1 lg:pt-0">
+          <h1 class="font-display text-xl sm:text-2xl lg:text-3xl font-bold text-white px-1 lg:px-0">
+           "যিকির লাইব্রেরি"
+          <section class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4 sm:p-5">
+           <div class="space-y-3">
+            <p class="text-white/70 text-xs leading-relaxed">
+             "এখান থেকে যেকোনোটি আপনার কাউন্টারের তালিকায় যোগ করুন। প্রতিটির সূত্র যাচাই করা, আর আপনার আগের তালিকা যেমন আছে তেমনই থাকবে।"
+            <div class="rounded-control border border-brand-border bg-brand-surface/50 overflow-hidden" id="id5">
+             <button aria-expanded="false" class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left">
+              <span class="flex items-center gap-2 text-white text-sm font-bold">
+               <svg aria-hidden="true" class="w-4 h-4 text-brand-emerald shrink-0" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
+                <circle cx="8.18" cy="14.26" fill="currentColor" r="1.5" stroke="none">
+                <circle cx="5.82" cy="11.01" fill="currentColor" r="1.5" stroke="none">
+                <circle cx="5.82" cy="6.99" fill="currentColor" r="1.5" stroke="none">
+                <circle cx="8.18" cy="3.74" fill="currentColor" r="1.5" stroke="none">
+                <circle cx="12.00" cy="2.50" fill="currentColor" r="1.5" stroke="none">
+                <circle cx="15.82" cy="3.74" fill="currentColor" r="1.5" stroke="none">
+                <circle cx="18.18" cy="6.99" fill="currentColor" r="1.5" stroke="none">
+                <circle cx="18.18" cy="11.01" fill="currentColor" r="1.5" stroke="none">
+                <circle cx="15.82" cy="14.26" fill="currentColor" r="1.5" stroke="none">
+                <path d="<27:5bfdcc38>">
+               <span>
+                <bdi>
+                 "তাসবীহ ও প্রশংসা"
+                <span class="text-white/60 font-normal">
+                 "·"
+                 "৬"
+              <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+               <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
+            <div class="rounded-control border border-brand-border bg-brand-surface/50 overflow-hidden" id="id6">
+             <button aria-expanded="false" class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left">
+              <span class="flex items-center gap-2 text-white text-sm font-bold">
+               <svg aria-hidden="true" class="w-4 h-4 text-brand-emerald shrink-0" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
+                <path d="<71:0249aea7>">
+                <path d="<31:734cf3fb>">
+               <span>
+                <bdi>
+                 "ইস্তিগফার — ক্ষমা প্রার্থনা"
+                <span class="text-white/60 font-normal">
+                 "·"
+                 "৫"
+              <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+               <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
+            <div class="rounded-control border border-brand-border bg-brand-surface/50 overflow-hidden" id="id7">
+             <button aria-expanded="false" class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left">
+              <span class="flex items-center gap-2 text-white text-sm font-bold">
+               <svg aria-hidden="true" class="w-4 h-4 text-brand-emerald shrink-0" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
+                <rect height="11" width="11" x="6.5" y="6.5">
+                <rect height="11" transform="rotate(45 12 12)" width="11" x="6.5" y="6.5">
+               <span>
+                <bdi>
+                 "নবী ﷺ-এর প্রতি দরূদ"
+                <span class="text-white/60 font-normal">
+                 "·"
+                 "২"
+              <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+               <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
+            <div class="rounded-control border border-brand-border bg-brand-surface/50 overflow-hidden" id="id8">
+             <button aria-expanded="false" class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left">
+              <span class="flex items-center gap-2 text-white text-sm font-bold">
+               <svg aria-hidden="true" class="w-4 h-4 text-brand-emerald shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="<506:b817b43f>" stroke-linecap="round" stroke-linejoin="round">
+               <span>
+                <bdi>
+                 "ওজনদার বাক্যসমূহ"
+                <span class="text-white/60 font-normal">
+                 "·"
+                 "৪"
+              <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+               <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
+            <div class="rounded-control border border-brand-border bg-brand-surface/50 overflow-hidden" id="id9">
+             <button aria-expanded="false" class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left">
+              <span class="flex items-center gap-2 text-white text-sm font-bold">
+               <svg aria-hidden="true" class="w-4 h-4 text-brand-emerald shrink-0" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9.5">
+                <rect height="7.6" width="7.6" x="8.2" y="8.2">
+                <rect height="7.6" transform="rotate(45 12 12)" width="7.6" x="8.2" y="8.2">
+                <circle cx="12" cy="12" r="1.3">
+               <span>
+                <bdi>
+                 "তাঁর নামসমূহে আহ্বান"
+                <span class="text-white/60 font-normal">
+                 "·"
+                 "২"
+              <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+               <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
+            <div class="rounded-control border border-brand-border bg-brand-surface/50 overflow-hidden" id="id10">
+             <button aria-expanded="false" class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left">
+              <span class="flex items-center gap-2 text-white text-sm font-bold">
+               <svg aria-hidden="true" class="w-4 h-4 text-brand-emerald shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="<210:4c0d6329>" stroke-linecap="round" stroke-linejoin="round">
+               <span>
+                <bdi>
+                 "সকাল · সন্ধ্যা · সুরক্ষা"
+                <span class="text-white/60 font-normal">
+                 "·"
+                 "২"
+              <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+               <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
+            <div class="rounded-control border border-brand-border bg-brand-surface/50 p-4">
+             <button aria-expanded="false" class="w-full min-h-[44px] flex items-center justify-between gap-2 text-left text-white text-sm font-bold" type="button">
+              "প্রস্তাব করুন বা নিজেরটি যোগ করুন"
+              <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+               <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
    <footer class="mt-auto border-t border-brand-border bg-brand-deep text-white text-xs print:hidden">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
      <div class="flex flex-col items-center sm:flex-row sm:justify-between gap-x-6">

@@ -852,7 +852,7 @@ export const FEATURE_GUIDES: Guide[] = [
     parent: 'getting-started',
     icon: 'start',
     appPath: '/settings',
-    updated: '2026-12-28',
+    updated: '2026-12-29',
     text: {
       en: {
         title: 'Finding your way in Settings',
@@ -862,6 +862,7 @@ export const FEATURE_GUIDES: Guide[] = [
             heading: 'What it is for',
             paragraphs: [
               'Settings opens as one short list. What people change often is at the top and changes right there. Everything else is one tap away, on a small page of its own.',
+              'On a computer, all the pages are in a menu at the side, and the one you choose opens next to it.',
               'Open it from the menu behind your picture, at the top of the app. Without an account, go to bustandeen.com/settings.',
             ],
           },
@@ -923,6 +924,7 @@ export const FEATURE_GUIDES: Guide[] = [
             heading: 'এটি কেন',
             paragraphs: [
               'সেটিংস এখন একটি ছোট তালিকা। যা মানুষ বেশি বদলান, তা সবার উপরে, আর সেখানেই বদলে যায়। বাকি সব এক চাপ দূরে, নিজের ছোট পাতায়।',
+              'কম্পিউটারে সব পাতা পাশের একটি মেনুতে থাকে, আর যেটি বেছে নেবেন তা তার পাশেই খোলে।',
               'অ্যাপের উপরে আপনার ছবিতে চাপলে যে মেনু আসে, সেখান থেকে খুলুন। অ্যাকাউন্ট না থাকলে যান bustandeen.com/settings ঠিকানায়।',
             ],
           },
