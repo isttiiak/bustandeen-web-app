@@ -272,7 +272,7 @@ export const replyToFeedback = async (
     },
     { runValidators: true }
   );
-  return (await FeedbackMessage.findById(id)) ?? doc;
+  return (await FeedbackMessage.findById(doc._id)) ?? doc;
 };
 
 /**
