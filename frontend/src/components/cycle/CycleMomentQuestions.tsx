@@ -66,11 +66,17 @@ export default function CycleMomentQuestions({
   school,
   value,
   onChange,
+  forgotten,
+  showWhy = true,
 }: {
   mode: 'start' | 'end';
   school: School;
   value: StartMark | EndMark | null;
   onChange: (next: StartMark | EndMark) => void;
+  /** Adds the answer "I don't remember". Only for a period long past: today's is not forgotten. */
+  forgotten?: { chosen: boolean; onChoose: () => void };
+  /** false when the dialog asks about two days and explains once, below both. */
+  showWhy?: boolean;
 }) {
   const { t } = useTranslation();
   const slotLabel = (s: MomentSlot): string => {
@@ -120,7 +126,24 @@ export default function CycleMomentQuestions({
               {slotLabel(s)}
             </button>
           ))}
+          {forgotten && (
+            <button
+              type="button"
+              role="radio"
+              aria-checked={forgotten.chosen}
+              data-testid="moment-forgotten"
+              onClick={forgotten.onChoose}
+              className={`${CHIP} rounded-control py-2 px-3 text-left ${forgotten.chosen ? CHIP_PINK : CHIP_IDLE}`}
+            >
+              {t('rayhanah.moment.forgotten', "I don't remember")}
+            </button>
+          )}
         </div>
+        {forgotten?.chosen && (
+          <p className="text-white/70 text-[11px] leading-relaxed">
+            {t('rayhanah.moment.forgottenNote', 'Then the whole day counts as excused.')}
+          </p>
+        )}
       </div>
 
       {value && value.slot !== 'morning' && mode === 'start' && (
@@ -177,12 +200,20 @@ export default function CycleMomentQuestions({
         />
       )}
 
-      <p className="text-white/70 text-[11px] leading-relaxed">
-        {t(
-          'rayhanah.moment.why',
-          'Your answers decide which of that day’s prayers are not owed, following the school chosen in Rayhanah settings. The time you tap is not used.'
-        )}
-      </p>
+      {showWhy && <MomentWhy />}
     </div>
+  );
+}
+
+/** What her answers are used for. */
+export function MomentWhy() {
+  const { t } = useTranslation();
+  return (
+    <p className="text-white/70 text-[11px] leading-relaxed">
+      {t(
+        'rayhanah.moment.why',
+        'Your answers decide which of that day’s prayers are not owed, following the school chosen in Rayhanah settings. The time you tap is not used.'
+      )}
+    </p>
   );
 }

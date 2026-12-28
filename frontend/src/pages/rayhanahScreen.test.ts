@@ -22,6 +22,9 @@ const files = import.meta.glob<string>(
     '../components/cycle/CycleBmiCard.tsx',
     '../components/cycle/CycleHistoryCard.tsx',
     '../components/cycle/CyclePastPeriodDialog.tsx',
+    '../components/cycle/cyclePastAnswers.ts',
+    '../components/cycle/CycleMomentQuestions.tsx',
+    '../components/cycle/RayhanahSchoolQuestion.tsx',
     '../components/cycle/cycleAnalyticsParts.ts',
     '../components/cycle/useCycleAnalyticsPage.ts',
     '../utils/cycleStats.ts',
@@ -56,7 +59,7 @@ function strings(node: Tree, path: string, out: Array<[string, string]>) {
 
 describe('Rayhanah screens', () => {
   it('finds the Rayhanah files', () => {
-    expect(Object.keys(files).length).toBe(29);
+    expect(Object.keys(files).length).toBe(32);
   });
 
   it.each(Object.keys(files))('%s renders no emoji or em dash', (path) => {

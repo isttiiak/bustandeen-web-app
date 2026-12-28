@@ -483,7 +483,7 @@ const MAIN_GUIDES: Guide[] = [
     slug: 'rayhanah',
     icon: 'leaf',
     appPath: '/cycle',
-    updated: '2026-12-27',
+    updated: '2026-12-28',
     text: {
       en: {
         title: 'Rayhanah',
@@ -501,6 +501,7 @@ const MAIN_GUIDES: Guide[] = [
               'Before your first period Rayhanah asks once which school you follow, Ḥanafī or the majority. You can change it later in Rayhanah settings.',
               'It then asks before or after which prayer the period started. If that was in Maghrib or Isha time on a day of Ramadan, or on a day you had planned to fast, it also asks if you completed the fast, because that fast had already ended.',
               'When a period goes on two days longer than usual, the page asks if it is still going, and asks again every two days. Home shows the question as one line. With discreet mode on, it is only on your Rayhanah page.',
+              'You can add earlier periods in Rayhanah Analytics, under Full history. It asks the same about the first and last day. If you do not remember, say so, and the whole day counts as excused.',
             ],
           },
           {
@@ -556,6 +557,7 @@ const MAIN_GUIDES: Guide[] = [
               'প্রথম মাসিকের আগে রায়হানাহ একবার জিজ্ঞেস করে আপনি কোন মাযহাব মানেন, হানাফী নাকি অধিকাংশ আলেমের মত। পরে রায়হানাহ সেটিংসে এটি বদলাতে পারবেন।',
               'এরপর জিজ্ঞেস করে, কোন নামাযের আগে বা পরে মাসিক শুরু হয়েছিল। রমযানের কোনো দিনে, বা রোজার নিয়ত করা কোনো দিনে মাগরিব বা এশার সময়ে শুরু হলে জিজ্ঞেস করে রোজাটি পূর্ণ করেছিলেন কি না, কারণ সেই রোজা ততক্ষণে শেষ হয়ে গিয়েছিল।',
               'মাসিক স্বাভাবিক সময়ের চেয়ে দুই দিন বেশি চললে পাতাটি জিজ্ঞেস করে এখনো চলছে কি না, আর প্রতি দুই দিন পর আবার জিজ্ঞেস করে। হোমে প্রশ্নটি এক লাইনে দেখা যায়। সংযত মোড চালু থাকলে প্রশ্নটি শুধু রায়হানাহ পাতায় থাকে।',
+              'আগের মাসিক রায়হানাহ বিশ্লেষণের সম্পূর্ণ ইতিহাস অংশে যোগ করতে পারবেন। তখন প্রথম ও শেষ দিন নিয়ে একই কথা জিজ্ঞেস করা হয়। মনে না থাকলে "মনে নেই" বেছে নিন, তাহলে পুরো দিনটি ছাড়ের দিন হিসেবে ধরা হবে।',
             ],
           },
           {

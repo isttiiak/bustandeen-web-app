@@ -2381,6 +2381,8 @@
       "asr": "In Asr time",
       "maghrib": "In Maghrib time",
       "isha": "In Isha time (night, until Fajr)",
+      "forgotten": "I don't remember",
+      "forgottenNote": "Then the whole day counts as excused.",
       "prayed": "Had you already prayed {{prayer}} before it started?",
       "startedEnough": "Had time for at least one rakʿah of {{prayer}} passed before it started?",
       "endedEnough": "Was there still time to pray at least one rakʿah of {{prayer}} before its time ended?",

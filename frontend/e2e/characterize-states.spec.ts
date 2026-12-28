@@ -552,6 +552,7 @@ test('cycle analytics: a past nifas filled in and added', async ({ page }) => {
   await page.locator('#past-start').fill('2026-06-01');
   await page.locator('#past-end').fill('2026-06-20');
   await page.getByRole('button', { name: 'Nifās', exact: true }).click();
+  for (const nth of [0, 1]) await page.getByTestId('moment-morning').nth(nth).click();
   await expectBaseline(page, 'cycle-analytics.past-filled');
   await press(page, 'Add to my history');
   await expectBaseline(page, 'cycle-analytics.past-added');
@@ -1840,7 +1841,7 @@ test('quran reader: start over from the resume prompt', async ({ page }) => {
 });
 
 // Zoom belongs to fullscreen since v5.235.0; a size the reader chose stays after leaving it.
-// Only on a wide screen since v5.240.0.
+// Only on a wide screen since v5.242.0.
 test('quran reader: zoom in fullscreen, the jump menu and keyboard shortcuts', async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 900 });
   await open(page, { as: 'brother' }, '/quran/read/1');

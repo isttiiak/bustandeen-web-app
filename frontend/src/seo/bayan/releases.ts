@@ -21,7 +21,7 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
-    version: '5.240.0',
+    version: '5.242.0',
     date: '2026-12-28',
     text: {
       en: {
@@ -54,6 +54,26 @@ export const RELEASES: Release[] = [
         removed: [
           'ফোনে জুম বোতাম আর দেখা যায় না, তাই পড়ার জায়গা পরিষ্কার থাকে। লেখার আকার আগের মতোই কুরআন সেটিংসে বদলানো যায়।',
           'বড় সাইন ইন বোতামটি এখন ছোট, শান্ত একটি লিংক। যিকিরের গণনা নিয়ে যে বার্তা ভেসে উঠত, সেটিও আর নেই। আপনার গণনা আগের মতোই ডিভাইসে থাকে।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.241.0',
+    date: '2026-12-28',
+    text: {
+      en: {
+        title: 'A past period asks about its first and last day',
+        added: [
+          'When you log a past period, Rayhanah now asks before or after which prayer it started and stopped, so the prayers you owe on those two days are counted.',
+          'If you do not remember, choose "I don\'t remember". Then the whole day counts as excused. Periods you logged before stay as they are.',
+        ],
+      },
+      bn: {
+        title: 'আগের মাসিক যোগ করলে প্রথম ও শেষ দিনের কথাও জিজ্ঞেস করা হয়',
+        added: [
+          'আগের মাসিক যোগ করার সময় রায়হানাহ এখন জিজ্ঞেস করে, কোন নামাযের আগে বা পরে তা শুরু ও বন্ধ হয়েছিল। তাই ওই দুই দিনের যে নামায আপনার ওপর থেকে যায়, তা হিসাবে আসে।',
+          'মনে না থাকলে "মনে নেই" বেছে নিন। তাহলে পুরো দিনটি ছাড়ের দিন হিসেবে ধরা হবে। আগে যোগ করা মাসিক যেমন ছিল তেমনই থাকে।',
         ],
       },
     },
