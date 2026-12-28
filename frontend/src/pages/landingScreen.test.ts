@@ -4,9 +4,8 @@ import bn from '../locales/bn/common.json';
 import body from '../components/landing/LandingBody.tsx?raw';
 import seo from '../components/LandingSeoSections.tsx?raw';
 import staticPage from '../seo/templates/LandingPage.tsx?raw';
-import appPage from './Landing.tsx?raw';
 
-// T3.2 Landing: the prerendered `/` + `/bn` and the in-app Landing render one
+// T3.2 Landing: the prerendered `/` + `/bn` render the
 // Bustan Arch body (components/landing/LandingBody.tsx) with one arch hero,
 // theme cards and shared buttons, line icons instead of emoji, ink never below
 // /70, no gradient text, glow or float, and landing copy (plus the footer
@@ -18,7 +17,6 @@ describe.each([
   ['LandingBody', body],
   ['LandingSeoSections', seo],
   ['LandingPage', staticPage],
-  ['Landing', appPage],
 ])('%s', (_name, code) => {
   const src = stripComments(code);
   // backdrop-blur is allowed since v5.235.0: the sticky header is glass, like the app's.
@@ -31,13 +29,13 @@ describe.each([
   });
 });
 
-it('both landings share the body, which has the one arch hero', () => {
+it('the landing draws the body, which has the one arch hero', () => {
   expect(body.match(/rounded-arch/g)).toHaveLength(1);
   expect(body).toContain('BTN_PRIMARY');
-  for (const page of [staticPage, appPage]) {
-    expect(page).toContain('<LandingBody');
-    expect(page).not.toContain('rounded-arch');
-  }
+  expect(staticPage).toContain('<LandingBody');
+  expect(staticPage).not.toContain('rounded-arch');
+  // The app comes first, the account second: Home opens without one.
+  expect(body.indexOf('href="/home"')).toBeLessThan(body.indexOf('href="/signup"'));
   // U10: no brother/sister demo buttons; "Try it" opens the real pages
   // (the demo is behind "See an example" on the pages that need an account).
   expect(body).not.toContain('/demo/');

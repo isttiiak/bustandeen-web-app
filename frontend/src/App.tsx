@@ -26,7 +26,6 @@ import { useUiStore } from './store/useUiStore.js';
 import Navbar from './components/Navbar.js';
 import { RouteTitle } from './components/RouteTitle.js';
 import Footer from './components/Footer.js';
-import UnsavedWarning from './components/UnsavedWarning.js';
 import GenderGate from './components/GenderGate.js';
 import NudgeDialog from './components/friends/NudgeDialog.js';
 import AutoMarkGate from './components/salat/AutoMarkGate.js';
@@ -539,7 +538,6 @@ export default function App() {
           {!isSeoPage && !isAdminPage && <DemoBanner />}
           {!isSeoPage && !isAdminPage && <RouteTitle signedIn={hasUser} />}
           {!isAuthPage && !isSeoPage && !isAdminPage && <Navbar />}
-          {!isAuthPage && !isSeoPage && !isAdminPage && <UnsavedWarning />}
           {!isAuthPage && !isSeoPage && !isAdminPage && <GenderGate />}
           {!isAuthPage && !isSeoPage && !isAdminPage && <NudgeDialog />}
           {!isAuthPage && !isSeoPage && !isAdminPage && <AutoMarkGate />}

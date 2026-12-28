@@ -6,14 +6,11 @@ import { GlobeAltIcon } from '@heroicons/react/24/outline';
 import { LeafIcon } from '../../components/icons/IslamicIcons.js';
 import SiteFooter from '../../components/SiteFooter.js';
 import { footerLabels } from '../../utils/footerLabels.js';
-import { BTN_PRIMARY } from '../../components/bustanStyles.js';
 
 // The prerendered `/` (audit SEO-01). Written into dist/index.html by
 // scripts/prerender.mjs, so crawlers and first-time visitors get real content
-// before any JavaScript runs; the React Landing (pages/Landing.tsx) replaces
-// it once the app loads. Both render components/landing/LandingBody.tsx with
-// the same copy (read from the app's own locale file), so the hand-over is
-// calm rather than a jump to a different page.
+// before any JavaScript runs. The body is components/landing/LandingBody.tsx,
+// with the copy read from the app's own locale file.
 // Signed-in visitors never see it: index.html hides [data-prerendered-landing]
 // when a session exists.
 // Since audit PERF-01 this IS the landing for signed-out visitors: the app is
@@ -71,7 +68,10 @@ export default function LandingPage({ lang = 'en' }: { lang?: LandingLang }) {
           >
             <GlobeAltIcon className="w-5 h-5" aria-hidden="true" />
           </a>
-          <a href="/login" className={`${BTN_PRIMARY} py-1.5 no-underline`}>
+          <a
+            href="/login"
+            className="inline-flex items-center justify-center min-h-[44px] px-2 text-sm text-white/80 hover:text-white no-underline"
+          >
             {t('nav.signIn', 'Sign In')}
           </a>
         </div>

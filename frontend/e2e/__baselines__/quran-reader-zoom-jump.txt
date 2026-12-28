@@ -110,7 +110,7 @@
           <span aria-hidden="true">
            "8"
            "/ 10"
-      <div class="relative rounded-card border border-brand-border shadow-elev-2 bg-gradient-to-br from-reader-from via-reader-via to-reader-to overflow-hidden p-4 sm:p-10">
+      <div class="border border-brand-border shadow-elev-2 bg-gradient-to-br from-reader-from via-reader-via to-reader-to relative rounded-card overflow-hidden p-4 sm:p-10">
        <div class="flex items-center justify-end gap-2 z-20 absolute top-2 right-2 sm:top-4 sm:right-4">
         <div class="flex items-center rounded-full bg-brand-deep/80 backdrop-blur-md border border-brand-border shadow-elev-1 overflow-hidden">
          <button aria-label="Zoom out" class="w-11 h-11 grid place-items-center text-white/70 hover:text-white disabled:opacity-25 text-base font-black">

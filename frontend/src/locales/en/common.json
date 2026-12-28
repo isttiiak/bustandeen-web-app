@@ -1272,8 +1272,7 @@
     "seoTitle": "Bustandeen - Nourish Your Deen",
     "seoDescription": "Track your zikr, salat, fasting and Quran reading - with authentic references, streaks, prayer times and a private circle of friends. Free and without ads, for Muslims everywhere.",
     "brother": "Brother",
-    "cta": "Start free",
-    "ctaExplore": "Explore the app first",
+    "cta": "Open the app",
     "fajrDesc": "Isha prayed after midnight and suhoor before dawn belong to the right day, because Bustandeen's tracking day flows the way a worship day actually does: dawn to dawn. Prefer midnight, or the Hijri sunset boundary instead? Change it anytime in Settings.",
     "fajrTitle": "Your day begins at Fajr, not midnight",
     "featureFasting": "Fasting & Ramadan",
@@ -1288,7 +1287,6 @@
     "featureSalatDesc": "All five prayers with on-time, late and missed states, plus sunnah and nafl. Mark the tasbīḥ after a prayer and it logs to your zikr count on its own; Āyatul Kursī and the post-salat surahs are one tap away.",
     "featureZikr": "Zikr Counter",
     "featureZikrDesc": "A beautiful tap counter with goals, streaks that forgive a missed day, and a verified library of ṣalawāt, istighfār and other adhkār, with Arabic, transliteration and the exact reference for each.",
-    "finalCta": "Create your free account",
     "genderPickerDesc": "Choose a demo profile. You can explore all features freely.",
     "genderPickerTitle": "How would you like to explore?",
     "heroDesc": "Iḥsān is to worship Allah as though you see Him. This is a quiet companion for that path: salat, zikr, Quran and fasting, kept in one place. Free, without ads, and every reference shown.",
@@ -1316,7 +1314,9 @@
     "verifiedTitle": "Every reference, verified",
     "finalQuote": "Race to do good deeds.",
     "privacyYoursTitle": "Take it, or delete it",
-    "privacyYoursDesc": "Download everything you have logged, or delete it for good, from Settings, whenever you like."
+    "privacyYoursDesc": "Download everything you have logged, or delete it for good, from Settings, whenever you like.",
+    "ctaAccount": "Create a free account",
+    "noAccount": "No account needed to start."
   },
   "moodComfort": {
     "heading": "A word of comfort",
@@ -4070,13 +4070,6 @@
     "streakFrozen": "Your streak is waiting. Meet today's goal to keep your {{streak}} days",
     "streakPaused": "Streak paused. Resume from analytics"
   },
-  "unsavedWarning": {
-    "dismiss": "Leave without saving",
-    "logIn": "Sign In to Save",
-    "message": "You have unsaved zikr counts. Sign in to save your progress and track your streaks.",
-    "signUp": "Create Account",
-    "title": "Don't lose your counts"
-  },
   "zikr": {
     "fingertipNote": "Optional: you can also count on your fingertips. The Prophet ﷺ told the women Companions to count tasbīḥ on their fingertips, for the fingers will be questioned and made to speak.",
     "fingertipCite": "Sunan Abī Dāwūd 1501 · ḥasan (al-Albānī)",
@@ -5488,5 +5481,21 @@
   },
   "seo": {
     "appDescription": "Zikr, salat, fasting and Quran in one calm place, with checked references."
+  },
+  "guestHome": {
+    "toolsTitle": "Open a page",
+    "quran": "Read the Quran",
+    "quranSub": "With meaning and recitation",
+    "quranContinue": "Continue where you left off",
+    "zikrToday": "{{n}} counted today",
+    "qiblaSub": "Find the direction of prayer",
+    "salat": "Salat",
+    "salatSub": "Today's prayers, sunnah and nafl",
+    "fasting": "Fasting",
+    "listen": "Listen to the Quran",
+    "listenSub": "Choose your reciter",
+    "musafirSub": "Prayer while travelling",
+    "accountTitle": "An account is optional",
+    "accountDesc": "Sign in only if you want to keep your prayer, fasting and Quran record on every device. Rayhanah and friends need one too."
   }
 }

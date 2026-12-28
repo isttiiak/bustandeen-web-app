@@ -180,7 +180,8 @@ export default function Navbar() {
     setSyncFailed(true);
   };
 
-  const isHome = location.pathname === '/';
+  const homePath = user ? '/' : '/home'; // "/" is the landing page for a guest
+  const isHome = ['/', '/home'].includes(location.pathname);
   const pageMeta = PAGE_META[location.pathname];
   const parentPath = parentOf(location.pathname);
   const parentMeta = parentPath === '/' ? HOME_META : (PAGE_META[parentPath] ?? HOME_META);
@@ -206,18 +207,13 @@ export default function Navbar() {
   const greeting = `${t('home.greeting')}${firstName ? ', ' + firstName : ''}`;
 
   // ── Center content by route ───────────────────────────────────────────────
-  const centerContent = (() => {
-    if (isHome && user) {
-      return (
-        <div className="hidden sm:flex flex-col items-center truncate">
-          <span className="text-sm font-bold leading-tight">
-            <TextType text={greeting} speed={50} />
-          </span>
-        </div>
-      );
-    }
-    return null;
-  })();
+  const centerContent = isHome && (
+    <div className="hidden sm:flex flex-col items-center truncate">
+      <span className="text-sm font-bold leading-tight">
+        <TextType text={greeting} speed={50} />
+      </span>
+    </div>
+  );
 
   return (
     <>
@@ -231,7 +227,7 @@ export default function Navbar() {
           {/* ── Left: logo + back + title ─────────────────── */}
           <div className={`flex items-center gap-0.5 min-w-0 ${isHome ? 'shrink-0' : 'flex-1'}`}>
             <Link
-              to="/"
+              to={homePath}
               className="flex items-center gap-1.5 px-2 py-1.5 rounded-xl hover:bg-white/10 hover:shadow-hover transition-all group shrink-0"
             >
               <BrandMark variant="small" title="Bustandeen" className="w-6 h-6 flex-shrink-0" />
@@ -243,7 +239,7 @@ export default function Navbar() {
             {!isHome && !READER.test(location.pathname) && (
               <div className="flex items-center gap-0.5 min-w-0">
                 <button
-                  onClick={() => navigate(parentPath)}
+                  onClick={() => navigate(parentPath === '/' ? homePath : parentPath)}
                   aria-label={`${t('common.back')}: ${
                     parentPath === '/' ? t('nav.home') : pageTitle(parentPath, parentMeta.title)
                   }`}
@@ -276,8 +272,10 @@ export default function Navbar() {
             className={`${isHome ? 'flex-1 flex' : 'hidden'} justify-center items-center overflow-hidden px-1`}
           >
             {centerContent}
-            {isHome && user && (
-              <div className="sm:hidden min-w-0 overflow-hidden">
+            {isHome && (
+              <div
+                className={`sm:hidden min-w-0 overflow-hidden${user ? '' : ' max-[359px]:hidden'}`}
+              >
                 <span
                   className="text-xs font-bold truncate block"
                   style={{
@@ -484,7 +482,7 @@ export default function Navbar() {
             ) : (
               <Link
                 to="/login"
-                className="ml-1 px-3 py-1.5 rounded-xl bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-90 text-on-color text-xs font-semibold transition-all shadow-md"
+                className="inline-flex items-center justify-center h-8 px-2 rounded-xl text-white/70 hover:text-white hover:bg-white/10 text-xs font-medium whitespace-nowrap transition-colors"
                 onClick={() => sessionStorage.setItem('bustandeen_redirect', location.pathname)}
               >
                 {t('nav.signIn')}

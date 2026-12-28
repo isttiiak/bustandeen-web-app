@@ -1,6 +1,4 @@
 import { useEffect, useState } from 'react';
-import { createPortal } from 'react-dom';
-import { m as motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import {
   ArrowDownTrayIcon,
@@ -23,11 +21,11 @@ function wasDismissedRecently(): boolean {
   }
 }
 
-/** Shown on the landing page: a native install prompt on Chrome/Edge/Android,
+/** The last card of the guest Home: a native install prompt on Chrome/Edge/Android,
  * or manual "Add to Home Screen" steps on iOS Safari (which has no
  * `beforeinstallprompt` API at all). Hidden once already installed, or for a
- * week after the user dismisses it. Portaled to <body> so the page's `z-10`
- * layer (AnimatedBackground) cannot trap it under other fixed UI. */
+ * week after the user dismisses it. It sits in the page: nothing floats over
+ * what someone came to do (owner, 2026-12-28). */
 export default function InstallPwaBanner() {
   const { t } = useTranslation();
   const { canInstall, installed, promptInstall, isIOS } = useInstallPrompt();
@@ -50,71 +48,63 @@ export default function InstallPwaBanner() {
   };
 
   const visible = !installed && !dismissed && (canInstall || isIOS);
-  if (!visible || typeof document === 'undefined') return null;
+  if (!visible) return null;
 
   const iosManual = isIOS && !canInstall;
   const small = 'py-1.5 text-xs';
 
-  return createPortal(
-    <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: 0.6 }}
-      className="fixed inset-x-0 bottom-0 z-[95] px-4 pb-4 sm:pb-6 flex justify-center pointer-events-none"
+  return (
+    <div
+      role="region"
+      aria-label={t('pwa.installTitle', 'Install Bustandeen')}
+      className="mt-3 rounded-card border border-brand-border bg-brand-deep shadow-elev-1 p-4 flex items-start gap-3"
     >
-      <div
-        role="region"
-        aria-label={t('pwa.installTitle', 'Install Bustandeen')}
-        className="pointer-events-auto w-full max-w-md rounded-card border border-brand-border bg-brand-deep shadow-elev-3 p-4 flex items-start gap-3"
-      >
-        <img src="/pwa-192.png" alt="" className="w-11 h-11 rounded-control shrink-0" />
-        <div className="min-w-0 flex-1">
-          <p className="font-display text-white font-bold text-sm">
-            {t('pwa.installTitle', 'Install Bustandeen')}
-          </p>
-          {iosManual && showIOSSteps ? (
-            <p className="text-white/80 text-xs mt-1 leading-relaxed">
-              <ArrowUpOnSquareIcon
-                className="inline w-4 h-4 -mt-0.5 mr-1 text-brand-gold"
-                aria-hidden="true"
-              />
-              {t(
-                'pwa.iosSteps',
-                'Tap the Share icon in Safari\'s toolbar, then choose "Add to Home Screen".'
-              )}
-            </p>
-          ) : (
-            <p className="text-white/80 text-xs mt-1 leading-relaxed">
-              {t(
-                'pwa.installDesc',
-                'Add Bustandeen to your home screen for a faster, full-screen experience. It works offline and opens in one tap.'
-              )}
-            </p>
-          )}
-          <div className="flex flex-wrap gap-2 mt-3">
-            {iosManual ? (
-              !showIOSSteps && (
-                <button className={`${BTN_PRIMARY} ${small}`} onClick={() => setShowIOSSteps(true)}>
-                  <PlusCircleIcon className="w-4 h-4" aria-hidden="true" />
-                  {t('pwa.howTo', 'How to install')}
-                </button>
-              )
-            ) : (
-              <button
-                className={`${BTN_PRIMARY} ${small}`}
-                onClick={() => void promptInstall().then((outcome) => outcome && dismiss())}
-              >
-                <ArrowDownTrayIcon className="w-4 h-4" aria-hidden="true" />
-                {t('pwa.install', 'Install')}
-              </button>
+      <img src="/pwa-192.png" alt="" className="w-11 h-11 rounded-control shrink-0" />
+      <div className="min-w-0 flex-1">
+        <p className="font-display text-white font-bold text-sm">
+          {t('pwa.installTitle', 'Install Bustandeen')}
+        </p>
+        {iosManual && showIOSSteps ? (
+          <p className="text-white/80 text-xs mt-1 leading-relaxed">
+            <ArrowUpOnSquareIcon
+              className="inline w-4 h-4 -mt-0.5 mr-1 text-brand-gold"
+              aria-hidden="true"
+            />
+            {t(
+              'pwa.iosSteps',
+              'Tap the Share icon in Safari\'s toolbar, then choose "Add to Home Screen".'
             )}
-            <button className={`${BTN_SECONDARY} ${small}`} onClick={dismiss}>
-              {t('pwa.notNow', 'Not now')}
+          </p>
+        ) : (
+          <p className="text-white/80 text-xs mt-1 leading-relaxed">
+            {t(
+              'pwa.installDesc',
+              'Add Bustandeen to your home screen for a faster, full-screen experience. It works offline and opens in one tap.'
+            )}
+          </p>
+        )}
+        <div className="flex flex-wrap gap-2 mt-3">
+          {iosManual ? (
+            !showIOSSteps && (
+              <button className={`${BTN_PRIMARY} ${small}`} onClick={() => setShowIOSSteps(true)}>
+                <PlusCircleIcon className="w-4 h-4" aria-hidden="true" />
+                {t('pwa.howTo', 'How to install')}
+              </button>
+            )
+          ) : (
+            <button
+              className={`${BTN_PRIMARY} ${small}`}
+              onClick={() => void promptInstall().then((outcome) => outcome && dismiss())}
+            >
+              <ArrowDownTrayIcon className="w-4 h-4" aria-hidden="true" />
+              {t('pwa.install', 'Install')}
             </button>
-          </div>
+          )}
+          <button className={`${BTN_SECONDARY} ${small}`} onClick={dismiss}>
+            {t('pwa.notNow', 'Not now')}
+          </button>
         </div>
       </div>
-    </motion.div>,
-    document.body
+    </div>
   );
 }

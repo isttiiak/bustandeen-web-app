@@ -1,12 +1,8 @@
 // The lower half of the landing page that search engines need: links to the
 // most-searched city prayer-time pages, the free tools, and a short FAQ.
 //
-// Rendered in BOTH places (audit SEO-01):
-//   - the prerendered landing in dist/index.html (seo/templates/LandingPage.tsx),
-//     what crawlers and first-time visitors get before any JavaScript runs;
-//   - the React Landing page (pages/Landing.tsx), which replaces it once the
-//     app loads. Google indexes the page AFTER running JavaScript, so content
-//     only in the static HTML would vanish from its view.
+// Part of the prerendered landing in dist/index.html (seo/templates/LandingPage.tsx,
+// audit SEO-01): what crawlers and first-time visitors get.
 // Pure: no hooks, plain <a> links, strings through the `t` it is given.
 // T3.2: theme tokens and line icons (no emoji), shared with the landing body.
 

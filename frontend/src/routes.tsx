@@ -4,7 +4,7 @@ import { Navigate, Route, Routes } from 'react-router';
 import ZikrCounter from './pages/ZikrCounter.js';
 import NotFound from './pages/NotFound.js';
 import GuestFeaturePage from './components/GuestFeaturePage.js';
-import { BanglaEntry, DemoEntry, Protected, RootRoute } from './routeGuards.js';
+import { BanglaEntry, DemoEntry, Protected, GuestHomeRoute, RootRoute } from './routeGuards.js';
 import AdminRedirect from './components/AdminRedirect.js';
 
 // Route-level code splitting — keeps each tracker's page weight off the shell
@@ -107,6 +107,7 @@ export default function AppRoutes({ revision }: { revision: number }) {
   return (
     <Routes key={revision}>
       <Route path="/" element={<RootRoute />} />
+      <Route path="/home" element={<GuestHomeRoute />} />
       <Route path="/bn" element={<BanglaEntry />} />
       <Route path="/demo/:as" element={<DemoEntry />} />
       <Route path="/zikr" element={<ZikrCounter />} />

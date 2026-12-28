@@ -5,16 +5,17 @@ import type { QuranReaderState } from './useQuranReader.js';
 
 /**
  * Fullscreen, and the zoom that belongs to it (UX audit 2026-12-27: on the card
- * the text sizes are in Quran settings). Someone who left a zoom on still sees
+ * the text sizes are in Quran settings), and only on a wide screen: a phone
+ * keeps the reading area clean (owner, 2026-12-28). Someone who left a zoom on still sees
  * it here, to take it off. What is done WITH the āyah sits under it.
  */
 export function ReaderCardControls({ reader }: { reader: QuranReaderState }) {
   const { t } = useTranslation();
-  const { zoom, changeZoom, fullscreen, toggleFullscreen } = reader;
-  const showZoom = fullscreen || zoom !== 1;
+  const { canZoom, zoom, changeZoom, fullscreen, toggleFullscreen } = reader;
+  const showZoom = canZoom && (fullscreen || zoom !== 1);
   return (
     <div
-      className={`flex items-center justify-end gap-2 z-20 absolute ${fullscreen ? 'top-3 right-3 sm:top-4 sm:right-4' : 'top-2 right-2 sm:top-4 sm:right-4'}`}
+      className={`flex items-center justify-end gap-2 z-20 absolute ${fullscreen ? 'top-[max(0.75rem,env(safe-area-inset-top))] right-3 sm:right-4' : 'top-2 right-2 sm:top-4 sm:right-4'}`}
     >
       {showZoom && (
         <div className="flex items-center rounded-full bg-brand-deep/80 backdrop-blur-md border border-brand-border shadow-elev-1 overflow-hidden">

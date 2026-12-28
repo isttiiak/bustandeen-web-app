@@ -10,8 +10,9 @@ import {
   SunriseIcon,
 } from '../icons/IslamicIcons.js';
 
-/** Friends, the Islamic library and the footer line. */
-export function HomeLinks() {
+/** Friends, the Islamic library and the footer line. A guest gets the library alone: Friends
+ *  needs an account, and their page goes on below it. */
+export function HomeLinks({ guest = false }: { guest?: boolean }) {
   const { t } = useTranslation();
   // Friends who nudged me and still wait: the card says so, so it is found from Home
   const waiting = useIncomingNudges().data?.length ?? 0;
@@ -47,24 +48,28 @@ export function HomeLinks() {
       <OrnamentDivider className="my-5" />
 
       {/* Friends */}
-      <Link to="/friends" className="block group mb-6">
-        <div className="flex items-center gap-3 px-4 py-3.5 rounded-card border border-brand-border/70 bg-brand-deep shadow-elev-1 hover:border-brand-gold/40 hover:shadow-hover transition-[border-color,box-shadow]">
-          <UserGroupIcon className="w-6 h-6 shrink-0 text-brand-gold" />
-          <div className="min-w-0 flex-1">
-            <h2 className="text-sm font-bold text-white">{t('home.friendsTitle')}</h2>
-            <p className="text-white/60 text-xs truncate">{t('home.friendsSubtitle')}</p>
+      {!guest && (
+        <Link to="/friends" className="block group mb-6">
+          <div className="flex items-center gap-3 px-4 py-3.5 rounded-card border border-brand-border/70 bg-brand-deep shadow-elev-1 hover:border-brand-gold/40 hover:shadow-hover transition-[border-color,box-shadow]">
+            <UserGroupIcon className="w-6 h-6 shrink-0 text-brand-gold" />
+            <div className="min-w-0 flex-1">
+              <h2 className="text-sm font-bold text-white">{t('home.friendsTitle')}</h2>
+              <p className="text-white/60 text-xs truncate">{t('home.friendsSubtitle')}</p>
+            </div>
+            {waiting > 0 ? (
+              <span className="shrink-0 rounded-full bg-brand-emerald/15 border border-brand-emerald/50 px-2.5 py-1 text-brand-emerald text-xs font-bold">
+                {t('friends.nudge.homeMark', '{{n}} remembered you', {
+                  n: formatLocaleNumber(waiting),
+                })}
+              </span>
+            ) : (
+              <span className="shrink-0 text-brand-gold text-xs font-bold">
+                {t('home.compete')}
+              </span>
+            )}
           </div>
-          {waiting > 0 ? (
-            <span className="shrink-0 rounded-full bg-brand-emerald/15 border border-brand-emerald/50 px-2.5 py-1 text-brand-emerald text-xs font-bold">
-              {t('friends.nudge.homeMark', '{{n}} remembered you', {
-                n: formatLocaleNumber(waiting),
-              })}
-            </span>
-          ) : (
-            <span className="shrink-0 text-brand-gold text-xs font-bold">{t('home.compete')}</span>
-          )}
-        </div>
-      </Link>
+        </Link>
+      )}
 
       {/* Islamic library: one-stop utilities */}
       <div className="mb-8">
@@ -100,7 +105,7 @@ export function HomeLinks() {
         </div>
       </div>
 
-      <div className="text-center text-xs text-white/50 pb-4">{t('home.footer')}</div>
+      {!guest && <div className="text-center text-xs text-white/50 pb-4">{t('home.footer')}</div>}
     </>
   );
 }

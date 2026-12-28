@@ -2,6 +2,30 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.240.0 - A Home for everyone, no account needed - 2026-12-28
+
+A guest could use most of the app but had no way in: "Explore" opened the prayer tracker and Home went back to the landing page. Owner's list, 2026-12-28.
+
+### Added
+
+- **A guest Home at `/home`** (`pages/GuestHome.tsx`): the prayer arch, today's special days, eight pages a guest can use, the library, and one calm card about the account at the end. `/` inside the app sends a guest there; signed in, `/home` goes to `/`.
+- The landing's first button is "Open the app" (to `/home`); the account is the second. An installed app with nobody signed in opens on Home (`static-entry.ts`).
+
+### Changed
+
+- **Quran settings: Reading view is right under the daily goal** (`ReaderViewSettings.tsx`).
+- **The guest's "Sign In" in the navbar and on the landing is a text link**, not a filled button. The install card sits at the end of the guest Home instead of floating over the page.
+
+### Fixed
+
+- **Fullscreen in the Quran reader on iPhone.** The card had `relative` and `fixed` together and `relative` won in the built CSS; only browsers with native fullscreen hid it. It also kept the list's top margin.
+- Opening the app from `/bn` with no saved language keeps it in Bangla.
+
+### Removed
+
+- The reader's zoom buttons on phones (below 768px wide or 500px high); a zoom saved on a wide screen is not applied there.
+- The "Don't lose your counts" pop-up (`UnsavedWarning`): counts stay on the device, and the counter says so. The in-app copy of the landing (`pages/Landing.tsx`), which nobody can reach now.
+
 ## v5.239.0 - The admin panel sees what stopped - 2026-12-28
 
 Wave 1 of the admin plan: notice what breaks, and always have a way back in.
