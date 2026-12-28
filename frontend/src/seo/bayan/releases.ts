@@ -21,6 +21,26 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.248.0',
+    date: '2026-12-29',
+    text: {
+      en: {
+        title: 'Settings on a computer',
+        added: [
+          'On a computer, Settings now has a menu at the side, and the page you choose opens next to it. On a phone nothing changes.',
+        ],
+        fixed: ['The bottom of the front page shows the right version number again.'],
+      },
+      bn: {
+        title: 'কম্পিউটারে সেটিংস',
+        added: [
+          'কম্পিউটারে সেটিংসের পাশে এখন একটি মেনু আছে, যে পাতা বেছে নেবেন তা তার পাশেই খোলে। ফোনে কিছু বদলায়নি।',
+        ],
+        fixed: ['প্রথম পাতার নিচে আবার সঠিক সংস্করণ নম্বর দেখা যায়।'],
+      },
+    },
+  },
+  {
     version: '5.247.0',
     date: '2026-12-28',
     text: {

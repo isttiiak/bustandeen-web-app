@@ -6,9 +6,12 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { coreResolve } from './coreAlias.js';
+import { rootPkg } from './vite.config.js';
 
 export default defineConfig({
   resolve: coreResolve,
+  // The footer of the prerendered pages; without it the live landing page said "vdev".
+  define: { __APP_VERSION__: JSON.stringify(rootPkg.version) },
   plugins: [react()],
   build: {
     ssr: 'src/seo/entry-server.tsx',
