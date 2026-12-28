@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { useDiscreet } from '../hooks/useDiscreet.js';
 import { useNavigate } from 'react-router';
 import { Cog6ToothIcon } from '@heroicons/react/24/outline';
 import AnimatedBackground from '../components/AnimatedBackground.js';
@@ -31,6 +32,7 @@ import { useCycleAnalyticsPage } from '../components/cycle/useCycleAnalyticsPage
 
 export default function CycleAnalytics() {
   const { t } = useTranslation();
+  const discreet = useDiscreet();
   const navigate = useNavigate();
   const {
     user,
@@ -84,7 +86,11 @@ export default function CycleAnalytics() {
 
   return (
     <AnimatedBackground variant="dark">
-      <h1 className="sr-only">{t('cycleAnalytics.srTitle', 'Rayhanah Analytics')}</h1>
+      <h1 className="sr-only">
+        {discreet
+          ? t('cycleAnalytics.srTitleWellness', 'Wellness analytics')
+          : t('cycleAnalytics.srTitle', 'Rayhanah Analytics')}
+      </h1>
       <div className="px-4 pt-3">
         <div className="max-w-2xl mx-auto flex items-center gap-2">
           <div className="flex-1 min-w-0">

@@ -66,42 +66,45 @@ function OrderList({
           <li
             key={h}
             data-section={h}
-            className="flex items-center gap-2 p-2 pl-3 rounded-control border border-brand-border bg-brand-surface/50"
+            className="flex flex-wrap items-center gap-x-2 p-2 pl-3 rounded-control border border-brand-border bg-brand-surface/50"
           >
             <span className="w-4 text-center text-brand-gold font-bold text-sm tabular-nums">
               {formatLocaleNumber(i + 1)}
             </span>
             <Icon className="w-5 h-5 text-brand-emerald shrink-0" aria-hidden="true" />
-            <span className="flex-1 min-w-0 text-white text-sm font-semibold truncate">
+            {/* The name is never cut: on a very narrow phone the buttons go under it. */}
+            <span className="flex-1 min-w-[4rem] py-1 text-white text-sm font-semibold leading-tight">
               {name(h)}
             </span>
-            <button
-              type="button"
-              onClick={() => onMove(h, -1)}
-              disabled={i === 0}
-              aria-label={t('onboarding.moveUp', 'Move {{habit}} up', { habit: name(h) })}
-              className={ARROW}
-            >
-              <ChevronUpIcon className="w-4 h-4" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onMove(h, 1)}
-              disabled={i === order.length - 1}
-              aria-label={t('onboarding.moveDown', 'Move {{habit}} down', { habit: name(h) })}
-              className={ARROW}
-            >
-              <ChevronDownIcon className="w-4 h-4" aria-hidden="true" />
-            </button>
-            {/* The switch's own input is a 44px square around the small track */}
-            <span className="w-11 h-11 shrink-0 flex items-center justify-center">
-              <Switch
-                size="sm"
-                checked={isOn(h)}
-                disabled={isOn(h) && locked(h)}
-                onChange={(e) => onToggle(h, e.target.checked)}
-                aria-label={switchLabel(h)}
-              />
+            <span className="ml-auto shrink-0 flex items-center">
+              <button
+                type="button"
+                onClick={() => onMove(h, -1)}
+                disabled={i === 0}
+                aria-label={t('onboarding.moveUp', 'Move {{habit}} up', { habit: name(h) })}
+                className={ARROW}
+              >
+                <ChevronUpIcon className="w-4 h-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onMove(h, 1)}
+                disabled={i === order.length - 1}
+                aria-label={t('onboarding.moveDown', 'Move {{habit}} down', { habit: name(h) })}
+                className={ARROW}
+              >
+                <ChevronDownIcon className="w-4 h-4" aria-hidden="true" />
+              </button>
+              {/* The switch's own input is a 44px square around the small track */}
+              <span className="w-11 h-11 shrink-0 flex items-center justify-center">
+                <Switch
+                  size="sm"
+                  checked={isOn(h)}
+                  disabled={isOn(h) && locked(h)}
+                  onChange={(e) => onToggle(h, e.target.checked)}
+                  aria-label={switchLabel(h)}
+                />
+              </span>
             </span>
           </li>
         );

@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { useDiscreet } from '../../hooks/useDiscreet.js';
 import { m as motion } from 'framer-motion';
 import { HeartIcon } from '@heroicons/react/24/outline';
 import { FlowerIcon, LeafIcon } from '../icons/IslamicIcons.js';
@@ -16,6 +17,7 @@ export default function RayhanahArch({
   user: NonNullable<RayhanahPage['user']>;
 }) {
   const { t } = useTranslation();
+  const discreet = useDiscreet();
   const {
     today,
     summary,
@@ -120,6 +122,11 @@ export default function RayhanahArch({
               days: summary?.prediction.avgCycleDays ?? 0,
             })}
           </>
+        ) : discreet ? (
+          t(
+            'rayhanah.firstCycleNoteWellness',
+            'Log your first cycle, and the next one will be predicted from your rhythm.'
+          )
         ) : (
           t(
             'rayhanah.firstCycleNote',

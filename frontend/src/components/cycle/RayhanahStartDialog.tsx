@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useDiscreet } from '../../hooks/useDiscreet.js';
 import { m as motion } from 'framer-motion';
 import { OfflineQueuedError } from '../../utils/syncOutbox.js';
 import { getHijriDate } from '../../utils/islamicCalendar.js';
@@ -17,6 +18,7 @@ import type { RayhanahPage } from './useRayhanahPage.js';
  * Mounted only while it is open, so each time starts with fresh questions. */
 export default function RayhanahStartDialog({ page }: { page: RayhanahPage }) {
   const { t } = useTranslation();
+  const discreet = useDiscreet();
   const { today, summary, startCycle, setStartOpen, startDate, setStartDate } = page;
   const { startType, setStartType, startMark, setStartMark } = page;
 
@@ -149,6 +151,8 @@ export default function RayhanahStartDialog({ page }: { page: RayhanahPage }) {
             >
               {startCycle.isPending ? (
                 <span className="loading loading-spinner loading-sm" />
+              ) : discreet ? (
+                t('rayhanah.beginDaysWellness', 'Begin these days')
               ) : (
                 t('rayhanah.beginRayhanahDays', 'Begin Rayhanah days')
               )}

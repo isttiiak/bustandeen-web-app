@@ -572,7 +572,7 @@
         <path d="<11:81e625cc>">
        "Discreet mode"
       <span class="block text-white/75 text-[13px] leading-relaxed mt-1">
-       "For a shared device. Outside this page nothing mentions or hints at Rayhanah: Home has no row for it, the menu says Wellness, and excused prayers look like prayers that are done. Nothing is recorded as prayed, and this page stays as it is."
+       "For a shared device. Outside this page nothing mentions or hints at Rayhanah: Home has no row for it, the menu says Wellness, and excused prayers look like prayers that are done. Nothing is recorded as prayed, and on this page only the name changes, to Wellness."
      <span class="relative inline-flex shrink-0 items-center w-9 h-5 mt-0.5">
       <input class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=false>
       <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-emerald peer-checked:border-brand-emerald">

@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { useDiscreet } from '../../hooks/useDiscreet.js';
 import { BTN_PRIMARY, OPTION_OFF, OPTION_ON } from '../bustanStyles.js';
 import { NOTE } from './rayhanahShared.js';
 
@@ -16,6 +17,7 @@ export default function RayhanahSchoolQuestion({
   onContinue: () => void;
 }) {
   const { t } = useTranslation();
+  const discreet = useDiscreet();
   return (
     <>
       <p className="font-display text-lg font-bold text-white">
@@ -67,7 +69,9 @@ export default function RayhanahSchoolQuestion({
         {t('rayhanah.school.continue', 'Continue')}
       </button>
       <p className="text-white/70 text-[11px] text-center leading-relaxed">
-        {t('rayhanah.school.later', 'You can change this later in Rayhanah settings.')}
+        {discreet
+          ? t('rayhanah.school.laterWellness', 'You can change this later in Wellness settings.')
+          : t('rayhanah.school.later', 'You can change this later in Rayhanah settings.')}
       </p>
     </>
   );

@@ -249,3 +249,60 @@ test('a wide screen has the rail: the open page is marked, and one click changes
   await page.setViewportSize({ width: 375, height: 812 });
   await expect(rail).toBeHidden();
 });
+
+for (const lang of ['en', 'bn'] as const) {
+  test(`discreet mode: her own pages use the neutral name too (${lang})`, async ({ page }) => {
+    const wellness = lang === 'en' ? /Wellness/ : /সুস্থতা/;
+    await keep(page, { bustandeen_discreet_mode: '1', bustandeen_lang: lang });
+    for (const path of ['/cycle', '/cycle/analytics']) {
+      await demo(page, 'sister', path);
+      await expect(page.getByRole('heading', { level: 1, name: wellness })).toBeAttached();
+      await expect(page.locator('main')).not.toContainText(/Rayhanah|রায়হানাহ/);
+      await page
+        .getByRole('button', { name: lang === 'en' ? 'Settings' : 'সেটিংস', exact: true })
+        .click();
+      const sheet = page.getByRole('dialog', { name: wellness });
+      await expect(sheet.getByRole('heading', { level: 2 })).toHaveText(wellness);
+      // Only the switch that explains discreet mode says what it hides.
+      const others = await sheet
+        .locator('label, h2, h3')
+        .filter({ hasNotText: lang === 'en' ? 'Discreet mode' : 'সংযত মোড' })
+        .allTextContents();
+      expect(others.join(' ')).not.toMatch(/Rayhanah|রায়হানাহ/);
+    }
+  });
+}
+
+for (const [path, sheetName] of [
+  ['/salat', /Salat settings/i],
+  ['/quran', /Quran settings/i],
+] as const) {
+  test(`a guest is offered no reset or delete in the settings of ${path}`, async ({ page }) => {
+    await keep(page, { bustandeen_location: PLACE });
+    await page.goto(`${path}?settings=1`);
+    const sheet = page.getByRole('dialog', { name: sheetName });
+    await expect(sheet).toBeVisible();
+    await expect(sheet.getByText(/Fresh start|Reset progress/)).toHaveCount(0);
+    await expect(sheet.locator('a[href="/settings/erase"]')).toHaveCount(0);
+  });
+}
+
+for (const width of [320, 360, 375])
+  for (const lang of ['en', 'bn'] as const) {
+    test(`Quick sections shows every name in full at ${width} (${lang})`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await keep(page, { bustandeen_lang: lang });
+      await demo(page, 'sister', '/settings/home');
+      const rows = page.locator('main li[data-section]');
+      await expect(rows.first()).toBeVisible();
+      const cut = await rows.evaluateAll((all) =>
+        all
+          .flatMap((li) => [li, ...li.querySelectorAll('span')])
+          .filter(
+            (el) => el.textContent && el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1
+          )
+          .map((el) => el.textContent)
+      );
+      expect(cut).toEqual([]);
+    });
+  }

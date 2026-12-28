@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useDiscreet } from '../../hooks/useDiscreet.js';
 import { BTN_PRIMARY, BTN_QUIET, CARD, OPTION_OFF, OPTION_ON } from '../bustanStyles.js';
 import { formatDayMonth } from '../../utils/localeDate.js';
 import type { LastDayQuestion } from '../../utils/rayhanahState.js';
@@ -29,6 +30,7 @@ export function LastDayForm({
   onCancel?: (() => void) | undefined;
 }) {
   const { t } = useTranslation();
+  const discreet = useDiscreet();
   const saved = q.log.lastExcusedDay ?? null;
   const dayOf: Record<'usual' | 'longest', string | null> = {
     usual: q.usual === null ? null : shiftStr(q.log.startDate, q.usual - 1),
@@ -101,11 +103,17 @@ export function LastDayForm({
               day: q.dayCount,
             })}{' '}
         {q.log.type === 'nifas'
-          ? t(
-              'rayhanah.lastDay.longestNifas',
-              'For post-natal bleeding Rayhanah counts {{max, number}} days as the longest.',
-              { max: q.maxDays }
-            )
+          ? discreet
+            ? t(
+                'rayhanah.lastDay.longestNifasWellness',
+                'For post-natal bleeding this page counts {{max, number}} days as the longest.',
+                { max: q.maxDays }
+              )
+            : t(
+                'rayhanah.lastDay.longestNifas',
+                'For post-natal bleeding Rayhanah counts {{max, number}} days as the longest.',
+                { max: q.maxDays }
+              )
           : madhab === 'hanafi'
             ? t(
                 'rayhanah.lastDay.longestHanafi',
