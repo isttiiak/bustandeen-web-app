@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useDiscreet } from '../../hooks/useDiscreet.js';
 import { m as motion } from 'framer-motion';
 import CycleGuidance from '../CycleGuidance.js';
 import { FlowerIcon } from '../icons/IslamicIcons.js';
@@ -24,6 +25,7 @@ export default function RayhanahActiveArch({
   arch: string;
 }) {
   const { t } = useTranslation();
+  const discreet = useDiscreet();
   const { today, summary, lastDay, saveLastDay, stillGoing, sayStillGoing, openEnd } = page;
   const { endCycle, editCycle } = page;
   const [changing, setChanging] = useState(false);
@@ -92,7 +94,9 @@ export default function RayhanahActiveArch({
         <p className="text-brand-pink text-xs font-bold uppercase tracking-widest">
           {active.type === 'nifas'
             ? t('rayhanah.nifasHeader', 'Nifās: post-natal rest')
-            : t('rayhanah.haydHeader', 'Rayhanah days')}
+            : discreet
+              ? t('rayhanah.haydHeaderWellness', 'Excused days')
+              : t('rayhanah.haydHeader', 'Rayhanah days')}
         </p>
         <h2 className="font-display text-4xl font-bold text-white mt-2 leading-tight">
           {t('rayhanah.dayCount', 'Day {{count, number}}', { count: active.dayCount })}

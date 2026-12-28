@@ -9,6 +9,7 @@ import type { useAddPastCycle } from '../../hooks/useCycle.js';
 
 // The hook's module reads the stores and the API client, which need a browser.
 vi.mock('../../hooks/useCycle.js', () => ({}));
+vi.mock('../../hooks/useDiscreet.js', () => ({ useDiscreet: () => false }));
 vi.mock('../../utils/syncOutbox.js', () => ({ OfflineQueuedError: class extends Error {} }));
 
 import { CyclePastPeriodForm } from './CyclePastPeriodDialog.js';

@@ -176,25 +176,26 @@
              <p class="text-white/70 text-xs leading-snug mt-0.5 mb-2">
               "A few taps for each habit, in this order. The prayer row in the arch always stays."
              <ol aria-label="Quick sections" class="space-y-2" data-testid="home-sections">
-              <li class="flex items-center gap-2 p-2 pl-3 rounded-control border border-brand-border bg-brand-surface/50" data-section="salat">
+              <li class="flex flex-wrap items-center gap-x-2 p-2 pl-3 rounded-control border border-brand-border bg-brand-surface/50" data-section="salat">
                <span class="w-4 text-center text-brand-gold font-bold text-sm tabular-nums">
                 "1"
                <svg aria-hidden="true" class="w-5 h-5 text-brand-emerald shrink-0" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
                 <path d="<105:cc4257f9>">
-               <span class="flex-1 min-w-0 text-white text-sm font-semibold truncate">
+               <span class="flex-1 min-w-[4rem] py-1 text-white text-sm font-semibold leading-tight">
                 "Prayer timeline"
-               <button aria-label="Move Prayer timeline up" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" disabled="" type="button">
-                <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                 <path d="<26:9a55c0b0>" stroke-linecap="round" stroke-linejoin="round">
-               <button aria-label="Move Prayer timeline down" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" type="button">
-                <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                 <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
-               <span class="w-11 h-11 shrink-0 flex items-center justify-center">
-                <span class="relative inline-flex shrink-0 items-center w-9 h-5 ">
-                 <input aria-label="Show Prayer timeline on Home" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=false>
-                 <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-emerald peer-checked:border-brand-emerald">
-                 <span aria-hidden="true" class="absolute left-[3px] top-1/2 -translate-y-1/2 rounded-full bg-white/60 shadow-elev-1 transition-transform motion-reduce:transition-none peer-checked:bg-on-color peer-disabled:opacity-50 w-3.5 h-3.5 peer-checked:translate-x-4">
-              <li class="flex items-center gap-2 p-2 pl-3 rounded-control border border-brand-border bg-brand-surface/50" data-section="zikr">
+               <span class="ml-auto shrink-0 flex items-center">
+                <button aria-label="Move Prayer timeline up" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" disabled="" type="button">
+                 <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="<26:9a55c0b0>" stroke-linecap="round" stroke-linejoin="round">
+                <button aria-label="Move Prayer timeline down" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" type="button">
+                 <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
+                <span class="w-11 h-11 shrink-0 flex items-center justify-center">
+                 <span class="relative inline-flex shrink-0 items-center w-9 h-5 ">
+                  <input aria-label="Show Prayer timeline on Home" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=false>
+                  <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-emerald peer-checked:border-brand-emerald">
+                  <span aria-hidden="true" class="absolute left-[3px] top-1/2 -translate-y-1/2 rounded-full bg-white/60 shadow-elev-1 transition-transform motion-reduce:transition-none peer-checked:bg-on-color peer-disabled:opacity-50 w-3.5 h-3.5 peer-checked:translate-x-4">
+              <li class="flex flex-wrap items-center gap-x-2 p-2 pl-3 rounded-control border border-brand-border bg-brand-surface/50" data-section="zikr">
                <span class="w-4 text-center text-brand-gold font-bold text-sm tabular-nums">
                 "2"
                <svg aria-hidden="true" class="w-5 h-5 text-brand-emerald shrink-0" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
@@ -208,55 +209,58 @@
                 <circle cx="18.18" cy="11.01" fill="currentColor" r="1.5" stroke="none">
                 <circle cx="15.82" cy="14.26" fill="currentColor" r="1.5" stroke="none">
                 <path d="<27:5bfdcc38>">
-               <span class="flex-1 min-w-0 text-white text-sm font-semibold truncate">
+               <span class="flex-1 min-w-[4rem] py-1 text-white text-sm font-semibold leading-tight">
                 "Zikr"
-               <button aria-label="Move Zikr up" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" type="button">
-                <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                 <path d="<26:9a55c0b0>" stroke-linecap="round" stroke-linejoin="round">
-               <button aria-label="Move Zikr down" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" type="button">
-                <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                 <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
-               <span class="w-11 h-11 shrink-0 flex items-center justify-center">
-                <span class="relative inline-flex shrink-0 items-center w-9 h-5 ">
-                 <input aria-label="Show Zikr on Home" checked="" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=true>
-                 <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-emerald peer-checked:border-brand-emerald">
-                 <span aria-hidden="true" class="absolute left-[3px] top-1/2 -translate-y-1/2 rounded-full bg-white/60 shadow-elev-1 transition-transform motion-reduce:transition-none peer-checked:bg-on-color peer-disabled:opacity-50 w-3.5 h-3.5 peer-checked:translate-x-4">
-              <li class="flex items-center gap-2 p-2 pl-3 rounded-control border border-brand-border bg-brand-surface/50" data-section="quran">
+               <span class="ml-auto shrink-0 flex items-center">
+                <button aria-label="Move Zikr up" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" type="button">
+                 <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="<26:9a55c0b0>" stroke-linecap="round" stroke-linejoin="round">
+                <button aria-label="Move Zikr down" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" type="button">
+                 <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
+                <span class="w-11 h-11 shrink-0 flex items-center justify-center">
+                 <span class="relative inline-flex shrink-0 items-center w-9 h-5 ">
+                  <input aria-label="Show Zikr on Home" checked="" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=true>
+                  <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-emerald peer-checked:border-brand-emerald">
+                  <span aria-hidden="true" class="absolute left-[3px] top-1/2 -translate-y-1/2 rounded-full bg-white/60 shadow-elev-1 transition-transform motion-reduce:transition-none peer-checked:bg-on-color peer-disabled:opacity-50 w-3.5 h-3.5 peer-checked:translate-x-4">
+              <li class="flex flex-wrap items-center gap-x-2 p-2 pl-3 rounded-control border border-brand-border bg-brand-surface/50" data-section="quran">
                <span class="w-4 text-center text-brand-gold font-bold text-sm tabular-nums">
                 "3"
                <svg aria-hidden="true" class="w-5 h-5 text-brand-emerald shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">
-               <span class="flex-1 min-w-0 text-white text-sm font-semibold truncate">
+               <span class="flex-1 min-w-[4rem] py-1 text-white text-sm font-semibold leading-tight">
                 "Quran"
-               <button aria-label="Move Quran up" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" type="button">
-                <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                 <path d="<26:9a55c0b0>" stroke-linecap="round" stroke-linejoin="round">
-               <button aria-label="Move Quran down" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" type="button">
-                <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                 <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
-               <span class="w-11 h-11 shrink-0 flex items-center justify-center">
-                <span class="relative inline-flex shrink-0 items-center w-9 h-5 ">
-                 <input aria-label="Show Quran on Home" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=false>
-                 <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-emerald peer-checked:border-brand-emerald">
-                 <span aria-hidden="true" class="absolute left-[3px] top-1/2 -translate-y-1/2 rounded-full bg-white/60 shadow-elev-1 transition-transform motion-reduce:transition-none peer-checked:bg-on-color peer-disabled:opacity-50 w-3.5 h-3.5 peer-checked:translate-x-4">
-              <li class="flex items-center gap-2 p-2 pl-3 rounded-control border border-brand-border bg-brand-surface/50" data-section="fasting">
+               <span class="ml-auto shrink-0 flex items-center">
+                <button aria-label="Move Quran up" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" type="button">
+                 <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="<26:9a55c0b0>" stroke-linecap="round" stroke-linejoin="round">
+                <button aria-label="Move Quran down" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" type="button">
+                 <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
+                <span class="w-11 h-11 shrink-0 flex items-center justify-center">
+                 <span class="relative inline-flex shrink-0 items-center w-9 h-5 ">
+                  <input aria-label="Show Quran on Home" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=false>
+                  <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-emerald peer-checked:border-brand-emerald">
+                  <span aria-hidden="true" class="absolute left-[3px] top-1/2 -translate-y-1/2 rounded-full bg-white/60 shadow-elev-1 transition-transform motion-reduce:transition-none peer-checked:bg-on-color peer-disabled:opacity-50 w-3.5 h-3.5 peer-checked:translate-x-4">
+              <li class="flex flex-wrap items-center gap-x-2 p-2 pl-3 rounded-control border border-brand-border bg-brand-surface/50" data-section="fasting">
                <span class="w-4 text-center text-brand-gold font-bold text-sm tabular-nums">
                 "4"
                <svg aria-hidden="true" class="w-5 h-5 text-brand-emerald shrink-0" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
                 <path d="<48:f4c03581>">
-               <span class="flex-1 min-w-0 text-white text-sm font-semibold truncate">
+               <span class="flex-1 min-w-[4rem] py-1 text-white text-sm font-semibold leading-tight">
                 "Fasting"
-               <button aria-label="Move Fasting up" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" type="button">
-                <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                 <path d="<26:9a55c0b0>" stroke-linecap="round" stroke-linejoin="round">
-               <button aria-label="Move Fasting down" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" disabled="" type="button">
-                <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                 <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
-               <span class="w-11 h-11 shrink-0 flex items-center justify-center">
-                <span class="relative inline-flex shrink-0 items-center w-9 h-5 ">
-                 <input aria-label="Show Fasting on Home" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=false>
-                 <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-emerald peer-checked:border-brand-emerald">
-                 <span aria-hidden="true" class="absolute left-[3px] top-1/2 -translate-y-1/2 rounded-full bg-white/60 shadow-elev-1 transition-transform motion-reduce:transition-none peer-checked:bg-on-color peer-disabled:opacity-50 w-3.5 h-3.5 peer-checked:translate-x-4">
+               <span class="ml-auto shrink-0 flex items-center">
+                <button aria-label="Move Fasting up" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" type="button">
+                 <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="<26:9a55c0b0>" stroke-linecap="round" stroke-linejoin="round">
+                <button aria-label="Move Fasting down" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" disabled="" type="button">
+                 <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
+                <span class="w-11 h-11 shrink-0 flex items-center justify-center">
+                 <span class="relative inline-flex shrink-0 items-center w-9 h-5 ">
+                  <input aria-label="Show Fasting on Home" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=false>
+                  <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-emerald peer-checked:border-brand-emerald">
+                  <span aria-hidden="true" class="absolute left-[3px] top-1/2 -translate-y-1/2 rounded-full bg-white/60 shadow-elev-1 transition-transform motion-reduce:transition-none peer-checked:bg-on-color peer-disabled:opacity-50 w-3.5 h-3.5 peer-checked:translate-x-4">
              <label class="mt-2 flex items-center gap-4 p-3 rounded-control border border-brand-border bg-brand-surface/50 opacity-60">
               <span class="relative inline-flex shrink-0 items-center w-11 h-6 ">
                <input class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" disabled="" role="switch" type="checkbox" checked=false>
@@ -282,25 +286,26 @@
               <p class="text-white/70 text-xs">
                "Rows on the card, in this order"
               <ol aria-label="Rows on the card, in this order" class="space-y-2" data-testid="home-goal-rows">
-               <li class="flex items-center gap-2 p-2 pl-3 rounded-control border border-brand-border bg-brand-surface/50" data-section="salat">
+               <li class="flex flex-wrap items-center gap-x-2 p-2 pl-3 rounded-control border border-brand-border bg-brand-surface/50" data-section="salat">
                 <span class="w-4 text-center text-brand-gold font-bold text-sm tabular-nums">
                  "1"
                 <svg aria-hidden="true" class="w-5 h-5 text-brand-emerald shrink-0" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
                  <path d="<105:cc4257f9>">
-                <span class="flex-1 min-w-0 text-white text-sm font-semibold truncate">
+                <span class="flex-1 min-w-[4rem] py-1 text-white text-sm font-semibold leading-tight">
                  "Salat"
-                <button aria-label="Move Salat up" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" disabled="" type="button">
-                 <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path d="<26:9a55c0b0>" stroke-linecap="round" stroke-linejoin="round">
-                <button aria-label="Move Salat down" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" type="button">
-                 <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
-                <span class="w-11 h-11 shrink-0 flex items-center justify-center">
-                 <span class="relative inline-flex shrink-0 items-center w-9 h-5 ">
-                  <input aria-label="Show Salat on the goals card" checked="" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=true>
-                  <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-emerald peer-checked:border-brand-emerald">
-                  <span aria-hidden="true" class="absolute left-[3px] top-1/2 -translate-y-1/2 rounded-full bg-white/60 shadow-elev-1 transition-transform motion-reduce:transition-none peer-checked:bg-on-color peer-disabled:opacity-50 w-3.5 h-3.5 peer-checked:translate-x-4">
-               <li class="flex items-center gap-2 p-2 pl-3 rounded-control border border-brand-border bg-brand-surface/50" data-section="zikr">
+                <span class="ml-auto shrink-0 flex items-center">
+                 <button aria-label="Move Salat up" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" disabled="" type="button">
+                  <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                   <path d="<26:9a55c0b0>" stroke-linecap="round" stroke-linejoin="round">
+                 <button aria-label="Move Salat down" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" type="button">
+                  <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                   <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
+                 <span class="w-11 h-11 shrink-0 flex items-center justify-center">
+                  <span class="relative inline-flex shrink-0 items-center w-9 h-5 ">
+                   <input aria-label="Show Salat on the goals card" checked="" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=true>
+                   <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-emerald peer-checked:border-brand-emerald">
+                   <span aria-hidden="true" class="absolute left-[3px] top-1/2 -translate-y-1/2 rounded-full bg-white/60 shadow-elev-1 transition-transform motion-reduce:transition-none peer-checked:bg-on-color peer-disabled:opacity-50 w-3.5 h-3.5 peer-checked:translate-x-4">
+               <li class="flex flex-wrap items-center gap-x-2 p-2 pl-3 rounded-control border border-brand-border bg-brand-surface/50" data-section="zikr">
                 <span class="w-4 text-center text-brand-gold font-bold text-sm tabular-nums">
                  "2"
                 <svg aria-hidden="true" class="w-5 h-5 text-brand-emerald shrink-0" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
@@ -314,55 +319,58 @@
                  <circle cx="18.18" cy="11.01" fill="currentColor" r="1.5" stroke="none">
                  <circle cx="15.82" cy="14.26" fill="currentColor" r="1.5" stroke="none">
                  <path d="<27:5bfdcc38>">
-                <span class="flex-1 min-w-0 text-white text-sm font-semibold truncate">
+                <span class="flex-1 min-w-[4rem] py-1 text-white text-sm font-semibold leading-tight">
                  "Zikr"
-                <button aria-label="Move Zikr up" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" type="button">
-                 <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path d="<26:9a55c0b0>" stroke-linecap="round" stroke-linejoin="round">
-                <button aria-label="Move Zikr down" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" type="button">
-                 <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
-                <span class="w-11 h-11 shrink-0 flex items-center justify-center">
-                 <span class="relative inline-flex shrink-0 items-center w-9 h-5 ">
-                  <input aria-label="Show Zikr on the goals card" checked="" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=true>
-                  <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-emerald peer-checked:border-brand-emerald">
-                  <span aria-hidden="true" class="absolute left-[3px] top-1/2 -translate-y-1/2 rounded-full bg-white/60 shadow-elev-1 transition-transform motion-reduce:transition-none peer-checked:bg-on-color peer-disabled:opacity-50 w-3.5 h-3.5 peer-checked:translate-x-4">
-               <li class="flex items-center gap-2 p-2 pl-3 rounded-control border border-brand-border bg-brand-surface/50" data-section="quran">
+                <span class="ml-auto shrink-0 flex items-center">
+                 <button aria-label="Move Zikr up" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" type="button">
+                  <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                   <path d="<26:9a55c0b0>" stroke-linecap="round" stroke-linejoin="round">
+                 <button aria-label="Move Zikr down" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" type="button">
+                  <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                   <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
+                 <span class="w-11 h-11 shrink-0 flex items-center justify-center">
+                  <span class="relative inline-flex shrink-0 items-center w-9 h-5 ">
+                   <input aria-label="Show Zikr on the goals card" checked="" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=true>
+                   <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-emerald peer-checked:border-brand-emerald">
+                   <span aria-hidden="true" class="absolute left-[3px] top-1/2 -translate-y-1/2 rounded-full bg-white/60 shadow-elev-1 transition-transform motion-reduce:transition-none peer-checked:bg-on-color peer-disabled:opacity-50 w-3.5 h-3.5 peer-checked:translate-x-4">
+               <li class="flex flex-wrap items-center gap-x-2 p-2 pl-3 rounded-control border border-brand-border bg-brand-surface/50" data-section="quran">
                 <span class="w-4 text-center text-brand-gold font-bold text-sm tabular-nums">
                  "3"
                 <svg aria-hidden="true" class="w-5 h-5 text-brand-emerald shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                  <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">
-                <span class="flex-1 min-w-0 text-white text-sm font-semibold truncate">
+                <span class="flex-1 min-w-[4rem] py-1 text-white text-sm font-semibold leading-tight">
                  "Quran"
-                <button aria-label="Move Quran up" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" type="button">
-                 <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path d="<26:9a55c0b0>" stroke-linecap="round" stroke-linejoin="round">
-                <button aria-label="Move Quran down" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" type="button">
-                 <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
-                <span class="w-11 h-11 shrink-0 flex items-center justify-center">
-                 <span class="relative inline-flex shrink-0 items-center w-9 h-5 ">
-                  <input aria-label="Show Quran on the goals card" checked="" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=true>
-                  <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-emerald peer-checked:border-brand-emerald">
-                  <span aria-hidden="true" class="absolute left-[3px] top-1/2 -translate-y-1/2 rounded-full bg-white/60 shadow-elev-1 transition-transform motion-reduce:transition-none peer-checked:bg-on-color peer-disabled:opacity-50 w-3.5 h-3.5 peer-checked:translate-x-4">
-               <li class="flex items-center gap-2 p-2 pl-3 rounded-control border border-brand-border bg-brand-surface/50" data-section="fasting">
+                <span class="ml-auto shrink-0 flex items-center">
+                 <button aria-label="Move Quran up" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" type="button">
+                  <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                   <path d="<26:9a55c0b0>" stroke-linecap="round" stroke-linejoin="round">
+                 <button aria-label="Move Quran down" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" type="button">
+                  <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                   <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
+                 <span class="w-11 h-11 shrink-0 flex items-center justify-center">
+                  <span class="relative inline-flex shrink-0 items-center w-9 h-5 ">
+                   <input aria-label="Show Quran on the goals card" checked="" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=true>
+                   <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-emerald peer-checked:border-brand-emerald">
+                   <span aria-hidden="true" class="absolute left-[3px] top-1/2 -translate-y-1/2 rounded-full bg-white/60 shadow-elev-1 transition-transform motion-reduce:transition-none peer-checked:bg-on-color peer-disabled:opacity-50 w-3.5 h-3.5 peer-checked:translate-x-4">
+               <li class="flex flex-wrap items-center gap-x-2 p-2 pl-3 rounded-control border border-brand-border bg-brand-surface/50" data-section="fasting">
                 <span class="w-4 text-center text-brand-gold font-bold text-sm tabular-nums">
                  "4"
                 <svg aria-hidden="true" class="w-5 h-5 text-brand-emerald shrink-0" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
                  <path d="<48:f4c03581>">
-                <span class="flex-1 min-w-0 text-white text-sm font-semibold truncate">
+                <span class="flex-1 min-w-[4rem] py-1 text-white text-sm font-semibold leading-tight">
                  "Fasting"
-                <button aria-label="Move Fasting up" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" type="button">
-                 <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path d="<26:9a55c0b0>" stroke-linecap="round" stroke-linejoin="round">
-                <button aria-label="Move Fasting down" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" disabled="" type="button">
-                 <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
-                <span class="w-11 h-11 shrink-0 flex items-center justify-center">
-                 <span class="relative inline-flex shrink-0 items-center w-9 h-5 ">
-                  <input aria-label="Show Fasting on the goals card" checked="" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=true>
-                  <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-emerald peer-checked:border-brand-emerald">
-                  <span aria-hidden="true" class="absolute left-[3px] top-1/2 -translate-y-1/2 rounded-full bg-white/60 shadow-elev-1 transition-transform motion-reduce:transition-none peer-checked:bg-on-color peer-disabled:opacity-50 w-3.5 h-3.5 peer-checked:translate-x-4">
+                <span class="ml-auto shrink-0 flex items-center">
+                 <button aria-label="Move Fasting up" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" type="button">
+                  <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                   <path d="<26:9a55c0b0>" stroke-linecap="round" stroke-linejoin="round">
+                 <button aria-label="Move Fasting down" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" disabled="" type="button">
+                  <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                   <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
+                 <span class="w-11 h-11 shrink-0 flex items-center justify-center">
+                  <span class="relative inline-flex shrink-0 items-center w-9 h-5 ">
+                   <input aria-label="Show Fasting on the goals card" checked="" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=true>
+                   <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-emerald peer-checked:border-brand-emerald">
+                   <span aria-hidden="true" class="absolute left-[3px] top-1/2 -translate-y-1/2 rounded-full bg-white/60 shadow-elev-1 transition-transform motion-reduce:transition-none peer-checked:bg-on-color peer-disabled:opacity-50 w-3.5 h-3.5 peer-checked:translate-x-4">
               <label class="flex items-center gap-4 p-3 rounded-control border border-brand-border bg-brand-surface/50 cursor-pointer hover:border-brand-emerald/40">
                <span class="relative inline-flex shrink-0 items-center w-11 h-6 ">
                 <input checked="" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=true>

@@ -21,6 +21,28 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.248.3',
+    date: '2026-12-29',
+    text: {
+      en: {
+        title: 'Small fixes around Settings',
+        fixed: [
+          'With discreet mode on, the Rayhanah pages and their settings now say Wellness too.',
+          'On a narrow phone, the names under Quick sections in the Home settings are shown in full.',
+          'Without an account, the Salat and Quran settings no longer show reset buttons that could not do anything.',
+        ],
+      },
+      bn: {
+        title: 'সেটিংসে ছোট কিছু ঠিক করা',
+        fixed: [
+          'সংযত মোড চালু থাকলে রায়হানাহর পাতাগুলো ও সেগুলোর সেটিংসেও এখন "সুস্থতা" লেখা থাকে।',
+          'ছোট পর্দার ফোনে হোমের সেটিংসে অংশগুলোর নাম এখন পুরোটা দেখা যায়।',
+          'অ্যাকাউন্ট না থাকলে নামায ও কুরআনের সেটিংসে রিসেটের বোতাম আর দেখা যায় না, কারণ সেগুলো কোনো কাজে আসত না।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.248.2',
     date: '2026-12-29',
     text: {

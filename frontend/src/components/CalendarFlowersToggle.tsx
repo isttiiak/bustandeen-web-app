@@ -15,7 +15,9 @@ export default function CalendarFlowersToggle({ className = '' }: { className?: 
     <label className={`flex items-start justify-between gap-3 cursor-pointer ${className}`}>
       <span className="flex-1 min-w-0">
         <span className="block text-white text-sm font-semibold">
-          {t('rayhanah.calendarFlowers', 'Rayhanah days on the prayer calendar')}
+          {discreet
+            ? t('rayhanah.calendarFlowersWellness', 'Excused days on the prayer calendar')
+            : t('rayhanah.calendarFlowers', 'Rayhanah days on the prayer calendar')}
         </span>
         <span className="block text-white/75 text-[13px] leading-relaxed mt-1">
           {t(
@@ -45,7 +47,11 @@ export default function CalendarFlowersToggle({ className = '' }: { className?: 
         className="mt-0.5"
         checked={on}
         onChange={(e) => setOn(e.target.checked)}
-        aria-label={t('rayhanah.calendarFlowers', 'Rayhanah days on the prayer calendar')}
+        aria-label={
+          discreet
+            ? t('rayhanah.calendarFlowersWellness', 'Excused days on the prayer calendar')
+            : t('rayhanah.calendarFlowers', 'Rayhanah days on the prayer calendar')
+        }
       />
     </label>
   );
