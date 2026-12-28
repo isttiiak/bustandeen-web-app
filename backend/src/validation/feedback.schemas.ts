@@ -7,6 +7,9 @@ export const submitFeedbackSchema = z.object({
     message: z.string().trim().min(10).max(4000),
     category: z.array(z.string().trim().max(100)).max(10).default([]),
     kind: z.enum(['feedback', 'contact']),
+    // The app language, for the confirmation email. A page from before v5.243.0
+    // does not send it.
+    lang: z.enum(['en', 'bn']).default('en'),
     // Honeypot — a human never fills this in. Checked in the controller, not
     // enforced by the schema (a filled botcheck should be silently dropped,
     // not surfaced as a validation error a real bot could learn from).

@@ -174,6 +174,10 @@ function ReplyForm({ message, onClose }: { message: AdminFeedbackMessage; onClos
   );
 }
 
+/** What the subject of every email about a message ends with (feedbackRef on the
+ *  server). It still finds the mail in Zoho when the name is gone. */
+const emailRef = (id: string) => `#${id.slice(-6).toUpperCase()}`;
+
 /** One message of the feedback queue. */
 export function FeedbackCard({ message }: { message: AdminFeedbackMessage }) {
   const { t } = useTranslation();
@@ -201,6 +205,9 @@ export function FeedbackCard({ message }: { message: AdminFeedbackMessage }) {
           <p className="text-white/70 text-xs mt-0.5">
             {message.kind === 'contact' ? 'Contact' : 'Feedback'}
             {message.category.length > 0 && `: ${message.category.join(', ')}`}
+          </p>
+          <p className="text-white/70 text-xs mt-0.5">
+            In the email subject: <span className="select-all">{emailRef(message._id)}</span>
           </p>
         </div>
         <span

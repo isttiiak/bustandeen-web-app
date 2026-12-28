@@ -21,6 +21,34 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.243.0',
+    date: '2026-12-28',
+    text: {
+      en: {
+        title: 'Feedback in your language, and forgotten with your account',
+        added: [
+          'When you send feedback while using Bustandeen in Bangla, the email that says your message arrived is now in Bangla too.',
+          'Before you delete your account, Settings now tells you where to write if you also want the emails you sent us deleted.',
+        ],
+        fixed: [
+          'When you delete your account, your name and email are now also removed from the feedback you sent. Before this, they could stay.',
+          'If you were signed in when you sent feedback, it is now part of your backup.',
+        ],
+      },
+      bn: {
+        title: 'মতামতের ইমেইল এখন বাংলায়, আর অ্যাকাউন্ট মুছলে নামও মুছে যায়',
+        added: [
+          'বাংলায় Bustandeen ব্যবহার করে মতামত পাঠালে, বার্তা পৌঁছানোর ইমেইলটিও এখন বাংলায় আসে।',
+          'আমাদের পাঠানো আপনার ইমেইলও মুছে দিতে চাইলে কোথায় লিখবেন, অ্যাকাউন্ট মোছার আগে সেটিংসে এখন তা বলা থাকে।',
+        ],
+        fixed: [
+          'অ্যাকাউন্ট মুছলে আপনার পাঠানো মতামত থেকেও এখন আপনার নাম ও ইমেইল মুছে যায়। আগে তা থেকে যেতে পারত।',
+          'সাইন ইন করা অবস্থায় মতামত পাঠালে তা এখন আপনার ব্যাকআপেও থাকে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.242.0',
     date: '2026-12-28',
     text: {

@@ -1,11 +1,9 @@
 import { useMutation } from '@tanstack/react-query';
 import api from '../lib/api.js';
-import i18n from '../i18n.js';
+import { emailLang } from '../utils/emailLang.js';
 
 // Account emails (forgot password, email verification) are sent by our server
 // with a link to bustandeen.com/auth/action, not by Firebase's templates.
-
-const emailLang = (): 'en' | 'bn' => (i18n.language?.startsWith('bn') ? 'bn' : 'en');
 
 /** Always resolves for a well-formed email: the server never says whether
  *  an account exists. */

@@ -39,6 +39,18 @@ import UpdateEmailCampaign from '../models/UpdateEmailCampaign.js';
  * (ZikrRequest.userId is required, campaign recipients need a uid). */
 export const DELETED_ACCOUNT_ID = 'deleted-account';
 const DELETED_ACCOUNT_NAME = 'Deleted account';
+/** What is left of a feedback message when its sender deletes their account. */
+const ANONYMOUS_FEEDBACK = {
+  $set: {
+    userId: null,
+    name: DELETED_ACCOUNT_NAME,
+    email: '',
+    ipAddress: null,
+    // The team's own words about the person, and answers that name them.
+    adminNote: null,
+    replies: [],
+  },
+};
 
 // Belt-and-braces: the Zod schema catches invalid photoUrls at the HTTP boundary;
 // this helper protects direct service calls (backup restore, future callers).
@@ -263,20 +275,17 @@ export async function purgeAccountData(uid: string): Promise<void> {
       }
     ),
     // Admin records that are kept, unlinked from the person.
-    FeedbackMessage.updateMany(
-      { userId: uid },
-      {
-        $set: {
-          userId: null,
-          name: DELETED_ACCOUNT_NAME,
-          email: '',
-          ipAddress: null,
-          // The team's own words about the person, and answers that name them.
-          adminNote: null,
-          replies: [],
-        },
-      }
-    ),
+    FeedbackMessage.updateMany({ userId: uid }, ANONYMOUS_FEEDBACK),
+    // Sent before v5.243.0 (no account was saved) or while signed out: known only
+    // by the address, whatever its capitals.
+    ...(email
+      ? [
+          FeedbackMessage.updateMany({ userId: null, email }, ANONYMOUS_FEEDBACK).collation({
+            locale: 'en',
+            strength: 2,
+          }),
+        ]
+      : []),
     ZikrRequest.updateMany(
       { userId: uid },
       { $set: { userId: DELETED_ACCOUNT_ID }, $unset: { userEmail: '' } }

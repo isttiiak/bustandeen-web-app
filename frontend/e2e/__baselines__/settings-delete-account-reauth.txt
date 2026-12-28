@@ -902,7 +902,7 @@
           <p class="text-red-400 font-bold text-sm mb-1">
            "Delete account"
           <p class="text-white/75 text-[11px] mb-3">
-           "Permanently removes everything you logged and your login. Messages you sent us stay without your name or email (see Privacy). This cannot be undone."
+           "Permanently removes everything you logged and your login. Messages you sent us stay without your name or email (see Privacy). Emails with those messages stay in our mailbox only as long as we need them; if you want them deleted too, write to ansar@bustandeen.com. This cannot be undone."
           <div class="space-y-2">
            <p class="text-white/85 text-xs">
             "For your security, please verify it’s really you before we delete everything."

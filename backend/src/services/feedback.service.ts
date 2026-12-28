@@ -1,5 +1,9 @@
 import mongoose from 'mongoose';
-import FeedbackMessage, { IFeedbackMessage, FeedbackStatus } from '../models/FeedbackMessage.js';
+import FeedbackMessage, {
+  IFeedbackMessage,
+  FeedbackLang,
+  FeedbackStatus,
+} from '../models/FeedbackMessage.js';
 import { sendMail, EmailSender } from './email.service.js';
 import {
   feedbackNotifyAdminEmail,
@@ -24,6 +28,7 @@ export interface SubmitFeedbackInput {
   message: string;
   category: string[];
   kind: 'feedback' | 'contact';
+  lang: FeedbackLang;
 }
 
 export const submitFeedback = async (
@@ -41,6 +46,7 @@ export const submitFeedback = async (
     message: input.message.trim(),
     category: input.category,
     kind: input.kind,
+    lang: input.lang,
     userId,
     ipAddress,
     emailMessageId,
@@ -49,10 +55,10 @@ export const submitFeedback = async (
   // Confirmation to the sender establishes the thread; admin-notify is a
   // separate, fixed internal email — both best-effort, never block the
   // submission response on either.
-  const receivedText = feedbackReceivedText(doc.kind);
+  const receivedText = feedbackReceivedText(doc.kind, doc.lang);
   await sendMail({
     to: doc.email,
-    subject: RECEIVED_SUBJECT(doc.kind, doc._id.toString()),
+    subject: RECEIVED_SUBJECT(doc.kind, doc._id.toString(), doc.lang),
     text: receivedText,
     html: toSimpleHtml(receivedText),
     from: 'ansar',
@@ -206,7 +212,7 @@ export const replyToFeedback = async (
 
   const messageId = await sendMail({
     to: doc.email,
-    subject: REPLY_SUBJECT(doc.kind, doc._id.toString()),
+    subject: REPLY_SUBJECT(doc.kind, doc._id.toString(), doc.lang),
     text: body,
     html: toSimpleHtml(body),
     from: sender,

@@ -7,6 +7,9 @@ const SIGN_OFF_LEAD = 'Warm regards,';
 /** Default sign-off, used by every system-voiced email. */
 export const SIGN_OFF = `${SIGN_OFF_LEAD}\nBustandeen\n${EMAIL_TAGLINE}`;
 
+/** The same in Bangla, with the lead the account emails use. */
+export const SIGN_OFF_BN = `শুভেচ্ছান্তে,\nBustandeen\n${EMAIL_TAGLINE}`;
+
 /** Personal sign-off for emails that come from the founder's own mailbox. */
 export const founderSignOff = (name: string, title: string): string =>
   `${SIGN_OFF_LEAD}\n${name}\n${title}\n${EMAIL_TAGLINE}`;
