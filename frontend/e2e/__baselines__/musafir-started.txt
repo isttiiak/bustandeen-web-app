@@ -128,8 +128,16 @@
           <path d="<181:524da663>" stroke-linecap="round" stroke-linejoin="round">
          <span>
           "You plan to stay 5 days. In the Shāfiʿī · Mālikī · Ḥanbalī view an intended stay of 4+ days makes you a resident: shorten on the road, then pray in full once you arrive."
+        <p class="mt-2 text-white/70 text-xs leading-relaxed text-left">
+         "Prayer times follow Dhaka."
+         <a class="underline underline-offset-2 hover:text-white" data-discover="true" href="/prayer-times?settings=1">
+          "Change it when you are somewhere else"
         <div class="flex flex-wrap justify-center gap-2 mt-4">
-         <a class="btn-solid inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-on-color bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 transition disabled:opacity-50 disabled:cursor-not-allowed" data-discover="true" href="/salat">
+         <button class="btn-solid inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-on-color bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 transition disabled:opacity-50 disabled:cursor-not-allowed">
+          <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+           <path d="<181:524da663>" stroke-linecap="round" stroke-linejoin="round">
+          "I’ve arrived"
+         <a class="inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-white/80 hover:text-white bg-brand-deep border border-brand-border hover:border-brand-emerald/40 shadow-elev-1 transition-colors" data-discover="true" href="/salat">
           <svg aria-hidden="true" class="w-4 h-4" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
            <path d="<105:cc4257f9>">
           "Log today’s prayers"
@@ -148,7 +156,7 @@
            <path d="<105:cc4257f9>">
           "Your prayers on the road"
          <span class="text-brand-emerald text-[11px] font-bold">
-          "6 rak’ahs lighter a day"
+          "2 rak’ahs lighter a day"
         <div class="grid grid-cols-5 gap-1.5 sm:gap-2 mt-3">
          <div class="min-w-0 rounded-control border text-center py-2.5 sm:py-3 px-0.5 sm:px-1 border-brand-border bg-brand-surface/50">
           <svg aria-hidden="true" class="w-5 h-5 sm:w-6 sm:h-6 mx-auto text-white/70" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
@@ -160,32 +168,28 @@
             "2"
           <p class="text-white/60 text-[8px] sm:text-[9px] mt-1 uppercase sm:tracking-wide">
            "same"
-         <div class="min-w-0 rounded-control border text-center py-2.5 sm:py-3 px-0.5 sm:px-1 border-brand-emerald/50 bg-brand-emerald/10">
-          <svg aria-hidden="true" class="w-5 h-5 sm:w-6 sm:h-6 mx-auto text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
+         <div class="min-w-0 rounded-control border text-center py-2.5 sm:py-3 px-0.5 sm:px-1 border-brand-border bg-brand-surface/50">
+          <svg aria-hidden="true" class="w-5 h-5 sm:w-6 sm:h-6 mx-auto text-white/70" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
            <circle cx="12" cy="12" r="4">
            <path d="<87:743e93f6>">
           <p class="text-white/80 text-[9px] min-[360px]:text-[10px] sm:text-[11px] font-bold mt-1 leading-tight tracking-tight sm:tracking-normal whitespace-nowrap">
            "Dhuhr"
           <p class="mt-1 leading-none">
-           <span class="text-white/50 text-[10px] sm:text-xs line-through mr-0.5 sm:mr-1">
+           <span class="font-display text-xl sm:text-2xl font-bold text-white/85">
             "4"
-           <span class="font-display text-xl sm:text-2xl font-bold text-brand-emerald">
-            "2"
           <p class="text-white/60 text-[8px] sm:text-[9px] mt-1 uppercase sm:tracking-wide">
-           "qaṣr"
-         <div class="min-w-0 rounded-control border text-center py-2.5 sm:py-3 px-0.5 sm:px-1 border-brand-emerald/50 bg-brand-emerald/10">
-          <svg aria-hidden="true" class="w-5 h-5 sm:w-6 sm:h-6 mx-auto text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
+           "same"
+         <div class="min-w-0 rounded-control border text-center py-2.5 sm:py-3 px-0.5 sm:px-1 border-brand-border bg-brand-surface/50">
+          <svg aria-hidden="true" class="w-5 h-5 sm:w-6 sm:h-6 mx-auto text-white/70" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
            <circle cx="17" cy="7" r="3">
            <path d="<59:a1c35ffe>">
           <p class="text-white/80 text-[9px] min-[360px]:text-[10px] sm:text-[11px] font-bold mt-1 leading-tight tracking-tight sm:tracking-normal whitespace-nowrap">
            "Asr"
           <p class="mt-1 leading-none">
-           <span class="text-white/50 text-[10px] sm:text-xs line-through mr-0.5 sm:mr-1">
+           <span class="font-display text-xl sm:text-2xl font-bold text-white/85">
             "4"
-           <span class="font-display text-xl sm:text-2xl font-bold text-brand-emerald">
-            "2"
           <p class="text-white/60 text-[8px] sm:text-[9px] mt-1 uppercase sm:tracking-wide">
-           "qaṣr"
+           "same"
          <div class="min-w-0 rounded-control border text-center py-2.5 sm:py-3 px-0.5 sm:px-1 border-brand-border bg-brand-surface/50">
           <svg aria-hidden="true" class="w-5 h-5 sm:w-6 sm:h-6 mx-auto text-white/70" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
            <path d="<62:a39a7253>">
@@ -215,10 +219,6 @@
            <svg aria-hidden="true" class="w-4 h-4 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<169:50f54e3a>" stroke-linecap="round" stroke-linejoin="round">
            "May be joined:"
-          <span class="px-2 py-0.5 rounded-lg bg-brand-gold/15 text-brand-gold font-bold">
-           "Dhuhr"
-           "+"
-           "Asr"
           <span class="px-2 py-0.5 rounded-lg bg-brand-gold/15 text-brand-gold font-bold">
            "Maghrib"
            "+"
@@ -321,11 +321,11 @@
           <div class="overflow-hidden" style="height: auto; opacity: 1">
            <div class="px-4 pb-4 space-y-2">
             <p class="text-white text-xl leading-loose font-arabic text-right" dir="rtl" lang="ar">
-             "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ، اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ"
+             "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ، اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ"
             <p class="text-brand-gold text-xs italic leading-relaxed">
-             "Allāhu akbar (×3). Subḥānalladhī sakhkhara lanā hādhā wa mā kunnā lahū muqrinīn, wa innā ilā rabbinā lamunqalibūn. Allāhumma innā nasʾaluka fī safarinā hādhal-birra wat-taqwā, wa minal-ʿamali mā tarḍā. Allāhumma hawwin ʿalaynā safaranā hādhā waṭwi ʿannā buʿdah. Allāhumma antaṣ-ṣāḥibu fis-safar, wal-khalīfatu fil-ahl…"
+             "Allāhu akbar (×3). Subḥānalladhī sakhkhara lanā hādhā wa mā kunnā lahū muqrinīn, wa innā ilā rabbinā lamunqalibūn. Allāhumma innā nasʾaluka fī safarinā hādhal-birra wat-taqwā, wa minal-ʿamali mā tarḍā. Allāhumma hawwin ʿalaynā safaranā hādhā waṭwi ʿannā buʿdah. Allāhumma antaṣ-ṣāḥibu fis-safar, wal-khalīfatu fil-ahl. Allāhumma innī aʿūdhu bika min waʿthāʾis-safar, wa kaʾābatil-manẓar, wa sūʾil-munqalabi fil-māli wal-ahl."
             <p class="text-white/75 text-xs leading-relaxed">
-             "Allah is the Greatest (×3). Glory be to Him who has placed this at our service, for we could never have done it ourselves, and to our Lord we shall surely return. O Allah, we ask You on this journey for righteousness and piety, and deeds that please You. O Allah, make this journey easy for us and fold up its distance. O Allah, You are the Companion on the journey and the Guardian of the family…"
+             "Allah is the Greatest (×3). Glory be to Him who has placed this at our service, for we could never have done it ourselves, and to our Lord we shall surely return. O Allah, we ask You on this journey for righteousness and piety, and deeds that please You. O Allah, make this journey easy for us and fold up its distance. O Allah, You are the Companion on the journey and the Guardian of the family. O Allah, I seek refuge with You from the hardship of the journey, from gloomy sights, and from finding, on return, an evil change in property and family."
             <a class="inline-flex items-center gap-1 text-[11px] text-brand-gold underline underline-offset-2" href="https://sunnah.com/muslim:1342" rel="noreferrer" target="_blank">
              <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">

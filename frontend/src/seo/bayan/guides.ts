@@ -423,7 +423,7 @@ const MAIN_GUIDES: Guide[] = [
     slug: 'musafir',
     icon: 'road',
     appPath: '/musafir',
-    updated: '2026-10-14',
+    updated: '2026-12-29',
     text: {
       en: {
         title: 'Musafir',
@@ -440,11 +440,13 @@ const MAIN_GUIDES: Guide[] = [
             heading: 'While travelling',
             paragraphs: [
               'Four-rakʿah prayers are shown shortened on the Salat page. On the move, the app offers to pray two prayers together, in the time of the first or of the second.',
+              'If you plan to stay long enough to be a resident in your madhab, tap “I’ve arrived” when you get there. The app shows full prayers until you tap “Setting out again”.',
             ],
           },
           {
             heading: 'After the journey',
             paragraphs: [
+              'Tap “I’m home” and say which prayer was the last on the road. Forgot to? Choose the day you came back. If your prayer times still follow the place you visited, one tap sets them back.',
               'Prayers missed on the journey are kept apart as travel kaza, and past journeys stay in your history. Remove a journey and its days stop counting as travel days.',
             ],
           },
@@ -466,11 +468,13 @@ const MAIN_GUIDES: Guide[] = [
             heading: 'সফরের সময়',
             paragraphs: [
               'নামায পাতায় চার রাকাতের নামায সংক্ষেপে দেখানো হয়। চলার পথে অ্যাপ দুই নামায একসাথে পড়ার সুযোগ দেখায়, প্রথমটির বা দ্বিতীয়টির সময়ে।',
+              'আপনার মাযহাবে মুকীম হওয়ার মতো সময় থাকলে পৌঁছে “পৌঁছে গেছি” চাপুন। “আবার রওনা হচ্ছি” চাপা পর্যন্ত অ্যাপ পূর্ণ নামায দেখাবে।',
             ],
           },
           {
             heading: 'সফরের পরে',
             paragraphs: [
+              '“বাড়ি ফিরেছি” চেপে বলুন পথে শেষ কোন নামায পড়েছেন। চাপতে ভুলে গেলে যেদিন ফিরেছেন সেই দিনটি বেছে নিন। নামাযের সময় তখনও সফরের জায়গা অনুযায়ী থাকলে এক চাপেই আগের জায়গায় ফেরানো যায়।',
               'সফরে ছুটে যাওয়া নামায আলাদাভাবে সফরের কাযা হিসেবে রাখা হয়, আর আগের সফরগুলো ইতিহাসে থাকে। কোনো সফর মুছে দিলে তার দিনগুলো আর সফরের দিন হিসেবে গোনা হয় না।',
             ],
           },

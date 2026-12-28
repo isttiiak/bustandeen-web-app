@@ -11,7 +11,7 @@ import SalatSettings from '../components/SalatSettings.js';
 import Seo from '../components/Seo.js';
 import MusafirBanner from '../components/MusafirBanner.js';
 import TravelKazaCard from '../components/TravelKazaCard.js';
-import { isQasrPrayer, jamPartner } from '../utils/musafir.js';
+import { jamPartner } from '../utils/musafir.js';
 import {
   offsetDate,
   isFuturePrayer,
@@ -60,8 +60,8 @@ export default function SalatTracker() {
     setShowGuestDialog,
     isToday,
     musafir,
-    travelDay,
     travelPrayer,
+    isQasr,
     canJoin,
     readsMissed,
     willMarkAt,
@@ -238,7 +238,7 @@ export default function SalatTracker() {
             />
           ))}
 
-          {travelDay && musafir && (
+          {musafir && selectedDate >= musafir.startedAt && (
             <MusafirBanner state={musafir} today={selectedDate} variant="salat" />
           )}
           {/* Friday: the hour of response (Abū Dāwūd 1048, ṣaḥīḥ). Shown only
@@ -316,12 +316,8 @@ export default function SalatTracker() {
                       isToday && isCurrentPrayer(prayerId, todayPrayerTimes?.current);
                     const isFuture =
                       hersLater || (isToday && isFuturePrayer(prayerId, todayPrayerTimes?.times));
-                    // Musafir: is this row a shortened (qaṣr) prayer? A logged
-                    // flag wins; otherwise a travel day implies it for Ẓuhr/ʿAṣr/ʿIshāʾ.
                     const rowTravel = travelPrayer(prayerId);
-                    const isQasrRow =
-                      entry?.qasr === true ||
-                      (rowTravel && isQasrPrayer(prayerId) && entry?.qasr !== false);
+                    const isQasrRow = isQasr(prayerId, entry);
                     // Friday's Dhuhr is Jumu'ah — unless a traveller prays Ẓuhr instead.
                     // Jumu'ah is not obligatory for women (Sunan Abū Dāwūd 1067): a sister's
                     // Friday Dhuhr is an ordinary Ẓuhr, at home or with the imam if she goes.

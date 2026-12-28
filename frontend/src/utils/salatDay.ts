@@ -10,7 +10,13 @@ import {
   addDaysYmd,
 } from '@bustandeen/core';
 import type { PrayerId } from '../hooks/useSalatLog.js';
-import { getMusafir, jamAllowed, musafirAppliesTo } from './musafir.js';
+import {
+  getMusafir,
+  getMusafirHistory,
+  jamAllowed,
+  musafirAppliesTo,
+  wasTravelPrayer,
+} from './musafir.js';
 
 /** The salat row of this moment: what "today" means for prayers. */
 export function salatToday(now: Date = new Date()): string {
@@ -78,7 +84,8 @@ export function closedPrayers(now: Date = new Date()): PrayerId[] {
  * anyone who has not turned the mode on. */
 const autoMark = (now: Date) => {
   const closed = closedPrayers(now);
-  const travel = musafirAppliesTo(getMusafir(), salatToday(now), 'dhuhr');
+  // Also when the journey ended later today: this Friday's Dhuhr was still no Jumu'ah.
+  const travel = wasTravelPrayer(getMusafir(), getMusafirHistory(), salatToday(now), 'dhuhr');
   return `${closed.length > 0 ? `&closed=${closed.join(',')}` : ''}${travel ? '&travel=1' : ''}`;
 };
 

@@ -81,12 +81,20 @@ export default function MusafirHistory({ page }: { page: MusafirPage }) {
                       })})`}{' '}
                     · {t('musafir.daysShort', '{{count}}d', { count: j.days })}
                   </p>
+                  {j.stays?.map((stay) => (
+                    <p key={stay.from} className="text-white/65 text-xs mt-0.5">
+                      {t('musafir.historyStay', 'Stayed as a resident {{from}} → {{to}}', {
+                        from: fmtDate(stay.from),
+                        to: fmtDate(stay.to ?? j.to),
+                      })}
+                    </p>
+                  ))}
                 </div>
                 <button
                   onClick={() => setDeleteIdx(idx)}
                   aria-label={t('musafir.historyDelete', 'Remove this journey')}
                   title={t('musafir.historyDelete', 'Remove this journey')}
-                  className="shrink-0 w-7 h-7 rounded-lg grid place-items-center text-white/60 hover:text-red-400 hover:bg-red-400/10"
+                  className="shrink-0 w-11 h-11 -mt-2 -mr-2 rounded-lg grid place-items-center text-white/60 hover:text-red-400 hover:bg-red-400/10"
                 >
                   <XMarkIcon className="w-4 h-4" aria-hidden />
                 </button>

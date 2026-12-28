@@ -1,3 +1,4 @@
 {
- "bustandeen_musafir": "{\"active\":true,\"startedAt\":\"2026-10-15\",\"startAfter\":\"asr\",\"destination\":\"Sylhet\",\"plannedStay\":5,\"school\":\"majority\"}"
+ "bustandeen_musafir": "{\"active\":true,\"startedAt\":\"2026-10-15\",\"startAfter\":\"asr\",\"destination\":\"Sylhet\",\"plannedStay\":5,\"school\":\"majority\"}",
+ "bustandeen_musafir_home_place": "{\"latitude\":23.8103,\"longitude\":90.4125,\"name\":\"Dhaka\"}"
 }

@@ -1,0 +1,3 @@
+{
+ "bustandeen_musafir": "{\"active\":true,\"startedAt\":\"2026-10-14\",\"startAfter\":\"fajr\",\"destination\":\"Chattogram\",\"plannedStay\":20,\"school\":\"hanafi\",\"stays\":[{\"from\":\"2026-10-14\",\"after\":\"isha\"}]}"
+}

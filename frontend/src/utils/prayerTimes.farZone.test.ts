@@ -267,11 +267,15 @@ function check(zone: string, place: Place): string[] {
       vi.useRealTimers();
 
       // Starting Musafir now: the prayer whose time has begun is the first
-      // travel prayer (see suggestStartAfter), on the tracking day.
+      // travel prayer (see suggestStartAfter), on the tracking day. Between sunrise and Ẓuhr
+      // none is running, so Fajr was prayed at home (until v5.249.0 the suggestion there was
+      // "left before Fajr", which is not true at ten in the morning).
       const begun = (['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'] as const).filter(
         (k) => exact(place, want.trackingDay)[k].getTime() <= now.getTime()
       );
-      const wantStart = begun.length < 2 ? undefined : begun[begun.length - 2];
+      const forenoon =
+        begun.length === 1 && exact(place, want.trackingDay).sunrise.getTime() <= now.getTime();
+      const wantStart = forenoon ? 'fajr' : begun[begun.length - 2];
       const gotStart = suggestStartAfter(want.trackingDay, now);
       if (gotStart !== wantStart)
         problems.push(`${at}: Musafir starts after ${gotStart}, want ${wantStart}`);

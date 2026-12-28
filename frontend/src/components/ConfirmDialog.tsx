@@ -20,6 +20,8 @@ export default function ConfirmDialog({
   message,
   confirmLabel,
   icon,
+  tone = 'danger',
+  children,
   onConfirm,
   onCancel,
 }: {
@@ -29,6 +31,10 @@ export default function ConfirmDialog({
   confirmLabel?: string;
   /** SVG icon over the title; a trash can by default. */
   icon?: ReactNode;
+  /** `calm`: a question that removes nothing. */
+  tone?: 'danger' | 'calm';
+  /** Fields between the message and the buttons. */
+  children?: ReactNode;
   onConfirm: () => void;
   onCancel: () => void;
 }) {
@@ -48,26 +54,39 @@ export default function ConfirmDialog({
             animate={{ scale: 1, y: 0 }}
             exit={{ scale: 0.94, y: 8 }}
             transition={{ type: 'spring', damping: 24 }}
-            className="w-full max-w-xs rounded-card bg-brand-deep border border-red-400/25 shadow-elev-3 p-5 text-center"
+            className={`w-full max-w-xs max-h-[90vh] overflow-y-auto rounded-card bg-brand-deep border shadow-elev-3 p-5 text-center ${
+              tone === 'calm' ? 'border-brand-border' : 'border-red-400/25'
+            }`}
             onClick={(e) => e.stopPropagation()}
             role="alertdialog"
             aria-label={title}
             aria-modal="true"
           >
-            <div className="w-11 h-11 mx-auto mb-2 rounded-full grid place-items-center bg-red-500/10 text-red-400">
+            <div
+              className={`w-11 h-11 mx-auto mb-2 rounded-full grid place-items-center ${
+                tone === 'calm' ? 'bg-brand-gold/10 text-brand-gold' : 'bg-red-500/10 text-red-400'
+              }`}
+            >
               {icon ?? <TrashIcon className="w-6 h-6" />}
             </div>
             <h3 className="text-white font-black text-base">{title}</h3>
             <p className="text-white/75 text-xs mt-1.5 leading-relaxed">{message}</p>
+            {children}
             <div className="flex gap-2 mt-4">
               <button
-                className="flex-1 btn btn-sm rounded-xl bg-white/5 border-brand-emerald/10 text-white/70"
+                className={`flex-1 btn btn-sm rounded-xl bg-white/5 border-brand-emerald/10 text-white/70${
+                  tone === 'calm' ? ' min-h-[44px]' : ''
+                }`}
                 onClick={onCancel}
               >
                 {t('common.cancel')}
               </button>
               <button
-                className="flex-1 btn btn-sm rounded-xl border-0 text-on-color font-bold bg-red-500/80 hover:bg-red-500"
+                className={`flex-1 btn btn-sm rounded-xl border-0 text-on-color font-bold ${
+                  tone === 'calm'
+                    ? 'btn-solid min-h-[44px] bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110'
+                    : 'bg-red-500/80 hover:bg-red-500'
+                }`}
                 onClick={onConfirm}
               >
                 {confirmLabel ?? t('confirmDialog.yesDelete')}

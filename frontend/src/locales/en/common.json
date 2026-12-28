@@ -1201,7 +1201,8 @@
     "libraryCalendarTitle": "Bustandeen Calendar",
     "libraryCalendarSubtitle": "Hijri and English dates, special days and holidays",
     "rayhanahStillGoing": "Is it still going? Tap to answer.",
-    "rayhanahLastDay": "Which was your last excused day? Tap to answer."
+    "rayhanahLastDay": "Which was your last excused day? Tap to answer.",
+    "musafirBackHome": "Looks like you are back where you set out from."
   },
   "library": {
     "duaTitle": "Du'a Library",
@@ -1527,7 +1528,7 @@
       "body4": "Your reading and worship records never go to these sources. Our server asks them for content only, with no account details, and the app keeps what it has loaded on your device. When your device loads a file straight from a source (such as audio), that source can see your IP address like any website, and its own privacy policy applies.",
       "body5": "Your worship records are religious data. You choose what to log, you can export or delete any part of it or your whole account at any time, and we never sell or share it, including with these sources. For privacy questions write to ansar@bustandeen.com or to Gazipur-1750, Dhaka, Bangladesh; we answer within 30 days."
     },
-    "lastUpdated": "Last updated: 28 December 2026",
+    "lastUpdated": "Last updated: 29 December 2026",
     "srTitle": "Privacy Policy, Bustandeen",
     "subtitle": "Short, honest, no legalese.",
     "whatWeStore": {
@@ -1541,7 +1542,7 @@
       "body6": "The time you were last active, and the service emails we send: a welcome, replies to your messages, donation status, news about Bustandeen, and occasionally a gentle note after a long break. If you turn the last two off, we keep the date you did.",
       "body7": "How long we keep logs: when our rate limits block a request, its IP address is kept for 30 days to spot abuse, then deleted automatically. The counters behind those limits keep only a scrambled (hashed) form of your IP address or account ID and disappear when their time window ends, after 24 hours at most. A failed email delivery (address and subject) is kept for 90 days. Security reports that browsers send when a page tries to load something our security policy does not allow are counted per day by website domain only (no page address, IP address or account) and deleted after 30 days. When the app runs into an error on your device, it sends a short report: the error message (with addresses, emails and long numbers removed), our code file and line, the type of page (never the address of a private page) and the app version. No account, IP address or device ID is kept with it; reports are counted per day and deleted after 30 days. Our server's request log keeps only failed requests, and only the kind of page, the result code and how long it took: no page address, IP address, browser or account. Server error logs never contain what you logged.",
       "body8": "Your birth date, if you add it: we use it to show your age in Profile and in the Rayhanah report you download, and for one quiet card on Home on that day, which you can turn off. We send no email about it and friends never see it. Clear it in Profile and it is removed.",
-      "body9": "Your settings, if you are signed in, so they follow you to your other devices: language, appearance, discreet mode, units for height and weight, whether BMI is hidden, what Home shows, the zikr counter, prayer and calendar settings, how you read and listen to the Quran, the last place you read there, and whether place names may come from OpenStreetMap. A journey you start in Musafir is saved the same way, with your last 12 journeys: the dates and the destination, if you type one. That is only the words you type, never your location."
+      "body9": "Your settings, if you are signed in, so they follow you to your other devices: language, appearance, discreet mode, units for height and weight, whether BMI is hidden, what Home shows, the zikr counter, prayer and calendar settings, how you read and listen to the Quran, the last place you read there, and whether place names may come from OpenStreetMap. A journey you start in Musafir is saved the same way, with your past journeys: the dates, long stays included, and the destination, if you type one. That is only the words you type, never your location."
     },
     "deviceOnly": {
       "title": "Stays on your device only",
@@ -1692,7 +1693,7 @@
       "title": "Changes to this page",
       "body0": "We update this page whenever a feature changes what we collect, and refresh the date above. In November 2026 we removed the Naseeh AI companion, so nothing you record is sent to any AI service. This version replaces the one from July 2025, written before Rayhanah encryption, session history and hifz existed.",
       "body1": "When a change matters for you, we tell you with a notice on the website and in the app, and the date above changes.",
-      "body2": "This update (28 December 2026) says that friends no longer see your fasting. The update of 27 December 2026 added the prayer and Hijri month reminders of our phone app, said more exactly what a friend can see of Rayhanah, and listed the smaller copy we now keep in your browser. The update of 26 December 2026 corrected which settings are saved to your account and which stay on your device, added your birth date, and explained how our phone app uses location, the compass, reminders and recitations. The update of 28 November 2026 added where your data lives, your rights, the age rule and a link to each service's privacy policy."
+      "body2": "This update (29 December 2026) says that Musafir keeps more than your last 12 journeys, with the dates of long stays. The update of 28 December 2026 said that friends no longer see your fasting. The update of 27 December 2026 added the prayer and Hijri month reminders of our phone app, said more exactly what a friend can see of Rayhanah, and listed the smaller copy we now keep in your browser. The update of 26 December 2026 corrected which settings are saved to your account and which stay on your device, added your birth date, and explained how our phone app uses location, the compass, reminders and recitations. The update of 28 November 2026 added where your data lives, your rights, the age rule and a link to each service's privacy policy."
     }
   },
   "profile": {
@@ -3173,7 +3174,9 @@
       "asrBefore": "Ḥasan: \"May Allah have mercy on one who prays four before ʿAṣr\"",
       "jumuahBefore": "Muttafaqun ʿalayhi: general principle (\"between every two adhans there is a prayer\"), no fixed rakʿah count specified for Jumuʿah",
       "jumuahAfter": "Ṣaḥīḥ: the 4-rakʿah alternative is also Ṣaḥīḥ (Muslim 881)"
-    }
+    },
+    "asFullKaza": "4 · in full",
+    "jamSwitchedResident": "Now following the majority view. In it, a stay as long as yours makes you a resident: pray in full."
   },
   "shareAyah": {
     "title": "Share this āyah",
@@ -4637,7 +4640,7 @@
     "stayLabel": "How many days will you stay there?",
     "stayUnsure": "Not sure / moving on",
     "stayDays": "{{count}} days",
-    "stayHint": "Used only to tell you whether you become a resident on arrival (4+ days majority, 15+ Ḥanafī).",
+    "stayHint": "Decides whether you become a resident on arrival (4+ days majority, 15+ Ḥanafī).",
     "schoolLabel": "Which view do you follow?",
     "save": "Save",
     "bismillah": "Bismillah, let’s go",
@@ -4679,8 +4682,8 @@
     "startDateLabel": "When did you set out?",
     "startAfterLabel": "Last prayer you prayed at home that day",
     "startAfterNone": "None, left before Fajr",
-    "startAfterHint": "Shortening starts with the prayer after {{prayer}} on that day. Left after ʿIshāʾ? Pick the next day and “None”.",
-    "startAfterHintNone": "Every prayer of that day counts as a travel prayer. Left after ʿIshāʾ? Pick the next day.",
+    "startAfterHint": "Shortening starts with the prayer after {{prayer}}.",
+    "startAfterHintNone": "Every prayer of that day counts as a travel prayer.",
     "bannerQasrTomorrow": "Shortened prayers start from tomorrow.",
     "bannerQasrSome": "Today {{names}}: 2 rak’ahs.",
     "historyTitle": "Travel history",
@@ -4693,7 +4696,50 @@
     "historyDelete": "Remove this journey",
     "historyDeleteTitle": "Remove this journey?",
     "historyDeleteMessage": "Its days will no longer count as travel days, so missed prayers from them move out of Travel kaza. Your prayer logs are not changed.",
-    "historyDeleteConfirm": "Remove"
+    "historyDeleteConfirm": "Remove",
+    "stayHintResident": "In this view that makes you a resident on arrival. Shorten on the road, then tap “I’ve arrived” when you get there.",
+    "stayOther": "Another number of days",
+    "stayOtherShort": "Other",
+    "distanceLine": "{{place}} is about {{km}} km away in a straight line. In the view you follow, travel starts at about {{limit}} km.",
+    "distanceShort": "What counts is the road you take, which is longer: check it before you shorten.",
+    "stayingIn": "Staying in {{place}}",
+    "staying": "Staying at your destination",
+    "settledStatus": "You are a resident here in the {{school}} view: pray in full and fast Ramadan as at home. Tap “Setting out again” when you leave.",
+    "timesFollow": "Prayer times follow {{place}}.",
+    "timesChange": "Change it when you are somewhere else",
+    "arriveButton": "I’ve arrived",
+    "departButton": "Setting out again",
+    "endDay": "When did you get home?",
+    "endLast": "Last prayer you prayed on the journey that day",
+    "endNone": "None, home before Fajr",
+    "endFromStay": "You are marked as staying somewhere. To count the prayers of the way back as travel prayers, cancel and tap “Setting out again” first.",
+    "discard": "Turned on by mistake? Remove this journey",
+    "arriveTitle": "Arrived?",
+    "arriveMessage": "You plan to stay long enough to be a resident here, so the app shows full prayers from now on, until you set out again.",
+    "arriveConfirm": "Yes, I’ve arrived",
+    "arriveDay": "When did you arrive?",
+    "arriveLast": "Last prayer you prayed on the road that day",
+    "arriveNone": "None, there before Fajr",
+    "departTitle": "Setting out again?",
+    "departMessage": "Home or onward: you are a traveller again, and Ẓuhr, ʿAṣr and ʿIshāʾ are 2 rak’ahs on the road.",
+    "departConfirm": "Yes, I’m leaving",
+    "departDay": "When did you leave?",
+    "departLast": "Last prayer you prayed there that day",
+    "departNone": "None, left before Fajr",
+    "arrived": "Welcome. Full prayers from now on.",
+    "departed": "Safe travels! Shortened prayers are back.",
+    "offNoTrip": "Musafir mode is off.",
+    "notHomeYet": "Not home yet? Continue the journey",
+    "historyStay": "Stayed as a resident {{from}} → {{to}}",
+    "prayersTitleSettled": "Your prayers today",
+    "settledPrayers": "As a resident you pray each prayer in full, in its own time.",
+    "placeUnnamed": "the place you left from",
+    "placeStillAway": "Your prayer times still follow {{place}}. Use {{home}} again?",
+    "placeStillAwayNoName": "Your prayer times still follow the place you travelled to. Use {{home}} again?",
+    "placeUseHome": "Use {{home}}",
+    "placeKeep": "Keep it",
+    "bannerSettled": "You are a resident where you stay: pray in full.",
+    "bannerFastingSettled": "You are staying long enough to be a resident: fast Ramadan as at home."
   },
   "travelKaza": {
     "paid": "Made up. May Allah accept it.",

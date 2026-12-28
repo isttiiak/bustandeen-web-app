@@ -139,18 +139,20 @@
             <path d="<105:cc4257f9>">
            "Last prayer you prayed at home that day"
           <div class="flex flex-wrap gap-1.5 mt-1.5">
-           <button aria-pressed="false" class="px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
             "None, left before Fajr"
-           <button aria-pressed="false" class="px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
             "Fajr"
-           <button aria-pressed="false" class="px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
             "Dhuhr"
-           <button aria-pressed="true" class="px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-emerald/15 border-brand-emerald text-brand-emerald">
+           <button aria-pressed="true" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-emerald/15 border-brand-emerald text-brand-emerald">
             "Asr"
-           <button aria-pressed="false" class="px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
             "Maghrib"
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
+            "Isha"
           <p class="text-white/65 text-[11px] mt-1.5 leading-relaxed">
-           "Shortening starts with the prayer after Asr on that day. Left after ʿIshāʾ? Pick the next day and “None”."
+           "Shortening starts with the prayer after Asr."
          <label class="block">
           <span class="text-white/80 text-xs font-bold flex items-center gap-1.5">
            <svg aria-hidden="true" class="w-4 h-4 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -158,26 +160,29 @@
             <path d="<78:3543606e>" stroke-linecap="round" stroke-linejoin="round">
            "Destination (optional)"
           <input class="mt-1.5 w-full rounded-control border border-brand-border bg-brand-surface/50 px-3 py-2.5 text-white text-sm placeholder:text-white/50 focus:border-brand-emerald focus:outline-none transition-colors" maxlength="60" placeholder="e.g. Makkah, Sylhet, grandma’s village" value="Sylhet" value="Sylhet">
+         <p class="!mt-2 text-white/75 text-xs leading-relaxed" role="status">
+          "Sylhet, Bangladesh is about 191 km away in a straight line. In the view you follow, travel starts at about 80 km."
          <div>
           <span class="text-white/80 text-xs font-bold flex items-center gap-1.5">
            <svg aria-hidden="true" class="w-4 h-4 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<181:524da663>" stroke-linecap="round" stroke-linejoin="round">
            "How many days will you stay there?"
           <div class="flex flex-wrap gap-1.5 mt-1.5">
-           <button aria-pressed="false" class="px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
             "Not sure / moving on"
-           <button aria-pressed="false" class="px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
             "2 days"
-           <button aria-pressed="false" class="px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
             "3 days"
-           <button aria-pressed="true" class="px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-emerald/15 border-brand-emerald text-brand-emerald">
+           <button aria-pressed="true" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-emerald/15 border-brand-emerald text-brand-emerald">
             "5 days"
-           <button aria-pressed="false" class="px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
             "10 days"
-           <button aria-pressed="false" class="px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
             "20 days"
+           <input aria-label="Another number of days" class="min-h-[44px] w-20 rounded-control border border-brand-border bg-brand-surface/50 px-3 text-white text-xs font-bold placeholder:text-white/70 focus:border-brand-emerald focus:outline-none" inputmode="numeric" max="365" min="0" placeholder="Other" type="number" value="" value="">
           <p class="text-white/65 text-[11px] mt-1.5 leading-relaxed">
-           "Used only to tell you whether you become a resident on arrival (4+ days majority, 15+ Ḥanafī)."
+           "In this view that makes you a resident on arrival. Shorten on the road, then tap “I’ve arrived” when you get there."
          <div>
           <span class="text-white/80 text-xs font-bold flex items-center gap-1.5">
            <svg aria-hidden="true" class="w-4 h-4 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -381,11 +386,11 @@
           <div class="overflow-hidden" style="height: auto; opacity: 1">
            <div class="px-4 pb-4 space-y-2">
             <p class="text-white text-xl leading-loose font-arabic text-right" dir="rtl" lang="ar">
-             "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ، اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ"
+             "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ، اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ"
             <p class="text-brand-gold text-xs italic leading-relaxed">
-             "Allāhu akbar (×3). Subḥānalladhī sakhkhara lanā hādhā wa mā kunnā lahū muqrinīn, wa innā ilā rabbinā lamunqalibūn. Allāhumma innā nasʾaluka fī safarinā hādhal-birra wat-taqwā, wa minal-ʿamali mā tarḍā. Allāhumma hawwin ʿalaynā safaranā hādhā waṭwi ʿannā buʿdah. Allāhumma antaṣ-ṣāḥibu fis-safar, wal-khalīfatu fil-ahl…"
+             "Allāhu akbar (×3). Subḥānalladhī sakhkhara lanā hādhā wa mā kunnā lahū muqrinīn, wa innā ilā rabbinā lamunqalibūn. Allāhumma innā nasʾaluka fī safarinā hādhal-birra wat-taqwā, wa minal-ʿamali mā tarḍā. Allāhumma hawwin ʿalaynā safaranā hādhā waṭwi ʿannā buʿdah. Allāhumma antaṣ-ṣāḥibu fis-safar, wal-khalīfatu fil-ahl. Allāhumma innī aʿūdhu bika min waʿthāʾis-safar, wa kaʾābatil-manẓar, wa sūʾil-munqalabi fil-māli wal-ahl."
             <p class="text-white/75 text-xs leading-relaxed">
-             "Allah is the Greatest (×3). Glory be to Him who has placed this at our service, for we could never have done it ourselves, and to our Lord we shall surely return. O Allah, we ask You on this journey for righteousness and piety, and deeds that please You. O Allah, make this journey easy for us and fold up its distance. O Allah, You are the Companion on the journey and the Guardian of the family…"
+             "Allah is the Greatest (×3). Glory be to Him who has placed this at our service, for we could never have done it ourselves, and to our Lord we shall surely return. O Allah, we ask You on this journey for righteousness and piety, and deeds that please You. O Allah, make this journey easy for us and fold up its distance. O Allah, You are the Companion on the journey and the Guardian of the family. O Allah, I seek refuge with You from the hardship of the journey, from gloomy sights, and from finding, on return, an evil change in property and family."
             <a class="inline-flex items-center gap-1 text-[11px] text-brand-gold underline underline-offset-2" href="https://sunnah.com/muslim:1342" rel="noreferrer" target="_blank">
              <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">

@@ -9,7 +9,7 @@ import { type MusafirPage } from './useMusafirPage.js';
 
 export default function MusafirReturned({ page }: { page: MusafirPage }) {
   const { t } = useTranslation();
-  const { returned, setReturned, active, fmtDate, lang } = page;
+  const { returned, setReturned, continueJourney, active, fmtDate, lang } = page;
 
   return (
     <AnimatePresence>
@@ -42,12 +42,20 @@ export default function MusafirReturned({ page }: { page: MusafirPage }) {
               </p>
               <RefQuote r={REF_RETURN_MASJID} lang={lang} />
             </div>
-            <button
-              onClick={() => setReturned(null)}
-              className="text-white/70 text-xs underline hover:text-white"
-            >
-              {t('common.close', 'Close')}
-            </button>
+            <div className="flex flex-wrap gap-x-5">
+              <button
+                onClick={() => setReturned(null)}
+                className="min-h-[44px] text-white/70 text-xs underline hover:text-white"
+              >
+                {t('common.close', 'Close')}
+              </button>
+              <button
+                onClick={continueJourney}
+                className="min-h-[44px] text-white/70 text-xs underline hover:text-white"
+              >
+                {t('musafir.notHomeYet', 'Not home yet? Continue the journey')}
+              </button>
+            </div>
           </div>
         </motion.div>
       )}

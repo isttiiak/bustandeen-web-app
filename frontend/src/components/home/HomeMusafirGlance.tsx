@@ -1,14 +1,20 @@
+import { useState } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { m as motion } from 'framer-motion';
 import toast from 'react-hot-toast';
 import { BriefcaseIcon } from '@heroicons/react/24/outline';
 import MusafirBanner from '../MusafirBanner.js';
+import MusafirPlaceCard from '../musafir/MusafirPlaceCard.js';
+import { usePrayedCheck } from '../../hooks/usePrayedCheck.js';
 import {
   defaultSchool,
+  dismissBackHomeHint,
   dismissTravelHint,
+  placeChangedOnJourney,
   startMusafir,
   suggestStartAfter,
+  useBackHomeHint,
 } from '../../utils/musafir.js';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { salatToday } from '../../utils/salatDay.js';
@@ -22,11 +28,40 @@ export function HomeMusafirGlance({
   setHintDismissed,
 }: Pick<HomeState, 'musafir' | 'travelHint' | 'setHintDismissed'>) {
   const { t, i18n } = useTranslation();
+  const prayedOn = usePrayedCheck();
+  const backHome = useBackHomeHint(salatToday(), musafir);
+  const [backDismissed, setBackDismissed] = useState(false);
   return (
     <>
       {musafir ? (
         <div className="mb-4">
           <MusafirBanner state={musafir} today={salatToday()} variant="home" />
+          {backHome && !backDismissed && (
+            <div className="mt-2 flex flex-wrap items-center gap-x-3 rounded-card border border-brand-border bg-brand-deep px-4 py-1">
+              <span className="flex-1 min-w-[10rem] text-white/85 text-sm">
+                {t('home.musafirBackHome', 'Looks like you are back where you set out from.')}
+              </span>
+              <Link
+                to="/musafir?home=1"
+                className="min-h-[44px] inline-flex items-center text-brand-emerald text-sm font-bold"
+              >
+                {t('musafir.imHome', 'I’m home')}
+              </Link>
+              <button
+                onClick={() => {
+                  dismissBackHomeHint(salatToday());
+                  setBackDismissed(true);
+                }}
+                className="min-h-[44px] text-white/70 text-xs underline hover:text-white"
+              >
+                {t('home.musafirHintDismiss', 'Not now')}
+              </button>
+            </div>
+          )}
+        </div>
+      ) : placeChangedOnJourney() ? (
+        <div className="mb-4">
+          <MusafirPlaceCard />
         </div>
       ) : (
         travelHint && (
@@ -61,7 +96,7 @@ export function HomeMusafirGlance({
                   const today = salatToday();
                   startMusafir({
                     today,
-                    startAfter: suggestStartAfter(today),
+                    startAfter: suggestStartAfter(today, new Date(), prayedOn(today)),
                     school: defaultSchool(),
                   });
                   toast.success(t('home.musafirStarted', 'Safe travels! Musafir mode is on.'), {
