@@ -28,7 +28,8 @@ test('a donation is found by what the donor wrote, and checked by copying', asyn
   await mockAdmin(page, { api: adminRead });
   await openPanel(page);
   await page.goto('/admin/sadaqah');
-  await button(page, 'Copy the transaction ID').click();
+  // On the card that waits; the list of all donations below has one too.
+  await button(page, 'Copy the transaction ID TRX001').first().click();
   await expect(page.getByText('Copied the transaction ID.')).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('TRX001');
   await expect(page.getByText(/^Waiting \d+ days/)).toBeVisible();

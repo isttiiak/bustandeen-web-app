@@ -16,6 +16,7 @@ import {
 import type { GlobalZikrCategory, ZikrRequest } from '../../hooks/useZikrRequests.js';
 import { safeHttpsUrl } from '../../utils/safeHttpsUrl.js';
 import { CategorySelect } from './CategorySelect.js';
+import { Copyable } from './CopyButton.js';
 import { ARABIC_TEXT } from './adminParts.js';
 import { FieldError } from './FieldError.js';
 import { ZikrEntryFields } from './ZikrEntryFields.js';
@@ -136,7 +137,11 @@ export function ZikrRequestCard({ request }: { request: ZikrRequest }) {
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-white font-bold text-sm">{request.name}</p>
-          {request.userEmail && <p className="text-white/70 text-xs mt-0.5">{request.userEmail}</p>}
+          {request.userEmail && (
+            <p className="text-white/70 text-xs mt-0.5">
+              <Copyable text={request.userEmail} what="email address" />
+            </p>
+          )}
         </div>
         <span
           className={`shrink-0 text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded-full ${

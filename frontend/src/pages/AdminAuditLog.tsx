@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import AnimatedBackground from '../components/AnimatedBackground.js';
+import { Copyable } from '../components/admin/CopyButton.js';
 import { ClipboardDocumentListIcon } from '@heroicons/react/24/outline';
 import Seo from '../components/Seo.js';
 import { ADMIN_INPUT_SM, AdminTitle, BTN_SMALL } from '../components/admin/adminParts.js';
@@ -179,7 +180,7 @@ export default function AdminAuditLog() {
                   {new Date(e.createdAt).toLocaleString()}
                 </td>
                 <td data-label="Actor" className="px-3 py-2 text-white/80">
-                  {e.actorEmail}
+                  <Copyable text={e.actorEmail} what="email address" />
                   <span
                     className={`ml-1.5 px-1.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide ${
                       e.actorRole === 'servant'
@@ -198,7 +199,9 @@ export default function AdminAuditLog() {
                   className="px-3 py-2 text-white/70 font-mono text-xs"
                   title={`${e.targetType}#${e.targetId}`}
                 >
-                  <Target entry={e} />
+                  <Copyable text={e.targetId} what="full ID">
+                    <Target entry={e} />
+                  </Copyable>
                 </td>
                 <td
                   data-label="Details"

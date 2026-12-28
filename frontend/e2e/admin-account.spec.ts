@@ -120,7 +120,7 @@ test('the Servant invites an Ansar, and gets the link when the email fails', asy
   await page.goto('/admin/accounts');
   const card = page.getByRole('region', { name: 'Invite an Ansar' });
   await card.getByRole('button', { name: 'Invite', exact: true }).click();
-  await card.getByLabel('Email').fill('new@example.test');
+  await card.getByRole('textbox', { name: 'Email' }).fill('new@example.test');
   await card.getByRole('button', { name: 'Sadaqah only' }).click();
   await card.getByRole('button', { name: 'Send the invitation' }).click();
   await expect(card.getByRole('status')).toHaveText('Invitation sent to new@example.test.');

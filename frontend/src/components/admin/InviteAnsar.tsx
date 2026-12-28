@@ -13,7 +13,7 @@ import { actionErrorText } from '../../utils/adminErrors.js';
 import { BTN_PRIMARY, BTN_SECONDARY, CARD } from '../bustanStyles.js';
 import { ADMIN_INPUT_SM, BTN_DANGER, BTN_SMALL } from './adminParts.js';
 import { AreaPicker } from './AreaPicker.js';
-import { CopyButton } from './CopyButton.js';
+import { CopyButton, Copyable } from './CopyButton.js';
 import { FILTER_LABEL } from './Choice.js';
 import { QueryState } from './QueryState.js';
 
@@ -136,7 +136,9 @@ export function InviteAnsar() {
           {invites.data.map((i) => (
             <li key={i.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
               <div className="min-w-0 text-sm">
-                <p className="break-all font-bold text-white">{i.email}</p>
+                <p className="font-bold text-white">
+                  <Copyable text={i.email} what="email address" />
+                </p>
                 <p className={`text-xs ${i.expired ? 'text-red-400' : 'text-white/80'}`}>
                   {DOMAIN_LABELS[i.ansarDomain]},{' '}
                   {i.expired

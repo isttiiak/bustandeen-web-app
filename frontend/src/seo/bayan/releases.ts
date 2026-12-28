@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.244.0',
+    date: '2026-12-28',
+    text: {
+      en: {
+        title: 'A small help for our team',
+        added: [
+          'Our team can now copy an address or a number with one click when answering you, so there are fewer typing mistakes. Nothing changes in the app itself.',
+        ],
+      },
+      bn: {
+        title: 'আমাদের টিমের কাজে ছোট একটি সুবিধা',
+        added: [
+          'আপনাকে উত্তর দেওয়ার সময় আমাদের টিম এখন এক চাপেই ঠিকানা বা নম্বর কপি করতে পারে, তাই লেখার ভুল কমবে। অ্যাপে আপনার জন্য কিছু বদলায়নি।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.243.0',
     date: '2026-12-28',
     text: {

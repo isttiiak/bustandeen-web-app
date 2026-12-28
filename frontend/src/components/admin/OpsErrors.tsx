@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import type { ClientErrorReport, ServerErrorReport } from '../../hooks/useAdminOps.js';
 import { CARD } from '../bustanStyles.js';
+import { CopyButton } from './CopyButton.js';
 
 /** The total of each day. */
 function DayCounts({ daily }: { daily: { day: string; count: number }[] }) {
@@ -32,10 +33,11 @@ function CountRow({
 }) {
   return (
     <div className="flex items-start justify-between gap-3 border-b border-brand-border/60 pb-2 last:border-0 last:pb-0">
-      <div className="min-w-0">
+      <div className="min-w-0 flex-1">
         <p className="text-white/80 text-xs font-bold break-words">{title}</p>
         {place && <p className="text-white/70 text-[11px] font-mono break-words">{place}</p>}
       </div>
+      {place && <CopyButton text={`${title}\n${place}`} what="error" />}
       <div className="text-right shrink-0">
         <p className="text-brand-gold text-sm font-bold">{count}</p>
         <p className="text-white/70 text-[10px]">

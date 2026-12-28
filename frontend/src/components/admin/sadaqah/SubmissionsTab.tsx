@@ -7,6 +7,7 @@ import { useAdminDraft } from '../../../store/useAdminDraftStore.js';
 import { useDebouncedValue } from '../../../hooks/useDebouncedValue.js';
 import { focusField } from '../../../utils/focusField.js';
 import { AdminTable } from '../AdminTable.js';
+import { Copyable } from '../CopyButton.js';
 import { useListFilters } from '../../../hooks/useListFilters.js';
 import { askAdmin } from '../../../store/useAdminConfirmStore.js';
 import DonationStatusBadge from '../../DonationStatusBadge.js';
@@ -218,7 +219,7 @@ export function SubmissionsTab({ isServant }: { isServant: boolean }) {
                   {d.amount.toLocaleString()}
                 </td>
                 <td data-label="Trx ID" className="px-3 py-2 text-white/70 font-mono text-xs">
-                  {d.transactionId}
+                  <Copyable text={d.transactionId} what="transaction ID" />
                 </td>
                 <td data-label="Status" className="px-3 py-2">
                   <DonationStatusBadge status={d.status} />

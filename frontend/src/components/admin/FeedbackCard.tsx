@@ -24,6 +24,7 @@ import {
   PILL_MUTED,
 } from './adminParts.js';
 import { ReplyTemplates } from './ReplyTemplates.js';
+import { Copyable } from './CopyButton.js';
 
 /** The team's own note on a message. */
 function TeamNote({ message }: { message: AdminFeedbackMessage }) {
@@ -176,7 +177,7 @@ function ReplyForm({ message, onClose }: { message: AdminFeedbackMessage; onClos
 
 /** What the subject of every email about a message ends with (feedbackRef on the
  *  server). It still finds the mail in Zoho when the name is gone. */
-const emailRef = (id: string) => `#${id.slice(-6).toUpperCase()}`;
+const emailRef = (id: string) => id.slice(-6).toUpperCase();
 
 /** One message of the feedback queue. */
 export function FeedbackCard({ message }: { message: AdminFeedbackMessage }) {
@@ -200,14 +201,22 @@ export function FeedbackCard({ message }: { message: AdminFeedbackMessage }) {
         <div className="min-w-0">
           <p className="text-white font-bold text-sm break-words">
             {message.name}
-            {message.email && <span className="text-white/70 font-normal"> · {message.email}</span>}
+            {message.email && (
+              <span className="text-white/70 font-normal">
+                {' · '}
+                <Copyable text={message.email} what="email address" />
+              </span>
+            )}
           </p>
           <p className="text-white/70 text-xs mt-0.5">
             {message.kind === 'contact' ? 'Contact' : 'Feedback'}
             {message.category.length > 0 && `: ${message.category.join(', ')}`}
           </p>
           <p className="text-white/70 text-xs mt-0.5">
-            In the email subject: <span className="select-all">{emailRef(message._id)}</span>
+            In the email subject:{' '}
+            <Copyable text={emailRef(message._id)} what="number">
+              #{emailRef(message._id)}
+            </Copyable>
           </p>
         </div>
         <span

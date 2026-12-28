@@ -2,6 +2,13 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.244.0 - Copy with one click in the admin panel - 2026-12-28
+
+### Added
+
+- **A copy button beside what an admin takes elsewhere** (`Copyable`, around the `CopyButton` the donation cards already had): email addresses on Users, a person, Ansars and open invitations, Feedback, Founder mailbox, Compose, zikr requests, donations, top donors, recipients of an update email, the audit log and failed emails; the user ID on a person; the full ID of what was acted on in the audit log; the transaction ID in the list of donations; the number from a feedback email's subject (without the #, for the search in Zoho); an error on Ops health with its place.
+- The button is a full 44 px target on a phone and smaller with a mouse. In the list of users it copies without opening the person.
+
 ## v5.243.0 - Feedback: your language, and forgotten with your account - 2026-12-28
 
 ### Fixed

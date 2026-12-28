@@ -2,6 +2,7 @@ import { useState } from 'react';
 import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 import AnimatedBackground from '../components/AnimatedBackground.js';
+import { Copyable } from '../components/admin/CopyButton.js';
 import { ShieldCheckIcon } from '@heroicons/react/24/outline';
 import Seo from '../components/Seo.js';
 import { askAdmin } from '../store/useAdminConfirmStore.js';
@@ -191,7 +192,7 @@ function AccountRow({ account }: { account: AdminAccountListItem }) {
         {account.displayName && !naming && (
           <span className="block font-bold text-white">{account.displayName}</span>
         )}
-        <span className="break-all">{account.email}</span>
+        <Copyable text={account.email} what="email address" />
         {naming && (
           <div className="mt-2">
             <NameForm

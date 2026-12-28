@@ -3,6 +3,7 @@ import axios from 'axios';
 import { m as motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import AnimatedBackground from '../components/AnimatedBackground.js';
+import { Copyable } from '../components/admin/CopyButton.js';
 import {
   BTN_PRIMARY,
   BTN_SECONDARY,
@@ -246,7 +247,9 @@ export default function AdminComposeEmail() {
             </button>
             <div className="text-sm text-white/70">
               <span className="text-white/70">{t('adminCompose.to', 'To')}:</span> {selected.name}{' '}
-              <span className="text-white/70">&lt;{selected.email}&gt;</span>
+              <Copyable text={selected.email} what="email address">
+                &lt;{selected.email}&gt;
+              </Copyable>
             </div>
             <p className="text-white/70 text-xs">
               {t(
