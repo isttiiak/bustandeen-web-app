@@ -16,7 +16,6 @@ const NEW_COPY = {
   home: ['todayHighlights', 'todayMore'],
   settings: [
     'homeSection',
-    'homeSubtitle',
     'homeSpecialFull',
     'homeSpecialFullDetail',
     'homeSpecialStrip',

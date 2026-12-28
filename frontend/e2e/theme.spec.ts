@@ -25,9 +25,9 @@ test('Settings switches the theme, and the choice survives a reload', async ({ p
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/demo/sister');
   await expect(page.getByText('Demo Mode').first()).toBeVisible();
-  await go(page, '/settings');
+  await go(page, '/settings/look');
 
-  const group = page.getByRole('radiogroup', { name: 'Appearance' });
+  const group = page.getByRole('radiogroup', { name: 'Theme' });
   await expect(group.getByRole('radio', { name: /Match my device/ })).toHaveAttribute(
     'aria-checked',
     'true'

@@ -1,7 +1,7 @@
 import { useEffect, useRef, type RefObject } from 'react';
 
 /** Scrolls the returned ref's element into view when the page opens at `#<hash>`
- * (/settings#nudge-history, /settings#delete-account). The short wait lets the
+ * (/settings/erase#nudge-history, /settings/erase#delete-account). The short wait lets the
  * sections above it take their height first. */
 export function useScrollToHash(hash: string): RefObject<HTMLDivElement> {
   const ref = useRef<HTMLDivElement>(null);

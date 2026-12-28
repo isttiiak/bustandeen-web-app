@@ -83,7 +83,7 @@ test('Settings enforces the rule and saves the goals card', async ({ page }) => 
     bustandeen_home_timeline: '0',
     bustandeen_home_sections_off: JSON.stringify(['quran', 'fasting']),
   });
-  await go(page, '/settings');
+  await go(page, '/settings/home');
   const quick = page.getByRole('group', { name: 'Quick sections' });
   const goals = page.getByRole('group', { name: "Today's goals" });
   const card = goals.getByRole('switch', { name: /Show Today's goals/ });

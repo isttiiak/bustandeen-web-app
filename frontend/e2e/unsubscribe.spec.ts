@@ -85,7 +85,7 @@ test('the switch in Settings shows what is stored and saves a change', async ({ 
   await page.getByLabel('Password', { exact: true }).fill('not-a-real-password');
   await page.getByRole('button', { name: /^(log|sign) in$/i }).click();
   await page.waitForURL((url) => url.pathname === '/');
-  await page.goto('/settings');
+  await page.goto('/settings/privacy');
   const toggle = page.getByRole('switch', { name: /Update emails/ });
   await expect(toggle).not.toBeChecked();
   await toggle.click();

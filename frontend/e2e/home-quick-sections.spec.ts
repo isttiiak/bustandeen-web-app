@@ -203,7 +203,7 @@ test('Fasting: a suggested Friday says not to fast it alone, until Thursday is f
 test('Settings lists the sections in order with switches', async ({ page }) => {
   await demoHomeAt(page, '2026-10-15T20:00:00+06:00');
   await page.evaluate(() => {
-    window.history.pushState({}, '', '/settings');
+    window.history.pushState({}, '', '/settings/home');
     window.dispatchEvent(new PopStateEvent('popstate'));
   });
   const group = page.getByRole('group', { name: 'Quick sections' });

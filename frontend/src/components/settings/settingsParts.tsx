@@ -1,5 +1,8 @@
+import { useId, useState, type ReactNode } from 'react';
 import type React from 'react';
 import { m as motion } from 'framer-motion';
+import { Link } from 'react-router';
+import { ChevronDownIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
 import { CARD, SECTION_TITLE } from '../bustanStyles.js';
 import Switch from '../Switch.js';
 
@@ -15,60 +18,188 @@ export const BTN_DANGER_QUIET =
 export const BTN_DANGER =
   'btn-solid inline-flex items-center justify-center gap-1.5 rounded-control px-3 py-1.5 text-xs font-bold text-on-color bg-red-600 hover:bg-red-700 shadow-elev-1 transition-colors disabled:opacity-50';
 
+/** A card with its own heading on one of the small pages. */
 export function SectionCard({
-  icon,
   title,
   subtitle,
-  delay,
   children,
 }: {
-  icon: React.ReactNode;
   title: string;
   subtitle?: string;
-  delay: number;
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   return (
     <motion.section
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay }}
-      className={`${CARD} p-5 sm:p-6`}
+      className={`${CARD} p-4 sm:p-5`}
     >
-      <h2 className={SECTION_TITLE}>
-        {icon}
-        {title}
-      </h2>
-      {subtitle ? (
-        <p className="text-white/70 text-xs mt-1 mb-4 leading-relaxed">{subtitle}</p>
-      ) : (
-        <div className="mb-4" />
-      )}
-      {children}
+      <h2 className={SECTION_TITLE}>{title}</h2>
+      {subtitle && <p className="text-white/75 text-xs mt-1 leading-relaxed">{subtitle}</p>}
+      <div className="mt-3">{children}</div>
     </motion.section>
   );
 }
 
-export function Toggle({
+/** A heading with one card of rows under it. */
+export function SettingsGroup({ title, children }: { title?: string; children: ReactNode }) {
+  const id = useId();
+  return (
+    <section aria-labelledby={title ? id : undefined}>
+      {title && (
+        <h2 id={id} className="font-display text-white font-bold text-[15px] mx-1 mb-2">
+          {title}
+        </h2>
+      )}
+      <div className={`${CARD} overflow-hidden divide-y divide-brand-border`}>{children}</div>
+    </section>
+  );
+}
+
+const ROW =
+  'flex w-full items-center gap-3 min-h-[60px] px-4 py-2.5 text-left transition-colors hover:bg-brand-surface/70';
+
+interface RowText {
+  Icon: SvgIcon;
+  /** The icon's colour; sage unless said. */
+  tone?: string;
+  title: string;
+  detail?: ReactNode;
+  /** What is chosen now, in gold under the title. */
+  value?: string;
+}
+
+function RowBody({ Icon, tone = 'text-brand-emerald', title, detail, value }: RowText) {
+  return (
+    <>
+      <Icon className={`w-5 h-5 shrink-0 ${tone}`} aria-hidden="true" />
+      <span className="flex-1 min-w-0">
+        <span className="block text-white font-bold text-sm">{title}</span>
+        {value && (
+          <span className="block text-brand-gold font-semibold text-xs mt-0.5 break-words">
+            {value}
+          </span>
+        )}
+        {detail && (
+          <span className="block text-white/75 text-xs mt-0.5 leading-snug">{detail}</span>
+        )}
+      </span>
+    </>
+  );
+}
+
+/** A row that opens a page. */
+export function LinkRow({ to, danger, ...text }: RowText & { to: string; danger?: boolean }) {
+  return (
+    <Link to={to} className={ROW}>
+      {danger ? (
+        <>
+          <text.Icon className="w-5 h-5 shrink-0 text-red-400" aria-hidden="true" />
+          <span className="flex-1 min-w-0 text-red-400 font-bold text-sm">{text.title}</span>
+        </>
+      ) : (
+        <RowBody {...text} />
+      )}
+      <ChevronRightIcon className="w-4 h-4 shrink-0 text-white/60" aria-hidden="true" />
+    </Link>
+  );
+}
+
+/** A row with a switch at its end; the whole row is the label. */
+export function SwitchRow({
   checked,
   onChange,
+  tone = 'sage',
+  Icon,
+  iconTone = 'text-brand-emerald',
   title,
   detail,
-  tone = 'sage',
 }: {
   checked: boolean;
   onChange: (v: boolean) => void;
+  tone?: 'sage' | 'gold' | 'info';
+  Icon?: SvgIcon;
+  iconTone?: string;
   title: string;
   detail: string;
-  tone?: 'sage' | 'gold' | 'info';
 }) {
   return (
-    <label className="flex items-center gap-4 p-3 rounded-control border border-brand-border bg-brand-surface/50 cursor-pointer hover:border-brand-emerald/40 transition-colors">
+    <label className={`${ROW} cursor-pointer`}>
+      {Icon && <Icon className={`w-5 h-5 shrink-0 ${iconTone}`} aria-hidden="true" />}
+      <span className="flex-1 min-w-0">
+        <span className="block text-white font-bold text-sm">{title}</span>
+        <span className="block text-white/75 text-xs mt-0.5 leading-snug">{detail}</span>
+      </span>
       <Switch tone={tone} checked={checked} onChange={(e) => onChange(e.target.checked)} />
-      <div className="min-w-0">
-        <p className="font-semibold text-white text-sm">{title}</p>
-        <p className="text-white/70 text-xs leading-snug mt-0.5">{detail}</p>
-      </div>
     </label>
+  );
+}
+
+/** A row that opens what is under it. */
+export function FoldRow({
+  open,
+  onToggle,
+  children,
+  ...text
+}: RowText & { open: boolean; onToggle: () => void; children: ReactNode }) {
+  const id = useId();
+  return (
+    <div>
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        aria-controls={open ? id : undefined}
+        className={ROW}
+      >
+        <RowBody {...text} />
+        <ChevronDownIcon
+          className={`w-4 h-4 shrink-0 text-white/60 transition-transform ${open ? 'rotate-180' : ''}`}
+          aria-hidden="true"
+        />
+      </button>
+      {open && (
+        <div id={id} className="px-4 pb-4 pt-1">
+          {children}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** A small text button with a longer explanation behind it. */
+export function Explain({
+  label,
+  about,
+  children,
+}: {
+  label: string;
+  /** What it explains, for a screen reader (several of them sit on one page). */
+  about?: string;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return (
+    <div>
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-controls={open ? id : undefined}
+        className="min-h-[44px] px-1 text-brand-emerald text-xs font-semibold underline underline-offset-2"
+      >
+        {label}
+        {about && <span className="sr-only"> {about}</span>}
+      </button>
+      {open && (
+        <div
+          id={id}
+          className="rounded-control bg-shade/20 px-3 py-2.5 text-white/85 text-xs leading-relaxed whitespace-pre-line"
+        >
+          {children}
+        </div>
+      )}
+    </div>
   );
 }

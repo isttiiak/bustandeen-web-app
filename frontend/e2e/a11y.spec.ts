@@ -18,6 +18,14 @@ const ROUTES = [
   '/quran',
   '/quran/hifz',
   '/settings',
+  '/settings/location',
+  '/settings/look',
+  '/settings/home',
+  '/settings/dates',
+  '/settings/zikr-library',
+  '/settings/backup',
+  '/settings/fresh-start',
+  '/settings/erase',
   '/journey',
   '/welcome',
   '/friends',
@@ -93,7 +101,7 @@ test('a sage button keeps its colour on hover', async ({ page }) => {
   // DaisyUI's `.btn:hover` paints the base-300 grey over a plain `bg-*` class;
   // `hover:bg-brand-emerald-dim` has to win, or white text sits on grey.
   // The guest PreviewGate (U10) on a signed-in-only page.
-  await page.goto('/settings');
+  await page.goto('/profile');
   const button = page.getByRole('button', { name: 'Create free account' });
   await button.hover();
   await expect(button).toHaveCSS('background-color', 'rgb(90, 122, 80)');
@@ -233,7 +241,7 @@ test('reduced motion follows the device, and Settings can turn it off', async ({
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await enterDemo(page);
   await expect(page.locator('html')).toHaveAttribute('data-reduce-motion', '');
-  await go(page, '/settings');
+  await go(page, '/settings/look');
   await page.getByRole('radio', { name: 'Off' }).click();
   await expect(page.locator('html')).not.toHaveAttribute('data-reduce-motion', '');
   await page.getByRole('radio', { name: 'Auto' }).click();

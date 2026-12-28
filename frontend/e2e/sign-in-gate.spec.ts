@@ -137,8 +137,8 @@ test('Analytics: a preview gate, and "See an example" opens the demo there', asy
   await expect(page.getByTestId('preview-gate')).toHaveCount(0);
 });
 
-test('Settings: the gate gives the reason, no lock', async ({ page }) => {
-  await page.goto('/settings');
+test('Profile: the gate gives the reason, no lock', async ({ page }) => {
+  await page.goto('/profile');
   await expect(
     page.getByTestId('preview-gate').getByRole('heading', { name: 'This space is yours to fill' })
   ).toBeVisible();

@@ -11,15 +11,17 @@ import bn from '../locales/bn/common.json';
 const files = import.meta.glob<string>(
   [
     './Settings.tsx',
+    './SettingsPage.tsx',
     '../components/ZikrLibrarySection.tsx',
     '../components/ZikrSuggestForm.tsx',
     '../components/ZikrSettings.tsx',
     '../components/EditZikrModal.tsx',
     '../components/QuranSettings.tsx',
     '../components/quran/DailyGoalSettings.tsx',
-    '../components/TrackingDayInfoModal.tsx',
     '../components/settings/*.{ts,tsx}',
+    '!../components/settings/*.test.ts',
     '../components/zikr/zikrCategoryIcons.tsx',
+    '../components/zikr/ZikrSuggestFold.tsx',
     '../utils/quranPrefs.ts',
   ],
   { query: '?raw', import: 'default', eager: true }
@@ -43,9 +45,8 @@ const usedKeys = [
 
 describe('Settings screen', () => {
   it('finds the Settings files', () => {
-    // The page, eight other screens' files and the seventeen files of components/settings/
-    // (audit P4-1 split the page into them).
-    expect(Object.keys(files).length).toBe(27);
+    // The list, its small pages, eight other screens' files and components/settings/.
+    expect(Object.keys(files).length).toBe(30);
     expect(usedKeys.length).toBeGreaterThan(100);
   });
 
@@ -70,7 +71,7 @@ describe('Settings screen', () => {
   it('the Hijri offset and day-start mode save through useUpdateProfile, not api.patch', () => {
     // Same stale-profile fix as #145, for the last two direct writes. The
     // Hijri choice lives in HijriDateSetting (Settings and the calendar drawer).
-    const page = stripComments(files['./Settings.tsx'] ?? '');
+    const page = stripComments(files['./SettingsPage.tsx'] ?? '');
     const dayStart = stripComments(
       files['../components/settings/SettingsDayStartSection.tsx'] ?? ''
     );

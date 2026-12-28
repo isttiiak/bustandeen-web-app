@@ -62,7 +62,7 @@ const SECTIONS: Record<string, { files: string[]; keys: string[] }> = {
     files: [
       'components/settings/useAccountDeletion.ts',
       'components/settings/useDangerRows.ts',
-      'components/settings/SavedLocationRow.tsx',
+      'components/settings/LocationSetting.tsx',
     ],
     keys: [
       'reauthRequired',

@@ -21,6 +21,34 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.247.0',
+    date: '2026-12-28',
+    text: {
+      en: {
+        title: 'Settings, made short and simple',
+        added: [
+          'Settings is now one short list. Language, your prayer times location and travelling are at the top, and everything else is one tap away on its own small page.',
+          'You can change your prayer times location right in Settings.',
+          'Shortcuts open the settings of each part, such as Salat or Quran.',
+          'Settings works without an account too. Your choices are kept on your device.',
+          'In discreet mode, Settings no longer shows the name Rayhanah.',
+          'A new guide shows what sits where. Everything you had chosen stays as it was.',
+        ],
+      },
+      bn: {
+        title: 'সেটিংস এখন ছোট ও সহজ',
+        added: [
+          'সেটিংস এখন একটি ছোট তালিকা। ভাষা, নামাযের সময়ের অবস্থান ও সফর সবার উপরে, বাকি সব এক চাপ দূরে নিজের ছোট পাতায়।',
+          'নামাযের সময়ের অবস্থান এখন সেটিংস থেকেই বদলানো যায়।',
+          'সালাত বা কুরআনের মতো প্রতিটি অংশের সেটিংস শর্টকাট থেকেই খোলে।',
+          'অ্যাকাউন্ট ছাড়াও সেটিংস ব্যবহার করা যায়। আপনার পছন্দগুলো আপনার ডিভাইসেই থাকে।',
+          'সংযত মোডে সেটিংসে আর রায়হানাহ নামটি দেখা যায় না।',
+          'কোথায় কী আছে, তা নতুন একটি গাইডে দেখানো আছে। আপনার আগের সব পছন্দ আগের মতোই আছে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.246.0',
     date: '2026-12-28',
     text: {

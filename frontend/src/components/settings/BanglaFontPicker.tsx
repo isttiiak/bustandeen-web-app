@@ -22,16 +22,16 @@ export function BanglaFontPicker() {
     return () => window.removeEventListener(BANGLA_FONT_EVENT, sync);
   }, []);
   return (
-    <div className="mt-4 pt-4 border-t border-brand-border">
+    <div className={open ? 'px-4 pb-4' : 'px-4'}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="w-full min-h-[44px] flex items-center gap-3 text-left"
+        className="w-full min-h-[60px] py-2.5 flex items-center gap-3 text-left"
       >
         <span className="flex-1 min-w-0">
           <span className="block text-white font-bold text-sm">{t('settings.banglaFont')}</span>
-          <span className="block text-white/70 text-xs mt-0.5">
+          <span className="block text-brand-gold font-semibold text-xs mt-0.5">
             {BANGLA_FONTS.find((f) => f.id === font)?.name}
           </span>
         </span>

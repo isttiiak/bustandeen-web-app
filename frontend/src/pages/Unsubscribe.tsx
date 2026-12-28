@@ -26,7 +26,7 @@ export default function Unsubscribe() {
           title={t('unsubscribe.invalidTitle')}
           subtitle={t('unsubscribe.invalidDesc')}
         >
-          <Link to="/settings" className={`${BTN_PRIMARY} w-full py-3 mt-6`}>
+          <Link to="/settings/privacy" className={`${BTN_PRIMARY} w-full py-3 mt-6`}>
             {t('unsubscribe.openSettings')}
           </Link>
         </AuthHero>

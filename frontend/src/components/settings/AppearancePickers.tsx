@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import {
   DevicePhoneMobileIcon,
   MoonIcon,
@@ -10,7 +9,8 @@ import {
 import { SunriseIcon } from '../icons/IslamicIcons.js';
 import { useUiStore, type ReduceMotionMode } from '../../store/useUiStore.js';
 import type { HomeSpecialLayout } from '../../utils/homeSpecial.js';
-import { getThemeMode, setThemeMode, THEME_MODE_EVENT, type ThemeMode } from '../../utils/theme.js';
+import { useThemeMode } from '../../hooks/useThemeMode.js';
+import type { ThemeMode } from '../../utils/theme.js';
 import { OPTION_OFF, OPTION_ON, type SvgIcon } from './settingsParts.js';
 
 const THEME_ICONS: Record<ThemeMode, SvgIcon> = {
@@ -21,17 +21,12 @@ const THEME_ICONS: Record<ThemeMode, SvgIcon> = {
 };
 
 export function ThemeModePicker({ t }: { t: (key: string) => string }) {
-  const [mode, setMode] = useState<ThemeMode>(getThemeMode);
-  // The navbar toggle can change the mode while this screen is open.
-  useEffect(() => {
-    const sync = () => setMode(getThemeMode());
-    window.addEventListener(THEME_MODE_EVENT, sync);
-    return () => window.removeEventListener(THEME_MODE_EVENT, sync);
-  }, []);
-  const options: { mode: ThemeMode; label: string; detail: string }[] = [
+  const [mode, setMode] = useThemeMode();
+  // Dark and Light say it all; the other two need a line.
+  const options: { mode: ThemeMode; label: string; detail?: string }[] = [
     { mode: 'system', label: t('settings.themeSystem'), detail: t('settings.themeSystemDetail') },
-    { mode: 'dark', label: t('settings.themeDark'), detail: t('settings.themeDarkDetail') },
-    { mode: 'light', label: t('settings.themeLight'), detail: t('settings.themeLightDetail') },
+    { mode: 'dark', label: t('settings.themeDark') },
+    { mode: 'light', label: t('settings.themeLight') },
     {
       mode: 'daylight',
       label: t('settings.themeDaylight'),
@@ -41,7 +36,7 @@ export function ThemeModePicker({ t }: { t: (key: string) => string }) {
   return (
     <div
       role="radiogroup"
-      aria-label={t('settings.appearanceSection')}
+      aria-label={t('settings.main.theme')}
       className="grid grid-cols-1 sm:grid-cols-2 gap-2"
     >
       {options.map(({ mode: m, label, detail }) => {
@@ -52,10 +47,7 @@ export function ThemeModePicker({ t }: { t: (key: string) => string }) {
             key={m}
             role="radio"
             aria-checked={on}
-            onClick={() => {
-              setThemeMode(m);
-              setMode(m);
-            }}
+            onClick={() => setMode(m)}
             className={`flex items-start gap-3 text-left p-3 rounded-control border transition-colors ${
               on ? OPTION_ON : OPTION_OFF
             }`}
@@ -63,7 +55,9 @@ export function ThemeModePicker({ t }: { t: (key: string) => string }) {
             <Icon className={`w-5 h-5 mt-0.5 shrink-0 ${on ? 'text-brand-emerald' : ''}`} />
             <span className="min-w-0">
               <span className="block font-semibold text-sm">{label}</span>
-              <span className="block text-xs text-white/70 mt-0.5 leading-snug">{detail}</span>
+              {detail && (
+                <span className="block text-xs text-white/70 mt-0.5 leading-snug">{detail}</span>
+              )}
             </span>
           </button>
         );
@@ -82,8 +76,8 @@ export function ReduceMotionPicker({ t }: { t: (key: string) => string }) {
     { value: 'off', label: t('settings.reduceMotionOff') },
   ];
   return (
-    <div className="p-3 rounded-control border border-brand-border bg-brand-surface/50">
-      <p id="reduce-motion-title" className="font-semibold text-white text-sm">
+    <div className="px-4 py-3">
+      <p id="reduce-motion-title" className="font-bold text-white text-sm">
         {t('settings.reduceMotion')}
       </p>
       <p className="text-white/70 text-xs leading-snug mt-0.5">
@@ -147,7 +141,7 @@ export function HomeSpecialPicker({ t }: { t: (key: string) => string }) {
   return (
     <div
       role="radiogroup"
-      aria-label={t('settings.homeSection')}
+      aria-label={t('settings.main.special')}
       className="grid grid-cols-1 sm:grid-cols-3 gap-2"
     >
       {options.map(({ mode, label, detail }) => {

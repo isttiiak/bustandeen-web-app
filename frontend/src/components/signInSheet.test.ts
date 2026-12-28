@@ -65,8 +65,9 @@ describe('U10 sign-in gate', () => {
     expect(routes).toMatch(
       /<Protected guest={<GuestFeaturePage feature="rayhanah" \/>}>\s*<RayhanahCycle \/>/
     );
-    // Plus the Quran habit pages and Ramadan, open until the first save (below).
-    expect(routes.match(/guest={/g)).toHaveLength(7);
+    // Plus the Quran habit pages and Ramadan, open until the first save (below), and Settings
+    // with its small pages (what is kept on the device; settingsPages.test.ts).
+    expect(routes.match(/guest={/g)).toHaveLength(9);
     // The guest page never calls the API or keeps an entry.
     expect(guestPage).not.toMatch(/\bhooks\/|api\.|localStorage/);
   });
