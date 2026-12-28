@@ -50,6 +50,11 @@ export const submitCalendarRequestSchema = z.object({
 export const replyFeedbackSchema = z.object({
   body: z.object({
     body: z.string().trim().min(1).max(4000),
+    /** Other open messages of the same person that this one email answers too. */
+    also: z
+      .array(z.string().regex(/^[a-f0-9]{24}$/))
+      .max(20)
+      .default([]),
   }),
   query: z.object({}).optional(),
   params: z.object({}).optional(),

@@ -7,7 +7,7 @@ import {
 } from '../../hooks/useReplyTemplates.js';
 import { askAdmin } from '../../store/useAdminConfirmStore.js';
 import { useAdminStore } from '../../store/useAdminStore.js';
-import { fillTemplate } from '../../utils/replyTemplate.js';
+import { fillTemplate, type ReplyLang } from '../../utils/replyTemplate.js';
 import { BTN_PRIMARY } from '../bustanStyles.js';
 import AdminDialog from './AdminDialog.js';
 import { ADMIN_INPUT_SM, BTN_DANGER, BTN_SMALL } from './adminParts.js';
@@ -162,7 +162,7 @@ export function ReplyTemplates({
   onInsert,
 }: {
   name: string;
-  onInsert: (text: string) => void;
+  onInsert: (text: string, lang: ReplyLang) => void;
 }) {
   const query = useReplyTemplates();
   const [managing, setManaging] = useState(false);
@@ -171,7 +171,8 @@ export function ReplyTemplates({
   const insert = (choice: string) => {
     const [id, lang] = choice.split(':');
     const template = templates.find((t) => t._id === id);
-    if (template) onInsert(fillTemplate(lang === 'bn' ? template.bn : template.en, name));
+    const chosen = lang === 'bn' ? 'bn' : 'en';
+    if (template) onInsert(fillTemplate(template[chosen], name), chosen);
   };
 
   return (

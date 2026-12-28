@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.245.0',
+    date: '2026-12-28',
+    text: {
+      en: {
+        title: 'One answer to several messages',
+        added: [
+          'If you wrote to us more than once, our team can now answer your messages together in one email. Below the answer you see which of your messages it is about.',
+        ],
+      },
+      bn: {
+        title: 'কয়েকটি বার্তার একটি উত্তর',
+        added: [
+          'আপনি একাধিকবার লিখে থাকলে আমাদের টিম এখন এক ইমেইলেই সব কটির উত্তর দিতে পারে। উত্তরের নিচে দেখবেন, সেটি আপনার কোন কোন বার্তার জন্য।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.244.0',
     date: '2026-12-28',
     text: {

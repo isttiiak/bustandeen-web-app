@@ -39,7 +39,7 @@ const AREAS: Record<PracticeArea, { title: string; jobs: [name: string, text: st
       ],
       [
         'Feedback',
-        'The oldest comes first. Answer kindly and briefly, and read it once more before you send. A team note is seen only by admins.',
+        'The oldest comes first. Answer kindly and briefly, and read it once more before you send. When one person wrote several times, tick the messages your reply answers; the rest stay open. A team note is seen only by admins.',
       ],
       [
         'Reference checks',

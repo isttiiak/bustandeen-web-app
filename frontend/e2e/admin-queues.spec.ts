@@ -105,12 +105,69 @@ test('feedback: a saved reply, a last look, and what was answered', async ({ pag
   await button(page, 'Review reply').click();
   expect(await sent(page, '/reply', () => button(page, 'Send reply').click())).toEqual({
     body: 'Changed',
+    also: [],
   });
 
   await button(page, 'Edit note').click();
   await page.getByLabel('Team note (never sent)').fill('');
   expect(await sent(page, '/note', () => button(page, 'Save note').click())).toEqual({ note: '' });
   await expect.poll(() => violations(page)).toEqual([]);
+});
+
+test('feedback: one reply answers the chosen messages of one person', async ({ page }) => {
+  const from = (n: number, message: string) => ({
+    _id: id('7', n),
+    name: 'Amina',
+    email: 'amina@example.test',
+    message,
+    category: ['Idea'],
+    kind: 'feedback',
+    status: 'open',
+    lang: 'bn',
+    createdAt: '2026-12-20T10:00:00.000Z',
+  });
+  const [logo, font, help] = [
+    from(1, 'Logo please'),
+    from(2, 'Font please'),
+    from(3, 'I can help'),
+  ];
+  await mockAdmin(page, {
+    api: (path): Reply | undefined => {
+      if (path.endsWith('/same-sender')) return [200, { ok: true, messages: [font, help] }];
+      if (path.endsWith('/admin/feedback')) return [200, { ok: true, messages: [logo], total: 1 }];
+      return adminRead(path);
+    },
+  });
+  await openPanel(page);
+  await page.goto('/admin/feedback');
+  await button(page, 'Reply').click();
+
+  // The start and the end stand there in the person's language, the cursor between them.
+  const box = page.getByLabel('Your reply…');
+  await expect(box).toHaveValue(/^আসসালামু আলাইকুম Amina,/);
+  await expect(box).toBeFocused();
+  await expect(button(page, 'Review reply')).toBeDisabled();
+  await button(page, 'English').click();
+  await expect(box).toHaveValue(/^Assalamu Alaikum Amina,\n\nThank you/);
+  await button(page, 'Bangla').click();
+  await button(page, 'English').click();
+  await page.getByLabel('Insert a saved reply').selectOption({ label: 'Thanks (English)' });
+  await expect(box).toHaveValue(
+    'Assalamu Alaikum Amina,\n\nThank you.\n\nWarm regards,\nBustandeen\nNourish Your Deen'
+  );
+
+  await expect(page.getByText('2 more open messages from this person')).toBeVisible();
+  await expect(page.getByRole('checkbox', { checked: true })).toHaveCount(0);
+  await page.getByRole('checkbox', { name: /Font please/ }).check();
+  await expect.poll(() => violations(page)).toEqual([]);
+  await button(page, 'Review reply').click();
+  await expect(page.getByText(/One email answers these 2 messages/)).toBeVisible();
+  await expect(page.getByText('1 other message from this person stays open.')).toBeVisible();
+  await expect.poll(() => violations(page)).toEqual([]);
+  expect(await sent(page, '/reply', () => button(page, 'Send reply').click())).toEqual({
+    body: 'Assalamu Alaikum Amina,\n\nThank you.\n\nWarm regards,\nBustandeen\nNourish Your Deen',
+    also: [font._id],
+  });
 });
 
 test('saved replies are written for the team', async ({ page }) => {

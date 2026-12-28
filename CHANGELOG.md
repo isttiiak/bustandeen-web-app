@@ -2,6 +2,19 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.245.0 - One reply to several messages - 2026-12-28
+
+### Added
+
+- **One email can answer several messages of the same person** (admin, Feedback). Reply shows the other open messages from that email address; the admin ticks the ones the reply answers too, or all of them. Nothing is ticked at first: a message that is forgotten stays open and is seen again. The rest stay open for their own reply.
+- The email goes into the conversation of the message where Reply was pressed, with the answered messages listed below the text (each cut after 500 letters). Every answered message becomes replied, keeps the answer, and has its own line in the audit log.
+- If a chosen message was answered or removed meanwhile, or belongs to another address, nothing is sent and the admin is told. If the email fails, all of them stay open.
+- **A reply opens with a start and an end already written**: the greeting with the person's name, a thank you, and the ending of our other emails, in the language the person used the site in. English and Bangla can be switched without losing what was typed. It cannot be sent while nothing was added.
+
+### Changed
+
+- A saved reply put between that start and end leaves out its own greeting and ending, so nobody is greeted twice.
+
 ## v5.244.0 - Copy with one click in the admin panel - 2026-12-28
 
 ### Added
