@@ -2,6 +2,35 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.249.0 - Musafir: long stays and exact dates - 2026-12-29
+
+### Added
+
+- **"I've arrived" and "Setting out again".** A planned stay that makes someone a resident (4+ days in the majority view, 15+ in the Ḥanafī view, as before) now has an effect: from arriving until setting out again the app shows full prayers, no joining, and Ramadan fasts as at home. Stored as `stays` in `bustandeen_musafir` and in the history.
+- The day and the last prayer can be chosen for arriving, leaving and coming home. A journey ended too early can be continued, and one turned on by mistake removed without filing it.
+- Any number of days for the stay, and the straight-line distance to the destination next to where travel starts in the chosen view (`useDestinationDistance.ts`).
+- "Back home?" on Home, only when location permission was already given, and one tap to set prayer times back to the place the journey began from. That place is kept on the device only and removed when it is no longer needed.
+
+### Fixed
+
+- Long stays were shortened to the end, although the page promised full prayers.
+- The whole day of return counted as travel, and a forgotten ending could not be dated back.
+- Travel days opened after coming home were shown and logged as full prayers, and a Friday as Jumu'ah.
+- Leaving after ʿIshāʾ could not be entered, a start in the forenoon suggested "left before Fajr", and a prayer already prayed at home could count as travel.
+- The Ramadan notice told residents that they may break their fast.
+- The choice to make up a missed travel prayer as 4 rak'ahs was ignored on the tracker.
+- The history keeps up to 60 journeys instead of 12, within the size the server accepts. The page follows the day when it stays open past midnight.
+- **Two texts follow their sources:** ʿUthmān is no longer named among those who never prayed more than two on a journey (Ṣaḥīḥ al-Bukhārī 1082), and the riding duʿā has its last sentence (Ṣaḥīḥ Muslim 1342).
+- "Clear" in the location settings also removes the copy Musafir keeps.
+
+### Data
+
+- Only new optional fields. Journeys saved before this version keep exactly the travel prayers they had (`musafir.test.ts`).
+
+### Open
+
+- The residency rule (`fiqh:residence-days`) still waits for a scholar's check. The phone app does not read `stays` yet.
+
 ## v5.248.3 - Small fixes around Settings - 2026-12-29
 
 ### Fixed
