@@ -39,6 +39,7 @@ import {
   jamAllowed,
   jamPartner,
   pastJourneyOf,
+  wasLiveTravelPrayer,
   wasTravelPrayer,
 } from '../../utils/musafir.js';
 import { isRamadanNow, todayStr } from './salatParts.js';
@@ -88,7 +89,11 @@ export function useSalatTrackerState() {
     if (entry?.qasr !== undefined) return entry.qasr;
     if (!isQasrPrayer(p) || !travelPrayer(p)) return false;
     const done = entry?.status === 'completed' || entry?.status === 'kaza';
-    return !done || !!entry?.auto || musafirAppliesTo(musafir, selectedDate, p);
+    return (
+      !done ||
+      (!!entry?.auto && wasLiveTravelPrayer(pastJourneys, selectedDate, p)) ||
+      musafirAppliesTo(musafir, selectedDate, p)
+    );
   };
   // What a new mark on a travel prayer saves. One made up at home follows the person's own
   // travel kaza choice (2 or 4 rakʿahs).

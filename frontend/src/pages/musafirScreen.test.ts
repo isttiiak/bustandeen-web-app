@@ -38,7 +38,7 @@ const usedKeys = [
 
 describe('Musafir screen', () => {
   it('finds the Musafir files', () => {
-    expect(Object.keys(files)).toHaveLength(18);
+    expect(Object.keys(files)).toHaveLength(19);
     expect(usedKeys.length).toBeGreaterThan(60);
   });
 

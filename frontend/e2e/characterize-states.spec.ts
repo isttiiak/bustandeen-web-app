@@ -726,6 +726,66 @@ test('musafir: a journey that ended days ago, and one turned on by mistake', asy
   expect(JSON.parse((await stored()).bustandeen_musafir_history!)).toHaveLength(1);
 });
 
+test('musafir: a past journey is added, refused on days already taken, then changed', async ({
+  page,
+}) => {
+  await enterDemo(page, { as: 'brother', at: AT.day, storage: JOURNEY });
+  await go(page, '/musafir');
+  await press(page, 'Add a past journey');
+  await expectBaseline(page, 'musafir.past-add');
+  const form = page.getByRole('form', { name: 'Add a past journey' });
+  await form.getByLabel('Destination (optional)').fill('Bogura');
+  await form.getByLabel('When did you set out?').fill('2026-09-04');
+  await form.getByLabel('When did you get home?').fill('2026-09-08');
+  await form.getByRole('button', { name: 'Save' }).click();
+  await expect(form.getByRole('alert')).toHaveText(/another journey on some of these days/);
+  await form.getByLabel('When did you set out?').fill('2026-09-20');
+  await form.getByLabel('When did you get home?').fill('2026-09-22');
+  await form.getByRole('button', { name: 'Save' }).click();
+  await expect(form).toBeHidden();
+  const history = async () =>
+    JSON.parse(
+      (JSON.parse(await musafirStorage(page)) as Record<string, string>).bustandeen_musafir_history!
+    ) as Record<string, unknown>[];
+  expect(await history()).toMatchObject([
+    { from: '2026-09-20', to: '2026-09-22', endAfter: 'isha', days: 3, destination: 'Bogura' },
+    { from: '2026-09-02', destination: 'Sylhet' },
+  ]);
+  await press(page, 'Change this journey', 0);
+  const edit = page.getByRole('form', { name: 'Change this journey' });
+  await edit
+    .getByRole('group', { name: 'Last prayer you prayed on the journey that day' })
+    .getByRole('button', { name: 'Asr' })
+    .click();
+  await edit.getByRole('button', { name: 'Save' }).click();
+  await expect(edit).toBeHidden();
+  expect((await history())[0]).toMatchObject({ to: '2026-09-22', endAfter: 'asr' });
+  expect(await history()).toHaveLength(2);
+});
+
+test('salat: adding a past journey leaves marked prayers as they were', async ({ page }) => {
+  await enterDemo(page, { as: 'brother', at: AT.day });
+  const day = '/salat?date=2026-10-11';
+  const badges = page.getByText('2 · qaṣr');
+  const marked = page.getByRole('button', { name: /^(Done|Kaza)$/, pressed: true });
+  await go(page, day);
+  await expect(marked.first()).toBeVisible();
+  const before = await marked.count();
+  await expect(badges).toHaveCount(0);
+  await go(page, '/musafir');
+  await press(page, 'Add a past journey');
+  const form = page.getByRole('form', { name: 'Add a past journey' });
+  await form.getByLabel('When did you set out?').fill('2026-10-10');
+  await form.getByLabel('When did you get home?').fill('2026-10-12');
+  await form.getByRole('button', { name: 'Save' }).click();
+  await expect(form).toBeHidden();
+  await go(page, day);
+  await expect(marked.first()).toBeVisible();
+  expect(await marked.count()).toBe(before);
+  // Dhuhr is marked Done and stays as logged; only the unmarked Asr and Isha read as shortened.
+  await expect(badges).toHaveCount(2);
+});
+
 test('musafir: removing a past journey asks first', async ({ page }) => {
   await enterDemo(page, { as: 'brother', at: AT.day, storage: JOURNEY });
   await go(page, '/musafir');
