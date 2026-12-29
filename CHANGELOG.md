@@ -2,6 +2,12 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.250.1 - Settings: edit personal details - 2026-12-29
+
+### Changed
+
+- **The arch in Settings says "Edit personal details"** under the name, in the colour of an action, on wide screens and phones. It listed "Name, photo and email", which did not say that it opens the profile to change them.
+
 ## v5.250.0 - Musafir: past journeys - 2026-12-29
 
 ### Added

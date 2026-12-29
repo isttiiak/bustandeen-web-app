@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.250.1',
+    date: '2026-12-29',
+    text: {
+      en: {
+        title: 'Settings: edit personal details',
+        fixed: [
+          'In Settings, the line under your name now says “Edit personal details”, so it is clear what opens when you press it.',
+        ],
+      },
+      bn: {
+        title: 'সেটিংস: ব্যক্তিগত তথ্য সম্পাদনা',
+        fixed: [
+          'সেটিংসে আপনার নামের নিচে এখন “ব্যক্তিগত তথ্য সম্পাদনা করুন” লেখা থাকে, তাই চাপলে কী খুলবে তা সহজেই বোঝা যায়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.250.0',
     date: '2026-12-29',
     text: {
