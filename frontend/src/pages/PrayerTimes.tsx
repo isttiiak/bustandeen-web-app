@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { Link } from 'react-router';
+import { useSettingsLink } from '../hooks/useSettingsLink.js';
 import { useTranslation } from 'react-i18next';
 import AnimatedBackground from '../components/AnimatedBackground.js';
 import Seo from '../components/Seo.js';
@@ -42,9 +43,8 @@ export default function PrayerTimes() {
   });
   const [times, setTimes] = useState<PrayerTimesResult | null>(null);
   const [expandedEntry, setExpandedEntry] = useState<string | null>(null);
-  // ?settings=1 (the Home time-zone card's "Update location") opens the drawer.
-  const [searchParams] = useSearchParams();
-  const [showSettings, setShowSettings] = useState(() => searchParams.get('settings') === '1');
+  // ?settings=1 (Settings, the Home time-zone card's "Update location") opens the drawer.
+  const [showSettings, setShowSettings] = useState(useSettingsLink());
   // Bumped when the calc method / ʿAṣr school may have changed (settings
   // drawer closed, suggestion accepted) so the timetable recomputes at once.
   const [settingsRev, setSettingsRev] = useState(0);

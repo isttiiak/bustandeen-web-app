@@ -32,7 +32,7 @@ import { hasZikrAudio, getZikrAudioUrl } from '../utils/zikrAudio.js';
 import { formatLocaleNumber } from '../utils/localeDate.js';
 import ConfirmDialog from './ConfirmDialog.js';
 import EditZikrModal from './EditZikrModal.js';
-import ZikrSuggestForm from './ZikrSuggestForm.js';
+import ZikrSuggestFold from './zikr/ZikrSuggestFold.js';
 import LibrarySource from './zikr/LibrarySource.js';
 
 /**
@@ -504,7 +504,7 @@ export default function ZikrLibrarySection() {
       {/* Request a new zikr — submitted for admin review, not added directly,
           so the library stays hadith-verified. */}
       <div className="rounded-control border border-brand-border bg-brand-surface/50 p-4">
-        <ZikrSuggestForm />
+        <ZikrSuggestFold />
 
         {/* Your own custom tracker labels (from the counter's "+" add) —
             personal to your counter, unrelated to the shared library above. */}

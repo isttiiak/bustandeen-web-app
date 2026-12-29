@@ -21,6 +21,258 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.252.0',
+    date: '2026-12-29',
+    text: {
+      en: {
+        title: 'A warmer, richer dark theme',
+        added: [
+          'The dark theme is now a warm black with a bronze arch, soft leaf green and gold. Buttons are a deep forest green, and text is clearer.',
+          'Kaza is still gold and Miss is still red, so you can tell them apart at a glance.',
+          'The Quran reading card keeps its colours. Only its text is a little brighter.',
+        ],
+      },
+      bn: {
+        title: 'আরও উষ্ণ ও গাঢ় ডার্ক থিম',
+        added: [
+          'ডার্ক থিমে এখন উষ্ণ কালোর সঙ্গে ব্রোঞ্জ রঙের খিলান, পাতার মতো কোমল সবুজ ও সোনালি রং। বোতামগুলো গাঢ় বন-সবুজ, আর লেখা আরও স্পষ্ট।',
+          'কাযা আগের মতোই সোনালি আর ছুটে যাওয়া নামায লাল, তাই এক নজরেই আলাদা করা যায়।',
+          'কুরআন পড়ার কার্ডের রং আগের মতোই আছে। শুধু লেখা একটু উজ্জ্বল হয়েছে।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.251.0',
+    date: '2026-12-29',
+    text: {
+      en: {
+        title: 'A new Profile page and more avatars',
+        added: [
+          '23 new drawn pictures for your profile, 35 in all: the sky, the masjid, land and water, everyday things and patterns. None shows a person or an animal.',
+          'The Profile page is easier to read: your details are in three short groups, and it says what friends can see.',
+          'A bar tells you when something is not saved yet, with Save and Undo.',
+        ],
+      },
+      bn: {
+        title: 'নতুন প্রোফাইল পাতা আর আরও ছবি',
+        added: [
+          'প্রোফাইলের জন্য আঁকা ২৩টি নতুন ছবি, সব মিলিয়ে ৩৫টি: আকাশ, মসজিদ, মাটি ও পানি, নিত্যদিনের জিনিস ও নকশা। কোনোটিতেই মানুষ বা প্রাণীর ছবি নেই।',
+          'প্রোফাইল পাতা এখন পড়তে সহজ: আপনার তথ্য তিনটি ছোট ভাগে সাজানো, আর বন্ধুরা কী দেখে তাও লেখা আছে।',
+          'কিছু সংরক্ষণ বাকি থাকলে একটি বার তা জানায়, সঙ্গে "সংরক্ষণ" ও "ফিরিয়ে নিন"।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.250.1',
+    date: '2026-12-29',
+    text: {
+      en: {
+        title: 'Settings: edit personal details',
+        fixed: [
+          'In Settings, the line under your name now says “Edit personal details”, so it is clear what opens when you press it.',
+        ],
+      },
+      bn: {
+        title: 'সেটিংস: ব্যক্তিগত তথ্য সম্পাদনা',
+        fixed: [
+          'সেটিংসে আপনার নামের নিচে এখন “ব্যক্তিগত তথ্য সম্পাদনা করুন” লেখা থাকে, তাই চাপলে কী খুলবে তা সহজেই বোঝা যায়।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.250.0',
+    date: '2026-12-29',
+    text: {
+      en: {
+        title: 'Musafir: add or change a past journey',
+        added: [
+          'Forgot to turn on Musafir? Add the journey afterwards under “Travel history”, or change one that is already there.',
+          'Prayers you already marked stay as they are. Missed or unmarked prayers of that journey count as travel prayers.',
+        ],
+        fixed: ['Day numbers in Ramadan and Rayhanah are written correctly in Bangla.'],
+      },
+      bn: {
+        title: 'মুসাফির: আগের সফর যোগ করুন বা বদলান',
+        added: [
+          'মুসাফির চালু করতে ভুলে গেছেন? “সফরের ইতিহাস” অংশে পরে সফরটি যোগ করতে পারবেন, আগে থেকে থাকা সফরও বদলাতে পারবেন।',
+          'চিহ্নিত করা নামায যেমন আছে তেমনই থাকবে। সেই সফরের ছুটে যাওয়া বা চিহ্নিত না করা নামায সফরের নামায ধরা হবে।',
+        ],
+        fixed: ['রমযান ও রায়হানাহতে দিনের সংখ্যা এখন বাংলায় ঠিকভাবে লেখা হয়।'],
+      },
+    },
+  },
+  {
+    version: '5.249.1',
+    date: '2026-12-29',
+    text: {
+      en: {
+        title: 'Taking back a Miss',
+        fixed: [
+          'On a past day that was already counted, tapping Miss again takes your own mark back: the prayer is shown as “Not logged, counted as owed” again, and your kaza count stays the same.',
+        ],
+      },
+      bn: {
+        title: '“ছুটে গেছে” চিহ্ন তুলে নেওয়া',
+        fixed: [
+          'হিসাব হয়ে যাওয়া আগের কোনো দিনে “ছুটে গেছে” আবার চাপলে শুধু আপনার দেওয়া চিহ্নটি উঠে যায়: নামাযটি আবার “চিহ্ন দেওয়া হয়নি, বাকি ধরা হয়েছে” হিসেবে দেখা যায়, আর কাযার সংখ্যা একই থাকে।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.249.0',
+    date: '2026-12-29',
+    text: {
+      en: {
+        title: 'Musafir: long stays and exact dates',
+        added: [
+          'Staying long enough to be a resident? Tap “I’ve arrived” when you get there, and the app shows full prayers until you tap “Setting out again”.',
+          'You can choose the day and the last prayer when you arrive, leave or come home, also some days later.',
+          'If you ended a journey too early, you can continue it. If you turned it on by mistake, you can remove it.',
+          'The journey form takes any number of days and shows about how far away your destination is.',
+          'When you are home again, one tap sets your prayer times back to your home place.',
+        ],
+        fixed: [
+          'On the day you come home, only the prayers of the journey count as travel prayers.',
+          'Travel days you open after coming home show the shortened prayers again.',
+          'You can now enter that you left after Isha.',
+          'More than your last 12 journeys are kept.',
+          'The duʿā for riding now has its last sentence, and one line about shortening was corrected from its source.',
+        ],
+      },
+      bn: {
+        title: 'মুসাফির: দীর্ঘ অবস্থান ও সঠিক তারিখ',
+        added: [
+          'মুকীম হওয়ার মতো সময় থাকবেন? পৌঁছে “পৌঁছে গেছি” চাপুন, “আবার রওনা হচ্ছি” চাপা পর্যন্ত অ্যাপ পূর্ণ নামায দেখাবে।',
+          'পৌঁছানো, রওনা হওয়া বা বাড়ি ফেরার দিন ও শেষ নামায এখন বেছে নেওয়া যায়, কয়েক দিন পরেও।',
+          'সফর আগেভাগে শেষ করে ফেললে আবার চালিয়ে যেতে পারবেন। ভুলে চালু হলে মুছে দিতে পারবেন।',
+          'সফরের ফর্মে এখন যেকোনো সংখ্যক দিন লেখা যায়, আর গন্তব্য প্রায় কত দূরে তা দেখা যায়।',
+          'বাড়ি ফিরলে এক চাপেই নামাযের সময় আবার আপনার বাড়ির জায়গা অনুযায়ী করা যায়।',
+        ],
+        fixed: [
+          'বাড়ি ফেরার দিনে এখন শুধু সফরে পড়া নামাযগুলোই সফরের নামায হিসেবে ধরা হয়।',
+          'বাড়ি ফেরার পর সফরের কোনো দিন খুললে আবার কসর নামাযই দেখা যায়।',
+          'এশার পরে রওনা হলে এখন তা লেখা যায়।',
+          'এখন শেষ ১২টির বেশি সফর রাখা হয়।',
+          'বাহনে চড়ার দোয়ায় শেষ বাক্যটি যোগ হয়েছে, আর কসর নিয়ে একটি লাইন উৎস দেখে ঠিক করা হয়েছে।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.248.3',
+    date: '2026-12-29',
+    text: {
+      en: {
+        title: 'Small fixes around Settings',
+        fixed: [
+          'With discreet mode on, the Rayhanah pages and their settings now say Wellness too.',
+          'On a narrow phone, the names under Quick sections in the Home settings are shown in full.',
+          'Without an account, the Salat and Quran settings no longer show reset buttons that could not do anything.',
+        ],
+      },
+      bn: {
+        title: 'সেটিংসে ছোট কিছু ঠিক করা',
+        fixed: [
+          'সংযত মোড চালু থাকলে রায়হানাহর পাতাগুলো ও সেগুলোর সেটিংসেও এখন "সুস্থতা" লেখা থাকে।',
+          'ছোট পর্দার ফোনে হোমের সেটিংসে অংশগুলোর নাম এখন পুরোটা দেখা যায়।',
+          'অ্যাকাউন্ট না থাকলে নামায ও কুরআনের সেটিংসে রিসেটের বোতাম আর দেখা যায় না, কারণ সেগুলো কোনো কাজে আসত না।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.248.2',
+    date: '2026-12-29',
+    text: {
+      en: {
+        title: 'Taking back a Done or Kaza mark',
+        fixed: [
+          'If you mark an owed prayer as Done or Kaza and then take the mark back, it is counted as owed again.',
+        ],
+      },
+      bn: {
+        title: 'সম্পন্ন বা কাযা চিহ্ন তুলে নেওয়া',
+        fixed: [
+          'বাকি থাকা কোনো নামায সম্পন্ন বা কাযা হিসেবে চিহ্নিত করে পরে চিহ্নটি তুলে নিলে, নামাযটি আবার বাকি হিসেবে গোনা হয়।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.248.1',
+    date: '2026-12-29',
+    text: {
+      en: {
+        title: 'A correct kaza count after a reset',
+        fixed: [
+          'After you reset your kaza count, marking a prayer from before the reset no longer changes the new count.',
+          'If you lower the number by hand and then mark the same prayer as Kaza, it is now counted once, not twice.',
+          'Quick-mark kaza now shows only days that are part of your count.',
+        ],
+      },
+      bn: {
+        title: 'রিসেটের পরেও কাযার সঠিক হিসাব',
+        fixed: [
+          'কাযার হিসাব রিসেট করার পর, রিসেটের আগের কোনো নামায চিহ্নিত করলে নতুন হিসাব আর বদলায় না।',
+          'হাতে সংখ্যা কমানোর পর একই নামায কাযা হিসেবে চিহ্নিত করলে এখন তা একবারই গোনা হয়, দুবার নয়।',
+          '"কাযা দ্রুত চিহ্নিত করুন" অংশে এখন শুধু আপনার হিসাবের দিনগুলোই দেখা যায়।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.248.0',
+    date: '2026-12-29',
+    text: {
+      en: {
+        title: 'Settings on a computer',
+        added: [
+          'On a computer, Settings now has a menu at the side, and the page you choose opens next to it. On a phone nothing changes.',
+        ],
+        fixed: ['The bottom of the front page shows the right version number again.'],
+      },
+      bn: {
+        title: 'কম্পিউটারে সেটিংস',
+        added: [
+          'কম্পিউটারে সেটিংসের পাশে এখন একটি মেনু আছে, যে পাতা বেছে নেবেন তা তার পাশেই খোলে। ফোনে কিছু বদলায়নি।',
+        ],
+        fixed: ['প্রথম পাতার নিচে আবার সঠিক সংস্করণ নম্বর দেখা যায়।'],
+      },
+    },
+  },
+  {
+    version: '5.247.0',
+    date: '2026-12-28',
+    text: {
+      en: {
+        title: 'Settings, made short and simple',
+        added: [
+          'Settings is now one short list. Language, your prayer times location and travelling are at the top, and everything else is one tap away on its own small page.',
+          'You can change your prayer times location right in Settings.',
+          'Shortcuts open the settings of each part, such as Salat or Quran.',
+          'Settings works without an account too. Your choices are kept on your device.',
+          'In discreet mode, Settings no longer shows the name Rayhanah.',
+          'A new guide shows what sits where. Everything you had chosen stays as it was.',
+        ],
+      },
+      bn: {
+        title: 'সেটিংস এখন ছোট ও সহজ',
+        added: [
+          'সেটিংস এখন একটি ছোট তালিকা। ভাষা, নামাযের সময়ের অবস্থান ও সফর সবার উপরে, বাকি সব এক চাপ দূরে নিজের ছোট পাতায়।',
+          'নামাযের সময়ের অবস্থান এখন সেটিংস থেকেই বদলানো যায়।',
+          'সালাত বা কুরআনের মতো প্রতিটি অংশের সেটিংস শর্টকাট থেকেই খোলে।',
+          'অ্যাকাউন্ট ছাড়াও সেটিংস ব্যবহার করা যায়। আপনার পছন্দগুলো আপনার ডিভাইসেই থাকে।',
+          'সংযত মোডে সেটিংসে আর রায়হানাহ নামটি দেখা যায় না।',
+          'কোথায় কী আছে, তা নতুন একটি গাইডে দেখানো আছে। আপনার আগের সব পছন্দ আগের মতোই আছে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.246.0',
     date: '2026-12-28',
     text: {

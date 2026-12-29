@@ -62,7 +62,7 @@ export default function RamadanLastTen({
             key={n}
             className={`flex-1 text-center py-2 rounded-control text-sm font-bold tabular-nums border ${
               n === nightNo
-                ? 'bg-brand-info text-on-color border-brand-info shadow-elev-1'
+                ? 'bg-brand-info-dim text-on-color border-brand-info-dim shadow-elev-1'
                 : n < nightNo
                   ? 'bg-shade/20 text-white/55 border-brand-border'
                   : 'bg-brand-info/10 text-brand-info border-brand-info/40'

@@ -60,10 +60,10 @@ test('navbar toggle switches Light/Dark and Settings shows the same mode', async
   await page.getByRole('button', { name: 'Switch to light' }).click();
   expect(await theme()).toBe('bustandeen-light');
   await page.evaluate(() => {
-    window.history.pushState({}, '', '/settings');
+    window.history.pushState({}, '', '/settings/look');
     window.dispatchEvent(new PopStateEvent('popstate'));
   });
-  const group = page.getByRole('radiogroup', { name: 'Appearance' });
+  const group = page.getByRole('radiogroup', { name: 'Theme' });
   await expect(group.getByRole('radio', { name: /^Light/ })).toHaveAttribute(
     'aria-checked',
     'true'

@@ -423,7 +423,7 @@ const MAIN_GUIDES: Guide[] = [
     slug: 'musafir',
     icon: 'road',
     appPath: '/musafir',
-    updated: '2026-10-14',
+    updated: '2026-12-29',
     text: {
       en: {
         title: 'Musafir',
@@ -440,12 +440,15 @@ const MAIN_GUIDES: Guide[] = [
             heading: 'While travelling',
             paragraphs: [
               'Four-rakʿah prayers are shown shortened on the Salat page. On the move, the app offers to pray two prayers together, in the time of the first or of the second.',
+              'If you plan to stay long enough to be a resident in your madhab, tap “I’ve arrived” when you get there. The app shows full prayers until you tap “Setting out again”.',
             ],
           },
           {
             heading: 'After the journey',
             paragraphs: [
+              'Tap “I’m home” and say which prayer was the last on the road. Forgot to? Choose the day you came back. If your prayer times still follow the place you visited, one tap sets them back.',
               'Prayers missed on the journey are kept apart as travel kaza, and past journeys stay in your history. Remove a journey and its days stop counting as travel days.',
+              'Forgot to turn it on? Under “Travel history” you can add a past journey or change one. Prayers you already marked stay as they are; missed or unmarked ones count as travel prayers.',
             ],
           },
         ],
@@ -466,12 +469,15 @@ const MAIN_GUIDES: Guide[] = [
             heading: 'সফরের সময়',
             paragraphs: [
               'নামায পাতায় চার রাকাতের নামায সংক্ষেপে দেখানো হয়। চলার পথে অ্যাপ দুই নামায একসাথে পড়ার সুযোগ দেখায়, প্রথমটির বা দ্বিতীয়টির সময়ে।',
+              'আপনার মাযহাবে মুকীম হওয়ার মতো সময় থাকলে পৌঁছে “পৌঁছে গেছি” চাপুন। “আবার রওনা হচ্ছি” চাপা পর্যন্ত অ্যাপ পূর্ণ নামায দেখাবে।',
             ],
           },
           {
             heading: 'সফরের পরে',
             paragraphs: [
+              '“বাড়ি ফিরেছি” চেপে বলুন পথে শেষ কোন নামায পড়েছেন। চাপতে ভুলে গেলে যেদিন ফিরেছেন সেই দিনটি বেছে নিন। নামাযের সময় তখনও সফরের জায়গা অনুযায়ী থাকলে এক চাপেই আগের জায়গায় ফেরানো যায়।',
               'সফরে ছুটে যাওয়া নামায আলাদাভাবে সফরের কাযা হিসেবে রাখা হয়, আর আগের সফরগুলো ইতিহাসে থাকে। কোনো সফর মুছে দিলে তার দিনগুলো আর সফরের দিন হিসেবে গোনা হয় না।',
+              'চালু করতে ভুলে গেছেন? “সফরের ইতিহাস” অংশে আগের সফর যোগ করতে বা বদলাতে পারবেন। চিহ্নিত করা নামায যেমন আছে তেমনই থাকবে; ছুটে যাওয়া বা চিহ্নিত না করা নামায সফরের নামায ধরা হবে।',
             ],
           },
         ],
@@ -535,7 +541,7 @@ const MAIN_GUIDES: Guide[] = [
             heading: 'Private by design',
             paragraphs: [
               'Your entries are encrypted, never shared with friends and never sent to any AI. They need your own account; nothing is entered or kept for a guest.',
-              'Discreet mode hides the Rayhanah and cycle-day wording from the home screen and menu (it says Wellness instead) and shows excused prayers like prayers that are done, for a shared phone. Nothing is recorded as prayed.',
+              'Discreet mode hides the Rayhanah and cycle-day wording from the home screen and menu (it says Wellness instead, also on the Rayhanah pages themselves) and shows excused prayers like prayers that are done, for a shared phone. Nothing is recorded as prayed.',
             ],
           },
         ],
@@ -591,7 +597,7 @@ const MAIN_GUIDES: Guide[] = [
             heading: 'গোপনীয়তাই এর ভিত্তি',
             paragraphs: [
               'আপনার তথ্য এনক্রিপ্ট করা থাকে, কখনো বন্ধুদের সাথে শেয়ার হয় না, আর কোনো AI-তে পাঠানো হয় না। এর জন্য আপনার নিজের অ্যাকাউন্ট লাগে; অতিথির জন্য কিছু লেখা বা রাখা হয় না।',
-              'সংযত মোড হোম স্ক্রিন ও মেনু থেকে রায়হানাহ ও চক্রের দিনের লেখা লুকিয়ে রাখে (সেখানে সুস্থতা লেখা থাকে), আর অব্যাহতির নামায আদায় করা নামাযের মতোই দেখায়, শেয়ার করা ফোনের জন্য। কিছুই আদায় হিসেবে সংরক্ষণ হয় না।',
+              'সংযত মোড হোম স্ক্রিন ও মেনু থেকে রায়হানাহ ও চক্রের দিনের লেখা লুকিয়ে রাখে (সেখানে সুস্থতা লেখা থাকে, রায়হানাহর নিজের পাতাগুলোতেও), আর অব্যাহতির নামায আদায় করা নামাযের মতোই দেখায়, শেয়ার করা ফোনের জন্য। কিছুই আদায় হিসেবে সংরক্ষণ হয় না।',
             ],
           },
         ],

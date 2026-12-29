@@ -87,9 +87,9 @@ export function mountConsentBanner(): void {
     marginInline: 'auto',
     padding: '16px',
     borderRadius: '20px',
-    background: tok('deep', '26 24 18'),
+    background: tok('deep', '23 21 16'),
     color: 'rgb(232 226 212)',
-    border: `1px solid ${tok('border', '58 52 37')}`,
+    border: `1px solid ${tok('border', '68 60 43')}`,
     boxShadow: '0 8px 30px rgba(0,0,0,0.4)',
     fontFamily: 'inherit',
     fontSize: '14px',
@@ -106,7 +106,7 @@ export function mountConsentBanner(): void {
   const more = document.createElement('a');
   more.href = '/privacy';
   more.textContent = copy.privacy;
-  Object.assign(more.style, { color: tok('gold', '201 169 110'), textDecoration: 'underline' });
+  Object.assign(more.style, { color: tok('gold', '228 186 102'), textDecoration: 'underline' });
   body.appendChild(more);
 
   const row = document.createElement('div');
@@ -122,7 +122,7 @@ export function mountConsentBanner(): void {
       minHeight: '44px',
       padding: '8px 14px',
       borderRadius: '12px',
-      border: `1px solid ${tok('emerald', '122 158 110')}`,
+      border: `1px solid ${tok('emerald', '156 184 122')}`,
       background: 'transparent',
       color: 'rgb(232 226 212)',
       fontWeight: '600',

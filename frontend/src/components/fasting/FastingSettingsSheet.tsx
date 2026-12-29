@@ -375,7 +375,7 @@ export default function FastingSettingsSheet({
                   </div>
 
                   <Link
-                    to="/settings"
+                    to="/settings/erase"
                     onClick={() => setShowManage(false)}
                     className="block text-center text-white/60 hover:text-red-400 text-xs underline underline-offset-2 pt-4 pb-2 transition-colors"
                   >

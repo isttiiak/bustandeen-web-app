@@ -13,6 +13,7 @@ import {
   ChartBarIcon,
 } from '@heroicons/react/24/outline';
 import { useTranslation } from 'react-i18next';
+import { useSettingsLink } from '../hooks/useSettingsLink.js';
 import QuranSettings from './QuranSettings.js';
 import { SEGMENT } from './TabNav.js';
 import { Star8Icon } from './icons/IslamicIcons.js';
@@ -80,7 +81,7 @@ export type QuranTab = (typeof TAB_DEFS)[number]['id'];
 
 export default function QuranTabNav({ active }: { active: QuranTab }) {
   const { t } = useTranslation();
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(useSettingsLink());
   const [menuOpen, setMenuOpen] = useState(false);
   const TABS = TAB_DEFS.map((d) => ({ ...d, label: t(d.labelKey, d.fallback) }));
   const activeTab = TABS.find((tab) => tab.id === active) ?? TABS[0];

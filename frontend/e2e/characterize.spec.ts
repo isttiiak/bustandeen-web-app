@@ -40,6 +40,14 @@ const PAGES: PageCase[] = [
   { name: 'friends', path: '/friends', as: 'sister' },
   { name: 'settings-brother', path: '/settings', as: 'brother' },
   { name: 'settings-sister', path: '/settings', as: 'sister' },
+  { name: 'settings-location', path: '/settings/location', as: 'sister' },
+  { name: 'settings-look', path: '/settings/look', as: 'sister' },
+  { name: 'settings-home', path: '/settings/home', as: 'sister' },
+  { name: 'settings-dates', path: '/settings/dates', as: 'sister' },
+  { name: 'settings-zikr-library', path: '/settings/zikr-library', as: 'sister' },
+  { name: 'settings-backup', path: '/settings/backup', as: 'sister' },
+  { name: 'settings-fresh-start', path: '/settings/fresh-start', as: 'sister' },
+  { name: 'settings-erase', path: '/settings/erase', as: 'sister' },
 ];
 
 for (const c of PAGES) {

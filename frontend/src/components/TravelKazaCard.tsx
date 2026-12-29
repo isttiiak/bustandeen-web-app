@@ -25,6 +25,7 @@ import {
 } from '@heroicons/react/24/outline';
 import {
   useMusafir,
+  isTravellerNow,
   getMusafirHistory,
   wasTravelPrayer,
   travelKazaRakat,
@@ -64,7 +65,8 @@ export default function TravelKazaCard() {
   const [showWhy, setShowWhy] = useState(false);
   const [paying, setPaying] = useState<string | null>(null);
 
-  const travelling = !!musafir;
+  // Settled as a resident is the same as at home here.
+  const travelling = isTravellerNow(musafir);
   const travelUnits = (units ?? []).filter((u) =>
     wasTravelPrayer(musafir, history, u.missedDate, u.prayer)
   );
@@ -244,7 +246,7 @@ export default function TravelKazaCard() {
                         whileTap={{ scale: 0.9 }}
                         disabled={paying !== null}
                         onClick={() => madeUp(u.prayer, u.missedDate)}
-                        className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-control text-xs font-bold bg-brand-emerald/15 border border-brand-emerald/50 text-brand-emerald hover:bg-brand-emerald/25 disabled:opacity-40"
+                        className="shrink-0 inline-flex items-center gap-1 min-h-[44px] px-2.5 py-1 rounded-control text-xs font-bold bg-brand-emerald/15 border border-brand-emerald/50 text-brand-emerald hover:bg-brand-emerald/25 disabled:opacity-40"
                       >
                         {paying === key ? (
                           '…'

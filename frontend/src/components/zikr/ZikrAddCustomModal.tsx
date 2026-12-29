@@ -57,7 +57,7 @@ export default function ZikrAddCustomModal({
                     className="inline-flex items-center gap-1 text-brand-gold underline"
                     onClick={() => {
                       setShowAddCustom(false);
-                      navigate('/settings');
+                      navigate('/settings/zikr-library');
                     }}
                   >
                     <TasbihIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

@@ -35,7 +35,7 @@ async function demoSettings(page: Page, at = '2027-02-08T10:00:00+06:00') {
   await page.goto('/demo/brother');
   await expect(page.getByText('Demo Mode')).toBeVisible();
   await page.evaluate(() => {
-    window.history.pushState({}, '', '/settings');
+    window.history.pushState({}, '', '/settings/dates');
     window.dispatchEvent(new PopStateEvent('popstate'));
   });
 }

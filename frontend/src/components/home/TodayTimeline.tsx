@@ -57,7 +57,8 @@ export default function TodayTimeline({
   excused: boolean;
   /** Rayhanah starts or ends today: the prayers it excuses, which are never offered as Kaza */
   excusedIds?: PrayerId[];
-  travelling: boolean;
+  /** Travel prayers are marked on the Salat page (qaṣr, jamʿ). */
+  travelling: (p: PrayerId) => boolean;
   /** Settings → Home: the adhkār cards can be turned off. */
   showAdhkar?: boolean;
 }) {
@@ -141,7 +142,7 @@ export default function TodayTimeline({
             times,
             now,
             excused: isExcused(row.id),
-            travelling,
+            travelling: travelling(row.id),
           };
           const canMark = row.current && canMarkFromHome(rules);
           const canKaza = canKazaFromHome({ ...rules, prayer: row.id });

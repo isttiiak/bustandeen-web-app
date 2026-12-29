@@ -37,6 +37,12 @@ test('a signed-out visitor of / gets the static landing, without the app', async
   expect(appChunks(seen)).toEqual([]);
 });
 
+test('the footer of the prerendered landing names the version, not "vdev"', async ({ request }) => {
+  const html = await (await request.get('/')).text();
+  expect(html).toMatch(/v\d+\.\d+\.\d+/);
+  expect(html).not.toContain('vdev');
+});
+
 test('the Bangla landing, and the language links remember the choice', async ({ page }) => {
   // Vercel serves /bn from dist/bn/index.html; `vite preview` only does that
   // for /bn/, so answer the clean URL the way Vercel does.

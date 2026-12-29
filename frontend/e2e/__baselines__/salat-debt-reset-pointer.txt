@@ -700,6 +700,6 @@
      "Counts, streaks and averages start again from today. Every past day stays in your history, nothing is deleted, and you can undo."
    <p class="text-white/70 text-[11px] leading-relaxed border-t border-brand-border pt-4">
     "Looking for data deletion? Everything lives in"
-    <a class="text-brand-emerald hover:brightness-110 underline underline-offset-2" data-discover="true" href="/settings">
+    <a class="text-brand-emerald hover:brightness-110 underline underline-offset-2" data-discover="true" href="/settings/erase">
      "Settings"
     "."

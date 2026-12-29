@@ -26,6 +26,16 @@ interface IKazaUnit extends Document {
   status: 'owed' | 'paid';
   /** When it was marked paid — null/undefined while still owed. */
   paidAt?: Date;
+  /** This prayer already read "missed" on the day of a reset, so the new count, which starts
+   * on that same day, does not hold it (see resetDebt). Goes once the sweep counts it. */
+  clearedByReset?: boolean;
+  /** Paid by the day's own Done or Kaza mark (true) or by a count lowered by hand (false):
+   * only the first is owed again when the mark is taken back. Absent on units paid earlier. */
+  paidByMark?: boolean;
+  /** Owed only because of the person's own Miss: the daily count had left this prayer alone
+   * (counting off, a held date, a former rest day). Taking the mark back leaves it open. Goes
+   * once the daily count counts it. */
+  uncounted?: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -37,6 +47,9 @@ const kazaUnitSchema = new Schema<IKazaUnit>(
     missedDate: { type: String, required: true },
     status: { type: String, enum: ['owed', 'paid'], default: 'owed' },
     paidAt: { type: Date },
+    clearedByReset: { type: Boolean },
+    paidByMark: { type: Boolean },
+    uncounted: { type: Boolean },
   },
   { timestamps: true }
 );

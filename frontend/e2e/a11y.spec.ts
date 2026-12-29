@@ -1,8 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-// Audit A11Y-01: white text on the sage brand colour (#7a9e6e) is 3.02:1,
-// below WCAG AA's 4.5:1, so buttons use brand-emerald-dim (#5a7a50, 4.84:1).
+// Audit A11Y-01: white text on the leaf-green brand colour (#9cb87a) is about 2.2:1,
+// below WCAG AA's 4.5:1, so buttons use brand-emerald-dim (#305836, 8.2:1).
 // This walks the demo app and fails if any visible element paints white text
 // on solid sage again. It also checks the Home heading order and that the
 // navbar's icon-only back button has a name.
@@ -18,6 +18,14 @@ const ROUTES = [
   '/quran',
   '/quran/hifz',
   '/settings',
+  '/settings/location',
+  '/settings/look',
+  '/settings/home',
+  '/settings/dates',
+  '/settings/zikr-library',
+  '/settings/backup',
+  '/settings/fresh-start',
+  '/settings/erase',
   '/journey',
   '/welcome',
   '/friends',
@@ -55,12 +63,12 @@ test('no white text on the sage brand colour', async ({ page }) => {
   for (const path of ROUTES) {
     await go(page, path);
     const found = await page.evaluate(() => {
-      const SAGE = 'rgb(122, 158, 110)';
+      const SAGE = 'rgb(156, 184, 122)';
       const out: string[] = [];
       for (const el of document.querySelectorAll<HTMLElement>('body *')) {
         const cs = getComputedStyle(el);
         const sageBg =
-          cs.backgroundColor === SAGE || cs.backgroundImage.includes('rgb(122, 158, 110)');
+          cs.backgroundColor === SAGE || cs.backgroundImage.includes('rgb(156, 184, 122)');
         if (!sageBg || cs.color !== 'rgb(255, 255, 255)') continue;
         if (!el.innerText?.trim() || el.getClientRects().length === 0) continue;
         out.push(el.outerHTML.slice(0, 120));
@@ -93,10 +101,10 @@ test('a sage button keeps its colour on hover', async ({ page }) => {
   // DaisyUI's `.btn:hover` paints the base-300 grey over a plain `bg-*` class;
   // `hover:bg-brand-emerald-dim` has to win, or white text sits on grey.
   // The guest PreviewGate (U10) on a signed-in-only page.
-  await page.goto('/settings');
+  await page.goto('/profile');
   const button = page.getByRole('button', { name: 'Create free account' });
   await button.hover();
-  await expect(button).toHaveCSS('background-color', 'rgb(90, 122, 80)');
+  await expect(button).toHaveCSS('background-color', 'rgb(48, 88, 54)');
 });
 
 // ── T3.5 (UX-04) ────────────────────────────────────────────────────────────
@@ -233,7 +241,7 @@ test('reduced motion follows the device, and Settings can turn it off', async ({
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await enterDemo(page);
   await expect(page.locator('html')).toHaveAttribute('data-reduce-motion', '');
-  await go(page, '/settings');
+  await go(page, '/settings/look');
   await page.getByRole('radio', { name: 'Off' }).click();
   await expect(page.locator('html')).not.toHaveAttribute('data-reduce-motion', '');
   await page.getByRole('radio', { name: 'Auto' }).click();

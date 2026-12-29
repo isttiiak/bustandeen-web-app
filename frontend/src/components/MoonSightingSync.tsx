@@ -33,7 +33,7 @@ export default function MoonSightingSync() {
   useMoonSightingRecords();
   const { data: profile } = useUserProfile();
   // No event marks a saved-location change: check again on navigation (the
-  // place is saved on Prayer Times, Qibla, Onboarding), on focus, and once the
+  // place is saved on Prayer Times, Qibla, Onboarding, Settings), on focus, and once the
   // zone map has loaded. Unchanged values write nothing and redraw nothing.
   const { pathname } = useLocation();
   const profileCountry = profile?.country;

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useAuthStore } from '../../store/useAuthStore.js';
+import { useSettingsLink } from '../../hooks/useSettingsLink.js';
 import {
   useCycleSummary,
   useStartCycle,
@@ -57,7 +58,7 @@ export function useRayhanahPage() {
   // Day navigation for "How are you today?": allows editing past days within the active period
   const [viewDay, setViewDay] = useState(today);
   // Settings drawer (body stats + preferences), shared with Analytics
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(useSettingsLink());
   // Edit an episode (dates) or reopen the most recent one ("I'm not done yet")
   const editCycle = useEditCycleLog();
 

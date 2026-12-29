@@ -2,6 +2,166 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.252.0 - A warmer, richer dark theme - 2026-12-29
+
+The dark theme looked faded. Owner's choice after three demos: bronze arch, forest green buttons, calm and natural colours.
+
+### Changed
+
+- **Dark theme tokens** (`styles/global.css`, `tailwind.config.js`): warm black page, bronze arch, leaf green marks, brass gold, ivory text. Solid buttons are forest green (white text 8.2:1, was 4.8:1). Kaza stays gold and Miss stays red. The light theme keeps its colours.
+- **The Quran reading card keeps its colours**; its Arabic, translation and transliteration are a step brighter.
+- **Very faint text on dark has a floor** (`--ink-text-floor`, `--accent-text-floor`), as on the light theme, so small notes stay readable.
+
+### Fixed
+
+- Some chosen tabs (Quran and Salat analytics) filled with the pale green instead of the button green.
+- A chosen odd night in Ramadan and the ovulation day in the cycle calendar had text too close to its background.
+
+## v5.251.0 - A new Profile page and more avatars - 2026-12-29
+
+### Added
+
+- **23 new avatars, 35 in all** (`avatarArt.tsx`): sky, masjid, land and water, things, patterns and garden. Objects and places only: no person and no animal. The first twelve keep their ids and are redrawn in the same style, on solid theme colours.
+- Guide "Your profile and picture" on Bayan, in English and Bangla.
+
+### Changed
+
+- **Profile.** On a wide screen the arch stands beside the fields. The fields are in three cards (your name, about you, where you live), sign-in and email come last, and the page says what friends see.
+- **One picker for the picture** instead of two dialogs (`ProfilePicturePicker.tsx`): the Google photo first, then the avatars by group.
+- **A save bar** follows the screen only while something is not saved, with Undo. It works in demo mode too.
+- The age tile is gone; the age stays under the birth date. Without a picture the page shows the first letter of the name, like the rest of the app.
+
+### Data
+
+- `AVATAR_IDS` has 23 new values. Saved pictures are unaffected.
+
+## v5.250.1 - Settings: edit personal details - 2026-12-29
+
+### Changed
+
+- **The arch in Settings says "Edit personal details"** under the name, in the colour of an action, on wide screens and phones. It listed "Name, photo and email", which did not say that it opens the profile to change them.
+
+## v5.250.0 - Musafir: past journeys - 2026-12-29
+
+### Added
+
+- **Add a past journey, or change one,** under "Travel history" (`PastJourneyForm.tsx`, `savePastJourney` in `musafir.ts`): destination, the day and last prayer of leaving and coming home, the view followed, and a long stay as a resident. Days in the future, days of another journey and a return before the first travel prayer are refused. A full history says so instead of dropping the oldest journey.
+- Prayer logs are never touched. Marked prayers read as before, automatic marks included (`live` keeps which prayers were travel while the journey was on). Only missed or unmarked prayers of the days added become travel prayers, so a missed one is listed under Travel kaza. The number owed does not change.
+
+### Fixed
+
+- **Bangla day numbers in Ramadan and Rayhanah.** An ending was glued to the number, which is wrong for most of the first ten (২তম for ২য়). The number now stands on its own, and a test keeps it that way.
+
+### Data
+
+- Only a new optional field (`live`) in `bustandeen_musafir_history`. Journeys already saved are unaffected.
+
+## v5.249.1 - Taking back a Miss - 2026-12-29
+
+### Fixed
+
+- **The person's own Miss, taken back on a day the daily count has passed, is automatic again.** Automatic, Miss, Miss used to leave the prayer open and lower the kaza count by one, while the statistics still called it missed. It is now "not logged, counted as owed" again and the count does not change, as for Done and Kaza since v5.248.2.
+- A Miss on a prayer the daily count had left alone (a date held for confirmation or a check-in, a day while "Count kaza debt" was off, a first-day prayer that is not counted, a former rest day) still goes away completely when it is taken back. Done or Kaza on top of such a Miss, taken back, now also leaves the prayer open instead of owed.
+- Unchanged: a day still open, a day before the count began or cleared by a reset, an excused prayer, a prayer paid back by hand.
+
+### Data
+
+- One new optional field, `KazaUnit.uncounted`, set when such a Miss is made. Nothing saved is rewritten, and no index changes. A Miss made before this version on a day while counting was off, or on a former rest day, has no such field: taken back, it stays owed.
+
+## v5.249.0 - Musafir: long stays and exact dates - 2026-12-29
+
+### Added
+
+- **"I've arrived" and "Setting out again".** A planned stay that makes someone a resident (4+ days in the majority view, 15+ in the Ḥanafī view, as before) now has an effect: from arriving until setting out again the app shows full prayers, no joining, and Ramadan fasts as at home. Stored as `stays` in `bustandeen_musafir` and in the history.
+- The day and the last prayer can be chosen for arriving, leaving and coming home. A journey ended too early can be continued, and one turned on by mistake removed without filing it.
+- Any number of days for the stay, and the straight-line distance to the destination next to where travel starts in the chosen view (`useDestinationDistance.ts`).
+- "Back home?" on Home, only when location permission was already given, and one tap to set prayer times back to the place the journey began from. That place is kept on the device only and removed when it is no longer needed.
+
+### Fixed
+
+- Long stays were shortened to the end, although the page promised full prayers.
+- The whole day of return counted as travel, and a forgotten ending could not be dated back.
+- Travel days opened after coming home were shown and logged as full prayers, and a Friday as Jumu'ah.
+- Leaving after ʿIshāʾ could not be entered, a start in the forenoon suggested "left before Fajr", and a prayer already prayed at home could count as travel.
+- The Ramadan notice told residents that they may break their fast.
+- The choice to make up a missed travel prayer as 4 rak'ahs was ignored on the tracker.
+- The history keeps up to 60 journeys instead of 12, within the size the server accepts. The page follows the day when it stays open past midnight.
+- **Two texts follow their sources:** ʿUthmān is no longer named among those who never prayed more than two on a journey (Ṣaḥīḥ al-Bukhārī 1082), and the riding duʿā has its last sentence (Ṣaḥīḥ Muslim 1342).
+- "Clear" in the location settings also removes the copy Musafir keeps.
+
+### Data
+
+- Only new optional fields. Journeys saved before this version keep exactly the travel prayers they had (`musafir.test.ts`).
+
+### Open
+
+- The residency rule (`fiqh:residence-days`) still waits for a scholar's check. The phone app does not read `stays` yet.
+
+## v5.248.3 - Small fixes around Settings - 2026-12-29
+
+### Fixed
+
+- **Discreet mode on the Rayhanah pages themselves.** The page names, the settings title and every sentence there that named Rayhanah now use the neutral name (Wellness, সুস্থতা) or none. Only the wording changes; the rules, days and numbers are the same. The explanation of discreet mode says so.
+- **Settings > Home, "Quick sections": names are shown in full.** A long name takes a second line, and on a very narrow phone (320px) the buttons go under the name.
+- **A guest no longer sees "Fresh start", "Reset progress" or the link to delete data** in the Salat and Quran settings: there is nothing saved to reset. Zikr settings already did this.
+
+## v5.248.2 - Taking back a Done or Kaza mark - 2026-12-29
+
+### Fixed
+
+- **Un-marking an owed prayer makes it owed again.** Done or Kaza on an owed prayer lowers the kaza count; taking the mark back left the count one too low. The prayer now goes back to "not logged, counted as owed", as before the mark (`isOwedUnmarked` in `salatDebt.service.ts`). Nothing is added for a day before the count began, an excused day, a day that has not ended, a prayer that was never owed, or one already paid back by hand.
+- The same un-mark sent twice changes the count once.
+
+### Data
+
+- Migration `004-kaza-count-repair` (v5.248.1) also covers marks that were taken back before this version: those prayers are owed again. Not yet run on live when this was written.
+
+## v5.248.1 - Kaza count after a reset - 2026-12-29
+
+### Fixed
+
+- **A mark on a prayer from before a reset no longer changes the new kaza count.** The count covers prayers from `since` on (the first day, or the last reset). Changing an older missed prayer to Done or Kaza lowered it, so it could show less than is owed; changing one to Miss raised it. Now neither does, and both directions cancel out. The same holds for "made it up" on such a day, and for days before a person began (`isInCount` in `salatDebt.service.ts`).
+- A prayer already missed on the day of the reset itself is remembered as outside the new count (`KazaUnit.clearedByReset`), also when that day is later excused. A minus tap settles a prayer that is in the count, not one from before the reset.
+- Quick-mark kaza lists only days from `since` on. A new account no longer shows the last 90 days.
+- **A prayer paid back by hand and then marked Kaza on its own day is counted once.** Lowering the number by hand settles that many of the oldest missed days (`followByHand`), so their own mark does not lower it again. Raising it again reopens them, so a number typed wrong and put right changes nothing.
+- The kaza insights name only prayers that are in the count, never one from before a reset.
+- Plus, minus and typed numbers change the count by the same amount as before.
+
+### Data
+
+- Migration `004-kaza-count-repair` puts right counts the fault had changed. To be run after this version is live: `npm run migrate --prefix backend` shows what would change.
+
+## v5.248.0 - Settings on a wide screen - 2026-12-29
+
+### Changed
+
+- **From 1024px Settings has a side menu** with every page of it, and the open page beside it (`components/settings/SettingsShell.tsx`). Before, the phone's list was stretched into two columns. Phones and tablets keep the list. The rows come from one place for both (`useSettingsRows.ts`).
+
+### Fixed
+
+- The footer of the prerendered landing page said "vdev" instead of the version: the prerender build (`vite.ssr.config.ts`) never got it.
+
+## v5.247.0 - A shorter, simpler Settings page - 2026-12-28
+
+### Changed
+
+- **The main Settings page is one short list** (about two phone screens instead of more than ten). Language and Musafir mode change in place at the top; the rest opens on nine small pages under `/settings/…` (`components/settings/settingsPages.ts`, `pages/SettingsPage.tsx`). On a computer the list has two columns. No stored value, key or rule changed.
+- **Delete rows are folded per feature**, on their own page with a link to the backup. Deleting the account sits in its own card below them. The same confirmations as before.
+- What each day start means is explained in place instead of in a pop-up window. The form to suggest a zikr opens on a tap.
+- Links into Settings lead to the right page. The old ones (`/settings#delete-account`, `#nudge-history`, `#zikr-lib-…`, also in emails already sent) are sent on, hash included.
+
+### Added
+
+- **Settings works without an account**: language, location, travelling, theme, font, comfort, special days on Home, Hijri date, day start, visit counting and the shortcuts, with one small sign-in link. Pages that need an account still show the reason for one.
+- **The prayer times location can be changed in Settings**; before it could only be cleared there.
+- **Shortcuts open the settings of each part** (`?settings=1`, `hooks/useSettingsLink.ts`). A guest's zikr settings show only what is kept on the device.
+- A guide on Bayan: Finding your way in Settings.
+
+### Fixed
+
+- In discreet mode Settings says "Wellness" instead of Rayhanah, also in the delete rows and the note about the Excel report.
+- The links to data deletion in the Quran and Zikr settings no longer reload the whole app.
+
 ## v5.246.0 - 30 days to come back after deleting an account - 2026-12-28
 
 ### Added

@@ -11,8 +11,11 @@ import {
 import { BTN_PRIMARY, BTN_SECONDARY, CARD, SECTION_TITLE } from '../bustanStyles.js';
 import { MosqueIcon } from '../icons/IslamicIcons.js';
 import { translateSalatName } from '@bustandeen/core';
-import { SCHOOLS } from '../../utils/musafir.js';
+import { PRAYER_ORDER, QASR_DISTANCE_KM, SCHOOLS, schoolMeta } from '../../utils/musafir.js';
 import { STAY_PRESETS, FIELD, LABEL, chip } from './musafirShared.js';
+import { useDestinationDistance } from './useDestinationDistance.js';
+import { formatLocaleNumber } from '../../utils/localeDate.js';
+import { placeLabel } from '../../utils/placeLabel.js';
 import { type MusafirPage } from './useMusafirPage.js';
 
 export default function MusafirForm({ page }: { page: MusafirPage }) {
@@ -31,11 +34,15 @@ export default function MusafirForm({ page }: { page: MusafirPage }) {
     setDestination,
     plannedStay,
     setPlannedStay,
+    otherStay,
+    setOtherStay,
     school,
     setSchool,
     submitForm,
     bn,
+    lang,
   } = page;
+  const distance = useDestinationDistance(formOpen ? destination : '', active);
 
   return (
     <AnimatePresence>
@@ -77,7 +84,7 @@ export default function MusafirForm({ page }: { page: MusafirPage }) {
                 {t('musafir.startAfterLabel', 'Last prayer you prayed at home that day')}
               </p>
               <div className="flex flex-wrap gap-1.5 mt-1.5">
-                {([undefined, 'fajr', 'dhuhr', 'asr', 'maghrib'] as const).map((p) => (
+                {([undefined, ...PRAYER_ORDER] as const).map((p) => (
                   <button
                     key={p ?? 'none'}
                     onClick={() => setStartAfter(p)}
@@ -94,12 +101,12 @@ export default function MusafirForm({ page }: { page: MusafirPage }) {
                 {startAfter
                   ? t(
                       'musafir.startAfterHint',
-                      'Shortening starts with the prayer after {{prayer}} on that day. Left after ʿIshāʾ? Pick the next day and “None”.',
+                      'Shortening starts with the prayer after {{prayer}}.',
                       { prayer: translateSalatName(startAfter, startAfter, t) }
                     )
                   : t(
                       'musafir.startAfterHintNone',
-                      'Every prayer of that day counts as a travel prayer. Left after ʿIshāʾ? Pick the next day.'
+                      'Every prayer of that day counts as a travel prayer.'
                     )}
               </p>
             </div>
@@ -120,6 +127,24 @@ export default function MusafirForm({ page }: { page: MusafirPage }) {
                 className={FIELD}
               />
             </label>
+            {distance && (
+              <p className="!mt-2 text-white/75 text-xs leading-relaxed" role="status">
+                {t(
+                  'musafir.distanceLine',
+                  '{{place}} is about {{km}} km away in a straight line. In the view you follow, travel starts at about {{limit}} km.',
+                  {
+                    place: placeLabel(distance.name, lang),
+                    km: formatLocaleNumber(distance.km),
+                    limit: formatLocaleNumber(QASR_DISTANCE_KM[school]),
+                  }
+                )}{' '}
+                {distance.km < QASR_DISTANCE_KM[school] &&
+                  t(
+                    'musafir.distanceShort',
+                    'What counts is the road you take, which is longer: check it before you shorten.'
+                  )}
+              </p>
+            )}
 
             <div>
               <span className={LABEL}>
@@ -130,21 +155,44 @@ export default function MusafirForm({ page }: { page: MusafirPage }) {
                 {STAY_PRESETS.map((d) => (
                   <button
                     key={d}
-                    onClick={() => setPlannedStay(d)}
-                    aria-pressed={plannedStay === d}
-                    className={chip(plannedStay === d)}
+                    onClick={() => {
+                      setPlannedStay(d);
+                      setOtherStay('');
+                    }}
+                    aria-pressed={!otherStay && plannedStay === d}
+                    className={chip(!otherStay && plannedStay === d)}
                   >
                     {d === 0
                       ? t('musafir.stayUnsure', 'Not sure / moving on')
                       : t('musafir.stayDays', '{{count}} days', { count: d })}
                   </button>
                 ))}
+                <input
+                  type="number"
+                  inputMode="numeric"
+                  min={0}
+                  max={365}
+                  value={otherStay}
+                  onChange={(e) => {
+                    const text = e.target.value.slice(0, 3);
+                    setOtherStay(text);
+                    setPlannedStay(Math.min(365, Math.max(0, Math.round(Number(text)) || 0)));
+                  }}
+                  aria-label={t('musafir.stayOther', 'Another number of days')}
+                  placeholder={t('musafir.stayOtherShort', 'Other')}
+                  className="min-h-[44px] w-20 rounded-control border border-brand-border bg-brand-surface/50 px-3 text-white text-xs font-bold placeholder:text-white/70 focus:border-brand-emerald focus:outline-none"
+                />
               </div>
               <p className="text-white/65 text-[11px] mt-1.5 leading-relaxed">
-                {t(
-                  'musafir.stayHint',
-                  'Used only to tell you whether you become a resident on arrival (4+ days majority, 15+ Ḥanafī).'
-                )}
+                {plannedStay >= schoolMeta(school).residentAfterDays
+                  ? t(
+                      'musafir.stayHintResident',
+                      'In this view that makes you a resident on arrival. Shorten on the road, then tap “I’ve arrived” when you get there.'
+                    )
+                  : t(
+                      'musafir.stayHint',
+                      'Decides whether you become a resident on arrival (4+ days majority, 15+ Ḥanafī).'
+                    )}
               </p>
             </div>
 

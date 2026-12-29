@@ -32,6 +32,7 @@ export function useSalatPrayerHandlers(
     log,
     updatePrayer,
     travelPrayer,
+    qasrByDefault,
     setExpandedPrayer,
   } = s;
 
@@ -152,7 +153,10 @@ export function useSalatPrayerHandlers(
         windowEnd: windowEndDate ? windowEndDate.toISOString() : undefined,
         // On a travel day the four-rak'ah prayers are logged as qaṣr — unless
         // this one was already marked as prayed in full (local imam / Jumu'ah).
-        qasr: travelPrayer(prayer) && isQasrPrayer(prayer) ? current?.qasr !== false : undefined,
+        qasr:
+          travelPrayer(prayer) && isQasrPrayer(prayer)
+            ? (current?.qasr ?? qasrByDefault(newStatus))
+            : undefined,
       });
       // Celebrate: small burst per prayer, big double burst when all 5 are in
       const doneAfter = trackablePrayers.filter((p) => {

@@ -159,12 +159,14 @@ export default function SalatPrayerDetails({
                     const on = q ? isQasrRow : !isQasrRow;
                     const label = q
                       ? t('salatTracker.asQasr', '2 · qaṣr')
-                      : prayerId === 'dhuhr' && isCivilFriday
-                        ? t('salatTracker.asJumuah', "Jumu'ah")
-                        : t('salatTracker.asFull', '4 · behind a local imam');
+                      : status === 'kaza'
+                        ? t('salatTracker.asFullKaza', '4 · in full')
+                        : prayerId === 'dhuhr' && isCivilFriday
+                          ? t('salatTracker.asJumuah', "Jumu'ah")
+                          : t('salatTracker.asFull', '4 · behind a local imam');
                     const Icon = q
                       ? ScissorsIcon
-                      : prayerId === 'dhuhr' && isCivilFriday
+                      : prayerId === 'dhuhr' && isCivilFriday && status !== 'kaza'
                         ? MosqueIcon
                         : null;
                     return (

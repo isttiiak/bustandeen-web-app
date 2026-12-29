@@ -848,10 +848,260 @@ export const FEATURE_GUIDES: Guide[] = [
     },
   },
   {
+    slug: 'settings-page',
+    parent: 'getting-started',
+    icon: 'start',
+    appPath: '/settings',
+    updated: '2026-12-29',
+    text: {
+      en: {
+        title: 'Finding your way in Settings',
+        summary: 'What sits where in Settings, with or without an account.',
+        sections: [
+          {
+            heading: 'What it is for',
+            paragraphs: [
+              'Settings opens as one short list. What people change often is at the top and changes right there. Everything else is one tap away, on a small page of its own.',
+              'On a computer, all the pages are in a menu at the side, and the one you choose opens next to it.',
+              'Open it from the menu behind your picture, at the top of the app. Without an account, go to bustandeen.com/settings.',
+            ],
+          },
+          {
+            heading: 'Everyday',
+            paragraphs: ['Three things, at the very top.'],
+            list: [
+              'Language: tap English or বাংলা.',
+              'Prayer times location: see it, change it or clear it. It never leaves your device.',
+              'I am travelling: switches Musafir mode on or off. While it is on, a row below opens your journey.',
+            ],
+          },
+          {
+            heading: 'The app',
+            paragraphs: ['Under each name you see what is chosen now.'],
+            list: [
+              'Theme, font and comfort: dark or light, the Bangla font, high contrast, vibration and fewer animations.',
+              'Home screen: how much Home shows about special days, and which parts it has.',
+              'Hijri date and new day: the Hijri date of your country, and when a new day starts for zikr, Quran, adhkar and hifz.',
+            ],
+          },
+          {
+            heading: 'Settings for each part',
+            paragraphs: [
+              'Prayer times, Salat, Quran and the others keep their own settings. A tap here opens them for you, so you do not have to look for the gear icon first. The zikr library is here too.',
+            ],
+          },
+          {
+            heading: 'Your data',
+            paragraphs: ['For people with an account.'],
+            list: [
+              'Backup and restore: save a copy, bring it back, or download an Excel report.',
+              'Fresh start: count again from today. Nothing is deleted.',
+              'Emails and visit counting: choose whether we may send news, and whether visits may be counted.',
+              'Delete data or account: the last row, on its own. Each part of the app is deleted separately, and it always asks first.',
+            ],
+          },
+          {
+            heading: 'Without an account',
+            paragraphs: [
+              'You can use Settings without signing in. Your choices are kept on this device. Backups, the zikr library and deleting need an account, so they are not in the list.',
+            ],
+          },
+          {
+            heading: 'Common questions',
+            paragraphs: [
+              'Did my old choices change? No. Everything you had chosen stays as it was, only its place is new.',
+              'Do old links still work? Yes. A link from an old email opens the right page.',
+            ],
+          },
+        ],
+        cta: 'Open Settings',
+      },
+      bn: {
+        title: 'সেটিংসে কোথায় কী আছে',
+        summary: 'সেটিংসে কোনটি কোথায় পাবেন, অ্যাকাউন্ট থাকুক বা না থাকুক।',
+        sections: [
+          {
+            heading: 'এটি কেন',
+            paragraphs: [
+              'সেটিংস এখন একটি ছোট তালিকা। যা মানুষ বেশি বদলান, তা সবার উপরে, আর সেখানেই বদলে যায়। বাকি সব এক চাপ দূরে, নিজের ছোট পাতায়।',
+              'কম্পিউটারে সব পাতা পাশের একটি মেনুতে থাকে, আর যেটি বেছে নেবেন তা তার পাশেই খোলে।',
+              'অ্যাপের উপরে আপনার ছবিতে চাপলে যে মেনু আসে, সেখান থেকে খুলুন। অ্যাকাউন্ট না থাকলে যান bustandeen.com/settings ঠিকানায়।',
+            ],
+          },
+          {
+            heading: 'প্রতিদিনের',
+            paragraphs: ['সবার উপরে তিনটি জিনিস।'],
+            list: [
+              'ভাষা: English বা বাংলা চাপুন।',
+              'নামাযের সময়ের অবস্থান: দেখুন, বদলান বা মুছুন। এটি আপনার ডিভাইসের বাইরে যায় না।',
+              'আমি সফরে আছি: মুসাফির মোড চালু বা বন্ধ করে। চালু থাকলে নিচের একটি সারি থেকে সফরের বিস্তারিত খোলে।',
+            ],
+          },
+          {
+            heading: 'অ্যাপ',
+            paragraphs: ['প্রতিটি নামের নিচে দেখবেন এখন কী বাছা আছে।'],
+            list: [
+              'থিম, ফন্ট ও স্বাচ্ছন্দ্য: ডার্ক বা লাইট, বাংলা ফন্ট, উচ্চ কনট্রাস্ট, কম্পন ও কম অ্যানিমেশন।',
+              'হোম স্ক্রিন: বিশেষ দিন হোমে কতটা দেখাবে, আর হোমে কোন কোন অংশ থাকবে।',
+              'হিজরি তারিখ ও নতুন দিন: আপনার দেশের হিজরি তারিখ, আর যিকির, কুরআন, আযকার ও হিফযের নতুন দিন কখন শুরু হবে।',
+            ],
+          },
+          {
+            heading: 'প্রতিটি অংশের সেটিংস',
+            paragraphs: [
+              'নামাযের সময়, সালাত, কুরআন ও অন্য অংশগুলোর নিজের সেটিংস আছে। এখানে চাপলে সরাসরি সেটিই খোলে, আগে গিয়ার আইকন খুঁজতে হয় না। যিকির লাইব্রেরিও এখানে।',
+            ],
+          },
+          {
+            heading: 'আপনার তথ্য',
+            paragraphs: ['যাদের অ্যাকাউন্ট আছে, তাদের জন্য।'],
+            list: [
+              'ব্যাকআপ ও পুনরুদ্ধার: একটি কপি রাখুন, ফিরিয়ে আনুন, বা এক্সেল রিপোর্ট নামান।',
+              'নতুন শুরু: আজ থেকে আবার গণনা। কিছুই মুছবে না।',
+              'ইমেইল ও ভিজিট গণনা: আমরা খবর পাঠাব কি না, আর ভিজিট গোনা যাবে কি না, বেছে নিন।',
+              'তথ্য বা অ্যাকাউন্ট মুছুন: শেষ সারি, আলাদা করে রাখা। অ্যাপের প্রতিটি অংশ আলাদা মোছা যায়, আর মোছার আগে সবসময় জিজ্ঞেস করে।',
+            ],
+          },
+          {
+            heading: 'অ্যাকাউন্ট ছাড়া',
+            paragraphs: [
+              'সাইন ইন না করেও সেটিংস ব্যবহার করতে পারেন। আপনার পছন্দগুলো এই ডিভাইসেই থাকে। ব্যাকআপ, যিকির লাইব্রেরি ও তথ্য মোছার জন্য অ্যাকাউন্ট লাগে, তাই সেগুলো তালিকায় থাকে না।',
+            ],
+          },
+          {
+            heading: 'সাধারণ প্রশ্ন',
+            paragraphs: [
+              'আমার আগের পছন্দগুলো কি বদলে গেছে? না। যা বেছেছিলেন সব আগের মতোই আছে, শুধু জায়গা নতুন।',
+              'পুরোনো লিংক কি কাজ করে? হ্যাঁ। পুরোনো ইমেইলের লিংক ঠিক পাতাতেই নিয়ে যায়।',
+            ],
+          },
+        ],
+        cta: 'সেটিংস খুলুন',
+      },
+    },
+  },
+  {
+    slug: 'your-profile',
+    parent: 'getting-started',
+    icon: 'start',
+    appPath: '/profile',
+    updated: '2026-12-29',
+    text: {
+      en: {
+        title: 'Your profile and picture',
+        summary: 'Change your name, picture and details, and see what friends can see.',
+        sections: [
+          {
+            heading: 'What it is for',
+            paragraphs: [
+              'Profile holds what the app knows about you. Everything except your sign-in email is optional, and you can change it whenever you like.',
+            ],
+          },
+          {
+            heading: 'Open it',
+            paragraphs: ['It is one tap away in two places.'],
+            list: [
+              'Tap your picture at the top of any page, then your name.',
+              'In Settings, tap your name.',
+            ],
+          },
+          {
+            heading: 'Choose a picture',
+            paragraphs: [
+              'There are 35 drawn pictures: the sky, the masjid, land and water, everyday things, patterns and the garden. None of them shows a person or an animal.',
+            ],
+            steps: ['Tap Change picture.', 'Tap the one you like. It is saved at once.'],
+          },
+          {
+            heading: 'Your Google photo',
+            paragraphs: [
+              'If you signed in with Google and have a photo there, it is the first choice in the same list. You cannot upload a photo of your own.',
+            ],
+          },
+          {
+            heading: 'Change your details',
+            paragraphs: [
+              'Fill in what you want and leave the rest empty. A bar at the bottom shows that something is not saved yet.',
+            ],
+            steps: ['Change a field.', 'Tap Save, or Undo to go back to what was saved.'],
+          },
+          {
+            heading: 'What friends see',
+            paragraphs: [
+              'From this page, friends see only your display name, picture and country. They do not see your birth date, gender, city, bio or work.',
+            ],
+          },
+          {
+            heading: 'Common questions',
+            paragraphs: [
+              'Do I lose the picture I had? No. It is still there, drawn in the new style.',
+              'Can I have no picture? Until you choose one, the first letter of your name is shown.',
+            ],
+          },
+        ],
+        cta: 'Open Profile',
+      },
+      bn: {
+        title: 'আপনার প্রোফাইল ও ছবি',
+        summary: 'নাম, ছবি ও অন্য তথ্য বদলান, আর বন্ধুরা কী দেখে তা জানুন।',
+        sections: [
+          {
+            heading: 'এটি কেন',
+            paragraphs: [
+              'অ্যাপ আপনার সম্পর্কে যা জানে, তা প্রোফাইলে থাকে। সাইন ইনের ইমেইল ছাড়া সবই ঐচ্ছিক, আর যখন ইচ্ছা বদলাতে পারেন।',
+            ],
+          },
+          {
+            heading: 'কোথায় পাবেন',
+            paragraphs: ['দুই জায়গা থেকে এক চাপেই খোলে।'],
+            list: [
+              'যেকোনো পাতার উপরে আপনার ছবিতে চাপুন, তারপর আপনার নামে।',
+              'সেটিংসে আপনার নামে চাপুন।',
+            ],
+          },
+          {
+            heading: 'ছবি বেছে নিন',
+            paragraphs: [
+              'আঁকা ৩৫টি ছবি আছে: আকাশ, মসজিদ, মাটি ও পানি, নিত্যদিনের জিনিস, নকশা ও বাগান। কোনোটিতেই মানুষ বা প্রাণীর ছবি নেই।',
+            ],
+            steps: ['"ছবি বদলান" চাপুন।', 'যেটি ভালো লাগে তাতে চাপুন। সঙ্গে সঙ্গেই সংরক্ষণ হয়।'],
+          },
+          {
+            heading: 'আপনার গুগল ছবি',
+            paragraphs: [
+              'গুগল দিয়ে সাইন ইন করলে আর সেখানে ছবি থাকলে, একই তালিকার শুরুতে সেটি পাবেন। নিজের ছবি আপলোড করা যায় না।',
+            ],
+          },
+          {
+            heading: 'তথ্য বদলান',
+            paragraphs: [
+              'যা ইচ্ছা লিখুন, বাকিটা খালি রাখুন। কিছু সংরক্ষণ বাকি থাকলে নিচে একটি বার তা জানায়।',
+            ],
+            steps: ['কোনো ঘর বদলান।', '"সংরক্ষণ" চাপুন, আর আগের তথ্যে ফিরতে "ফিরিয়ে নিন" চাপুন।'],
+          },
+          {
+            heading: 'বন্ধুরা কী দেখে',
+            paragraphs: [
+              'এই পাতা থেকে বন্ধুরা শুধু আপনার প্রদর্শিত নাম, ছবি ও দেশ দেখে। জন্ম তারিখ, লিঙ্গ, শহর, বায়ো বা পেশা দেখে না।',
+            ],
+          },
+          {
+            heading: 'সাধারণ প্রশ্ন',
+            paragraphs: [
+              'আমার আগের ছবিটি কি হারিয়ে গেছে? না। সেটি আছে, শুধু নতুন ভাবে আঁকা।',
+              'ছবি না রাখলে কী হয়? ছবি না বাছা পর্যন্ত আপনার নামের প্রথম অক্ষর দেখা যায়।',
+            ],
+          },
+        ],
+        cta: 'প্রোফাইল খুলুন',
+      },
+    },
+  },
+  {
     slug: 'deleting-your-account',
     parent: 'getting-started',
     icon: 'start',
-    appPath: '/settings#delete-account',
+    appPath: '/settings/erase#delete-account',
     updated: '2026-12-28',
     text: {
       en: {
@@ -868,11 +1118,11 @@ export const FEATURE_GUIDES: Guide[] = [
           {
             heading: 'How to delete it',
             paragraphs: [
-              'Would you like to keep a copy? Download a full backup in Settings first.',
+              'Would you like to keep a copy? Open Backup and restore in Settings first.',
             ],
             steps: [
-              'Sign in, open Settings and go to the very bottom.',
-              'Tap Delete account and choose one of the two ways.',
+              'Sign in, open Settings and tap the last row, Delete data or account.',
+              'At the bottom, tap Delete account and choose one of the two ways.',
               'Verify with your password or with Google that it is you.',
             ],
           },
@@ -933,10 +1183,10 @@ export const FEATURE_GUIDES: Guide[] = [
           },
           {
             heading: 'কীভাবে মুছবেন',
-            paragraphs: ['একটি কপি রাখতে চান? আগে সেটিংস থেকে পুরো ব্যাকআপ নামিয়ে নিন।'],
+            paragraphs: ['একটি কপি রাখতে চান? আগে সেটিংসে "ব্যাকআপ ও পুনরুদ্ধার" খুলুন।'],
             steps: [
-              'সাইন ইন করে সেটিংস খুলুন, একেবারে নিচে যান।',
-              '"অ্যাকাউন্ট মুছে ফেলুন" চাপুন এবং দুটি উপায়ের একটি বেছে নিন।',
+              'সাইন ইন করে সেটিংস খুলুন, শেষ সারি "তথ্য বা অ্যাকাউন্ট মুছুন" চাপুন।',
+              'নিচে "অ্যাকাউন্ট মুছে ফেলুন" চাপুন এবং দুটি উপায়ের একটি বেছে নিন।',
               'পাসওয়ার্ড বা গুগল দিয়ে যাচাই করুন যে এটি আপনিই।',
             ],
           },
@@ -991,8 +1241,8 @@ export const FEATURE_GUIDES: Guide[] = [
     slug: 'emails-from-bustandeen',
     parent: 'getting-started',
     icon: 'start',
-    appPath: '/settings',
-    updated: '2026-12-24',
+    appPath: '/settings/privacy',
+    updated: '2026-12-28',
     text: {
       en: {
         title: 'Emails from Bustandeen',
@@ -1027,7 +1277,11 @@ export const FEATURE_GUIDES: Guide[] = [
           {
             heading: 'Turning them off in the app',
             paragraphs: ['You need to be signed in.'],
-            steps: ['Open Settings.', 'Find Emails.', 'Switch Update emails off.'],
+            steps: [
+              'Open Settings.',
+              'Under Your data, tap Emails and visit counting.',
+              'Switch Update emails off.',
+            ],
           },
           {
             heading: 'Changing your mind',
@@ -1079,7 +1333,11 @@ export const FEATURE_GUIDES: Guide[] = [
           {
             heading: 'অ্যাপ থেকে বন্ধ করা',
             paragraphs: ['সাইন ইন করা থাকতে হবে।'],
-            steps: ['সেটিংস খুলুন।', 'ইমেইল অংশে যান।', 'খবরাখবরের ইমেইল সুইচটি বন্ধ করুন।'],
+            steps: [
+              'সেটিংস খুলুন।',
+              '"আপনার তথ্য" অংশে "ইমেইল ও ভিজিট গণনা" চাপুন।',
+              'খবরাখবরের ইমেইল সুইচটি বন্ধ করুন।',
+            ],
           },
           {
             heading: 'মত বদলালে',
@@ -1229,8 +1487,8 @@ export const FEATURE_GUIDES: Guide[] = [
     slug: 'bangla-font',
     parent: 'getting-started',
     icon: 'leaf',
-    appPath: '/settings',
-    updated: '2026-12-27',
+    appPath: '/settings/look',
+    updated: '2026-12-28',
     text: {
       en: {
         title: 'Choosing the Bangla font',
@@ -1247,7 +1505,7 @@ export const FEATURE_GUIDES: Guide[] = [
             heading: 'Changing it',
             paragraphs: ['You do not need to be signed in.'],
             steps: [
-              'Open Settings and find Language at the top.',
+              'Open Settings and tap Theme, font and comfort.',
               'Tap Bangla font. The list opens, and each sample is drawn in its own font.',
               'Tap the one you like. The whole app changes at once.',
             ],
@@ -1296,7 +1554,7 @@ export const FEATURE_GUIDES: Guide[] = [
             heading: 'বদলানো',
             paragraphs: ['এর জন্য সাইন ইন করতে হয় না।'],
             steps: [
-              'সেটিংস খুলুন, ওপরেই ভাষা অংশটি পাবেন।',
+              'সেটিংস খুলে "থিম, ফন্ট ও স্বাচ্ছন্দ্য" চাপুন।',
               'বাংলা ফন্ট চাপুন। তালিকা খুলবে, প্রতিটি নমুনা তার নিজের ফন্টে লেখা।',
               'পছন্দেরটি চাপুন। পুরো অ্যাপ সঙ্গে সঙ্গে বদলে যাবে।',
             ],

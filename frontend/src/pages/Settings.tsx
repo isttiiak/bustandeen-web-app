@@ -1,127 +1,85 @@
-import { useState } from 'react';
-import { m as motion } from 'framer-motion';
+import { Navigate, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import {
-  ArrowPathIcon,
-  Cog6ToothIcon,
-  MoonIcon,
-  ShieldCheckIcon,
-} from '@heroicons/react/24/outline';
-import AnimatedBackground from '../components/AnimatedBackground.js';
-import FreshStart from '../components/FreshStart.js';
-import KazaDebtReset from '../components/KazaDebtReset.js';
-import ZikrLibrarySection from '../components/ZikrLibrarySection.js';
-import { TasbihIcon } from '../components/icons/IslamicIcons.js';
-import HijriDateSetting from '../components/settings/HijriDateSetting.js';
-import { DeleteAccountPanel } from '../components/settings/DeleteAccountPanel.js';
-import { SavedLocationRow } from '../components/settings/SavedLocationRow.js';
-import { SettingsBackupControls } from '../components/settings/SettingsBackupControls.js';
-import { SettingsDangerZone } from '../components/settings/SettingsDangerZone.js';
-import { SettingsDayStartSection } from '../components/settings/SettingsDayStartSection.js';
-import { SettingsDisplaySections } from '../components/settings/SettingsDisplaySections.js';
-import { SettingsEmailSection } from '../components/settings/SettingsEmailSection.js';
-import { SettingsLanguageSection } from '../components/settings/SettingsLanguageSection.js';
-import { SettingsMusafirSection } from '../components/settings/SettingsMusafirSection.js';
-import { SectionCard } from '../components/settings/settingsParts.js';
+import { LeafIcon } from '../components/icons/IslamicIcons.js';
+import { LanguageRow, MusafirRows } from '../components/settings/EverydayRows.js';
+import { FeatureTiles } from '../components/settings/FeatureTiles.js';
+import { SettingsArch } from '../components/settings/SettingsArch.js';
+import { SettingsShell } from '../components/settings/SettingsShell.js';
+import { movedSettingsLink } from '../components/settings/settingsPages.js';
+import { LinkRow, SettingsGroup } from '../components/settings/settingsParts.js';
+import { useSettingsRows } from '../components/settings/useSettingsRows.js';
+import { useAuthStore } from '../store/useAuthStore.js';
 
+/** The main list: what is changed often sits here, the rest is one tap away. On a wide screen
+ * the rail holds the rest, so only the everyday things and the shortcuts are left. */
 export default function Settings() {
   const { t } = useTranslation();
-  const [savedLocation, setSavedLocation] = useState<string | null>(() => {
-    try {
-      const s = localStorage.getItem('bustandeen_location');
-      return s ? ((JSON.parse(s) as { name?: string }).name ?? 'Saved location') : null;
-    } catch {
-      return null;
-    }
-  });
+  const { hash } = useLocation();
+  const user = useAuthStore((s) => s.user);
+  const { location, app, library, data, erase } = useSettingsRows();
 
+  const moved = movedSettingsLink(hash);
+  if (moved) return <Navigate to={moved} replace />;
+
+  const setup = user && (
+    <LinkRow
+      to="/welcome"
+      Icon={LeafIcon}
+      title={t('settings.setupAgain')}
+      detail={t('settings.setupAgainDetail')}
+    />
+  );
   return (
-    <AnimatedBackground variant="dark">
-      <div className="px-4 pt-3 pb-16 sm:p-6 lg:p-8">
-        <div className="max-w-2xl mx-auto space-y-5">
-          {/* ── The screen's one arch ── */}
-          <motion.section
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="rounded-arch border border-brand-border bg-gradient-to-b from-hero to-brand-deep shadow-hero px-6 pt-10 pb-6 text-center"
-          >
-            <div className="w-16 h-16 mx-auto rounded-full grid place-items-center bg-brand-emerald/10 border border-brand-emerald/30">
-              <Cog6ToothIcon className="w-8 h-8 text-brand-emerald" />
-            </div>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-white mt-4">
-              {t('settings.title')}
-            </h1>
-            <p className="text-sm text-white/70 mt-1">{t('settings.subtitle')}</p>
-          </motion.section>
+    <SettingsShell>
+      <div className="grid gap-5 lg:gap-8">
+        <SettingsArch />
+        <h1 className="hidden lg:block font-display text-3xl font-bold text-white">
+          {t('settings.title')}
+        </h1>
 
-          {/* ── Language — kept at the very top so it's the first thing found ── */}
-          <SettingsLanguageSection />
+        <SettingsGroup title={t('settings.main.everyday')}>
+          <LanguageRow />
+          <LinkRow {...location} />
+          <MusafirRows />
+          {setup && <div className="hidden lg:block">{setup}</div>}
+        </SettingsGroup>
 
-          {/* ── Musafir mode — right under Language so a traveller finds it fast ── */}
-          <SettingsMusafirSection />
-
-          {/* ── Islamic calendar ── */}
-          <SectionCard
-            icon={<MoonIcon className="w-5 h-5 text-brand-gold" />}
-            title={t('settings.hijriSection')}
-            subtitle={t('settings.hijriSubtitle')}
-            delay={0.1}
-          >
-            <HijriDateSetting />
-          </SectionCard>
-
-          {/* ── Tracking day boundary ── */}
-          <SettingsDayStartSection savedLocation={savedLocation} />
-
-          {/* Appearance, Home screen and Accessibility */}
-          <SettingsDisplaySections />
-
-          {/* ── Zikr library ── */}
-          <SectionCard
-            icon={<TasbihIcon className="w-5 h-5 text-brand-emerald" />}
-            title={t('settings.zikrLibrary')}
-            subtitle={t('settings.zikrLibrarySubtitle')}
-            delay={0.22}
-          >
-            <ZikrLibrarySection />
-          </SectionCard>
-
-          {/* ── Fresh start (U7): stats restart from a day, nothing deleted ── */}
-          <SectionCard
-            icon={<ArrowPathIcon className="w-5 h-5 text-brand-emerald" />}
-            title={t('freshStart.title')}
-            subtitle={t('freshStart.sub')}
-            delay={0.24}
-          >
-            <FreshStart withAll />
-            {/* Kaza debt: its own reset, never part of Reset all */}
-            <div className="mt-3">
-              <KazaDebtReset row />
-            </div>
-          </SectionCard>
-
-          {/* ── Emails from us (accounts only) ── */}
-          <SettingsEmailSection />
-
-          {/* ── Your data ── */}
-          <SectionCard
-            icon={<ShieldCheckIcon className="w-5 h-5 text-brand-emerald" />}
-            title={t('settings.dataSection')}
-            subtitle={t('settings.dataSubtitle')}
-            delay={0.25}
-          >
-            <SettingsBackupControls />
-
-            {/* Saved prayer location (stored only in this browser) */}
-            <SavedLocationRow savedLocation={savedLocation} setSavedLocation={setSavedLocation} />
-
-            <SettingsDangerZone />
-
-            {/* Delete entire account */}
-            <DeleteAccountPanel />
-          </SectionCard>
+        <div className="lg:hidden">
+          <SettingsGroup title={t('settings.main.app')}>
+            {app.map((row) => (
+              <LinkRow key={row.to} {...row} />
+            ))}
+            {setup}
+          </SettingsGroup>
         </div>
+
+        <SettingsGroup title={t('settings.main.parts')}>
+          <FeatureTiles />
+          {library && (
+            <div className="lg:hidden">
+              <LinkRow {...library} />
+            </div>
+          )}
+        </SettingsGroup>
+
+        {data.length > 0 && (
+          <div className="lg:hidden">
+            <SettingsGroup title={t('settings.main.data')}>
+              {data.map((row) => (
+                <LinkRow key={row.to} {...row} />
+              ))}
+            </SettingsGroup>
+          </div>
+        )}
+
+        {erase && (
+          <div className="lg:hidden">
+            <SettingsGroup>
+              <LinkRow {...erase} danger />
+            </SettingsGroup>
+          </div>
+        )}
       </div>
-    </AnimatedBackground>
+    </SettingsShell>
   );
 }

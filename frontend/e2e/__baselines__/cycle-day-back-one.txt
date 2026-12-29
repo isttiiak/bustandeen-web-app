@@ -528,7 +528,7 @@
           "15"
           <svg aria-hidden="true" class="absolute top-0.5 right-0.5 w-2.5 h-2.5 text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
            <path d="<48:f4c03581>">
-         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors bg-brand-info/30 text-brand-info ring-1 ring-brand-info/40 " title="Estimated ovulation">
+         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors bg-brand-info/30 text-white ring-1 ring-brand-info/40 " title="Estimated ovulation">
           "16"
          <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors bg-brand-info/15 text-brand-info/80 " title="Fertile window">
           "17"

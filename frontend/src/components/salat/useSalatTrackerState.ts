@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router';
 import { useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '../../store/useAuthStore.js';
+import { useSettingsLink } from '../../hooks/useSettingsLink.js';
 import {
   useSalatLog,
   useUpdatePrayer,
@@ -12,6 +13,8 @@ import {
   useSetSalatDebt,
   type PrayerId,
   type NaflType,
+  type PrayerStatus,
+  type SalatLog,
 } from '../../hooks/useSalatLog.js';
 import {
   calcPrayerTimes,
@@ -27,10 +30,17 @@ import { useZikrStore } from '../../store/useZikrStore.js';
 import { getFridayHour } from '../../utils/fridayHour.js';
 import {
   useMusafir,
-  musafirAppliesOn,
+  defaultSchool,
+  getMusafirHistory,
+  getTravelKazaRule,
+  isQasrPrayer,
+  isTravellerNow,
   musafirAppliesTo,
   jamAllowed,
   jamPartner,
+  pastJourneyOf,
+  wasLiveTravelPrayer,
+  wasTravelPrayer,
 } from '../../utils/musafir.js';
 import { isRamadanNow, todayStr } from './salatParts.js';
 import { useSalatAuto } from '../../hooks/useSalatAuto.js';
@@ -59,23 +69,36 @@ export function useSalatTrackerState() {
 
   const isToday = selectedDate === todayStr();
 
-  // Musafir mode — applies to days on/after the journey began while it's on.
+  // Musafir mode: the journey going on, and past ones, so a travel day opened once back home
+  // still reads and is logged as one.
   const musafir = useMusafir();
-  // Day level (banner) vs prayer level: on the day the journey began, only
-  // the prayers after the one prayed at home are travel prayers.
-  const travelDay = musafirAppliesOn(musafir, selectedDate);
-  const travelPrayer = (p: PrayerId) => musafirAppliesTo(musafir, selectedDate, p);
+  const pastJourneys = getMusafirHistory();
+  const travelPrayer = (p: PrayerId) => wasTravelPrayer(musafir, pastJourneys, selectedDate, p);
   // Joining needs both prayers of the pair to be travel prayers.
   const canJoin = (p: PrayerId) => {
     const partner = jamPartner(p);
+    if (!partner || !travelPrayer(p) || !travelPrayer(partner)) return false;
+    const school = musafirAppliesTo(musafir, selectedDate, p)
+      ? musafir?.school
+      : pastJourneyOf(pastJourneys, selectedDate, p)?.school;
+    return jamAllowed(school ?? defaultSchool());
+  };
+  // A shortened prayer: a logged flag wins; otherwise a travel prayer implies it. Not for one
+  // marked Done on a past journey without the flag: that is shown as it was logged.
+  const isQasr = (p: PrayerId, entry: SalatLog['prayers'][PrayerId] | undefined) => {
+    if (entry?.qasr !== undefined) return entry.qasr;
+    if (!isQasrPrayer(p) || !travelPrayer(p)) return false;
+    const done = entry?.status === 'completed' || entry?.status === 'kaza';
     return (
-      !!musafir &&
-      jamAllowed(musafir.school) &&
-      !!partner &&
-      travelPrayer(p) &&
-      travelPrayer(partner)
+      !done ||
+      (!!entry?.auto && wasLiveTravelPrayer(pastJourneys, selectedDate, p)) ||
+      musafirAppliesTo(musafir, selectedDate, p)
     );
   };
+  // What a new mark on a travel prayer saves. One made up at home follows the person's own
+  // travel kaza choice (2 or 4 rakʿahs).
+  const qasrByDefault = (status: PrayerStatus) =>
+    status !== 'kaza' || isTravellerNow(musafir) || getTravelKazaRule() === 'short';
   // Start date: the day tracking began (or was reset after deletion).
   // Prevents users from adding entries before this date after a data wipe.
   const salatStartDate = localStorage.getItem('bustandeen_salat_start_date') ?? null;
@@ -211,7 +234,7 @@ export function useSalatTrackerState() {
   const flushZikr = useZikrStore((s) => s.flush);
   const hydrateZikr = useZikrStore((s) => s.hydrate);
   const queryClient = useQueryClient();
-  const [showSettings, setShowSettings] = useState(false);
+  const [showSettings, setShowSettings] = useState(useSettingsLink());
 
   // Nafl state
   const [naflExpanded, setNaflExpanded] = useState(false);
@@ -263,8 +286,9 @@ export function useSalatTrackerState() {
     setShowGuestDialog,
     isToday,
     musafir,
-    travelDay,
     travelPrayer,
+    isQasr,
+    qasrByDefault,
     canJoin,
     readsMissed,
     willMarkAt,

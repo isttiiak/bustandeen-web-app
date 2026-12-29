@@ -4,9 +4,11 @@ import { m as motion, AnimatePresence } from 'framer-motion';
 import toast from 'react-hot-toast';
 import { XMarkIcon, ArrowPathIcon, BookOpenIcon, Cog6ToothIcon } from '@heroicons/react/24/outline';
 import { Trans, useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 import { useResetKhatam } from '../hooks/useQuran.js';
 import ConfirmDialog from './ConfirmDialog.js';
 import FreshStart from './FreshStart.js';
+import { useAuthStore } from '../store/useAuthStore.js';
 import { useQuranSummary, useUpdateQuranProfile } from '../hooks/useQuran.js';
 import {
   ARABIC_FONTS,
@@ -95,6 +97,7 @@ function SizeSlider({
 export default function QuranSettings({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useTranslation();
   const resetKhatam = useResetKhatam();
+  const user = useAuthStore((x) => x.user);
   const { data: summary } = useQuranSummary();
   const updateProfile = useUpdateQuranProfile();
   const [confirmResetKhatam, setConfirmResetKhatam] = useState(false);
@@ -314,49 +317,62 @@ export default function QuranSettings({ open, onClose }: { open: boolean; onClos
                 />
               </div>
 
-              {/* ── Reset options ── */}
-              <div className="rounded-card border border-brand-border bg-brand-surface/50 shadow-elev-1 p-4 space-y-3">
-                <div className="flex items-center gap-2 mb-1">
-                  <ArrowPathIcon className="w-4 h-4 text-brand-gold" />
-                  <h3 className="text-white font-bold text-sm">
-                    {t('quranSettings.resetProgress', 'Reset progress')}
-                  </h3>
-                </div>
-                <div className="space-y-2.5">
-                  <div>
-                    <p className="text-white/80 text-xs font-semibold">
-                      {t('quranSettings.khatamJourney', 'Khatam journey')}
-                    </p>
-                    <p className="text-white/70 text-[11px] mb-1.5">
-                      {t(
-                        'quranSettings.khatamResetDesc',
-                        'Bookmark back to 1:1, journey un-started. Completed count stays.'
-                      )}
-                    </p>
-                    <button
-                      onClick={() => setConfirmResetKhatam(true)}
-                      disabled={!summary?.profile.khatamStartedAt}
-                      className="inline-flex items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-bold border border-brand-gold/40 bg-brand-gold/10 text-brand-gold hover:bg-brand-gold/20 transition-colors disabled:opacity-40"
-                    >
-                      <ArrowPathIcon className="w-3 h-3" />{' '}
-                      {t('quranSettings.resetKhatam', 'Reset khatam')}
-                    </button>
+              {/* ── Reset options: a guest has nothing saved to reset or delete ── */}
+              {user && (
+                <>
+                  <div className="rounded-card border border-brand-border bg-brand-surface/50 shadow-elev-1 p-4 space-y-3">
+                    <div className="flex items-center gap-2 mb-1">
+                      <ArrowPathIcon className="w-4 h-4 text-brand-gold" />
+                      <h3 className="text-white font-bold text-sm">
+                        {t('quranSettings.resetProgress', 'Reset progress')}
+                      </h3>
+                    </div>
+                    <div className="space-y-2.5">
+                      <div>
+                        <p className="text-white/80 text-xs font-semibold">
+                          {t('quranSettings.khatamJourney', 'Khatam journey')}
+                        </p>
+                        <p className="text-white/70 text-[11px] mb-1.5">
+                          {t(
+                            'quranSettings.khatamResetDesc',
+                            'Bookmark back to 1:1, journey un-started. Completed count stays.'
+                          )}
+                        </p>
+                        <button
+                          onClick={() => setConfirmResetKhatam(true)}
+                          disabled={!summary?.profile.khatamStartedAt}
+                          className="inline-flex items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-bold border border-brand-gold/40 bg-brand-gold/10 text-brand-gold hover:bg-brand-gold/20 transition-colors disabled:opacity-40"
+                        >
+                          <ArrowPathIcon className="w-3 h-3" />{' '}
+                          {t('quranSettings.resetKhatam', 'Reset khatam')}
+                        </button>
+                      </div>
+                      <div className="border-t border-brand-border pt-2.5">
+                        <p className="text-white/80 text-xs font-semibold">
+                          {t('freshStart.title')}
+                        </p>
+                        <p className="text-white/70 text-[11px] mb-1.5">{t('freshStart.subOne')}</p>
+                        <FreshStart areas={['quran']} />
+                      </div>
+                    </div>
                   </div>
-                  <div className="border-t border-brand-border pt-2.5">
-                    <p className="text-white/80 text-xs font-semibold">{t('freshStart.title')}</p>
-                    <p className="text-white/70 text-[11px] mb-1.5">{t('freshStart.subOne')}</p>
-                    <FreshStart areas={['quran']} />
-                  </div>
-                </div>
-              </div>
 
-              <p className="text-white/70 text-[11px] leading-relaxed">
-                {t('quranSettings.dangerZoneHint', 'Looking for full data deletion? That lives in')}{' '}
-                <a href="/settings" className="underline text-white/85 hover:text-white">
-                  {t('nav.settingsDangerZone', 'Settings → Erase my data')}
-                </a>
-                .
-              </p>
+                  <p className="text-white/70 text-[11px] leading-relaxed">
+                    {t(
+                      'quranSettings.dangerZoneHint',
+                      'Looking for full data deletion? That lives in'
+                    )}{' '}
+                    <Link
+                      to="/settings/erase"
+                      onClick={onClose}
+                      className="underline text-white/85 hover:text-white"
+                    >
+                      {t('nav.settingsDangerZone', 'Settings → Delete data or account')}
+                    </Link>
+                    .
+                  </p>
+                </>
+              )}
 
               {/* Keyboard shortcuts of the reader (no keyboard on a phone) */}
               <p className="hidden sm:block text-white/70 text-[11px] leading-relaxed">

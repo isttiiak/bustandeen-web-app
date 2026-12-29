@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { useDiscreet } from '../hooks/useDiscreet.js';
 import { Cog6ToothIcon } from '@heroicons/react/24/outline';
 import AnimatedBackground from '../components/AnimatedBackground.js';
 import RayhanahSettingsDrawer from '../components/RayhanahSettingsDrawer.js';
@@ -26,6 +27,7 @@ import RayhanahDialogs from '../components/cycle/RayhanahDialogs.js';
 
 export default function RayhanahCycle() {
   const { t } = useTranslation();
+  const discreet = useDiscreet();
   const navigate = useNavigate();
   const page = useRayhanahPage();
   const {
@@ -73,7 +75,9 @@ export default function RayhanahCycle() {
 
   return (
     <AnimatedBackground variant="dark">
-      <h1 className="sr-only">{t('rayhanah.title', 'Rayhanah Cycle')}</h1>
+      <h1 className="sr-only">
+        {discreet ? t('nav.wellness', 'Wellness') : t('rayhanah.title', 'Rayhanah Cycle')}
+      </h1>
       <div className="px-4 pt-3">
         <div className="max-w-2xl mx-auto flex items-center gap-2">
           <div className="flex-1 min-w-0">

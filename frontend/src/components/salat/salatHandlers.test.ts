@@ -50,6 +50,7 @@ function fakeState(over: Partial<Record<string, unknown>> = {}, prayers: Prayers
     updatePrayer,
     updateNafl,
     travelPrayer: () => false,
+    qasrByDefault: () => true,
     setExpandedPrayer: vi.fn(),
     debt: { owed: { fajr: 1, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 }, totalOwed: 1 },
     setDebtDrafts: vi.fn(),
@@ -207,6 +208,13 @@ describe('marking a prayer', () => {
     );
     handlers(full).handleStatus('asr', 'completed');
     expect(sent(full.updatePrayer)[0].qasr).toBe(false);
+  });
+
+  it('a travel prayer made up at home is logged as the person chose to make it up', () => {
+    // qasrByDefault: false = the 4-rakʿah choice of the Travel kaza card (Shāfiʿī, Ḥanbalī).
+    const s = fakeState({ travelPrayer: () => true, qasrByDefault: () => false });
+    handlers(s).handleStatus('dhuhr', 'kaza');
+    expect(sent(s.updatePrayer)[0]).toMatchObject({ status: 'kaza', qasr: false });
   });
 });
 

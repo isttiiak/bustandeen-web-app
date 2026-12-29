@@ -89,7 +89,7 @@ export default function DeleteAccount() {
 
           <Section id="web" Icon={GlobeAltIcon} title={t('deleteAccountPage.web.title')}>
             <p className={BODY}>{t('deleteAccountPage.web.body')}</p>
-            <Link to="/settings#delete-account" className={ACTION}>
+            <Link to="/settings/erase#delete-account" className={ACTION}>
               {t('deleteAccountPage.web.link')}
             </Link>
           </Section>

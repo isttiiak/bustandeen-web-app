@@ -12,6 +12,7 @@ import {
   useUnlinkGoogle,
   useUpdateProfile,
   useUserProfile,
+  type DBUserProfile,
 } from '../hooks/useUserProfile.js';
 import { formatLocaleNumber } from '../utils/localeDate.js';
 import {
@@ -20,8 +21,7 @@ import {
   formatFullDate,
   ProfileData,
 } from '../components/profile/profileParts.js';
-import ProfileAvatarPicker from '../components/profile/ProfileAvatarPicker.js';
-import ProfilePhotoChoiceModal from '../components/profile/ProfilePhotoChoiceModal.js';
+import ProfilePicturePicker from '../components/profile/ProfilePicturePicker.js';
 import ProfileEditForm from '../components/profile/ProfileEditForm.js';
 import ProfileAccountCard from '../components/profile/ProfileAccountCard.js';
 import ProfileSummaryCard from '../components/profile/ProfileSummaryCard.js';
@@ -31,6 +31,7 @@ import { LinkSlashIcon } from '@heroicons/react/24/outline';
 export default function Profile() {
   const { t } = useTranslation();
   const { user, setUser } = useAuthStore();
+  const isDemoMode = useAuthStore((s) => s.isDemoMode);
   const { data: analyticsData } = useAnalytics(1);
 
   const googleFirstName = useMemo(() => {
@@ -56,7 +57,12 @@ export default function Profile() {
   });
   const [originalProfile, setOriginalProfile] = useState<ProfileData | null>(null);
   // Fresh on every visit: the edit form starts from the server's copy.
-  const { data: dbUser, isFetchedAfterMount } = useUserProfile({ fresh: true });
+  const { data: savedUser, isFetchedAfterMount } = useUserProfile({ fresh: true });
+  // The demo has no saved profile: its form starts from the demo person.
+  const dbUser = useMemo<DBUserProfile | null | undefined>(
+    () => savedUser ?? (isDemoMode ? { gender: user?.gender } : savedUser),
+    [savedUser, isDemoMode, user?.gender]
+  );
   const updateProfile = useUpdateProfile();
   const linkGoogleMut = useLinkGoogle();
   const unlinkGoogleMut = useUnlinkGoogle();
@@ -65,8 +71,7 @@ export default function Profile() {
   const [uploading, setUploading] = useState(false);
   const [preview, setPreview] = useState(user?.photoUrl || '');
   const [avatarId, setAvatarId] = useState<string | null>(user?.avatarId ?? null);
-  const [showPhotoChoice, setShowPhotoChoice] = useState(false);
-  const [avatarModalOpen, setAvatarModalOpen] = useState(false);
+  const [pickerOpen, setPickerOpen] = useState(false);
   const [linkingGoogle, setLinkingGoogle] = useState(false);
   const [unlinkingGoogle, setUnlinkingGoogle] = useState(false);
   /** providerUid waiting for the Disconnect confirmation. */
@@ -223,7 +228,7 @@ export default function Profile() {
   };
 
   const selectAvatar = async (id: string) => {
-    setAvatarModalOpen(false);
+    setPickerOpen(false);
     await choosePicture({ avatarId: id });
   };
 
@@ -236,7 +241,7 @@ export default function Profile() {
 
   const applyGoogleAccountPhoto = async () => {
     if (!googlePhotoUrl) return;
-    setShowPhotoChoice(false);
+    setPickerOpen(false);
     await choosePicture({ photoUrl: googlePhotoUrl });
   };
 
@@ -349,75 +354,72 @@ export default function Profile() {
   return (
     <>
       <AnimatedBackground variant="dark">
-        <div className="p-4 sm:p-6 lg:p-8 pb-16">
-          <div className="max-w-2xl mx-auto space-y-5">
-            {/* The arch hero and the stat tiles */}
-            <ProfileSummaryCard
-              ageInfo={ageInfo}
-              longestStreak={longestStreak}
-              memberSince={memberSince}
-              preview={preview}
-              avatarId={avatarId}
-              profile={profile}
-              setShowPhotoChoice={setShowPhotoChoice}
-              totalZikr={totalZikr}
-              uploading={uploading}
-              user={user}
-            />
+        <div className="px-4 pt-3 pb-16 sm:p-6 lg:px-8 lg:py-10">
+          <div className="mx-auto max-w-2xl space-y-4 lg:max-w-[1080px] lg:space-y-0 lg:grid lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-10 lg:items-start">
+            {/* The arch: beside the fields on a wide screen, above them on a phone */}
+            <div className="lg:sticky lg:top-24">
+              <ProfileSummaryCard
+                longestStreak={longestStreak}
+                memberSince={memberSince}
+                preview={preview}
+                avatarId={avatarId}
+                profile={originalProfile ?? profile}
+                onChangePicture={() => setPickerOpen(true)}
+                totalZikr={totalZikr}
+                uploading={uploading}
+                user={user}
+              />
+            </div>
 
-            {/* Account & linked accounts */}
-            <ProfileAccountCard
-              accountError={accountError}
-              firebaseHasGoogle={firebaseHasGoogle}
-              googleIsPrimary={googleIsPrimary}
-              googleLinked={googleLinked}
-              linkGoogle={linkGoogle}
-              linkingGoogle={linkingGoogle}
-              makePrimaryEmail={makePrimaryEmail}
-              primaryEmailLoading={primaryEmailLoading}
-              unlinkGoogle={setConfirmUnlink}
-              unlinkingGoogle={unlinkingGoogle}
-              user={user}
-            />
+            <div className="min-w-0 space-y-4 lg:space-y-5">
+              <ProfileEditForm
+                ageInfo={ageInfo}
+                cityOptions={cityOptions}
+                discard={() => {
+                  if (originalProfile) setProfile(originalProfile);
+                  setSaveError('');
+                }}
+                googleFirstName={googleFirstName}
+                googleLastName={googleLastName}
+                handleCountryChange={handleCountryChange}
+                isDirty={isDirty}
+                profile={profile}
+                savedBirthDate={originalProfile?.birthDate ?? ''}
+                saveError={saveError}
+                saveProfile={saveProfile}
+                saveSuccess={saveSuccess}
+                saving={saving}
+                setProfile={setProfile}
+              />
 
-            {/* Edit form */}
-            <ProfileEditForm
-              ageInfo={ageInfo}
-              cityOptions={cityOptions}
-              googleFirstName={googleFirstName}
-              googleLastName={googleLastName}
-              handleCountryChange={handleCountryChange}
-              isDirty={isDirty}
-              profile={profile}
-              savedBirthDate={originalProfile?.birthDate ?? ''}
-              saveError={saveError}
-              saveProfile={saveProfile}
-              saveSuccess={saveSuccess}
-              saving={saving}
-              setProfile={setProfile}
-            />
+              <ProfileAccountCard
+                accountError={accountError}
+                firebaseHasGoogle={firebaseHasGoogle}
+                googleIsPrimary={googleIsPrimary}
+                googleLinked={googleLinked}
+                linkGoogle={linkGoogle}
+                linkingGoogle={linkingGoogle}
+                makePrimaryEmail={makePrimaryEmail}
+                primaryEmailLoading={primaryEmailLoading}
+                unlinkGoogle={setConfirmUnlink}
+                unlinkingGoogle={unlinkingGoogle}
+                user={user}
+              />
+            </div>
           </div>
         </div>
       </AnimatedBackground>
 
-      {/* Photo choice and avatar dialogs (portaled) */}
-      <ProfilePhotoChoiceModal
-        applyGoogleAccountPhoto={applyGoogleAccountPhoto}
-        googleLinked={googleLinked}
-        googlePhotoUrl={googlePhotoUrl}
-        hasGoogle={hasGoogle}
-        setAvatarModalOpen={setAvatarModalOpen}
-        setShowPhotoChoice={setShowPhotoChoice}
-        showPhotoChoice={showPhotoChoice}
-        uploading={uploading}
-      />
-
-      <ProfileAvatarPicker
-        avatarModalOpen={avatarModalOpen}
-        selectAvatar={selectAvatar}
+      <ProfilePicturePicker
+        open={pickerOpen}
+        onClose={() => setPickerOpen(false)}
+        googlePhotoUrl={hasGoogle ? googlePhotoUrl : null}
+        googleEmail={googleLinked?.email}
+        usesPhoto={!!preview}
         selectedId={avatarId}
-        setAvatarModalOpen={setAvatarModalOpen}
-        uploading={uploading}
+        onAvatar={(id) => void selectAvatar(id)}
+        onGooglePhoto={() => void applyGoogleAccountPhoto()}
+        saving={uploading}
       />
 
       <ConfirmDialog

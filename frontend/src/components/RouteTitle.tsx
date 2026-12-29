@@ -2,6 +2,7 @@ import { useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { useUiStore } from '../store/useUiStore.js';
 import Seo from './Seo.js';
+import { isSettingsPage, SETTINGS_PAGES } from './settings/settingsPages.js';
 
 /** Pages that set no title of their own. Without this they kept the title of
  *  whichever page was open before them (Profile was called "Salat Tracker"). */
@@ -38,6 +39,9 @@ export function RouteTitle({ signedIn }: { signedIn: boolean }) {
     if (pathname.startsWith('/cycle')) {
       return t(discreet ? 'nav.wellness' : 'nav.rayhanahCycle');
     }
+    const settingsPage = pathname.replace(/^\/settings\//, '');
+    if (isSettingsPage(settingsPage) && settingsPage !== pathname)
+      return `${t(SETTINGS_PAGES[settingsPage].titleKey)} · ${t('nav.settings')}`;
     const key = TITLE_KEYS[pathname];
     if (!key) return null;
     const own = t(key);

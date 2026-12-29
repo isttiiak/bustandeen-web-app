@@ -9,6 +9,8 @@ import { RefQuote } from '../components/musafir/MusafirBits.js';
 import { useMusafirPage } from '../components/musafir/useMusafirPage.js';
 import MusafirHero from '../components/musafir/MusafirHero.js';
 import MusafirReturned from '../components/musafir/MusafirReturned.js';
+import MusafirMomentDialog from '../components/musafir/MusafirMomentDialog.js';
+import MusafirPlaceCard from '../components/musafir/MusafirPlaceCard.js';
 import MusafirForm from '../components/musafir/MusafirForm.js';
 import MusafirPrayers from '../components/musafir/MusafirPrayers.js';
 import MusafirRewards from '../components/musafir/MusafirRewards.js';
@@ -20,7 +22,7 @@ import MusafirHistory from '../components/musafir/MusafirHistory.js';
 export default function MusafirMode() {
   const { t } = useTranslation();
   const page = useMusafirPage();
-  const { lang, confirmEnd, setConfirmEnd, deleteIdx, setDeleteIdx, finishJourney } = page;
+  const { lang, deleteIdx, setDeleteIdx, active } = page;
 
   return (
     <AnimatedBackground variant="dark">
@@ -39,6 +41,8 @@ export default function MusafirMode() {
 
         {/* Welcome home */}
         <MusafirReturned page={page} />
+
+        {!active && <MusafirPlaceCard />}
 
         {/* Setup / edit form */}
         <MusafirForm page={page} />
@@ -94,18 +98,7 @@ export default function MusafirMode() {
         onCancel={() => setDeleteIdx(null)}
       />
 
-      <ConfirmDialog
-        open={confirmEnd}
-        title={t('musafir.endTitle', 'Back home?')}
-        message={t(
-          'musafir.endMessage',
-          'Musafir mode turns off and your prayers return to their full rak’ahs. Your prayers already logged on the journey keep their qaṣr marks.'
-        )}
-        confirmLabel={t('musafir.endConfirm', 'Yes, I’m home')}
-        icon={<HomeIcon className="w-6 h-6" aria-hidden />}
-        onConfirm={finishJourney}
-        onCancel={() => setConfirmEnd(false)}
-      />
+      <MusafirMomentDialog page={page} />
     </AnimatedBackground>
   );
 }

@@ -36,6 +36,7 @@ import { translateReference } from '../utils/localeReference.js';
 import { useSalatDebt } from '../hooks/useSalatLog.js';
 import KazaDebtReset from './KazaDebtReset.js';
 import FreshStart from './FreshStart.js';
+import { useAuthStore } from '../store/useAuthStore.js';
 import AutoMarkSettings from './salat/AutoMarkSettings.js';
 import Switch from './Switch.js';
 import HadeethEncLink from './HadeethEncLink.js';
@@ -59,6 +60,7 @@ export default function SalatSettings({ open, onClose }: { open: boolean; onClos
   const [showNafl, setShowNafl] = useState<boolean>(() => getShowNaflGuide());
   const [showAdhkar, setShowAdhkar] = useState<boolean>(() => getShowSalatAdhkar());
   const { data: debt } = useSalatDebt();
+  const user = useAuthStore((s) => s.user);
 
   const chooseTasbih = (m: TasbihMode) => {
     setTasbih(m);
@@ -347,32 +349,36 @@ export default function SalatSettings({ open, onClose }: { open: boolean; onClos
                 </section>
               )}
 
-              {/* ── Reset tracking ─────────────────────────────────── */}
-              <section>
-                <h3 className={SECTION_TITLE}>
-                  <ArrowPathIcon className="w-4 h-4 text-brand-gold" aria-hidden="true" />
-                  {t('freshStart.title')}
-                </h3>
-                <p className="text-white/70 text-xs leading-relaxed mt-1 mb-3">
-                  {t('freshStart.subOne')}
-                </p>
-                <FreshStart areas={['salat']} />
-              </section>
+              {/* ── Reset tracking: a guest has nothing saved to reset or delete ── */}
+              {user && (
+                <>
+                  <section>
+                    <h3 className={SECTION_TITLE}>
+                      <ArrowPathIcon className="w-4 h-4 text-brand-gold" aria-hidden="true" />
+                      {t('freshStart.title')}
+                    </h3>
+                    <p className="text-white/70 text-xs leading-relaxed mt-1 mb-3">
+                      {t('freshStart.subOne')}
+                    </p>
+                    <FreshStart areas={['salat']} />
+                  </section>
 
-              <p className="text-white/70 text-[11px] leading-relaxed border-t border-brand-border pt-4">
-                {t(
-                  'salatSettings.dangerZoneHint',
-                  'Looking for data deletion? Everything lives in'
-                )}{' '}
-                <Link
-                  to="/settings"
-                  onClick={onClose}
-                  className="text-brand-emerald hover:brightness-110 underline underline-offset-2"
-                >
-                  {t('nav.settings', 'Settings')}
-                </Link>
-                .
-              </p>
+                  <p className="text-white/70 text-[11px] leading-relaxed border-t border-brand-border pt-4">
+                    {t(
+                      'salatSettings.dangerZoneHint',
+                      'Looking for data deletion? Everything lives in'
+                    )}{' '}
+                    <Link
+                      to="/settings/erase"
+                      onClick={onClose}
+                      className="text-brand-emerald hover:brightness-110 underline underline-offset-2"
+                    >
+                      {t('nav.settings', 'Settings')}
+                    </Link>
+                    .
+                  </p>
+                </>
+              )}
             </div>
           </motion.aside>
         </>

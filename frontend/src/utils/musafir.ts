@@ -19,7 +19,7 @@
 
 import { useEffect, useState } from 'react';
 import type { PrayerId } from '../hooks/useSalatLog.js';
-import { getAsrMadhab, calcPrayerTimesForDay } from '@bustandeen/core';
+import { addDaysYmd, getAsrMadhab, calcPrayerTimesForDay } from '@bustandeen/core';
 
 // ─── journey state ──────────────────────────────────────────────────────────
 
@@ -39,6 +39,32 @@ export interface MusafirState {
   /** Days the traveller intends to stay at the destination (0 = unknown / keeps moving). */
   plannedStay?: number;
   school: MusafirSchool;
+  /** Where the person settled long enough to be a resident (oldest first). The last one is
+   * open (no `to`) until they set out again. */
+  stays?: MusafirStay[];
+}
+
+/**
+ * A stay as a resident inside a journey: an intended stay of `residentAfterDays` or more ends
+ * the travel rulings from arrival until setting out again (see SCHOOLS). Its prayers are
+ * neither shortened nor joined.
+ */
+export interface MusafirStay {
+  /** The day of arrival. */
+  from: string;
+  /** The last prayer of `from` prayed on the road. Unset = there before Fajr. */
+  after?: PrayerId;
+  /** The day of setting out again; unset while still there. */
+  to?: string;
+  /** The last prayer of `to` prayed there. Unset = left before Fajr. */
+  toAfter?: PrayerId;
+}
+
+/** A turning point between two prayers: the day, and the last prayer before it.
+ * No prayer = before that day's Fajr. */
+export interface PrayerMoment {
+  date: string;
+  last?: PrayerId;
 }
 
 export interface PastJourney {
@@ -51,13 +77,23 @@ export interface PastJourney {
   /** Last prayer of `to` still prayed as a traveller; the rest of that day
    * was at home. Unset (older records) = the whole return day counts. */
   endAfter?: PrayerId;
+  /** Unset on journeys filed before v5.249.0. */
+  school?: MusafirSchool;
+  stays?: MusafirStay[];
+  /** Added or changed by hand: the range of prayers (see `pointOf`) that were travel prayers
+   * while the journey was on, [0, 0] when it never was. Unset = all of it. */
+  live?: [number, number];
 }
 
 export const MUSAFIR_KEY = 'bustandeen_musafir';
 export const MUSAFIR_HISTORY_KEY = 'bustandeen_musafir_history';
 const DUAS_SAID_KEY = 'bustandeen_musafir_duas_said';
 const CHANGE_EVENT = 'bustandeen-musafir-change';
-const HISTORY_LIMIT = 12;
+const HISTORY_LIMIT = 60;
+/** The server refuses a synced setting over 4,000 characters, and with it every other setting
+ * of the same save. The oldest journeys go first. */
+const HISTORY_MAX_CHARS = 3600;
+const STAYS_LIMIT = 8;
 
 /** Ḥanafī users already chose ʿAṣr = Ḥanafī in Salat settings — start them there. */
 export function defaultSchool(): MusafirSchool {
@@ -89,10 +125,25 @@ export function getMusafir(): MusafirState | null {
           ? Math.min(365, Math.round(p.plannedStay))
           : undefined,
       school: p.school === 'hanafi' ? 'hanafi' : 'majority',
+      ...staysOf(p.stays),
     };
   } catch {
     return null;
   }
+}
+
+/** The stays of a stored journey, bad ones left out; no key when there are none. */
+function staysOf(raw: unknown): { stays?: MusafirStay[] } {
+  if (!Array.isArray(raw)) return {};
+  const stays = (raw as (Partial<MusafirStay> | null)[])
+    .filter((x) => isDate(x?.from) && (x?.to === undefined || isDate(x.to)))
+    .map((x) => ({
+      from: x!.from!,
+      ...(isPrayerId(x!.after) ? { after: x!.after } : {}),
+      ...(x!.to ? { to: x!.to } : {}),
+      ...(x!.to && isPrayerId(x!.toAfter) ? { toAfter: x!.toAfter } : {}),
+    }));
+  return stays.length > 0 ? { stays } : {};
 }
 
 function writeMusafir(state: MusafirState | null): void {
@@ -116,6 +167,7 @@ export function startMusafir(opts: {
   school: MusafirSchool;
 }): void {
   const startedAt = opts.startedAt && opts.startedAt <= opts.today ? opts.startedAt : opts.today;
+  rememberHomePlace();
   writeMusafir({
     active: true,
     startedAt,
@@ -132,28 +184,105 @@ export function updateMusafir(patch: Partial<Omit<MusafirState, 'active'>>): voi
   writeMusafir({ ...cur, ...patch });
 }
 
-/** Ends the journey, files it in the history and returns it. */
-export function endMusafir(today: string): PastJourney | null {
-  const cur = getMusafir();
-  if (!cur) return null;
-  const trip: PastJourney = {
-    from: cur.startedAt,
-    to: today,
-    destination: cur.destination,
-    days: journeyDay(cur, today),
-    startAfter: cur.startAfter,
-    // Home now: the prayer running at this moment is prayed at home, so the
-    // journey's last travel prayer is the one before it.
-    endAfter: suggestStartAfter(today),
-  };
+/** Turns the mode off without filing a journey: it was turned on by mistake. */
+export function discardMusafir(): void {
+  if (!getMusafir()) return;
+  writeMusafir(null);
+  dropUnneededHomePlace();
+}
+
+function writeHistory(history: PastJourney[]): void {
+  const kept = history.slice(0, HISTORY_LIMIT);
+  while (kept.length > 1 && JSON.stringify(kept).length > HISTORY_MAX_CHARS) kept.pop();
   try {
-    const history = [trip, ...getMusafirHistory()].slice(0, HISTORY_LIMIT);
-    localStorage.setItem(MUSAFIR_HISTORY_KEY, JSON.stringify(history));
+    localStorage.setItem(MUSAFIR_HISTORY_KEY, JSON.stringify(kept));
   } catch {
     /* private mode */
   }
+}
+
+/**
+ * Ends the journey, files it in the history and returns it. `at`: the last prayer prayed on
+ * the journey; by default the one before the prayer running now, which is prayed at home.
+ * Without a place that is not known, and the whole return day counts. A journey that ends
+ * before any prayer of it is not filed.
+ */
+export function endMusafir(
+  today: string,
+  at: PrayerMoment | null = suggestMoment(today)
+): PastJourney | null {
+  const cur = getMusafir();
+  if (!cur) return null;
+  // Home before Fajr: the last travel prayer was ʿIshāʾ of the evening before.
+  const end: PrayerMoment = !at
+    ? { date: today }
+    : at.last
+      ? at
+      : { date: addDaysYmd(at.date, -1), last: 'isha' };
+  const endPoint = pointOf(end.date, end.last ?? 'isha');
+  if (endPoint <= upTo(cur.startedAt, cur.startAfter)) {
+    writeMusafir(null);
+    dropUnneededHomePlace();
+    return null;
+  }
+  const stays = (cur.stays ?? [])
+    .filter((x) => (x.to || staysAsResident(cur)) && upTo(x.from, x.after) < endPoint)
+    .map((x) => (x.to ? x : { ...x, to: end.date, toAfter: end.last ?? 'isha' }));
+  const trip: PastJourney = {
+    from: cur.startedAt,
+    to: end.date,
+    destination: cur.destination,
+    days: journeyDay(cur, end.date),
+    startAfter: cur.startAfter,
+    endAfter: end.last,
+    school: cur.school,
+    ...(stays.length > 0 ? { stays } : {}),
+  };
+  writeHistory([trip, ...getMusafirHistory()]);
   writeMusafir(null);
+  dropUnneededHomePlace();
   return trip;
+}
+
+/** Takes back an ending: the journey goes on as it was and leaves the history. */
+export function resumeMusafir(before: MusafirState, trip: PastJourney | null): void {
+  if (getMusafir()) return;
+  const history = getMusafirHistory();
+  if (trip && history[0]?.from === trip.from && history[0].to === trip.to) {
+    writeHistory(history.slice(1));
+  }
+  if (!homePlace()) rememberHomePlace();
+  writeMusafir(before);
+}
+
+/** Arrived where the person will stay as a resident: full prayers after `at`. */
+export function arriveMusafir(at: PrayerMoment): void {
+  const cur = getMusafir();
+  if (!cur) return;
+  const past = (cur.stays ?? []).filter((x) => x.to);
+  const before = past[past.length - 1];
+  // Never before the journey began, nor before the last stay ended.
+  const floor: PrayerMoment = before
+    ? { date: before.to!, last: before.toAfter }
+    : { date: cur.startedAt, last: cur.startAfter };
+  const from = upTo(at.date, at.last) < upTo(floor.date, floor.last) ? floor : at;
+  const stay: MusafirStay = { from: from.date, ...(from.last ? { after: from.last } : {}) };
+  writeMusafir({ ...cur, stays: [...past, stay].slice(-STAYS_LIMIT) });
+}
+
+/** Setting out again, onward or home: travel prayers after `at`. */
+export function departMusafir(at: PrayerMoment): void {
+  const cur = getMusafir();
+  const open = cur && openStay(cur);
+  if (!cur || !open) return;
+  const past = (cur.stays ?? []).filter((x) => x.to);
+  // Left before any prayer there: there was no stay.
+  const held = upTo(at.date, at.last) > upTo(open.from, open.after);
+  const closed = { ...open, to: at.date, ...(at.last ? { toAfter: at.last } : {}) };
+  const { stays: _old, ...rest } = cur;
+  const stays = held ? [...past, closed] : past;
+  // The stay is over, so its length says nothing about the road ahead.
+  writeMusafir({ ...rest, plannedStay: 0, ...(stays.length > 0 ? { stays } : {}) });
 }
 
 /** Remove one past journey (by its position in the history list). Its days
@@ -162,12 +291,95 @@ export function deleteMusafirJourney(index: number): void {
   const history = getMusafirHistory();
   if (index < 0 || index >= history.length) return;
   history.splice(index, 1);
-  try {
-    localStorage.setItem(MUSAFIR_HISTORY_KEY, JSON.stringify(history));
-  } catch {
-    /* private mode */
-  }
+  writeHistory(history);
   window.dispatchEvent(new Event(CHANGE_EVENT));
+}
+
+/** A past journey as the form holds it. An `end` without `last` = home before Fajr. */
+export interface JourneyDraft {
+  start: PrayerMoment;
+  end: PrayerMoment;
+  destination?: string;
+  school: MusafirSchool;
+  /** Closed stays as a resident. */
+  stays: MusafirStay[];
+}
+export type JourneyProblem = 'date' | 'future' | 'order' | 'overlap' | 'stay' | 'full';
+
+/** The prayers of a journey: after the first number, up to and including the second. */
+const rangeOf = (j: PastJourney): [number, number] => [
+  upTo(j.from, j.startAfter),
+  pointOf(j.to, j.endAfter ?? 'isha'),
+];
+
+const isRealDate = (v: unknown): v is string => isDate(v) && addDaysYmd(v, 0) === v;
+
+/**
+ * Files a journey after the fact, or changes one already filed (`original`). Returns what is
+ * wrong, or null once saved. Prayer logs are never touched: what is marked stays as it is, and
+ * only missed or unmarked prayers of these days read as travel prayers.
+ */
+export function savePastJourney(
+  draft: JourneyDraft,
+  today: string,
+  original: PastJourney | null = null
+): JourneyProblem | null {
+  const { start, stays } = draft;
+  const dates = [start.date, draft.end.date, ...stays.flatMap((x) => [x.from, x.to])];
+  if (!dates.every(isRealDate)) return 'date';
+  if (dates.some((d) => d! > today)) return 'future';
+  const end: PrayerMoment = draft.end.last
+    ? draft.end
+    : { date: addDaysYmd(draft.end.date, -1), last: 'isha' };
+  const trip: PastJourney = {
+    from: start.date,
+    to: end.date,
+    destination: draft.destination?.trim().slice(0, 60) || undefined,
+    days: Math.max(1, dayNumber(end.date) - dayNumber(start.date) + 1),
+    startAfter: start.last,
+    endAfter: end.last,
+    school: draft.school,
+    ...(stays.length > 0 ? { stays } : {}),
+  };
+  const [first, last] = rangeOf(trip);
+  if (last <= first) return 'order';
+
+  let edge = first;
+  for (const x of stays) {
+    const from = upTo(x.from, x.after);
+    const to = upTo(x.to!, x.toAfter);
+    if (from < edge || to <= from || to > last) return 'stay';
+    edge = to;
+  }
+
+  const same = (j: PastJourney) =>
+    !!original &&
+    j.from === original.from &&
+    j.to === original.to &&
+    j.startAfter === original.startAfter;
+  const others = getMusafirHistory().filter((j) => !same(j));
+  const now = getMusafir();
+  if (
+    (now && last > upTo(now.startedAt, now.startAfter)) ||
+    others.some((j) => {
+      const [a, b] = rangeOf(j);
+      return first < b && a < last;
+    })
+  )
+    return 'overlap';
+
+  if (!original) trip.live = [0, 0];
+  else {
+    const was = rangeOf(original);
+    if (original.live) trip.live = original.live;
+    else if (was[0] !== first || was[1] !== last) trip.live = was;
+  }
+  const next = [...others, trip].sort((a, b) => rangeOf(b)[0] - rangeOf(a)[0]);
+  // Never push an older journey out without a word: this one was asked for.
+  if (next.length > HISTORY_LIMIT || JSON.stringify(next).length > HISTORY_MAX_CHARS) return 'full';
+  writeHistory(next);
+  window.dispatchEvent(new Event(CHANGE_EVENT));
+  return null;
 }
 
 export function getMusafirHistory(): PastJourney[] {
@@ -177,10 +389,14 @@ export function getMusafirHistory(): PastJourney[] {
     return Array.isArray(parsed)
       ? (parsed as PastJourney[])
           .filter((j) => isDate(j?.from) && isDate(j?.to))
-          .map((j) => ({
+          .map(({ stays, live, ...j }) => ({
             ...j,
+            ...(Array.isArray(live) && live.length === 2 && live.every(Number.isFinite)
+              ? { live }
+              : {}),
             startAfter: isPrayerId(j.startAfter) ? j.startAfter : undefined,
             endAfter: isPrayerId(j.endAfter) ? j.endAfter : undefined,
+            ...staysOf(stays),
           }))
       : [];
   } catch {
@@ -205,15 +421,23 @@ export function useMusafir(): MusafirState | null {
   return state;
 }
 
-function dayDiff(from: string, to: string): number {
-  const a = Date.UTC(+from.slice(0, 4), +from.slice(5, 7) - 1, +from.slice(8, 10));
-  const b = Date.UTC(+to.slice(0, 4), +to.slice(5, 7) - 1, +to.slice(8, 10));
-  return Math.round((b - a) / 86_400_000);
-}
+const dayNumber = (d: string): number =>
+  Math.round(Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) / 86_400_000);
+
+// Every prayer has a number, five a day in the order they fall, so "from after ʿAṣr on the 3rd
+// until Fajr on the 7th" is a plain range.
+const pointOf = (date: string, prayer: PrayerId): number =>
+  dayNumber(date) * 5 + PRAYER_ORDER.indexOf(prayer);
+/** The number of the last prayer before a turning point. */
+const upTo = (date: string, last?: PrayerId): number =>
+  last ? pointOf(date, last) : dayNumber(date) * 5 - 1;
+
+const inStay = (stay: MusafirStay, point: number): boolean =>
+  point > upTo(stay.from, stay.after) && (!stay.to || point <= upTo(stay.to, stay.toAfter));
 
 /** 1-based day of the journey ("Day 1" is the day you set out). */
 export function journeyDay(state: MusafirState, today: string): number {
-  return Math.max(1, dayDiff(state.startedAt, today) + 1);
+  return Math.max(1, dayNumber(today) - dayNumber(state.startedAt) + 1);
 }
 
 /** Fard prayers in the order they fall in a tracking day. */
@@ -222,17 +446,28 @@ export const PRAYER_ORDER: readonly PrayerId[] = ['fajr', 'dhuhr', 'asr', 'maghr
 /**
  * Is this one prayer a travel prayer? Days after the start day: all of them.
  * The start day: only the prayers after `startAfter` (the last one prayed at
- * home). Days before the journey: none.
+ * home). Days before the journey: none. Prayers of a stay as a resident: none.
  */
 export function musafirAppliesTo(
   state: MusafirState | null,
   date: string,
   prayer: PrayerId
 ): boolean {
-  if (!state?.active || date < state.startedAt) return false;
-  if (date > state.startedAt || !state.startAfter) return true;
-  return PRAYER_ORDER.indexOf(prayer) > PRAYER_ORDER.indexOf(state.startAfter);
+  if (!state?.active) return false;
+  const point = pointOf(date, prayer);
+  if (point <= upTo(state.startedAt, state.startAfter)) return false;
+  // An open stay counts only while the planned length still makes a resident.
+  return !state.stays?.some((x) => (x.to || staysAsResident(state)) && inStay(x, point));
 }
+
+/** The stay going on now, when it makes the person a resident; null on the road. */
+export function openStay(state: MusafirState | null): MusafirStay | null {
+  if (!state || !staysAsResident(state)) return null;
+  return state.stays?.find((x) => !x.to) ?? null;
+}
+
+/** On a journey and not settled anywhere: the traveller's concessions apply now. */
+export const isTravellerNow = (state: MusafirState | null): boolean => !!state && !openStay(state);
 
 const isPrayerId = (v: unknown): v is PrayerId =>
   typeof v === 'string' && (PRAYER_ORDER as readonly string[]).includes(v);
@@ -247,14 +482,36 @@ export function wasTravelPrayer(
   date: string,
   prayer: PrayerId
 ): boolean {
-  if (musafirAppliesTo(state, date, prayer)) return true;
-  const idx = PRAYER_ORDER.indexOf(prayer);
-  return history.some((j) => {
-    if (date < j.from || date > j.to) return false;
-    if (date === j.from && j.startAfter && idx <= PRAYER_ORDER.indexOf(j.startAfter)) return false;
-    if (date === j.to && j.endAfter && idx > PRAYER_ORDER.indexOf(j.endAfter)) return false;
-    return true;
-  });
+  return musafirAppliesTo(state, date, prayer) || !!pastJourneyOf(history, date, prayer);
+}
+
+/** The past journey this prayer was a travel prayer of. */
+export function pastJourneyOf(
+  history: PastJourney[],
+  date: string,
+  prayer: PrayerId
+): PastJourney | null {
+  const point = pointOf(date, prayer);
+  return (
+    history.find(
+      (j) =>
+        point > upTo(j.from, j.startAfter) &&
+        point <= pointOf(j.to, j.endAfter ?? 'isha') &&
+        !j.stays?.some((x) => inStay(x, point))
+    ) ?? null
+  );
+}
+
+/** Was the journey on when this prayer was due? Not for days added by hand later: what was
+ * marked on those, by the person or automatically, stays as it was. */
+export function wasLiveTravelPrayer(
+  history: PastJourney[],
+  date: string,
+  prayer: PrayerId
+): boolean {
+  const j = pastJourneyOf(history, date, prayer);
+  const point = pointOf(date, prayer);
+  return !!j && (!j.live || (point > j.live[0] && point <= j.live[1]));
 }
 
 // ─── making up a travel prayer (kaza) ───────────────────────────────────────
@@ -304,25 +561,42 @@ export function musafirAppliesOn(state: MusafirState | null, date: string): bool
 }
 
 /**
- * Best guess for "after which prayer did I leave?" when starting right now:
- * the prayer whose time is running is treated as a travel prayer (not prayed
- * yet), so the journey starts after the one before it. Needs the saved
- * location for prayer times; without it the whole day counts. The user can
- * always correct it on /musafir.
+ * Best guess for a turning point that is happening right now (setting out, arriving, coming
+ * home): the prayer whose time is running is still to be prayed, so the last one before it is
+ * the one that came earlier, unless `done` says the running one is prayed already. Null when
+ * it cannot be known: no saved place, or a sun that does not set. The person can always
+ * correct it on /musafir.
  */
-export function suggestStartAfter(date: string, now: Date = new Date()): PrayerId | undefined {
+export function suggestMoment(
+  date: string,
+  now: Date = new Date(),
+  done: (p: PrayerId) => boolean = () => false
+): PrayerMoment | null {
   try {
     const raw = localStorage.getItem('bustandeen_location');
-    if (!raw) return undefined;
+    if (!raw) return null;
     const loc = JSON.parse(raw) as { latitude: number; longitude: number };
     const times = calcPrayerTimesForDay(loc.latitude, loc.longitude, date);
-    const begun = PRAYER_ORDER.filter((p) => times[p] <= now);
-    if (begun.length < 2) return undefined;
-    return begun[begun.length - 2];
+    if ([...PRAYER_ORDER, 'sunrise' as const].some((p) => Number.isNaN(times[p].getTime())))
+      return null;
+    const begun = PRAYER_ORDER.filter((p) => times[p] <= now).length;
+    // Between sunrise and Ẓuhr no prayer is running: Fajr is behind.
+    let idx = begun === 1 && now >= times.sunrise ? 0 : begun - 2;
+    for (let next = PRAYER_ORDER[idx + 1]; next && done(next); next = PRAYER_ORDER[idx + 1]) idx++;
+    const last = PRAYER_ORDER[idx];
+    return last ? { date, last } : { date };
   } catch {
-    return undefined;
+    return null;
   }
 }
+
+/** The last prayer prayed at home when setting out right now; undefined = before Fajr, or not
+ * known (then the whole day counts). */
+export const suggestStartAfter = (
+  date: string,
+  now: Date = new Date(),
+  done?: (p: PrayerId) => boolean
+): PrayerId | undefined => suggestMoment(date, now, done)?.last;
 
 // ─── "are you travelling?" hint (location, only if already permitted) ──────
 
@@ -331,10 +605,7 @@ const HINT_DISMISSED_KEY = 'bustandeen_musafir_hint_dismissed';
 /** The qaṣr distance for a school, in km (the lower bound of each range above). */
 export const QASR_DISTANCE_KM: Record<MusafirSchool, number> = { majority: 80, hanafi: 77 };
 
-export function distanceKm(
-  a: { latitude: number; longitude: number },
-  b: { latitude: number; longitude: number }
-): number {
+export function distanceKm(a: Place, b: Place): number {
   const rad = (d: number) => (d * Math.PI) / 180;
   const dLat = rad(b.latitude - a.latitude);
   const dLng = rad(b.longitude - a.longitude);
@@ -371,42 +642,149 @@ export function useTravelHint(today: string, active: boolean): TravelHint | null
       setHint(null);
       return;
     }
-    let cancelled = false;
-    try {
-      if (localStorage.getItem(HINT_DISMISSED_KEY) === today) return;
-      const raw = localStorage.getItem('bustandeen_location');
-      if (!raw || !navigator.geolocation || !navigator.permissions?.query) return;
-      const home = JSON.parse(raw) as { latitude: number; longitude: number; name?: string };
-      if (typeof home.latitude !== 'number' || typeof home.longitude !== 'number') return;
-      void navigator.permissions
-        .query({ name: 'geolocation' })
-        .then((status) => {
-          if (cancelled || status.state !== 'granted') return;
-          navigator.geolocation.getCurrentPosition(
-            (pos) => {
-              if (cancelled) return;
-              const km = distanceKm(home, pos.coords);
-              if (km >= QASR_DISTANCE_KM[defaultSchool()]) {
-                setHint({ km: Math.round(km), from: home.name ?? '' });
-              }
-            },
-            () => {
-              /* unavailable: no hint */
-            },
-            { enableHighAccuracy: false, maximumAge: 30 * 60_000, timeout: 10_000 }
-          );
-        })
-        .catch(() => {
-          /* permissions API unsupported: no hint */
-        });
-    } catch {
-      /* storage blocked: no hint */
-    }
-    return () => {
-      cancelled = true;
-    };
+    if (readKey(HINT_DISMISSED_KEY) === today) return;
+    const home = readPlace('bustandeen_location');
+    if (!home) return;
+    return withAllowedPosition((pos) => {
+      const km = distanceKm(home, pos);
+      if (km >= QASR_DISTANCE_KM[defaultSchool()]) {
+        setHint({ km: Math.round(km), from: home.name ?? '' });
+      }
+    });
   }, [today, active]);
   return hint;
+}
+
+// ─── the place the journey began from (this device only, never synced) ──────
+
+const HOME_PLACE_KEY = 'bustandeen_musafir_home_place';
+const HOME_HINT_DISMISSED_KEY = 'bustandeen_musafir_home_hint_dismissed';
+/** Closer than this to where the journey began, the person is probably back. */
+const BACK_HOME_KM = 15;
+/** Prayer times differ by about a minute at this distance. */
+const OTHER_PLACE_KM = 20;
+
+interface Place {
+  latitude: number;
+  longitude: number;
+  name?: string;
+}
+
+function readKey(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function readPlace(key: string): Place | null {
+  try {
+    const p = JSON.parse(readKey(key) ?? 'null') as Place | null;
+    return typeof p?.latitude === 'number' && typeof p.longitude === 'number' ? p : null;
+  } catch {
+    return null;
+  }
+}
+
+function rememberHomePlace(): void {
+  try {
+    const raw = localStorage.getItem('bustandeen_location');
+    if (raw) localStorage.setItem(HOME_PLACE_KEY, raw);
+    else localStorage.removeItem(HOME_PLACE_KEY);
+  } catch {
+    /* private mode */
+  }
+}
+
+export const homePlace = (): Place | null => readPlace(HOME_PLACE_KEY);
+
+/** Prayer times follow another place than the one the journey began from. */
+export function placeChangedOnJourney(): { home: Place; now: Place } | null {
+  const home = homePlace();
+  const now = readPlace('bustandeen_location');
+  return home && now && distanceKm(home, now) >= OTHER_PLACE_KM ? { home, now } : null;
+}
+
+/** Back home: prayer times follow the place the journey began from again. */
+export function restoreHomePlace(): void {
+  const raw = readKey(HOME_PLACE_KEY);
+  if (!raw) return;
+  try {
+    localStorage.setItem('bustandeen_location', raw);
+  } catch {
+    /* private mode */
+  }
+  forgetHomePlace();
+}
+
+export function forgetHomePlace(): void {
+  try {
+    localStorage.removeItem(HOME_PLACE_KEY);
+  } catch {
+    /* private mode */
+  }
+  window.dispatchEvent(new Event(CHANGE_EVENT));
+}
+
+/** After a journey the copy is only kept while there is a place to set back. */
+function dropUnneededHomePlace(): void {
+  if (homePlace() && !placeChangedOnJourney()) forgetHomePlace();
+}
+
+export function dismissBackHomeHint(today: string): void {
+  try {
+    localStorage.setItem(HOME_HINT_DISMISSED_KEY, today);
+  } catch {
+    /* private mode */
+  }
+}
+
+/**
+ * "Back home?" Only from the second day of a journey, with location permission already given
+ * (never asked for here), within BACK_HOME_KM of where it began. The position is used for
+ * this distance on the device and is never stored or sent.
+ */
+export function useBackHomeHint(today: string, state: MusafirState | null): boolean {
+  const [back, setBack] = useState(false);
+  const startedAt = state?.startedAt;
+  useEffect(() => {
+    setBack(false);
+    if (!startedAt || startedAt >= today || readKey(HOME_HINT_DISMISSED_KEY) === today) return;
+    const home = homePlace();
+    if (!home) return;
+    return withAllowedPosition((pos) => {
+      if (distanceKm(home, pos) <= BACK_HOME_KM) setBack(true);
+    });
+  }, [today, startedAt]);
+  return back;
+}
+
+/** The device's position, only when the browser already has permission; returns a cancel. */
+function withAllowedPosition(use: (pos: Place) => void): () => void {
+  let cancelled = false;
+  if (navigator.geolocation && navigator.permissions?.query) {
+    void navigator.permissions
+      .query({ name: 'geolocation' })
+      .then((status) => {
+        if (cancelled || status.state !== 'granted') return;
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            if (!cancelled) use(pos.coords);
+          },
+          () => {
+            /* unavailable: no hint */
+          },
+          { enableHighAccuracy: false, maximumAge: 30 * 60_000, timeout: 10_000 }
+        );
+      })
+      .catch(() => {
+        /* permissions API unsupported: no hint */
+      });
+  }
+  return () => {
+    cancelled = true;
+  };
 }
 
 // ─── rak'ahs ────────────────────────────────────────────────────────────────
@@ -616,8 +994,8 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
     summaryBn: 'যুহর, আসর ও এশা দুই রাকাত। ফজর দুই আর মাগরিব তিন রাকাতই থাকে।',
     points: [
       {
-        en: 'Allah Himself allowed it in the Quran, and the Prophet ﷺ, Abū Bakr, ʿUmar and ʿUthmān never prayed more than two on a journey.',
-        bn: 'আল্লাহ কুরআনে এর অনুমতি দিয়েছেন, আর নবী ﷺ, আবু বকর, উমর ও উসমান (রা.) সফরে কখনো দুই রাকাতের বেশি পড়েননি।',
+        en: 'Allah Himself allowed it in the Quran, and Ibn ʿUmar said the Prophet ﷺ, Abū Bakr and ʿUmar did not pray more than two on a journey.',
+        bn: 'আল্লাহ কুরআনে এর অনুমতি দিয়েছেন, আর ইবনে উমর (রা.) বলেছেন, নবী ﷺ, আবু বকর ও উমর (রা.) সফরে দুই রাকাতের বেশি পড়েননি।',
       },
       {
         en: 'The Ḥanafī school holds qaṣr is wājib (praying four knowingly is a fault); the other schools call it a strongly recommended sunnah. Either way: pray two.',
@@ -693,8 +1071,8 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
         bn: 'যদি ফেরার দিন ঠিক না থাকে (“কাজ শেষ হলেই ফিরব”), যতদিনই লাগুক মুসাফির থাকবেন: নবী ﷺ মক্কায় ১৯ দিন ও তাবুকে ২০ দিন কসর করেছেন।',
       },
       {
-        en: 'Set your planned stay on the journey card and Bustandeen will tell you, by your madhab, whether to pray in full once you arrive.',
-        bn: 'সফর কার্ডে থাকার পরিকল্পনা দিলে Bustandeen আপনার মাযহাব অনুযায়ী জানিয়ে দেবে পৌঁছানোর পর পূর্ণ নামায পড়বেন কিনা।',
+        en: 'Set your planned stay on the journey card. If it makes you a resident in your madhab, tap “I’ve arrived” when you get there: the app then shows full prayers until you set out again.',
+        bn: 'সফর কার্ডে কত দিন থাকবেন তা দিন। আপনার মাযহাবে এতে মুকীম হলে, পৌঁছে “পৌঁছে গেছি” চাপুন: আবার রওনা হওয়া পর্যন্ত অ্যাপ পূর্ণ নামায দেখাবে।',
       },
     ],
     refs: [
@@ -1078,13 +1456,13 @@ export const MUSAFIR_DUAS: MusafirDua[] = [
     when: 'Once seated in the car, bus, train or plane',
     whenBn: 'গাড়ি, বাস, ট্রেন বা বিমানে বসার পর',
     arabic:
-      'اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ، اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ',
+      'اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ، اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ',
     translit:
-      'Allāhu akbar (×3). Subḥānalladhī sakhkhara lanā hādhā wa mā kunnā lahū muqrinīn, wa innā ilā rabbinā lamunqalibūn. Allāhumma innā nasʾaluka fī safarinā hādhal-birra wat-taqwā, wa minal-ʿamali mā tarḍā. Allāhumma hawwin ʿalaynā safaranā hādhā waṭwi ʿannā buʿdah. Allāhumma antaṣ-ṣāḥibu fis-safar, wal-khalīfatu fil-ahl…',
+      'Allāhu akbar (×3). Subḥānalladhī sakhkhara lanā hādhā wa mā kunnā lahū muqrinīn, wa innā ilā rabbinā lamunqalibūn. Allāhumma innā nasʾaluka fī safarinā hādhal-birra wat-taqwā, wa minal-ʿamali mā tarḍā. Allāhumma hawwin ʿalaynā safaranā hādhā waṭwi ʿannā buʿdah. Allāhumma antaṣ-ṣāḥibu fis-safar, wal-khalīfatu fil-ahl. Allāhumma innī aʿūdhu bika min waʿthāʾis-safar, wa kaʾābatil-manẓar, wa sūʾil-munqalabi fil-māli wal-ahl.',
     meaning:
-      'Allah is the Greatest (×3). Glory be to Him who has placed this at our service, for we could never have done it ourselves, and to our Lord we shall surely return. O Allah, we ask You on this journey for righteousness and piety, and deeds that please You. O Allah, make this journey easy for us and fold up its distance. O Allah, You are the Companion on the journey and the Guardian of the family…',
+      'Allah is the Greatest (×3). Glory be to Him who has placed this at our service, for we could never have done it ourselves, and to our Lord we shall surely return. O Allah, we ask You on this journey for righteousness and piety, and deeds that please You. O Allah, make this journey easy for us and fold up its distance. O Allah, You are the Companion on the journey and the Guardian of the family. O Allah, I seek refuge with You from the hardship of the journey, from gloomy sights, and from finding, on return, an evil change in property and family.',
     meaningBn:
-      'আল্লাহ সবচেয়ে বড় (৩ বার)। পবিত্র তিনি, যিনি একে আমাদের বশীভূত করেছেন, আমরা নিজেরা একে বশ করতে পারতাম না, আর অবশ্যই আমরা আমাদের রবের কাছে ফিরে যাব। হে আল্লাহ, এই সফরে আমরা তোমার কাছে নেকি, তাকওয়া ও তোমার পছন্দনীয় আমল চাই। হে আল্লাহ, এই সফর আমাদের জন্য সহজ করো এবং এর দূরত্ব সংক্ষিপ্ত করো। হে আল্লাহ, তুমিই সফরের সাথী এবং পরিবারের তত্ত্বাবধায়ক…',
+      'আল্লাহ সবচেয়ে বড় (৩ বার)। পবিত্র তিনি, যিনি একে আমাদের বশীভূত করেছেন, আমরা নিজেরা একে বশ করতে পারতাম না, আর অবশ্যই আমরা আমাদের রবের কাছে ফিরে যাব। হে আল্লাহ, এই সফরে আমরা তোমার কাছে নেকি, তাকওয়া ও তোমার পছন্দনীয় আমল চাই। হে আল্লাহ, এই সফর আমাদের জন্য সহজ করো এবং এর দূরত্ব সংক্ষিপ্ত করো। হে আল্লাহ, তুমিই সফরের সাথী এবং পরিবারের তত্ত্বাবধায়ক। হে আল্লাহ, আমি তোমার আশ্রয় চাই সফরের কষ্ট থেকে, বিষণ্ন দৃশ্য থেকে, এবং ফিরে এসে সম্পদ ও পরিবারে মন্দ পরিবর্তন দেখা থেকে।',
     source: 'Ṣaḥīḥ Muslim 1342',
     url: 'https://sunnah.com/muslim:1342',
     grade: 'Ṣaḥīḥ',

@@ -120,6 +120,10 @@
           <path d="<573:bd7b4ae2>" stroke-linecap="round" stroke-linejoin="round">
          <span>
           "Qaṣr applies: pray Ẓuhr, ʿAṣr and ʿIshāʾ as 2 rak’ahs. Your salat tracker already knows."
+        <p class="mt-2 text-white/70 text-xs leading-relaxed text-left">
+         "Prayer times follow Dhaka."
+         <a class="underline underline-offset-2 hover:text-white" data-discover="true" href="/prayer-times?settings=1">
+          "Change it when you are somewhere else"
         <div class="flex flex-wrap justify-center gap-2 mt-4">
          <a class="btn-solid inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-on-color bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 transition disabled:opacity-50 disabled:cursor-not-allowed" data-discover="true" href="/salat">
           <svg aria-hidden="true" class="w-4 h-4" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
@@ -151,18 +155,20 @@
             <path d="<105:cc4257f9>">
            "Last prayer you prayed at home that day"
           <div class="flex flex-wrap gap-1.5 mt-1.5">
-           <button aria-pressed="false" class="px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
             "None, left before Fajr"
-           <button aria-pressed="true" class="px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-emerald/15 border-brand-emerald text-brand-emerald">
+           <button aria-pressed="true" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-emerald/15 border-brand-emerald text-brand-emerald">
             "Fajr"
-           <button aria-pressed="false" class="px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
             "Dhuhr"
-           <button aria-pressed="false" class="px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
             "Asr"
-           <button aria-pressed="false" class="px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
             "Maghrib"
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
+            "Isha"
           <p class="text-white/65 text-[11px] mt-1.5 leading-relaxed">
-           "Shortening starts with the prayer after Fajr on that day. Left after ʿIshāʾ? Pick the next day and “None”."
+           "Shortening starts with the prayer after Fajr."
          <label class="block">
           <span class="text-white/80 text-xs font-bold flex items-center gap-1.5">
            <svg aria-hidden="true" class="w-4 h-4 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -170,26 +176,29 @@
             <path d="<78:3543606e>" stroke-linecap="round" stroke-linejoin="round">
            "Destination (optional)"
           <input class="mt-1.5 w-full rounded-control border border-brand-border bg-brand-surface/50 px-3 py-2.5 text-white text-sm placeholder:text-white/50 focus:border-brand-emerald focus:outline-none transition-colors" maxlength="60" placeholder="e.g. Makkah, Sylhet, grandma’s village" value="Chattogram" value="Chattogram">
+         <p class="!mt-2 text-white/75 text-xs leading-relaxed" role="status">
+          "Chattogram, Bangladesh is about 219 km away in a straight line. In the view you follow, travel starts at about 80 km."
          <div>
           <span class="text-white/80 text-xs font-bold flex items-center gap-1.5">
            <svg aria-hidden="true" class="w-4 h-4 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<181:524da663>" stroke-linecap="round" stroke-linejoin="round">
            "How many days will you stay there?"
           <div class="flex flex-wrap gap-1.5 mt-1.5">
-           <button aria-pressed="false" class="px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
             "Not sure / moving on"
-           <button aria-pressed="false" class="px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
             "2 days"
-           <button aria-pressed="true" class="px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-emerald/15 border-brand-emerald text-brand-emerald">
+           <button aria-pressed="true" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-emerald/15 border-brand-emerald text-brand-emerald">
             "3 days"
-           <button aria-pressed="false" class="px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
             "5 days"
-           <button aria-pressed="false" class="px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
             "10 days"
-           <button aria-pressed="false" class="px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white">
             "20 days"
+           <input aria-label="Another number of days" class="min-h-[44px] w-20 rounded-control border border-brand-border bg-brand-surface/50 px-3 text-white text-xs font-bold placeholder:text-white/70 focus:border-brand-emerald focus:outline-none" inputmode="numeric" max="365" min="0" placeholder="Other" type="number" value="" value="">
           <p class="text-white/65 text-[11px] mt-1.5 leading-relaxed">
-           "Used only to tell you whether you become a resident on arrival (4+ days majority, 15+ Ḥanafī)."
+           "Decides whether you become a resident on arrival (4+ days majority, 15+ Ḥanafī)."
          <div>
           <span class="text-white/80 text-xs font-bold flex items-center gap-1.5">
            <svg aria-hidden="true" class="w-4 h-4 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -391,11 +400,11 @@
           <div class="overflow-hidden" style="height: auto; opacity: 1">
            <div class="px-4 pb-4 space-y-2">
             <p class="text-white text-xl leading-loose font-arabic text-right" dir="rtl" lang="ar">
-             "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ، اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ"
+             "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ، اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ"
             <p class="text-brand-gold text-xs italic leading-relaxed">
-             "Allāhu akbar (×3). Subḥānalladhī sakhkhara lanā hādhā wa mā kunnā lahū muqrinīn, wa innā ilā rabbinā lamunqalibūn. Allāhumma innā nasʾaluka fī safarinā hādhal-birra wat-taqwā, wa minal-ʿamali mā tarḍā. Allāhumma hawwin ʿalaynā safaranā hādhā waṭwi ʿannā buʿdah. Allāhumma antaṣ-ṣāḥibu fis-safar, wal-khalīfatu fil-ahl…"
+             "Allāhu akbar (×3). Subḥānalladhī sakhkhara lanā hādhā wa mā kunnā lahū muqrinīn, wa innā ilā rabbinā lamunqalibūn. Allāhumma innā nasʾaluka fī safarinā hādhal-birra wat-taqwā, wa minal-ʿamali mā tarḍā. Allāhumma hawwin ʿalaynā safaranā hādhā waṭwi ʿannā buʿdah. Allāhumma antaṣ-ṣāḥibu fis-safar, wal-khalīfatu fil-ahl. Allāhumma innī aʿūdhu bika min waʿthāʾis-safar, wa kaʾābatil-manẓar, wa sūʾil-munqalabi fil-māli wal-ahl."
             <p class="text-white/75 text-xs leading-relaxed">
-             "Allah is the Greatest (×3). Glory be to Him who has placed this at our service, for we could never have done it ourselves, and to our Lord we shall surely return. O Allah, we ask You on this journey for righteousness and piety, and deeds that please You. O Allah, make this journey easy for us and fold up its distance. O Allah, You are the Companion on the journey and the Guardian of the family…"
+             "Allah is the Greatest (×3). Glory be to Him who has placed this at our service, for we could never have done it ourselves, and to our Lord we shall surely return. O Allah, we ask You on this journey for righteousness and piety, and deeds that please You. O Allah, make this journey easy for us and fold up its distance. O Allah, You are the Companion on the journey and the Guardian of the family. O Allah, I seek refuge with You from the hardship of the journey, from gloomy sights, and from finding, on return, an evil change in property and family."
             <a class="inline-flex items-center gap-1 text-[11px] text-brand-gold underline underline-offset-2" href="https://sunnah.com/muslim:1342" rel="noreferrer" target="_blank">
              <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">
@@ -729,9 +738,16 @@
              "Sep 5"
              "·"
              "4d"
-           <button aria-label="Remove this journey" class="shrink-0 w-7 h-7 rounded-lg grid place-items-center text-white/60 hover:text-red-400 hover:bg-red-400/10" title="Remove this journey">
+           <button aria-expanded="false" aria-label="Change this journey" class="shrink-0 w-11 h-11 -mt-2 -mr-2 rounded-lg grid place-items-center text-white/60 hover:text-white hover:bg-white/5" title="Change this journey">
+            <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+             <path d="<256:398848a9>" stroke-linecap="round" stroke-linejoin="round">
+           <button aria-label="Remove this journey" class="shrink-0 w-11 h-11 -mt-2 -mr-2 rounded-lg grid place-items-center text-white/60 hover:text-red-400 hover:bg-red-400/10" title="Remove this journey">
             <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
              <path d="<20:bdc9e2a5>" stroke-linecap="round" stroke-linejoin="round">
+        <button class="inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-white/80 hover:text-white bg-brand-deep border border-brand-border hover:border-brand-emerald/40 shadow-elev-1 transition-colors mt-4">
+         <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="<22:6e48e65f>" stroke-linecap="round" stroke-linejoin="round">
+         "Add a past journey"
    <footer class="mt-auto border-t border-brand-border bg-brand-deep text-white text-xs print:hidden">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
      <div class="flex flex-col items-center sm:flex-row sm:justify-between gap-x-6">

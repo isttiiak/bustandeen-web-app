@@ -42,6 +42,7 @@ import {
 } from '../components/calendar/calendarText.js';
 import { useHijriInputsVersion } from '../components/MoonSightingSync.js';
 import { useMoonSightingRecords } from '../hooks/useMoonSighting.js';
+import { useSettingsLink } from '../hooks/useSettingsLink.js';
 import { useUserProfile } from '../hooks/useUserProfile.js';
 import {
   calendarDays,
@@ -108,7 +109,7 @@ export default function IslamicCalendar() {
   const moon = moonOpen(readHijriInputs(), today);
   const [anchor, setAnchor] = useState(today);
   const [selected, setSelected] = useState(today);
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(useSettingsLink());
   const [downloadOpen, setDownloadOpen] = useState(false);
   const [requestOpen, setRequestOpen] = useState(false);
   const closeRequest = useCallback(() => setRequestOpen(false), []);

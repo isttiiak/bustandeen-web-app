@@ -118,7 +118,7 @@ const PARENT_ROUTES: Record<string, string> = {
 };
 
 /** A page inside a section goes back to the section when it is not listed above. */
-const SECTIONS = ['/quran', '/sadaqah'];
+const SECTIONS = ['/quran', '/sadaqah', '/settings'];
 const parentOf = (path: string) =>
   PARENT_ROUTES[path] ?? SECTIONS.find((s) => path.startsWith(`${s}/`)) ?? '/';
 /** An open surah has its own back button (to where it was opened from), next to its name. */
@@ -280,7 +280,7 @@ export default function Navbar() {
                   className="text-xs font-bold truncate block"
                   style={{
                     backgroundImage:
-                      'linear-gradient(90deg,var(--brand-emerald,#7a9e6e) 0%,var(--brand-gold,#c9a96e) 50%,var(--brand-warm,#c4825a) 100%)',
+                      'linear-gradient(90deg,var(--brand-emerald,#9cb87a) 0%,var(--brand-gold,#e4ba66) 50%,var(--brand-warm,#de9664) 100%)',
                     backgroundSize: '200% 100%',
                     backgroundClip: 'text',
                     WebkitBackgroundClip: 'text',

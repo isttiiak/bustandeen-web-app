@@ -668,6 +668,124 @@ test('musafir: "I’m home" asks, then ends the journey and welcomes you back', 
   await expectBaseline(page, 'musafir.welcome-closed');
 });
 
+test('musafir: a long stay is full prayers from arriving until setting out again', async ({
+  page,
+}) => {
+  await enterDemo(page, { as: 'brother', at: AT.day, storage: HANAFI_LONG_STAY });
+  await go(page, '/musafir');
+  await press(page, 'I’ve arrived');
+  await expectBaseline(page, 'musafir.arrive-confirm');
+  await page.getByLabel('When did you arrive?').fill('2026-10-14');
+  await press(page, 'Isha');
+  await press(page, 'Yes, I’ve arrived');
+  await expectBaseline(page, 'musafir.settled');
+  expectText(await musafirStorage(page), 'musafir.settled.storage');
+  await go(page, '/salat');
+  await expect(page.getByText('You are a resident where you stay: pray in full.')).toBeVisible();
+  await go(page, '/fasting');
+  await expect(page.getByText(/fast Ramadan as at home/)).toBeVisible();
+  await go(page, '/musafir');
+  await press(page, 'Setting out again');
+  await press(page, 'Yes, I’m leaving');
+  await expect(page.getByText(/Qaṣr applies/)).toBeVisible();
+});
+
+test('salat: a travel day opened once home still reads and is logged shortened', async ({
+  page,
+}) => {
+  await enterDemo(page, {
+    as: 'brother',
+    at: AT.day,
+    storage: {
+      bustandeen_musafir_history: JSON.stringify([
+        { from: '2026-10-12', to: '2026-10-14', endAfter: 'dhuhr', days: 3, school: 'majority' },
+      ]),
+    },
+  });
+  await go(page, '/salat?date=2026-10-13');
+  await expectBaseline(page, 'salat.past-travel-day');
+});
+
+test('musafir: a journey that ended days ago, and one turned on by mistake', async ({ page }) => {
+  await enterDemo(page, { as: 'brother', at: AT.day, storage: JOURNEY });
+  await go(page, '/musafir');
+  await press(page, 'I’m home');
+  await page.getByLabel('When did you get home?').fill('2026-10-14');
+  await press(page, 'Isha');
+  await press(page, 'Yes, I’m home');
+  const stored = () => musafirStorage(page).then((x) => JSON.parse(x) as Record<string, string>);
+  expect(JSON.parse((await stored()).bustandeen_musafir_history!)[0]).toMatchObject({
+    to: '2026-10-14',
+    endAfter: 'isha',
+  });
+  await press(page, /Continue the journey/);
+  expect(JSON.parse((await stored()).bustandeen_musafir!).active).toBe(true);
+  await press(page, 'I’m home');
+  await press(page, /Turned on by mistake/);
+  expect(JSON.parse((await stored()).bustandeen_musafir!)).toEqual({ active: false });
+  expect(JSON.parse((await stored()).bustandeen_musafir_history!)).toHaveLength(1);
+});
+
+test('musafir: a past journey is added, refused on days already taken, then changed', async ({
+  page,
+}) => {
+  await enterDemo(page, { as: 'brother', at: AT.day, storage: JOURNEY });
+  await go(page, '/musafir');
+  await press(page, 'Add a past journey');
+  await expectBaseline(page, 'musafir.past-add');
+  const form = page.getByRole('form', { name: 'Add a past journey' });
+  await form.getByLabel('Destination (optional)').fill('Bogura');
+  await form.getByLabel('When did you set out?').fill('2026-09-04');
+  await form.getByLabel('When did you get home?').fill('2026-09-08');
+  await form.getByRole('button', { name: 'Save' }).click();
+  await expect(form.getByRole('alert')).toHaveText(/another journey on some of these days/);
+  await form.getByLabel('When did you set out?').fill('2026-09-20');
+  await form.getByLabel('When did you get home?').fill('2026-09-22');
+  await form.getByRole('button', { name: 'Save' }).click();
+  await expect(form).toBeHidden();
+  const history = async () =>
+    JSON.parse(
+      (JSON.parse(await musafirStorage(page)) as Record<string, string>).bustandeen_musafir_history!
+    ) as Record<string, unknown>[];
+  expect(await history()).toMatchObject([
+    { from: '2026-09-20', to: '2026-09-22', endAfter: 'isha', days: 3, destination: 'Bogura' },
+    { from: '2026-09-02', destination: 'Sylhet' },
+  ]);
+  await press(page, 'Change this journey', 0);
+  const edit = page.getByRole('form', { name: 'Change this journey' });
+  await edit
+    .getByRole('group', { name: 'Last prayer you prayed on the journey that day' })
+    .getByRole('button', { name: 'Asr' })
+    .click();
+  await edit.getByRole('button', { name: 'Save' }).click();
+  await expect(edit).toBeHidden();
+  expect((await history())[0]).toMatchObject({ to: '2026-09-22', endAfter: 'asr' });
+  expect(await history()).toHaveLength(2);
+});
+
+test('salat: adding a past journey leaves marked prayers as they were', async ({ page }) => {
+  await enterDemo(page, { as: 'brother', at: AT.day });
+  const day = '/salat?date=2026-10-11';
+  const badges = page.getByText('2 · qaṣr');
+  const marked = page.getByRole('button', { name: /^(Done|Kaza)$/, pressed: true });
+  await go(page, day);
+  await expect(marked.first()).toBeVisible();
+  const before = await marked.count();
+  await expect(badges).toHaveCount(0);
+  await go(page, '/musafir');
+  await press(page, 'Add a past journey');
+  const form = page.getByRole('form', { name: 'Add a past journey' });
+  await form.getByLabel('When did you set out?').fill('2026-10-10');
+  await form.getByLabel('When did you get home?').fill('2026-10-12');
+  await form.getByRole('button', { name: 'Save' }).click();
+  await expect(form).toBeHidden();
+  await go(page, day);
+  await expect(marked.first()).toBeVisible();
+  expect(await marked.count()).toBe(before);
+  // Dhuhr is marked Done and stays as logged; only the unmarked Asr and Isha read as shortened.
+  await expect(badges).toHaveCount(2);
+});
+
 test('musafir: removing a past journey asks first', async ({ page }) => {
   await enterDemo(page, { as: 'brother', at: AT.day, storage: JOURNEY });
   await go(page, '/musafir');
@@ -1602,20 +1720,21 @@ test('friends: the all-time board', async ({ page }) => {
   await expectBaseline(page, 'friends.all-time');
 });
 
-test('settings: a delete confirmation, and a day-start explainer', async ({ page }) => {
-  await open(page, { as: 'brother' }, '/settings');
-  await press(page, 'More about Midnight');
+test('settings: a day-start explainer', async ({ page }) => {
+  await open(page, { as: 'brother' }, '/settings/dates');
+  await press(page, 'What does this mean? Midnight');
   await expectBaseline(page, 'settings.day-start-info');
 });
 
 test('settings: the delete-all-zikr confirmation', async ({ page }) => {
-  await open(page, { as: 'brother' }, '/settings');
+  await open(page, { as: 'brother' }, '/settings/erase');
+  await press(page, 'Zikr');
   await press(page, 'Delete: All zikr data');
   await expectBaseline(page, 'settings.delete-confirm');
 });
 
-// Settings: every control the split will move. English only; the Bangla dump of
-// the page as it opens is in characterize.spec.ts.
+// Settings: the main list and its small pages. English only; the Bangla dumps of
+// the pages as they open are in characterize.spec.ts.
 const radio = (page: Page, name: string | RegExp) =>
   page.getByRole('radio', { name, exact: typeof name === 'string' });
 
@@ -1633,29 +1752,31 @@ async function toggle(page: Page, name: RegExp) {
 }
 
 test('settings: theme, motion and Home layout choices', async ({ page }) => {
-  await open(page, { as: 'brother' }, '/settings');
+  await open(page, { as: 'brother' }, '/settings/look');
   await pick(page, /^Light/);
   await pick(page, 'Auto');
+  await expectBaseline(page, 'settings.look-choices');
+  await go(page, '/settings/home');
   await pick(page, /^Minimal/);
   await expectBaseline(page, 'settings.display-choices');
 });
 
 test('settings: the accessibility toggles', async ({ page }) => {
-  await open(page, { as: 'brother' }, '/settings');
+  await open(page, { as: 'brother' }, '/settings/look');
   await toggle(page, /High contrast/);
   await toggle(page, /^Vibration/);
   await expectBaseline(page, 'settings.accessibility');
 });
 
 test('settings: the day starts at midnight', async ({ page }) => {
-  await open(page, { as: 'brother' }, '/settings');
+  await open(page, { as: 'brother' }, '/settings/dates');
   await press(page, /^Midnight/);
   await expectBaseline(page, 'settings.day-start-midnight');
 });
 
 test('settings: switching to Bangla', async ({ page }) => {
   await open(page, { as: 'brother' }, '/settings');
-  await press(page, 'বাংলা (Bengali)');
+  await press(page, 'বাংলা');
   await expectBaseline(page, 'settings.language-bn');
 });
 
@@ -1666,13 +1787,14 @@ test('settings: Musafir mode on from Settings', async ({ page }) => {
 });
 
 test('settings: the saved location is cleared', async ({ page }) => {
-  await open(page, { as: 'brother' }, '/settings');
+  await open(page, { as: 'brother' }, '/settings/location');
   await press(page, 'Clear');
   await expectBaseline(page, 'settings.location-cleared');
 });
 
 test('settings: a danger row runs after its confirmation', async ({ page }) => {
-  await open(page, { as: 'brother' }, '/settings');
+  await open(page, { as: 'brother' }, '/settings/erase');
+  await press(page, 'Zikr');
   await press(page, 'Delete: All zikr data');
   await press(page, 'Yes, do it');
   // The row spins until every query has loaded again; how long depends on the machine.
@@ -1681,15 +1803,16 @@ test('settings: a danger row runs after its confirmation', async ({ page }) => {
 });
 
 test('settings: delete account asks, then asks who you are', async ({ page }) => {
-  await open(page, { as: 'brother' }, '/settings');
+  await open(page, { as: 'brother' }, '/settings/erase');
   await press(page, 'Delete account');
   await expectBaseline(page, 'settings.delete-account-confirm');
   await press(page, 'Close my account');
   await expectBaseline(page, 'settings.delete-account-reauth');
 });
 
-test('settings (sister): the cycle row of "Erase my data"', async ({ page }) => {
-  await open(page, { as: 'sister' }, '/settings');
+test('settings (sister): the cycle row of "Delete by part"', async ({ page }) => {
+  await open(page, { as: 'sister' }, '/settings/erase');
+  await press(page, 'Rayhanah Cycle');
   await press(page, 'Delete: All cycle data');
   await expectBaseline(page, 'settings.sister-danger-confirm');
 });
