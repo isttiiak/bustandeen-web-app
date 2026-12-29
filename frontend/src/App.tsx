@@ -15,6 +15,7 @@ import { API_BASE } from './lib/api.js';
 import { useAuthStore, type ClosedAccount } from './store/useAuthStore.js';
 import { useZikrStore, flushZikrLocalPersistence } from './store/useZikrStore.js';
 import { PROFILE_KEY } from './hooks/useUserProfile.js';
+import { getPendingGender, setPendingGender } from './utils/pendingGender.js';
 import { replaySalatOutbox } from './hooks/useSalatLog.js';
 import { clearSalatOutbox } from './utils/salatOutbox.js';
 import { clearSyncOutbox, onSyncRejected, replaySyncOutbox } from './utils/syncOutbox.js';
@@ -348,8 +349,8 @@ export default function App() {
         /* corrupt cache — Firebase values are fine */
       }
       // Answered at sign-up but not on the server yet: never ask it again.
-      const pendingGender = sessionStorage.getItem('bustandeen_pending_gender');
-      if (pendingGender === 'male' || pendingGender === 'female') optimistic.gender = pendingGender;
+      const pendingGender = getPendingGender();
+      if (pendingGender) optimistic.gender = pendingGender;
       localStorage.setItem(SESSION_MARKER, '1');
       setUser(optimistic);
       setAuthLoading(false);
@@ -370,7 +371,7 @@ export default function App() {
           // The server keeps no account for an unconfirmed email/password
           // sign-in (403 email_not_verified); VerifyEmailGate covers the UI.
           if (!u.emailVerified) return;
-          if (pendingGender) sessionStorage.removeItem('bustandeen_pending_gender');
+          setPendingGender(undefined);
           const verifyRes = await fetch(`${API_BASE}/api/auth/verify`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` },

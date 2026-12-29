@@ -132,16 +132,13 @@ export function useSetGender() {
 }
 
 /** Saves the gender and shows it at once (the Rayhanah entry, greetings). Throws
- * when it could not be saved. */
+ * when it could not be saved. Not written to this browser: the server has it. */
 export function useSaveGender() {
   const { mutateAsync } = useSetGender();
   return async (gender: 'male' | 'female') => {
     await mutateAsync(gender);
     const { user, setUser } = useAuthStore.getState();
-    if (!user) return;
-    const updated = { ...user, gender };
-    localStorage.setItem('bustandeen_user', JSON.stringify(updated));
-    setUser(updated);
+    if (user) setUser({ ...user, gender });
   };
 }
 

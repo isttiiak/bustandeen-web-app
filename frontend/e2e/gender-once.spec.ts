@@ -169,6 +169,8 @@ test('an answer tapped before "Skip setup" is kept', async ({ page }) => {
   await page.getByRole('button', { name: 'Skip setup' }).click();
   await expect.poll(() => server.patches).toContainEqual({ gender: 'male' });
   await expect(page.locator('a[href="/zikr"]').first()).toBeVisible();
+  await page.reload();
+  await expect(page.locator('a[href="/zikr"]').first()).toBeVisible();
   await expect(bar(page)).toHaveCount(0);
 });
 
