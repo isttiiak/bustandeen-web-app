@@ -10,7 +10,7 @@ import {
   getExcusedPrayersByDay,
   getPartialExcusedMap,
 } from './cycle.service.js';
-import { heldDates, leftOpenMap } from './prayerDateSwitch.service.js';
+import { heldDates, leftOpenMap, leftOpenPrayers } from './prayerDateSwitch.service.js';
 import {
   type AutoContext,
   releaseExcusedMarks,
@@ -165,11 +165,12 @@ async function isInCount(userId: string, prayer: PrayerId, date: string): Promis
 }
 
 /**
- * Whether a prayer is owed once its mark is taken back: the count held it, and what took it out
- * was the mark itself. Then it goes back to what it was before, "not logged, counted as owed"
- * (still true when the same un-mark is sent twice). Not for a day that is still open or was
- * never counted (the sweep has not passed it), a day outside the count, an excused prayer, one
- * that was never owed, or one paid back by hand, whose mark had lowered nothing.
+ * Whether a prayer is owed once its mark is taken back: the count holds it (the mark was the
+ * person's own Miss), or held it until the mark itself took it out. Then it goes back to what
+ * it was before, "not logged, counted as owed" (still true when the same un-mark is sent
+ * twice). Not for a day that is still open or was never counted (the sweep has not passed it,
+ * or left the prayer alone), a day outside the count, an excused prayer, one that was never
+ * owed, or one paid back by hand, whose mark had lowered nothing.
  */
 export async function isOwedUnmarked(
   userId: string,
@@ -186,8 +187,12 @@ export async function isOwedUnmarked(
     missedDate: { $eq: String(date) },
     clearedByReset: { $ne: true },
   }).lean();
-  if (!unit) return false;
+  if (!unit || unit.uncounted) return false;
   if (unit.status === 'paid' && !(unit.paidByMark ?? (await wasPaidByMark(unit)))) return false;
+  // Marked Miss while the day was open, and the sweep then passed over it.
+  const first = await getFirstDay(userId);
+  if (first?.date === date && first.notCounted.includes(prayer)) return false;
+  if ((await heldDates(userId)).has(date)) return false;
   return !(await getExcusedPrayersByDay(userId, date, date)).get(date)?.has(prayer);
 }
 
@@ -267,14 +272,42 @@ export async function adjustDebt(
   return toSummary(doc);
 }
 
+/**
+ * The person's own Miss: one more owed. Its unit remembers when the daily count had left the
+ * prayer alone, so that taking the Miss back takes off what it added and leaves the prayer open.
+ * An open prayer (`wasOpen`) on a day the sweep has passed is one it left alone, whatever the
+ * reason was: the sweep marks every prayer it counts.
+ */
+export async function addOwnMiss(
+  userId: string,
+  prayer: PrayerId,
+  date: string,
+  wasOpen: boolean
+): Promise<void> {
+  const own = { userId, prayer: { $eq: prayer }, missedDate: { $eq: String(date) } };
+  const before = await KazaUnit.findOne(own).select('uncounted').lean();
+  await adjustDebt(userId, prayer, 1, date, undefined, true);
+  let uncounted = before?.uncounted === true;
+  if (!before) {
+    const debt = await SalatDebt.findOne({ userId })
+      .select('lastAccrualDate counting')
+      .lean<ISalatDebt>();
+    const passed = date <= (debt?.lastAccrualDate ?? '');
+    uncounted =
+      (passed ? wasOpen : debt?.counting === false) ||
+      (await leftOpenPrayers(userId)).get(date)?.has(prayer) === true;
+  }
+  if (uncounted) await KazaUnit.updateOne(own, { $set: { uncounted: true } });
+}
+
 const OWED_AGAIN = {
   $set: { status: 'owed' as const },
   $unset: { paidAt: '' as const, paidByMark: '' as const },
 };
-/** Owed, and in the running count from now on. */
+/** Owed, and in the running count from now on (addOwnMiss puts `uncounted` back). */
 const COUNTED = {
   $set: OWED_AGAIN.$set,
-  $unset: { ...OWED_AGAIN.$unset, clearedByReset: '' as const },
+  $unset: { ...OWED_AGAIN.$unset, clearedByReset: '' as const, uncounted: '' as const },
 };
 
 export interface OwedKazaUnit {
