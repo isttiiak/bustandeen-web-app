@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
@@ -280,7 +280,7 @@ export default function Navbar() {
                   className="text-xs font-bold truncate block"
                   style={{
                     backgroundImage:
-                      'linear-gradient(90deg,var(--brand-emerald,#9cb87a) 0%,var(--brand-gold,#e4ba66) 50%,var(--brand-warm,#de9664) 100%)',
+                      'linear-gradient(270deg,var(--brand-emerald,#9cb87a) 0%,var(--brand-gold,#e4ba66) 50%,var(--brand-warm,#de9664) 100%)',
                     backgroundSize: '200% 100%',
                     backgroundClip: 'text',
                     WebkitBackgroundClip: 'text',

@@ -17,7 +17,7 @@ export function TextType({ text, speed = 55 }: { text: string; speed?: number })
     <span
       style={{
         backgroundImage:
-          'linear-gradient(90deg,var(--brand-emerald,#9cb87a) 0%,var(--brand-gold,#e4ba66) 50%,var(--brand-warm,#de9664) 100%)',
+          'linear-gradient(270deg,var(--brand-emerald,#9cb87a) 0%,var(--brand-gold,#e4ba66) 50%,var(--brand-warm,#de9664) 100%)',
         backgroundSize: '200% 100%',
         backgroundClip: 'text',
         WebkitBackgroundClip: 'text',
