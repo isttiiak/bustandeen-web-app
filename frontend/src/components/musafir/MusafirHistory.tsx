@@ -1,13 +1,24 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MapIcon, MapPinIcon, XMarkIcon } from '@heroicons/react/24/outline';
-import { CARD, SECTION_TITLE } from '../bustanStyles.js';
+import {
+  MapIcon,
+  MapPinIcon,
+  PencilSquareIcon,
+  PlusIcon,
+  XMarkIcon,
+} from '@heroicons/react/24/outline';
+import { BTN_SECONDARY, CARD, SECTION_TITLE } from '../bustanStyles.js';
 import { translateSalatName } from '@bustandeen/core';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
+import PastJourneyForm from './PastJourneyForm.js';
 import { type MusafirPage } from './useMusafirPage.js';
 
 export default function MusafirHistory({ page }: { page: MusafirPage }) {
   const { t } = useTranslation();
   const { history, musafir, day, fmtDate, setDeleteIdx } = page;
+  // Which form is open: a new journey, or the one at this place in the list.
+  const [open, setOpen] = useState<'new' | number | null>(null);
+  const close = () => setOpen(null);
 
   return (
     <section className={`${CARD} p-4 sm:p-5`}>
@@ -91,7 +102,19 @@ export default function MusafirHistory({ page }: { page: MusafirPage }) {
                   ))}
                 </div>
                 <button
-                  onClick={() => setDeleteIdx(idx)}
+                  onClick={() => setOpen(open === idx ? null : idx)}
+                  aria-expanded={open === idx}
+                  aria-label={t('musafir.pastEditTitle', 'Change this journey')}
+                  title={t('musafir.pastEditTitle', 'Change this journey')}
+                  className="shrink-0 w-11 h-11 -mt-2 -mr-2 rounded-lg grid place-items-center text-white/60 hover:text-white hover:bg-white/5"
+                >
+                  <PencilSquareIcon className="w-4 h-4" aria-hidden />
+                </button>
+                <button
+                  onClick={() => {
+                    close();
+                    setDeleteIdx(idx);
+                  }}
                   aria-label={t('musafir.historyDelete', 'Remove this journey')}
                   title={t('musafir.historyDelete', 'Remove this journey')}
                   className="shrink-0 w-11 h-11 -mt-2 -mr-2 rounded-lg grid place-items-center text-white/60 hover:text-red-400 hover:bg-red-400/10"
@@ -99,9 +122,18 @@ export default function MusafirHistory({ page }: { page: MusafirPage }) {
                   <XMarkIcon className="w-4 h-4" aria-hidden />
                 </button>
               </div>
+              {open === idx && <PastJourneyForm page={page} original={j} onClose={close} />}
             </li>
           ))}
         </ol>
+      )}
+      {open === 'new' ? (
+        <PastJourneyForm page={page} original={null} onClose={close} />
+      ) : (
+        <button onClick={() => setOpen('new')} className={`${BTN_SECONDARY} mt-4`}>
+          <PlusIcon className="w-4 h-4" aria-hidden />
+          {t('musafir.pastAddTitle', 'Add a past journey')}
+        </button>
       )}
     </section>
   );

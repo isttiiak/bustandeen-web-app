@@ -663,9 +663,16 @@
              "৫ সেপ"
              "·"
              "৪ দিন"
+           <button aria-expanded="false" aria-label="এই সফর বদলান" class="shrink-0 w-11 h-11 -mt-2 -mr-2 rounded-lg grid place-items-center text-white/60 hover:text-white hover:bg-white/5" title="এই সফর বদলান">
+            <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+             <path d="<256:398848a9>" stroke-linecap="round" stroke-linejoin="round">
            <button aria-label="এই সফর মুছুন" class="shrink-0 w-11 h-11 -mt-2 -mr-2 rounded-lg grid place-items-center text-white/60 hover:text-red-400 hover:bg-red-400/10" title="এই সফর মুছুন">
             <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
              <path d="<20:bdc9e2a5>" stroke-linecap="round" stroke-linejoin="round">
+        <button class="inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-white/80 hover:text-white bg-brand-deep border border-brand-border hover:border-brand-emerald/40 shadow-elev-1 transition-colors mt-4">
+         <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="<22:6e48e65f>" stroke-linecap="round" stroke-linejoin="round">
+         "আগের সফর যোগ করুন"
    <footer class="mt-auto border-t border-brand-border bg-brand-deep text-white text-xs print:hidden">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
      <div class="flex flex-col items-center sm:flex-row sm:justify-between gap-x-6">

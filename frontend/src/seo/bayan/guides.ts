@@ -448,6 +448,7 @@ const MAIN_GUIDES: Guide[] = [
             paragraphs: [
               'Tap “I’m home” and say which prayer was the last on the road. Forgot to? Choose the day you came back. If your prayer times still follow the place you visited, one tap sets them back.',
               'Prayers missed on the journey are kept apart as travel kaza, and past journeys stay in your history. Remove a journey and its days stop counting as travel days.',
+              'Forgot to turn it on? Under “Travel history” you can add a past journey or change one. Prayers you already marked stay as they are; missed or unmarked ones count as travel prayers.',
             ],
           },
         ],
@@ -476,6 +477,7 @@ const MAIN_GUIDES: Guide[] = [
             paragraphs: [
               '“বাড়ি ফিরেছি” চেপে বলুন পথে শেষ কোন নামায পড়েছেন। চাপতে ভুলে গেলে যেদিন ফিরেছেন সেই দিনটি বেছে নিন। নামাযের সময় তখনও সফরের জায়গা অনুযায়ী থাকলে এক চাপেই আগের জায়গায় ফেরানো যায়।',
               'সফরে ছুটে যাওয়া নামায আলাদাভাবে সফরের কাযা হিসেবে রাখা হয়, আর আগের সফরগুলো ইতিহাসে থাকে। কোনো সফর মুছে দিলে তার দিনগুলো আর সফরের দিন হিসেবে গোনা হয় না।',
+              'চালু করতে ভুলে গেছেন? “সফরের ইতিহাস” অংশে আগের সফর যোগ করতে বা বদলাতে পারবেন। চিহ্নিত করা নামায যেমন আছে তেমনই থাকবে; ছুটে যাওয়া বা চিহ্নিত না করা নামায সফরের নামায ধরা হবে।',
             ],
           },
         ],

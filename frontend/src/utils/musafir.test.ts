@@ -34,6 +34,7 @@ import {
   placeChangedOnJourney,
   restoreHomePlace,
   resumeMusafir,
+  savePastJourney,
   schoolMeta,
   setDuasSaid,
   setTravelKazaRule,
@@ -44,7 +45,9 @@ import {
   travelKazaRakat,
   travelRakat,
   updateMusafir,
+  wasLiveTravelPrayer,
   wasTravelPrayer,
+  type JourneyDraft,
   type MusafirState,
   type PastJourney,
 } from './musafir.js';
@@ -765,5 +768,125 @@ describe('the copy of the place a journey began from', () => {
     clearPlace();
     expect(store.getItem('bustandeen_location')).toBeNull();
     expect(store.getItem(HOME)).toBeNull();
+  });
+});
+
+describe('adding or changing a past journey', () => {
+  const TODAY = '2026-06-30';
+  const draft = (over: Partial<JourneyDraft> = {}): JourneyDraft => ({
+    start: { date: '2026-06-10', last: 'dhuhr' },
+    end: { date: '2026-06-12', last: 'asr' },
+    destination: ' Sylhet ',
+    school: 'majority',
+    stays: [],
+    ...over,
+  });
+  const travel = (date: string, p: PrayerId) =>
+    wasTravelPrayer(getMusafir(), getMusafirHistory(), date, p);
+
+  it('files it, and exactly its prayers are travel prayers', () => {
+    expect(savePastJourney(draft(), TODAY)).toBeNull();
+    expect(getMusafirHistory()[0]).toMatchObject({
+      from: '2026-06-10',
+      to: '2026-06-12',
+      destination: 'Sylhet',
+      days: 3,
+      startAfter: 'dhuhr',
+      endAfter: 'asr',
+    });
+    expect(travel('2026-06-10', 'dhuhr')).toBe(false);
+    expect(travel('2026-06-10', 'asr')).toBe(true);
+    expect(travel('2026-06-12', 'asr')).toBe(true);
+    expect(travel('2026-06-12', 'maghrib')).toBe(false);
+  });
+
+  it('days added by hand were never live, so automatic marks on them stay as they were', () => {
+    savePastJourney(draft(), TODAY);
+    expect(wasLiveTravelPrayer(getMusafirHistory(), '2026-06-11', 'dhuhr')).toBe(false);
+  });
+
+  it('a journey that was on keeps its own days live when it is made longer', () => {
+    startMusafir({ today: '2026-06-10', startAfter: 'dhuhr', school: 'majority' });
+    const trip = endMusafir('2026-06-12', { date: '2026-06-12', last: 'asr' })!;
+    expect(wasLiveTravelPrayer(getMusafirHistory(), '2026-06-11', 'dhuhr')).toBe(true);
+    expect(savePastJourney(draft({ end: { date: '2026-06-14', last: 'fajr' } }), TODAY, trip)).toBe(
+      null
+    );
+    expect(getMusafirHistory()).toHaveLength(1);
+    expect(travel('2026-06-13', 'dhuhr')).toBe(true);
+    expect(wasLiveTravelPrayer(getMusafirHistory(), '2026-06-11', 'dhuhr')).toBe(true);
+    expect(wasLiveTravelPrayer(getMusafirHistory(), '2026-06-13', 'dhuhr')).toBe(false);
+    // Changed again: still the days it was really on.
+    savePastJourney(draft(), TODAY, getMusafirHistory()[0]);
+    expect(wasLiveTravelPrayer(getMusafirHistory(), '2026-06-11', 'dhuhr')).toBe(true);
+  });
+
+  it('only the name changed: nothing else does', () => {
+    startMusafir({ today: '2026-06-10', startAfter: 'dhuhr', school: 'majority' });
+    const trip = endMusafir('2026-06-12', { date: '2026-06-12', last: 'asr' })!;
+    savePastJourney(draft({ destination: 'Bogura' }), TODAY, trip);
+    expect(getMusafirHistory()).toEqual([{ ...trip, destination: 'Bogura' }]);
+  });
+
+  it('home before Fajr: the last travel prayer was the evening before', () => {
+    savePastJourney(draft({ end: { date: '2026-06-12' } }), TODAY);
+    expect(travel('2026-06-11', 'isha')).toBe(true);
+    expect(travel('2026-06-12', 'fajr')).toBe(false);
+  });
+
+  it('a stay as a resident has full prayers', () => {
+    const stays = [
+      { from: '2026-06-11', after: 'fajr', to: '2026-06-17', toAfter: 'fajr' },
+    ] as const;
+    const end = { date: '2026-06-18', last: 'asr' } as const;
+    expect(savePastJourney(draft({ end, stays: [...stays] }), TODAY)).toBeNull();
+    expect(travel('2026-06-11', 'fajr')).toBe(true);
+    expect(travel('2026-06-14', 'dhuhr')).toBe(false);
+    expect(travel('2026-06-17', 'dhuhr')).toBe(true);
+  });
+
+  it('refuses what cannot be, and saves nothing', () => {
+    const bad = (over: Partial<JourneyDraft>) => savePastJourney(draft(over), TODAY);
+    expect(bad({ start: { date: '' } })).toBe('date');
+    expect(bad({ start: { date: '2026-02-31' } })).toBe('date');
+    expect(bad({ end: { date: '2026-07-01', last: 'fajr' } })).toBe('future');
+    expect(bad({ end: { date: '2026-06-09', last: 'isha' } })).toBe('order');
+    expect(bad({ end: { date: '2026-06-10', last: 'dhuhr' } })).toBe('order');
+    expect(bad({ stays: [{ from: '2026-06-11', to: '2026-06-13', toAfter: 'fajr' }] })).toBe(
+      'stay'
+    );
+    expect(bad({ stays: [{ from: '2026-06-11', to: '2026-06-11' }] })).toBe('stay');
+    expect(getMusafirHistory()).toEqual([]);
+  });
+
+  it('journeys may touch but not overlap, the one going on included', () => {
+    savePastJourney(draft(), TODAY);
+    const next = (last: PrayerId) =>
+      draft({ start: { date: '2026-06-12', last }, end: { date: '2026-06-20', last: 'isha' } });
+    expect(savePastJourney(next('dhuhr'), TODAY)).toBe('overlap');
+    expect(savePastJourney(next('asr'), TODAY)).toBeNull();
+    startMusafir({ today: '2026-06-25', startAfter: 'fajr', school: 'majority' });
+    const late = (date: string) =>
+      savePastJourney(
+        draft({ start: { date: '2026-06-22', last: 'isha' }, end: { date, last: 'fajr' } }),
+        TODAY
+      );
+    expect(late('2026-06-26')).toBe('overlap');
+    expect(late('2026-06-25')).toBeNull();
+    expect(getMusafirHistory().map((j) => j.from)).toEqual([
+      '2026-06-22',
+      '2026-06-12',
+      '2026-06-10',
+    ]);
+  });
+
+  it('a full history says so instead of dropping the oldest', () => {
+    const old = Array.from({ length: 60 }, (_, i) => {
+      const day = addDaysYmd('2020-01-01', i * 2);
+      return { from: day, to: day, days: 1 };
+    }).reverse();
+    store.setItem(MUSAFIR_HISTORY_KEY, JSON.stringify(old));
+    expect(savePastJourney(draft(), TODAY)).toBe('full');
+    expect(getMusafirHistory()).toHaveLength(60);
   });
 });

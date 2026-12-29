@@ -80,6 +80,9 @@ export interface PastJourney {
   /** Unset on journeys filed before v5.249.0. */
   school?: MusafirSchool;
   stays?: MusafirStay[];
+  /** Added or changed by hand: the range of prayers (see `pointOf`) that were travel prayers
+   * while the journey was on, [0, 0] when it never was. Unset = all of it. */
+  live?: [number, number];
 }
 
 export const MUSAFIR_KEY = 'bustandeen_musafir';
@@ -292,6 +295,93 @@ export function deleteMusafirJourney(index: number): void {
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }
 
+/** A past journey as the form holds it. An `end` without `last` = home before Fajr. */
+export interface JourneyDraft {
+  start: PrayerMoment;
+  end: PrayerMoment;
+  destination?: string;
+  school: MusafirSchool;
+  /** Closed stays as a resident. */
+  stays: MusafirStay[];
+}
+export type JourneyProblem = 'date' | 'future' | 'order' | 'overlap' | 'stay' | 'full';
+
+/** The prayers of a journey: after the first number, up to and including the second. */
+const rangeOf = (j: PastJourney): [number, number] => [
+  upTo(j.from, j.startAfter),
+  pointOf(j.to, j.endAfter ?? 'isha'),
+];
+
+const isRealDate = (v: unknown): v is string => isDate(v) && addDaysYmd(v, 0) === v;
+
+/**
+ * Files a journey after the fact, or changes one already filed (`original`). Returns what is
+ * wrong, or null once saved. Prayer logs are never touched: what is marked stays as it is, and
+ * only missed or unmarked prayers of these days read as travel prayers.
+ */
+export function savePastJourney(
+  draft: JourneyDraft,
+  today: string,
+  original: PastJourney | null = null
+): JourneyProblem | null {
+  const { start, stays } = draft;
+  const dates = [start.date, draft.end.date, ...stays.flatMap((x) => [x.from, x.to])];
+  if (!dates.every(isRealDate)) return 'date';
+  if (dates.some((d) => d! > today)) return 'future';
+  const end: PrayerMoment = draft.end.last
+    ? draft.end
+    : { date: addDaysYmd(draft.end.date, -1), last: 'isha' };
+  const trip: PastJourney = {
+    from: start.date,
+    to: end.date,
+    destination: draft.destination?.trim().slice(0, 60) || undefined,
+    days: Math.max(1, dayNumber(end.date) - dayNumber(start.date) + 1),
+    startAfter: start.last,
+    endAfter: end.last,
+    school: draft.school,
+    ...(stays.length > 0 ? { stays } : {}),
+  };
+  const [first, last] = rangeOf(trip);
+  if (last <= first) return 'order';
+
+  let edge = first;
+  for (const x of stays) {
+    const from = upTo(x.from, x.after);
+    const to = upTo(x.to!, x.toAfter);
+    if (from < edge || to <= from || to > last) return 'stay';
+    edge = to;
+  }
+
+  const same = (j: PastJourney) =>
+    !!original &&
+    j.from === original.from &&
+    j.to === original.to &&
+    j.startAfter === original.startAfter;
+  const others = getMusafirHistory().filter((j) => !same(j));
+  const now = getMusafir();
+  if (
+    (now && last > upTo(now.startedAt, now.startAfter)) ||
+    others.some((j) => {
+      const [a, b] = rangeOf(j);
+      return first < b && a < last;
+    })
+  )
+    return 'overlap';
+
+  if (!original) trip.live = [0, 0];
+  else {
+    const was = rangeOf(original);
+    if (original.live) trip.live = original.live;
+    else if (was[0] !== first || was[1] !== last) trip.live = was;
+  }
+  const next = [...others, trip].sort((a, b) => rangeOf(b)[0] - rangeOf(a)[0]);
+  // Never push an older journey out without a word: this one was asked for.
+  if (next.length > HISTORY_LIMIT || JSON.stringify(next).length > HISTORY_MAX_CHARS) return 'full';
+  writeHistory(next);
+  window.dispatchEvent(new Event(CHANGE_EVENT));
+  return null;
+}
+
 export function getMusafirHistory(): PastJourney[] {
   try {
     const raw = localStorage.getItem(MUSAFIR_HISTORY_KEY);
@@ -299,8 +389,11 @@ export function getMusafirHistory(): PastJourney[] {
     return Array.isArray(parsed)
       ? (parsed as PastJourney[])
           .filter((j) => isDate(j?.from) && isDate(j?.to))
-          .map(({ stays, ...j }) => ({
+          .map(({ stays, live, ...j }) => ({
             ...j,
+            ...(Array.isArray(live) && live.length === 2 && live.every(Number.isFinite)
+              ? { live }
+              : {}),
             startAfter: isPrayerId(j.startAfter) ? j.startAfter : undefined,
             endAfter: isPrayerId(j.endAfter) ? j.endAfter : undefined,
             ...staysOf(stays),
@@ -407,6 +500,18 @@ export function pastJourneyOf(
         !j.stays?.some((x) => inStay(x, point))
     ) ?? null
   );
+}
+
+/** Was the journey on when this prayer was due? Not for days added by hand later: what was
+ * marked on those, by the person or automatically, stays as it was. */
+export function wasLiveTravelPrayer(
+  history: PastJourney[],
+  date: string,
+  prayer: PrayerId
+): boolean {
+  const j = pastJourneyOf(history, date, prayer);
+  const point = pointOf(date, prayer);
+  return !!j && (!j.live || (point > j.live[0] && point <= j.live[1]));
 }
 
 // ─── making up a travel prayer (kaza) ───────────────────────────────────────
