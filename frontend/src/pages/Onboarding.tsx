@@ -11,6 +11,7 @@ import {
   MapPinIcon,
 } from '@heroicons/react/24/outline';
 import LocationPicker from '../components/LocationPicker.js';
+import OnboardingAboutStep from '../components/onboarding/OnboardingAboutStep.js';
 import OnboardingPrayerStep from '../components/onboarding/OnboardingPrayerStep.js';
 import {
   CrescentIcon,
@@ -25,9 +26,10 @@ import {
   OPTION_OFF,
   OPTION_ON,
 } from '../components/bustanStyles.js';
+import { useAuthStore } from '../store/useAuthStore.js';
 import { useGoal, useUpdateGoal } from '../hooks/useAnalytics.js';
 import { useQuranSummary, useUpdateQuranProfile } from '../hooks/useQuran.js';
-import { useUpdateProfile } from '../hooks/useUserProfile.js';
+import { useSaveGender, useUpdateProfile, useUserProfile } from '../hooks/useUserProfile.js';
 import {
   countryName,
   loadZoneLookup,
@@ -54,6 +56,7 @@ import {
   getFocusHabits,
   getHomeTimeline,
   initialGoal,
+  markGenderSkipped,
   markOnboardedLocally,
   moveHabit,
   setFocusHabits,
@@ -63,7 +66,7 @@ import { getHomeGoals, isSectionOn, saveSetupHomeChoice } from '../utils/homeSec
 import Switch from '../components/Switch.js';
 
 const LOCATION_KEY = 'bustandeen_location';
-const STEPS = 3;
+type StepId = 'about' | 'location' | 'prayer' | 'habits';
 
 function readLocation(): StoredLocation | null {
   try {
@@ -82,7 +85,8 @@ const HABIT_ICON: Record<Habit, ComponentType<SVGProps<SVGSVGElement>>> = {
 };
 
 /**
- * First-run setup (audit T3.3): where you pray, how your times are worked
+ * First-run setup (audit T3.3): brother or sister (only when the account has no
+ * answer yet; the sign-up form does not ask), where you pray, how your times are worked
  * out, and what you want to grow first. Every step can be skipped, and every
  * choice is the same setting as in Prayer time settings / Zikr / Quran, so it
  * can be changed there later. Reminders are not asked (D6: native apps first).
@@ -91,10 +95,23 @@ export default function Onboarding() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const lang = i18n.language === 'bn' ? 'bn' : 'en';
-  const [step, setStep] = useState(0);
+  const user = useAuthStore((s) => s.user);
+  const { data: dbProfile } = useUserProfile();
+  // Asked only without an answer; it stays in the row once answered here, so Back works.
+  const [genderPick, setGenderPick] = useState<'male' | 'female' | null>(null);
+  const askGender = genderPick !== null || !(user?.gender || dbProfile?.gender);
+  const steps: StepId[] = [
+    ...(askGender ? (['about'] as const) : []),
+    'location',
+    'prayer',
+    'habits',
+  ];
+  const [stepId, setStepId] = useState<StepId | null>(null);
+  const step = Math.max(0, stepId ? steps.indexOf(stepId) : 0);
+  const current = steps[step]!;
   const [saving, setSaving] = useState(false);
 
-  // Step 1: location (on this device only)
+  // Location (on this device only)
   const [location, setLocation] = useState<StoredLocation | null>(readLocation);
   const [changingLocation, setChangingLocation] = useState(false);
   const saveLocation = (loc: StoredLocation) => {
@@ -113,14 +130,14 @@ export default function Onboarding() {
     if (location) void loadZoneLookup().then(() => setZoneMapReady(true));
   }, [location]);
 
-  // Step 2: calculation method + ʿAṣr school, preselected to the saved
+  // Calculation method + ʿAṣr school, preselected to the saved
   // choice or this country's usual one (regionPrayerDefaults).
   const country = regionCountry();
   const region = regionPrayerDefaults();
   const usualLabel = country
     ? t('salatSettings.usualIn', 'Usual in {{country}}', { country: countryName(country, lang) })
     : null;
-  // Until the person picks one, both follow the place set in step 1, not the
+  // Until the person picks one, both follow the place just set, not the
   // phone's country: Next saves what is shown.
   const [methodPick, setMethod] = useState<CalculationMethodId | null>(null);
   const [madhabPick, setMadhab] = useState<AsrMadhab | null>(null);
@@ -132,7 +149,7 @@ export default function Onboarding() {
     return asrBySchool(location.latitude, location.longitude, new Date(), method);
   }, [location, method]);
 
-  // Step 3: the order of the four habits + starting goals + what Home shows
+  // The order of the four habits + starting goals + what Home shows
   const { data: zikrGoal } = useGoal();
   const { data: quranSummary } = useQuranSummary();
   const [habits, setHabits] = useState<Habit[]>(getFocusHabits);
@@ -156,16 +173,35 @@ export default function Onboarding() {
     initialGoal(quranSummary?.profile.dailyGoalAyat, QURAN_AYAT_OPTIONS, DEFAULT_QURAN_AYAT);
 
   const updateProfile = useUpdateProfile();
+  const saveGender = useSaveGender();
   const updateGoal = useUpdateGoal();
   const updateQuran = useUpdateQuranProfile();
 
   const finishOnboarding = () => {
-    markOnboardedLocally();
+    markOnboardedLocally(user?.uid);
+    // Left unanswered is an answer too: the slim bar does not ask again.
+    if (askGender && !genderPick) markGenderSkipped(user?.uid);
     // Fire and forget: the local flag already hides the flow on this device.
     updateProfile.mutate({ onboarded: true });
   };
 
+  /** Also on Skip setup: a tapped answer counts without Next. */
+  const saveAnswer = () => {
+    if (current === 'about' && genderPick && genderPick !== user?.gender) {
+      // Not waited for: the setup goes on, and Profile has the same choice.
+      saveGender(genderPick).catch(() =>
+        toast.error(
+          t(
+            'onboarding.aboutSaveFailed',
+            'This could not be saved. You can set it in your profile.'
+          )
+        )
+      );
+    }
+  };
+
   const skip = () => {
+    saveAnswer();
     finishOnboarding();
     navigate('/', { replace: true });
   };
@@ -205,16 +241,18 @@ export default function Onboarding() {
   };
 
   const next = () => {
-    if (step === 1) savePrayerChoice();
-    setStep((s) => Math.min(STEPS - 1, s + 1));
+    saveAnswer();
+    if (current === 'prayer') savePrayerChoice();
+    setStepId(steps[step + 1] ?? current);
     window.scrollTo({ top: 0 });
   };
 
-  const stepTitle = [
-    t('onboarding.locationTitle', 'Where do you pray?'),
-    t('onboarding.prayerTitle', 'Your prayer times'),
-    t('onboarding.orderTitle', 'Your habits, in your order'),
-  ][step];
+  const stepTitle = {
+    about: t('onboarding.aboutTitle', 'Are you a brother or a sister?'),
+    location: t('onboarding.locationTitle', 'Where do you pray?'),
+    prayer: t('onboarding.prayerTitle', 'Your prayer times'),
+    habits: t('onboarding.orderTitle', 'Your habits, in your order'),
+  }[current];
 
   return (
     <div className="min-h-screen bg-brand-void">
@@ -223,7 +261,7 @@ export default function Onboarding() {
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 mb-5">
           {step > 0 ? (
             <button
-              onClick={() => setStep((s) => s - 1)}
+              onClick={() => setStepId(steps[step - 1]!)}
               className="justify-self-start flex items-center gap-1 text-white/70 hover:text-white text-sm min-h-[44px] pr-2"
             >
               <ChevronLeftIcon className="w-4 h-4" aria-hidden="true" />
@@ -236,16 +274,16 @@ export default function Onboarding() {
             className="flex items-center gap-1.5"
             role="progressbar"
             aria-valuemin={1}
-            aria-valuemax={STEPS}
+            aria-valuemax={steps.length}
             aria-valuenow={step + 1}
             aria-label={t('onboarding.progress', 'Step {{n}} of {{total}}', {
               n: formatLocaleNumber(step + 1),
-              total: formatLocaleNumber(STEPS),
+              total: formatLocaleNumber(steps.length),
             })}
           >
-            {Array.from({ length: STEPS }, (_, i) => (
+            {steps.map((id, i) => (
               <span
-                key={i}
+                key={id}
                 className={`h-1.5 rounded-full transition-all ${
                   i === step
                     ? 'w-6 bg-brand-emerald'
@@ -275,31 +313,37 @@ export default function Onboarding() {
           <h1 className="font-display text-white text-2xl font-bold mt-2">{stepTitle}</h1>
           <p className="text-white/70 text-sm mt-2 leading-relaxed">
             {
-              [
-                t(
+              {
+                about: t(
+                  'onboarding.aboutIntro',
+                  'So the app can greet you and show what fits you. You can also leave it for later.'
+                ),
+                location: t(
                   'onboarding.locationIntro',
                   'Prayer times are worked out on this device from your location. It never leaves your phone.'
                 ),
-                t(
+                prayer: t(
                   'onboarding.prayerIntro',
                   'We picked what most mosques near you use. Match your local mosque if it differs.'
                 ),
-                t(
+                habits: t(
                   'onboarding.orderIntro',
                   'Home follows this order. Move a habit up or down; small and steady is the aim.'
                 ),
-              ][step]
+              }[current]
             }
           </p>
           <p className="text-white/50 text-xs mt-3">
             {t('onboarding.progress', 'Step {{n}} of {{total}}', {
               n: formatLocaleNumber(step + 1),
-              total: formatLocaleNumber(STEPS),
+              total: formatLocaleNumber(steps.length),
             })}
           </p>
         </header>
 
-        {step === 0 && (
+        {current === 'about' && <OnboardingAboutStep value={genderPick} onPick={setGenderPick} />}
+
+        {current === 'location' && (
           <section className={`${CARD} p-5`}>
             {location && !changingLocation ? (
               <div className="flex items-center justify-between gap-2 p-3 rounded-control border border-brand-border bg-brand-surface/50">
@@ -331,7 +375,7 @@ export default function Onboarding() {
           </section>
         )}
 
-        {step === 1 && (
+        {current === 'prayer' && (
           <OnboardingPrayerStep
             madhab={madhab}
             setMadhab={setMadhab}
@@ -344,7 +388,7 @@ export default function Onboarding() {
           />
         )}
 
-        {step === 2 && (
+        {current === 'habits' && (
           <section className="space-y-2.5" aria-label={stepTitle}>
             <ol className="space-y-2.5">
               {habits.map((h, idx) => {
@@ -474,11 +518,13 @@ export default function Onboarding() {
         )}
 
         <div className="mt-6">
-          {step < STEPS - 1 ? (
+          {step < steps.length - 1 ? (
             <button onClick={next} className={`${BTN_PRIMARY} w-full min-h-[48px]`}>
-              {step === 0 && !location
+              {current === 'location' && !location
                 ? t('onboarding.nextNoLocation', 'Continue without location')
-                : t('onboarding.next', 'Next')}
+                : current === 'about' && !genderPick
+                  ? t('onboarding.nextNoAnswer', 'Continue without answering')
+                  : t('onboarding.next', 'Next')}
             </button>
           ) : (
             <button

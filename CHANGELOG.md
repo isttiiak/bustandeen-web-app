@@ -2,7 +2,7 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
-## v5.253.2 - The same words as the phone app - 2026-12-30
+## v5.253.3 - The same words as the phone app - 2026-12-30
 
 ### Fixed
 
@@ -14,6 +14,25 @@ All notable changes to Ihsan are documented here. Format is loosely [Keep a Chan
 - **"Salat settings" is "Salat Tracker settings"** (নামাজ ট্র্যাকার সেটিংস), also in the sentences that point there.
 - The excused-day line reads "Your light still shines on these days".
 - `approvedWording.test.ts` keeps the old words from coming back.
+
+## v5.253.2 - "Brother or sister?" is asked once, after sign-up - 2026-12-30
+
+Owner's finding with a fresh account: the sign-up form required a gender, and the app then asked for it again.
+
+### Changed
+
+- **The sign-up form no longer asks for a gender**, and its Rayhanah hint is gone. The first-run setup asks instead, as its first step (`OnboardingAboutStep.tsx`), only when the account has no answer. It can be left open.
+- The slim "brother or sister?" bar is only for older accounts. Closed once, it stays closed for that account on that device.
+
+### Fixed
+
+- The bar was drawn before the server's reply arrived, so it asked people who had just answered. It now waits for the profile.
+- "Setup done" was remembered per browser: a second account in the same browser never got the first-run setup. It now belongs to the account.
+- A new account's first profile request could come before the account existed, and Home then never opened the setup. The profile is asked for again once the account is there.
+
+### API
+
+- `POST /api/auth/signup/start`: `gender` is optional; `signup/complete` returns it only when it was given. Released phone apps still send it, and it is kept as before.
 
 ## v5.253.1 - Start Musafir on its own page - 2026-12-29
 

@@ -13,8 +13,10 @@ export type Habit = (typeof HABITS)[number];
 
 /** Synced across devices (utils/prefsSync.ts + the server whitelist). */
 export const FOCUS_KEY = 'bustandeen_focus_habits';
-/** This device only: the server's onboardedAt is the real record. */
+/** This device only: the server's onboardedAt is the real record. Both hold the
+ *  account's uid, so a second account in the same browser is still asked. */
 const ONBOARDED_KEY = 'bustandeen_onboarded';
+const GENDER_SKIPPED_KEY = 'bustandeen_gender_skipped';
 
 /** Starting goals offered on the habits step. */
 export const ZIKR_GOAL_OPTIONS = [33, 100, 300] as const;
@@ -96,21 +98,28 @@ export function orderByFocus<T extends { id: string }>(items: T[], focus: Habit[
     .map(({ item }) => item);
 }
 
-export function isOnboardedLocally(): boolean {
+const readUid = (key: string, uid: string | undefined): boolean => {
   try {
-    return localStorage.getItem(ONBOARDED_KEY) === '1';
+    return !!uid && localStorage.getItem(key) === uid;
   } catch {
     return false;
   }
-}
-
-export function markOnboardedLocally(): void {
+};
+const writeUid = (key: string, uid: string | undefined): void => {
   try {
-    localStorage.setItem(ONBOARDED_KEY, '1');
+    if (uid) localStorage.setItem(key, uid);
   } catch {
     /* private mode */
   }
-}
+};
+
+/** Finished, skipped or dismissed by this account on this device. */
+export const isOnboardedLocally = (uid?: string) => readUid(ONBOARDED_KEY, uid);
+export const markOnboardedLocally = (uid?: string) => writeUid(ONBOARDED_KEY, uid);
+
+/** "Brother or sister?" was left unanswered by this account: not asked again here. */
+export const isGenderSkipped = (uid?: string) => readUid(GENDER_SKIPPED_KEY, uid);
+export const markGenderSkipped = (uid?: string) => writeUid(GENDER_SKIPPED_KEY, uid);
 
 export interface OnboardingProfile {
   onboardingRequired?: boolean;

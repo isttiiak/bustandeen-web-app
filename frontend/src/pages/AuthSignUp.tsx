@@ -14,7 +14,7 @@ import { useTranslation } from 'react-i18next';
 import LegalAgreeLine from '../components/LegalAgreeLine.js';
 import { CheckCircleIcon, EnvelopeIcon } from '@heroicons/react/24/outline';
 import { LeafIcon } from '../components/icons/IslamicIcons.js';
-import { BTN_PRIMARY, OPTION_OFF, OPTION_ON } from '../components/bustanStyles.js';
+import { BTN_PRIMARY } from '../components/bustanStyles.js';
 import {
   AuthCard,
   AuthHero,
@@ -92,7 +92,6 @@ export default function AuthSignUp() {
   const [verificationEmail, setVerificationEmail] = useState('');
   const [resendLoading, setResendLoading] = useState(false);
   const [resendSuccess, setResendSuccess] = useState(false);
-  const [gender, setGender] = useState<'male' | 'female' | ''>('');
 
   // If the user navigates back to /signup while already signed in but unverified, show the verification screen
   useEffect(() => {
@@ -118,10 +117,6 @@ export default function AuthSignUp() {
     const lastName = (form.elements.namedItem('lastName') as HTMLInputElement).value.trim();
     const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
 
-    if (!gender) {
-      setError(t('authSignUp.errGenderRequired', 'Please select your gender to continue.'));
-      return;
-    }
     if (!isValidEmail(email)) {
       setError(
         t('authSignUp.errEmailFormat', 'Please enter a valid email address (e.g. name@domain.com).')
@@ -130,7 +125,7 @@ export default function AuthSignUp() {
     }
 
     setLoading(true);
-    const input: SignupStartInput = { firstName, lastName, email, gender };
+    const input: SignupStartInput = { firstName, lastName, email };
     try {
       await signupStart.mutateAsync(input);
       setLinkInput(input);
@@ -338,36 +333,6 @@ export default function AuthSignUp() {
                 placeholder={t('authSignUp.lastNamePlaceholder', 'Last name')}
                 className={INPUT}
               />
-            </div>
-          </div>
-
-          <div className="space-y-2" role="radiogroup" aria-labelledby="signup-gender">
-            <p id="signup-gender" className={LABEL}>
-              {t('authSignUp.gender', 'Gender')} <span className="text-red-400">*</span>
-            </p>
-            <p className="text-white/70 text-xs leading-relaxed">
-              {t(
-                'authSignUp.genderHint',
-                'Required for personalized content and Rayhanah (cycle tracking for sisters).'
-              )}
-            </p>
-            <div className="flex gap-3">
-              {(['male', 'female'] as const).map((g) => (
-                <button
-                  key={g}
-                  type="button"
-                  role="radio"
-                  aria-checked={gender === g}
-                  onClick={() => setGender(g)}
-                  className={`flex-1 py-2.5 rounded-control text-sm font-semibold border transition-colors ${
-                    gender === g ? OPTION_ON : OPTION_OFF
-                  }`}
-                >
-                  {g === 'male'
-                    ? t('authSignUp.brother', 'Brother')
-                    : t('authSignUp.sister', 'Sister')}
-                </button>
-              ))}
             </div>
           </div>
 
