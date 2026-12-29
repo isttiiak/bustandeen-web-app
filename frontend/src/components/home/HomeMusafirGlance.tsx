@@ -1,19 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { m as motion } from 'framer-motion';
-import toast from 'react-hot-toast';
 import { BriefcaseIcon } from '@heroicons/react/24/outline';
 import MusafirBanner from '../MusafirBanner.js';
 import MusafirPlaceCard from '../musafir/MusafirPlaceCard.js';
-import { usePrayedCheck } from '../../hooks/usePrayedCheck.js';
 import {
-  defaultSchool,
   dismissBackHomeHint,
   dismissTravelHint,
   placeChangedOnJourney,
-  startMusafir,
-  suggestStartAfter,
   useBackHomeHint,
 } from '../../utils/musafir.js';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
@@ -28,7 +22,6 @@ export function HomeMusafirGlance({
   setHintDismissed,
 }: Pick<HomeState, 'musafir' | 'travelHint' | 'setHintDismissed'>) {
   const { t, i18n } = useTranslation();
-  const prayedOn = usePrayedCheck();
   const backHome = useBackHomeHint(salatToday(), musafir);
   const [backDismissed, setBackDismissed] = useState(false);
   return (
@@ -90,23 +83,12 @@ export function HomeMusafirGlance({
               </span>
             </Link>
             <div className="flex flex-col items-end gap-1 shrink-0">
-              <motion.button
-                whileTap={{ scale: 0.94 }}
-                onClick={() => {
-                  const today = salatToday();
-                  startMusafir({
-                    today,
-                    startAfter: suggestStartAfter(today, new Date(), prayedOn(today)),
-                    school: defaultSchool(),
-                  });
-                  toast.success(t('home.musafirStarted', 'Safe travels! Musafir mode is on.'), {
-                    icon: <BriefcaseIcon className="w-5 h-5 text-brand-info" />,
-                  });
-                }}
-                className="px-3 py-1.5 rounded-control text-xs font-bold bg-brand-info/20 border border-brand-info/60 text-brand-info hover:bg-brand-info/30"
+              <Link
+                to="/salat?journey=1"
+                className="inline-flex items-center min-h-[44px] px-3 rounded-control text-xs font-bold bg-brand-info/20 border border-brand-info/60 text-brand-info hover:bg-brand-info/30"
               >
-                {t('home.musafirTurnOn', 'Turn on')}
-              </motion.button>
+                {t('home.musafirStart', 'Start')}
+              </Link>
               <button
                 onClick={() => {
                   dismissTravelHint(salatToday());

@@ -78,16 +78,16 @@
          "Tracker"
         <a class="flex-1 inline-flex items-center justify-center text-center text-xs min-h-[44px] sm:min-h-[36px] whitespace-nowrap px-3 rounded-lg text-white/75 font-semibold hover:text-white hover:bg-brand-deep/60 transition-colors" data-discover="true" href="/salat/analytics">
          "Analytics"
-      <a aria-label="Musafir mode" class="shrink-0 p-2 rounded-control border transition-colors border-brand-border bg-brand-deep text-white/60 hover:text-brand-info hover:border-brand-info/40" data-discover="true" href="/musafir" title="Musafir mode">
+      <button aria-label="Start Musafir mode" class="shrink-0 p-2 rounded-control border transition-colors border-brand-border bg-brand-deep text-white/60 hover:text-brand-info hover:border-brand-info/40" title="Start Musafir mode" type="button">
        <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         <path d="<587:fc8297e1>" stroke-linecap="round" stroke-linejoin="round">
-      <button aria-label="Salat settings" class="shrink-0 p-2 rounded-control border border-brand-border bg-brand-deep text-white/60 hover:text-brand-emerald hover:border-brand-emerald/40 transition-colors" title="Salat settings">
+      <button aria-label="Salat Tracker settings" class="shrink-0 p-2 rounded-control border border-brand-border bg-brand-deep text-white/60 hover:text-brand-emerald hover:border-brand-emerald/40 transition-colors" title="Salat Tracker settings">
        <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         <path d="<999:41ef0701>" stroke-linecap="round" stroke-linejoin="round">
         <path d="<35:449f351c>" stroke-linecap="round" stroke-linejoin="round">
      <div class="p-4 sm:p-6 lg:p-8">
       <div class="max-w-xl mx-auto space-y-5">
-       <section aria-label="Today's Prayers" class="rounded-arch border border-brand-border bg-gradient-to-b from-hero to-brand-deep shadow-hero px-4 pt-8 pb-5 text-center">
+       <section aria-label="Today's Salat" class="rounded-arch border border-brand-border bg-gradient-to-b from-hero to-brand-deep shadow-hero px-4 pt-8 pb-5 text-center">
         <div class="flex items-center justify-between gap-2">
          <button aria-label="Previous day" class="p-2 rounded-control border border-brand-border bg-brand-deep/60 text-white/60 hover:text-white hover:border-brand-emerald/40 disabled:opacity-20 disabled:cursor-not-allowed transition-colors" title="Previous day" type="button">
           <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -404,7 +404,7 @@
             <path d="<27:5bfdcc38>">
           <div class="min-w-0">
            <p class="font-bold text-sm leading-none text-brand-info">
-            "Nafl Prayer"
+            "Nafl Salat"
            <p class="text-white/60 text-xs mt-0.5">
             "Tahajjud, Duha (Chasht)"
          <div class="flex items-center gap-2 shrink-0">
@@ -435,7 +435,7 @@
            <p class="font-bold text-sm leading-none text-brand-gold">
             "Kaza Debt"
            <p class="text-white/60 text-xs mt-0.5">
-            "4 prayers owed"
+            "4 salat owed"
             <span class="text-white/50">
              "·"
              "since Tue, Sep 15"
@@ -501,7 +501,7 @@
             <svg aria-hidden="true" class="w-4 h-4 text-white/60" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
              <path d="<175:6aa1ffbb>" stroke-linecap="round" stroke-linejoin="round">
            <span>
-            "Future prayers are locked until their time begins"
+            "Future salat are locked until their time begins"
           <p class="flex items-start gap-2">
            <span class="mt-px shrink-0">
             <svg aria-hidden="true" class="w-4 h-4 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -528,7 +528,7 @@
             <span class="text-white/90 font-medium">
              "Nafl"
              ":"
-            "mark voluntary prayers and pick type + rak'ahs"
+            "mark voluntary salat and pick type + rak'ahs"
           <div class="pt-2.5 mt-1 border-t border-brand-border/70 space-y-1.5">
            <p class="text-brand-emerald font-semibold">
             "Counts itself now"
@@ -549,7 +549,7 @@
              "Tapping"
              <span class="text-white/90 font-medium">
               "Tasbeeh"
-             "adds the full after-ṣalāh count to your dhikr automatically, so there is no more logging 33s by hand. Ayatul Kursi adds one. Un-tap to undo."
+             "adds the full after-salat count to your dhikr automatically, so there is no more logging 33s by hand. Ayatul Kursi adds one. Un-tap to undo."
            <p class="flex items-start gap-2">
             <span class="mt-px shrink-0">
              <svg aria-hidden="true" class="w-4 h-4 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -571,7 +571,7 @@
              "(Muslim 597a) or"
              <span class="text-white/90 font-medium">
               "33·33·34"
-             "(Muslim 596a) in salat settings. Both are authentic. Your ʿAṣr school lives there too."
+             "(Muslim 596a) in Salat Tracker settings. Both are authentic. Your ʿAṣr school lives there too."
            <p class="flex items-start gap-2">
             <span class="mt-px shrink-0">
              <svg aria-hidden="true" class="w-4 h-4 text-white/60" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -580,7 +580,7 @@
              "Prefer to count by hand? Turn off"
              <span class="text-white/90 font-medium">
               "Auto-count dhikr"
-             "in salat settings. Tags still mark as done, and Tasbih mode on the Zikr counter becomes your manual way to count them."
+             "in Salat Tracker settings. Tags still mark as done, and Tasbih mode on the Zikr counter becomes your manual way to count them."
            <p class="flex items-start gap-2">
             <span class="mt-px shrink-0">
              <svg aria-hidden="true" class="w-4 h-4 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -588,7 +588,7 @@
             <span>
              <span class="text-white/90 font-medium">
               "Read now"
-             "under each prayer opens Ayatul Kursi and the three Quls straight in the reader (Abū Dāwūd 1523 and an-Nasāʾī, al-Kubrā 9848, ṣaḥīḥ)."
+             "under each salat opens Ayatul Kursi and the three Quls straight in the reader (Abū Dāwūd 1523 and an-Nasāʾī, al-Kubrā 9848, ṣaḥīḥ)."
            <p class="flex items-start gap-2">
             <span class="mt-px shrink-0">
              <svg aria-hidden="true" class="w-4 h-4 text-brand-gold" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">

@@ -145,7 +145,7 @@ export default function OnboardingPrayerStep({
         <p className="text-white/70 text-xs mt-1 leading-relaxed">
           {t(
             'onboarding.kazaDesc',
-            'Should the app keep count of prayers you have not logged? You can change this any time on the Salat page.'
+            'Should the app keep count of salat you have not logged? You can change this any time on the Salat page.'
           )}
         </p>
         <div className="mt-3 space-y-2.5" role="radiogroup">
@@ -173,11 +173,11 @@ export default function OnboardingPrayerStep({
                   {on
                     ? t(
                         'salatTracker.kazaCountingOnHint',
-                        'A prayer not logged by the end of its day is counted as owed. You can change it in one tap.'
+                        'A salat not logged by the end of its day is counted as owed. You can change it in one tap.'
                       )
                     : t(
                         'salatTracker.kazaCountingOffHint',
-                        'Nothing is counted for you. A prayer you do not log stays open until you mark it.'
+                        'Nothing is counted for you. A salat you do not log stays open until you mark it.'
                       )}
                 </span>
               </button>

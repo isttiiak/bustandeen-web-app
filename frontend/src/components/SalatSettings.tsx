@@ -42,7 +42,7 @@ import Switch from './Switch.js';
 import HadeethEncLink from './HadeethEncLink.js';
 
 /**
- * Salat settings: a right-side DRAWER in Bustan Arch (T3.2), same shape as
+ * Salat Tracker settings: a right-side DRAWER in Bustan Arch (T3.2), same shape as
  * PrayerTimeSettings.
  *
  * Two genuinely personal choices live here:
@@ -107,7 +107,7 @@ export default function SalatSettings({ open, onClose }: { open: boolean; onClos
             className="fixed right-0 top-0 bottom-0 z-[70] w-full max-w-sm bg-brand-deep border-l border-brand-border shadow-elev-3 overflow-y-auto"
             role="dialog"
             aria-modal="true"
-            aria-label={t('salatSettings.title', 'Salat settings')}
+            aria-label={t('salatSettings.title', 'Salat Tracker settings')}
           >
             <div className="sticky top-0 z-10 flex items-center justify-between px-5 pt-5 pb-3 bg-brand-deep/95 backdrop-blur border-b border-brand-border">
               <h2 className="font-display text-white font-bold text-lg flex items-center gap-2">
@@ -115,11 +115,11 @@ export default function SalatSettings({ open, onClose }: { open: boolean; onClos
                   className="w-5 h-5 text-brand-emerald"
                   aria-hidden="true"
                 />
-                {t('salatSettings.title', 'Salat settings')}
+                {t('salatSettings.title', 'Salat Tracker settings')}
               </h2>
               <button
                 onClick={onClose}
-                aria-label={t('salatSettings.close', 'Close salat settings')}
+                aria-label={t('salatSettings.close', 'Close Salat Tracker settings')}
                 className="p-1.5 rounded-control text-white/70 hover:text-white hover:bg-brand-surface"
               >
                 <XMarkIcon className="w-5 h-5" />
@@ -139,7 +139,7 @@ export default function SalatSettings({ open, onClose }: { open: boolean; onClos
                   <span className="flex-1 min-w-0 text-white/70 text-xs leading-relaxed">
                     {t(
                       'salatSettings.autoCountDesc',
-                      'When on, tapping Tasbīḥ or Ayatul Kursi on a prayer adds the counts straight to your dhikr counter. Turn it off to just mark them as done, and count them yourself with Tasbih mode on the Zikr counter.'
+                      'When on, tapping Tasbīḥ or Ayatul Kursi on a salat adds the counts straight to your dhikr counter. Turn it off to just mark them as done, and count them yourself with Tasbih mode on the Zikr counter.'
                     )}
                   </span>
                   <Switch
@@ -154,12 +154,12 @@ export default function SalatSettings({ open, onClose }: { open: boolean; onClos
               <section>
                 <h3 className={SECTION_TITLE}>
                   <ListBulletIcon className="w-4 h-4 text-brand-emerald" aria-hidden="true" />
-                  {t('salatSettings.tasbihTitle', 'After-ṣalāh tasbīḥ')}
+                  {t('salatSettings.tasbihTitle', 'After-salat tasbīḥ')}
                 </h3>
                 <p className="text-white/70 text-xs mt-1 leading-relaxed">
                   {t(
                     'salatSettings.tasbihDesc',
-                    'Both ways of reaching a hundred are authentic. Pick the one you actually pray: tapping "Tasbīḥ" on a prayer adds exactly these counts to your dhikr.'
+                    'Both ways of reaching a hundred are authentic. Pick the one you actually pray: tapping "Tasbīḥ" on a salat adds exactly these counts to your dhikr.'
                   )}
                 </p>
 
@@ -241,7 +241,7 @@ export default function SalatSettings({ open, onClose }: { open: boolean; onClos
                 <p className="text-white/70 text-xs mt-1 leading-relaxed">
                   {t(
                     'salatSettings.ayatulKursiDesc',
-                    'Tapping "Ayatul Kursi" on a prayer adds one count to that dhikr.'
+                    'Tapping "Ayatul Kursi" on a salat adds one count to that dhikr.'
                   )}
                 </p>
                 <p className="text-white/80 text-[11px] mt-2 italic leading-relaxed">
@@ -265,7 +265,7 @@ export default function SalatSettings({ open, onClose }: { open: boolean; onClos
                 <p className="text-white/70 text-xs mt-1 leading-relaxed">
                   {t(
                     'salatSettings.sunnahGuideDesc',
-                    "Which rakʿahs to pray around each farḍ, shown on the tracker once that prayer's time starts."
+                    "Which rakʿahs to pray around each farḍ, shown on the tracker once that salat's time starts."
                   )}
                 </p>
 
@@ -342,7 +342,7 @@ export default function SalatSettings({ open, onClose }: { open: boolean; onClos
                   <p className="text-white/70 text-xs leading-relaxed mt-1 mb-3">
                     {t(
                       'salatSettings.kazaDebtResetDesc',
-                      "Fallen behind for a while? A running total can feel discouraging rather than useful, so reset it and count fresh from today. Your prayer history isn't affected, and you can always add debt back on the tracker if you need to."
+                      "Fallen behind for a while? A running total can feel discouraging rather than useful, so reset it and count fresh from today. Your salat history isn't affected, and you can always add debt back on the tracker if you need to."
                     )}
                   </p>
                   <KazaDebtReset />

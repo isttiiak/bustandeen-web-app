@@ -41,6 +41,10 @@ export interface CategoryMeta {
   refs: FastingRef[];
 }
 
+/** Days of fasting for a broken oath (Quran 5:89). The schools differ on whether they must be in a
+ * row, so its texts never say so; the 60 days for a Ramadan fast are in a row (Bukhārī 1936). */
+export const OATH_DAYS = 3;
+
 export const OBLIGATORY_META: CategoryMeta[] = [
   {
     id: 'qada',

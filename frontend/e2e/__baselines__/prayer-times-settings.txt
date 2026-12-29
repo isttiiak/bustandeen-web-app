@@ -193,7 +193,7 @@
             <p class="font-bold text-sm text-red-400">
              "Forbidden: Around Sunrise"
             <p class="text-white/65 text-xs truncate">
-             "Prayer is not allowed from sunrise until ~20 min after the sun has fully cleared the horizon."
+             "Salat is not allowed from sunrise until ~20 min after the sun has fully cleared the horizon."
           <div class="text-right shrink-0 flex items-center gap-2">
            <div>
             <p class="text-white/80 text-xs tabular-nums">
@@ -231,7 +231,7 @@
             <p class="font-bold text-sm text-red-400">
              "Forbidden: Istiwa' (Solar Zenith)"
             <p class="text-white/65 text-xs truncate">
-             "The sun is directly overhead (~10 min before Dhuhr). Prayer is forbidden until Dhuhr time begins."
+             "The sun is directly overhead (~10 min before Dhuhr). Salat is forbidden until Dhuhr time begins."
           <div class="text-right shrink-0 flex items-center gap-2">
            <div>
             <p class="text-white/80 text-xs tabular-nums">
@@ -291,7 +291,7 @@
             <p class="font-bold text-sm text-red-400">
              "Forbidden: At Sunset"
             <p class="text-white/65 text-xs truncate">
-             "Prayer is forbidden during the ~17 minutes the sun visibly sets (turns yellow and descends to the horizon). This is the "time of sunset" mentioned in the hadith. Nafl is allowed between Asr and this window (Abū Dāwūd 1274). Obligatory (qada) make-up prayers are permitted. Maghrib begins shortly after sunset."
+             "Salat is forbidden during the ~17 minutes the sun visibly sets (turns yellow and descends to the horizon). This is the "time of sunset" mentioned in the hadith. Nafl is allowed between Asr and this window (Abū Dāwūd 1274). Obligatory (qada) make-up salat are permitted. Maghrib begins shortly after sunset."
           <div class="text-right shrink-0 flex items-center gap-2">
            <div>
             <p class="text-white/80 text-xs tabular-nums">
@@ -415,7 +415,7 @@
       <span class="ml-2 text-[10px] font-black uppercase text-white/70">
        "off"
      <span class="block text-white/70 text-xs mt-0.5 leading-snug">
-      "Travelling? Shortened and joined prayers, the travel duʿās and every concession with its hadith."
+      "Travelling? Shortened and joined salat, the travel duʿās and every concession with its hadith."
     <svg aria-hidden="true" class="w-4 h-4 text-white/70 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
      <path d="<25:4a69be8b>" stroke-linecap="round" stroke-linejoin="round">
    <section>
@@ -501,5 +501,5 @@
    <p class="text-white/70 text-[11px] leading-relaxed border-t border-brand-border pt-4">
     "Looking for tasbīḥ counting or kaza debt? That's in"
     <a class="text-brand-emerald hover:brightness-110 underline underline-offset-2" data-discover="true" href="/salat">
-     "Salat settings"
+     "Salat Tracker settings"
     "."

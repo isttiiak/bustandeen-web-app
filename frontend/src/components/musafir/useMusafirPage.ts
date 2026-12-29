@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import toast from 'react-hot-toast';
+import { addDaysYmd } from '@bustandeen/core';
 import { prayersDue, salatToday } from '../../utils/salatDay.js';
 import { formatLocaleDate } from '../../utils/localeDate.js';
 import { celebrateSmall, celebrateGoal } from '../../utils/celebrate.js';
@@ -11,7 +12,6 @@ import { useLiveDay } from '../../hooks/useLiveDay.js';
 import { useDayKeyed } from '../../hooks/useDayKeyed.js';
 import {
   useMusafir,
-  startMusafir,
   updateMusafir,
   endMusafir,
   arriveMusafir,
@@ -19,29 +19,20 @@ import {
   discardMusafir,
   resumeMusafir,
   openStay,
-  musafirAppliesTo,
   suggestMoment,
   PRAYER_ORDER,
   defaultSchool,
   journeyDay,
   schoolMeta,
   staysAsResident,
-  jamAllowed,
   getMusafirHistory,
   getDuasSaid,
-  suggestStartAfter,
   setDuasSaid,
-  FARD_RAKAT,
-  travelRakat,
   MUSAFIR_DUAS,
-  type MusafirSchool,
   type MusafirState,
   type PastJourney,
   type PrayerMoment,
 } from '../../utils/musafir.js';
-import { readPlaceName } from '../settings/savedPlace.js';
-import { placeLabel } from '../../utils/placeLabel.js';
-import { PRAYERS, STAY_PRESETS } from './musafirShared.js';
 
 /** The question open over the page: which turning point, and when it was. */
 type OpenMoment = PrayerMoment & { kind: 'end' | 'arrive' | 'depart' };
@@ -58,46 +49,30 @@ export function useMusafirPage() {
   const momentNow = () => suggestMoment(today, new Date(), prayedOn(today));
   const musafir = useMusafir();
 
-  // setup / edit form
+  // edit form (a journey is started in MusafirStart)
   const [formOpen, setFormOpen] = useState(false);
   const [destination, setDestination] = useState('');
   const [plannedStay, setPlannedStay] = useState<number>(0);
-  // The typed number of days, when it is not one of the chips.
-  const [otherStay, setOtherStay] = useState('');
-  const [school, setSchool] = useState<MusafirSchool>(() => defaultSchool());
-  // When the journey began: a date plus the last prayer prayed at home that day
-  // (for a sudden trip logged later). Unset = left before Fajr.
+  // When the journey began: a date plus the last prayer prayed at home that day.
+  // Unset = left before Fajr.
   const [startDate, setStartDate] = useState(today);
   const [startAfter, setStartAfter] = useState<PrayerId | undefined>(undefined);
   const openForm = () => {
-    setStartDate(musafir?.startedAt ?? today);
-    setStartAfter(
-      musafir ? musafir.startAfter : suggestStartAfter(today, new Date(), prayedOn(today))
-    );
-    setDestination(musafir?.destination ?? '');
-    const stay = musafir?.plannedStay ?? 0;
-    setPlannedStay(stay);
-    setOtherStay(STAY_PRESETS.includes(stay) ? '' : String(stay));
-    setSchool(musafir?.school ?? defaultSchool());
+    if (!musafir) return;
+    setStartDate(musafir.startedAt);
+    setStartAfter(musafir.startAfter);
+    setDestination(musafir.destination ?? '');
+    setPlannedStay(musafir.plannedStay ?? 0);
     setFormOpen(true);
   };
   const submitForm = () => {
-    if (musafir) {
-      updateMusafir({
-        startedAt: startDate <= today ? startDate : today,
-        startAfter,
-        destination: destination.trim() || undefined,
-        plannedStay,
-        school,
-      });
-      toast.success(t('musafir.updated', 'Journey updated'));
-    } else {
-      startMusafir({ today, startedAt: startDate, startAfter, destination, plannedStay, school });
-      celebrateSmall();
-      toast.success(t('musafir.started', 'Safe travels! Musafir mode is on.'), {
-        duration: 3500,
-      });
-    }
+    updateMusafir({
+      startedAt: startDate <= today ? startDate : today,
+      startAfter,
+      destination: destination.trim() || undefined,
+      plannedStay,
+    });
+    toast.success(t('musafir.updated', 'Journey updated'));
     setFormOpen(false);
   };
 
@@ -116,11 +91,16 @@ export function useMusafirPage() {
     setMomentState(next);
   };
   // Without a place the time is not known: the whole day counts until the person says otherwise.
-  const askMoment = (kind: OpenMoment['kind']) =>
+  const [arriveStay, setArriveStay] = useState(0);
+  const askMoment = (kind: OpenMoment['kind']) => {
+    setArriveStay(musafir?.plannedStay ?? 0);
     setMoment({
       kind,
       ...(momentNow() ?? { date: today, last: kind === 'end' ? 'isha' : undefined }),
     });
+  };
+  /** Long enough to be a resident where the person stays, in the view they follow. */
+  const staysLong = !!musafir && arriveStay >= schoolMeta(musafir.school).residentAfterDays;
   const [deleteIdx, setDeleteIdx] = useState<number | null>(null);
   const [returned, setReturned] = useState<PastJourney | null>(null);
   const [beforeEnd, setBeforeEnd] = useState<MusafirState | null>(null);
@@ -129,11 +109,14 @@ export function useMusafirPage() {
     const { kind, ...at } = moment;
     setMoment(null);
     if (kind === 'arrive') {
-      arriveMusafir(at);
-      toast.success(t('musafir.arrived', 'Welcome. Full prayers from now on.'));
+      updateMusafir({ plannedStay: arriveStay });
+      if (staysLong) {
+        arriveMusafir(at);
+        toast.success(t('musafir.arrived', 'Welcome. Full salat from now on.'));
+      } else toast.success(t('musafir.updated', 'Journey updated'));
     } else if (kind === 'depart') {
       departMusafir(at);
-      toast.success(t('musafir.departed', 'Safe travels! Shortened prayers are back.'));
+      toast.success(t('musafir.departed', 'Safe travels! Shortened salat are back.'));
     } else {
       setBeforeEnd(musafir);
       const trip = endMusafir(today, at);
@@ -175,30 +158,15 @@ export function useMusafirPage() {
   // Small localStorage read; re-evaluated on every render so it follows start/end.
   const history = getMusafirHistory();
 
-  // Where the shown prayer times are for: a traveller's may still be home's.
-  const savedName = readPlaceName();
-  const placeName = savedName ? placeLabel(savedName, lang) : null;
-
   const active = !!musafir;
   const day = musafir ? journeyDay(musafir, today) : 0;
-  const meta = schoolMeta(musafir?.school ?? school);
+  const meta = schoolMeta(musafir?.school ?? defaultSchool());
   const resident = musafir ? staysAsResident(musafir) : false;
   const settled = openStay(musafir);
-  // Before a journey the cards show what one changes; on it, what is true today.
-  const isTravelToday = (p: PrayerId) => !musafir || musafirAppliesTo(musafir, today, p);
-  const canJoin = jamAllowed(musafir?.school ?? school);
-  const savedRakat = PRAYERS.filter((p) => isTravelToday(p.id)).reduce(
-    (n, p) => n + FARD_RAKAT[p.id] - travelRakat(p.id),
-    0
-  );
   const saidCount = said.length;
 
   // A forgotten trip can be back-dated up to 60 days.
-  const minStartDate = (() => {
-    const d = new Date(`${today}T12:00:00`);
-    d.setDate(d.getDate() - 60);
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  })();
+  const minStartDate = addDaysYmd(today, -60);
 
   const fmtDate = (d: string) =>
     formatLocaleDate(new Date(d + 'T12:00:00'), { day: 'numeric', month: 'short' });
@@ -212,10 +180,6 @@ export function useMusafirPage() {
     setDestination,
     plannedStay,
     setPlannedStay,
-    otherStay,
-    setOtherStay,
-    school,
-    setSchool,
     startDate,
     setStartDate,
     startAfter,
@@ -226,13 +190,14 @@ export function useMusafirPage() {
     setMoment,
     lastMomentKind,
     askMoment,
+    arriveStay,
+    setArriveStay,
+    staysLong,
     confirmMoment,
     discardJourney,
     isAhead,
     continueJourney,
     settled,
-    placeName,
-    isTravelToday,
     deleteIdx,
     setDeleteIdx,
     returned,
@@ -249,8 +214,6 @@ export function useMusafirPage() {
     day,
     meta,
     resident,
-    canJoin,
-    savedRakat,
     minStartDate,
     fmtDate,
     lang,

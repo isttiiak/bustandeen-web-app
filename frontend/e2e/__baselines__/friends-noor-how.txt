@@ -132,7 +132,7 @@
             "2"
             "/"
             "5"
-            "prayers"
+            "salat"
            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-bold bg-brand-surface/60 border-brand-border text-white/80">
             <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 " fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
              <circle cx="8.18" cy="14.26" fill="currentColor" r="1.5" stroke="none">
@@ -182,7 +182,7 @@
             "2"
             "/"
             "5"
-            "prayers"
+            "salat"
            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-bold bg-brand-surface/60 border-brand-border text-white/80">
             <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 " fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
              <circle cx="8.18" cy="14.26" fill="currentColor" r="1.5" stroke="none">
@@ -257,7 +257,7 @@
             "0"
             "/"
             "5"
-            "prayers"
+            "salat"
            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-bold bg-brand-surface/60 border-brand-border text-white/80">
             <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 " fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
              <circle cx="8.18" cy="14.26" fill="currentColor" r="1.5" stroke="none">
@@ -302,7 +302,7 @@
              <span>
               <b class="text-white tabular-nums">
                "50"
-              "Prayers: 10 for each of the five fard (kaza counts)"
+              "Salat: 10 for each of the five fard (kaza counts)"
             <li class="flex items-start gap-2.5">
              <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
               <circle cx="8.18" cy="14.26" fill="currentColor" r="1.5" stroke="none">
@@ -340,7 +340,7 @@
              <span>
               <b class="text-white tabular-nums">
                "10"
-              "Extras, 5 each (best two): a completed fast, nafl prayer, ṣalawāt or istighfār"
+              "Extras, 5 each (best two): a completed fast, nafl salat, ṣalawāt or istighfār"
             <li class="flex items-start gap-2.5">
              <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-pink" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
               <circle cx="12.00" cy="7.80" r="3">
@@ -350,14 +350,14 @@
               <circle cx="8.01" cy="10.70" r="3">
               <circle cx="12" cy="12" r="1.6">
              <span>
-              "Rayhanah days (for sisters): prayer and fasting are excused, not lost. Dhikr and Quran count for more, and Noor still reaches 100."
+              "Rayhanah days (for sisters): salat and fasting are excused, not lost. Dhikr and Quran count for more, and Noor still reaches 100."
            <p>
             <b class="text-white">
              "Today"
             "= today's light only, resets at Fajr."
             <b class="text-white">
              "This week"
-            "= your average daily Noor since Friday, counting today so far. A day with nothing counts 0. "Active X of Y days" means days with at least one prayer, dhikr, Quran or extra."
+            "= your average daily Noor since Friday, counting today so far. A day with nothing counts 0. "Active X of Y days" means days with at least one salat, dhikr, Quran or extra."
             <b class="text-white">
              "All-time"
             "= every day's light, gathered."

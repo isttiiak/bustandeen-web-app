@@ -2,7 +2,7 @@ import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { m as motion, AnimatePresence } from 'framer-motion';
 import { XMarkIcon } from '@heroicons/react/24/outline';
-import { VOLUNTARY_META } from '../../utils/fastingRules.js';
+import { OATH_DAYS, VOLUNTARY_META } from '../../utils/fastingRules.js';
 import { CATEGORY_ICON, VOLUNTARY_ICON } from './fastingIcons.js';
 
 function SheetIcon({ Icon, tone }: { Icon: (typeof VOLUNTARY_ICON)['general']; tone: string }) {
@@ -162,10 +162,15 @@ export default function FastingTypeSheet({
                         {t('fasting.kaffarahExpiationDay', 'Kaffārah: expiation day')}
                       </p>
                       <p className="text-white/70 text-xs">
-                        {t('fasting.consecutiveRun', 'Consecutive run: {{run}}/{{target}}', {
-                          run: summary?.kaffarah.currentRun ?? 0,
-                          target: summary?.profile.kaffarah.targetDays ?? 60,
-                        })}
+                        {summary?.profile.kaffarah.targetDays === OATH_DAYS
+                          ? t('fasting.kaffarahOathKept', '{{run}} of {{target}} days', {
+                              run: summary.kaffarah.currentRun,
+                              target: OATH_DAYS,
+                            })
+                          : t('fasting.consecutiveRun', 'Consecutive run: {{run}}/{{target}}', {
+                              run: summary?.kaffarah.currentRun ?? 0,
+                              target: summary?.profile.kaffarah.targetDays ?? 60,
+                            })}
                       </p>
                     </div>
                   </button>

@@ -110,12 +110,12 @@
            <span class="block text-sm font-bold">
             "My usual length, 7 days"
            <span class="block text-xs text-white/70 mt-0.5 leading-relaxed">
-            "Last day 5 Oct. Prayers count from 6 Oct: 9 past days to log or make up."
+            "Last day 5 Oct. Salat counts from 6 Oct: 9 past days to log or make up."
           <button aria-checked="false" class="block w-full rounded-control border p-3 text-left transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" data-testid="last-day-longest" role="radio" type="button">
            <span class="block text-sm font-bold">
             "The longest length, 15 days"
            <span class="block text-xs text-white/70 mt-0.5 leading-relaxed">
-            "Last day 13 Oct. Prayers count from 14 Oct: 1 past day to log or make up."
+            "Last day 13 Oct. Salat counts from 14 Oct: 1 past day to log or make up."
           <button aria-checked="false" class="block w-full rounded-control border p-3 text-left transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" data-testid="last-day-other" role="radio" type="button">
            <span class="block text-sm font-bold">
             "Another day"
@@ -653,7 +653,7 @@
            "Paused for now"
           <ul class="space-y-1 text-white/80 list-disc pl-4 marker:text-brand-pink">
            <li>
-            "Ṣalāt: fully excused,"
+            "Salat: fully excused,"
             <span class="font-bold text-brand-pink">
              "never made up"
             "("
@@ -743,7 +743,7 @@
            <ul class="space-y-1 list-disc pl-4 marker:text-brand-gold">
             <li>
              <span class="font-bold text-white">
-              "Ṣalāt resumes"
+              "Salat resumes"
              ":"
              "perform wuḍū for each prayer time"
             <li>

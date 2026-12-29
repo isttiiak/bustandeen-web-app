@@ -52,14 +52,15 @@ export function useHomeData() {
 
   // First-run setup (T3.3): new accounts go to the flow, older ones get a card.
   const { data: profile } = useUserProfile();
-  const [setupDismissed, setSetupDismissed] = useState(isOnboardedLocally);
-  const setupMode = onboardingMode(profile, setupDismissed);
+  const uid = useAuthStore((s) => s.user?.uid);
+  const [setupDismissed, setSetupDismissed] = useState(false);
+  const setupMode = onboardingMode(profile, setupDismissed || isOnboardedLocally(uid));
   const updateProfile = useUpdateProfile();
   useEffect(() => {
     if (setupMode === 'flow') navigate('/welcome', { replace: true });
   }, [setupMode, navigate]);
   const dismissSetup = () => {
-    markOnboardedLocally();
+    markOnboardedLocally(uid);
     setSetupDismissed(true);
     updateProfile.mutate({ onboarded: true });
   };

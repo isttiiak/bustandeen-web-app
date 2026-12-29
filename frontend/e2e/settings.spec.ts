@@ -125,7 +125,7 @@ test('old links open the right page and part', async ({ page }) => {
 
 for (const [tile, path, dialog] of [
   ['Prayer times', '/prayer-times', /Prayer time settings/],
-  ['Salat', '/salat', /Salat settings/],
+  ['Salat', '/salat', /Salat Tracker settings/],
   ['Quran', '/quran', /Quran settings/],
   ['Zikr', '/zikr', /Zikr settings/],
   ['Fasting', '/fasting', /Fasting settings/],
@@ -150,12 +150,13 @@ test("a guest's zikr settings leave out what needs an account", async ({ page })
   await expect(drawer.getByTestId('fresh-start')).toHaveCount(0);
 });
 
-test('Musafir mode is switched in place, with a way to the journey', async ({ page }) => {
+test('Musafir is opened from Settings, never switched there', async ({ page }) => {
   await demo(page, 'brother', '/settings');
-  await page.getByRole('switch', { name: /travelling/ }).click();
-  await expect(row(page, /Journey details/)).toContainText('Change start');
-  await page.getByRole('switch', { name: /Musafir mode is on/ }).click();
-  await expect(row(page, /Journey details/)).toHaveCount(0);
+  await expect(page.getByRole('switch', { name: /travel|musafir/i })).toHaveCount(0);
+  await row(page, /Musafir \(travel\)/).click();
+  await expect(page).toHaveURL(/\/musafir$/);
+  await expect(page.getByText('Musafir is off')).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem('bustandeen_musafir'))).toBeNull();
 });
 
 for (const lang of ['en', 'bn'] as const) {
@@ -274,7 +275,7 @@ for (const lang of ['en', 'bn'] as const) {
 }
 
 for (const [path, sheetName] of [
-  ['/salat', /Salat settings/i],
+  ['/salat', /Salat Tracker settings/i],
   ['/quran', /Quran settings/i],
 ] as const) {
   test(`a guest is offered no reset or delete in the settings of ${path}`, async ({ page }) => {

@@ -69,7 +69,7 @@ const FORBIDDEN: Record<
     label: t('prayerTimes.forbiddenSunrise', 'Forbidden: Around Sunrise'),
     note: t(
       'prayerTimes.forbiddenSunriseNote',
-      'Prayer is not allowed from sunrise until ~20 min after the sun has fully cleared the horizon.'
+      'Salat is not allowed from sunrise until ~20 min after the sun has fully cleared the horizon.'
     ),
     hadith: t(
       'prayerTimes.forbiddenSunriseHadith',
@@ -81,7 +81,7 @@ const FORBIDDEN: Record<
     label: t('prayerTimes.forbiddenZenith', "Forbidden: Istiwa' (Solar Zenith)"),
     note: t(
       'prayerTimes.forbiddenZenithNote',
-      'The sun is directly overhead (~10 min before Dhuhr). Prayer is forbidden until Dhuhr time begins.'
+      'The sun is directly overhead (~10 min before Dhuhr). Salat is forbidden until Dhuhr time begins.'
     ),
     hadith: t(
       'prayerTimes.forbiddenZenithHadith',
@@ -96,7 +96,7 @@ const FORBIDDEN: Record<
     label: t('prayerTimes.forbiddenSunset', 'Forbidden: At Sunset'),
     note: t(
       'prayerTimes.forbiddenSunsetNote',
-      'Prayer is forbidden during the ~17 minutes the sun visibly sets (turns yellow and descends to the horizon). This is the "time of sunset" mentioned in the hadith. Nafl is allowed between Asr and this window (Abū Dāwūd 1274). Obligatory (qada) make-up prayers are permitted. Maghrib begins shortly after sunset.'
+      'Salat is forbidden during the ~17 minutes the sun visibly sets (turns yellow and descends to the horizon). This is the "time of sunset" mentioned in the hadith. Nafl is allowed between Asr and this window (Abū Dāwūd 1274). Obligatory (qada) make-up salat are permitted. Maghrib begins shortly after sunset.'
     ),
     hadith: t(
       'prayerTimes.forbiddenSunsetHadith',
@@ -126,7 +126,7 @@ const NAFL: Record<DayTimelineNaflId, (t: T) => Omit<NaflTLEntry, 'kind' | 'star
     arabicName: 'صلاة الأوابين',
     note: t(
       'prayerTimes.awwabinNote',
-      "2–6 voluntary rak'ahs between Maghrib and Isha. Voluntary prayer here is good; the hadith about its special reward is very weak."
+      "2–6 voluntary rak'ahs between Maghrib and Isha. Voluntary salat here is good; the hadith about its special reward is very weak."
     ),
     hadith: t(
       'prayerTimes.awwabinHadith',
@@ -140,7 +140,7 @@ const NAFL: Record<DayTimelineNaflId, (t: T) => Omit<NaflTLEntry, 'kind' | 'star
     arabicName: 'صلاة التهجد',
     note: t(
       'prayerTimes.tahajjudNote',
-      "Night prayer in the last third of the night. The most virtuous voluntary prayer after the obligatory ones. 2–12 rak'ahs; finish with Witr."
+      "Night salat in the last third of the night. The most virtuous voluntary salat after the obligatory ones. 2–12 rak'ahs; finish with Witr."
     ),
     hadith: t(
       'prayerTimes.tahajjudHadith',

@@ -5,7 +5,6 @@ import { m as motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowPathIcon,
   Cog6ToothIcon,
-  ExclamationTriangleIcon,
   HandRaisedIcon,
   ScaleIcon,
   TrashIcon,
@@ -14,8 +13,9 @@ import {
 import { useDiscreet } from '../../hooks/useDiscreet.js';
 import type { useFastsToMakeUp } from '../../hooks/useFastsToMakeUp.js';
 import { useUpdateFastingProfile, useAddVow } from '../../hooks/useFasting.js';
-import { OBLIGATORY_META } from '../../utils/fastingRules.js';
+import { OATH_DAYS, OBLIGATORY_META } from '../../utils/fastingRules.js';
 import { RefLink, ManageProgress } from './fastingParts.js';
+import KaffarahGap from './KaffarahGap.js';
 import FreshStart from '../FreshStart.js';
 
 export interface FastingSettingsSheetProps {
@@ -58,6 +58,7 @@ export default function FastingSettingsSheet({
   vows,
 }: FastingSettingsSheetProps) {
   const { t } = useTranslation();
+  const oath = kaffarahActive && summary?.profile.kaffarah.targetDays === OATH_DAYS;
   const { owed: qadaOwed, left: qadaRemaining } = fasts;
   // Days of Ramadan her periods took: added by themselves, and not named in discreet mode.
   const qadaFromPeriods = useDiscreet() ? 0 : fasts.dates.length;
@@ -181,12 +182,17 @@ export default function FastingSettingsSheet({
                         <p className="text-white font-bold text-sm leading-tight">
                           {t('fasting.kaffarahExpiation', 'Kaffārah: expiation')}
                         </p>
-                        <p className="text-white/70 text-[11px]">
-                          {t(
-                            'fasting.kaffarahConsecutiveNote',
-                            'Consecutive days required (Bukhārī 1936)'
-                          )}
-                        </p>
+                        {/* Which kaffarah it is, is chosen after Start: until then nothing is said. */}
+                        {kaffarahActive && (
+                          <p className="text-white/70 text-[11px]">
+                            {oath
+                              ? t('fasting.kaffarahOathNote', 'For a broken oath')
+                              : t(
+                                  'fasting.kaffarahConsecutiveNote',
+                                  'Consecutive days required (Bukhārī 1936)'
+                                )}
+                          </p>
+                        )}
                       </div>
                       <button
                         onClick={() =>
@@ -229,41 +235,55 @@ export default function FastingSettingsSheet({
                             (summary?.kaffarah.currentRun ?? 0) >=
                             (summary?.profile.kaffarah.targetDays ?? 60)
                               ? t('fasting.kaffarahComplete', "Complete, māshā'Allāh!")
-                              : t('fasting.kaffarahDaysToGo', '{{count}} consecutive days to go', {
-                                  count: Math.max(
-                                    0,
-                                    (summary?.profile.kaffarah.targetDays ?? 60) -
-                                      (summary?.kaffarah.currentRun ?? 0)
-                                  ),
-                                })
+                              : oath
+                                ? t(
+                                    'fasting.kaffarahOathLeft',
+                                    '{{left}} to go. {{total}} kept in all.',
+                                    {
+                                      left: OATH_DAYS - (summary?.kaffarah.currentRun ?? 0),
+                                      total: summary?.kaffarah.completed ?? 0,
+                                    }
+                                  )
+                                : t(
+                                    'fasting.kaffarahDaysToGo',
+                                    '{{count}} consecutive days to go',
+                                    {
+                                      count: Math.max(
+                                        0,
+                                        (summary?.profile.kaffarah.targetDays ?? 60) -
+                                          (summary?.kaffarah.currentRun ?? 0)
+                                      ),
+                                    }
+                                  )
                           }
-                          extra={t(
-                            'fasting.kaffarahExtra',
-                            'current run: {{run}} · lifetime total: {{total}}',
-                            {
-                              run: summary?.kaffarah.currentRun ?? 0,
-                              total: summary?.kaffarah.completed ?? 0,
-                            }
-                          )}
+                          extra={
+                            oath
+                              ? undefined
+                              : t(
+                                  'fasting.kaffarahExtra',
+                                  'current run: {{run}} · lifetime total: {{total}}',
+                                  {
+                                    run: summary?.kaffarah.currentRun ?? 0,
+                                    total: summary?.kaffarah.completed ?? 0,
+                                  }
+                                )
+                          }
                         />
-                        {summary?.kaffarah.runStale && (summary?.kaffarah.completed ?? 0) > 0 && (
-                          <p className="flex items-start gap-2 text-red-400 text-xs rounded-control bg-red-400/10 border border-red-400/30 px-2.5 py-2">
-                            <ExclamationTriangleIcon
-                              className="w-4 h-4 shrink-0"
-                              aria-hidden="true"
-                            />
-                            {t(
-                              'fasting.chainBrokenWarning',
-                              'Chain broken: an unexcused gap restarts the consecutive count. Log a fast today to start a new run. Consult a scholar about valid excuses.'
-                            )}
-                          </p>
-                        )}
+                        <KaffarahGap summary={summary} inSettings />
                         <p className="text-white/70 text-[11px] leading-relaxed">
                           {t(
                             'fasting.kaffarahAlternative',
                             'For a broken oath, feeding/clothing ten poor people comes first; fasting 3 days only if unable (Quran 5:89).'
                           )}
                         </p>
+                        {oath && (
+                          <p className="text-white/70 text-[11px] leading-relaxed">
+                            {t(
+                              'fasting.kaffarahOathDiffer',
+                              'Scholars differ on whether these 3 days must be in a row. Follow the scholars you trust.'
+                            )}
+                          </p>
+                        )}
                       </>
                     ) : (
                       <p className="text-white/70 text-xs">
@@ -271,9 +291,11 @@ export default function FastingSettingsSheet({
                       </p>
                     )}
                     <div className="flex gap-2 flex-wrap">
-                      {OBLIGATORY_META[1]!.refs.map((r) => (
-                        <RefLink key={r.url} r={r} />
-                      ))}
+                      {OBLIGATORY_META[1]!.refs
+                        .filter((r) => !oath || r.grade === 'Quran')
+                        .map((r) => (
+                          <RefLink key={r.url} r={r} />
+                        ))}
                     </div>
                   </div>
 

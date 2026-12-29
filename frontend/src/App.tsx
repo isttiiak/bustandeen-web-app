@@ -14,6 +14,8 @@ import {
 import { API_BASE } from './lib/api.js';
 import { useAuthStore, type ClosedAccount } from './store/useAuthStore.js';
 import { useZikrStore, flushZikrLocalPersistence } from './store/useZikrStore.js';
+import { PROFILE_KEY } from './hooks/useUserProfile.js';
+import { getPendingGender, setPendingGender } from './utils/pendingGender.js';
 import { replaySalatOutbox } from './hooks/useSalatLog.js';
 import { clearSalatOutbox } from './utils/salatOutbox.js';
 import { clearSyncOutbox, onSyncRejected, replaySyncOutbox } from './utils/syncOutbox.js';
@@ -346,6 +348,9 @@ export default function App() {
       } catch {
         /* corrupt cache — Firebase values are fine */
       }
+      // Answered at sign-up but not on the server yet: never ask it again.
+      const pendingGender = getPendingGender();
+      if (pendingGender) optimistic.gender = pendingGender;
       localStorage.setItem(SESSION_MARKER, '1');
       setUser(optimistic);
       setAuthLoading(false);
@@ -366,8 +371,7 @@ export default function App() {
           // The server keeps no account for an unconfirmed email/password
           // sign-in (403 email_not_verified); VerifyEmailGate covers the UI.
           if (!u.emailVerified) return;
-          const pendingGender = sessionStorage.getItem('bustandeen_pending_gender');
-          if (pendingGender) sessionStorage.removeItem('bustandeen_pending_gender');
+          setPendingGender(undefined);
           const verifyRes = await fetch(`${API_BASE}/api/auth/verify`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` },
@@ -394,6 +398,10 @@ export default function App() {
             }
             console.warn(`Verify returned ${verifyRes.status} — keeping session alive`);
           } else {
+            // A new account exists only from this moment: the profile asked for
+            // before it answered "not found", and Home needs it for the setup.
+            if (!queryClient.getQueryData(PROFILE_KEY))
+              void queryClient.invalidateQueries({ queryKey: PROFILE_KEY });
             // Reconcile with the DB profile (user may have edited name/photo there)
             try {
               const verifyData = (await verifyRes.json()) as {
@@ -417,7 +425,8 @@ export default function App() {
                       photoUrl: verifyData?.user?.photoUrl || optimistic.photoUrl,
                       avatarId: null,
                     }),
-                gender: verifyData?.user?.gender ?? optimistic.gender,
+                // The store's copy last: it may have been answered meanwhile.
+                gender: verifyData?.user?.gender ?? useAuthStore.getState().user?.gender,
                 isAdmin: verifyData?.isAdmin ?? optimistic.isAdmin,
               };
               localStorage.setItem('bustandeen_user', JSON.stringify(authUser));

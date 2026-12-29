@@ -14,6 +14,7 @@ const files = import.meta.glob<string>(
     './MusafirMode.tsx',
     '../components/MusafirBanner.tsx',
     // The page's parts (audit P4-1).
+    '../components/salat/MusafirStart*.tsx',
     '../components/musafir/*.tsx',
     '../components/musafir/*.ts',
   ],
@@ -38,7 +39,7 @@ const usedKeys = [
 
 describe('Musafir screen', () => {
   it('finds the Musafir files', () => {
-    expect(Object.keys(files)).toHaveLength(19);
+    expect(Object.keys(files)).toHaveLength(25);
     expect(usedKeys.length).toBeGreaterThan(60);
   });
 

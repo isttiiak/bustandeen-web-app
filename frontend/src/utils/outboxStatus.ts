@@ -27,7 +27,7 @@ export function notifySalatUpdateDropped(): void {
   toast.error(
     i18n.t('common.salatUpdateDropped', {
       defaultValue:
-        'A prayer update you made earlier could not be saved. Please check that day and mark it again.',
+        'A salat update you made earlier could not be saved. Please check that day and mark it again.',
     }),
     { id: 'salat-outbox-dropped', duration: 9000 }
   );

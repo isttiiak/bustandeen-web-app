@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router';
 import { m as motion } from 'framer-motion';
 import TabNav from '../components/TabNav.js';
@@ -10,6 +11,8 @@ import ExcusedPrayerRow from '../components/salat/ExcusedPrayerRow.js';
 import SalatSettings from '../components/SalatSettings.js';
 import Seo from '../components/Seo.js';
 import MusafirBanner from '../components/MusafirBanner.js';
+import MusafirStart from '../components/salat/MusafirStart.js';
+import { useJourneyLink } from '../hooks/useSettingsLink.js';
 import TravelKazaCard from '../components/TravelKazaCard.js';
 import { jamPartner } from '../utils/musafir.js';
 import {
@@ -17,6 +20,7 @@ import {
   isFuturePrayer,
   isCurrentPrayer,
   STATUS_STYLE,
+  todayStr,
 } from '../components/salat/salatParts.js';
 import SalatLegend from '../components/salat/SalatLegend.js';
 import SalatKazaDebtCard from '../components/salat/SalatKazaDebtCard.js';
@@ -128,6 +132,28 @@ export default function SalatTracker() {
     !discreet && excusedOn.whole && !!cycleActive && selectedDate >= cycleActive.startDate;
   const excusedDates = useExcusedDates();
   const waits = dayWaits.length > 0;
+  const marks = trackablePrayers.map((p) => {
+    const raw = normaliseStatus(log?.prayers[p.id as PrayerId]?.status);
+    return {
+      id: p.id,
+      name: p.name,
+      // An excused prayer is a flower, and counts as settled (discreet mode: done)
+      status: (endDayExcused.includes(p.id as PrayerId)
+        ? excusedShownAs(p.id, selectedDate, discreet)
+        : raw === 'pending' && readsMissed(p.id as PrayerId)
+          ? 'missed'
+          : raw) as PrayerStatus | 'excused',
+    };
+  });
+  const doneCount = marks.filter(
+    (m) => m.status === 'completed' || m.status === 'kaza' || m.status === 'excused'
+  ).length;
+  const [startOpen, setStartOpen] = useState(useJourneyLink() && !musafir);
+  const travelIcon = `shrink-0 p-2 rounded-control border transition-colors ${
+    musafir
+      ? 'border-brand-info/60 bg-brand-info/10 text-brand-info'
+      : 'border-brand-border bg-brand-deep text-white/60 hover:text-brand-info hover:border-brand-info/40'
+  }`;
 
   return (
     // Bustan Arch (audit T3.2): one arch hero (day + leaf marks), flat cards
@@ -159,69 +185,64 @@ export default function SalatTracker() {
             ]}
           />
         </div>
-        <Link
-          to="/musafir"
-          aria-label={t('salatTracker.musafirAria', 'Musafir mode')}
-          title={t('salatTracker.musafirAria', 'Musafir mode')}
-          className={`shrink-0 p-2 rounded-control border transition-colors ${
-            musafir
-              ? 'border-brand-info/60 bg-brand-info/10 text-brand-info'
-              : 'border-brand-border bg-brand-deep text-white/60 hover:text-brand-info hover:border-brand-info/40'
-          }`}
-        >
-          <BriefcaseIcon className="w-5 h-5" />
-        </Link>
+        {musafir ? (
+          <Link
+            to="/musafir"
+            aria-label={t('salatTracker.musafirAria', 'Musafir mode')}
+            title={t('salatTracker.musafirAria', 'Musafir mode')}
+            className={travelIcon}
+          >
+            <BriefcaseIcon className="w-5 h-5" />
+          </Link>
+        ) : (
+          <button
+            type="button"
+            onClick={() => {
+              if (!isToday) {
+                setSelectedDate(todayStr());
+                setExpandedPrayer(null);
+              }
+              setStartOpen(true);
+            }}
+            aria-label={t('musafir.startTitle', 'Start Musafir mode')}
+            title={t('musafir.startTitle', 'Start Musafir mode')}
+            className={travelIcon}
+          >
+            <BriefcaseIcon className="w-5 h-5" />
+          </button>
+        )}
         <button
           onClick={() => setShowSettings(true)}
-          aria-label={t('salatTracker.settingsAria', 'Salat settings')}
-          title={t('salatTracker.settingsAria', 'Salat settings')}
+          aria-label={t('salatTracker.settingsAria', 'Salat Tracker settings')}
+          title={t('salatTracker.settingsAria', 'Salat Tracker settings')}
           className="shrink-0 p-2 rounded-control border border-brand-border bg-brand-deep text-white/60 hover:text-brand-emerald hover:border-brand-emerald/40 transition-colors"
         >
           <Cog6ToothIcon className="w-5 h-5" />
         </button>
       </div>
+      <MusafirStart open={startOpen} onClose={() => setStartOpen(false)} />
       <SalatSettings open={showSettings} onClose={() => setShowSettings(false)} />
 
       <div className="p-4 sm:p-6 lg:p-8">
         <div className="max-w-xl mx-auto space-y-5">
-          {(() => {
-            const marks = trackablePrayers.map((p) => {
-              const raw = normaliseStatus(log?.prayers[p.id as PrayerId]?.status);
-              return {
-                id: p.id,
-                name: p.name,
-                // An excused prayer is a flower, and counts as settled (discreet mode: done)
-                status: (endDayExcused.includes(p.id as PrayerId)
-                  ? excusedShownAs(p.id, selectedDate, discreet)
-                  : raw === 'pending' && readsMissed(p.id as PrayerId)
-                    ? 'missed'
-                    : raw) as PrayerStatus | 'excused',
-              };
-            });
-            const doneCount = marks.filter(
-              (m) => m.status === 'completed' || m.status === 'kaza' || m.status === 'excused'
-            ).length;
-            return (
-              <SalatHero
-                selectedDate={selectedDate}
-                isToday={isToday}
-                isAtStartDate={isAtStartDate}
-                onPrev={() => {
-                  if (!isAtStartDate) {
-                    setSelectedDate((d) => offsetDate(d, -1));
-                    setExpandedPrayer(null);
-                  }
-                }}
-                onNext={() => {
-                  setSelectedDate((d) => offsetDate(d, 1));
-                  setExpandedPrayer(null);
-                }}
-                marks={marks}
-                completedCount={doneCount}
-                excused={restDay || waits}
-              />
-            );
-          })()}
+          <SalatHero
+            selectedDate={selectedDate}
+            isToday={isToday}
+            isAtStartDate={isAtStartDate}
+            onPrev={() => {
+              if (!isAtStartDate) {
+                setSelectedDate((d) => offsetDate(d, -1));
+                setExpandedPrayer(null);
+              }
+            }}
+            onNext={() => {
+              setSelectedDate((d) => offsetDate(d, 1));
+              setExpandedPrayer(null);
+            }}
+            marks={marks}
+            completedCount={doneCount}
+            excused={restDay || waits}
+          />
 
           {(['switch', 'auto'] as const).map((reason) => (
             <SalatConfirmDays

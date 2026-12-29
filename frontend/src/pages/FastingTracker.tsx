@@ -76,6 +76,7 @@ import FastingTypeSheet from '../components/fasting/FastingTypeSheet.js';
 import FastingHaramDay from '../components/fasting/FastingHaramDay.js';
 import FastingRamadanDay from '../components/fasting/FastingRamadanDay.js';
 import FastingOpenDay from '../components/fasting/FastingOpenDay.js';
+import KaffarahGap from '../components/fasting/KaffarahGap.js';
 import FastingLearn from '../components/fasting/FastingLearn.js';
 import FastingProgressChips from '../components/fasting/FastingProgressChips.js';
 import FastingVowBars from '../components/fasting/FastingVowBars.js';
@@ -776,21 +777,7 @@ export default function FastingTracker() {
 
           <FastingVowBars vows={vows} />
 
-          {/* Kaffarah broken-chain warning */}
-          {kaffarahActive &&
-            summary?.kaffarah.runStale &&
-            (summary?.kaffarah.completed ?? 0) > 0 && (
-              <p className="flex items-start gap-2 text-red-400 text-xs px-2 leading-relaxed">
-                <CautionIcon className="w-4 h-4 shrink-0 mt-px" aria-hidden="true" />
-                <span>
-                  {t(
-                    'fasting.kaffarahChainBroken',
-                    'Kaffarah chain broken: the {{days}} days must be consecutive. An unexcused gap restarts the count (open Manage for details).',
-                    { days: summary?.profile.kaffarah.targetDays ?? 60 }
-                  )}
-                </span>
-              </p>
-            )}
+          <KaffarahGap summary={summary} />
 
           {/* ── Learn (single collapsible) ── */}
           <FastingLearn learnOpen={learnOpen} setLearnOpen={setLearnOpen} />

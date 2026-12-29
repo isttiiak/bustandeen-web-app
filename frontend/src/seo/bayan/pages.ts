@@ -115,7 +115,7 @@ export const CHROME: Record<BayanLang, BayanChrome> = {
       'Guides for Bustandeen: salat and kaza, fasting, zikr, the Quran habit, Musafir, Rayhanah and friends, plus what is new and how prayer times are worked out.',
     newsDescription: 'What changed in each Bustandeen release, in plain words.',
     calcDescription:
-      'How Bustandeen works out prayer times, the start of your day, the Hijri date, travel prayers and kaza.',
+      'How Bustandeen works out prayer times, the start of your day, the Hijri date, travel salat and kaza.',
     creditsDescription: 'The Quran text, audio, libraries and fonts Bustandeen is built on.',
     menu: 'Menu',
     formatDate: enDate,
@@ -132,13 +132,13 @@ export const CHROME: Record<BayanLang, BayanChrome> = {
     openApp: 'অ্যাপ খুলুন',
     heroTitle: 'সাহায্য ও আপডেট',
     heroText:
-      'Bustandeen-এর প্রতিটি অংশের ছোট নির্দেশিকা, প্রতিটি আপডেটে কী বদলেছে, আর নামাযের সময়, হিজরি তারিখ ও কাযা ঠিক কীভাবে হিসাব হয়।',
+      'Bustandeen-এর প্রতিটি অংশের ছোট নির্দেশিকা, প্রতিটি আপডেটে কী বদলেছে, আর নামাজের সময়, হিজরি তারিখ ও কাযা ঠিক কীভাবে হিসাব হয়।',
     filterLabel: 'নির্দেশিকা খুঁজুন',
     filterPlaceholder: 'নির্দেশিকায় খুঁজুন',
     noMatch: 'কোনো নির্দেশিকা মেলেনি। অন্য শব্দ দিয়ে চেষ্টা করুন।',
     latest: 'সাম্প্রতিক আপডেট',
     allUpdates: 'সব আপডেট',
-    calcCardText: 'নামাযের সময়, দিনের শুরু, হিজরি তারিখ, কসর ও কাযা।',
+    calcCardText: 'নামাজের সময়, দিনের শুরু, হিজরি তারিখ, কসর ও কাযা।',
     creditsCardText: 'কুরআনের পাঠ, অডিও, লাইব্রেরি ও যাদের কাজের ওপর এটি গড়া।',
     updated: (date) => `হালনাগাদ ${date}`,
     nextGuide: (title) => `পরের নির্দেশিকা: ${title}`,
@@ -156,10 +156,10 @@ export const CHROME: Record<BayanLang, BayanChrome> = {
     creditsIntro: 'যাদের কাজে এটি সম্ভব হয়েছে, সবার প্রতি কৃতজ্ঞতা।',
     footer: { about: 'পরিচিতি', privacy: 'গোপনীয়তা', status: 'স্ট্যাটাস', contact: 'যোগাযোগ' },
     homeDescription:
-      'Bustandeen-এর নির্দেশিকা: নামায ও কাযা, রোজা, যিকির, কুরআন অভ্যাস, মুসাফির, রায়হানাহ ও বন্ধু, সাথে নতুন কী আর নামাযের সময় যেভাবে হিসাব হয়।',
+      'Bustandeen-এর নির্দেশিকা: নামাজ ও কাযা, রোজা, যিকির, কুরআন অভ্যাস, মুসাফির, রায়হানাহ ও বন্ধু, সাথে নতুন কী আর নামাজের সময় যেভাবে হিসাব হয়।',
     newsDescription: 'Bustandeen-এর প্রতিটি আপডেটে কী বদলেছে, সহজ ভাষায়।',
     calcDescription:
-      'Bustandeen যেভাবে নামাযের সময়, দিনের শুরু, হিজরি তারিখ, সফরের নামায ও কাযা হিসাব করে।',
+      'Bustandeen যেভাবে নামাজের সময়, দিনের শুরু, হিজরি তারিখ, সফরের নামাজ ও কাযা হিসাব করে।',
     creditsDescription: 'যে কুরআনের পাঠ, অডিও, লাইব্রেরি ও ফন্টের ওপর Bustandeen গড়া।',
     menu: 'মেনু',
     formatDate: bnDate,
@@ -175,11 +175,11 @@ export const CALC_ROWS: Record<BayanLang, Row[]> = {
   en: [
     {
       what: 'Prayer times',
-      how: 'Worked out by the adhan library with the method most mosques in your country use (Bangladesh, Pakistan, India: Karachi with Ḥanafī ʿAṣr; Saudi Arabia: Umm al-Qura; and so on). Both can be changed in Salat settings.',
+      how: 'Worked out by the adhan library with the method most mosques in your country use (Bangladesh, Pakistan, India: Karachi with Ḥanafī ʿAṣr; Saudi Arabia: Umm al-Qura; and so on). Both can be changed in Salat Tracker settings.',
     },
     {
       what: 'Your day',
-      how: 'Starts at Fajr at your saved place by default, so night prayers and suhoor belong to the day before. Midnight or Maghrib if you prefer. Without a saved place it starts at midnight.',
+      how: 'Starts at Fajr at your saved place by default, so night salat and suhoor belong to the day before. Midnight or Maghrib if you prefer. Without a saved place it starts at midnight.',
     },
     {
       what: 'Hijri date',
@@ -187,21 +187,21 @@ export const CALC_ROWS: Record<BayanLang, Row[]> = {
     },
     {
       what: 'Travel (qaṣr)',
-      how: 'Musafir shortens four-rakʿah prayers while you are on a journey and offers to join prayers on the move, following the madhab you choose. The distance and stay rules for each school are shown there with their sources.',
+      how: 'Musafir shortens four-rakʿah salat while you are on a journey and offers to join salat on the move, following the madhab you choose. The distance and stay rules for each school are shown there with their sources.',
     },
     {
       what: 'Kaza',
-      how: 'When a day ends with a prayer still unmarked, it is marked Miss and added to your make-up count. Ramadan fasts you did not keep are made up from your fasting make-up count: you enter the number, and the days Rayhanah excuses in Ramadan are added by themselves. On days Rayhanah marks as excused, no kaza is added.',
+      how: 'When a day ends with a salat still unmarked, it is marked Miss and added to your make-up count. Ramadan fasts you did not keep are made up from your fasting make-up count: you enter the number, and the days Rayhanah excuses in Ramadan are added by themselves. On days Rayhanah marks as excused, no kaza is added.',
     },
   ],
   bn: [
     {
-      what: 'নামাযের সময়',
-      how: 'adhan লাইব্রেরি দিয়ে হিসাব হয়, আপনার দেশের বেশিরভাগ মসজিদ যে পদ্ধতি মেনে চলে সেই অনুযায়ী (বাংলাদেশ, পাকিস্তান, ভারত: করাচি ও হানাফি আসর; সৌদি আরব: উম্মুল কুরা; এভাবে)। দুটোই নামাযের সেটিংসে বদলানো যায়।',
+      what: 'নামাজের সময়',
+      how: 'adhan লাইব্রেরি দিয়ে হিসাব হয়, আপনার দেশের বেশিরভাগ মসজিদ যে পদ্ধতি মেনে চলে সেই অনুযায়ী (বাংলাদেশ, পাকিস্তান, ভারত: করাচি ও হানাফি আসর; সৌদি আরব: উম্মুল কুরা; এভাবে)। দুটোই নামাজ ট্র্যাকার সেটিংসে বদলানো যায়।',
     },
     {
       what: 'আপনার দিন',
-      how: 'স্বাভাবিকভাবে আপনার সংরক্ষিত স্থানের ফজরে শুরু হয়, তাই রাতের নামায ও সাহরি আগের দিনের। চাইলে মধ্যরাত বা মাগরিব। কোনো স্থান সংরক্ষিত না থাকলে মধ্যরাতে শুরু হয়।',
+      how: 'স্বাভাবিকভাবে আপনার সংরক্ষিত স্থানের ফজরে শুরু হয়, তাই রাতের নামাজ ও সাহরি আগের দিনের। চাইলে মধ্যরাত বা মাগরিব। কোনো স্থান সংরক্ষিত না থাকলে মধ্যরাতে শুরু হয়।',
     },
     {
       what: 'হিজরি তারিখ',
@@ -209,11 +209,11 @@ export const CALC_ROWS: Record<BayanLang, Row[]> = {
     },
     {
       what: 'সফর (কসর)',
-      how: 'মুসাফির সফরের সময় চার রাকাতের নামায সংক্ষেপ করে এবং চলার পথে দুই নামায একসাথে পড়ার সুযোগ দেখায়, আপনার বেছে নেওয়া মাযহাব অনুযায়ী। প্রতিটি মাযহাবের দূরত্ব ও থাকার নিয়ম সেখানে সূত্রসহ দেখানো হয়।',
+      how: 'মুসাফির সফরের সময় চার রাকাতের নামাজ সংক্ষেপ করে এবং চলার পথে দুই নামাজ একসাথে পড়ার সুযোগ দেখায়, আপনার বেছে নেওয়া মাযহাব অনুযায়ী। প্রতিটি মাযহাবের দূরত্ব ও থাকার নিয়ম সেখানে সূত্রসহ দেখানো হয়।',
     },
     {
       what: 'কাযা',
-      how: 'দিন শেষে কোনো নামাযে চিহ্ন না থাকলে সেটি ছুটে গেছে হিসেবে চিহ্নিত হয়ে কাযার হিসাবে যোগ হয়। রমযানের যে রোজা রাখা হয়নি, তার সংখ্যা আপনি নিজে লিখবেন, আর রায়হানাহ রমযানে যে দিনগুলোতে ছাড় দেয় সেগুলো নিজে থেকেই যোগ হয়। রায়হানাহ যে দিনগুলোকে মাফ হিসেবে চিহ্নিত করে, সেদিন কোনো কাযা যোগ হয় না।',
+      how: 'দিন শেষে কোনো নামাজে চিহ্ন না থাকলে সেটি ছুটে গেছে হিসেবে চিহ্নিত হয়ে কাযার হিসাবে যোগ হয়। রমজানের যে রোজা রাখা হয়নি, তার সংখ্যা আপনি নিজে লিখবেন, আর রায়হানাহ রমজানে যে দিনগুলোতে ছাড় দেয় সেগুলো নিজে থেকেই যোগ হয়। রায়হানাহ যে দিনগুলোকে মাফ হিসেবে চিহ্নিত করে, সেদিন কোনো কাযা যোগ হয় না।',
     },
   ],
 };
@@ -306,7 +306,7 @@ export const CREDITS: Record<BayanLang, Credit[]> = {
     },
     { what: 'হাদীসের সূত্র', who: 'sunnah.com', href: 'https://sunnah.com' },
     {
-      what: 'নামাযের সময়',
+      what: 'নামাজের সময়',
       who: 'Batoul Apps-এর adhan, ওপেন সোর্স',
       href: 'https://github.com/batoulapps/adhan-js',
     },

@@ -110,8 +110,8 @@ export default function CycleMomentQuestions({
       >
         <p className="text-white/85 text-xs font-bold">
           {mode === 'start'
-            ? t('rayhanah.moment.askStart', 'Before or after which prayer did it start?')
-            : t('rayhanah.moment.askEnd', 'Before or after which prayer did it stop?')}
+            ? t('rayhanah.moment.askStart', 'Before or after which salat did it start?')
+            : t('rayhanah.moment.askEnd', 'Before or after which salat did it stop?')}
         </p>
         <div className="grid grid-cols-1 gap-1.5">
           {SLOTS.map((s) => (
@@ -215,11 +215,11 @@ export function MomentWhy() {
       {discreet
         ? t(
             'rayhanah.moment.whyWellness',
-            'Your answers decide which of that day’s prayers are not owed, following the school chosen in Wellness settings. The time you tap is not used.'
+            'Your answers decide which of that day’s salat are not owed, following the school chosen in Wellness settings. The time you tap is not used.'
           )
         : t(
             'rayhanah.moment.why',
-            'Your answers decide which of that day’s prayers are not owed, following the school chosen in Rayhanah settings. The time you tap is not used.'
+            'Your answers decide which of that day’s salat are not owed, following the school chosen in Rayhanah settings. The time you tap is not used.'
           )}
     </p>
   );

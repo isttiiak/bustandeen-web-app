@@ -280,7 +280,7 @@ export function CircleRow({
             {!f.onCycle && f.salatToday !== undefined && (
               <Chip Icon={MosqueIcon}>
                 {week ? (
-                  t('friends.prayersWeekStat', '{{n}} prayers this week', {
+                  t('friends.prayersWeekStat', '{{n}} salat this week', {
                     n: formatLocaleNumber(week.salat ?? 0),
                   })
                 ) : (

@@ -101,8 +101,8 @@ export default function PastJourneyForm({
 
   const problems: Record<JourneyProblem, string> = {
     date: t('musafir.pastBadDate', 'Please fill in every date.'),
-    future: t('musafir.pastFuture', 'A past journey can only have prayers that have come already.'),
-    order: t('musafir.pastOrder', 'You came home before the first prayer of this journey.'),
+    future: t('musafir.pastFuture', 'A past journey can only have salat that have come already.'),
+    order: t('musafir.pastOrder', 'You came home before the first salat of this journey.'),
     overlap: t(
       'musafir.pastOverlap',
       'You have another journey on some of these days. Change that one instead.'
@@ -170,7 +170,7 @@ export default function PastJourneyForm({
         value={start}
         onChange={setStart}
         day={t('musafir.startDateLabel', 'When did you set out?')}
-        last={t('musafir.startAfterLabel', 'Last prayer you prayed at home that day')}
+        last={t('musafir.startAfterLabel', 'Last salat you prayed at home that day')}
         none={t('musafir.startAfterNone', 'None, left before Fajr')}
       />
       <MomentFields
@@ -178,7 +178,7 @@ export default function PastJourneyForm({
         value={end}
         onChange={setEnd}
         day={t('musafir.endDay', 'When did you get home?')}
-        last={t('musafir.endLast', 'Last prayer you prayed on the journey that day')}
+        last={t('musafir.endLast', 'Last salat you prayed on the journey that day')}
         none={t('musafir.endNone', 'None, home before Fajr')}
       />
 
@@ -219,7 +219,7 @@ export default function PastJourneyForm({
             <p className="text-white/65 text-[11px] mt-1.5 leading-relaxed">
               {t(
                 'musafir.pastStayHint',
-                'If you planned to stay {{days}} days or more in one place. Those prayers count in full.',
+                'If you planned to stay {{days}} days or more in one place. Those salat count in full.',
                 { days: formatLocaleNumber(schoolMeta(school).residentAfterDays) }
               )}
             </p>
@@ -231,7 +231,7 @@ export default function PastJourneyForm({
                 value={{ date: stay.from, last: stay.after }}
                 onChange={(m) => setStays([{ ...stay, from: m.date, after: m.last }])}
                 day={t('musafir.arriveDay', 'When did you arrive?')}
-                last={t('musafir.arriveLast', 'Last prayer you prayed on the road that day')}
+                last={t('musafir.arriveLast', 'Last salat you prayed on the road that day')}
                 none={t('musafir.arriveNone', 'None, there before Fajr')}
               />
               <MomentFields
@@ -239,7 +239,7 @@ export default function PastJourneyForm({
                 value={{ date: stay.to ?? '', last: stay.toAfter }}
                 onChange={(m) => setStays([{ ...stay, to: m.date, toAfter: m.last }])}
                 day={t('musafir.departDay', 'When did you leave?')}
-                last={t('musafir.departLast', 'Last prayer you prayed there that day')}
+                last={t('musafir.departLast', 'Last salat you prayed there that day')}
                 none={t('musafir.departNone', 'None, left before Fajr')}
               />
             </>
@@ -250,7 +250,7 @@ export default function PastJourneyForm({
       <p className="text-white/75 text-xs leading-relaxed">
         {t(
           'musafir.pastPrayersNote',
-          'Prayers you already marked stay as they are. Missed or unmarked prayers of this journey count as travel prayers.'
+          'Salat you already marked stay as they are. Missed or unmarked salat of this journey count as travel salat.'
         )}
       </p>
       {problem && (

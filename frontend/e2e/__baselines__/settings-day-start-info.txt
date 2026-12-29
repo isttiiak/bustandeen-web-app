@@ -173,7 +173,7 @@
            <h2 class="font-display text-white font-bold text-base flex items-center gap-2">
             "When your day starts"
            <p class="text-white/75 text-xs mt-1 leading-relaxed">
-            "For zikr, Quran, adhkar and hifz only. Prayers and fasts keep their own dates."
+            "For zikr, Quran, adhkar and hifz only. Salat and fasts keep their own dates."
            <div class="mt-3">
             <div class="space-y-1.5">
              <div>
@@ -200,7 +200,7 @@
                  "Midnight"
                <div class="rounded-control bg-shade/20 px-3 py-2.5 text-white/85 text-xs leading-relaxed whitespace-pre-line" id="id5">
                 "Your tracking day flips at exactly 12:00 AM local time, the plain calendar-day boundary your phone's clock already uses. This is also what Fasting already tracks by, regardless of which option you pick here. No location needed: this works immediately on any device. Example: dhikr at 1:00 AM already counts toward the new day, even though you haven't slept yet."
-                "Applies to your Zikr counter, adhkar and Quran reading: their daily reset, streaks and "today" follow whichever option you pick. Fasting always uses the plain calendar date, since a fast is dawn-to-sunset of one fixed date. Prayers keep their own date whichever option you pick: Isha after midnight belongs to the evening it started, and nothing is counted as missed before the next Fajr. If you have not saved a place, yesterday's prayers stay open until noon."
+                "Applies to your Zikr counter, adhkar and Quran reading: their daily reset, streaks and "today" follow whichever option you pick. Fasting always uses the plain calendar date, since a fast is dawn-to-sunset of one fixed date. Salat keeps its own date whichever option you pick: Isha after midnight belongs to the evening it started, and nothing is counted as missed before the next Fajr. If you have not saved a place, yesterday's salat stay open until noon."
              <div>
               <button aria-pressed="false" class="w-full text-left p-3 rounded-control border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40">
                <span class="block font-semibold text-sm">

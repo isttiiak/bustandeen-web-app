@@ -25,7 +25,7 @@ export default function SalatConfirmDays({
       className="rounded-card border border-brand-gold/40 bg-brand-deep shadow-elev-1 px-4 py-3 space-y-2"
     >
       <h2 id={`confirm-days-${reason}`} className="text-white font-bold text-sm">
-        {t('confirmDays.title', 'Please check these prayers')}
+        {t('confirmDays.title', 'Please check these salat')}
       </h2>
       <p className="text-white/75 text-xs leading-relaxed">
         {t(reason === 'auto' ? 'confirmDays.autoBody' : 'confirmDays.body')}

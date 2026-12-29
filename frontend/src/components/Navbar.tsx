@@ -110,6 +110,7 @@ const PARENT_ROUTES: Record<string, string> = {
   '/references': '/about',
   '/profile': '/',
   '/musafir': '/salat',
+  '/settings/musafir': '/musafir',
   '/library/duas': '/',
   '/library/adhkar': '/',
   '/library/asma-ul-husna': '/',

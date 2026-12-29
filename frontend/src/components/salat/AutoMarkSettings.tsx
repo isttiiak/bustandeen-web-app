@@ -44,7 +44,7 @@ const rowText = (title: string, sub: string) => (
   </span>
 );
 
-/** "Auto-mark prayers" in Salat settings. Its extras show only while it is on. */
+/** "Auto-mark salat" in Salat Tracker settings. Its extras show only while it is on. */
 export default function AutoMarkSettings({
   tasbih,
   autoCount,

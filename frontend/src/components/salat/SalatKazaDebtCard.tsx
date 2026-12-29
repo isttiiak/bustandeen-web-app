@@ -87,7 +87,7 @@ export default function SalatKazaDebtCard({
                 </p>
                 <p className="text-white/60 text-xs mt-0.5">
                   {(debt?.totalOwed ?? 0) > 0
-                    ? t('salatTracker.kazaDebtOwed', '{{count}} prayers owed', {
+                    ? t('salatTracker.kazaDebtOwed', '{{count}} salat owed', {
                         count: debt?.totalOwed ?? 0,
                       })
                     : t('salatTracker.kazaDebtNone', 'Nothing owed, MashaAllah')}
@@ -132,11 +132,11 @@ export default function SalatKazaDebtCard({
                         {counting
                           ? t(
                               'salatTracker.kazaCountingOnHint',
-                              'A prayer not logged by the end of its day is counted as owed. You can change it in one tap.'
+                              'A salat not logged by the end of its day is counted as owed. You can change it in one tap.'
                             )
                           : t(
                               'salatTracker.kazaCountingOffHint',
-                              'Nothing is counted for you. A prayer you do not log stays open until you mark it.'
+                              'Nothing is counted for you. A salat you do not log stays open until you mark it.'
                             )}
                       </span>
                     </span>
@@ -151,7 +151,7 @@ export default function SalatKazaDebtCard({
                     {counting
                       ? t(
                           'salatTracker.kazaDebtHint',
-                          "Added automatically once a prayer's day passes without it being logged, so there is no need to tap Miss yourself. Owe some from before you started tracking, or need to correct a number? Just edit it directly below."
+                          "Added automatically once a salat's day passes without it being logged, so there is no need to tap Miss yourself. Owe some from before you started tracking, or need to correct a number? Just edit it directly below."
                         )
                       : t(
                           'salatTracker.kazaDebtHintOff',
@@ -230,7 +230,10 @@ export default function SalatKazaDebtCard({
                         onClick={() => setShowSettings(true)}
                         className="text-brand-gold/80 hover:text-brand-gold text-[11px] underline underline-offset-2"
                       >
-                        {t('salatTracker.kazaDebtResetPointer', 'Reset it in Salat settings')}
+                        {t(
+                          'salatTracker.kazaDebtResetPointer',
+                          'Reset it in Salat Tracker settings'
+                        )}
                       </button>
                     </div>
                   )}

@@ -55,9 +55,9 @@ export function LastDayForm({
     });
     const from = shiftStr(last, 1);
     if (from > today)
-      return `${lastDay} ${t('rayhanah.lastDay.countTomorrow', 'Prayers count from tomorrow.')}`;
+      return `${lastDay} ${t('rayhanah.lastDay.countTomorrow', 'Salat counts from tomorrow.')}`;
     if (from === today)
-      return `${lastDay} ${t('rayhanah.lastDay.countToday', 'Prayers count from today.')}`;
+      return `${lastDay} ${t('rayhanah.lastDay.countToday', 'Salat counts from today.')}`;
     // Of a finished period only its own days change; the ones after it already count.
     const through = q.latest < today ? q.latest : shiftStr(today, -1);
     const past = daysBetween(last, through);
@@ -67,11 +67,11 @@ export function LastDayForm({
             date: formatDayMonth(from),
             count: past,
             defaultValue_one:
-              'Prayers count from {{date}}: {{count, number}} past day to log or make up.',
+              'Salat counts from {{date}}: {{count, number}} past day to log or make up.',
             defaultValue_other:
-              'Prayers count from {{date}}: {{count, number}} past days to log or make up.',
+              'Salat counts from {{date}}: {{count, number}} past days to log or make up.',
           })
-        : t('rayhanah.lastDay.countFrom', 'Prayers count from {{date}}.', {
+        : t('rayhanah.lastDay.countFrom', 'Salat counts from {{date}}.', {
             date: formatDayMonth(from),
           })
     }`;

@@ -376,9 +376,9 @@ export const ZIKR_LIBRARY: ZikrCategory[] = [
         shortArabic: 'لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ…',
         shortMeaning: 'None has the right to be worshipped but Allah alone, without partner…',
         virtue:
-          '100× a day — like freeing ten slaves, a hundred good deeds, protection from Shayṭān (Bukhārī 3293). Said once after 33+33+33 it completes the hundred after every prayer: "his sins are forgiven even if they are like the foam of the sea."',
+          '100× a day — like freeing ten slaves, a hundred good deeds, protection from Shayṭān (Bukhārī 3293). Said once after 33+33+33 it completes the hundred after every salat: "his sins are forgiven even if they are like the foam of the sea."',
         virtueBn:
-          'দিনে ১০০ বার পাঠ করলে তা দশজন দাস মুক্ত করার সমান, একশটি নেকি লেখা হয়, এবং শয়তান থেকে সুরক্ষা মেলে (বুখারী ৩২৯৩)। প্রতি নামাযের পর ৩৩+৩৩+৩৩ বার তাসবীহের শেষে একবার পাঠ করলে তা শতক পূর্ণ করে: "তার গুনাহ ক্ষমা করে দেওয়া হয়, যদিও তা সমুদ্রের ফেনার সমান হয়।"',
+          'দিনে ১০০ বার পাঠ করলে তা দশজন দাস মুক্ত করার সমান, একশটি নেকি লেখা হয়, এবং শয়তান থেকে সুরক্ষা মেলে (বুখারী ৩২৯৩)। প্রতি নামাজের পর ৩৩+৩৩+৩৩ বার তাসবীহের শেষে একবার পাঠ করলে তা শতক পূর্ণ করে: "তার গুনাহ ক্ষমা করে দেওয়া হয়, যদিও তা সমুদ্রের ফেনার সমান হয়।"',
         source: 'Muslim 597a',
         sourceUrl: 'https://sunnah.com/muslim:597',
       },

@@ -117,7 +117,7 @@
            "in"
            "1h 55m"
            ")"
-        <a aria-label="Today's prayers, open Salat" class="relative z-10 block mt-3 mx-auto w-fit rounded-control px-1 py-1 hover:bg-white/5 active:scale-[0.98] transition" data-discover="true" data-testid="arch-prayer-row" href="/salat">
+        <a aria-label="Today's salat, open the Salat page" class="relative z-10 block mt-3 mx-auto w-fit rounded-control px-1 py-1 hover:bg-white/5 active:scale-[0.98] transition" data-discover="true" data-testid="arch-prayer-row" href="/salat">
          <div class="relative">
           <span aria-hidden="true" class="absolute top-[11px] h-0.5 rounded-full bg-brand-border" style="left: 22px; right: 22px">
           <span aria-hidden="true" class="absolute top-[11px] h-0.5 rounded-full bg-brand-emerald" style="left: 22px; width: 60px">
