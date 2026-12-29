@@ -1,127 +1,65 @@
-// Preset profile avatars (audit T2.8 follow-up): drawn SVG marks on a theme
-// tint, stored as a short id in User.avatarId. No photo uploads: Firebase
-// Storage is not enabled. Keep AVATARS in sync with backend/src/utils/avatars.ts.
+// Preset profile avatars: drawn marks (avatarArt.tsx) on a solid theme colour, stored as a
+// short id in User.avatarId. No photo uploads: Firebase Storage is not enabled. Keep AVATARS
+// in the order of backend/src/utils/avatars.ts, and never remove an id: people have chosen it.
 
-import {
-  CrescentIcon,
-  FlowerIcon,
-  LeafIcon,
-  MosqueIcon,
-  Star8Icon,
-  type IconProps,
-} from './IslamicIcons.js';
+import { AVATAR_ART, type AvatarArtId } from './avatarArt.js';
 
-function Svg({ children, ...props }: IconProps & { children: React.ReactNode }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.6}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-      {...props}
-    >
-      {children}
-    </svg>
-  );
+/** Class names are literal strings so Tailwind generates them. */
+const TONE = {
+  emerald: 'bg-brand-emerald-dim',
+  gold: 'bg-brand-gold-dim',
+  info: 'bg-brand-info-dim',
+  pink: 'bg-brand-pink-dim',
+  warm: 'bg-brand-warm-dim',
+} as const;
+
+/** The groups of the picker, in its order. */
+export const AVATAR_GROUPS = ['sky', 'masjid', 'land', 'things', 'pattern', 'garden'] as const;
+
+export interface AvatarPreset {
+  id: AvatarArtId;
+  label: string;
+  group: (typeof AVATAR_GROUPS)[number];
+  tone: keyof typeof TONE;
 }
 
-function PalmIcon(p: IconProps) {
-  return (
-    <Svg {...p}>
-      <path d="M12 21c0-5 .5-8 1-11" />
-      <path d="M13 10c-2-3-5.5-3.5-8-2 2.5.3 4.5 1.2 6 3" />
-      <path d="M13 10c2-3 5.5-3.5 8-2-2.5.3-4.5 1.2-6 3" />
-      <path d="M13 10c-.5-3 1-5.5 3.5-6.5-1 2-1.5 4-1.5 6" />
-      <path d="M8 21h8" />
-    </Svg>
-  );
-}
-
-function LanternIcon(p: IconProps) {
-  return (
-    <Svg {...p}>
-      <path d="M12 2.5v2M10 4.5h4M9 7h6l1 3v6l-1 3H9l-1-3v-6z" />
-      <path d="M8 10h8M8 16h8M12 19v2.5" />
-    </Svg>
-  );
-}
-
-function ArchIcon(p: IconProps) {
-  return (
-    <Svg {...p}>
-      <path d="M5 21V11a7 7 0 0 1 14 0v10" />
-      <path d="M9 21v-8a3 3 0 0 1 6 0v8M3 21h18" />
-    </Svg>
-  );
-}
-
-function OliveIcon(p: IconProps) {
-  return (
-    <Svg {...p}>
-      <path d="M5 19C9 15 13 10 19 5" />
-      <path d="M9 15c-2.5-.2-4-1.5-4.5-3.5 2.2-.3 4 .8 4.5 3.5zM13 11c.2-2.5 1.5-4 3.5-4.5.3 2.2-.8 4-3.5 4.5zM14 11.5c2.2-.3 4 .8 4.5 3-2.2.3-4-.8-4.5-3z" />
-      <circle cx="9.5" cy="9" r="1.3" />
-    </Svg>
-  );
-}
-
-function MountainIcon(p: IconProps) {
-  return (
-    <Svg {...p}>
-      <path d="M2.5 19.5 9 9l3.5 5.5L15 11l6.5 8.5z" />
-      <path d="M7.5 11.5 9 13l1.5-1.5" />
-    </Svg>
-  );
-}
-
-function WaveIcon(p: IconProps) {
-  return (
-    <Svg {...p}>
-      <path d="M3 9c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0" />
-      <path d="M3 14c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0" />
-      <path d="M3 19c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0" />
-    </Svg>
-  );
-}
-
-function OpenBookIcon(p: IconProps) {
-  return (
-    <Svg {...p}>
-      <path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z" />
-      <path d="M12 6.5v13" />
-    </Svg>
-  );
-}
-
-/** Tint classes are literal strings so Tailwind generates them. */
-export const AVATARS = [
-  { id: 'leaf', label: 'Leaf', Icon: LeafIcon, tint: 'bg-brand-emerald/20 text-brand-emerald' },
-  { id: 'palm', label: 'Palm', Icon: PalmIcon, tint: 'bg-brand-emerald/20 text-brand-emerald' },
-  {
-    id: 'crescent',
-    label: 'Crescent',
-    Icon: CrescentIcon,
-    tint: 'bg-brand-gold/20 text-brand-gold',
-  },
-  { id: 'star', label: 'Star', Icon: Star8Icon, tint: 'bg-brand-gold/20 text-brand-gold' },
-  { id: 'lantern', label: 'Lantern', Icon: LanternIcon, tint: 'bg-brand-warm/20 text-brand-warm' },
-  { id: 'arch', label: 'Arch', Icon: ArchIcon, tint: 'bg-brand-warm/20 text-brand-warm' },
-  { id: 'dome', label: 'Dome', Icon: MosqueIcon, tint: 'bg-brand-info/20 text-brand-info' },
-  { id: 'olive', label: 'Olive', Icon: OliveIcon, tint: 'bg-brand-emerald/20 text-brand-emerald' },
-  { id: 'rose', label: 'Rose', Icon: FlowerIcon, tint: 'bg-brand-pink/20 text-brand-pink' },
-  {
-    id: 'mountain',
-    label: 'Mountain',
-    Icon: MountainIcon,
-    tint: 'bg-brand-info/20 text-brand-info',
-  },
-  { id: 'wave', label: 'Wave', Icon: WaveIcon, tint: 'bg-brand-info/20 text-brand-info' },
-  { id: 'book', label: 'Book', Icon: OpenBookIcon, tint: 'bg-brand-gold/20 text-brand-gold' },
-] as const;
+export const AVATARS: readonly AvatarPreset[] = [
+  { id: 'leaf', label: 'Leaf', group: 'garden', tone: 'emerald' },
+  { id: 'palm', label: 'Palm', group: 'garden', tone: 'gold' },
+  { id: 'crescent', label: 'Crescent', group: 'sky', tone: 'info' },
+  { id: 'star', label: 'Star', group: 'pattern', tone: 'gold' },
+  { id: 'lantern', label: 'Lantern', group: 'masjid', tone: 'warm' },
+  { id: 'arch', label: 'Arch', group: 'masjid', tone: 'emerald' },
+  { id: 'dome', label: 'Dome', group: 'masjid', tone: 'info' },
+  { id: 'olive', label: 'Olive', group: 'garden', tone: 'info' },
+  { id: 'rose', label: 'Rose', group: 'garden', tone: 'pink' },
+  { id: 'mountain', label: 'Mountain', group: 'land', tone: 'info' },
+  { id: 'wave', label: 'Wave', group: 'land', tone: 'emerald' },
+  { id: 'book', label: 'Book', group: 'masjid', tone: 'gold' },
+  { id: 'sun', label: 'Sun', group: 'sky', tone: 'gold' },
+  { id: 'sunrise', label: 'Sunrise', group: 'sky', tone: 'warm' },
+  { id: 'stars', label: 'Stars', group: 'sky', tone: 'emerald' },
+  { id: 'cloud', label: 'Rain cloud', group: 'sky', tone: 'pink' },
+  { id: 'planet', label: 'Planet', group: 'sky', tone: 'gold' },
+  { id: 'minaret', label: 'Minaret', group: 'masjid', tone: 'pink' },
+  { id: 'rehal', label: 'Book stand', group: 'masjid', tone: 'warm' },
+  { id: 'tasbih', label: 'Tasbih', group: 'masjid', tone: 'emerald' },
+  { id: 'mat', label: 'Prayer mat', group: 'masjid', tone: 'info' },
+  { id: 'dunes', label: 'Dunes', group: 'land', tone: 'warm' },
+  { id: 'boat', label: 'Boat', group: 'land', tone: 'gold' },
+  { id: 'tent', label: 'Tent', group: 'land', tone: 'pink' },
+  { id: 'bridge', label: 'Bridge', group: 'land', tone: 'info' },
+  { id: 'fountain', label: 'Fountain', group: 'land', tone: 'emerald' },
+  { id: 'compass', label: 'Compass', group: 'things', tone: 'gold' },
+  { id: 'hourglass', label: 'Hourglass', group: 'things', tone: 'info' },
+  { id: 'cup', label: 'Cup', group: 'things', tone: 'warm' },
+  { id: 'key', label: 'Key', group: 'things', tone: 'emerald' },
+  { id: 'pen', label: 'Pen', group: 'things', tone: 'pink' },
+  { id: 'ewer', label: 'Ewer', group: 'things', tone: 'gold' },
+  { id: 'rosette', label: 'Rosette', group: 'pattern', tone: 'pink' },
+  { id: 'weave', label: 'Weave', group: 'pattern', tone: 'emerald' },
+  { id: 'tile', label: 'Tile', group: 'pattern', tone: 'warm' },
+];
 
 export function avatarById(id: string | null | undefined) {
   return AVATARS.find((a) => a.id === id);
@@ -133,9 +71,21 @@ export function AvatarDisc({ id, className = 'w-10 h-10' }: { id: string; classN
   if (!av) return null;
   return (
     <span
-      className={`inline-flex items-center justify-center rounded-full ${av.tint} ${className}`}
+      className={`inline-flex items-center justify-center rounded-full text-on-color ${TONE[av.tone]} ${className}`}
     >
-      <av.Icon className="w-[55%] h-[55%]" />
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        focusable="false"
+        className="w-[60%] h-[60%]"
+      >
+        {AVATAR_ART[av.id]}
+      </svg>
     </span>
   );
 }

@@ -21,6 +21,28 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.251.0',
+    date: '2026-12-29',
+    text: {
+      en: {
+        title: 'A new Profile page and more avatars',
+        added: [
+          '23 new drawn pictures for your profile, 35 in all: the sky, the masjid, land and water, everyday things and patterns. None shows a person or an animal.',
+          'The Profile page is easier to read: your details are in three short groups, and it says what friends can see.',
+          'A bar tells you when something is not saved yet, with Save and Undo.',
+        ],
+      },
+      bn: {
+        title: 'নতুন প্রোফাইল পাতা আর আরও ছবি',
+        added: [
+          'প্রোফাইলের জন্য আঁকা ২৩টি নতুন ছবি, সব মিলিয়ে ৩৫টি: আকাশ, মসজিদ, মাটি ও পানি, নিত্যদিনের জিনিস ও নকশা। কোনোটিতেই মানুষ বা প্রাণীর ছবি নেই।',
+          'প্রোফাইল পাতা এখন পড়তে সহজ: আপনার তথ্য তিনটি ছোট ভাগে সাজানো, আর বন্ধুরা কী দেখে তাও লেখা আছে।',
+          'কিছু সংরক্ষণ বাকি থাকলে একটি বার তা জানায়, সঙ্গে "সংরক্ষণ" ও "ফিরিয়ে নিন"।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.250.1',
     date: '2026-12-29',
     text: {
