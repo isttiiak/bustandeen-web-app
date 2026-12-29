@@ -7,6 +7,7 @@ import { translateReference } from '../utils/localeReference.js';
 import { translateSalatName } from '@bustandeen/core';
 import {
   journeyDay,
+  openStay,
   staysAsResident,
   musafirAppliesTo,
   QASR_PRAYERS,
@@ -33,24 +34,33 @@ export default function MusafirBanner({
   // On the start day only the prayers after the one prayed at home shorten.
   const qasrToday = QASR_PRAYERS.filter((p) => musafirAppliesTo(state, today, p));
 
+  const settled = openStay(state);
+
   const line =
-    variant === 'fasting'
+    variant === 'fasting' && settled
       ? t(
-          'musafir.bannerFasting',
-          'You may fast or break it on a journey; a missed Ramadan day becomes a qaḍāʾ to make up later.'
+          'musafir.bannerFastingSettled',
+          'You are staying long enough to be a resident: fast Ramadan as at home.'
         )
-      : resident
+      : variant === 'fasting'
         ? t(
-            'musafir.bannerResident',
-            'Shorten on the road; pray in full once you settle at your destination.'
+            'musafir.bannerFasting',
+            'You may fast or break it on a journey; a missed Ramadan day becomes a qaḍāʾ to make up later.'
           )
-        : qasrToday.length === QASR_PRAYERS.length
-          ? t('musafir.bannerQasr', 'Ẓuhr, ʿAṣr and ʿIshāʾ are 2 rak’ahs today.')
-          : qasrToday.length === 0
-            ? t('musafir.bannerQasrTomorrow', 'Shortened prayers start from tomorrow.')
-            : t('musafir.bannerQasrSome', 'Today {{names}}: 2 rak’ahs.', {
-                names: qasrToday.map((p) => translateSalatName(p, p, t)).join(', '),
-              });
+        : settled && qasrToday.length === 0
+          ? t('musafir.bannerSettled', 'You are a resident where you stay: pray in full.')
+          : resident && !settled
+            ? t(
+                'musafir.bannerResident',
+                'Shorten on the road; pray in full once you settle at your destination.'
+              )
+            : qasrToday.length === QASR_PRAYERS.length
+              ? t('musafir.bannerQasr', 'Ẓuhr, ʿAṣr and ʿIshāʾ are 2 rak’ahs today.')
+              : qasrToday.length === 0
+                ? t('musafir.bannerQasrTomorrow', 'Shortened prayers start from tomorrow.')
+                : t('musafir.bannerQasrSome', 'Today {{names}}: 2 rak’ahs.', {
+                    names: qasrToday.map((p) => translateSalatName(p, p, t)).join(', '),
+                  });
 
   return (
     <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }}>
@@ -69,7 +79,7 @@ export default function MusafirBanner({
             )}
           </span>
           <span className="block text-white/75 text-xs mt-0.5 leading-snug">{line}</span>
-          {variant === 'fasting' && (
+          {variant === 'fasting' && !settled && (
             <span className="block text-white/60 text-[10px] mt-0.5">
               {translateReference('Ṣaḥīḥ al-Bukhārī 1943 · Ṣaḥīḥ', i18n.language)}
             </span>

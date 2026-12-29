@@ -5,7 +5,13 @@ import { CheckIcon, LinkIcon } from '@heroicons/react/24/outline';
 import { type PrayerId, type PrayerStatus, type SalatLog } from '../../hooks/useSalatLog.js';
 import { translateSalatName } from '@bustandeen/core';
 import { translateReference } from '../../utils/localeReference.js';
-import { useMusafir, updateMusafir, jamPartner } from '../../utils/musafir.js';
+import {
+  useMusafir,
+  updateMusafir,
+  jamPartner,
+  getMusafir,
+  openStay,
+} from '../../utils/musafir.js';
 import { isFuturePrayer, RefIcon } from './salatParts.js';
 import HadeethEncLink from '../HadeethEncLink.js';
 
@@ -157,10 +163,16 @@ export default function SalatCardJoining({
               onClick={() => {
                 updateMusafir({ school: 'majority' });
                 toast.success(
-                  t(
-                    'salatTracker.jamSwitched',
-                    'Now following the majority view for this journey.'
-                  ),
+                  // Settled already, and long enough for this view: no longer a traveller.
+                  openStay(getMusafir())
+                    ? t(
+                        'salatTracker.jamSwitchedResident',
+                        'Now following the majority view. In it, a stay as long as yours makes you a resident: pray in full.'
+                      )
+                    : t(
+                        'salatTracker.jamSwitched',
+                        'Now following the majority view for this journey.'
+                      ),
                   {
                     icon: <LinkIcon className="w-4 h-4 shrink-0 text-brand-gold" />,
                   }

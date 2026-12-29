@@ -11,7 +11,10 @@ import {
   QASR_DISTANCE_KM,
   SCHOOLS,
   defaultSchool,
+  arriveMusafir,
   deleteMusafirJourney,
+  departMusafir,
+  discardMusafir,
   dismissTravelHint,
   distanceKm,
   endMusafir,
@@ -21,15 +24,22 @@ import {
   getTravelKazaRule,
   isQasrPrayer,
   jamAllowed,
+  isTravellerNow,
   jamPartner,
   journeyDay,
   musafirAppliesOn,
   musafirAppliesTo,
+  openStay,
+  pastJourneyOf,
+  placeChangedOnJourney,
+  restoreHomePlace,
+  resumeMusafir,
   schoolMeta,
   setDuasSaid,
   setTravelKazaRule,
   startMusafir,
   staysAsResident,
+  suggestMoment,
   suggestStartAfter,
   travelKazaRakat,
   travelRakat,
@@ -38,8 +48,9 @@ import {
   type MusafirState,
   type PastJourney,
 } from './musafir.js';
-import { setAsrMadhab, calcPrayerTimes } from '@bustandeen/core';
+import { addDaysYmd, setAsrMadhab, calcPrayerTimes } from '@bustandeen/core';
 import { MemoryStorage } from '../test/memoryStorage.js';
+import { clearPlace } from '../components/settings/savedPlace.js';
 
 // Audit T2.1. The rules musafir.ts encodes (sources are in the file):
 // - Qaṣr: Ẓuhr, ʿAṣr, ʿIshāʾ become 2 rakʿahs; Fajr (2) and Maghrib (3) never change.
@@ -169,22 +180,26 @@ describe('journey state', () => {
       days: 4,
       startAfter: 'fajr',
       endAfter: undefined, // no saved location: the whole return day counts
+      school: 'majority',
     });
     expect(getMusafir()).toBeNull();
     expect(JSON.parse(store.getItem(MUSAFIR_KEY)!)).toEqual({ active: false });
     expect(getMusafirHistory()).toEqual([trip]);
   });
 
-  it('keeps at most 12 past journeys, newest first', () => {
-    for (let i = 1; i <= 14; i++) {
-      const d = `2026-01-${String(i).padStart(2, '0')}`;
-      startMusafir({ today: d, school: 'majority' });
+  // The limit was 12, which lost journeys (and with them which missed prayers were travel
+  // prayers) after a few months of weekly trips. The bound is now the synced setting's size.
+  it('keeps as many past journeys as one synced setting can hold, newest first', () => {
+    for (let i = 0; i < 80; i++) {
+      const d = addDaysYmd('2026-01-01', i);
+      startMusafir({ today: d, school: 'majority', destination: 'কক্সবাজার সমুদ্র সৈকত' });
       endMusafir(d);
     }
     const history = getMusafirHistory();
-    expect(history).toHaveLength(12);
-    expect(history[0]!.from).toBe('2026-01-14');
-    expect(history[11]!.from).toBe('2026-01-03');
+    expect(history.length).toBeGreaterThan(20);
+    expect(history[0]!.from).toBe(addDaysYmd('2026-01-01', 79));
+    // backend putPrefsSchema refuses a value over 4000, and every other setting sent with it.
+    expect(store.getItem(MUSAFIR_HISTORY_KEY)!.length).toBeLessThan(4000);
   });
 
   it('deleteMusafirJourney removes one entry and ignores bad indexes', () => {
@@ -503,5 +518,252 @@ describe('content integrity', () => {
         expect(ref.grade, r.id).toBeTruthy();
       }
     }
+  });
+});
+
+/** The travel prayers of a range of days, as "12 dhuhr". */
+const travelPrayers = (from: string, days: number): string[] =>
+  Array.from({ length: days }, (_, i) => addDaysYmd(from, i)).flatMap((d) =>
+    PRAYER_ORDER.filter((p) => wasTravelPrayer(getMusafir(), getMusafirHistory(), d, p)).map(
+      (p) => `${d.slice(8)} ${p}`
+    )
+  );
+
+describe('a stay as a resident (SCHOOLS.residentAfterDays: 4+ majority, 15+ Ḥanafī)', () => {
+  const start = (plannedStay: number, school: 'majority' | 'hanafi' = 'hanafi') =>
+    startMusafir({ today: '2026-03-10', startAfter: 'fajr', plannedStay, school });
+
+  it('is full from the prayer after arrival, and travel again after leaving', () => {
+    start(20);
+    arriveMusafir({ date: '2026-03-11', last: 'dhuhr' });
+    expect(openStay(getMusafir())).toEqual({ from: '2026-03-11', after: 'dhuhr' });
+    expect(isTravellerNow(getMusafir())).toBe(false);
+    expect(travelPrayers('2026-03-10', 5)).toEqual([
+      ...['10 dhuhr', '10 asr', '10 maghrib', '10 isha'],
+      ...['11 fajr', '11 dhuhr'],
+    ]);
+    departMusafir({ date: '2026-03-13', last: 'maghrib' });
+    expect(isTravellerNow(getMusafir())).toBe(true);
+    expect(travelPrayers('2026-03-12', 3)).toEqual([
+      '13 isha',
+      ...['14 fajr', '14 dhuhr', '14 asr', '14 maghrib', '14 isha'],
+    ]);
+    // The old length says nothing about the road ahead.
+    expect(staysAsResident(getMusafir()!)).toBe(false);
+  });
+
+  it('there before Fajr, and gone before Fajr: whole days', () => {
+    start(20);
+    arriveMusafir({ date: '2026-03-12' });
+    departMusafir({ date: '2026-03-14' });
+    const days = travelPrayers('2026-03-11', 4).map((x) => x.slice(0, 2));
+    expect([...new Set(days)]).toEqual(['11', '14']);
+  });
+
+  it.each([
+    ['hanafi', 14, true],
+    ['hanafi', 15, false],
+    ['majority', 3, true],
+    ['majority', 4, false],
+  ] as const)('%s, %i days: still a traveller after arriving = %s', (school, days, traveller) => {
+    start(days, school);
+    arriveMusafir({ date: '2026-03-11' });
+    expect(isTravellerNow(getMusafir())).toBe(traveller);
+    expect(musafirAppliesTo(getMusafir(), '2026-03-12', 'dhuhr')).toBe(traveller);
+  });
+
+  it('a corrected length or view changes the open stay, never a finished one', () => {
+    start(10, 'majority');
+    arriveMusafir({ date: '2026-03-11' });
+    updateMusafir({ school: 'hanafi' }); // 10 days: a traveller in this view
+    expect(musafirAppliesTo(getMusafir(), '2026-03-12', 'dhuhr')).toBe(true);
+    updateMusafir({ school: 'majority' });
+    departMusafir({ date: '2026-03-14' });
+    updateMusafir({ school: 'hanafi' });
+    expect(musafirAppliesTo(getMusafir(), '2026-03-12', 'dhuhr')).toBe(false);
+  });
+
+  it('is filed with the journey, two stays included', () => {
+    start(20);
+    arriveMusafir({ date: '2026-03-11' });
+    departMusafir({ date: '2026-03-13' });
+    updateMusafir({ plannedStay: 16 });
+    arriveMusafir({ date: '2026-03-14' });
+    const during = travelPrayers('2026-03-10', 8);
+    const trip = endMusafir('2026-03-17', { date: '2026-03-17', last: 'dhuhr' });
+    expect(trip?.stays).toHaveLength(2);
+    expect(travelPrayers('2026-03-10', 8)).toEqual(during);
+  });
+
+  it('leaving before any prayer there leaves no stay; arriving is never before setting out', () => {
+    start(20);
+    arriveMusafir({ date: '2026-03-01' });
+    expect(openStay(getMusafir())).toEqual({ from: '2026-03-10', after: 'fajr' });
+    departMusafir({ date: '2026-03-10', last: 'fajr' });
+    expect(getMusafir()?.stays).toBeUndefined();
+    arriveMusafir({ date: '2026-03-12' }); // plannedStay is 0 now: no resident
+    expect(openStay(getMusafir())).toBeNull();
+    departMusafir({ date: '2026-03-13' });
+    expect(getMusafir()?.stays).toEqual([{ from: '2026-03-12' }]);
+  });
+
+  it('ignores broken stays from storage and does nothing without a journey', () => {
+    arriveMusafir({ date: '2026-03-12' });
+    departMusafir({ date: '2026-03-12' });
+    expect(getMusafir()).toBeNull();
+    store.setItem(
+      MUSAFIR_KEY,
+      JSON.stringify({
+        active: true,
+        startedAt: '2026-03-10',
+        school: 'hanafi',
+        stays: [
+          null,
+          3,
+          { from: 'x' },
+          { from: '2026-03-11', to: 5 },
+          { from: '2026-03-12', after: 'z' },
+        ],
+      })
+    );
+    expect(getMusafir()!.stays).toEqual([{ from: '2026-03-12' }]);
+  });
+});
+
+describe('ending a journey at the right prayer', () => {
+  const at = (iso: string) => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(iso));
+  };
+  beforeEach(() => store.setItem('bustandeen_location', JSON.stringify(DHAKA)));
+  afterEach(() => vi.useRealTimers());
+
+  it('home during Fajr: no prayer of the return day is a travel prayer', () => {
+    startMusafir({ today: '2026-03-12', school: 'majority' });
+    at('2026-03-15T05:10:00+06:00'); // Fajr has begun, the sun is not up
+    expect(endMusafir('2026-03-15')).toMatchObject({ to: '2026-03-14', endAfter: 'isha', days: 3 });
+    expect(travelPrayers('2026-03-14', 2)).toHaveLength(5);
+  });
+
+  it('home in the forenoon: Fajr was on the road, Ẓuhr is not', () => {
+    startMusafir({ today: '2026-03-12', school: 'majority' });
+    at('2026-03-15T10:00:00+06:00');
+    endMusafir('2026-03-15');
+    expect(travelPrayers('2026-03-15', 1)).toEqual(['15 fajr']);
+    expect(suggestStartAfter('2026-03-15')).toBe('fajr'); // and setting out: Fajr was at home
+  });
+
+  it('a prayer already prayed is behind: joined ʿAṣr too', () => {
+    at('2026-03-15T13:00:00+06:00'); // Ẓuhr is running
+    const done =
+      (...ids: PrayerId[]) =>
+      (p: PrayerId) =>
+        ids.includes(p);
+    const now = () => new Date();
+    expect(suggestMoment('2026-03-15', now())?.last).toBe('fajr');
+    expect(suggestMoment('2026-03-15', now(), done('dhuhr'))?.last).toBe('dhuhr');
+    expect(suggestMoment('2026-03-15', now(), done('dhuhr', 'asr'))?.last).toBe('asr');
+  });
+
+  it('can be set to the day it really ended', () => {
+    startMusafir({ today: '2026-03-01', school: 'majority' });
+    endMusafir('2026-03-15', { date: '2026-03-03', last: 'asr' });
+    expect(getMusafirHistory()[0]).toMatchObject({ to: '2026-03-03', endAfter: 'asr', days: 3 });
+    expect(travelPrayers('2026-03-03', 5)).toEqual(['03 fajr', '03 dhuhr', '03 asr']);
+  });
+
+  it('on and off again before any prayer files nothing; so does a discarded journey', () => {
+    at('2026-03-15T13:00:00+06:00');
+    startMusafir({ today: '2026-03-15', startAfter: 'fajr', school: 'majority' });
+    expect(endMusafir('2026-03-15')).toBeNull();
+    startMusafir({ today: '2026-03-12', school: 'majority' });
+    discardMusafir();
+    expect(getMusafir()).toBeNull();
+    expect(getMusafirHistory()).toEqual([]);
+  });
+
+  it('left after ʿIshāʾ: the journey begins with the next Fajr', () => {
+    startMusafir({ today: '2026-03-12', startAfter: 'isha', school: 'majority' });
+    expect(travelPrayers('2026-03-12', 2)[0]).toBe('13 fajr');
+  });
+
+  it('an ending taken back restores the journey and its place in the history', () => {
+    startMusafir({ today: '2026-03-12', destination: 'Sylhet', school: 'majority' });
+    const before = getMusafir()!;
+    const trip = endMusafir('2026-03-15', { date: '2026-03-15', last: 'asr' });
+    resumeMusafir(before, trip);
+    expect(getMusafir()).toEqual(before);
+    expect(getMusafirHistory()).toEqual([]);
+  });
+});
+
+describe('journeys saved before v5.249.0', () => {
+  it('keep exactly the travel prayers they had', () => {
+    store.setItem(
+      MUSAFIR_HISTORY_KEY,
+      JSON.stringify([
+        { from: '2026-02-01', to: '2026-02-02', days: 2, startAfter: 'asr', endAfter: 'fajr' },
+        { from: '2026-01-10', to: '2026-01-10', days: 1 },
+      ])
+    );
+    store.setItem(
+      MUSAFIR_KEY,
+      JSON.stringify({ active: true, startedAt: '2026-03-10', plannedStay: 20, school: 'hanafi' })
+    );
+    expect(travelPrayers('2026-02-01', 3)).toEqual(['01 maghrib', '01 isha', '02 fajr']);
+    expect(travelPrayers('2026-01-09', 3)).toHaveLength(5);
+    // A long stay without "I've arrived" stays as it was: shortened.
+    expect(travelPrayers('2026-03-10', 30)).toHaveLength(150);
+    expect(pastJourneyOf(getMusafirHistory(), '2026-02-01', 'isha')?.school).toBeUndefined();
+  });
+});
+
+describe('the place the journey began from', () => {
+  const SYLHET = { latitude: 24.8949, longitude: 91.8687, name: 'Sylhet' };
+  it('is offered back only when prayer times follow another place', () => {
+    store.setItem('bustandeen_location', JSON.stringify(DHAKA));
+    startMusafir({ today: '2026-03-12', school: 'majority' });
+    expect(placeChangedOnJourney()).toBeNull();
+    store.setItem('bustandeen_location', JSON.stringify(SYLHET));
+    expect(placeChangedOnJourney()).toEqual({ home: DHAKA, now: SYLHET });
+    restoreHomePlace();
+    expect(JSON.parse(store.getItem('bustandeen_location')!)).toEqual(DHAKA);
+    expect(placeChangedOnJourney()).toBeNull();
+  });
+});
+
+describe('the copy of the place a journey began from', () => {
+  const HOME = 'bustandeen_musafir_home_place';
+  const SYLHET = { latitude: 24.8949, longitude: 91.8687, name: 'Sylhet' };
+  const begin = () => {
+    store.setItem('bustandeen_location', JSON.stringify(DHAKA));
+    startMusafir({ today: '2026-06-10', startAfter: 'fajr', school: 'majority' });
+    expect(store.getItem(HOME)).not.toBeNull();
+  };
+
+  it('goes when the journey ends and prayer times never moved', () => {
+    begin();
+    const before = getMusafir()!;
+    const trip = endMusafir('2026-06-12', { date: '2026-06-12', last: 'asr' });
+    expect(trip).not.toBeNull();
+    expect(store.getItem(HOME)).toBeNull();
+    resumeMusafir(before, trip); // the journey goes on: remembered again
+    expect(store.getItem(HOME)).toBe(JSON.stringify(DHAKA));
+    discardMusafir();
+    expect(store.getItem(HOME)).toBeNull();
+  });
+
+  it('stays after the journey only while there is a place to set back', () => {
+    begin();
+    store.setItem('bustandeen_location', JSON.stringify(SYLHET));
+    endMusafir('2026-06-12', { date: '2026-06-12', last: 'asr' });
+    expect(placeChangedOnJourney()?.home.name).toBe('Dhaka');
+  });
+
+  it('is removed when the saved location is cleared', () => {
+    begin();
+    clearPlace();
+    expect(store.getItem('bustandeen_location')).toBeNull();
+    expect(store.getItem(HOME)).toBeNull();
   });
 });

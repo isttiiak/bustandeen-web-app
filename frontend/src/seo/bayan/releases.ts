@@ -21,6 +21,46 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.249.0',
+    date: '2026-12-29',
+    text: {
+      en: {
+        title: 'Musafir: long stays and exact dates',
+        added: [
+          'Staying long enough to be a resident? Tap “I’ve arrived” when you get there, and the app shows full prayers until you tap “Setting out again”.',
+          'You can choose the day and the last prayer when you arrive, leave or come home, also some days later.',
+          'If you ended a journey too early, you can continue it. If you turned it on by mistake, you can remove it.',
+          'The journey form takes any number of days and shows about how far away your destination is.',
+          'When you are home again, one tap sets your prayer times back to your home place.',
+        ],
+        fixed: [
+          'On the day you come home, only the prayers of the journey count as travel prayers.',
+          'Travel days you open after coming home show the shortened prayers again.',
+          'You can now enter that you left after Isha.',
+          'More than your last 12 journeys are kept.',
+          'The duʿā for riding now has its last sentence, and one line about shortening was corrected from its source.',
+        ],
+      },
+      bn: {
+        title: 'মুসাফির: দীর্ঘ অবস্থান ও সঠিক তারিখ',
+        added: [
+          'মুকীম হওয়ার মতো সময় থাকবেন? পৌঁছে “পৌঁছে গেছি” চাপুন, “আবার রওনা হচ্ছি” চাপা পর্যন্ত অ্যাপ পূর্ণ নামায দেখাবে।',
+          'পৌঁছানো, রওনা হওয়া বা বাড়ি ফেরার দিন ও শেষ নামায এখন বেছে নেওয়া যায়, কয়েক দিন পরেও।',
+          'সফর আগেভাগে শেষ করে ফেললে আবার চালিয়ে যেতে পারবেন। ভুলে চালু হলে মুছে দিতে পারবেন।',
+          'সফরের ফর্মে এখন যেকোনো সংখ্যক দিন লেখা যায়, আর গন্তব্য প্রায় কত দূরে তা দেখা যায়।',
+          'বাড়ি ফিরলে এক চাপেই নামাযের সময় আবার আপনার বাড়ির জায়গা অনুযায়ী করা যায়।',
+        ],
+        fixed: [
+          'বাড়ি ফেরার দিনে এখন শুধু সফরে পড়া নামাযগুলোই সফরের নামায হিসেবে ধরা হয়।',
+          'বাড়ি ফেরার পর সফরের কোনো দিন খুললে আবার কসর নামাযই দেখা যায়।',
+          'এশার পরে রওনা হলে এখন তা লেখা যায়।',
+          'এখন শেষ ১২টির বেশি সফর রাখা হয়।',
+          'বাহনে চড়ার দোয়ায় শেষ বাক্যটি যোগ হয়েছে, আর কসর নিয়ে একটি লাইন উৎস দেখে ঠিক করা হয়েছে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.248.3',
     date: '2026-12-29',
     text: {

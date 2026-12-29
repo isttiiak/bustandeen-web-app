@@ -15,6 +15,8 @@ import { HomeMusafirGlance } from '../components/home/HomeMusafirGlance.js';
 import { HomePrayerHero } from '../components/home/HomePrayerHero.js';
 import { HomeSetupCard } from '../components/home/HomeSetupCard.js';
 import { HomeSpecialBlock } from '../components/home/HomeSpecialBlock.js';
+import { getMusafirHistory, wasTravelPrayer } from '../utils/musafir.js';
+import { salatToday } from '../utils/salatDay.js';
 import { useHomeData } from '../components/home/useHomeData.js';
 
 export default function Home() {
@@ -106,7 +108,7 @@ export default function Home() {
                 log={salatLog}
                 excused={salatExcused.whole}
                 excusedIds={salatExcused.prayers}
-                travelling={!!musafir}
+                travelling={(p) => wasTravelPrayer(musafir, getMusafirHistory(), salatToday(), p)}
                 showAdhkar={homeAdhkar}
               />
             )

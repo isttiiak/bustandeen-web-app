@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import {
+  ArrowRightIcon,
   BookOpenIcon,
   BriefcaseIcon,
   BuildingOfficeIcon,
@@ -29,7 +30,9 @@ export default function MusafirHero({ page }: { page: MusafirPage }) {
     bn,
     lang,
     openForm,
-    setConfirmEnd,
+    askMoment,
+    settled,
+    placeName,
     formOpen,
     fmtDate,
   } = page;
@@ -57,11 +60,15 @@ export default function MusafirHero({ page }: { page: MusafirPage }) {
             })}
           </h2>
           <p className="text-white/75 text-sm mt-1">
-            {musafir.destination
-              ? t('musafir.toDestination', 'On the way to {{place}}', {
-                  place: musafir.destination,
-                })
-              : t('musafir.onTheRoad', 'On the road')}
+            {musafir.destination && settled
+              ? t('musafir.stayingIn', 'Staying in {{place}}', { place: musafir.destination })
+              : settled
+                ? t('musafir.staying', 'Staying at your destination')
+                : musafir.destination && !musafir.stays?.length
+                  ? t('musafir.toDestination', 'On the way to {{place}}', {
+                      place: musafir.destination,
+                    })
+                  : t('musafir.onTheRoad', 'On the road')}
             <span className="text-white/60">
               {' · '}
               {musafir.startAfter
@@ -110,25 +117,58 @@ export default function MusafirHero({ page }: { page: MusafirPage }) {
               <ScissorsIcon className="w-4 h-4 mt-0.5 shrink-0 text-brand-emerald" aria-hidden />
             )}
             <span>
-              {resident
+              {settled
                 ? t(
-                    'musafir.residentWarning',
-                    'You plan to stay {{stay}} days. In the {{school}} view an intended stay of {{limit}}+ days makes you a resident: shorten on the road, then pray in full once you arrive.',
-                    {
-                      stay: musafir.plannedStay,
-                      school: bn ? meta.labelBn : meta.label,
-                      limit: meta.residentAfterDays,
-                    }
+                    'musafir.settledStatus',
+                    'You are a resident here in the {{school}} view: pray in full and fast Ramadan as at home. Tap “Setting out again” when you leave.',
+                    { school: bn ? meta.labelBn : meta.label }
                   )
-                : t(
-                    'musafir.qasrApplies',
-                    'Qaṣr applies: pray Ẓuhr, ʿAṣr and ʿIshāʾ as 2 rak’ahs. Your salat tracker already knows.'
-                  )}
+                : resident
+                  ? t(
+                      'musafir.residentWarning',
+                      'You plan to stay {{stay}} days. In the {{school}} view an intended stay of {{limit}}+ days makes you a resident: shorten on the road, then pray in full once you arrive.',
+                      {
+                        stay: musafir.plannedStay,
+                        school: bn ? meta.labelBn : meta.label,
+                        limit: meta.residentAfterDays,
+                      }
+                    )
+                  : t(
+                      'musafir.qasrApplies',
+                      'Qaṣr applies: pray Ẓuhr, ʿAṣr and ʿIshāʾ as 2 rak’ahs. Your salat tracker already knows.'
+                    )}
             </span>
           </div>
 
+          {placeName && (
+            <p className="mt-2 text-white/70 text-xs leading-relaxed text-left">
+              {t('musafir.timesFollow', 'Prayer times follow {{place}}.', { place: placeName })}{' '}
+              <Link
+                to="/prayer-times?settings=1"
+                className="underline underline-offset-2 hover:text-white"
+              >
+                {t('musafir.timesChange', 'Change it when you are somewhere else')}
+              </Link>
+            </p>
+          )}
+
           <div className="flex flex-wrap justify-center gap-2 mt-4">
-            <Link to="/salat" className={BTN_PRIMARY}>
+            {resident && (
+              <button
+                onClick={() => askMoment(settled ? 'depart' : 'arrive')}
+                className={BTN_PRIMARY}
+              >
+                {settled ? (
+                  <ArrowRightIcon className="w-4 h-4" aria-hidden />
+                ) : (
+                  <BuildingOfficeIcon className="w-4 h-4" aria-hidden />
+                )}
+                {settled
+                  ? t('musafir.departButton', 'Setting out again')
+                  : t('musafir.arriveButton', 'I’ve arrived')}
+              </button>
+            )}
+            <Link to="/salat" className={resident ? BTN_SECONDARY : BTN_PRIMARY}>
               <MosqueIcon className="w-4 h-4" aria-hidden />
               {t('musafir.logPrayers', 'Log today’s prayers')}
             </Link>
@@ -137,7 +177,7 @@ export default function MusafirHero({ page }: { page: MusafirPage }) {
               {t('musafir.edit', 'Edit journey')}
             </button>
             <button
-              onClick={() => setConfirmEnd(true)}
+              onClick={() => askMoment('end')}
               className={`${BTN_SECONDARY} !text-brand-gold !border-brand-gold/40`}
             >
               <HomeIcon className="w-4 h-4" aria-hidden />

@@ -1,4 +1,5 @@
 import toast from 'react-hot-toast';
+import { usePrayedCheck } from '../../hooks/usePrayedCheck.js';
 import { useTranslation } from 'react-i18next';
 import { BriefcaseIcon, ChevronDoubleRightIcon, LanguageIcon } from '@heroicons/react/24/outline';
 import i18n, { LANGUAGES } from '../../i18n.js';
@@ -8,6 +9,7 @@ import {
   journeyDay,
   schoolMeta,
   startMusafir,
+  suggestMoment,
   suggestStartAfter,
   useMusafir,
 } from '../../utils/musafir.js';
@@ -53,13 +55,19 @@ export function LanguageRow() {
 export function MusafirRows() {
   const { t } = useTranslation();
   const musafir = useMusafir();
+  const prayedOn = usePrayedCheck();
   const toggle = (on: boolean) => {
-    const today = salatToday();
+    const now = new Date();
+    const today = salatToday(now);
     if (on) {
-      startMusafir({ today, startAfter: suggestStartAfter(today), school: defaultSchool() });
+      startMusafir({
+        today,
+        startAfter: suggestStartAfter(today, now, prayedOn(today)),
+        school: defaultSchool(),
+      });
       toast.success(t('settings.musafirStarted'));
     } else {
-      endMusafir(today);
+      endMusafir(today, suggestMoment(today, now, prayedOn(today)));
       toast.success(t('settings.musafirEnded'));
     }
   };

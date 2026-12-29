@@ -668,6 +668,64 @@ test('musafir: "I’m home" asks, then ends the journey and welcomes you back', 
   await expectBaseline(page, 'musafir.welcome-closed');
 });
 
+test('musafir: a long stay is full prayers from arriving until setting out again', async ({
+  page,
+}) => {
+  await enterDemo(page, { as: 'brother', at: AT.day, storage: HANAFI_LONG_STAY });
+  await go(page, '/musafir');
+  await press(page, 'I’ve arrived');
+  await expectBaseline(page, 'musafir.arrive-confirm');
+  await page.getByLabel('When did you arrive?').fill('2026-10-14');
+  await press(page, 'Isha');
+  await press(page, 'Yes, I’ve arrived');
+  await expectBaseline(page, 'musafir.settled');
+  expectText(await musafirStorage(page), 'musafir.settled.storage');
+  await go(page, '/salat');
+  await expect(page.getByText('You are a resident where you stay: pray in full.')).toBeVisible();
+  await go(page, '/fasting');
+  await expect(page.getByText(/fast Ramadan as at home/)).toBeVisible();
+  await go(page, '/musafir');
+  await press(page, 'Setting out again');
+  await press(page, 'Yes, I’m leaving');
+  await expect(page.getByText(/Qaṣr applies/)).toBeVisible();
+});
+
+test('salat: a travel day opened once home still reads and is logged shortened', async ({
+  page,
+}) => {
+  await enterDemo(page, {
+    as: 'brother',
+    at: AT.day,
+    storage: {
+      bustandeen_musafir_history: JSON.stringify([
+        { from: '2026-10-12', to: '2026-10-14', endAfter: 'dhuhr', days: 3, school: 'majority' },
+      ]),
+    },
+  });
+  await go(page, '/salat?date=2026-10-13');
+  await expectBaseline(page, 'salat.past-travel-day');
+});
+
+test('musafir: a journey that ended days ago, and one turned on by mistake', async ({ page }) => {
+  await enterDemo(page, { as: 'brother', at: AT.day, storage: JOURNEY });
+  await go(page, '/musafir');
+  await press(page, 'I’m home');
+  await page.getByLabel('When did you get home?').fill('2026-10-14');
+  await press(page, 'Isha');
+  await press(page, 'Yes, I’m home');
+  const stored = () => musafirStorage(page).then((x) => JSON.parse(x) as Record<string, string>);
+  expect(JSON.parse((await stored()).bustandeen_musafir_history!)[0]).toMatchObject({
+    to: '2026-10-14',
+    endAfter: 'isha',
+  });
+  await press(page, /Continue the journey/);
+  expect(JSON.parse((await stored()).bustandeen_musafir!).active).toBe(true);
+  await press(page, 'I’m home');
+  await press(page, /Turned on by mistake/);
+  expect(JSON.parse((await stored()).bustandeen_musafir!)).toEqual({ active: false });
+  expect(JSON.parse((await stored()).bustandeen_musafir_history!)).toHaveLength(1);
+});
+
 test('musafir: removing a past journey asks first', async ({ page }) => {
   await enterDemo(page, { as: 'brother', at: AT.day, storage: JOURNEY });
   await go(page, '/musafir');
