@@ -236,17 +236,17 @@
           <p class="text-white/80 text-xs font-bold flex items-center gap-1.5 mt-3" id="id5">
            "Last prayer you prayed at home that day"
           <div aria-labelledby="id5" class="flex flex-wrap gap-1.5 mt-1.5" role="group">
-           <button aria-pressed="true" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-emerald/15 border-brand-emerald text-brand-emerald" type="button">
+           <button aria-pressed="true" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-emerald/20 border-brand-emerald text-white ring-1 ring-inset ring-brand-emerald shadow-elev-1" type="button">
             "None, left before Fajr"
-           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white" type="button">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
             "Fajr"
-           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white" type="button">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
             "Dhuhr"
-           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white" type="button">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
             "Asr"
-           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white" type="button">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
             "Maghrib"
-           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white" type="button">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
             "Isha"
          <div>
           <label class="block">
@@ -256,29 +256,29 @@
           <p class="text-white/80 text-xs font-bold flex items-center gap-1.5 mt-3" id="id6">
            "Last prayer you prayed on the journey that day"
           <div aria-labelledby="id6" class="flex flex-wrap gap-1.5 mt-1.5" role="group">
-           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white" type="button">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
             "None, home before Fajr"
-           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white" type="button">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
             "Fajr"
-           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white" type="button">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
             "Dhuhr"
-           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white" type="button">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
             "Asr"
-           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white" type="button">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
             "Maghrib"
-           <button aria-pressed="true" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-emerald/15 border-brand-emerald text-brand-emerald" type="button">
+           <button aria-pressed="true" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-emerald/20 border-brand-emerald text-white ring-1 ring-inset ring-brand-emerald shadow-elev-1" type="button">
             "Isha"
          <div>
           <p class="text-white/80 text-xs font-bold flex items-center gap-1.5">
            "Which view do you follow?"
           <div class="flex flex-wrap gap-1.5 mt-1.5">
-           <button aria-pressed="true" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-emerald/15 border-brand-emerald text-brand-emerald" type="button">
+           <button aria-pressed="true" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-emerald/20 border-brand-emerald text-white ring-1 ring-inset ring-brand-emerald shadow-elev-1" type="button">
             "Shāfiʿī · Mālikī · Ḥanbalī"
-           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white" type="button">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
             "Ḥanafī"
          <div class="space-y-4">
           <div>
-           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white" type="button">
+           <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
             "I was a resident there for a while"
            <p class="text-white/65 text-[11px] mt-1.5 leading-relaxed">
             "If you planned to stay 4 days or more in one place. Those prayers count in full."

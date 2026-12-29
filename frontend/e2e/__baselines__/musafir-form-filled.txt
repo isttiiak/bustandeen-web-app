@@ -498,11 +498,11 @@
     <p class="text-white/80 text-xs font-bold flex items-center gap-1.5" id="id7">
      "Last prayer you prayed at home that day"
     <div aria-labelledby="id7" class="flex flex-wrap gap-1.5 mt-1.5" role="group">
-     <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white" type="button">
+     <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
       "None, left before Fajr"
-     <button aria-pressed="true" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-emerald/15 border-brand-emerald text-brand-emerald" type="button">
+     <button aria-pressed="true" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-emerald/20 border-brand-emerald text-white ring-1 ring-inset ring-brand-emerald shadow-elev-1" type="button">
       "Fajr"
-     <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white" type="button">
+     <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
       "Dhuhr"
     <p class="text-white/75 text-xs mt-1.5 leading-relaxed" role="status">
      "Shortening starts with the prayer after Fajr."
@@ -537,17 +537,17 @@
            <path d="<181:524da663>" stroke-linecap="round" stroke-linejoin="round">
           "How many days will you stay there?"
          <div aria-labelledby="id8" class="flex flex-wrap gap-1.5 mt-1.5" role="group">
-          <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white" type="button">
+          <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
            "Not sure / moving on"
-          <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white" type="button">
+          <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
            "2 days"
-          <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white" type="button">
+          <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
            "3 days"
-          <button aria-pressed="true" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-emerald/15 border-brand-emerald text-brand-emerald" type="button">
+          <button aria-pressed="true" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-emerald/20 border-brand-emerald text-white ring-1 ring-inset ring-brand-emerald shadow-elev-1" type="button">
            "5 days"
-          <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white" type="button">
+          <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
            "10 days"
-          <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/70 hover:text-white" type="button">
+          <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
            "20 days"
           <input aria-label="Another number of days" class="min-h-[44px] w-20 rounded-control border border-brand-border bg-brand-surface/50 px-3 text-white text-xs font-bold placeholder:text-white/70 focus:border-brand-emerald focus:outline-none" inputmode="numeric" max="365" min="0" placeholder="Other" type="number" value="" value="">
         <p class="text-white/75 text-xs mt-1.5 leading-relaxed">

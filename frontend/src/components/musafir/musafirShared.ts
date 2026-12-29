@@ -1,3 +1,4 @@
+import { OPTION_OFF, OPTION_ON } from '../bustanStyles.js';
 import { type PrayerId } from '../../hooks/useSalatLog.js';
 
 export const PRAYERS: { id: PrayerId; name: string }[] = [
@@ -17,7 +18,5 @@ export const LABEL = 'text-white/80 text-xs font-bold flex items-center gap-1.5'
 /** A choice chip in the form. */
 export const chip = (on: boolean) =>
   `min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors ${
-    on
-      ? 'bg-brand-emerald/15 border-brand-emerald text-brand-emerald'
-      : 'bg-brand-surface/50 border-brand-border text-white/70 hover:text-white'
+    on ? OPTION_ON : OPTION_OFF
   }`;

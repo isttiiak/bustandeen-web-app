@@ -21,6 +21,36 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.253.0',
+    date: '2026-12-29',
+    text: {
+      en: {
+        title: 'Start a journey from your prayer tracker',
+        added: [
+          'Tap the travel icon on the Salat page to start a journey. The app looks at what you have marked today and asks only about the rest.',
+          'If a prayer is running and not marked, the app asks whether you prayed it at home. On the road it suggests 2 rak’ahs, and you can choose 4.',
+          'Musafir has its own settings page: the view you follow, missed travel prayers, the place for prayer times and past journeys.',
+          'The Musafir page is simpler: today’s five prayers on top, then your journey, the du‘ās and the guide.',
+        ],
+        fixed: [
+          'Travel du‘ās can be read at any time, and marked as said only while you are on a journey.',
+        ],
+        removed: ['The Musafir switch in Settings. The row there now opens the Musafir page.'],
+      },
+      bn: {
+        title: 'সালাত ট্র্যাকার থেকেই সফর শুরু',
+        added: [
+          'সফর শুরু করতে নামায পাতার সফরের আইকনে চাপুন। আজ যা চিহ্ন দিয়েছেন তা দেখে অ্যাপ শুধু বাকিটুকু জিজ্ঞেস করবে।',
+          'কোনো নামাযের ওয়াক্ত চলছে কিন্তু চিহ্ন নেই, তাহলে অ্যাপ জানতে চাইবে বাড়িতে পড়েছেন কি না। পথে পড়লে দুই রাকাত প্রস্তাব করবে, চাইলে চার রাকাত বাছতে পারবেন।',
+          'মুসাফিরের এখন নিজস্ব সেটিংস পাতা আছে: আপনার অনুসৃত মত, সফরে ছুটে যাওয়া নামায, নামাযের সময়ের জায়গা ও আগের সফর।',
+          'মুসাফির পাতা এখন সহজ: উপরে আজকের পাঁচ ওয়াক্ত, তারপর সফর, দোয়া ও নির্দেশিকা।',
+        ],
+        fixed: ['সফরের দোয়া যেকোনো সময় পড়া যায়, তবে পড়েছেন বলে চিহ্ন দেওয়া যায় শুধু সফরে থাকলে।'],
+        removed: ['সেটিংসের মুসাফির সুইচ। সেখানকার সারিটি এখন মুসাফির পাতা খোলে।'],
+      },
+    },
+  },
+  {
     version: '5.252.0',
     date: '2026-12-29',
     text: {
