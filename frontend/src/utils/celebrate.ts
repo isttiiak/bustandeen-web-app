@@ -19,8 +19,8 @@ function burst(options: confetti.Options): void {
   void instance(options);
 }
 
-const EMERALD_GOLD = ['#7a9e6e', '#c9a96e', '#9aba8e', '#d4be8a', '#ffffff'];
-const NIGHT_SKY = ['#c9a96e', '#5a9e8e', '#ffffff', '#e8d9b0'];
+const EMERALD_GOLD = ['#9cb87a', '#e4ba66', '#b8cf9a', '#ecd08f', '#ffffff'];
+const NIGHT_SKY = ['#e4ba66', '#94c0b0', '#ffffff', '#e8d9b0'];
 
 /** Small pop — a single prayer marked done, small wins */
 export function celebrateSmall(): void {

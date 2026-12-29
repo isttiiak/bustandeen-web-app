@@ -24,7 +24,7 @@ const RESOLVED_THEME_KEY = 'bustandeen_theme';
 export const THEME_MODE_EVENT = 'bustandeen:theme-mode';
 
 const THEME_COLOR: Record<ResolvedTheme, string> = {
-  bustandeen: '#1a1812',
+  bustandeen: '#171510',
   'bustandeen-light': '#edefe2',
 };
 

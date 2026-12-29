@@ -107,7 +107,7 @@ export function ReaderAyahPane({
             {/* Transliteration — Latin pronunciation aid (optional) */}
             {showTranslit && current.transliteration && (
               <p
-                className="text-brand-gold/60 italic leading-relaxed max-w-2xl mx-auto"
+                className="text-brand-gold/75 italic leading-relaxed max-w-2xl mx-auto"
                 style={{ fontSize: fs.translit }}
               >
                 {current.transliteration}
@@ -118,7 +118,7 @@ export function ReaderAyahPane({
               {current.translations.map((tr, i) => (
                 <p
                   key={editions[i] ?? i}
-                  className={`${i === 0 ? 'text-white/60' : 'text-brand-info/50'} leading-relaxed`}
+                  className={`${i === 0 ? 'text-white/70' : 'text-brand-info/70'} leading-relaxed`}
                   style={{ fontSize: fs.translation }}
                 >
                   {tr}

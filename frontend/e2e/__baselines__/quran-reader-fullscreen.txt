@@ -127,7 +127,7 @@
           <span class="transition-colors duration-150 rounded px-0.5 cursor-default hover:bg-shade/15">
            "ٱلرَّحِيمِ"
          <div class="space-y-3 max-w-2xl mx-auto">
-          <p class="text-white/60 leading-relaxed" style="font-size: 15px">
+          <p class="text-white/70 leading-relaxed" style="font-size: 15px">
          <p class="text-white/50 text-[10px]">
           <a class="underline" href="https://tanzil.net" rel="noreferrer" target="_blank">
            "Tanzil"

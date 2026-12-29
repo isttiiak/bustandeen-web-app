@@ -528,7 +528,7 @@
           "14"
          <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors bg-brand-pink/25 text-brand-pink ring-2 ring-white/70" title="Period day">
           "15"
-         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors bg-brand-info/30 text-brand-info ring-1 ring-brand-info/40 " title="Estimated ovulation">
+         <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors bg-brand-info/30 text-white ring-1 ring-brand-info/40 " title="Estimated ovulation">
           "16"
          <div class="relative aspect-square rounded-lg grid place-items-center text-[11px] font-bold transition-colors bg-brand-info/15 text-brand-info/80 " title="Fertile window">
           "17"

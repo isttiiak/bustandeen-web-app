@@ -21,6 +21,28 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.252.0',
+    date: '2026-12-29',
+    text: {
+      en: {
+        title: 'A warmer, richer dark theme',
+        added: [
+          'The dark theme is now a warm black with a bronze arch, soft leaf green and gold. Buttons are a deep forest green, and text is clearer.',
+          'Kaza is still gold and Miss is still red, so you can tell them apart at a glance.',
+          'The Quran reading card keeps its colours. Only its text is a little brighter.',
+        ],
+      },
+      bn: {
+        title: 'আরও উষ্ণ ও গাঢ় ডার্ক থিম',
+        added: [
+          'ডার্ক থিমে এখন উষ্ণ কালোর সঙ্গে ব্রোঞ্জ রঙের খিলান, পাতার মতো কোমল সবুজ ও সোনালি রং। বোতামগুলো গাঢ় বন-সবুজ, আর লেখা আরও স্পষ্ট।',
+          'কাযা আগের মতোই সোনালি আর ছুটে যাওয়া নামায লাল, তাই এক নজরেই আলাদা করা যায়।',
+          'কুরআন পড়ার কার্ডের রং আগের মতোই আছে। শুধু লেখা একটু উজ্জ্বল হয়েছে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.251.0',
     date: '2026-12-29',
     text: {

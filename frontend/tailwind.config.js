@@ -30,8 +30,8 @@ export default {
   theme: {
     extend: {
       // Theme tokens live in src/styles/global.css as RGB channels per
-      // data-theme (dark = the original palette). `white` is "ink": real
-      // white on dark, dark ink on the sage-paper light theme. `on-color`
+      // data-theme (dark = warm black and bronze). `white` is "ink": ivory
+      // on dark, dark ink on the sage-paper light theme. `on-color`
       // stays white for text on a solid coloured fill.
       colors: {
         white: c('ink'),
@@ -79,7 +79,7 @@ export default {
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'conic-brand': 'conic-gradient(from 0deg, #7a9e6e, #c9a96e, #c4825a, #7a9e6e)',
+        'conic-brand': 'conic-gradient(from 0deg, #9cb87a, #e4ba66, #de9664, #9cb87a)',
       },
       boxShadow: {
         'elev-1': 'var(--elev-1)',
@@ -88,10 +88,10 @@ export default {
         hover: 'var(--elev-hover)',
         hero: 'var(--elev-hero)',
         glass: '0 20px 60px -20px rgba(0,0,0,0.6)',
-        islamic: '0 10px 40px rgba(122,158,110,0.2)',
-        'glow-emerald': '0 0 24px rgba(122,158,110,0.45)',
-        'glow-gold': '0 0 24px rgba(201,169,110,0.45)',
-        'glow-magenta': '0 0 24px rgba(196,130,90,0.45)',
+        islamic: '0 10px 40px rgba(156,184,122,0.2)',
+        'glow-emerald': '0 0 24px rgba(156,184,122,0.45)',
+        'glow-gold': '0 0 24px rgba(228,186,102,0.45)',
+        'glow-magenta': '0 0 24px rgba(222,150,100,0.45)',
       },
       fontFamily: {
         display: ['"El Messiri"', 'var(--font-bangla)', 'system-ui', 'sans-serif'],
@@ -123,18 +123,18 @@ export default {
     themes: [
       {
         bustandeen: {
-          primary: '#7a9e6e',
-          secondary: '#5a7a50',
-          accent: '#c9a96e',
-          neutral: '#211f16',
-          'base-100': '#0e0d0a',
-          'base-200': '#1a1812',
-          'base-300': '#211f16',
-          'base-content': '#e8e2d4',
-          success: '#7a9e6e',
-          warning: '#c9a96e',
+          primary: '#9cb87a',
+          secondary: '#305836',
+          accent: '#e4ba66',
+          neutral: '#25221a',
+          'base-100': '#0a0907',
+          'base-200': '#171510',
+          'base-300': '#25221a',
+          'base-content': '#f1ebdd',
+          success: '#9cb87a',
+          warning: '#e4ba66',
           error: '#ef4444',
-          info: '#5a9e8e',
+          info: '#94c0b0',
         },
       },
       {
