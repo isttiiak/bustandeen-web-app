@@ -45,7 +45,7 @@ export interface StartSignupInput {
   firstName: string;
   lastName: string;
   email: string;
-  gender: 'male' | 'female';
+  gender?: 'male' | 'female';
   lang: AuthEmailLang;
 }
 
@@ -76,10 +76,11 @@ export async function startSignup(
       tokenHash: hashSignupToken(token),
       firstName: input.firstName,
       lastName: input.lastName,
-      gender: input.gender,
       lang: input.lang,
       expiresAt: new Date(Date.now() + SIGNUP_LINK_MINUTES * 60_000),
       createdAt: new Date(),
+      // An older request for this email may have carried one: this one decides.
+      ...(input.gender ? { gender: input.gender } : { $unset: { gender: 1 } }),
     },
     { upsert: true }
   );
@@ -108,7 +109,7 @@ export async function completeSignup(
   token: string,
   password: string,
   linker: SignupLinker | null = defaultLinker()
-): Promise<{ email: string; gender: 'male' | 'female' }> {
+): Promise<{ email: string; gender?: 'male' | 'female' }> {
   if (!linker) throw new SignupError('Sign-up is not configured here', 503);
   const pending = await findValid(token);
   const displayName = [pending.firstName, pending.lastName].filter(Boolean).join(' ');
@@ -129,5 +130,5 @@ export async function completeSignup(
     throw err;
   }
   await PendingSignup.deleteOne({ _id: pending._id });
-  return { email: pending.email, gender: pending.gender };
+  return { email: pending.email, ...(pending.gender ? { gender: pending.gender } : {}) };
 }

@@ -21,6 +21,26 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.253.2',
+    date: '2026-12-30',
+    text: {
+      en: {
+        title: 'A simpler sign-up',
+        fixed: [
+          'The sign-up form no longer asks whether you are a brother or a sister. The welcome setup asks once afterwards, and you can leave it unanswered.',
+          'A new account now always gets the welcome setup, also in a browser where someone else has used Bustandeen before.',
+        ],
+      },
+      bn: {
+        title: 'অ্যাকাউন্ট খোলা এখন আরও সহজ',
+        fixed: [
+          'অ্যাকাউন্ট খোলার সময় আপনি ভাই নাকি বোন, তা আর জানতে চাওয়া হয় না। অ্যাকাউন্ট খোলার পর শুরুর সেটআপে একবারই জানতে চাওয়া হয়, আর উত্তর না দিলেও চলে।',
+          'নতুন অ্যাকাউন্টে এখন সবসময় শুরুর সেটআপ আসে, একই ব্রাউজারে আগে অন্য কেউ Bustandeen ব্যবহার করে থাকলেও।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.253.1',
     date: '2026-12-29',
     text: {

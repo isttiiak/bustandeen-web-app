@@ -3,8 +3,8 @@ import en from '../locales/en/common.json';
 import bn from '../locales/bn/common.json';
 import code from './GenderGate.tsx?raw';
 
-// T3.2 GenderGate: the banner shown on every signed-in page until a gender is
-// set uses the shared button class and theme tokens, draws no emoji, keeps
+// T3.2 GenderGate: the bar shown to older accounts without a gender
+// uses the shared button class and theme tokens, draws no emoji, keeps
 // text readable (no ink below /70) and its copy has no emoji or em dash in en + bn.
 const DASH_OR_EMOJI = /—|\p{Extended_Pictographic}|[×✓✔→]/u;
 const stripComments = (src: string) => src.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');

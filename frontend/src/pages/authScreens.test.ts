@@ -45,8 +45,7 @@ it('the arch hero is the one rounded-arch, and inputs get labels', () => {
   for (const code of [signIn, signUp, action]) {
     expect(code).not.toContain('rounded-arch');
     const ids = [...code.matchAll(/\bid="([a-z-]+)"/g)].map((m) => m[1]);
-    for (const id of ids.filter((i) => i !== 'signup-gender'))
-      expect(code).toContain(`htmlFor="${id}"`);
+    for (const id of ids) expect(code).toContain(`htmlFor="${id}"`);
   }
   expect(parts).toContain("t('authSignIn.showPassword'");
 });

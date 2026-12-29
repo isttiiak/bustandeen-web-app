@@ -1,38 +1,47 @@
 import { useState } from 'react';
 import { m as motion } from 'framer-motion';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import { useAuthStore } from '../store/useAuthStore.js';
-import { useSetGender } from '../hooks/useUserProfile.js';
-import type { AuthUser } from '../types/api.js';
+import { useSaveGender, useUserProfile } from '../hooks/useUserProfile.js';
+import {
+  isGenderSkipped,
+  isOnboardedLocally,
+  markGenderSkipped,
+  onboardingMode,
+} from '../utils/onboarding.js';
 import { BTN_SECONDARY } from './bustanStyles.js';
 
 /**
- * For signed-in users who have no gender set (Google sign-up, legacy accounts):
- * shows a slim dismissible bar instead of a blocking full-screen overlay.
- * Gender selection now happens on the landing page for guests, so no guest banner here.
+ * A slim dismissible bar for older accounts without a gender. New accounts are
+ * asked in the first-run setup (pages/Onboarding.tsx), so nobody is asked twice:
+ * it waits for the server's profile and stays away from accounts on their way to
+ * the setup. Closed once, it stays closed for that account on this device.
  */
 export default function GenderGate() {
+  const user = useAuthStore((s) => s.user);
+  const { pathname } = useLocation();
+  if (!user || user.gender || pathname === '/welcome') return null;
+  return <GenderBar key={user.uid} uid={user.uid} />;
+}
+
+function GenderBar({ uid }: { uid: string }) {
   const { t } = useTranslation();
-  const { user, setUser } = useAuthStore();
-  const setGender = useSetGender();
+  const { data: profile } = useUserProfile();
+  const saveGender = useSaveGender();
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
-  const [skipped, setSkipped] = useState(
-    () => !!sessionStorage.getItem('bustandeen_gender_skipped')
-  );
+  const [closed, setClosed] = useState(false);
 
-  if (!user || user.gender || skipped) return null;
+  if (!profile || profile.gender || closed || isGenderSkipped(uid)) return null;
+  if (onboardingMode(profile, isOnboardedLocally(uid)) === 'flow') return null;
 
   const save = async (gender: 'male' | 'female') => {
     setSaving(true);
     setError('');
     try {
-      await setGender.mutateAsync(gender);
-      const updated: AuthUser = { ...user, gender };
-      localStorage.setItem('bustandeen_user', JSON.stringify(updated));
-      setUser(updated);
+      await saveGender(gender);
     } catch {
       setError(t('genderGate.error', 'Something went wrong. Please try again.'));
       setSaving(false);
@@ -40,8 +49,8 @@ export default function GenderGate() {
   };
 
   const skip = () => {
-    sessionStorage.setItem('bustandeen_gender_skipped', '1');
-    setSkipped(true);
+    markGenderSkipped(uid);
+    setClosed(true);
   };
 
   return (

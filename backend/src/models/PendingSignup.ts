@@ -12,7 +12,7 @@ interface IPendingSignup extends Document {
   tokenHash: string;
   firstName: string;
   lastName: string;
-  gender: 'male' | 'female';
+  gender?: 'male' | 'female';
   lang: 'en' | 'bn';
   expiresAt: Date;
   createdAt: Date;
@@ -23,7 +23,7 @@ const pendingSignupSchema = new Schema<IPendingSignup>({
   tokenHash: { type: String, required: true },
   firstName: { type: String, default: '' },
   lastName: { type: String, default: '' },
-  gender: { type: String, enum: ['male', 'female'], required: true },
+  gender: { type: String, enum: ['male', 'female'] },
   lang: { type: String, enum: ['en', 'bn'], default: 'en' },
   expiresAt: { type: Date, required: true },
   createdAt: { type: Date, default: Date.now },
