@@ -2,6 +2,18 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.249.1 - Taking back a Miss - 2026-12-29
+
+### Fixed
+
+- **The person's own Miss, taken back on a day the daily count has passed, is automatic again.** Automatic, Miss, Miss used to leave the prayer open and lower the kaza count by one, while the statistics still called it missed. It is now "not logged, counted as owed" again and the count does not change, as for Done and Kaza since v5.248.2.
+- A Miss on a prayer the daily count had left alone (a date held for confirmation or a check-in, a day while "Count kaza debt" was off, a first-day prayer that is not counted, a former rest day) still goes away completely when it is taken back. Done or Kaza on top of such a Miss, taken back, now also leaves the prayer open instead of owed.
+- Unchanged: a day still open, a day before the count began or cleared by a reset, an excused prayer, a prayer paid back by hand.
+
+### Data
+
+- One new optional field, `KazaUnit.uncounted`, set when such a Miss is made. Nothing saved is rewritten, and no index changes. A Miss made before this version on a day while counting was off, or on a former rest day, has no such field: taken back, it stays owed.
+
 ## v5.249.0 - Musafir: long stays and exact dates - 2026-12-29
 
 ### Added

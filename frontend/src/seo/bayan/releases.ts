@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.249.1',
+    date: '2026-12-29',
+    text: {
+      en: {
+        title: 'Taking back a Miss',
+        fixed: [
+          'On a past day that was already counted, tapping Miss again takes your own mark back: the prayer is shown as “Not logged, counted as owed” again, and your kaza count stays the same.',
+        ],
+      },
+      bn: {
+        title: '“ছুটে গেছে” চিহ্ন তুলে নেওয়া',
+        fixed: [
+          'হিসাব হয়ে যাওয়া আগের কোনো দিনে “ছুটে গেছে” আবার চাপলে শুধু আপনার দেওয়া চিহ্নটি উঠে যায়: নামাযটি আবার “চিহ্ন দেওয়া হয়নি, বাকি ধরা হয়েছে” হিসেবে দেখা যায়, আর কাযার সংখ্যা একই থাকে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.249.0',
     date: '2026-12-29',
     text: {
