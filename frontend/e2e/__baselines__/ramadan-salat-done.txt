@@ -148,7 +148,7 @@
            <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
             <path d="<105:cc4257f9>">
            <span class="truncate">
-            "Fard salat"
+            "Fard prayer"
           <p class="font-bold text-2xl leading-tight mt-1 tabular-nums text-brand-emerald">
            "2"
            <span class="text-white/60 text-sm font-bold">
@@ -225,7 +225,7 @@
          <h2 class="font-display text-white font-bold text-base flex items-center gap-2">
           <svg aria-hidden="true" class="w-5 h-5 text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
            <path d="<105:cc4257f9>">
-          "Today's Salat"
+          "Today's Prayers"
          <span class="text-white/80 text-sm font-bold tabular-nums">
           "2"
           "/5"
@@ -261,7 +261,7 @@
              <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="<48:d9d3fbc7>" stroke-linecap="round" stroke-linejoin="round">
              "Kaza"
-            <button aria-expanded="false" aria-label="After-salat options for Dhuhr" class="inline-flex items-center gap-1 px-2 py-1 rounded-control text-[11px] font-bold border transition-colors bg-brand-deep border-brand-border text-white/75 hover:text-white">
+            <button aria-expanded="false" aria-label="After-prayer options for Dhuhr" class="inline-flex items-center gap-1 px-2 py-1 rounded-control text-[11px] font-bold border transition-colors bg-brand-deep border-brand-border text-white/75 hover:text-white">
              <svg aria-hidden="true" class="w-3.5 h-3.5 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
          <div class="rounded-control border transition-colors border-brand-border bg-brand-surface/50">
@@ -295,7 +295,7 @@
              <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="<48:d9d3fbc7>" stroke-linecap="round" stroke-linejoin="round">
              "Kaza"
-            <button aria-expanded="false" aria-label="After-salat options for Maghrib" class="inline-flex items-center gap-1 px-2 py-1 rounded-control text-[11px] font-bold border transition-colors bg-brand-deep border-brand-border text-white/75 hover:text-white">
+            <button aria-expanded="false" aria-label="After-prayer options for Maghrib" class="inline-flex items-center gap-1 px-2 py-1 rounded-control text-[11px] font-bold border transition-colors bg-brand-deep border-brand-border text-white/75 hover:text-white">
              <svg aria-hidden="true" class="w-3.5 h-3.5 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
          <div class="rounded-control border transition-colors border-brand-border bg-brand-surface/50">

@@ -100,7 +100,7 @@ export default function PrayerTimes() {
   return (
     <AnimatedBackground variant="dark">
       <Seo
-        title={t('prayerTimes.seoTitle', 'Prayer Times: Accurate Salat Times for Your Location')}
+        title={t('prayerTimes.seoTitle', 'Prayer Times: Accurate Times for Your Location')}
         description={t(
           'prayerTimes.seoDescription',
           'On-device prayer time calculator for Fajr, Dhuhr, Asr, Maghrib and Isha, with multiple calculation methods, Hanafi/standard Asr settings and a live countdown.'

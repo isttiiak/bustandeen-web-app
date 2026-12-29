@@ -129,7 +129,7 @@ export function useSalatAnalyticsPage() {
       title: t('salatAnalytics.info.journeyTitle', 'Journey'),
       body: t(
         'salatAnalytics.info.journeyBody',
-        "Your tracking history split into phases. A new phase starts each time you start Salat fresh (Settings, Fresh start). Each phase shows how many days it covered and your completion rate across them. The current phase updates live and already includes today's progress so far. Under the phases, the reset tracker lists your Salat fresh starts and your Kaza debt resets, with dates."
+        "Your tracking history split into phases. A new phase starts each time you give Prayer a fresh start (Settings, Fresh start). Each phase shows how many days it covered and your completion rate across them. The current phase updates live and already includes today's progress so far. Under the phases, the reset tracker lists your Prayer fresh starts and your Kaza debt resets, with dates."
       ),
     },
     kazaInsights: {

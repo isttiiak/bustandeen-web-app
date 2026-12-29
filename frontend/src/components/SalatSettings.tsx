@@ -154,7 +154,7 @@ export default function SalatSettings({ open, onClose }: { open: boolean; onClos
               <section>
                 <h3 className={SECTION_TITLE}>
                   <ListBulletIcon className="w-4 h-4 text-brand-emerald" aria-hidden="true" />
-                  {t('salatSettings.tasbihTitle', 'After-ṣalāh tasbīḥ')}
+                  {t('salatSettings.tasbihTitle', 'After-prayer tasbīḥ')}
                 </h3>
                 <p className="text-white/70 text-xs mt-1 leading-relaxed">
                   {t(

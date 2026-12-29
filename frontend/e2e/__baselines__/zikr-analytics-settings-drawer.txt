@@ -1062,7 +1062,7 @@
            <p class="text-brand-emerald font-black text-lg shrink-0">
             "200"
          <p class="text-white/70 text-[10px] leading-relaxed">
-          "Counter sessions come from real taps and show their start and end. Each time you use Log counts, it is listed as its own row with the time you logged it. The tasbih the salat tracker adds for you isn't listed here."
+          "Counter sessions come from real taps and show their start and end. Each time you use Log counts, it is listed as its own row with the time you logged it. The tasbih the prayer tracker adds for you isn't listed here."
  <div class="fixed inset-0 z-[65] bg-black/70 backdrop-blur-sm" style="opacity: 1">
  <aside aria-label="Zikr settings" aria-modal="true" class="fixed right-0 top-0 bottom-0 z-[70] w-full max-w-sm bg-brand-deep border-l border-brand-border shadow-elev-3 overflow-y-auto" role="dialog" style="transform: none">
   <div class="sticky top-0 z-10 flex items-center justify-between px-5 pt-5 pb-3 bg-brand-deep/95 backdrop-blur border-b border-brand-border">

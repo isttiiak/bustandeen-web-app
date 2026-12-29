@@ -632,7 +632,7 @@
              <path d="<157:3e248d37>" stroke-linecap="round" stroke-linejoin="round">
             "I'm currently pregnant"
            <p class="text-white/70 text-xs leading-relaxed mt-0.5">
-            "Pauses period predictions and shows a week count instead. Does not change your salat or fasting tracking."
+            "Pauses period predictions and shows a week count instead. Does not change your prayer or fasting tracking."
           <span class="relative inline-flex shrink-0 items-center w-9 h-5 ">
            <input aria-label="I'm currently pregnant" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=false>
            <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-emerald peer-checked:border-brand-emerald">
@@ -655,7 +655,7 @@
            "Paused for now"
           <ul class="space-y-1 text-white/80 list-disc pl-4 marker:text-brand-pink">
            <li>
-            "Ṣalāt: fully excused,"
+            "Prayer: fully excused,"
             <span class="font-bold text-brand-pink">
              "never made up"
             "("
@@ -745,7 +745,7 @@
            <ul class="space-y-1 list-disc pl-4 marker:text-brand-gold">
             <li>
              <span class="font-bold text-white">
-              "Ṣalāt resumes"
+              "Prayer resumes"
              ":"
              "perform wuḍū for each prayer time"
             <li>
@@ -822,12 +822,12 @@
        "· v"
        "<version>"
  <div class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm grid place-items-center p-4" style="opacity: 1">
-  <div aria-label="Welcome back to salat" class="w-full max-w-sm rounded-card bg-brand-deep border shadow-elev-3 p-6 space-y-4 border-brand-emerald/40 max-h-[85vh] overflow-y-auto" role="dialog" style="transform: none">
+  <div aria-label="Welcome back to prayer" class="w-full max-w-sm rounded-card bg-brand-deep border shadow-elev-3 p-6 space-y-4 border-brand-emerald/40 max-h-[85vh] overflow-y-auto" role="dialog" style="transform: none">
    <h3 class="font-display text-white font-bold text-xl flex items-center gap-2">
     <svg aria-hidden="true" class="w-6 h-6 text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
      <path d="<71:0249aea7>">
      <path d="<31:734cf3fb>">
-    "Welcome back to salat"
+    "Welcome back to prayer"
    <p class="text-white/70 text-xs leading-relaxed">
     "Perform ghusl the way the Prophet ﷺ did"
     "("
@@ -894,7 +894,7 @@
      ")"
     "."
    <p class="text-brand-emerald text-xs leading-relaxed">
-    "Then pray the ṣalāt of the time you're now in. There are no past prayers to make up"
+    "Then pray the prayer of the time you're now in. There are no past prayers to make up"
     "("
     <a class="underline underline-offset-2" href="https://sunnah.com/muslim:335" rel="noreferrer" target="_blank">
      "Muslim 335"

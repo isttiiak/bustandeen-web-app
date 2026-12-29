@@ -658,7 +658,7 @@
              <path d="<157:3e248d37>" stroke-linecap="round" stroke-linejoin="round">
             "আমি বর্তমানে গর্ভবতী"
            <p class="text-white/70 text-xs leading-relaxed mt-0.5">
-            "মাসিকের অনুমান বন্ধ রেখে কত সপ্তাহ চলছে তা দেখায়। নামায বা রোজার হিসাব বদলায় না।"
+            "মাসিকের অনুমান বন্ধ রেখে কত সপ্তাহ চলছে তা দেখায়। নামাজ বা রোজার হিসাব বদলায় না।"
           <span class="relative inline-flex shrink-0 items-center w-9 h-5 ">
            <input aria-label="আমি বর্তমানে গর্ভবতী" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=false>
            <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-emerald peer-checked:border-brand-emerald">
@@ -681,7 +681,7 @@
            "আপাতত স্থগিত"
           <ul class="space-y-1 text-white/80 list-disc pl-4 marker:text-brand-pink">
            <li>
-            "নামায: পুরোপুরি ছাড়,"
+            "নামাজ: পুরোপুরি ছাড়,"
             <span class="font-bold text-brand-pink">
              "কখনো কাযা করা হয় না"
             "("
@@ -799,9 +799,9 @@
            <ul class="space-y-1 list-disc pl-4 marker:text-brand-gold">
             <li>
              <span class="font-bold text-white">
-              "সালাত পুনরায় শুরু হয়"
+              "নামাজ পুনরায় শুরু হয়"
              ":"
-             "প্রতিটি নামাযের সময় ওযু করুন"
+             "প্রতিটি নামাজের সময় ওযু করুন"
             <li>
              <span class="font-bold text-white">
               "রোজা রাখা যাবে"

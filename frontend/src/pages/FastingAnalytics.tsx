@@ -333,7 +333,7 @@ export default function FastingAnalytics() {
                         <p className="text-white/70 text-xs">
                           {t(
                             'fastingAnalytics.correlationSubtitle',
-                            'Your salat, zikr, and Quran on fasting days vs. others, last {{days}} days',
+                            'Your prayers, zikr, and Quran on fasting days vs. others, last {{days}} days',
                             { days: correlation.windowDays }
                           )}
                         </p>
@@ -341,7 +341,7 @@ export default function FastingAnalytics() {
                       <div className="space-y-2.5">
                         {[
                           {
-                            label: t('fastingAnalytics.correlationSalat', 'Salat completion'),
+                            label: t('fastingAnalytics.correlationSalat', 'Prayer completion'),
                             fasting: correlation.fastingDays.avgSalatCompletionPct,
                             rest: correlation.nonFastingDays.avgSalatCompletionPct,
                             unit: '%',

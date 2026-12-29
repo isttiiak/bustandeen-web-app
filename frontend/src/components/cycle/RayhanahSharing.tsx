@@ -114,7 +114,7 @@ export default function RayhanahSharing({ page }: { page: RayhanahPage }) {
             <p className="text-white/70 text-xs leading-relaxed mt-0.5">
               {t(
                 'rayhanah.pregnancyToggleDesc',
-                'Pauses period predictions and shows a week count instead. Does not change your salat or fasting tracking.'
+                'Pauses period predictions and shows a week count instead. Does not change your prayer or fasting tracking.'
               )}
             </p>
           </div>

@@ -121,7 +121,7 @@ export default function DailyActivityPanel({ series }: { series: DailyActivitySe
 
   const measures: { key: Measure; label: string }[] = [
     { key: 'active', label: t('adminHome.dailyOpened', 'Opened the app') },
-    { key: 'salat', label: t('adminHome.dailySalat', 'Logged salat') },
+    { key: 'salat', label: t('adminHome.dailySalat', 'Logged prayers') },
     { key: 'zikr', label: t('adminHome.dailyZikr', 'Logged zikr') },
     { key: 'quran', label: t('adminHome.dailyQuran', 'Logged Quran') },
     { key: 'fasting', label: t('adminHome.dailyFasting', 'Logged a fast') },
@@ -202,7 +202,7 @@ export default function DailyActivityPanel({ series }: { series: DailyActivitySe
       <p className="text-[11px] text-white/70">
         {t(
           'adminHome.dailyNote',
-          'Counts only, never who. Days are Bangladesh days. "Opened the app" counts each person once a day from {{since}}; the logged numbers come from the worship logs (salat counts Done or Kaza, not the automatic Miss).',
+          'Counts only, never who. Days are Bangladesh days. "Opened the app" counts each person once a day from {{since}}; the logged numbers come from the worship logs (prayers count Done or Kaza, not the automatic Miss).',
           { since: activeSince ?? '–' }
         )}
       </p>

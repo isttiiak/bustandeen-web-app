@@ -115,7 +115,7 @@ export function ZikrSessionsCard({
       <p className="text-white/70 text-[10px] leading-relaxed">
         {t(
           'zikrAnalytics.sessions.note',
-          "Sessions come from real taps on the counter. Counts you add with Log missed counts show as a manual log with no clock time, and the tasbih the salat tracker adds for you isn't listed here."
+          "Sessions come from real taps on the counter. Counts you add with Log missed counts show as a manual log with no clock time, and the tasbih the prayer tracker adds for you isn't listed here."
         )}
       </p>
     </div>

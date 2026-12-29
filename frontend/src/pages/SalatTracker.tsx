@@ -160,7 +160,7 @@ export default function SalatTracker() {
     // with two radii and theme elevations, SVG icons only, no glows.
     <div className="min-h-screen bg-brand-void">
       <Seo
-        title={t('salatTracker.seoTitle', 'Salat Tracker: Log Your 5 Daily Prayers')}
+        title={t('salatTracker.seoTitle', 'Prayer Tracker: Log Your 5 Daily Prayers')}
         description={t(
           'salatTracker.seoDescription',
           "Track Fajr, Dhuhr, Asr, Maghrib and Isha with on-time/late/kaza logging, Jumu'ah tracking, streaks and automatic missed-prayer (kaza) debt accrual."
@@ -168,7 +168,7 @@ export default function SalatTracker() {
         path="/salat"
       />
       {/* ── Tab navigation ── */}
-      <h1 className="sr-only">{t('salatTracker.title', 'Salat Tracker')}</h1>
+      <h1 className="sr-only">{t('salatTracker.title', 'Prayer Tracker')}</h1>
       <div className="px-4 pt-3 pb-0 flex items-center gap-2">
         <div className="flex-1 min-w-0">
           <TabNav

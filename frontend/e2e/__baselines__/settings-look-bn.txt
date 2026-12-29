@@ -91,7 +91,7 @@
              <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="<37:85aca009>" stroke-linecap="round" stroke-linejoin="round">
               <path d="<78:3543606e>" stroke-linecap="round" stroke-linejoin="round">
-             "নামাযের সময়ের অবস্থান"
+             "নামাজের সময়ের অবস্থান"
             <a aria-current="page" class="flex items-center gap-3 min-h-[44px] rounded-control border px-3 py-2 text-sm font-semibold leading-snug transition-colors border-brand-gold/40 bg-brand-surface text-white shadow-elev-1 " data-discover="true" href="/settings/look">
              <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="<407:d059f1dc>" stroke-linecap="round" stroke-linejoin="round">

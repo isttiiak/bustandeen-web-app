@@ -54,14 +54,14 @@ test('the Home card walks through location, madhab and habits, then orders Home'
   // Only Zikr is on Home to start, with the goals card (Istiak, 2026-10-14)
   const onHome = (h: string) => page.getByRole('switch', { name: `Show ${h} on Home` });
   await expect(onHome('Zikr')).toBeChecked();
-  for (const h of ['Salat', 'Quran', 'Fasting']) await expect(onHome(h)).not.toBeChecked();
+  for (const h of ['Prayer', 'Quran', 'Fasting']) await expect(onHome(h)).not.toBeChecked();
   await expect(page.getByRole('switch', { name: "Today's goals card" })).toBeChecked();
   await expect(page.getByText('Start small: Zikr and the goals card are on.')).toBeVisible();
   await page.getByRole('button', { name: 'Move Quran up' }).click();
   await page.getByRole('button', { name: 'Move Quran up' }).click();
   expect(await order()).toEqual(['quran', 'salat', 'zikr', 'fasting']);
   await expect(page.getByRole('button', { name: 'Move Quran up' })).toBeDisabled();
-  await onHome('Salat').check();
+  await onHome('Prayer').check();
   await onHome('Quran').check();
   await page
     .getByRole('radiogroup', { name: 'Daily Quran goal' })
@@ -107,7 +107,7 @@ async function toHabitsStep(page: Page) {
 
 test('the timeline can be left off; the arch prayer row always stays', async ({ page }) => {
   await toHabitsStep(page);
-  await page.getByRole('switch', { name: 'Show Salat on Home' }).uncheck();
+  await page.getByRole('switch', { name: 'Show Prayer on Home' }).uncheck();
   await page.getByRole('button', { name: 'Start', exact: true }).click();
   await expect(page).toHaveURL(/\/$/);
   expect(await page.evaluate(() => localStorage.getItem('bustandeen_home_timeline'))).toBe('0');
@@ -117,7 +117,7 @@ test('the timeline can be left off; the arch prayer row always stays', async ({ 
 test('no habit on Home keeps the goals card; the card can go when one is on', async ({ page }) => {
   await toHabitsStep(page);
   const goals = page.getByRole('switch', { name: "Today's goals card" });
-  for (const h of ['Salat', 'Zikr', 'Quran', 'Fasting']) {
+  for (const h of ['Prayer', 'Zikr', 'Quran', 'Fasting']) {
     await page.getByRole('switch', { name: `Show ${h} on Home` }).uncheck();
   }
   await expect(goals).toBeChecked();
@@ -164,7 +164,7 @@ test('the setup is in Bangla when the app is', async ({ page, context }) => {
   await page.goto('/demo/brother');
   await expect(page.getByText('ডেমো মোড')).toBeVisible();
   await setupCard(page).getByRole('link', { name: 'সাজিয়ে নিন' }).click();
-  await expect(page.getByRole('heading', { name: 'আপনি কোথায় সালাত আদায় করেন?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'আপনি কোথায় নামাজ আদায় করেন?' })).toBeVisible();
   await page.getByRole('button', { name: 'অবস্থান ছাড়াই এগিয়ে যান' }).click();
   await expect(page.getByRole('radio', { name: /হানাফী/ })).toContainText('বাংলাদেশ-এ প্রচলিত');
 });

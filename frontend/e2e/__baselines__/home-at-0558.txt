@@ -120,7 +120,7 @@
            "in"
            "5h 51m"
            ")"
-        <a aria-label="Today's prayers, open Salat" class="relative z-10 block mt-3 mx-auto w-fit rounded-control px-1 py-1 hover:bg-white/5 active:scale-[0.98] transition" data-discover="true" data-testid="arch-prayer-row" href="/salat">
+        <a aria-label="Today's prayers, open the Prayer Tracker" class="relative z-10 block mt-3 mx-auto w-fit rounded-control px-1 py-1 hover:bg-white/5 active:scale-[0.98] transition" data-discover="true" data-testid="arch-prayer-row" href="/salat">
          <div class="relative">
           <span aria-hidden="true" class="absolute top-[11px] h-0.5 rounded-full bg-brand-border" style="left: 22px; right: 22px">
           <span aria-hidden="true" class="absolute top-[11px] h-0.5 rounded-full bg-brand-emerald" style="left: 22px; width: 60px">
@@ -232,7 +232,7 @@
           <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
            <path d="<105:cc4257f9>">
           <h3 class="font-display text-sm sm:text-base font-semibold text-white flex-1 min-w-0 truncate">
-           "Salat Tracker"
+           "Prayer Tracker"
           <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/40 group-hover:text-white/70 transition-colors" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
            <path d="<25:4a69be8b>" stroke-linecap="round" stroke-linejoin="round">
          <div class="flex items-baseline flex-wrap gap-x-2">
@@ -240,7 +240,7 @@
            "3/5"
           <span class="text-white/50 text-[11px] font-semibold uppercase tracking-wide">
            "Today"
-         <div aria-label="Salat Tracker" aria-valuemax="100" aria-valuemin="0" aria-valuenow="60" class="h-1.5 rounded-full bg-brand-border overflow-hidden mt-2" role="progressbar">
+         <div aria-label="Prayer Tracker" aria-valuemax="100" aria-valuemin="0" aria-valuenow="60" class="h-1.5 rounded-full bg-brand-border overflow-hidden mt-2" role="progressbar">
           <span class="block h-full bg-brand-emerald rounded-full" style="width: 60%">
          <div class="mt-2.5 pt-2 border-t border-brand-border/60 flex flex-wrap items-center gap-1.5">
           <div class="tooltip tooltip-bottom" data-tip="8 days in a row, mā shāʾ Allāh">

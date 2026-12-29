@@ -101,10 +101,10 @@ export const NAFL_TYPE_META: NaflTypeMeta[] = [
     arabic: 'التهجد',
     emoji: '🌙',
     shortNote: 'Night prayer — last third of night',
-    shortNoteBn: 'রাতের নামায — রাতের শেষ তৃতীয়াংশ',
+    shortNoteBn: 'রাতের নামাজ — রাতের শেষ তৃতীয়াংশ',
     fullNote:
       "The most virtuous voluntary prayer after the obligatory. 2–12 rak'ahs. Finish with Witr.",
-    fullNoteBn: 'ফরযের পর সর্বাধিক ফযীলতপূর্ণ নফল নামায। ২-১২ রাকাত। বিতর দিয়ে শেষ করুন।',
+    fullNoteBn: 'ফরযের পর সর্বাধিক ফযীলতপূর্ণ নফল নামাজ। ২-১২ রাকাত। বিতর দিয়ে শেষ করুন।',
     hadith:
       '"The best prayer after the obligatory prayers is the night prayer." — Ṣaḥīḥ Muslim 1163',
     hadithBn: '"ফরয নামাযের পর সর্বোত্তম নামায হলো রাতের নামায।" — সহীহ মুসলিম ১১৬৩',
@@ -184,7 +184,7 @@ export const NAFL_TYPE_META: NaflTypeMeta[] = [
     fullNote:
       '"Whoever performs wudu like this wudu of mine, then prays two rak\'ahs without letting his mind wander, his past sins are forgiven." Bilāl (RA) said the deed he hoped in most was that after every wudu, day or night, he prayed as much as was written for him.',
     fullNoteBn:
-      '"যে আমার এই ওযুর মতো ওযু করে, তারপর মনকে অন্যদিকে যেতে না দিয়ে দুই রাকাত নামায পড়ে, তার আগের গুনাহ মাফ করে দেওয়া হয়।" বিলাল (রা) বলেছিলেন, তাঁর সবচেয়ে আশার আমল হলো: দিনে বা রাতে যখনই ওযু করেছেন, সেই ওযু দিয়ে যতটুকু তাঁর ভাগ্যে লেখা ছিল ততটুকু নামায পড়েছেন।',
+      '"যে আমার এই ওযুর মতো ওযু করে, তারপর মনকে অন্যদিকে যেতে না দিয়ে দুই রাকাত নামায পড়ে, তার আগের গুনাহ মাফ করে দেওয়া হয়।" বিলাল (রা) বলেছিলেন, তাঁর সবচেয়ে আশার আমল হলো: দিনে বা রাতে যখনই ওযু করেছেন, সেই ওযু দিয়ে যতটুকু তাঁর ভাগ্যে লেখা ছিল ততটুকু নামাজ পড়েছেন।',
     hadith: 'Ṣaḥīḥ al-Bukhārī 159, 1149',
     hadithBn: 'সহীহ বুখারী ১৫৯, ১১৪৯',
     hadithUrl: 'https://sunnah.com/bukhari:159',
@@ -200,7 +200,7 @@ export const NAFL_TYPE_META: NaflTypeMeta[] = [
     fullNote:
       '"When one of you enters the mosque, let him not sit until he has prayed two rak\'ahs." Do not sit before praying them.',
     fullNoteBn:
-      '"তোমাদের কেউ মসজিদে প্রবেশ করলে দুই রাকাত নামায না পড়া পর্যন্ত যেন না বসে।" নামায না পড়ে বসবেন না।',
+      '"তোমাদের কেউ মসজিদে প্রবেশ করলে দুই রাকাত নামায না পড়া পর্যন্ত যেন না বসে।" নামাজ না পড়ে বসবেন না।',
     hadith: 'Ṣaḥīḥ Muslim 714',
     hadithBn: 'সহীহ মুসলিম ৭১৪',
     hadithUrl: 'https://sunnah.com/muslim:714',
@@ -232,7 +232,7 @@ export const NAFL_TYPE_META: NaflTypeMeta[] = [
     fullNote:
       "\"The Prophet ﷺ used to teach us Istikharah for all our affairs as he would teach a surah of the Qur'an.\" Pray two rak'ahs then recite the Istikharah du'a.",
     fullNoteBn:
-      '"নবী ﷺ আমাদের সকল বিষয়ে ইস্তিখারা শেখাতেন, যেমন তিনি কুরআনের একটি সূরা শেখাতেন।" দুই রাকাত নামায পড়ে ইস্তিখারার দু\'আ পড়ুন।',
+      '"নবী ﷺ আমাদের সকল বিষয়ে ইস্তিখারা শেখাতেন, যেমন তিনি কুরআনের একটি সূরা শেখাতেন।" দুই রাকাত নামাজ পড়ে ইস্তিখারার দু\'আ পড়ুন।',
     hadith: 'Ṣaḥīḥ al-Bukhārī 1166',
     hadithBn: 'সহীহ বুখারী ১১৬৬',
     hadithUrl: 'https://sunnah.com/bukhari:1166',
@@ -244,11 +244,11 @@ export const NAFL_TYPE_META: NaflTypeMeta[] = [
     arabic: 'التراويح',
     emoji: '🌙',
     shortNote: 'Ramadan night prayers',
-    shortNoteBn: 'রমযানের রাতের নামায',
+    shortNoteBn: 'রমজানের রাতের নামাজ',
     fullNote:
       '8 or 20 rak\'ahs after Isha in Ramadan. "Whoever prays in Ramadan with faith and seeking reward, his past sins are forgiven."',
     fullNoteBn:
-      'রমযানে এশার পর ৮ অথবা ২০ রাকাত। "যে ব্যক্তি ঈমানসহ ও সওয়াবের আশায় রমযানে নামায পড়ে, তার অতীতের গুনাহ ক্ষমা করে দেওয়া হয়।"',
+      'রমজানে এশার পর ৮ অথবা ২০ রাকাত। "যে ব্যক্তি ঈমানসহ ও সওয়াবের আশায় রমযানে নামায পড়ে, তার অতীতের গুনাহ ক্ষমা করে দেওয়া হয়।"',
     hadith: 'Ṣaḥīḥ al-Bukhārī 37',
     hadithBn: 'সহীহ বুখারী ৩৭',
     hadithUrl: 'https://sunnah.com/bukhari:37',

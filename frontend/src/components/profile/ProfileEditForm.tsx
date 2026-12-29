@@ -167,7 +167,7 @@ export default function ProfileEditForm({
                 <span>
                   {t(
                     'profile.genderFemaleNote',
-                    "You'll see Rayhanah: cycle-aware salat and fasting tracking, just for you."
+                    "You'll see Rayhanah: cycle-aware prayer and fasting tracking, just for you."
                   )}
                 </span>
               </p>

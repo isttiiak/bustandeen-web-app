@@ -394,7 +394,7 @@
           <path d="<48:f4c03581>">
          "রোজার কাযা"
         <p class="text-white/70 text-xs mt-0.5 leading-relaxed">
-         "মাসিকের কারণে বাদ পড়া রমযানের রোজা পরে কাযা করতে হয়"
+         "মাসিকের কারণে বাদ পড়া রমজানের রোজা পরে কাযা করতে হয়"
          "("
          <a class="underline" href="https://sunnah.com/muslim:335" rel="noreferrer" target="_blank">
           "মুসলিম ৩৩৫"

@@ -40,13 +40,13 @@
        <span class="font-display font-bold text-white text-sm hidden sm:inline group-hover:text-brand-emerald transition-colors">
         "Bustandeen"
       <div class="flex items-center gap-0.5 min-w-0">
-       <button aria-label="Back: Salat Tracker" class="flex items-center gap-1 px-2 py-1.5 rounded-xl border border-brand-border/60 bg-brand-deep/60 hover:shadow-hover text-white/80 hover:text-white hover:bg-white/10 transition-all text-xs font-medium flex-shrink-0">
+       <button aria-label="Back: Prayer Tracker" class="flex items-center gap-1 px-2 py-1.5 rounded-xl border border-brand-border/60 bg-brand-deep/60 hover:shadow-hover text-white/80 hover:text-white hover:bg-white/10 transition-all text-xs font-medium flex-shrink-0">
         <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
          <path d="<35:e79ca031>" stroke-linecap="round" stroke-linejoin="round">
         <span class="hidden sm:inline">
          <svg aria-hidden="true" class="inline w-3.5 h-3.5 -mt-0.5" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
           <path d="<105:cc4257f9>">
-         "Salat Tracker"
+         "Prayer Tracker"
        <div class="flex items-center gap-1 min-w-0 pl-1">
         <span class="text-white/15 text-sm hidden sm:inline">
          "|"

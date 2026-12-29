@@ -125,11 +125,11 @@ export default function RayhanahDialogs({ page }: { page: RayhanahPage }) {
               exit={{ scale: 0.95, y: 10 }}
               className={`${DIALOG} border-brand-emerald/40 max-h-[85vh] overflow-y-auto`}
               role="dialog"
-              aria-label={t('rayhanah.welcomeBackToSalat', 'Welcome back to salat')}
+              aria-label={t('rayhanah.welcomeBackToSalat', 'Welcome back to prayer')}
             >
               <h3 className="font-display text-white font-bold text-xl flex items-center gap-2">
                 <DropIcon className="w-6 h-6 text-brand-emerald" />
-                {t('rayhanah.welcomeBackToSalat', 'Welcome back to salat')}
+                {t('rayhanah.welcomeBackToSalat', 'Welcome back to prayer')}
               </h3>
               <p className={NOTE}>
                 {t('rayhanah.performGhuslIntro', 'Perform ghusl the way the Prophet ﷺ did')} (
@@ -176,12 +176,12 @@ export default function RayhanahDialogs({ page }: { page: RayhanahPage }) {
               <p className="text-brand-emerald text-xs leading-relaxed">
                 {ghuslPastOwed ? (
                   // Days after her last excused day count, so "no past prayers" would be wrong.
-                  t('rayhanah.lastDay.prayNow', "Then pray the ṣalāt of the time you're now in.")
+                  t('rayhanah.lastDay.prayNow', "Then pray the prayer of the time you're now in.")
                 ) : (
                   <>
                     {t(
                       'rayhanah.prayCurrentTime',
-                      "Then pray the ṣalāt of the time you're now in. There are no past prayers to make up"
+                      "Then pray the prayer of the time you're now in. There are no past prayers to make up"
                     )}{' '}
                     (<Ref href="https://sunnah.com/muslim:335" label="Muslim 335" />
                     ).

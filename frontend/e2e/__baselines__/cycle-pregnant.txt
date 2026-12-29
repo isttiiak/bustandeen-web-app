@@ -91,7 +91,7 @@
         <h2 class="font-display text-3xl font-bold text-white leading-tight">
          "Week 20"
         <p class="text-white/75 text-sm leading-relaxed max-w-md mx-auto">
-         "May Allah grant you ease and a safe delivery. Cycle predictions are paused while you're expecting. Salat and fasting are unaffected by pregnancy alone."
+         "May Allah grant you ease and a safe delivery. Cycle predictions are paused while you're expecting. Prayer and fasting are unaffected by pregnancy alone."
         <p class="text-white/70 text-xs">
          "Expected due date: Feb 10, 2027"
        <section class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-5">
@@ -270,7 +270,7 @@
              <path d="<157:3e248d37>" stroke-linecap="round" stroke-linejoin="round">
             "I'm currently pregnant"
            <p class="text-white/70 text-xs leading-relaxed mt-0.5">
-            "Pauses period predictions and shows a week count instead. Does not change your salat or fasting tracking."
+            "Pauses period predictions and shows a week count instead. Does not change your prayer or fasting tracking."
           <span class="relative inline-flex shrink-0 items-center w-9 h-5 ">
            <input aria-label="I'm currently pregnant" checked="" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=true>
            <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-emerald peer-checked:border-brand-emerald">
@@ -295,7 +295,7 @@
            "Paused for now"
           <ul class="space-y-1 text-white/80 list-disc pl-4 marker:text-brand-pink">
            <li>
-            "Ṣalāt: fully excused,"
+            "Prayer: fully excused,"
             <span class="font-bold text-brand-pink">
              "never made up"
             "("
@@ -385,7 +385,7 @@
            <ul class="space-y-1 list-disc pl-4 marker:text-brand-gold">
             <li>
              <span class="font-bold text-white">
-              "Ṣalāt resumes"
+              "Prayer resumes"
              ":"
              "perform wuḍū for each prayer time"
             <li>

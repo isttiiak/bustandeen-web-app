@@ -73,7 +73,7 @@ export default function PrayerRow({
     <Link
       to="/salat"
       data-testid="arch-prayer-row"
-      aria-label={t('home.archRowOpen', "Today's prayers, open Salat")}
+      aria-label={t('home.archRowOpen', "Today's prayers, open the Prayer Tracker")}
       className="relative z-10 block mt-3 mx-auto w-fit rounded-control px-1 py-1 hover:bg-white/5 active:scale-[0.98] transition"
     >
       <div className="relative">

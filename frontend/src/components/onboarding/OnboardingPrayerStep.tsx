@@ -145,7 +145,7 @@ export default function OnboardingPrayerStep({
         <p className="text-white/70 text-xs mt-1 leading-relaxed">
           {t(
             'onboarding.kazaDesc',
-            'Should the app keep count of prayers you have not logged? You can change this any time on the Salat page.'
+            'Should the app keep count of prayers you have not logged? You can change this any time on the Prayer Tracker page.'
           )}
         </p>
         <div className="mt-3 space-y-2.5" role="radiogroup">

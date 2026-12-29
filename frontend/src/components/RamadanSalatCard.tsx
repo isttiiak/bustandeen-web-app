@@ -318,7 +318,7 @@ export default function RamadanSalatCard({
                           aria-expanded={isOpen}
                           aria-label={t(
                             'ramadanSalat.afterSalatFor',
-                            'After-salat options for {{name}}',
+                            'After-prayer options for {{name}}',
                             { name }
                           )}
                           className={chip(false, '')}

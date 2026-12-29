@@ -22,7 +22,7 @@ export default function CalendarFlowersToggle({ className = '' }: { className?: 
         <span className="block text-white/75 text-[13px] leading-relaxed mt-1">
           {t(
             'rayhanah.calendarFlowersHint',
-            'On: your excused days show a flower in Salat Analytics. Off: they look like full days, so you can show or share the calendar. Your statistics stay the same.'
+            'On: your excused days show a flower in Prayer Analytics. Off: they look like full days, so you can show or share the calendar. Your statistics stay the same.'
           )}
         </span>
         {/* Why a flower may not show although this is on: said here, where she looks for it. */}

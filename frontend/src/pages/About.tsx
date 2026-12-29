@@ -61,7 +61,7 @@ export default function About() {
         title={t('about.seoTitle', 'About Bustandeen: Our Mission')}
         description={t(
           'about.seoDescription',
-          'Bustandeen is a free, private Islamic productivity app for zikr, salat, fasting and Quran habits, built for the Muslim community with authentic Quran and hadith references.'
+          'Bustandeen is a free, private Islamic productivity app for zikr, prayer, fasting and Quran habits, built for the Muslim community with authentic Quran and hadith references.'
         )}
         path="/about"
       />

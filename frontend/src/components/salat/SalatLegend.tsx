@@ -131,7 +131,7 @@ export default function SalatLegend({ legendExpanded, setLegendExpanded }: Salat
                   <Row icon={<TasbihIcon className={`${ICON} text-brand-info`} />}>
                     <Trans
                       i18nKey="salatTracker.legendTasbeehInfo"
-                      defaults="Tapping <1>Tasbeeh</1> adds the full after-ṣalāh count to your dhikr automatically, so there is no more logging 33s by hand. Ayatul Kursi adds one. Un-tap to undo."
+                      defaults="Tapping <1>Tasbeeh</1> adds the full after-prayer count to your dhikr automatically, so there is no more logging 33s by hand. Ayatul Kursi adds one. Un-tap to undo."
                       components={{ 1: EMPHASIS }}
                     />
                   </Row>

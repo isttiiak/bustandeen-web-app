@@ -327,7 +327,7 @@ export const ZIKR_LIBRARY: ZikrCategory[] = [
           'হে আল্লাহ, মুহাম্মাদ ও মুহাম্মাদের পরিবারবর্গের প্রতি রহমত বর্ষণ কর, যেমন তুমি ইবরাহীম ও ইবরাহীমের পরিবারবর্গের প্রতি রহমত বর্ষণ করেছিলে; নিশ্চয়ই তুমি প্রশংসিত, মহিমান্বিত। হে আল্লাহ, মুহাম্মাদ ও মুহাম্মাদের পরিবারবর্গকে বরকতময় কর, যেমন তুমি ইবরাহীম ও ইবরাহীমের পরিবারবর্গকে বরকতময় করেছিলে; নিশ্চয়ই তুমি প্রশংসিত, মহিমান্বিত।',
         shortArabic: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ…',
         shortMeaning:
-          'The complete ṣalawāt recited in every salat — expand below for the full words',
+          'The complete ṣalawāt recited in every prayer — expand below for the full words',
         source: 'Bukhārī 3370',
         sourceUrl: 'https://sunnah.com/bukhari:3370',
       },
@@ -378,7 +378,7 @@ export const ZIKR_LIBRARY: ZikrCategory[] = [
         virtue:
           '100× a day — like freeing ten slaves, a hundred good deeds, protection from Shayṭān (Bukhārī 3293). Said once after 33+33+33 it completes the hundred after every prayer: "his sins are forgiven even if they are like the foam of the sea."',
         virtueBn:
-          'দিনে ১০০ বার পাঠ করলে তা দশজন দাস মুক্ত করার সমান, একশটি নেকি লেখা হয়, এবং শয়তান থেকে সুরক্ষা মেলে (বুখারী ৩২৯৩)। প্রতি নামাযের পর ৩৩+৩৩+৩৩ বার তাসবীহের শেষে একবার পাঠ করলে তা শতক পূর্ণ করে: "তার গুনাহ ক্ষমা করে দেওয়া হয়, যদিও তা সমুদ্রের ফেনার সমান হয়।"',
+          'দিনে ১০০ বার পাঠ করলে তা দশজন দাস মুক্ত করার সমান, একশটি নেকি লেখা হয়, এবং শয়তান থেকে সুরক্ষা মেলে (বুখারী ৩২৯৩)। প্রতি নামাজের পর ৩৩+৩৩+৩৩ বার তাসবীহের শেষে একবার পাঠ করলে তা শতক পূর্ণ করে: "তার গুনাহ ক্ষমা করে দেওয়া হয়, যদিও তা সমুদ্রের ফেনার সমান হয়।"',
         source: 'Muslim 597a',
         sourceUrl: 'https://sunnah.com/muslim:597',
       },

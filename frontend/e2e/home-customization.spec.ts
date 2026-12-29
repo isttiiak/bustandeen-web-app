@@ -118,7 +118,7 @@ test('Settings enforces the rule and saves the goals card', async ({ page }) => 
   });
 
   // The last goal row cannot be switched off
-  for (const h of ['Salat', 'Zikr']) {
+  for (const h of ['Prayer', 'Zikr']) {
     await rows.getByRole('switch', { name: `Show ${h} on the goals card` }).uncheck();
   }
   await expect(rows.getByRole('switch', { name: 'Show Fasting on the goals card' })).toBeDisabled();

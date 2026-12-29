@@ -44,12 +44,12 @@ export const DANGER_GROUPS: DangerGroup[] = [
   {
     id: 'salat',
     Icon: MosqueIcon,
-    title: 'Salat',
+    title: 'Prayer',
     tone: 'text-brand-info',
     rows: [
       {
         id: 'salat-all',
-        label: 'All salat logs',
+        label: 'All prayer logs',
         detail: 'Every prayer log and its analytics',
         method: 'delete',
         endpoint: '/api/salat/all',

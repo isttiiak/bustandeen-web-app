@@ -3,6 +3,7 @@ import { Cog6ToothIcon } from '@heroicons/react/24/outline';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
 import type { useFastsToMakeUp } from '../../hooks/useFastsToMakeUp.js';
 import { CARD } from '../bustanStyles.js';
+import { OATH_DAYS } from '../../utils/fastingRules.js';
 import { UNKNOWN } from '../../utils/loadFailed.js';
 
 export interface FastingProgressChipsProps {
@@ -56,7 +57,10 @@ export default function FastingProgressChips({
             ...(kaffarahActive
               ? [
                   {
-                    label: t('fasting.kaffarahRun', 'Kaffarah run'),
+                    label:
+                      summary?.profile.kaffarah.targetDays === OATH_DAYS
+                        ? t('fasting.kaffarah', 'Kaffārah')
+                        : t('fasting.kaffarahRun', 'Kaffarah run'),
                     value: summary?.kaffarah.currentRun ?? 0,
                     tone: 'text-brand-warm',
                   },
