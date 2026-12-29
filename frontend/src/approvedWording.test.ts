@@ -28,7 +28,7 @@ const QUOTED = [
   /দুই রাকাত নামায (পড়ে, তার|না পড়া পর্যন্ত|পড়ে, তারপর)/g, // Bukhari 159, 1163; Tirmidhi 479
 ];
 /** The narrations on the Musafir page and of the Friday hour: `textBn`, beside their source. */
-const NARRATION = /textBn:\s*'(?:\\.|[^'])*'/g;
+const NARRATION = /textBn:\s*'(?:\\.|[^'\\])*'/g;
 /** Names of prayers and of a surah, not the word itself. */
 const NAMES = /সালাতু[লদতযসশ]|মুরসালাত/g;
 /** The tile that opens the prayer page from Settings, next to "Prayer times": its name is not decided yet. */
