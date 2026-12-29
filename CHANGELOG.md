@@ -2,6 +2,21 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.250.0 - Musafir: past journeys - 2026-12-29
+
+### Added
+
+- **Add a past journey, or change one,** under "Travel history" (`PastJourneyForm.tsx`, `savePastJourney` in `musafir.ts`): destination, the day and last prayer of leaving and coming home, the view followed, and a long stay as a resident. Days in the future, days of another journey and a return before the first travel prayer are refused. A full history says so instead of dropping the oldest journey.
+- Prayer logs are never touched. Marked prayers read as before, automatic marks included (`live` keeps which prayers were travel while the journey was on). Only missed or unmarked prayers of the days added become travel prayers, so a missed one is listed under Travel kaza. The number owed does not change.
+
+### Fixed
+
+- **Bangla day numbers in Ramadan and Rayhanah.** An ending was glued to the number, which is wrong for most of the first ten (২তম for ২য়). The number now stands on its own, and a test keeps it that way.
+
+### Data
+
+- Only a new optional field (`live`) in `bustandeen_musafir_history`. Journeys already saved are unaffected.
+
 ## v5.249.0 - Musafir: long stays and exact dates - 2026-12-29
 
 ### Added

@@ -21,6 +21,28 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.250.0',
+    date: '2026-12-29',
+    text: {
+      en: {
+        title: 'Musafir: add or change a past journey',
+        added: [
+          'Forgot to turn on Musafir? Add the journey afterwards under “Travel history”, or change one that is already there.',
+          'Prayers you already marked stay as they are. Missed or unmarked prayers of that journey count as travel prayers.',
+        ],
+        fixed: ['Day numbers in Ramadan and Rayhanah are written correctly in Bangla.'],
+      },
+      bn: {
+        title: 'মুসাফির: আগের সফর যোগ করুন বা বদলান',
+        added: [
+          'মুসাফির চালু করতে ভুলে গেছেন? “সফরের ইতিহাস” অংশে পরে সফরটি যোগ করতে পারবেন, আগে থেকে থাকা সফরও বদলাতে পারবেন।',
+          'চিহ্নিত করা নামায যেমন আছে তেমনই থাকবে। সেই সফরের ছুটে যাওয়া বা চিহ্নিত না করা নামায সফরের নামায ধরা হবে।',
+        ],
+        fixed: ['রমযান ও রায়হানাহতে দিনের সংখ্যা এখন বাংলায় ঠিকভাবে লেখা হয়।'],
+      },
+    },
+  },
+  {
     version: '5.249.0',
     date: '2026-12-29',
     text: {
