@@ -28,7 +28,6 @@ export interface SignupStartInput {
   firstName: string;
   lastName: string;
   email: string;
-  gender: 'male' | 'female';
 }
 
 /** Email-first sign-up step 1: emails a link; no account is created yet.
@@ -58,7 +57,7 @@ export function useSignupCheck() {
 export function useSignupComplete() {
   return useMutation({
     mutationFn: async (input: { token: string; password: string }) => {
-      const res = await api.post<{ email: string; gender: 'male' | 'female' }>(
+      const res = await api.post<{ email: string; gender?: 'male' | 'female' }>(
         '/api/auth/signup/complete',
         input
       );

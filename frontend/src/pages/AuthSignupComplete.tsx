@@ -61,8 +61,9 @@ export default function AuthSignupComplete() {
     setWorking(true);
     try {
       const { email, gender } = await complete.mutateAsync({ token, password });
+      // Only a sign-up begun in the phone app (or before v5.253.2) has one:
       // App.tsx sends it with the first /api/auth/verify after sign-in.
-      sessionStorage.setItem('bustandeen_pending_gender', gender);
+      if (gender) sessionStorage.setItem('bustandeen_pending_gender', gender);
       await signInWithEmailAndPassword(auth, email, password);
       navigate('/', { replace: true });
     } catch (err) {

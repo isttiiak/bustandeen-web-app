@@ -101,6 +101,19 @@ describe('complete', () => {
     await expect(completeSignup(token, 'secret123', l)).rejects.toMatchObject({ status: 410 });
   });
 
+  test('a sign-up without a gender works, and drops one from an older request', async () => {
+    await startSignup(input, linker());
+    expect((await PendingSignup.findOne().lean()).gender).toBe('female');
+    const { gender: _gender, ...website } = input;
+    await startSignup(website, linker());
+    expect((await PendingSignup.findOne().lean()).gender).toBeUndefined();
+    const token = 'tok_' + 'y'.repeat(40);
+    await PendingSignup.updateOne({}, { tokenHash: hashSignupToken(token) });
+    expect(await completeSignup(token, 'secret123', linker())).toEqual({
+      email: 'new@example.dev',
+    });
+  });
+
   test('an expired or unknown link is refused', async () => {
     const token = await startAndGetToken();
     await PendingSignup.updateOne({}, { expiresAt: new Date(Date.now() - 1000) });
@@ -158,10 +171,14 @@ describe('routes', () => {
     expect(res.body).toEqual({ ok: true });
   });
 
-  test('start needs a gender and a valid email', async () => {
-    const bad = await request(app)
+  test('start needs a valid email; a gender is optional but must be a known one', async () => {
+    const none = await request(app)
       .post('/api/auth/signup/start')
       .send({ ...input, gender: undefined });
+    expect(none.status).toBe(200);
+    const bad = await request(app)
+      .post('/api/auth/signup/start')
+      .send({ ...input, gender: 'x' });
     expect(bad.status).toBe(400);
     const email = await request(app)
       .post('/api/auth/signup/start')

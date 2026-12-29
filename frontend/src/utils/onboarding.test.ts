@@ -6,7 +6,9 @@ import {
   getFocusHabits,
   getHomeTimeline,
   initialGoal,
+  isGenderSkipped,
   isOnboardedLocally,
+  markGenderSkipped,
   markOnboardedLocally,
   onboardingMode,
   orderByFocus,
@@ -124,9 +126,22 @@ describe('orderByFocus', () => {
 
 describe('local onboarded flag', () => {
   it('starts unset and sticks once marked', () => {
-    expect(isOnboardedLocally()).toBe(false);
-    markOnboardedLocally();
-    expect(isOnboardedLocally()).toBe(true);
+    expect(isOnboardedLocally('u1')).toBe(false);
+    markOnboardedLocally('u1');
+    expect(isOnboardedLocally('u1')).toBe(true);
+  });
+  it("is the account's own: another one in the same browser still gets the setup", () => {
+    markOnboardedLocally('u1');
+    markGenderSkipped('u1');
+    expect(isGenderSkipped('u1')).toBe(true);
+    for (const uid of ['u2', undefined]) {
+      expect(isOnboardedLocally(uid)).toBe(false);
+      expect(isGenderSkipped(uid)).toBe(false);
+    }
+  });
+  it('does not take the older device-wide flag for an answer', () => {
+    localStorage.setItem('bustandeen_onboarded', '1');
+    expect(isOnboardedLocally('u1')).toBe(false);
   });
 });
 

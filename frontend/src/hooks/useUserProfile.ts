@@ -59,7 +59,7 @@ export type ProfilePatch = Partial<
   hijriOffset?: number | null;
 };
 
-const PROFILE_KEY = ['user', 'profile'] as const;
+export const PROFILE_KEY = ['user', 'profile'] as const;
 
 type UserReply = { ok: boolean; user?: DBUserProfile | null; error?: string };
 
@@ -121,7 +121,7 @@ export function useUpdateProfile() {
   );
 }
 
-/** Saves only the gender (the slim bar for signed-in users without one asks once).
+/** Saves only the gender (asked once, in the setup or the slim bar).
  * Fails at once when offline, so the bar can say so. */
 export function useSetGender() {
   return useUserMutation(
@@ -129,6 +129,20 @@ export function useSetGender() {
       api.patch<UserReply>('/api/user/me', { gender }).then((r) => r.data),
     { networkMode: 'always' }
   );
+}
+
+/** Saves the gender and shows it at once (the Rayhanah entry, greetings). Throws
+ * when it could not be saved. */
+export function useSaveGender() {
+  const { mutateAsync } = useSetGender();
+  return async (gender: 'male' | 'female') => {
+    await mutateAsync(gender);
+    const { user, setUser } = useAuthStore.getState();
+    if (!user) return;
+    const updated = { ...user, gender };
+    localStorage.setItem('bustandeen_user', JSON.stringify(updated));
+    setUser(updated);
+  };
 }
 
 /** Turns update emails on or off. Fails at once when offline, so Settings can say so. */
