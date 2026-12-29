@@ -335,7 +335,7 @@ export default function PrayerTimeSettings({
                   onClick={onClose}
                   className="text-brand-emerald hover:brightness-110 underline underline-offset-2"
                 >
-                  {t('salatTracker.settingsAria', 'Salat settings')}
+                  {t('salatTracker.settingsAria', 'Prayer Tracker settings')}
                 </Link>
                 .
               </p>

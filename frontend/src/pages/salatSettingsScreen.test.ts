@@ -3,7 +3,7 @@ import en from '../locales/en/common.json';
 import bn from '../locales/bn/common.json';
 import { AYATUL_KURSI_REF, TASBIH_MODES } from '../utils/salatPrefs.js';
 
-// T3.2 Salat settings: the drawer draws SVG icons only, its copy and every
+// T3.2 Prayer Tracker settings: the drawer draws SVG icons only, its copy and every
 // locale string it uses has no emoji or em dashes, every key exists in both
 // languages, it is portaled (the tracker sits under the sticky navbar), and
 // nothing hard-codes a colour or glows. The tasbīḥ and Ayatul Kursi wording
@@ -37,7 +37,7 @@ const usedKeys = [
   ),
 ];
 
-describe('Salat settings', () => {
+describe('Prayer Tracker settings', () => {
   it('finds the file and keys', () => {
     expect(Object.keys(files).length).toBe(2);
     expect(usedKeys.length).toBeGreaterThan(30);

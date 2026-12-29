@@ -327,7 +327,11 @@ const FILE_RULES: [RegExp, Rule][] = [
   [/utils\/sadaqahVirtueDays\.ts$/, r('sadaqah', 'Blessed days to give', 'দানের বরকতময় দিন')],
   [
     /utils\/salatPrefs\.ts$/,
-    r('salat', 'Salat settings: tasbīḥ after prayer', 'সালাত সেটিংস: নামাজের পর তাসবীহ'),
+    r(
+      'salat',
+      'Prayer Tracker settings: tasbīḥ after prayer',
+      'নামাজ ট্র্যাকার সেটিংস: নামাজের পর তাসবীহ'
+    ),
   ],
   [/utils\/sunnahGuide\.ts$/, r('salat', 'Sunnah prayers guide', 'সুন্নাত নামাজের নির্দেশিকা')],
   [

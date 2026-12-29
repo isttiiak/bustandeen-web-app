@@ -97,7 +97,7 @@ const HISTORY_MAX_CHARS = 3600;
 const STAYS_LIMIT = 8;
 
 /** The view chosen in Musafir settings. Until one is: Ḥanafī users already chose ʿAṣr = Ḥanafī
- * in Salat settings, so they start there. */
+ * in Prayer Tracker settings, so they start there. */
 export function defaultSchool(): MusafirSchool {
   const chosen = readKey(MUSAFIR_SCHOOL_KEY);
   if (chosen === 'hanafi' || chosen === 'majority') return chosen;

@@ -145,14 +145,14 @@ export default function SalatLegend({ legendExpanded, setLegendExpanded }: Salat
                   <Row icon={<Cog6ToothIcon className={`${ICON} text-white/60`} />}>
                     <Trans
                       i18nKey="salatTracker.legendTasbihModeInfo"
-                      defaults="Choose <1>33·33·33 + tahlīl</1> (Muslim 597a) or <3>33·33·34</3> (Muslim 596a) in salat settings. Both are authentic. Your ʿAṣr school lives there too."
+                      defaults="Choose <1>33·33·33 + tahlīl</1> (Muslim 597a) or <3>33·33·34</3> (Muslim 596a) in Prayer Tracker settings. Both are authentic. Your ʿAṣr school lives there too."
                       components={{ 1: EMPHASIS, 3: EMPHASIS }}
                     />
                   </Row>
                   <Row icon={<BellSlashIcon className={`${ICON} text-white/60`} />}>
                     <Trans
                       i18nKey="salatTracker.legendAutoCountInfo"
-                      defaults="Prefer to count by hand? Turn off <1>Auto-count dhikr</1> in salat settings. Tags still mark as done, and Tasbih mode on the Zikr counter becomes your manual way to count them."
+                      defaults="Prefer to count by hand? Turn off <1>Auto-count dhikr</1> in Prayer Tracker settings. Tags still mark as done, and Tasbih mode on the Zikr counter becomes your manual way to count them."
                       components={{ 1: EMPHASIS }}
                     />
                   </Row>

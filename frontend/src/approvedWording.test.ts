@@ -31,9 +31,8 @@ const QUOTED = [
 const NARRATION = /textBn:\s*'(?:\\.|[^'])*'/g;
 /** Names of prayers and of a surah, not the word itself. */
 const NAMES = /সালাতু[লদতযসশ]|মুরসালাত/g;
-/** "Salat settings", and the tile that opens them, would read like "Prayer time settings": the owner is
- * choosing their name. */
-const OPEN = /সালাত সেটিংস|"group": \{[^}]*"salat": "সালাত"/g;
+/** The tile that opens the prayer page from Settings, next to "Prayer times": its name is not decided yet. */
+const OPEN = /"group": \{[^}]*"salat": "সালাত"/g;
 
 const clean = (s: string) =>
   [...QUOTED, NARRATION, NAMES, OPEN].reduce((out, re) => out.replace(re, ''), s);
@@ -74,9 +73,16 @@ describe('approved wording', () => {
   it('English: "Prayer", with "Salat" only in the names of prayers', () => {
     const bad = strings(en)
       .filter(([key]) => key !== 'settings.erase.group.salat') // see OPEN
-      .map(([key, v]) => [key, v.replace(/\{\{salat\}\}|salat settings/gi, '')] as const)
+      .map(([key, v]) => [key, v.replace(/\{\{salat\}\}/g, '')] as const)
       .filter(([, v]) => /(^|[^\p{L}])[sṣ]al[aā][th]h?(?!\p{L})(?! al-)/iu.test(v))
       .map(([key]) => key);
     expect(bad).toEqual([]);
+  });
+
+  it('the settings of the Prayer Tracker have one name everywhere', () => {
+    expect(en.salatSettings.title).toBe('Prayer Tracker settings');
+    expect(bn.salatSettings.title).toBe('নামাজ ট্র্যাকার সেটিংস');
+    const all = Object.values(sources).join('\n');
+    expect(all.match(/salat settings|(সালাত|নামাজের|নামাজ) সেটিংস/gi)).toBeNull();
   });
 });

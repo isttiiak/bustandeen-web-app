@@ -59,9 +59,9 @@ export const FEATURE_GUIDES: Guide[] = [
             ],
             list: [
               'Place: at home, at the mosque or in jamat. Left off, no place is recorded, and your place statistics are not affected.',
-              'Tasbīḥ: marks it on each prayer and adds it to your zikr counter, in the style you chose in Salat settings (33, 33, 34, or 33 three times and the tahlīl).',
+              'Tasbīḥ: marks it on each prayer and adds it to your zikr counter, in the style you chose in Prayer Tracker settings (33, 33, 34, or 33 three times and the tahlīl).',
               'Ayatul Kursi: marks it on each prayer and adds one to your zikr counter.',
-              'If Auto-count dhikr is off in Salat settings, Tasbīḥ and Ayatul Kursi are only ticked on the prayer and nothing is added to the counter.',
+              'If Auto-count dhikr is off in Prayer Tracker settings, Tasbīḥ and Ayatul Kursi are only ticked on the prayer and nothing is added to the counter.',
             ],
           },
           {
@@ -175,9 +175,9 @@ export const FEATURE_GUIDES: Guide[] = [
             ],
             list: [
               'স্থান: বাড়িতে, মসজিদে বা জামাতে। বন্ধ রাখলে কোনো স্থান লেখা হয় না, আর আপনার স্থানের পরিসংখ্যানেও প্রভাব পড়ে না।',
-              'তাসবীহ: প্রতিটি নামাজে চিহ্ন দেয় এবং আপনার যিকির কাউন্টারে যোগ করে, নামাজের সেটিংসে আপনার বেছে নেওয়া নিয়মে (৩৩, ৩৩, ৩৪, অথবা তিনবার ৩৩ ও তাহলীল)।',
+              'তাসবীহ: প্রতিটি নামাজে চিহ্ন দেয় এবং আপনার যিকির কাউন্টারে যোগ করে, নামাজ ট্র্যাকার সেটিংসে আপনার বেছে নেওয়া নিয়মে (৩৩, ৩৩, ৩৪, অথবা তিনবার ৩৩ ও তাহলীল)।',
               'আয়াতুল কুরসি: প্রতিটি নামাজে চিহ্ন দেয় এবং যিকির কাউন্টারে এক যোগ করে।',
-              'নামাজের সেটিংসে "যিকির নিজে থেকেই যোগ হোক" বন্ধ থাকলে তাসবীহ ও আয়াতুল কুরসি শুধু নামাজে টিক হয়, কাউন্টারে কিছু যোগ হয় না।',
+              'নামাজ ট্র্যাকার সেটিংসে "যিকির নিজে থেকেই যোগ হোক" বন্ধ থাকলে তাসবীহ ও আয়াতুল কুরসি শুধু নামাজে টিক হয়, কাউন্টারে কিছু যোগ হয় না।',
             ],
           },
           {

@@ -213,8 +213,8 @@ export default function SalatTracker() {
         )}
         <button
           onClick={() => setShowSettings(true)}
-          aria-label={t('salatTracker.settingsAria', 'Salat settings')}
-          title={t('salatTracker.settingsAria', 'Salat settings')}
+          aria-label={t('salatTracker.settingsAria', 'Prayer Tracker settings')}
+          title={t('salatTracker.settingsAria', 'Prayer Tracker settings')}
           className="shrink-0 p-2 rounded-control border border-brand-border bg-brand-deep text-white/60 hover:text-brand-emerald hover:border-brand-emerald/40 transition-colors"
         >
           <Cog6ToothIcon className="w-5 h-5" />

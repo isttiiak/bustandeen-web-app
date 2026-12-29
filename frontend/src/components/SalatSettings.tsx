@@ -42,7 +42,7 @@ import Switch from './Switch.js';
 import HadeethEncLink from './HadeethEncLink.js';
 
 /**
- * Salat settings: a right-side DRAWER in Bustan Arch (T3.2), same shape as
+ * Prayer Tracker settings: a right-side DRAWER in Bustan Arch (T3.2), same shape as
  * PrayerTimeSettings.
  *
  * Two genuinely personal choices live here:
@@ -107,7 +107,7 @@ export default function SalatSettings({ open, onClose }: { open: boolean; onClos
             className="fixed right-0 top-0 bottom-0 z-[70] w-full max-w-sm bg-brand-deep border-l border-brand-border shadow-elev-3 overflow-y-auto"
             role="dialog"
             aria-modal="true"
-            aria-label={t('salatSettings.title', 'Salat settings')}
+            aria-label={t('salatSettings.title', 'Prayer Tracker settings')}
           >
             <div className="sticky top-0 z-10 flex items-center justify-between px-5 pt-5 pb-3 bg-brand-deep/95 backdrop-blur border-b border-brand-border">
               <h2 className="font-display text-white font-bold text-lg flex items-center gap-2">
@@ -115,11 +115,11 @@ export default function SalatSettings({ open, onClose }: { open: boolean; onClos
                   className="w-5 h-5 text-brand-emerald"
                   aria-hidden="true"
                 />
-                {t('salatSettings.title', 'Salat settings')}
+                {t('salatSettings.title', 'Prayer Tracker settings')}
               </h2>
               <button
                 onClick={onClose}
-                aria-label={t('salatSettings.close', 'Close salat settings')}
+                aria-label={t('salatSettings.close', 'Close Prayer Tracker settings')}
                 className="p-1.5 rounded-control text-white/70 hover:text-white hover:bg-brand-surface"
               >
                 <XMarkIcon className="w-5 h-5" />

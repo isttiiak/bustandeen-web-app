@@ -2,6 +2,19 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.253.2 - The same words as the phone app - 2026-12-30
+
+### Fixed
+
+- **Three fasts for a broken oath:** scholars differ on whether they must be in a row, so the page no longer says "consecutive" or "chain broken" and no longer cites Bukhari 1936 for them (`KaffarahGap.tsx`). The 60-day texts are unchanged, and so is the server count.
+
+### Changed
+
+- **One word for each thing:** Bangla says রমজান, রোজা and নামাজ; English says Prayer instead of Salat. Quoted Quran and hadith, names of prayers, URLs, keys and API fields are unchanged.
+- **"Salat settings" is "Prayer Tracker settings"** (নামাজ ট্র্যাকার সেটিংস), also in the sentences that point there.
+- The excused-day line reads "Your light still shines on these days".
+- `approvedWording.test.ts` keeps the old words from coming back.
+
 ## v5.253.1 - Start Musafir on its own page - 2026-12-29
 
 ### Fixed

@@ -501,5 +501,5 @@
    <p class="text-white/70 text-[11px] leading-relaxed border-t border-brand-border pt-4">
     "Looking for tasbīḥ counting or kaza debt? That's in"
     <a class="text-brand-emerald hover:brightness-110 underline underline-offset-2" data-discover="true" href="/salat">
-     "Salat settings"
+     "Prayer Tracker settings"
     "."

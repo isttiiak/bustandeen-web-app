@@ -81,7 +81,7 @@
       <button aria-label="Start Musafir mode" class="shrink-0 p-2 rounded-control border transition-colors border-brand-border bg-brand-deep text-white/60 hover:text-brand-info hover:border-brand-info/40" title="Start Musafir mode" type="button">
        <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         <path d="<587:fc8297e1>" stroke-linecap="round" stroke-linejoin="round">
-      <button aria-label="Salat settings" class="shrink-0 p-2 rounded-control border border-brand-border bg-brand-deep text-white/60 hover:text-brand-emerald hover:border-brand-emerald/40 transition-colors" title="Salat settings">
+      <button aria-label="Prayer Tracker settings" class="shrink-0 p-2 rounded-control border border-brand-border bg-brand-deep text-white/60 hover:text-brand-emerald hover:border-brand-emerald/40 transition-colors" title="Prayer Tracker settings">
        <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         <path d="<999:41ef0701>" stroke-linecap="round" stroke-linejoin="round">
         <path d="<35:449f351c>" stroke-linecap="round" stroke-linejoin="round">
@@ -571,7 +571,7 @@
              "(Muslim 597a) or"
              <span class="text-white/90 font-medium">
               "33·33·34"
-             "(Muslim 596a) in salat settings. Both are authentic. Your ʿAṣr school lives there too."
+             "(Muslim 596a) in Prayer Tracker settings. Both are authentic. Your ʿAṣr school lives there too."
            <p class="flex items-start gap-2">
             <span class="mt-px shrink-0">
              <svg aria-hidden="true" class="w-4 h-4 text-white/60" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -580,7 +580,7 @@
              "Prefer to count by hand? Turn off"
              <span class="text-white/90 font-medium">
               "Auto-count dhikr"
-             "in salat settings. Tags still mark as done, and Tasbih mode on the Zikr counter becomes your manual way to count them."
+             "in Prayer Tracker settings. Tags still mark as done, and Tasbih mode on the Zikr counter becomes your manual way to count them."
            <p class="flex items-start gap-2">
             <span class="mt-px shrink-0">
              <svg aria-hidden="true" class="w-4 h-4 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -600,13 +600,13 @@
               "Friday"
              "you'll see Sūrat al-Kahf, and a live reminder for the hour of response between ʿAṣr and Maghrib (Abū Dāwūd 1048, ṣaḥīḥ)."
  <div class="fixed inset-0 z-[65] bg-black/70 backdrop-blur-sm" style="opacity: 1">
- <aside aria-label="Salat settings" aria-modal="true" class="fixed right-0 top-0 bottom-0 z-[70] w-full max-w-sm bg-brand-deep border-l border-brand-border shadow-elev-3 overflow-y-auto" role="dialog" style="transform: none">
+ <aside aria-label="Prayer Tracker settings" aria-modal="true" class="fixed right-0 top-0 bottom-0 z-[70] w-full max-w-sm bg-brand-deep border-l border-brand-border shadow-elev-3 overflow-y-auto" role="dialog" style="transform: none">
   <div class="sticky top-0 z-10 flex items-center justify-between px-5 pt-5 pb-3 bg-brand-deep/95 backdrop-blur border-b border-brand-border">
    <h2 class="font-display text-white font-bold text-lg flex items-center gap-2">
     <svg aria-hidden="true" class="w-5 h-5 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
      <path d="<210:6b5c2022>" stroke-linecap="round" stroke-linejoin="round">
-    "Salat settings"
-   <button aria-label="Close salat settings" class="p-1.5 rounded-control text-white/70 hover:text-white hover:bg-brand-surface">
+    "Prayer Tracker settings"
+   <button aria-label="Close Prayer Tracker settings" class="p-1.5 rounded-control text-white/70 hover:text-white hover:bg-brand-surface">
     <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
      <path d="<20:bdc9e2a5>" stroke-linecap="round" stroke-linejoin="round">
   <div class="p-5 space-y-6">

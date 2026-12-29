@@ -175,7 +175,7 @@ export const CALC_ROWS: Record<BayanLang, Row[]> = {
   en: [
     {
       what: 'Prayer times',
-      how: 'Worked out by the adhan library with the method most mosques in your country use (Bangladesh, Pakistan, India: Karachi with Ḥanafī ʿAṣr; Saudi Arabia: Umm al-Qura; and so on). Both can be changed in Salat settings.',
+      how: 'Worked out by the adhan library with the method most mosques in your country use (Bangladesh, Pakistan, India: Karachi with Ḥanafī ʿAṣr; Saudi Arabia: Umm al-Qura; and so on). Both can be changed in Prayer Tracker settings.',
     },
     {
       what: 'Your day',
@@ -197,7 +197,7 @@ export const CALC_ROWS: Record<BayanLang, Row[]> = {
   bn: [
     {
       what: 'নামাজের সময়',
-      how: 'adhan লাইব্রেরি দিয়ে হিসাব হয়, আপনার দেশের বেশিরভাগ মসজিদ যে পদ্ধতি মেনে চলে সেই অনুযায়ী (বাংলাদেশ, পাকিস্তান, ভারত: করাচি ও হানাফি আসর; সৌদি আরব: উম্মুল কুরা; এভাবে)। দুটোই নামাজের সেটিংসে বদলানো যায়।',
+      how: 'adhan লাইব্রেরি দিয়ে হিসাব হয়, আপনার দেশের বেশিরভাগ মসজিদ যে পদ্ধতি মেনে চলে সেই অনুযায়ী (বাংলাদেশ, পাকিস্তান, ভারত: করাচি ও হানাফি আসর; সৌদি আরব: উম্মুল কুরা; এভাবে)। দুটোই নামাজ ট্র্যাকার সেটিংসে বদলানো যায়।',
     },
     {
       what: 'আপনার দিন',

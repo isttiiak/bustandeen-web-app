@@ -15,7 +15,7 @@ test('turning on auto-mark needs the consent, and shows its extras, each off', a
   await enterDemo(page, { as: 'brother', at: AT.day });
   await go(page, '/salat');
   await expect(page.getByText(/^Will be marked at/)).toHaveCount(0);
-  await page.getByRole('button', { name: 'Salat settings' }).click();
+  await page.getByRole('button', { name: 'Prayer Tracker settings' }).click();
   const section = page.getByTestId('auto-mark-settings');
   const on = section.getByRole('switch', { name: 'Auto-mark prayers' });
   await expect(on).not.toBeChecked();

@@ -10,7 +10,7 @@ import { salatToday } from '../utils/salatDay.js';
 import { formatLocaleNumber } from '../utils/localeDate.js';
 
 /**
- * "Reset kaza debt", with its confirm. Used in Salat settings and in the main
+ * "Reset kaza debt", with its confirm. Used in Prayer Tracker settings and in the main
  * Settings' Fresh start card. It is NOT part of "Reset all stats": the debt
  * is a record of prayers owed, so it is only ever reset on its own. Each
  * reset is logged for the reset tracker (Journey).

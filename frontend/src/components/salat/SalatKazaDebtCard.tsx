@@ -230,7 +230,10 @@ export default function SalatKazaDebtCard({
                         onClick={() => setShowSettings(true)}
                         className="text-brand-gold/80 hover:text-brand-gold text-[11px] underline underline-offset-2"
                       >
-                        {t('salatTracker.kazaDebtResetPointer', 'Reset it in Salat settings')}
+                        {t(
+                          'salatTracker.kazaDebtResetPointer',
+                          'Reset it in Prayer Tracker settings'
+                        )}
                       </button>
                     </div>
                   )}

@@ -1533,7 +1533,7 @@ test('salat: Escape on a typed kaza debt count keeps the saved count', async ({ 
 test('salat: the debt card points to the reset in the settings drawer', async ({ page }) => {
   await open(page, { as: 'brother', at: ASR_NOW }, '/salat');
   await press(page, /Kaza Debt/);
-  await press(page, 'Reset it in Salat settings');
+  await press(page, 'Reset it in Prayer Tracker settings');
   await expectBaseline(page, 'salat.debt-reset-pointer');
 });
 
@@ -1552,7 +1552,7 @@ test('salat: the legend opens, and the cog opens the settings drawer', async ({ 
   await open(page, { as: 'brother', at: ASR_NOW }, '/salat');
   await press(page, /How it works/);
   await expectBaseline(page, 'salat.legend-open');
-  await press(page, 'Salat settings');
+  await press(page, 'Prayer Tracker settings');
   await expectBaseline(page, 'salat.settings-open');
 });
 

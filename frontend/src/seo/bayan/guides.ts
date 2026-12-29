@@ -67,7 +67,7 @@ const MAIN_GUIDES: Guide[] = [
             heading: 'Your place and prayer times',
             paragraphs: [
               'Open Prayer times and choose your city, or allow your location once. Cities appear while you type, also when the spelling is a little off. All 64 district towns of Bangladesh are there, in English and Bangla. Times are worked out on your phone, and your location never leaves it.',
-              'The calculation method and ʿAṣr school that most mosques in your country use are set for you. You can change both in Salat settings.',
+              'The calculation method and ʿAṣr school that most mosques in your country use are set for you. You can change both in Prayer Tracker settings.',
             ],
           },
           {
@@ -101,7 +101,7 @@ const MAIN_GUIDES: Guide[] = [
             heading: 'আপনার স্থান ও নামাজের সময়',
             paragraphs: [
               'নামাজের সময় পাতা খুলে আপনার শহর বেছে নিন, অথবা একবার অবস্থান ব্যবহারের অনুমতি দিন। লিখতে শুরু করলেই মিলে যাওয়া শহর দেখা যায়, বানান একটু ভুল হলেও। বাংলাদেশের ৬৪ জেলা শহরের সবই আছে, বাংলা ও ইংরেজি দুই নামেই। সময় আপনার ফোনেই হিসাব হয়, আর আপনার অবস্থান ফোনের বাইরে যায় না।',
-              'আপনার দেশের বেশিরভাগ মসজিদ যে হিসাব পদ্ধতি ও আসরের মাযহাব মেনে চলে, সেটিই ঠিক করে দেওয়া থাকে। দুটোই নামাজের সেটিংসে বদলানো যায়।',
+              'আপনার দেশের বেশিরভাগ মসজিদ যে হিসাব পদ্ধতি ও আসরের মাযহাব মেনে চলে, সেটিই ঠিক করে দেওয়া থাকে। দুটোই নামাজ ট্র্যাকার সেটিংসে বদলানো যায়।',
             ],
           },
           {
@@ -135,13 +135,13 @@ const MAIN_GUIDES: Guide[] = [
             heading: 'Marking a prayer',
             paragraphs: [
               'Each prayer card has three choices. Done means you prayed it on time. Kaza means you prayed it late; it still counts as prayed. Miss means it was not prayed.',
-              'After Done, Details lets you note where you prayed (at home, in jamat, at the mosque). Tapping Tasbīḥ or Ayatul Kursi adds those counts to your zikr counter; you can turn that off in Salat settings.',
+              'After Done, Details lets you note where you prayed (at home, in jamat, at the mosque). Tapping Tasbīḥ or Ayatul Kursi adds those counts to your zikr counter; you can turn that off in Prayer Tracker settings.',
             ],
           },
           {
             heading: 'Auto-mark prayers',
             paragraphs: [
-              'If you already pray all five, you can turn on Auto-mark prayers in Salat settings. Each prayer is then marked Done when its time ends, and Isha at Fajr. It can also note your usual place, and add your Tasbīḥ and Ayatul Kursi to the zikr counter; these are off until you turn them on.',
+              'If you already pray all five, you can turn on Auto-mark prayers in Prayer Tracker settings. Each prayer is then marked Done when its time ends, and Isha at Fajr. It can also note your usual place, and add your Tasbīḥ and Ayatul Kursi to the zikr counter; these are off until you turn them on.',
               'Every few days (3, 5, 7 or your own number) the app asks if the marks are right. Until you answer, new prayers wait: they are neither Done nor Miss. Your own marks are always kept.',
             ],
           },
@@ -179,13 +179,13 @@ const MAIN_GUIDES: Guide[] = [
             heading: 'নামাজ চিহ্নিত করা',
             paragraphs: [
               'প্রতিটি নামাজের কার্ডে তিনটি বিকল্প আছে। সম্পন্ন মানে সময়মতো পড়েছেন। কাযা মানে দেরিতে পড়েছেন; এটিও পড়া হিসেবেই গোনা হয়। ছুটে গেছে মানে পড়া হয়নি।',
-              'সম্পন্ন করার পর বিস্তারিত থেকে কোথায় পড়েছেন লিখে রাখতে পারেন (বাসায়, জামাতে, মসজিদে)। তাসবীহ বা আয়াতুল কুরসিতে চাপ দিলে সেই গণনা আপনার যিকির কাউন্টারে যোগ হয়; নামাজের সেটিংসে এটি বন্ধ করা যায়।',
+              'সম্পন্ন করার পর বিস্তারিত থেকে কোথায় পড়েছেন লিখে রাখতে পারেন (বাসায়, জামাতে, মসজিদে)। তাসবীহ বা আয়াতুল কুরসিতে চাপ দিলে সেই গণনা আপনার যিকির কাউন্টারে যোগ হয়; নামাজ ট্র্যাকার সেটিংসে এটি বন্ধ করা যায়।',
             ],
           },
           {
             heading: 'নামাজ নিজে থেকে চিহ্নিত করা',
             paragraphs: [
-              'নিয়মিত পাঁচ ওয়াক্তই পড়লে নামাজের সেটিংসে "নামাজ নিজে থেকে চিহ্নিত করা" চালু করতে পারেন। তখন প্রতিটি নামাজের সময় শেষ হলে সেটি সম্পন্ন হিসেবে চিহ্নিত হয়, আর এশা চিহ্নিত হয় ফজরে। চাইলে নামাজের স্থানও লেখা হবে, আর তাসবীহ ও আয়াতুল কুরসি যিকির কাউন্টারে যোগ হবে; এগুলো আপনি চালু না করা পর্যন্ত বন্ধ থাকে।',
+              'নিয়মিত পাঁচ ওয়াক্তই পড়লে নামাজ ট্র্যাকার সেটিংসে "নামাজ নিজে থেকে চিহ্নিত করা" চালু করতে পারেন। তখন প্রতিটি নামাজের সময় শেষ হলে সেটি সম্পন্ন হিসেবে চিহ্নিত হয়, আর এশা চিহ্নিত হয় ফজরে। চাইলে নামাজের স্থানও লেখা হবে, আর তাসবীহ ও আয়াতুল কুরসি যিকির কাউন্টারে যোগ হবে; এগুলো আপনি চালু না করা পর্যন্ত বন্ধ থাকে।',
               'কয়েক দিন পরপর (৩, ৫, ৭ বা আপনার পছন্দমতো) অ্যাপ জিজ্ঞেস করে চিহ্নগুলো ঠিক আছে কি না। উত্তর না দেওয়া পর্যন্ত নতুন নামাজ অপেক্ষায় থাকে: সম্পন্নও নয়, ছুটে যাওয়াও নয়। আপনার নিজের দেওয়া চিহ্ন সবসময় থাকে।',
             ],
           },
