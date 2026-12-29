@@ -74,7 +74,7 @@ export default function RayhanahArch({
       <p className="text-white/75 text-sm leading-relaxed max-w-md mx-auto">
         {t(
           'rayhanah.pregnancyMessage',
-          "May Allah grant you ease and a safe delivery. Cycle predictions are paused while you're expecting. Prayer and fasting are unaffected by pregnancy alone."
+          "May Allah grant you ease and a safe delivery. Cycle predictions are paused while you're expecting. Salat and fasting are unaffected by pregnancy alone."
         )}
       </p>
       {summary.pregnancy.dueDate && (

@@ -40,13 +40,13 @@
        <span class="font-display font-bold text-white text-sm hidden sm:inline group-hover:text-brand-emerald transition-colors">
         "Bustandeen"
       <div class="flex items-center gap-0.5 min-w-0">
-       <button aria-label="Back: Prayer Tracker" class="flex items-center gap-1 px-2 py-1.5 rounded-xl border border-brand-border/60 bg-brand-deep/60 hover:shadow-hover text-white/80 hover:text-white hover:bg-white/10 transition-all text-xs font-medium flex-shrink-0">
+       <button aria-label="Back: Salat Tracker" class="flex items-center gap-1 px-2 py-1.5 rounded-xl border border-brand-border/60 bg-brand-deep/60 hover:shadow-hover text-white/80 hover:text-white hover:bg-white/10 transition-all text-xs font-medium flex-shrink-0">
         <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
          <path d="<35:e79ca031>" stroke-linecap="round" stroke-linejoin="round">
         <span class="hidden sm:inline">
          <svg aria-hidden="true" class="inline w-3.5 h-3.5 -mt-0.5" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
           <path d="<105:cc4257f9>">
-         "Prayer Tracker"
+         "Salat Tracker"
        <div class="flex items-center gap-1 min-w-0 pl-1">
         <span class="text-white/15 text-sm hidden sm:inline">
          "|"
@@ -54,7 +54,7 @@
          <svg aria-hidden="true" class="w-4 h-4 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path d="<448:d961d678>" stroke-linecap="round" stroke-linejoin="round">
         <span class="font-semibold text-white/70 text-xs sm:text-sm truncate">
-         "Prayer Analytics"
+         "Salat Analytics"
      <div class="hidden justify-center items-center overflow-hidden px-1">
      <div class="flex items-center gap-0.5 flex-shrink-0">
       <button aria-label="Switch to light" class="flex items-center justify-center w-8 h-8 rounded-xl border border-brand-border/60 bg-brand-deep/60 hover:shadow-hover text-white/80 hover:text-white hover:bg-white/10 transition-all" title="Switch to light" type="button">
@@ -89,7 +89,7 @@
           <h1 class="font-display text-white font-bold text-lg flex items-center gap-2">
            <svg aria-hidden="true" class="w-5 h-5 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<448:d961d678>" stroke-linecap="round" stroke-linejoin="round">
-           "Prayer Analytics"
+           "Salat Analytics"
           <div class="tabs tabs-boxed tabs-sm bg-brand-deep border border-brand-border">
            <button class="tab text-xs tab-active bg-brand-emerald-dim text-on-color font-bold">
             "Stats"
@@ -156,7 +156,7 @@
            <h2 class="font-display text-white font-bold text-base flex items-center gap-2">
             "Overall Breakdown"
            <span class="text-white/70 text-xs">
-            "10 days · 50 total prayers"
+            "10 days · 50 total salat"
           <div class="w-full h-4 rounded-full overflow-hidden flex bg-track">
            <div class="h-full bg-brand-emerald" style="width: 60%" title="On Time: 30">
            <div class="h-full bg-brand-gold" style="width: 6%" title="Kaza: 3">
@@ -196,23 +196,23 @@
            <p class="text-white/70 text-xs flex items-center gap-1">
             <svg aria-hidden="true" class="w-3 h-3 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
              <path d="<152:ad11e729>" stroke-linecap="round" stroke-linejoin="round">
-            "Completion rate = (on-time + kaza) ÷ total possible prayers over 10 days ="
+            "Completion rate = (on-time + kaza) ÷ total possible salat over 10 days ="
             <strong class="text-white/70">
              "72"
              "%"
            <p class="text-white/70 text-xs flex items-center gap-1">
             <svg aria-hidden="true" class="w-3 h-3 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
              <path d="<152:ad11e729>" stroke-linecap="round" stroke-linejoin="round">
-            "Missed includes prayers left unmarked on past days, not only those you tapped as "missed"."
+            "Missed includes salat left unmarked on past days, not only those you tapped as "missed"."
            <p class="text-white/70 text-xs flex items-center gap-1">
             <svg aria-hidden="true" class="w-3 h-3 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
              <path d="<152:ad11e729>" stroke-linecap="round" stroke-linejoin="round">
-            "Mosque and Jamat overlap: a prayer at the mosque is usually also in jamat."
+            "Mosque and Jamat overlap: a salat at the mosque is usually also in jamat."
         <div class="space-y-3">
          <h2 class="font-display text-white font-bold text-base flex items-center gap-2">
           <svg aria-hidden="true" class="w-5 h-5 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
            <path d="<448:d961d678>" stroke-linecap="round" stroke-linejoin="round">
-          "Per Prayer"
+          "Per Salat"
          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2" style="opacity: 1; transform: none">
            <div class="p-4">
@@ -565,7 +565,7 @@
              <span class="text-white font-bold">
               "6"
            <p class="text-white/70 text-[10px]">
-            "Prayers marked Done, prayers marked Kaza, and prayers you paid back from your kaza debt, in this period."
+            "Salat marked Done, salat marked Kaza, and salat you paid back from your kaza debt, in this period."
          <div class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2" style="opacity: 1; transform: none">
           <div class="p-5 space-y-3">
            <h2 class="font-display text-white font-bold text-base flex items-center gap-2">
@@ -594,7 +594,7 @@
              <span class="text-white font-bold">
               "1"
            <p class="text-white/70 text-[10px]">
-            "Only counts prayers where you picked a reason after marking them missed. Picking a reason is optional."
+            "Only counts salat where you picked a reason after marking them missed. Picking a reason is optional."
         <div class="space-y-3">
          <h2 class="font-display text-white font-bold text-base flex items-center gap-2">
           <svg aria-hidden="true" class="w-5 h-5 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -646,7 +646,7 @@
              <text class="fill-white/70" style="font-size: 10px" text-anchor="middle" x="598.3333333333334" y="252">
               "Oct 9 – Oct 15"
             <p class="text-white/70 text-[10px] mt-2">
-             "Weekly change in kaza debt. Red is prayers added (marked missed or added by hand), green is prayers paid back."
+             "Weekly change in kaza debt. Red is salat added (marked missed or added by hand), green is salat paid back."
         <div class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2" style="opacity: 1; transform: none">
          <div class="p-5 space-y-3">
           <h2 class="font-display text-white font-bold text-base flex items-center gap-2">
@@ -671,7 +671,7 @@
              "3.5 days"
           <div class="space-y-1.5 pt-1">
            <p class="text-white/70 text-[11px] font-bold uppercase tracking-wide">
-            "By prayer"
+            "By salat"
            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div class="flex items-center justify-between gap-2 rounded-control bg-brand-surface/50 border border-brand-border px-2.5 py-1.5 text-xs">
              <span class="text-white/60 flex items-center gap-1.5">
@@ -720,7 +720,7 @@
               "·"
               "3.9 days"
           <p class="text-white/70 text-[10px]">
-           "Based on prayers the tracker knows an exact missed date for. A rough estimate you added by hand may not be counted here."
+           "Based on salat the tracker knows an exact missed date for. A rough estimate you added by hand may not be counted here."
         <div class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2" style="opacity: 1; transform: none">
          <div class="p-5 space-y-3">
           <h2 class="font-display text-white font-bold text-base flex items-center gap-2">
@@ -731,11 +731,11 @@
             <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
              <path d="<152:ad11e729>" stroke-linecap="round" stroke-linejoin="round">
           <p class="text-white/70 text-xs">
-           "After a day with a missed prayer, how often the next day has all five done."
+           "After a day with a missed salat, how often the next day has all five done."
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
            <div class="rounded-control border p-3 border-brand-gold/25 bg-brand-gold/10">
             <p class="text-white/70 text-[11px]">
-             "After a day with a missed prayer"
+             "After a day with a missed salat"
             <p class="font-bold text-lg mt-0.5 text-brand-gold">
              "58%"
             <p class="text-white/70 text-[10px] mt-0.5">
@@ -813,12 +813,12 @@
              <rect fill="transparent" height="260" width="226" x="369" y="0">
              <rect fill="transparent" height="260" width="226" x="595" y="0">
             <p class="text-white/70 text-[10px] mt-2">
-             "Weekly mosque attendance rate: the share of completed and kaza fard prayers prayed at the mosque, week by week."
+             "Weekly mosque attendance rate: the share of completed and kaza fard salat prayed at the mosque, week by week."
         <div class="space-y-3">
          <div class="flex items-center gap-2 flex-wrap">
           <h2 class="font-display text-white font-bold text-base flex items-center gap-2">
-           "Prayer Calendar"
-          <button aria-label="Prayer Calendar" class="shrink-0 w-6 h-6 -m-1 grid place-items-center rounded-full text-white/60 hover:text-brand-emerald transition-colors" title="Prayer Calendar">
+           "Salat Calendar"
+          <button aria-label="Salat Calendar" class="shrink-0 w-6 h-6 -m-1 grid place-items-center rounded-full text-white/60 hover:text-brand-emerald transition-colors" title="Salat Calendar">
            <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<152:ad11e729>" stroke-linecap="round" stroke-linejoin="round">
           <span class="text-white/70 text-xs">
@@ -855,65 +855,65 @@
               <div class="w-7 h-7">
               <div class="w-7 h-7">
               <div class="w-7 h-7">
-              <div class="tooltip" data-tip="2026-10-01: 3/5 prayers" style="opacity: 1; transform: none">
+              <div class="tooltip" data-tip="2026-10-01: 3/5 salat" style="opacity: 1; transform: none">
                <button aria-label="2026-10-01: 3/5" class="w-7 h-7 rounded-md flex items-center justify-center text-[11px] font-bold transition-transform bg-data-mid/55 border border-data-mid/60 hover:scale-110 cursor-pointer ">
                 <span class="text-white">
                  "3"
              <div class="flex flex-col gap-1">
-              <div class="tooltip" data-tip="2026-10-02: 1/5 prayers" style="opacity: 1; transform: none">
+              <div class="tooltip" data-tip="2026-10-02: 1/5 salat" style="opacity: 1; transform: none">
                <button aria-label="2026-10-02: 1/5" class="w-7 h-7 rounded-md flex items-center justify-center text-[11px] font-bold transition-transform bg-data-low/35 border border-data-low/45 hover:scale-110 cursor-pointer ">
                 <span class="text-white">
                  "1"
-              <div class="tooltip" data-tip="2026-10-03: 0/5 prayers" style="opacity: 1; transform: none">
+              <div class="tooltip" data-tip="2026-10-03: 0/5 salat" style="opacity: 1; transform: none">
                <button aria-label="2026-10-03: 0/5" class="w-7 h-7 rounded-md flex items-center justify-center text-[11px] font-bold transition-transform bg-data-none/30 border border-data-none/40 hover:scale-110 cursor-pointer ">
                 <span class="text-white/80">
                  "0"
-              <div class="tooltip" data-tip="2026-10-04: 0/5 prayers" style="opacity: 1; transform: none">
+              <div class="tooltip" data-tip="2026-10-04: 0/5 salat" style="opacity: 1; transform: none">
                <button aria-label="2026-10-04: 0/5" class="w-7 h-7 rounded-md flex items-center justify-center text-[11px] font-bold transition-transform bg-data-none/30 border border-data-none/40 hover:scale-110 cursor-pointer ">
                 <span class="text-white/80">
                  "0"
-              <div class="tooltip" data-tip="2026-10-05: 0/5 prayers" style="opacity: 1; transform: none">
+              <div class="tooltip" data-tip="2026-10-05: 0/5 salat" style="opacity: 1; transform: none">
                <button aria-label="2026-10-05: 0/5" class="w-7 h-7 rounded-md flex items-center justify-center text-[11px] font-bold transition-transform bg-data-none/30 border border-data-none/40 hover:scale-110 cursor-pointer ">
                 <span class="text-white/80">
                  "0"
-              <div class="tooltip" data-tip="2026-10-06: 0/5 prayers" style="opacity: 1; transform: none">
+              <div class="tooltip" data-tip="2026-10-06: 0/5 salat" style="opacity: 1; transform: none">
                <button aria-label="2026-10-06: 0/5" class="w-7 h-7 rounded-md flex items-center justify-center text-[11px] font-bold transition-transform bg-data-none/30 border border-data-none/40 hover:scale-110 cursor-pointer ">
                 <span class="text-white/80">
                  "0"
-              <div class="tooltip" data-tip="2026-10-07: 5/5 prayers" style="opacity: 1; transform: none">
+              <div class="tooltip" data-tip="2026-10-07: 5/5 salat" style="opacity: 1; transform: none">
                <button aria-label="2026-10-07: 5/5" class="w-7 h-7 rounded-md flex items-center justify-center text-[11px] font-bold transition-transform bg-data-good/75 border border-data-good/85 hover:scale-110 cursor-pointer ">
                 <span class="text-white">
                  "5"
-              <div class="tooltip" data-tip="2026-10-08: 4/5 prayers" style="opacity: 1; transform: none">
+              <div class="tooltip" data-tip="2026-10-08: 4/5 salat" style="opacity: 1; transform: none">
                <button aria-label="2026-10-08: 4/5" class="w-7 h-7 rounded-md flex items-center justify-center text-[11px] font-bold transition-transform bg-data-good/45 border border-data-good/55 hover:scale-110 cursor-pointer ">
                 <span class="text-white">
                  "4"
              <div class="flex flex-col gap-1">
-              <div class="tooltip" data-tip="2026-10-09: 5/5 prayers" style="opacity: 1; transform: none">
+              <div class="tooltip" data-tip="2026-10-09: 5/5 salat" style="opacity: 1; transform: none">
                <button aria-label="2026-10-09: 5/5" class="w-7 h-7 rounded-md flex items-center justify-center text-[11px] font-bold transition-transform bg-data-good/75 border border-data-good/85 hover:scale-110 cursor-pointer ">
                 <span class="text-white">
                  "5"
-              <div class="tooltip" data-tip="2026-10-10: 1/5 prayers" style="opacity: 1; transform: none">
+              <div class="tooltip" data-tip="2026-10-10: 1/5 salat" style="opacity: 1; transform: none">
                <button aria-label="2026-10-10: 1/5" class="w-7 h-7 rounded-md flex items-center justify-center text-[11px] font-bold transition-transform bg-data-low/35 border border-data-low/45 hover:scale-110 cursor-pointer ">
                 <span class="text-white">
                  "1"
-              <div class="tooltip" data-tip="2026-10-11: 0/5 prayers" style="opacity: 1; transform: none">
+              <div class="tooltip" data-tip="2026-10-11: 0/5 salat" style="opacity: 1; transform: none">
                <button aria-label="2026-10-11: 0/5" class="w-7 h-7 rounded-md flex items-center justify-center text-[11px] font-bold transition-transform bg-data-none/30 border border-data-none/40 hover:scale-110 cursor-pointer ">
                 <span class="text-white/80">
                  "0"
-              <div class="tooltip" data-tip="2026-10-12: 5/5 prayers" style="opacity: 1; transform: none">
+              <div class="tooltip" data-tip="2026-10-12: 5/5 salat" style="opacity: 1; transform: none">
                <button aria-label="2026-10-12: 5/5" class="w-7 h-7 rounded-md flex items-center justify-center text-[11px] font-bold transition-transform bg-data-good/75 border border-data-good/85 hover:scale-110 cursor-pointer ">
                 <span class="text-white">
                  "5"
-              <div class="tooltip" data-tip="2026-10-13: 5/5 prayers" style="opacity: 1; transform: none">
+              <div class="tooltip" data-tip="2026-10-13: 5/5 salat" style="opacity: 1; transform: none">
                <button aria-label="2026-10-13: 5/5" class="w-7 h-7 rounded-md flex items-center justify-center text-[11px] font-bold transition-transform bg-data-good/75 border border-data-good/85 hover:scale-110 cursor-pointer ">
                 <span class="text-white">
                  "5"
-              <div class="tooltip" data-tip="2026-10-14: 3/5 prayers" style="opacity: 1; transform: none">
+              <div class="tooltip" data-tip="2026-10-14: 3/5 salat" style="opacity: 1; transform: none">
                <button aria-label="2026-10-14: 3/5" class="w-7 h-7 rounded-md flex items-center justify-center text-[11px] font-bold transition-transform bg-data-mid/55 border border-data-mid/60 hover:scale-110 cursor-pointer ">
                 <span class="text-white">
                  "3"
-              <div class="tooltip" data-tip="2026-10-15: 4/5 prayers" style="opacity: 1; transform: none">
+              <div class="tooltip" data-tip="2026-10-15: 4/5 salat" style="opacity: 1; transform: none">
                <button aria-label="2026-10-15: 4/5" class="w-7 h-7 rounded-md flex items-center justify-center text-[11px] font-bold transition-transform bg-data-good/45 border border-data-good/55 hover:scale-110 cursor-pointer ring-2 ring-brand-emerald ring-offset-1 ring-offset-brand-surface">
                 <span class="text-white">
                  "4"
@@ -935,7 +935,7 @@
             <span class="text-white/70 text-xs ml-1">
              "More"
             <span class="text-white/70 text-xs ml-2">
-             "prayers/day"
+             "salat/day"
     <div class="fixed right-4 z-40 flex flex-col items-center gap-3 pointer-events-none" style="bottom: calc(5rem + env(safe-area-inset-bottom, 0px))">
      <button aria-label="Go to top" class="pointer-events-auto w-11 h-11 rounded-full grid place-items-center bg-brand-deep/80 backdrop-blur-md text-white border border-brand-border shadow-elev-2 hover:border-brand-emerald hover:text-brand-emerald transition-colors" title="Go to top" type="button">
       <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -946,11 +946,11 @@
     <h3 class="font-display text-white font-bold text-base flex items-center gap-2">
      <svg aria-hidden="true" class="w-5 h-5 text-brand-emerald shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
       <path d="<152:ad11e729>" stroke-linecap="round" stroke-linejoin="round">
-     "Prayer Calendar"
+     "Salat Calendar"
     <button aria-label="Close" class="shrink-0 w-9 h-9 grid place-items-center rounded-full text-white/70 hover:text-white hover:bg-brand-surface transition-colors">
      <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
       <path d="<20:bdc9e2a5>" stroke-linecap="round" stroke-linejoin="round">
    <p class="text-white/70 text-sm leading-relaxed whitespace-pre-line">
-    "Every day in the window, coloured by how many of your 5 daily prayers were completed that day, from red (0) to full green (all 5). Today has a green ring. A faint cell means no data at all for that day (nothing logged, or it hasn't happened yet), which is different from a red cell (logged, but nothing done)."
+    "Every day in the window, coloured by how many of your 5 daily salat were completed that day, from red (0) to full green (all 5). Today has a green ring. A faint cell means no data at all for that day (nothing logged, or it hasn't happened yet), which is different from a red cell (logged, but nothing done)."
    <button class="inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-white/80 hover:text-white bg-brand-deep border border-brand-border hover:border-brand-emerald/40 shadow-elev-1 transition-colors w-full mt-4">
     "Close"

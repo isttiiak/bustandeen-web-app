@@ -40,13 +40,13 @@
        <span class="font-display font-bold text-white text-sm hidden sm:inline group-hover:text-brand-emerald transition-colors">
         "Bustandeen"
       <div class="flex items-center gap-0.5 min-w-0">
-       <button aria-label="Back: Prayer Tracker" class="flex items-center gap-1 px-2 py-1.5 rounded-xl border border-brand-border/60 bg-brand-deep/60 hover:shadow-hover text-white/80 hover:text-white hover:bg-white/10 transition-all text-xs font-medium flex-shrink-0">
+       <button aria-label="Back: Salat Tracker" class="flex items-center gap-1 px-2 py-1.5 rounded-xl border border-brand-border/60 bg-brand-deep/60 hover:shadow-hover text-white/80 hover:text-white hover:bg-white/10 transition-all text-xs font-medium flex-shrink-0">
         <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
          <path d="<35:e79ca031>" stroke-linecap="round" stroke-linejoin="round">
         <span class="hidden sm:inline">
          <svg aria-hidden="true" class="inline w-3.5 h-3.5 -mt-0.5" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
           <path d="<105:cc4257f9>">
-         "Prayer Tracker"
+         "Salat Tracker"
        <div class="flex items-center gap-1 min-w-0 pl-1">
         <span class="text-white/15 text-sm hidden sm:inline">
          "|"
@@ -145,7 +145,7 @@
         <a class="btn-solid inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-on-color bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 transition disabled:opacity-50 disabled:cursor-not-allowed w-full min-h-[48px] mt-4" data-discover="true" href="/salat">
          <svg aria-hidden="true" class="w-5 h-5" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
           <path d="<105:cc4257f9>">
-         "Open the prayer tracker"
+         "Open the salat tracker"
         <div class="grid grid-cols-2 gap-2 mt-2">
          <button class="inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-white/80 hover:text-white bg-brand-deep border border-brand-border hover:border-brand-emerald/40 shadow-elev-1 transition-colors min-h-[48px] !px-2">
           <svg aria-hidden="true" class="w-4 h-4 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -234,7 +234,7 @@
             "When did you set out?"
            <input class="mt-1.5 w-full rounded-control border border-brand-border bg-brand-surface/50 px-3 py-2.5 text-white text-sm placeholder:text-white/50 focus:border-brand-emerald focus:outline-none transition-colors" max="2026-10-15" type="date" value="" value="">
           <p class="text-white/80 text-xs font-bold flex items-center gap-1.5 mt-3" id="id5">
-           "Last prayer you prayed at home that day"
+           "Last salat you prayed at home that day"
           <div aria-labelledby="id5" class="flex flex-wrap gap-1.5 mt-1.5" role="group">
            <button aria-pressed="true" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-emerald/20 border-brand-emerald text-white ring-1 ring-inset ring-brand-emerald shadow-elev-1" type="button">
             "None, left before Fajr"
@@ -254,7 +254,7 @@
             "When did you get home?"
            <input class="mt-1.5 w-full rounded-control border border-brand-border bg-brand-surface/50 px-3 py-2.5 text-white text-sm placeholder:text-white/50 focus:border-brand-emerald focus:outline-none transition-colors" max="2026-10-15" type="date" value="" value="">
           <p class="text-white/80 text-xs font-bold flex items-center gap-1.5 mt-3" id="id6">
-           "Last prayer you prayed on the journey that day"
+           "Last salat you prayed on the journey that day"
           <div aria-labelledby="id6" class="flex flex-wrap gap-1.5 mt-1.5" role="group">
            <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
             "None, home before Fajr"
@@ -281,9 +281,9 @@
            <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
             "I was a resident there for a while"
            <p class="text-white/65 text-[11px] mt-1.5 leading-relaxed">
-            "If you planned to stay 4 days or more in one place. Those prayers count in full."
+            "If you planned to stay 4 days or more in one place. Those salat count in full."
          <p class="text-white/75 text-xs leading-relaxed">
-          "Prayers you already marked stay as they are. Missed or unmarked prayers of this journey count as travel prayers."
+          "Salat you already marked stay as they are. Missed or unmarked salat of this journey count as travel salat."
          <div class="flex gap-2">
           <button class="btn-solid inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-on-color bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 transition disabled:opacity-50 disabled:cursor-not-allowed flex-1 !py-3" type="submit">
            "Save"

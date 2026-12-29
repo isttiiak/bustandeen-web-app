@@ -40,7 +40,7 @@ export function SalatJourneyView({
           <p className="text-white/70 text-sm">
             {t(
               'salatAnalytics.journeyEmpty',
-              'Start tracking your prayers to see your journey here.'
+              'Start tracking your salat to see your journey here.'
             )}
           </p>
         </div>
@@ -180,7 +180,7 @@ export function SalatJourneyView({
         })}
       <p className="text-white/70 text-[11px] text-center pt-2 flex items-center justify-center gap-1">
         <InformationCircleIcon className="w-3 h-3 shrink-0" />
-        {t('salatAnalytics.journeyNote', 'Missed includes prayers left unmarked on past days.')}
+        {t('salatAnalytics.journeyNote', 'Missed includes salat left unmarked on past days.')}
       </p>
       {/* Two trackers here: Salat's fresh starts and the Kaza debt resets */}
       <ResetTracker areas={['salat', 'kaza']} />

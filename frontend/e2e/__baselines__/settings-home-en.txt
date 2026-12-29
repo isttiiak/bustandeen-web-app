@@ -174,7 +174,7 @@
              <p class="text-white font-semibold text-sm">
               "Quick sections"
              <p class="text-white/70 text-xs leading-snug mt-0.5 mb-2">
-              "A few taps for each habit, in this order. The prayer row in the arch always stays."
+              "A few taps for each habit, in this order. The salat row in the arch always stays."
              <ol aria-label="Quick sections" class="space-y-2" data-testid="home-sections">
               <li class="flex flex-wrap items-center gap-x-2 p-2 pl-3 rounded-control border border-brand-border bg-brand-surface/50" data-section="salat">
                <span class="w-4 text-center text-brand-gold font-bold text-sm tabular-nums">
@@ -182,17 +182,17 @@
                <svg aria-hidden="true" class="w-5 h-5 text-brand-emerald shrink-0" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
                 <path d="<105:cc4257f9>">
                <span class="flex-1 min-w-[4rem] py-1 text-white text-sm font-semibold leading-tight">
-                "Prayer timeline"
+                "Salat timeline"
                <span class="ml-auto shrink-0 flex items-center">
-                <button aria-label="Move Prayer timeline up" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" disabled="" type="button">
+                <button aria-label="Move Salat timeline up" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" disabled="" type="button">
                  <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <path d="<26:9a55c0b0>" stroke-linecap="round" stroke-linejoin="round">
-                <button aria-label="Move Prayer timeline down" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" type="button">
+                <button aria-label="Move Salat timeline down" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" type="button">
                  <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
                 <span class="w-11 h-11 shrink-0 flex items-center justify-center">
                  <span class="relative inline-flex shrink-0 items-center w-9 h-5 ">
-                  <input aria-label="Show Prayer timeline on Home" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=false>
+                  <input aria-label="Show Salat timeline on Home" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=false>
                   <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-emerald peer-checked:border-brand-emerald">
                   <span aria-hidden="true" class="absolute left-[3px] top-1/2 -translate-y-1/2 rounded-full bg-white/60 shadow-elev-1 transition-transform motion-reduce:transition-none peer-checked:bg-on-color peer-disabled:opacity-50 w-3.5 h-3.5 peer-checked:translate-x-4">
               <li class="flex flex-wrap items-center gap-x-2 p-2 pl-3 rounded-control border border-brand-border bg-brand-surface/50" data-section="zikr">
@@ -270,7 +270,7 @@
                <span class="block font-semibold text-white text-sm">
                 "Adhkār on the timeline"
                <span class="block text-white/70 text-xs leading-snug mt-0.5">
-                "Turn on the prayer timeline to show adhkār on Home."
+                "Turn on the salat timeline to show adhkār on Home."
             <div aria-label="Today's goals" role="group">
              <label class="flex items-center gap-4 p-3 rounded-control border border-brand-border bg-brand-surface/50 cursor-pointer hover:border-brand-emerald/40">
               <span class="relative inline-flex shrink-0 items-center w-11 h-6 ">
@@ -292,17 +292,17 @@
                 <svg aria-hidden="true" class="w-5 h-5 text-brand-emerald shrink-0" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
                  <path d="<105:cc4257f9>">
                 <span class="flex-1 min-w-[4rem] py-1 text-white text-sm font-semibold leading-tight">
-                 "Prayer"
+                 "Salat"
                 <span class="ml-auto shrink-0 flex items-center">
-                 <button aria-label="Move Prayer up" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" disabled="" type="button">
+                 <button aria-label="Move Salat up" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" disabled="" type="button">
                   <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                    <path d="<26:9a55c0b0>" stroke-linecap="round" stroke-linejoin="round">
-                 <button aria-label="Move Prayer down" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" type="button">
+                 <button aria-label="Move Salat down" class="w-11 h-11 min-h-0 min-w-0 flex items-center justify-center rounded-control text-white/70 hover:bg-white/5 disabled:opacity-30" type="button">
                   <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                    <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
                  <span class="w-11 h-11 shrink-0 flex items-center justify-center">
                   <span class="relative inline-flex shrink-0 items-center w-9 h-5 ">
-                   <input aria-label="Show Prayer on the goals card" checked="" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=true>
+                   <input aria-label="Show Salat on the goals card" checked="" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=true>
                    <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-emerald peer-checked:border-brand-emerald">
                    <span aria-hidden="true" class="absolute left-[3px] top-1/2 -translate-y-1/2 rounded-full bg-white/60 shadow-elev-1 transition-transform motion-reduce:transition-none peer-checked:bg-on-color peer-disabled:opacity-50 w-3.5 h-3.5 peer-checked:translate-x-4">
                <li class="flex flex-wrap items-center gap-x-2 p-2 pl-3 rounded-control border border-brand-border bg-brand-surface/50" data-section="zikr">

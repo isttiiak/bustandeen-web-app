@@ -57,7 +57,7 @@ export default function MusafirBanner({
             : qasrToday.length === QASR_PRAYERS.length
               ? t('musafir.bannerQasr', 'Ẓuhr, ʿAṣr and ʿIshāʾ are 2 rak’ahs today.')
               : qasrToday.length === 0
-                ? t('musafir.bannerQasrTomorrow', 'Shortened prayers start from tomorrow.')
+                ? t('musafir.bannerQasrTomorrow', 'Shortened salat start from tomorrow.')
                 : t('musafir.bannerQasrSome', 'Today {{names}}: 2 rak’ahs.', {
                     names: qasrToday.map((p) => translateSalatName(p, p, t)).join(', '),
                   });

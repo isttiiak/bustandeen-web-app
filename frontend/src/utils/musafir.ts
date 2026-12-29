@@ -97,7 +97,7 @@ const HISTORY_MAX_CHARS = 3600;
 const STAYS_LIMIT = 8;
 
 /** The view chosen in Musafir settings. Until one is: Ḥanafī users already chose ʿAṣr = Ḥanafī
- * in Prayer Tracker settings, so they start there. */
+ * in Salat Tracker settings, so they start there. */
 export function defaultSchool(): MusafirSchool {
   const chosen = readKey(MUSAFIR_SCHOOL_KEY);
   if (chosen === 'hanafi' || chosen === 'majority') return chosen;
@@ -882,7 +882,7 @@ export const SCHOOLS: SchoolMeta[] = [
     distanceBn: 'প্রায় ৮০–৮৯ কিমি (৪ বারীদ, ৪৮ হাশিমী মাইল)',
     stay: 'Intend to stay 4 days or more (not counting the days of arriving and leaving) and you pray in full from arrival.',
     stayBn: 'গন্তব্যে ৪ দিন বা বেশি থাকার নিয়ত করলে (আসা-যাওয়ার দিন বাদে) পৌঁছানো থেকেই পূর্ণ নামাজ।',
-    jam: 'Allowed: Ẓuhr with ʿAṣr and Maghrib with ʿIshāʾ, in either prayer’s time.',
+    jam: 'Allowed: Ẓuhr with ʿAṣr and Maghrib with ʿIshāʾ, in either salat’s time.',
     jamBn: 'জায়েয: যুহর-আসর ও মাগরিব-এশা, যেকোনো একটির ওয়াক্তে।',
   },
   {
@@ -896,7 +896,7 @@ export const SCHOOLS: SchoolMeta[] = [
     distanceBn: 'প্রায় ৭৭–৭৮ কিমি (তিন দিনের পথ, ৪৮ মাইল)',
     stay: 'Intend to stay 15 days or more at one place and you pray in full. Less than that, keep shortening.',
     stayBn: 'এক জায়গায় ১৫ দিন বা বেশি থাকার নিয়ত করলে পূর্ণ নামাজ। এর কম হলে কসর চলবে।',
-    jam: 'Each prayer in its own time. Only a “formal” joining is allowed: Ẓuhr at the very end of its time, ʿAṣr at the very start of its own.',
+    jam: 'Each salat in its own time. Only a “formal” joining is allowed: Ẓuhr at the very end of its time, ʿAṣr at the very start of its own.',
     jamBn: 'প্রত্যেক নামাজ নিজ ওয়াক্তে। শুধু “বাহ্যিক জমা”: যুহর তার শেষ ওয়াক্তে, আসর তার প্রথম ওয়াক্তে।',
   },
 ];
@@ -1017,7 +1017,7 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
   {
     id: 'qasr',
     emoji: '✂️',
-    title: 'Qaṣr: shorten the four-rak’ah prayers',
+    title: 'Qaṣr: shorten the four-rak’ah salat',
     titleBn: 'কসর: চার রাকাতের নামাজ দুই রাকাত',
     summary: 'Ẓuhr, ʿAṣr and ʿIshāʾ become 2 rak’ahs. Fajr stays 2, Maghrib stays 3.',
     summaryBn: 'যুহর, আসর ও এশা দুই রাকাত। ফজর দুই আর মাগরিব তিন রাকাতই থাকে।',
@@ -1100,7 +1100,7 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
         bn: 'যদি ফেরার দিন ঠিক না থাকে (“কাজ শেষ হলেই ফিরব”), যতদিনই লাগুক মুসাফির থাকবেন: নবী ﷺ মক্কায় ১৯ দিন ও তাবুকে ২০ দিন কসর করেছেন।',
       },
       {
-        en: 'Set your planned stay on the journey card. If it makes you a resident in your madhab, tap “I’ve arrived” when you get there: the app then shows full prayers until you set out again.',
+        en: 'Set your planned stay on the journey card. If it makes you a resident in your madhab, tap “I’ve arrived” when you get there: the app then shows full salat until you set out again.',
         bn: 'সফর কার্ডে কত দিন থাকবেন তা দিন। আপনার মাযহাবে এতে মুকীম হলে, পৌঁছে “পৌঁছে গেছি” চাপুন: আবার রওনা হওয়া পর্যন্ত অ্যাপ পূর্ণ নামাজ দেখাবে।',
       },
     ],
@@ -1132,7 +1132,7 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
   {
     id: 'jam',
     emoji: '🔗',
-    title: 'Jamʿ: joining two prayers',
+    title: 'Jamʿ: joining two salat',
     titleBn: 'জমা: দুই নামাজ একসাথে',
     summary:
       'Ẓuhr with ʿAṣr, Maghrib with ʿIshāʾ, in the earlier time (taqdīm) or the later (taʾkhīr).',
@@ -1143,11 +1143,11 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
         bn: 'অধিকাংশ মত: মুসাফিরের জন্য জায়েয, বিশেষত চলন্ত অবস্থায়। প্রথমটি পড়ে সাথে সাথে দ্বিতীয়টি; ফজর কখনো জমা হয় না।',
       },
       {
-        en: 'Ḥanafī: every prayer in its own time, except at ʿArafah and Muzdalifah; the “formal” joining (end of one time, start of the next) keeps the spirit of ease.',
+        en: 'Ḥanafī: every salat in its own time, except at ʿArafah and Muzdalifah; the “formal” joining (end of one time, start of the next) keeps the spirit of ease.',
         bn: 'হানাফী: আরাফা ও মুযদালিফা ছাড়া প্রত্যেক নামাজ নিজ ওয়াক্তে; “বাহ্যিক জমা” (এক ওয়াক্তের শেষে, পরেরটির শুরুতে) সহজতা রক্ষা করে।',
       },
       {
-        en: 'In the prayer tracker (Musafir mode, majority view): during Ẓuhr or Maghrib time a “Ẓuhr + ʿAṣr” / “Maghrib + ʿIshāʾ” button logs both together; during ʿAṣr or ʿIshāʾ time the same button appears if the earlier prayer is still unprayed.',
+        en: 'In the salat tracker (Musafir mode, majority view): during Ẓuhr or Maghrib time a “Ẓuhr + ʿAṣr” / “Maghrib + ʿIshāʾ” button logs both together; during ʿAṣr or ʿIshāʾ time the same button appears if the earlier salat is still unprayed.',
         bn: 'নামাজ ট্র্যাকারে (মুসাফির মোড, অধিকাংশ মত): যুহর বা মাগরিবের ওয়াক্তে “যুহর + আসর” / “মাগরিব + এশা” বোতামে দুটো একসাথে লেখা যায়; আসর বা এশার ওয়াক্তে আগের নামাজ বাকি থাকলেও একই বোতাম আসে।',
       },
     ],
@@ -1181,7 +1181,7 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
   {
     id: 'sunnah',
     emoji: '🌙',
-    title: 'Sunnah prayers: lighten, but keep two',
+    title: 'Sunnah salat: lighten, but keep two',
     titleBn: 'সুন্নাত নামাজ: হালকা করুন, তবে দুটি রাখুন',
     summary: 'The rawātib may be left on a journey. Keep Fajr’s two sunnah and Witr.',
     summaryBn: 'সফরে সুন্নাতে রাতিবা ছাড়া যায়। ফজরের দুই রাকাত সুন্নাত ও বিতর রাখুন।',
@@ -1195,7 +1195,7 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
         bn: 'কিন্তু ফজরের আগের দুই রাকাত কখনো ছাড়েননি, এমনকি কাফেলা ঘুমিয়ে পড়ার সকালেও নয়; আর নবী ﷺ বাহনের উপর বিতর পড়েছেন।',
       },
       {
-        en: 'Voluntary prayer (Tahajjud, Ḍuḥā, any nafl) is still open, and can even be prayed seated on a bus, train or plane, facing the way you travel.',
+        en: 'Voluntary salat (Tahajjud, Ḍuḥā, any nafl) is still open, and can even be prayed seated on a bus, train or plane, facing the way you travel.',
         bn: 'নফল (তাহাজ্জুদ, দুহা ইত্যাদি) খোলা আছে, এমনকি বাস, ট্রেন বা বিমানে বসে যাত্রার দিকে মুখ করেও পড়া যায়।',
       },
     ],
@@ -1229,14 +1229,14 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
   {
     id: 'fard_vehicle',
     emoji: '🚆',
-    title: 'Fard prayer in a vehicle',
+    title: 'Fard salat in a vehicle',
     titleBn: 'যানবাহনে ফরয নামাজ',
     summary:
-      'Pray fard facing the qiblah, standing if you can. Plan stops, or join prayers to catch a window.',
+      'Pray fard facing the qiblah, standing if you can. Plan stops, or join salat to catch a window.',
     summaryBn: 'ফরয কিবলামুখী হয়ে, সম্ভব হলে দাঁড়িয়ে। বিরতির পরিকল্পনা করুন, বা জমা করে ওয়াক্ত ধরুন।',
     points: [
       {
-        en: 'The Prophet ﷺ dismounted and faced the qiblah for the obligatory prayers. On a train or plane where you can stand and turn to the qiblah, do so; if you truly cannot, pray as best you can rather than let the time pass.',
+        en: 'The Prophet ﷺ dismounted and faced the qiblah for the obligatory salat. On a train or plane where you can stand and turn to the qiblah, do so; if you truly cannot, pray as best you can rather than let the time pass.',
         bn: 'নবী ﷺ ফরয নামাজের জন্য নেমে কিবলামুখী হতেন। ট্রেন বা বিমানে দাঁড়িয়ে কিবলামুখী হওয়া গেলে তাই করুন; একান্ত সম্ভব না হলে ওয়াক্ত চলে যেতে না দিয়ে সাধ্যমতো পড়ুন।',
       },
     ],
@@ -1311,14 +1311,14 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
   {
     id: 'kaza',
     emoji: '⏳',
-    title: 'Missed a prayer on the journey?',
+    title: 'Missed a salat on the journey?',
     titleBn: 'সফরে নামাজ ছুটে গেছে?',
     summary:
-      'Make it up as a travel prayer: 2 rak’ahs while travelling. Back home, the schools differ.',
+      'Make it up as a travel salat: 2 rak’ahs while travelling. Back home, the schools differ.',
     summaryBn: 'সফরের নামাজ হিসেবেই কাযা করুন: সফরে থাকলে দুই রাকাত। বাড়িতে ফিরলে মাযহাবে মতভেদ আছে।',
     points: [
       {
-        en: 'No hadith names this exact case. Scholars reason from the rule that a missed prayer is made up when remembered, as it was owed (on a journey, Fajr missed in sleep was prayed “just as he did every day”).',
+        en: 'No hadith names this exact case. Scholars reason from the rule that a missed salat is made up when remembered, as it was owed (on a journey, Fajr missed in sleep was prayed “just as he did every day”).',
         bn: 'এই নির্দিষ্ট অবস্থা নিয়ে সরাসরি কোনো হাদীস নেই। আলেমগণ মূলনীতি থেকে সিদ্ধান্ত নেন: ছুটে যাওয়া নামাজ মনে পড়লে যেভাবে ফরয ছিল সেভাবে কাযা করা হয় (সফরে ঘুমে ছুটে যাওয়া ফজর “ঠিক প্রতিদিনের মতো” পড়া হয়েছিল)।',
       },
       {
@@ -1326,11 +1326,11 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
         bn: 'সফর চলাকালীন কাযা করলে: সর্বসম্মতভাবে দুই রাকাত।',
       },
       {
-        en: 'Made up at home: 2 rak’ahs in the Ḥanafī and Mālikī schools (and the old Shāfiʿī view), since the make-up follows what was owed; 4 in the later Shāfiʿī and the Ḥanbalī view, since shortening belongs to the journey. Pick yours in the travel-kaza card on the prayer tracker.',
+        en: 'Made up at home: 2 rak’ahs in the Ḥanafī and Mālikī schools (and the old Shāfiʿī view), since the make-up follows what was owed; 4 in the later Shāfiʿī and the Ḥanbalī view, since shortening belongs to the journey. Pick yours in the travel-kaza card on the salat tracker.',
         bn: 'বাড়িতে কাযা করলে: হানাফী ও মালিকী মাযহাবে (এবং শাফিঈর পুরনো মতে) দুই রাকাত, কারণ কাযা যা ফরয ছিল তা-ই অনুসরণ করে; শাফিঈর পরবর্তী মত ও হাম্বলী মাযহাবে চার রাকাত, কারণ কসর সফরের সাথে সম্পৃক্ত। নামাজ ট্র্যাকারের সফরের কাযা কার্ডে আপনার মত বেছে নিন।',
       },
       {
-        en: 'A prayer missed at home and made up on a journey is prayed in full (4).',
+        en: 'A salat missed at home and made up on a journey is prayed in full (4).',
         bn: 'বাড়িতে ছুটে যাওয়া নামাজ সফরে কাযা করলে পূর্ণ (চার রাকাত) পড়তে হবে।',
       },
     ],
@@ -1415,7 +1415,7 @@ export const MUSAFIR_RULINGS: MusafirRuling[] = [
     summaryBn: 'পানি না পেলে বা ব্যবহার করতে না পারলে পবিত্র মাটিতে হাত মেরে মুখ ও হাত মাসেহ করুন।',
     points: [
       {
-        en: 'Do not skip the prayer because the washroom on the bus is unusable: tayammum is the Quran’s own answer for the traveller.',
+        en: 'Do not skip the salat because the washroom on the bus is unusable: tayammum is the Quran’s own answer for the traveller.',
         bn: 'বাসের ওয়াশরুম ব্যবহারযোগ্য নয় বলে নামাজ ছাড়বেন না: তায়াম্মুমই মুসাফিরের জন্য কুরআনের সমাধান।',
       },
     ],

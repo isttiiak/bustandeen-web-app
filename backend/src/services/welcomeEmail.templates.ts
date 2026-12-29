@@ -26,7 +26,7 @@ export const welcomeEmail = (d: { name?: string }): Omit<SendMailOptions, 'to'> 
     '"The most beloved of deeds to Allah are those that are consistent, even if small."';
   const hadithSource = 'Prophet Muhammad ﷺ (Ṣaḥīḥ al-Bukhārī 6465, Ṣaḥīḥ Muslim 782)';
   const intro =
-    "I'm Istiak, and I built Bustandeen myself as a small, honest place to keep up with everyday worship: zikr, prayer, fasting and Quran. There are no ads and nothing is sold. It is simply something I wanted to exist, and I hope it helps you too.";
+    "I'm Istiak, and I built Bustandeen myself as a small, honest place to keep up with everyday worship: zikr, salat, fasting and Quran. There are no ads and nothing is sold. It is simply something I wanted to exist, and I hope it helps you too.";
   const signOff = founderSignOff(SIGN_OFF_NAME, SIGN_OFF_TITLE);
 
   const text = [

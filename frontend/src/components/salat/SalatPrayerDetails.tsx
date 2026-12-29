@@ -212,7 +212,7 @@ export default function SalatPrayerDetails({
               {/* After-salat toggles */}
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-white/60 text-xs shrink-0">
-                  {t('salatTracker.afterSalat', 'After prayer:')}
+                  {t('salatTracker.afterSalat', 'After salat:')}
                 </span>
                 <motion.button
                   whileTap={{ scale: 0.9 }}

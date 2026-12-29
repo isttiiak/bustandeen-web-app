@@ -44,9 +44,7 @@ test('evening: ʿIshāʾ is current with Mark Done; statuses and times are liste
   await expect(row(page, 'isha')).toHaveAttribute('data-prayer', 'isha');
   await expect(row(page, 'isha').locator('[aria-current="time"]')).toBeVisible();
   await expect(row(page, 'isha').getByRole('button', { name: 'Mark Done' })).toBeVisible();
-  await expect(
-    row(page, 'isha').getByRole('link', { name: 'Open the Prayer Tracker' })
-  ).toBeVisible();
+  await expect(row(page, 'isha').getByRole('link', { name: 'Open the Salat page' })).toBeVisible();
   // Only the current prayer gets actions.
   await expect(timeline.getByRole('button', { name: 'Mark Done' })).toHaveCount(1);
   // Clicking writes through the normal salat path without breaking Home.
@@ -119,9 +117,7 @@ test('Hijri day (maghrib): Home marks the prayer date, as in every day setting',
 }) => {
   await demoHomeAt(page, '2026-10-15T20:00:00+06:00', 'maghrib');
   await expect(page.getByRole('button', { name: /as Kaza/ })).toHaveCount(1);
-  await expect(
-    row(page, 'isha').getByRole('link', { name: 'Open the Prayer Tracker' })
-  ).toBeVisible();
+  await expect(row(page, 'isha').getByRole('link', { name: 'Open the Salat page' })).toBeVisible();
   await expect(row(page, 'isha').getByRole('button', { name: 'Mark Done' })).toBeVisible();
 });
 

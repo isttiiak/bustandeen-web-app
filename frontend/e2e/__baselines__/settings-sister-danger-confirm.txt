@@ -243,7 +243,7 @@
                  <button class="inline-flex items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-bold text-white/75 hover:text-white hover:bg-brand-surface transition-colors min-h-[44px]">
                   "Cancel"
                 <p class="basis-full text-white/85 text-xs leading-relaxed">
-                 "No prayer or fast is added to what you owe. Your streaks and the 60-day fasting count may become shorter, because those days are no longer known as excused. The fasts you still have to make up stay as a number, without their dates."
+                 "No salat or fast is added to what you owe. Your streaks and the 60-day fasting count may become shorter, because those days are no longer known as excused. The fasts you still have to make up stay as a number, without their dates."
           <div class="rounded-card border border-red-400/40 bg-red-500/[0.06] p-4 sm:p-5">
            <h2 class="font-display text-red-400 font-bold text-base mb-1">
             "Delete account"

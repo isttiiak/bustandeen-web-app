@@ -53,7 +53,7 @@ export default function RayhanahActiveArch({
         </Medallion>
         <div>
           <h2 className="font-display text-3xl font-bold text-white leading-tight">
-            {t('rayhanah.lastDay.open', 'Prayers are open')}
+            {t('rayhanah.lastDay.open', 'Salat is open')}
           </h2>
           <p className="text-white/70 text-sm mt-1">
             {t('rayhanah.sinceDate', 'since {{date}}', {

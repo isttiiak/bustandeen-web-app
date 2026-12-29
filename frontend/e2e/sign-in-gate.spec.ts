@@ -51,7 +51,7 @@ test('Salat: a guest tap on Done opens the sheet, Keep exploring changes nothing
   await page.goto('/salat');
   await page.getByRole('button', { name: 'Done' }).first().click();
   await expect(sheet(page)).toBeVisible();
-  await expect(sheet(page).getByRole('heading', { name: 'Keep your prayer record' })).toBeVisible();
+  await expect(sheet(page).getByRole('heading', { name: 'Keep your salat record' })).toBeVisible();
   await expect(sheet(page).getByRole('button', { name: 'Create free account' })).toBeFocused();
   expect(await smallTargets(page, '[role=dialog]')).toEqual([]);
   expect(await axe(page, '[role=dialog]')).toEqual([]);

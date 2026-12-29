@@ -172,7 +172,7 @@
                 <path d="<105:cc4257f9>">
                <span class="flex-1 min-w-0">
                 <span class="block text-white font-bold text-sm lg:text-base">
-                 "সালাত"
+                 "নামাজ"
                <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
             <div>

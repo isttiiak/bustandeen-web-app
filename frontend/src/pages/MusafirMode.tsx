@@ -58,7 +58,7 @@ export default function MusafirMode() {
   return (
     <AnimatedBackground variant="dark">
       <Seo
-        title={t('musafir.seoTitle', 'Musafir Mode: Prayer & Sunnah for Travellers')}
+        title={t('musafir.seoTitle', 'Musafir Mode: Salah & Sunnah for Travellers')}
         description={t(
           'musafir.seoDescription',
           'Travelling? Shorten and join your prayers the Sunnah way: qasr, jam‘, fasting, wiping over socks and the travel du‘as, each with its authentic hadith reference.'
@@ -158,7 +158,7 @@ export default function MusafirMode() {
         title={t('musafir.historyDeleteTitle', 'Remove this journey?')}
         message={t(
           'musafir.historyDeleteMessage',
-          'Its days will no longer count as travel days, so missed prayers from them move out of Travel kaza. Your prayer logs are not changed.'
+          'Its days will no longer count as travel days, so missed salat from them move out of Travel kaza. Your salat logs are not changed.'
         )}
         confirmLabel={t('musafir.historyDeleteConfirm', 'Remove')}
         onConfirm={() => {

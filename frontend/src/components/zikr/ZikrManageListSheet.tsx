@@ -107,7 +107,7 @@ export default function ZikrManageListSheet({
                           <span
                             title={t(
                               'zikr.lockedTitle',
-                              'Your prayer tracker adds counts to this dhikr, so it stays in your list.'
+                              'Your salat tracker adds counts to this dhikr, so it stays in your list.'
                             )}
                             className="shrink-0 flex items-center gap-1 mr-1.5 px-2 py-1 rounded-control text-[11px] font-semibold text-brand-gold bg-brand-gold/10 border border-brand-gold/20"
                           >

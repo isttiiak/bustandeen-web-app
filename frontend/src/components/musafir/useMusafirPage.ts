@@ -112,11 +112,11 @@ export function useMusafirPage() {
       updateMusafir({ plannedStay: arriveStay });
       if (staysLong) {
         arriveMusafir(at);
-        toast.success(t('musafir.arrived', 'Welcome. Full prayers from now on.'));
+        toast.success(t('musafir.arrived', 'Welcome. Full salat from now on.'));
       } else toast.success(t('musafir.updated', 'Journey updated'));
     } else if (kind === 'depart') {
       departMusafir(at);
-      toast.success(t('musafir.departed', 'Safe travels! Shortened prayers are back.'));
+      toast.success(t('musafir.departed', 'Safe travels! Shortened salat are back.'));
     } else {
       setBeforeEnd(musafir);
       const trip = endMusafir(today, at);

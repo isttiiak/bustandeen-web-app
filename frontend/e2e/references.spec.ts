@@ -55,9 +55,7 @@ test('Salat legend: highlighted words are present', async ({ page }) => {
     page.getByText(/Choose 33·33·33 \+ tahlīl \(Muslim 597a\) or 33·33·34/)
   ).toBeVisible();
   await expect(page.getByText(/Tapping Ayatul Kursi \(in/)).toBeVisible();
-  await expect(
-    page.getByText(/Turn off Auto-count dhikr in Prayer Tracker settings/)
-  ).toBeVisible();
+  await expect(page.getByText(/Turn off Auto-count dhikr in Salat Tracker settings/)).toBeVisible();
 });
 
 test('Zikr reference: the fingertip-counting note cites Abū Dāwūd 1501 and 1502', async ({

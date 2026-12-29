@@ -266,7 +266,7 @@
               <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-info" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
                <path d="<105:cc4257f9>">
               <span class="min-w-0">
-               "সালাত"
+               "নামাজ"
              <a class="flex items-center gap-2.5 min-h-[52px] rounded-control border border-brand-border bg-brand-surface/50 px-3 py-2 text-white text-sm font-bold leading-snug hover:border-brand-emerald/40 hover:bg-brand-surface transition-colors max-lg:[&:last-child:nth-child(odd)]:col-span-2 lg:min-h-[64px] lg:px-4 lg:text-base" data-discover="true" href="/quran?settings=1">
               <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">

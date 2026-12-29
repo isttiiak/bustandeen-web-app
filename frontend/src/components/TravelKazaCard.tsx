@@ -129,7 +129,7 @@ export default function TravelKazaCard() {
             {t('travelKaza.title', 'Travel kaza')}
           </span>
           <span className="block text-white/70 text-xs mt-1 leading-snug">
-            {t('travelKaza.summary', '{{count}} missed on a journey · made up as travel prayers', {
+            {t('travelKaza.summary', '{{count}} missed on a journey · made up as travel salat', {
               count: travelUnits.length,
             })}
           </span>
@@ -239,7 +239,7 @@ export default function TravelKazaCard() {
               <p className="text-white/70 text-[11px] leading-relaxed">
                 {t(
                   'travelKaza.fromHomeNote',
-                  'Only prayers missed on a journey are listed here, and each is also part of the Kaza Debt total above. Prayers owed from home stay in full (4 rakʿahs), even when made up on a journey.'
+                  'Only salat missed on a journey are listed here, and each is also part of the Kaza Debt total above. Salat owed from home stay in full (4 rakʿahs), even when made up on a journey.'
                 )}
               </p>
 
@@ -268,7 +268,7 @@ export default function TravelKazaCard() {
                       <p className="text-white/70 text-xs leading-relaxed mt-2">
                         {t(
                           'travelKaza.whyNote',
-                          'No hadith names this exact case. The rule every school builds on: a missed prayer is prayed when remembered, as it was owed. On a journey, Fajr missed in sleep was prayed “just as he did every day”. So on the road it is 2; at home the schools differ, as above.'
+                          'No hadith names this exact case. The rule every school builds on: a missed salat is prayed when remembered, as it was owed. On a journey, Fajr missed in sleep was prayed “just as he did every day”. So on the road it is 2; at home the schools differ, as above.'
                         )}
                       </p>
                       <div className="space-y-2.5 mt-2.5">

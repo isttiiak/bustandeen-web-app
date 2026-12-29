@@ -100,10 +100,10 @@ export const NAFL_TYPE_META: NaflTypeMeta[] = [
     label: 'Tahajjud',
     arabic: 'التهجد',
     emoji: '🌙',
-    shortNote: 'Night prayer — last third of night',
+    shortNote: 'Night salat — last third of night',
     shortNoteBn: 'রাতের নামাজ — রাতের শেষ তৃতীয়াংশ',
     fullNote:
-      "The most virtuous voluntary prayer after the obligatory. 2–12 rak'ahs. Finish with Witr.",
+      "The most virtuous voluntary salat after the obligatory. 2–12 rak'ahs. Finish with Witr.",
     fullNoteBn: 'ফরযের পর সর্বাধিক ফযীলতপূর্ণ নফল নামাজ। ২-১২ রাকাত। বিতর দিয়ে শেষ করুন।',
     hadith:
       '"The best prayer after the obligatory prayers is the night prayer." — Ṣaḥīḥ Muslim 1163',
@@ -243,7 +243,7 @@ export const NAFL_TYPE_META: NaflTypeMeta[] = [
     label: 'Tarawih',
     arabic: 'التراويح',
     emoji: '🌙',
-    shortNote: 'Ramadan night prayers',
+    shortNote: 'Ramadan night salat',
     shortNoteBn: 'রমজানের রাতের নামাজ',
     fullNote:
       '8 or 20 rak\'ahs after Isha in Ramadan. "Whoever prays in Ramadan with faith and seeking reward, his past sins are forgiven."',
@@ -761,7 +761,7 @@ export async function replaySalatOutbox(qc: QueryClient): Promise<void> {
   if (dropped) notifySalatUpdateDropped();
   if (replayedAny) {
     clearOutboxStuck();
-    toast.success(i18n.t('salat.toast.synced', 'Synced your offline prayer updates.'), {
+    toast.success(i18n.t('salat.toast.synced', 'Synced your offline salat updates.'), {
       icon: '✅',
       id: 'salat-offline-sync',
     });

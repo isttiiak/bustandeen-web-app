@@ -5,7 +5,7 @@ import { formatLocaleDate } from '../../utils/localeDate.js';
 // ─── Sweet, powerful phrases for excused days (Istiak's spec) ─────────────────
 export const PHRASES = [
   'Your rest is written by the Most Merciful, and your reward never pauses.',
-  'Allah lifted the prayer from you these days; He never lifted His love.',
+  'Allah lifted the salat from you these days; He never lifted His love.',
   'A heart that remembers Allah blooms in every season.',
   'These days are not a gap in your worship. They are a different garden of it.',
   'Dhikr, duʿā, gratitude: your garden is still growing.',
@@ -39,7 +39,7 @@ export const GARDEN_ITEMS: GardenItem[] = [
 export const GHUSL_STEPS = [
   'Make the intention (niyyah) in your heart to purify yourself',
   'Wash both hands, then wash away any traces of blood',
-  'Perform a complete wuḍū as for prayer',
+  'Perform a complete wuḍū as for salat',
   'Pour water over your head three times, massaging it to the roots of the hair',
   'Pour water over your whole body, right side first, then left',
 ];

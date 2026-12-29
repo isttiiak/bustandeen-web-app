@@ -160,7 +160,7 @@ export default function RayhanahStartDialog({ page }: { page: RayhanahPage }) {
             <p className="text-white/70 text-[11px] text-center leading-relaxed">
               {t(
                 'rayhanah.startModalFooter',
-                'Prayer and fasting pause automatically. Your Noor continues from dhikr, Quran and ṣalawāt.'
+                'Salat and fasting pause automatically. Your Noor continues from dhikr, Quran and ṣalawāt.'
               )}
             </p>
           </>

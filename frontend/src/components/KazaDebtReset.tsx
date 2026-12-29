@@ -10,7 +10,7 @@ import { salatToday } from '../utils/salatDay.js';
 import { formatLocaleNumber } from '../utils/localeDate.js';
 
 /**
- * "Reset kaza debt", with its confirm. Used in Prayer Tracker settings and in the main
+ * "Reset kaza debt", with its confirm. Used in Salat Tracker settings and in the main
  * Settings' Fresh start card. It is NOT part of "Reset all stats": the debt
  * is a record of prayers owed, so it is only ever reset on its own. Each
  * reset is logged for the reset tracker (Journey).
@@ -60,7 +60,7 @@ export default function KazaDebtReset({ row = false }: { row?: boolean }) {
             <p className="text-white text-sm font-bold">{t('freshStart.area.kaza')}</p>
             <p className="text-white/70 text-[11px]">
               {owed > 0
-                ? t('freshStart.kazaOwed', '{{n}} prayers owed', { n: formatLocaleNumber(owed) })
+                ? t('freshStart.kazaOwed', '{{n}} salat owed', { n: formatLocaleNumber(owed) })
                 : t('freshStart.kazaNone', 'Nothing owed')}
               {' · '}
               {t('freshStart.kazaApart', 'Not part of Reset all')}
@@ -76,7 +76,7 @@ export default function KazaDebtReset({ row = false }: { row?: boolean }) {
         title={t('salatTracker.kazaDebtResetConfirmTitle', 'Reset kaza debt?')}
         message={t(
           'salatTracker.kazaDebtResetConfirmMsg',
-          'All prayers owed will be set to 0 and counting restarts from today. Nothing is deleted: your logged prayers stay as they are, and you can add debt back by hand afterward if you need to.'
+          'All salat owed will be set to 0 and counting restarts from today. Nothing is deleted: your logged salat stay as they are, and you can add debt back by hand afterward if you need to.'
         )}
         confirmLabel={
           resetDebt.isPending

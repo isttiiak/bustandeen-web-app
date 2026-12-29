@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 // T3.4 follow-up (C): the Salat tracker shows the same adhkār card as Home on
 // the prayer whose adhkār window is open (Fajr→sunrise on Fajr, Maghrib→ʿIshāʾ
-// on Maghrib), and Prayer Tracker settings can turn it off.
+// on Maghrib), and Salat Tracker settings can turn it off.
 
 test.beforeEach(async ({ context }) => {
   await context.route(
@@ -50,7 +50,7 @@ test('outside both windows no adhkār card is shown', async ({ page }) => {
   await expect(adhkarLinks(page)).toHaveCount(0);
 });
 
-test('Prayer Tracker settings can turn the adhkār card off', async ({ page }) => {
+test('Salat Tracker settings can turn the adhkār card off', async ({ page }) => {
   await demoSalatAt(page, '2026-10-15T17:50:00+06:00', true);
   await expect(page.getByText('Maghrib').first()).toBeVisible();
   await expect(adhkarLinks(page)).toHaveCount(0);

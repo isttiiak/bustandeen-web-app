@@ -423,7 +423,7 @@
       },
       {
         "page": "salat",
-        "section": "Prayer card guidance (sunnah after a shortened prayer, Witr)",
+        "section": "Salat card guidance (sunnah after a shortened salat, Witr)",
         "sectionBn": "নামাজের কার্ডের নির্দেশনা (কসরের পর সুন্নাত, বিতর)",
         "text": "Ṣaḥīḥ al-Bukhārī 1000"
       }
@@ -495,7 +495,7 @@
         "page": "musafir",
         "section": "Musafir guide",
         "sectionBn": "মুসাফির নির্দেশিকা",
-        "item": "Fard prayer in a vehicle",
+        "item": "Fard salat in a vehicle",
         "text": "Ṣaḥīḥ al-Bukhārī 1099"
       }
     ],
@@ -509,7 +509,7 @@
         "page": "musafir",
         "section": "Musafir guide",
         "sectionBn": "মুসাফির নির্দেশিকা",
-        "item": "Jamʿ: joining two prayers",
+        "item": "Jamʿ: joining two salat",
         "text": "Ṣaḥīḥ al-Bukhārī 1111"
       },
       {
@@ -1017,7 +1017,7 @@
     "places": [
       {
         "page": "rayhanah",
-        "section": "Period ended: ghusl and welcome back to prayer",
+        "section": "Period ended: ghusl and welcome back to salat",
         "sectionBn": "মাসিক শেষ: গোসল ও নামাজে ফেরা",
         "text": "Bukhārī 248"
       }
@@ -1226,7 +1226,7 @@
         "page": "musafir",
         "section": "Musafir guide",
         "sectionBn": "মুসাফির নির্দেশিকা",
-        "item": "Qaṣr: shorten the four-rak’ah prayers",
+        "item": "Qaṣr: shorten the four-rak’ah salat",
         "text": "Ṣaḥīḥ al-Bukhārī 350"
       }
     ],
@@ -2326,7 +2326,7 @@
     "places": [
       {
         "page": "salat",
-        "section": "Prayer card guidance (sunnah after a shortened prayer, Witr)",
+        "section": "Salat card guidance (sunnah after a shortened salat, Witr)",
         "sectionBn": "নামাজের কার্ডের নির্দেশনা (কসরের পর সুন্নাত, বিতর)",
         "text": "'salatTracker.witrReminderTitle'"
       }
@@ -3120,7 +3120,7 @@
       },
       {
         "page": "rayhanah",
-        "section": "Period ended: ghusl and welcome back to prayer",
+        "section": "Period ended: ghusl and welcome back to salat",
         "sectionBn": "মাসিক শেষ: গোসল ও নামাজে ফেরা",
         "text": "Muslim 335"
       },
@@ -3219,7 +3219,7 @@
       },
       {
         "page": "salat",
-        "section": "Prayer Tracker settings: tasbīḥ after prayer",
+        "section": "Salat Tracker settings: tasbīḥ after salat",
         "sectionBn": "নামাজ ট্র্যাকার সেটিংস: নামাজের পর তাসবীহ",
         "item": "33 · 33 · 34",
         "text": "Ṣaḥīḥ Muslim 596a"
@@ -3241,7 +3241,7 @@
       },
       {
         "page": "salat",
-        "section": "Prayer Tracker settings: tasbīḥ after prayer",
+        "section": "Salat Tracker settings: tasbīḥ after salat",
         "sectionBn": "নামাজ ট্র্যাকার সেটিংস: নামাজের পর তাসবীহ",
         "item": "33 · 33 · 33 + tahlīl",
         "text": "Ṣaḥīḥ Muslim 597a"
@@ -3279,7 +3279,7 @@
       },
       {
         "page": "salat",
-        "section": "Prayer card guidance (sunnah after a shortened prayer, Witr)",
+        "section": "Salat card guidance (sunnah after a shortened salat, Witr)",
         "sectionBn": "নামাজের কার্ডের নির্দেশনা (কসরের পর সুন্নাত, বিতর)",
         "text": "Ṣaḥīḥ Muslim 681"
       }
@@ -3341,12 +3341,12 @@
         "page": "musafir",
         "section": "Musafir guide",
         "sectionBn": "মুসাফির নির্দেশিকা",
-        "item": "Sunnah prayers: lighten, but keep two",
+        "item": "Sunnah salat: lighten, but keep two",
         "text": "Ṣaḥīḥ Muslim 689a"
       },
       {
         "page": "salat",
-        "section": "Prayer card guidance (sunnah after a shortened prayer, Witr)",
+        "section": "Salat card guidance (sunnah after a shortened salat, Witr)",
         "sectionBn": "নামাজের কার্ডের নির্দেশনা (কসরের পর সুন্নাত, বিতর)",
         "text": "Ṣaḥīḥ Muslim 689a"
       }
@@ -4129,7 +4129,7 @@
         "page": "musafir",
         "section": "Musafir guide",
         "sectionBn": "মুসাফির নির্দেশিকা",
-        "item": "Qaṣr: shorten the four-rak’ah prayers",
+        "item": "Qaṣr: shorten the four-rak’ah salat",
         "text": "Quran 4:101"
       }
     ],
@@ -4237,7 +4237,7 @@
         "page": "musafir",
         "section": "Musafir guide",
         "sectionBn": "মুসাফির নির্দেশিকা",
-        "item": "Fard prayer in a vehicle",
+        "item": "Fard salat in a vehicle",
         "text": "Quran 64:16"
       }
     ],

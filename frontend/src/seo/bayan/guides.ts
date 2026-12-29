@@ -59,7 +59,7 @@ const MAIN_GUIDES: Guide[] = [
             heading: 'Look around first',
             paragraphs: [
               'You do not need an account. Tap Open the app and you are on Home: the prayer time now, the Quran, zikr, Qibla, fasting, duas and more, each one tap away. The logo at the top always brings you back there.',
-              'You are asked to sign in only when you save to a record, like marking a prayer or starting a khatam. Reading and listening to the Quran, prayer times, Qibla and Musafir never ask.',
+              'You are asked to sign in only when you save to a record, like marking a salat or starting a khatam. Reading and listening to the Quran, prayer times, Qibla and Musafir never ask.',
               'An account is your choice. It keeps your record safe on every device. Sign up with your email (we send a link to confirm it first) or with Google. It is free.',
             ],
           },
@@ -67,7 +67,7 @@ const MAIN_GUIDES: Guide[] = [
             heading: 'Your place and prayer times',
             paragraphs: [
               'Open Prayer times and choose your city, or allow your location once. Cities appear while you type, also when the spelling is a little off. All 64 district towns of Bangladesh are there, in English and Bangla. Times are worked out on your phone, and your location never leaves it.',
-              'The calculation method and ʿAṣr school that most mosques in your country use are set for you. You can change both in Prayer Tracker settings.',
+              'The calculation method and ʿAṣr school that most mosques in your country use are set for you. You can change both in Salat Tracker settings.',
             ],
           },
           {
@@ -79,7 +79,7 @@ const MAIN_GUIDES: Guide[] = [
           {
             heading: 'Keep it on your home screen',
             paragraphs: [
-              'Install Bustandeen like an app from your browser menu ("Add to home screen" or "Install"). Prayer times work offline, and zikr counts and prayer marks made offline are saved once you are back online.',
+              'Install Bustandeen like an app from your browser menu ("Add to home screen" or "Install"). Prayer times work offline, and zikr counts and salat marks made offline are saved once you are back online.',
             ],
           },
         ],
@@ -128,39 +128,39 @@ const MAIN_GUIDES: Guide[] = [
     updated: '2026-12-14',
     text: {
       en: {
-        title: 'Prayer and kaza',
-        summary: 'Done, Kaza, Miss, and how missed prayers are counted.',
+        title: 'Salat and kaza',
+        summary: 'Done, Kaza, Miss, and how missed salat are counted.',
         sections: [
           {
-            heading: 'Marking a prayer',
+            heading: 'Marking a salat',
             paragraphs: [
-              'Each prayer card has three choices. Done means you prayed it on time. Kaza means you prayed it late; it still counts as prayed. Miss means it was not prayed.',
-              'After Done, Details lets you note where you prayed (at home, in jamat, at the mosque). Tapping Tasbīḥ or Ayatul Kursi adds those counts to your zikr counter; you can turn that off in Prayer Tracker settings.',
+              'Each salat card has three choices. Done means you prayed it on time. Kaza means you prayed it late; it still counts as prayed. Miss means it was not prayed.',
+              'After Done, Details lets you note where you prayed (at home, in jamat, at the mosque). Tapping Tasbīḥ or Ayatul Kursi adds those counts to your zikr counter; you can turn that off in Salat Tracker settings.',
             ],
           },
           {
-            heading: 'Auto-mark prayers',
+            heading: 'Auto-mark salat',
             paragraphs: [
-              'If you already pray all five, you can turn on Auto-mark prayers in Prayer Tracker settings. Each prayer is then marked Done when its time ends, and Isha at Fajr. It can also note your usual place, and add your Tasbīḥ and Ayatul Kursi to the zikr counter; these are off until you turn them on.',
-              'Every few days (3, 5, 7 or your own number) the app asks if the marks are right. Until you answer, new prayers wait: they are neither Done nor Miss. Your own marks are always kept.',
+              'If you already pray all five, you can turn on Auto-mark salat in Salat Tracker settings. Each salat is then marked Done when its time ends, and Isha at Fajr. It can also note your usual place, and add your Tasbīḥ and Ayatul Kursi to the zikr counter; these are off until you turn them on.',
+              'Every few days (3, 5, 7 or your own number) the app asks if the marks are right. Until you answer, new salat wait: they are neither Done nor Miss. Your own marks are always kept.',
             ],
           },
           {
-            heading: 'When a prayer is missed',
+            heading: 'When a salat is missed',
             paragraphs: [
-              'When a day ends and one of its prayers is still unmarked, the app marks it Miss and adds it to your make-up count, so nothing is forgotten. If you mark it Done or Kaza later, it comes off the count again.',
+              'When a day ends and one of its salat is still unmarked, the app marks it Miss and adds it to your make-up count, so nothing is forgotten. If you mark it Done or Kaza later, it comes off the count again.',
             ],
           },
           {
             heading: 'Making up kaza',
             paragraphs: [
-              'Open the Prayer Tracker, then the Make-up prayer plan. Mark each make-up prayer as you pray it: the count goes down and the history keeps the date.',
+              'Open the Salat Tracker, then the Make-up salat plan. Mark each make-up salat as you pray it: the count goes down and the history keeps the date.',
             ],
           },
           {
             heading: 'Travel',
             paragraphs: [
-              'On a journey, turn on Musafir: four-rakʿah prayers are shown shortened, and the app offers to join prayers when you are on the move. See the Musafir guide.',
+              'On a journey, turn on Musafir: four-rakʿah salat are shown shortened, and the app offers to join salat when you are on the move. See the Musafir guide.',
             ],
           },
         ],
@@ -169,7 +169,7 @@ const MAIN_GUIDES: Guide[] = [
           bold: 'Your day starts at Fajr.',
           text: ' ʿIshāʾ prayed at 1 AM still belongs to the day before. You can change this in Settings.',
         },
-        cta: 'Open the Prayer Tracker',
+        cta: 'Open the Salat Tracker',
       },
       bn: {
         title: 'নামাজ ও কাযা',
@@ -427,12 +427,12 @@ const MAIN_GUIDES: Guide[] = [
     text: {
       en: {
         title: 'Musafir',
-        summary: 'Shortening and joining prayers while travelling.',
+        summary: 'Shortening and joining salat while travelling.',
         sections: [
           {
             heading: 'Turn it on when you set out',
             paragraphs: [
-              'Open the Musafir page and tap “Start Musafir mode”, or tap the travel icon at the top of the Prayer Tracker page. The app looks at what you have marked today and asks only about the rest: if ʿAṣr is running and not marked, it asks whether you prayed it at home. Then it tells you with which prayer travel starts.',
+              'Open the Musafir page and tap “Start Musafir mode”, or tap the travel icon at the top of the Salat Tracker page. The app looks at what you have marked today and asks only about the rest: if ʿAṣr is running and not marked, it asks whether you prayed it at home. Then it tells you with which salat travel starts.',
               'You can change every answer, choose an earlier day, or add your destination and length of stay later. Which madhab you follow is chosen once, in Musafir settings.',
               'If you are far from your saved home and Musafir is off, the app may ask whether you are travelling. The distance is worked out on your phone.',
             ],
@@ -440,16 +440,16 @@ const MAIN_GUIDES: Guide[] = [
           {
             heading: 'While travelling',
             paragraphs: [
-              'Four-rakʿah prayers are shown shortened on the Prayer Tracker page. On the move, the app offers to pray two prayers together, in the time of the first or of the second.',
-              'If you stay in one place, tap “Staying a while” and say for how many days. Long enough to be a resident in your madhab? Then tap “I’ve arrived” when you are there. The app shows full prayers until you tap “Setting out again”.',
+              'Four-rakʿah salat are shown shortened on the Salat Tracker page. On the move, the app offers to pray two salat together, in the time of the first or of the second.',
+              'If you stay in one place, tap “Staying a while” and say for how many days. Long enough to be a resident in your madhab? Then tap “I’ve arrived” when you are there. The app shows full salat until you tap “Setting out again”.',
             ],
           },
           {
             heading: 'After the journey',
             paragraphs: [
-              'Tap “I’m home” and say which prayer was the last on the road. Forgot to? Choose the day you came back. If your prayer times still follow the place you visited, one tap sets them back.',
-              'Prayers missed on the journey are kept apart as travel kaza, and past journeys stay in your history. Remove a journey and its days stop counting as travel days.',
-              'Forgot to turn it on? On the Musafir page, under “Past journeys”, you can add a past journey or change one. Prayers you already marked stay as they are; missed or unmarked ones count as travel prayers.',
+              'Tap “I’m home” and say which salat was the last on the road. Forgot to? Choose the day you came back. If your prayer times still follow the place you visited, one tap sets them back.',
+              'Salat missed on the journey are kept apart as travel kaza, and past journeys stay in your history. Remove a journey and its days stop counting as travel days.',
+              'Forgot to turn it on? On the Musafir page, under “Past journeys”, you can add a past journey or change one. Salat you already marked stay as they are; missed or unmarked ones count as travel salat.',
             ],
           },
         ],
@@ -500,14 +500,14 @@ const MAIN_GUIDES: Guide[] = [
           {
             heading: 'Your days, your worship',
             paragraphs: [
-              'Rayhanah keeps your cycle next to your worship. On your days prayer is excused, so no kaza is added, and the fasts of Ramadan are listed to be made up later. These days keep your streaks alive without adding to them.',
+              'Rayhanah keeps your cycle next to your worship. On your days salat is excused, so no kaza is added, and the fasts of Ramadan are listed to be made up later. These days keep your streaks alive without adding to them.',
             ],
           },
           {
             heading: 'When it starts and ends',
             paragraphs: [
               'Before your first period Rayhanah asks once which school you follow, Ḥanafī or the majority. You can change it later in Rayhanah settings.',
-              'It then asks before or after which prayer the period started. If that was in Maghrib or Isha time on a day of Ramadan, or on a day you had planned to fast, it also asks if you completed the fast, because that fast had already ended.',
+              'It then asks before or after which salat the period started. If that was in Maghrib or Isha time on a day of Ramadan, or on a day you had planned to fast, it also asks if you completed the fast, because that fast had already ended.',
               'When a period goes on two days longer than usual, the page asks if it is still going, and asks again every two days. Home shows the question as one line. With discreet mode on, it is only on your Rayhanah page.',
               'You can add earlier periods in Rayhanah Analytics, under Full history. It asks the same about the first and last day. If you do not remember, say so, and the whole day counts as excused.',
             ],
@@ -516,7 +516,7 @@ const MAIN_GUIDES: Guide[] = [
             heading: 'Bleeding past the longest days',
             paragraphs: [
               'Scholars differ on which days count once the bleeding passes the longest days of a school. Rayhanah does not decide this for you. It asks for your last excused day and shows what each choice changes: your usual length, the longest length, or a day you choose. Until you choose, nothing is counted as missed.',
-              'After your choice the prayers and fasts of the later days are open again, and you can go on noting the bleeding. You can change your choice at any time. Please confirm it with a scholar you trust.',
+              'After your choice the salat and fasts of the later days are open again, and you can go on noting the bleeding. You can change your choice at any time. Please confirm it with a scholar you trust.',
             ],
           },
           {
@@ -529,8 +529,8 @@ const MAIN_GUIDES: Guide[] = [
           {
             heading: 'Removing and deleting',
             paragraphs: [
-              'When you remove one period, its days become ordinary days again, so prayers and fasts you did not log on them can count as missed.',
-              'Delete all cycle data, in Settings, adds no prayer or fast to what you owe. Fasts still to be made up stay as a number without dates, and your streaks can become shorter.',
+              'When you remove one period, its days become ordinary days again, so salat and fasts you did not log on them can count as missed.',
+              'Delete all cycle data, in Settings, adds no salat or fast to what you owe. Fasts still to be made up stay as a number without dates, and your streaks can become shorter.',
             ],
           },
           {
@@ -543,7 +543,7 @@ const MAIN_GUIDES: Guide[] = [
             heading: 'Private by design',
             paragraphs: [
               'Your entries are encrypted, never shared with friends and never sent to any AI. They need your own account; nothing is entered or kept for a guest.',
-              'Discreet mode hides the Rayhanah and cycle-day wording from the home screen and menu (it says Wellness instead, also on the Rayhanah pages themselves) and shows excused prayers like prayers that are done, for a shared phone. Nothing is recorded as prayed.',
+              'Discreet mode hides the Rayhanah and cycle-day wording from the home screen and menu (it says Wellness instead, also on the Rayhanah pages themselves) and shows excused salat like salat that are done, for a shared phone. Nothing is recorded as prayed.',
             ],
           },
         ],
@@ -627,7 +627,7 @@ const MAIN_GUIDES: Guide[] = [
             heading: 'You choose what friends see',
             paragraphs: [
               'Pick one of three levels: Nothing (you leave every friend’s circle), Consistency only (streaks and active days) or Full detail.',
-              'Secret deeds: keep prayers, zikr or Quran secret, and friends never see that area. It is also left out of the Noor they see, and it still counts for you. Your fasting is never shown to friends.',
+              'Secret deeds: keep salat, zikr or Quran secret, and friends never see that area. It is also left out of the Noor they see, and it still counts for you. Your fasting is never shown to friends.',
             ],
           },
           {

@@ -195,7 +195,7 @@ export default function CycleAnalytics() {
                 { label: pendingDelete.label }
               )} ${t(
                 'cycleAnalytics.removeCycleEffect',
-                'These become ordinary days again: prayers and fasts you did not log on them can count as missed.'
+                'These become ordinary days again: salat and fasts you did not log on them can count as missed.'
               )}`
             : ''
         }

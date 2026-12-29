@@ -93,50 +93,50 @@ export function useSalatAnalyticsPage() {
       title: t('salatAnalytics.info.howPrayedTitle', 'How You Prayed'),
       body: t(
         'salatAnalytics.info.howPrayedBody',
-        'How many prayers you marked Done, how many you marked Kaza, and how many you paid back from your kaza debt in this period. It does not look at the time you tapped the button, because many people fill in the whole day at night and that would say nothing true about when they prayed.'
+        'How many salat you marked Done, how many you marked Kaza, and how many you paid back from your kaza debt in this period. It does not look at the time you tapped the button, because many people fill in the whole day at night and that would say nothing true about when they prayed.'
       ),
     },
     kazaDebtChart: {
       title: t('salatAnalytics.info.kazaDebtChartTitle', 'Kaza Debt Chart'),
       body: t(
         'salatAnalytics.info.kazaDebtChartBody',
-        'How many missed prayers you added to your kaza debt (red) vs paid back by completing a make-up prayer (green), grouped by day for a short window, or into up to 12 equal bars (weekly, wider for a year or all time) that together cover the whole period. The rightmost bar always ends on the last day of the period, and hovering any bar shows its exact date range.'
+        'How many missed salat you added to your kaza debt (red) vs paid back by completing a make-up salat (green), grouped by day for a short window, or into up to 12 equal bars (weekly, wider for a year or all time) that together cover the whole period. The rightmost bar always ends on the last day of the period, and hovering any bar shows its exact date range.'
       ),
     },
     bounceBack: {
       title: t('salatAnalytics.info.bounceBackTitle', 'How You Bounce Back'),
       body: t(
         'salatAnalytics.info.bounceBackBody',
-        'Looks at your finished days from the last 90 days: how often the day after a day with a missed prayer has all five prayers done, next to how often the day after a day with all five done does. It uses only your Done, Kaza and Miss marks, not the time you tapped, because many people fill in the day at night. Rest days (Rayhanah) are left out. It is a personal pattern, not a religious ruling, and it only appears once there are at least 5 days on each side.'
+        'Looks at your finished days from the last 90 days: how often the day after a day with a missed salat has all five salat done, next to how often the day after a day with all five done does. It uses only your Done, Kaza and Miss marks, not the time you tapped, because many people fill in the day at night. Rest days (Rayhanah) are left out. It is a personal pattern, not a religious ruling, and it only appears once there are at least 5 days on each side.'
       ),
     },
     mosqueTrend: {
       title: t('salatAnalytics.info.mosqueTrendTitle', 'Mosque Attendance Trend'),
       body: t(
         'salatAnalytics.info.mosqueTrendBody',
-        'What share of your prayers were prayed at the mosque (in jama’ah), tracked day by day for a short window, or in up to 12 equal steps (weekly, wider for a year or all time) that together cover the whole period. The rightmost point ends on the last day of the period, and its label shows the exact date range it covers.'
+        'What share of your salat were prayed at the mosque (in jama’ah), tracked day by day for a short window, or in up to 12 equal steps (weekly, wider for a year or all time) that together cover the whole period. The rightmost point ends on the last day of the period, and its label shows the exact date range it covers.'
       ),
     },
     prayerCalendar: {
-      title: t('salatAnalytics.info.prayerCalendarTitle', 'Prayer Calendar'),
+      title: t('salatAnalytics.info.prayerCalendarTitle', 'Salat Calendar'),
       body:
         t(
           'salatAnalytics.info.prayerCalendarBody',
-          "Every day in the window, coloured by how many of your 5 daily prayers were completed that day, from red (0) to full green (all 5). Today has a green ring. A faint cell means no data at all for that day (nothing logged, or it hasn't happened yet), which is different from a red cell (logged, but nothing done)."
+          "Every day in the window, coloured by how many of your 5 daily salat were completed that day, from red (0) to full green (all 5). Today has a green ring. A faint cell means no data at all for that day (nothing logged, or it hasn't happened yet), which is different from a red cell (logged, but nothing done)."
         ) + (flowers ? ` ${t('salatAnalytics.info.prayerCalendarFlower')}` : ''),
     },
     journey: {
       title: t('salatAnalytics.info.journeyTitle', 'Journey'),
       body: t(
         'salatAnalytics.info.journeyBody',
-        "Your tracking history split into phases. A new phase starts each time you give Prayer a fresh start (Settings, Fresh start). Each phase shows how many days it covered and your completion rate across them. The current phase updates live and already includes today's progress so far. Under the phases, the reset tracker lists your Prayer fresh starts and your Kaza debt resets, with dates."
+        "Your tracking history split into phases. A new phase starts each time you start your salat fresh (Settings, Fresh start). Each phase shows how many days it covered and your completion rate across them. The current phase updates live and already includes today's progress so far. Under the phases, the reset tracker lists your fresh starts in Salat and your Kaza debt resets, with dates."
       ),
     },
     kazaInsights: {
       title: t('salatAnalytics.info.kazaInsightsTitle', 'Kaza Insights'),
       body: t(
         'salatAnalytics.info.kazaInsightsBody',
-        "A closer look at your make-up prayers: which missed prayers you've been carrying longest, how quickly you usually pay them back, and which prayer tends to wait longest. Only counts prayers the tracker knows an exact missed date for."
+        "A closer look at your make-up salat: which missed salat you've been carrying longest, how quickly you usually pay them back, and which salat tends to wait longest. Only counts salat the tracker knows an exact missed date for."
       ),
     },
   };

@@ -113,7 +113,7 @@ export function SalatKazaInsightsCard({
               {kazaInsights.perPrayer && Object.keys(kazaInsights.perPrayer).length > 0 && (
                 <div className="space-y-1.5 pt-1">
                   <p className="text-white/70 text-[11px] font-bold uppercase tracking-wide">
-                    {t('salatAnalytics.kazaPerPrayer', 'By prayer')}
+                    {t('salatAnalytics.kazaPerPrayer', 'By salat')}
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {PRAYER_META.filter((p) => p.isTrackable).map((prayer) => {
@@ -153,7 +153,7 @@ export function SalatKazaInsightsCard({
               <p className="text-white/70 text-[10px]">
                 {t(
                   'salatAnalytics.kazaInsightsHint',
-                  'Based on prayers the tracker knows an exact missed date for. A rough estimate you added by hand may not be counted here.'
+                  'Based on salat the tracker knows an exact missed date for. A rough estimate you added by hand may not be counted here.'
                 )}
               </p>
             </div>

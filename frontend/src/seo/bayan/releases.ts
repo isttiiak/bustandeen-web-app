@@ -28,7 +28,7 @@ export const RELEASES: Release[] = [
         title: 'Clearer, more consistent words',
         fixed: [
           'If you fast three days for a broken oath, the Fasting page no longer tells you that a gap breaks the chain. Scholars differ on whether the three days must be in a row, and the page now says so.',
-          'Like the phone app, the website now says Prayer instead of Salat, and the settings of that page are called “Prayer Tracker settings”.',
+          'Like the phone app, the website now says Salat for the five daily prayers. The settings of that page are called “Salat Tracker settings”.',
           'The Bangla texts now use one spelling for Ramadan, fasting and prayer.',
         ],
       },
@@ -49,7 +49,7 @@ export const RELEASES: Release[] = [
       en: {
         title: 'Start Musafir on its own page',
         fixed: [
-          'The Musafir page now has its own “Start Musafir mode” button. It asks the same short questions as on the Prayer Tracker page, without leaving the page.',
+          'The Musafir page now has its own “Start Musafir mode” button. It asks the same short questions as on the Salat page, without leaving the page.',
           'The window that opens now says Musafir, so it is clear what you are starting.',
         ],
       },
@@ -69,7 +69,7 @@ export const RELEASES: Release[] = [
       en: {
         title: 'Start a journey from your prayer tracker',
         added: [
-          'Tap the travel icon on the Prayer Tracker page to start a journey. The app looks at what you have marked today and asks only about the rest.',
+          'Tap the travel icon on the Salat page to start a journey. The app looks at what you have marked today and asks only about the rest.',
           'If a prayer is running and not marked, the app asks whether you prayed it at home. On the road it suggests 2 rak’ahs, and you can choose 4.',
           'Musafir has its own settings page: the view you follow, missed travel prayers, the place for prayer times and past journeys.',
           'The Musafir page is simpler: today’s five prayers on top, then your journey, the du‘ās and the guide.',
@@ -325,7 +325,7 @@ export const RELEASES: Release[] = [
         added: [
           'Settings is now one short list. Language, your prayer times location and travelling are at the top, and everything else is one tap away on its own small page.',
           'You can change your prayer times location right in Settings.',
-          'Shortcuts open the settings of each part, such as Prayer or Quran.',
+          'Shortcuts open the settings of each part, such as Salat or Quran.',
           'Settings works without an account too. Your choices are kept on your device.',
           'In discreet mode, Settings no longer shows the name Rayhanah.',
           'A new guide shows what sits where. Everything you had chosen stays as it was.',
@@ -745,9 +745,9 @@ export const RELEASES: Release[] = [
       en: {
         title: 'Discreet mode leaves fewer hints',
         fixed: [
-          'In discreet mode, every prayer marked Done is now the same short row on the Prayer Tracker and Ramadan pages. Tap it to open it. A prayer you have just marked stays open.',
-          'In discreet mode, the Prayer statistics no longer show how many days were counted, the weekday card or the mosque trend.',
-          'With Rayhanah, a past day on the Prayer Tracker page now waits until your days are loaded, or says that it needs a connection. Before, it could say "Not logged", which was not true. Today can always be marked.',
+          'In discreet mode, every prayer marked Done is now the same short row on the Salat and Ramadan pages. Tap it to open it. A prayer you have just marked stays open.',
+          'In discreet mode, the Salat statistics no longer show how many days were counted, the weekday card or the mosque trend.',
+          'With Rayhanah, a past day on the Salat page now waits until your days are loaded, or says that it needs a connection. Before, it could say "Not logged", which was not true. Today can always be marked.',
         ],
       },
       bn: {
@@ -1033,7 +1033,7 @@ export const RELEASES: Release[] = [
       en: {
         title: 'The day-of-week chart shows its bars',
         fixed: [
-          'In Prayer analytics, the "By Day of Week" chart showed the percentages but no bars. The bars are back. Your numbers have not changed.',
+          'In Salat analytics, the "By Day of Week" chart showed the percentages but no bars. The bars are back. Your numbers have not changed.',
         ],
       },
       bn: {
@@ -1364,7 +1364,7 @@ export const RELEASES: Release[] = [
         title: 'Nafl in Ramadan, from Maghrib to Maghrib',
         added: [
           'The Ramadan page now counts your nafl prayers by the Islamic day, from one Maghrib to the next. Nafl on the first night of Ramadan counts, and nafl after the last Maghrib of the month does not.',
-          'Because of this, the nafl card on the Ramadan page starts fresh at Maghrib. What you marked earlier is still on the Prayer Tracker page.',
+          'Because of this, the nafl card on the Ramadan page starts fresh at Maghrib. What you marked earlier is still on the Salat page.',
         ],
         fixed: [
           'Nafl marked offline before and after Maghrib is now all kept when you are back online.',
@@ -1803,7 +1803,7 @@ export const RELEASES: Release[] = [
       en: {
         title: 'Auto-mark prayers, for those who pray all five',
         added: [
-          'New in Prayer Tracker settings: Auto-mark prayers. Each prayer is marked Done when its time ends, and Isha at Fajr, so you no longer tap five times a day. It is off until you turn it on, and starts with your next prayer.',
+          'New in Salat Tracker settings: Auto-mark prayers. Each prayer is marked Done when its time ends, and Isha at Fajr, so you no longer tap five times a day. It is off until you turn it on, and starts with your next prayer.',
           'Optional extras: your usual place, Tasbīḥ and Ayatul Kursi. Tasbīḥ and Ayatul Kursi are added to your zikr counter, and taken back if you change the prayer to Miss.',
           'Every 3, 5, 7 or your own number of days, the app asks if you prayed them all. You can correct any prayer to Kaza or Miss. Until you answer, new prayers wait and nothing is counted as missed.',
           'Your own marks are always kept, and prayers marked for you say so.',
@@ -1827,20 +1827,20 @@ export const RELEASES: Release[] = [
       en: {
         title: 'Rayhanah days no longer break a streak',
         added: [
-          'Your excused days now keep a streak alive. They add nothing to it and take nothing from it, for prayer, tahajjud, Monday and Thursday fasts, Quran and hifz.',
+          'Your excused days now keep a streak alive. They add nothing to it and take nothing from it, for salat, tahajjud, Monday and Thursday fasts, Quran and hifz.',
           'Forgot to log the end of a period? You can now choose one of the last three days or any other date.',
           'New: a PDF report of your cycles, for a doctor or for yourself. Choose how many cycles and what it includes, see a preview, then download it. It is made on your device and not sent anywhere.',
           'In the prayer calendar, Rayhanah days now look like full days, so you can show or share it. If you want to see them as flowers, turn that on in Rayhanah settings.',
           'Discreet mode now reveals nothing outside the Rayhanah page: Home has no row for it, and excused prayers look like prayers that are done. Nothing is recorded as prayed.',
         ],
         fixed: [
-          'After a period ended, its days looked empty on the Prayer Tracker page and in the prayer calendar. They no longer do.',
+          'After a period ended, its days looked empty on the Salat page and in the prayer calendar. They no longer do.',
           'Changing the end date of a period now asks before or after which prayer it stopped. Before, the whole last day was excused, even the prayers you owed.',
           'Excused days are no longer offered as kaza. Nothing is owed for them.',
           'The CSV export of your history now has all of it. Before, older periods and notes could be missing.',
           'Rayhanah settings are larger and easier to read.',
           'On the first day of a period you can still log the prayers that were due before it began.',
-          'The current prayer streak now shows its full length for everyone, whichever period you choose in the analytics.',
+          'The current salat streak now shows its full length for everyone, whichever period you choose in the analytics.',
         ],
       },
       bn: {
@@ -1965,7 +1965,7 @@ export const RELEASES: Release[] = [
       en: {
         title: 'Count kaza debt: your choice',
         added: [
-          'A new switch, "Count kaza debt", in the Kaza Debt card on the Prayer Tracker page. On (as before): a prayer not logged by the end of its day is counted as owed. Off: nothing is counted for you, and a prayer you do not log stays open until you mark it. New accounts choose during setup.',
+          'A new switch, "Count kaza debt", in the Kaza Debt card on the Salat page. On (as before): a prayer not logged by the end of its day is counted as owed. Off: nothing is counted for you, and a prayer you do not log stays open until you mark it. New accounts choose during setup.',
           'A prayer the app counted by itself now says "Not logged, counted as owed". One tap on Done, Kaza or Miss makes it your own.',
           'Turning it off keeps what was already counted. Turning it on again counts from that day, never the days before.',
         ],
@@ -2474,7 +2474,7 @@ export const RELEASES: Release[] = [
         fixed: [
           'Zikr counted while you are offline for several days is saved under the day you counted it, for up to 14 days.',
           'A prayer marked offline keeps the time you marked it, and editing it later does not change that time.',
-          'In the Prayer Journey, the last day before a fresh start is counted correctly.',
+          'In the Salat Journey, the last day before a fresh start is counted correctly.',
         ],
       },
       bn: {
@@ -2537,7 +2537,7 @@ export const RELEASES: Release[] = [
         title: 'Tarawih belongs to its night',
         fixed: [
           'Marking Tarawih no longer adds a fast or changes one. It only marks the night.',
-          'The Prayer tracker and the Ramadan page now mark the same night.',
+          'The Salat tracker and the Ramadan page now mark the same night.',
         ],
       },
       bn: {
@@ -2598,7 +2598,7 @@ export const RELEASES: Release[] = [
       en: {
         title: 'Past months open again',
         fixed: [
-          'Prayer analytics can show earlier months again. It was wrongly saying that the date on your device did not match.',
+          'Salat analytics can show earlier months again. It was wrongly saying that the date on your device did not match.',
         ],
       },
       bn: {
@@ -2664,9 +2664,9 @@ export const RELEASES: Release[] = [
           'The quick dhikr buttons on Home now ask before they add anything: open the counter with that number, or add it to your list.',
           'Home now shows the current time under the arch label.',
           'Counts you log yourself now show the time you logged them, one by one, in your zikr history.',
-          'Prayer analytics now show how many prayers you marked Done, Kaza, and paid back from your kaza debt, instead of guessing from the time you tapped the button.',
+          'Salat analytics now show how many prayers you marked Done, Kaza, and paid back from your kaza debt, instead of guessing from the time you tapped the button.',
           'The Friends menu now has a nudge history where you can delete one nudge or all of them.',
-          'Prayer analytics now show how you bounce back after a missed prayer, instead of guessing from when you tapped a button.',
+          'Salat analytics now show how you bounce back after a missed prayer, instead of guessing from when you tapped a button.',
           'Privacy and Terms now list where the Quran and hadith content comes from, with our postal address.',
         ],
         fixed: [
@@ -2843,7 +2843,7 @@ export const RELEASES: Release[] = [
           "The Friday page now gives brothers and sisters their own guidance, each with its references. Sisters: Jumu'ah is not obligatory for you; pray Ẓuhr at home, or attend Jumu'ah at the mosque if you wish, modestly covered and without perfume.",
         ],
         fixed: [
-          "For sisters, Friday's Dhuhr in the Prayer tracker is now an ordinary Ẓuhr, saved at the place you choose, instead of Jumu'ah at the mosque.",
+          "For sisters, Friday's Dhuhr in the Salat tracker is now an ordinary Ẓuhr, saved at the place you choose, instead of Jumu'ah at the mosque.",
         ],
       },
       bn: {
@@ -2882,7 +2882,7 @@ export const RELEASES: Release[] = [
       en: {
         title: 'Behind the scenes: steadier checks',
         fixed: [
-          'We made one of the automatic checks behind the Prayer tracker more reliable. Nothing looks or works differently.',
+          'We made one of the automatic checks behind the Salat tracker more reliable. Nothing looks or works differently.',
         ],
       },
       bn: {
@@ -2956,9 +2956,9 @@ export const RELEASES: Release[] = [
     date: '2026-11-27',
     text: {
       en: {
-        title: 'Behind the scenes: the Prayer tracker tidied up (part 3)',
+        title: 'Behind the scenes: the Salat tracker tidied up (part 3)',
         fixed: [
-          'We finished reorganising the code behind the Prayer tracker into smaller pieces so it is easier to maintain. Nothing looks or works differently, and your prayer logs are exactly as you left them.',
+          'We finished reorganising the code behind the Salat tracker into smaller pieces so it is easier to maintain. Nothing looks or works differently, and your prayer logs are exactly as you left them.',
         ],
       },
       bn: {
@@ -2974,9 +2974,9 @@ export const RELEASES: Release[] = [
     date: '2026-11-27',
     text: {
       en: {
-        title: 'Behind the scenes: the Prayer tracker tidied up (part 2)',
+        title: 'Behind the scenes: the Salat tracker tidied up (part 2)',
         fixed: [
-          'We kept reorganising the code behind the Prayer tracker into smaller pieces so it is easier to maintain. Nothing looks or works differently, and your prayer logs are exactly as you left them.',
+          'We kept reorganising the code behind the Salat tracker into smaller pieces so it is easier to maintain. Nothing looks or works differently, and your prayer logs are exactly as you left them.',
         ],
       },
       bn: {
@@ -2992,9 +2992,9 @@ export const RELEASES: Release[] = [
     date: '2026-11-27',
     text: {
       en: {
-        title: 'Behind the scenes: the Prayer tracker tidied up (part 1)',
+        title: 'Behind the scenes: the Salat tracker tidied up (part 1)',
         fixed: [
-          'We started reorganising the code behind the Prayer tracker into smaller pieces so it is easier to maintain. Nothing looks or works differently, and your prayer logs are exactly as you left them.',
+          'We started reorganising the code behind the Salat tracker into smaller pieces so it is easier to maintain. Nothing looks or works differently, and your prayer logs are exactly as you left them.',
         ],
       },
       bn: {
@@ -3172,9 +3172,9 @@ export const RELEASES: Release[] = [
     date: '2026-11-27',
     text: {
       en: {
-        title: 'Behind the scenes: the Prayer analytics page tidied up',
+        title: 'Behind the scenes: the Salat analytics page tidied up',
         fixed: [
-          'We reorganised the code behind the Prayer analytics page into smaller pieces so it is easier to maintain. Nothing looks or works differently, and your data is unaffected.',
+          'We reorganised the code behind the Salat analytics page into smaller pieces so it is easier to maintain. Nothing looks or works differently, and your data is unaffected.',
         ],
       },
       bn: {
@@ -4462,8 +4462,8 @@ export const RELEASES: Release[] = [
       en: {
         title: 'Your Journey, suhoor and iftar times, and a better calendar download',
         added: [
-          'A new Journey page in the menu: one card for each of Prayer, Zikr, Quran and Fasting since your last fresh start, and a reset tracker that shows how many times you reset each one, and when.',
-          'Zikr, Quran and Fasting analytics have a Journey tab too. Prayer Journey also lists your Kaza debt resets.',
+          'A new Journey page in the menu: one card for each of Salat, Zikr, Quran and Fasting since your last fresh start, and a reset tracker that shows how many times you reset each one, and when.',
+          'Zikr, Quran and Fasting analytics have a Journey tab too. Salat Journey also lists your Kaza debt resets.',
           'You can now reset your Kaza debt from the main Settings as well. It is never part of "Reset all stats".',
           "Prayer Times now shows when suhoor ends and when iftar is, for today's fast or, after Maghrib, for tomorrow's.",
           'Calendar download: choose to shade the weekend and pick its days, add lines for notes, and turn on a guide if you want one.',
@@ -5064,7 +5064,7 @@ export const RELEASES: Release[] = [
       en: {
         title: 'A calmer first Home',
         fixed: [
-          "A new Home now starts with just the Zikr section and Today's goals. Turn on Prayer, Quran or Fasting whenever you like, in the welcome setup or in Settings. Your own choices stay as they are.",
+          "A new Home now starts with just the Zikr section and Today's goals. Turn on Salat, Quran or Fasting whenever you like, in the welcome setup or in Settings. Your own choices stay as they are.",
           'The welcome setup explains what each Home section gives you.',
           'The Zikr section is now sage green instead of yellow, and Open counter and Log counts look and feel like buttons.',
           'The language button at the top is now the same size as the theme button, with its icon centred.',
@@ -5161,7 +5161,7 @@ export const RELEASES: Release[] = [
         title: 'One look for every on/off switch',
         fixed: [
           'Every on/off switch in the app now looks the same, in the dark and light themes, and is easier to tap.',
-          'The cards on Prayer analytics now match the rest of the app.',
+          'The cards on Salat analytics now match the rest of the app.',
         ],
       },
       bn: {
@@ -5296,7 +5296,7 @@ export const RELEASES: Release[] = [
       en: {
         title: 'Your saved place sets the day everywhere',
         added: [
-          'If you saved a place far from your phone clock, its day is used everywhere: zikr, prayer and Quran.',
+          'If you saved a place far from your phone clock, its day is used everywhere: zikr, salat and Quran.',
         ],
         fixed: [
           'A zikr day could look split in two after a time zone change; today’s total and the charts now count the whole day.',

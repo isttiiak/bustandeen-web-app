@@ -375,7 +375,7 @@ const en: ChromeStrings = {
     noResults: 'No names match your search.',
     sourceNote:
       "The Prophet ﷺ said Allah has 99 names and whoever preserves them will enter Paradise (Sahih al-Bukhari 7392, Sahih Muslim 2677 - authentic). This specific 99-name list, commonly cited from Jami' at-Tirmidhi 3507, is the list in widest circulation today; many hadith scholars, including Ibn Taymiyyah, note the enumerated list itself is a later addition rather than the Prophet's ﷺ own wording, though the names themselves are all drawn from the Quran and authentic Sunnah. Different reputable compilations order or spell a handful of names slightly differently.",
-    liveAppCta: 'Open Bustandeen for zikr, prayer and Quran tracking',
+    liveAppCta: 'Open Bustandeen for zikr, salat and Quran tracking',
   },
   zakat: {
     title: 'Zakat Calculator',
@@ -426,7 +426,7 @@ const en: ChromeStrings = {
     disclaimerTitle: 'Important',
     disclaimer:
       'This calculator gives an estimate to help you plan, not a fatwa. Nisab weights, jewelry rulings and asset treatment genuinely differ between madhabs, and getting zakat wrong is a real responsibility - please verify your specific situation with a qualified local scholar or a trusted zakat organization before paying, especially for business assets, debts, or unusual holdings.',
-    liveAppCta: 'Open Bustandeen for zikr, prayer and Quran tracking',
+    liveAppCta: 'Open Bustandeen for zikr, salat and Quran tracking',
     faqTitle: 'Common questions',
     faq: [
       {

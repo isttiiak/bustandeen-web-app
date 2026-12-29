@@ -54,7 +54,7 @@
          <svg aria-hidden="true" class="w-4 h-4 text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
           <path d="<105:cc4257f9>">
         <span class="font-semibold text-white/70 text-xs sm:text-sm truncate">
-         "Prayer Tracker"
+         "Salat Tracker"
      <div class="hidden justify-center items-center overflow-hidden px-1">
      <div class="flex items-center gap-0.5 flex-shrink-0">
       <button aria-label="Switch to light" class="flex items-center justify-center w-8 h-8 rounded-xl border border-brand-border/60 bg-brand-deep/60 hover:shadow-hover text-white/80 hover:text-white hover:bg-white/10 transition-all" title="Switch to light" type="button">
@@ -70,7 +70,7 @@
    <main class="flex-1 focus:outline-none" id="id4" tabindex="-1">
     <div class="min-h-screen bg-brand-void">
      <h1 class="sr-only">
-      "Prayer Tracker"
+      "Salat Tracker"
      <div class="px-4 pt-3 pb-0 flex items-center gap-2">
       <div class="flex-1 min-w-0">
        <div class="flex gap-1 rounded-control p-1 border border-brand-border bg-shade/10 max-w-xs">
@@ -81,13 +81,13 @@
       <button aria-label="Start Musafir mode" class="shrink-0 p-2 rounded-control border transition-colors border-brand-border bg-brand-deep text-white/60 hover:text-brand-info hover:border-brand-info/40" title="Start Musafir mode" type="button">
        <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         <path d="<587:fc8297e1>" stroke-linecap="round" stroke-linejoin="round">
-      <button aria-label="Prayer Tracker settings" class="shrink-0 p-2 rounded-control border border-brand-border bg-brand-deep text-white/60 hover:text-brand-emerald hover:border-brand-emerald/40 transition-colors" title="Prayer Tracker settings">
+      <button aria-label="Salat Tracker settings" class="shrink-0 p-2 rounded-control border border-brand-border bg-brand-deep text-white/60 hover:text-brand-emerald hover:border-brand-emerald/40 transition-colors" title="Salat Tracker settings">
        <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         <path d="<999:41ef0701>" stroke-linecap="round" stroke-linejoin="round">
         <path d="<35:449f351c>" stroke-linecap="round" stroke-linejoin="round">
      <div class="p-4 sm:p-6 lg:p-8">
       <div class="max-w-xl mx-auto space-y-5">
-       <section aria-label="Today's Prayers" class="rounded-arch border border-brand-border bg-gradient-to-b from-hero to-brand-deep shadow-hero px-4 pt-8 pb-5 text-center">
+       <section aria-label="Today's Salat" class="rounded-arch border border-brand-border bg-gradient-to-b from-hero to-brand-deep shadow-hero px-4 pt-8 pb-5 text-center">
         <div class="flex items-center justify-between gap-2">
          <button aria-label="Previous day" class="p-2 rounded-control border border-brand-border bg-brand-deep/60 text-white/60 hover:text-white hover:border-brand-emerald/40 disabled:opacity-20 disabled:cursor-not-allowed transition-colors" title="Previous day" type="button">
           <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -404,7 +404,7 @@
             <path d="<27:5bfdcc38>">
           <div class="min-w-0">
            <p class="font-bold text-sm leading-none text-brand-info">
-            "Nafl Prayer"
+            "Nafl Salat"
            <p class="text-white/60 text-xs mt-0.5">
             "Tahajjud, Duha (Chasht)"
          <div class="flex items-center gap-2 shrink-0">
@@ -435,7 +435,7 @@
            <p class="font-bold text-sm leading-none text-brand-gold">
             "Kaza Debt"
            <p class="text-white/60 text-xs mt-0.5">
-            "4 prayers owed"
+            "4 salat owed"
             <span class="text-white/50">
              "·"
              "since Tue, Sep 15"
@@ -451,13 +451,13 @@
             <span class="block text-white/80 text-xs font-semibold">
              "Count kaza debt"
             <span class="block text-white/50 text-[11px] leading-relaxed mt-0.5">
-             "A prayer not logged by the end of its day is counted as owed. You can change it in one tap."
+             "A salat not logged by the end of its day is counted as owed. You can change it in one tap."
            <span class="relative inline-flex shrink-0 items-center w-11 h-6 ">
             <input checked="" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=true>
             <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-gold peer-checked:border-brand-gold">
             <span aria-hidden="true" class="absolute left-[3px] top-1/2 -translate-y-1/2 rounded-full bg-white/60 shadow-elev-1 transition-transform motion-reduce:transition-none peer-checked:bg-on-color peer-disabled:opacity-50 w-[18px] h-[18px] peer-checked:translate-x-5">
           <p class="text-white/60 text-[11px] leading-relaxed">
-           "Added automatically once a prayer's day passes without it being logged, so there is no need to tap Miss yourself. Owe some from before you started tracking, or need to correct a number? Just edit it directly below."
+           "Added automatically once a salat's day passes without it being logged, so there is no need to tap Miss yourself. Owe some from before you started tracking, or need to correct a number? Just edit it directly below."
           <div class="flex items-center gap-2 py-1.5 border-t border-brand-border/50 first:border-t-0">
            <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/60" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
             <path d="<53:0688da6a>">
@@ -503,7 +503,7 @@
              "Sat, Oct 10"
           <div class="pt-2.5 mt-1 border-t border-brand-border/50">
            <button class="text-brand-gold/80 hover:text-brand-gold text-[11px] underline underline-offset-2">
-            "Reset it in Prayer Tracker settings"
+            "Reset it in Salat Tracker settings"
        <div class="rounded-card border border-brand-border bg-brand-deep shadow-elev-1 overflow-hidden">
         <button aria-expanded="false" class="w-full p-4 flex items-center justify-between gap-3 text-left">
          <p class="text-white/60 text-xs font-semibold uppercase tracking-wide">
@@ -518,13 +518,13 @@
       <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
        <path clip-rule="evenodd" d="<143:a4c237d7>" fill-rule="evenodd">
  <div class="fixed inset-0 z-[65] bg-black/70 backdrop-blur-sm" style="opacity: 1">
- <aside aria-label="Prayer Tracker settings" aria-modal="true" class="fixed right-0 top-0 bottom-0 z-[70] w-full max-w-sm bg-brand-deep border-l border-brand-border shadow-elev-3 overflow-y-auto" role="dialog" style="transform: none">
+ <aside aria-label="Salat Tracker settings" aria-modal="true" class="fixed right-0 top-0 bottom-0 z-[70] w-full max-w-sm bg-brand-deep border-l border-brand-border shadow-elev-3 overflow-y-auto" role="dialog" style="transform: none">
   <div class="sticky top-0 z-10 flex items-center justify-between px-5 pt-5 pb-3 bg-brand-deep/95 backdrop-blur border-b border-brand-border">
    <h2 class="font-display text-white font-bold text-lg flex items-center gap-2">
     <svg aria-hidden="true" class="w-5 h-5 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
      <path d="<210:6b5c2022>" stroke-linecap="round" stroke-linejoin="round">
-    "Prayer Tracker settings"
-   <button aria-label="Close Prayer Tracker settings" class="p-1.5 rounded-control text-white/70 hover:text-white hover:bg-brand-surface">
+    "Salat Tracker settings"
+   <button aria-label="Close Salat Tracker settings" class="p-1.5 rounded-control text-white/70 hover:text-white hover:bg-brand-surface">
     <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
      <path d="<20:bdc9e2a5>" stroke-linecap="round" stroke-linejoin="round">
   <div class="p-5 space-y-6">
@@ -532,12 +532,12 @@
     <h3 class="font-display text-white font-bold text-base flex items-center gap-2">
      <svg aria-hidden="true" class="w-4 h-4 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
       <path d="<611:a68d29de>" stroke-linecap="round" stroke-linejoin="round">
-     "Auto-mark prayers"
+     "Auto-mark salat"
     <label class="rounded-control border border-brand-border bg-brand-surface/50 hover:border-brand-gold/40 hover:bg-brand-surface p-3 text-left transition-colors mt-3 flex items-center gap-3 cursor-pointer">
      <span class="flex-1 min-w-0 text-white/70 text-xs leading-relaxed">
-      "For those who already pray all five. Each prayer is marked Done when its time ends, so you can focus on kaza, zikr, Quran and fasting."
+      "For those who already pray all five. Each salat is marked Done when its time ends, so you can focus on kaza, zikr, Quran and fasting."
      <span class="relative inline-flex shrink-0 items-center w-11 h-6 ">
-      <input aria-label="Auto-mark prayers" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=false>
+      <input aria-label="Auto-mark salat" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=false>
       <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-emerald peer-checked:border-brand-emerald">
       <span aria-hidden="true" class="absolute left-[3px] top-1/2 -translate-y-1/2 rounded-full bg-white/60 shadow-elev-1 transition-transform motion-reduce:transition-none peer-checked:bg-on-color peer-disabled:opacity-50 w-[18px] h-[18px] peer-checked:translate-x-5">
    <section>
@@ -547,7 +547,7 @@
      "Auto-count dhikr"
     <label class="rounded-control border border-brand-border bg-brand-surface/50 hover:border-brand-gold/40 hover:bg-brand-surface p-3 text-left transition-colors mt-3 flex items-center gap-3 cursor-pointer">
      <span class="flex-1 min-w-0 text-white/70 text-xs leading-relaxed">
-      "When on, tapping Tasbīḥ or Ayatul Kursi on a prayer adds the counts straight to your dhikr counter. Turn it off to just mark them as done, and count them yourself with Tasbih mode on the Zikr counter."
+      "When on, tapping Tasbīḥ or Ayatul Kursi on a salat adds the counts straight to your dhikr counter. Turn it off to just mark them as done, and count them yourself with Tasbih mode on the Zikr counter."
      <span class="relative inline-flex shrink-0 items-center w-11 h-6 ">
       <input aria-label="Auto-count dhikr" checked="" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=true>
       <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-emerald peer-checked:border-brand-emerald">
@@ -556,9 +556,9 @@
     <h3 class="font-display text-white font-bold text-base flex items-center gap-2">
      <svg aria-hidden="true" class="w-4 h-4 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
       <path d="<277:66538121>" stroke-linecap="round" stroke-linejoin="round">
-     "After-prayer tasbīḥ"
+     "After-salat tasbīḥ"
     <p class="text-white/70 text-xs mt-1 leading-relaxed">
-     "Both ways of reaching a hundred are authentic. Pick the one you actually pray: tapping "Tasbīḥ" on a prayer adds exactly these counts to your dhikr."
+     "Both ways of reaching a hundred are authentic. Pick the one you actually pray: tapping "Tasbīḥ" on a salat adds exactly these counts to your dhikr."
     <div class="mt-3 space-y-2.5">
      <div class="rounded-control border transition-colors border-brand-border bg-brand-surface/50 hover:border-brand-emerald/40">
       <button aria-pressed="false" class="w-full text-left px-3.5 pt-3.5 pb-1">
@@ -637,7 +637,7 @@
       <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">
      "Ayatul Kursi"
     <p class="text-white/70 text-xs mt-1 leading-relaxed">
-     "Tapping "Ayatul Kursi" on a prayer adds one count to that dhikr."
+     "Tapping "Ayatul Kursi" on a salat adds one count to that dhikr."
     <p class="text-white/80 text-[11px] mt-2 italic leading-relaxed">
      """
      "Nothing prevents him from entering Paradise except death."
@@ -652,7 +652,7 @@
       <path d="<596:72d2f2c1>" stroke-linecap="round" stroke-linejoin="round">
      "Sunnah & nafl guidance"
     <p class="text-white/70 text-xs mt-1 leading-relaxed">
-     "Which rakʿahs to pray around each farḍ, shown on the tracker once that prayer's time starts."
+     "Which rakʿahs to pray around each farḍ, shown on the tracker once that salat's time starts."
     <div class="mt-3 space-y-2.5">
      <label class="rounded-control border border-brand-border bg-brand-surface/50 hover:border-brand-gold/40 hover:bg-brand-surface p-3 text-left transition-colors flex items-center gap-3 cursor-pointer">
       <span class="flex-1 min-w-0">
@@ -690,7 +690,7 @@
       <path d="<506:b817b43f>" stroke-linecap="round" stroke-linejoin="round">
      "Kaza Debt"
     <p class="text-white/70 text-xs leading-relaxed mt-1 mb-3">
-     "Fallen behind for a while? A running total can feel discouraging rather than useful, so reset it and count fresh from today. Your prayer history isn't affected, and you can always add debt back on the tracker if you need to."
+     "Fallen behind for a while? A running total can feel discouraging rather than useful, so reset it and count fresh from today. Your salat history isn't affected, and you can always add debt back on the tracker if you need to."
    <section>
     <h3 class="font-display text-white font-bold text-base flex items-center gap-2">
      <svg aria-hidden="true" class="w-4 h-4 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

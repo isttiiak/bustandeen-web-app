@@ -44,13 +44,13 @@ export const DANGER_GROUPS: DangerGroup[] = [
   {
     id: 'salat',
     Icon: MosqueIcon,
-    title: 'Prayer',
+    title: 'Salat',
     tone: 'text-brand-info',
     rows: [
       {
         id: 'salat-all',
-        label: 'All prayer logs',
-        detail: 'Every prayer log and its analytics',
+        label: 'All salat logs',
+        detail: 'Every salat log and its analytics',
         method: 'delete',
         endpoint: '/api/salat/all',
       },
@@ -194,7 +194,7 @@ export const DANGER_GROUPS: DangerGroup[] = [
         method: 'delete',
         endpoint: '/api/cycle/all',
         warning:
-          'No prayer or fast is added to what you owe. Your streaks and the 60-day fasting count may become shorter, because those days are no longer known as excused. The fasts you still have to make up stay as a number, without their dates.',
+          'No salat or fast is added to what you owe. Your streaks and the 60-day fasting count may become shorter, because those days are no longer known as excused. The fasts you still have to make up stay as a number, without their dates.',
       },
     ],
   },

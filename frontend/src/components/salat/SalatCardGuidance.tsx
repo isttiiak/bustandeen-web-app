@@ -167,12 +167,12 @@ export default function SalatCardGuidance({
           <FlowerIcon className="w-4 h-4 mt-px shrink-0 text-brand-pink" />
           <div className="min-w-0">
             <p className="text-brand-pink font-bold text-xs leading-tight">
-              {t('salatTracker.istihadaReminderTitle', 'Fresh wuḍū for this prayer')}
+              {t('salatTracker.istihadaReminderTitle', 'Fresh wuḍū for this salat')}
             </p>
             <p className="text-white/60 text-xs leading-relaxed mt-0.5">
               {t(
                 'salatTracker.istihadaReminderDesc',
-                "You're in istiḥāḍa. Perform wuḍū again right before this prayer, then pray as usual."
+                "You're in istiḥāḍa. Perform wuḍū again right before this salat, then pray as usual."
               )}
             </p>
             <button

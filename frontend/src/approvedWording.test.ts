@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import bn from './locales/bn/common.json';
 import en from './locales/en/common.json';
+import { GUIDES } from './seo/bayan/guides.js';
+import { CALC_ROWS, CHROME, CREDITS } from './seo/bayan/pages.js';
 
 // Words the owner approved for the website and the phone app (2026-12-30): রমজান, রোজা and নামাজ
-// everywhere, রামাদান only in the greeting, and "Prayer" in English. The phone app has the same test.
+// everywhere, রামাদান only in the greeting, and "Salat" in English. The phone app has the same test.
 const OLD = /রমযান|রমাদান|রামাযান|রোযা|নামায|সালাত/;
 
 /** Published wording of a hadith or an ayah keeps its spelling until the owner decides about it. */
@@ -31,11 +33,8 @@ const QUOTED = [
 const NARRATION = /textBn:\s*'(?:\\.|[^'\\])*'/g;
 /** Names of prayers and of a surah, not the word itself. */
 const NAMES = /সালাতু[লদতযসশ]|মুরসালাত/g;
-/** The tile that opens the prayer page from Settings, next to "Prayer times": its name is not decided yet. */
-const OPEN = /"group": \{[^}]*"salat": "সালাত"/g;
-
 const clean = (s: string) =>
-  [...QUOTED, NARRATION, NAMES, OPEN].reduce((out, re) => out.replace(re, ''), s);
+  [...QUOTED, NARRATION, NAMES].reduce((out, re) => out.replace(re, ''), s);
 
 const sources = import.meta.glob<string>(
   [
@@ -50,7 +49,9 @@ const sources = import.meta.glob<string>(
 const strings = (v: unknown, path = ''): Array<[string, string]> =>
   typeof v === 'string'
     ? [[path, v]]
-    : Object.entries(v as object).flatMap(([k, x]) => strings(x, path ? `${path}.${k}` : k));
+    : Object.entries((v ?? {}) as object).flatMap(([k, x]) =>
+        strings(x, path ? `${path}.${k}` : k)
+      );
 
 describe('approved wording', () => {
   it('Bangla: রমজান, রোজা and নামাজ in every text of the website', () => {
@@ -70,19 +71,42 @@ describe('approved wording', () => {
     expect(bn.fasting.ramadanMubarak).toBe('রামাদান মুবারক!');
   });
 
-  it('English: "Prayer", with "Salat" only in the names of prayers', () => {
-    const bad = strings(en)
-      .filter(([key]) => key !== 'settings.erase.group.salat') // see OPEN
-      .map(([key, v]) => [key, v.replace(/\{\{salat\}\}/g, '')] as const)
-      .filter(([, v]) => /(^|[^\p{L}])[sṣ]al[aā][th]h?(?!\p{L})(?! al-)/iu.test(v))
-      .map(([key]) => key);
+  // Where "prayer" stays in English: prayer times and the place they are worked out for, names of
+  // prayers, and the wording of a hadith.
+  const PRAYER_STAYS = [
+    /\{\{\w+\}\}/g,
+    /prayer[- ](times?|location|method|mat)\b/gi,
+    /(Eid|Friday|Jumu['’ʿ]ah) prayers?/g,
+    /direction of prayer/g,
+    /Prayer in congregation is 27 times/g, // Bukhari 645
+  ];
+  const HADITH =
+    /^(specialDays\.|prayerTimes\.(forbiddenSunrise|tahajjud)Hadith$|ramadan\.laylatAlQadrHadith$|zikr\.hadith\.|salatTracker\.sunnahGrade\.)/;
+  const SEARCH = /seo/i; // titles and descriptions for search engines keep the common word
+
+  it('English: "salat" for the prayers, in every text and guide', () => {
+    const texts = [
+      ...strings(en),
+      ...strings(GUIDES, 'guides'),
+      ...strings({ CHROME, CALC_ROWS, CREDITS }, 'pages'),
+    ].filter(
+      ([key]) => !HADITH.test(key) && !SEARCH.test(key) && !/^guides.*(slug|parent)$/.test(key)
+    );
+    const bad = texts
+      .map(([key, v]) => [key, PRAYER_STAYS.reduce((out, re) => out.replace(re, ''), v)] as const)
+      // "ṣalāh" and "ṣalāt" too: one spelling. Letters are matched with \p{L}, since \b takes "ṣ" for none.
+      .filter(([, v]) => /(^|[^\p{L}])(prayers?|salah|ṣalā[ht])(?!\p{L})(?! al-)/iu.test(v))
+      .map(([key, v]) => `${key}: ${v}`);
     expect(bad).toEqual([]);
+    // The page with the times keeps its well-known name, apart from the Salat page.
+    expect(texts.filter(([, v]) => /salat times?\b/i.test(v))).toEqual([]);
+    expect(en.nav.prayerTimes).toBe('Prayer Times');
   });
 
-  it('the settings of the Prayer Tracker have one name everywhere', () => {
-    expect(en.salatSettings.title).toBe('Prayer Tracker settings');
+  it('the settings of the Salat Tracker have one name everywhere', () => {
+    expect(en.salatSettings.title).toBe('Salat Tracker settings');
     expect(bn.salatSettings.title).toBe('নামাজ ট্র্যাকার সেটিংস');
     const all = Object.values(sources).join('\n');
-    expect(all.match(/salat settings|(সালাত|নামাজের|নামাজ) সেটিংস/gi)).toBeNull();
+    expect(all.match(/(salat|prayer tracker) settings|(সালাত|নামাজের|নামাজ) সেটিংস/gi)).toBeNull();
   });
 });

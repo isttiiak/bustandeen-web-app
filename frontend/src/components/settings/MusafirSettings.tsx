@@ -19,7 +19,7 @@ export function MusafirSettings() {
         title={t('musafir.schoolLabel', 'Which view do you follow?')}
         subtitle={t(
           'musafir.viewNote',
-          'It decides from how many days a stay means full prayers, and when prayers may be joined. A journey that is on follows it too. Prayers you marked stay as they are.'
+          'It decides from how many days a stay means full salat, and when salat may be joined. A journey that is on follows it too. Salat you marked stay as they are.'
         )}
       >
         <SchoolPicker school={musafir?.school ?? defaultSchool()} onChange={setMusafirSchool} />

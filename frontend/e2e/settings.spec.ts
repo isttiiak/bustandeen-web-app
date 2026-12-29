@@ -125,7 +125,7 @@ test('old links open the right page and part', async ({ page }) => {
 
 for (const [tile, path, dialog] of [
   ['Prayer times', '/prayer-times', /Prayer time settings/],
-  ['Salat', '/salat', /Prayer Tracker settings/],
+  ['Salat', '/salat', /Salat Tracker settings/],
   ['Quran', '/quran', /Quran settings/],
   ['Zikr', '/zikr', /Zikr settings/],
   ['Fasting', '/fasting', /Fasting settings/],
@@ -275,7 +275,7 @@ for (const lang of ['en', 'bn'] as const) {
 }
 
 for (const [path, sheetName] of [
-  ['/salat', /Prayer Tracker settings/i],
+  ['/salat', /Salat Tracker settings/i],
   ['/quran', /Quran settings/i],
 ] as const) {
   test(`a guest is offered no reset or delete in the settings of ${path}`, async ({ page }) => {

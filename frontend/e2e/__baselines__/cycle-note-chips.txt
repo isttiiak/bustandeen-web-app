@@ -652,7 +652,7 @@
              <path d="<157:3e248d37>" stroke-linecap="round" stroke-linejoin="round">
             "I'm currently pregnant"
            <p class="text-white/70 text-xs leading-relaxed mt-0.5">
-            "Pauses period predictions and shows a week count instead. Does not change your prayer or fasting tracking."
+            "Pauses period predictions and shows a week count instead. Does not change your salat or fasting tracking."
           <span class="relative inline-flex shrink-0 items-center w-9 h-5 ">
            <input aria-label="I'm currently pregnant" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=false>
            <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-emerald peer-checked:border-brand-emerald">
@@ -675,7 +675,7 @@
            "Paused for now"
           <ul class="space-y-1 text-white/80 list-disc pl-4 marker:text-brand-pink">
            <li>
-            "Prayer: fully excused,"
+            "Salat: fully excused,"
             <span class="font-bold text-brand-pink">
              "never made up"
             "("
@@ -765,7 +765,7 @@
            <ul class="space-y-1 list-disc pl-4 marker:text-brand-gold">
             <li>
              <span class="font-bold text-white">
-              "Prayer resumes"
+              "Salat resumes"
              ":"
              "perform wuḍū for each prayer time"
             <li>

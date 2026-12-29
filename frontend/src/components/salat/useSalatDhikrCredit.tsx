@@ -23,7 +23,7 @@ export function useSalatDhikrCredit(s: SalatTrackerState) {
   /**
    * Salat → Zikr wiring. Marking tasbīḥ or Ayatul Kursi on a prayer posts the
    * counts straight into the dhikr counter, so nobody has to re-enter 33/33/34
-   * by hand five times a day — unless "auto-count dhikr" (Prayer Tracker settings) is
+   * by hand five times a day — unless "auto-count dhikr" (Salat Tracker settings) is
    * off, in which case the tag is still marked (handleSubTag's updatePrayer
    * call runs regardless of this function) but no count is added; Tasbih
    * mode or the counter page become the manual path for someone who'd rather

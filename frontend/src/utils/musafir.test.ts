@@ -413,7 +413,7 @@ describe('madhab thresholds', () => {
     expect(SCHOOLS.map((s) => s.id)).toEqual(['majority', 'hanafi']);
   });
 
-  it('defaultSchool follows the ʿAṣr madhab chosen in Prayer Tracker settings', () => {
+  it('defaultSchool follows the ʿAṣr madhab chosen in Salat Tracker settings', () => {
     setAsrMadhab('hanafi');
     expect(defaultSchool()).toBe('hanafi');
     setAsrMadhab('standard');

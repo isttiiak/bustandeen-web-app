@@ -86,7 +86,7 @@ export default function MusafirHero({ page }: { page: MusafirPage }) {
 
           <Link to="/salat" className={`${BTN_PRIMARY} w-full min-h-[48px] mt-4`}>
             <MosqueIcon className="w-5 h-5" aria-hidden />
-            {t('musafir.openTracker', 'Open the prayer tracker')}
+            {t('musafir.openTracker', 'Open the salat tracker')}
           </Link>
           <div className="grid grid-cols-2 gap-2 mt-2">
             <button
@@ -121,7 +121,7 @@ export default function MusafirHero({ page }: { page: MusafirPage }) {
           <p className="text-white/80 text-sm mt-2 leading-relaxed">
             {t(
               'musafir.offText',
-              'The app looks at what you have marked in your prayer tracker today and asks only about the rest.'
+              'The app looks at what you have marked in your salat tracker today and asks only about the rest.'
             )}
           </p>
           <button

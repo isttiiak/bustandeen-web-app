@@ -10,8 +10,8 @@ All notable changes to Ihsan are documented here. Format is loosely [Keep a Chan
 
 ### Changed
 
-- **One word for each thing:** Bangla says রমজান, রোজা and নামাজ; English says Prayer instead of Salat. Quoted Quran and hadith, names of prayers, URLs, keys and API fields are unchanged.
-- **"Salat settings" is "Prayer Tracker settings"** (নামাজ ট্র্যাকার সেটিংস), also in the sentences that point there.
+- **One word for each thing:** Bangla says রমজান, রোজা and নামাজ; English says Salat instead of prayer. "Prayer times", the verb "pray", quoted Quran and hadith, names of prayers, search titles, URLs, keys and API fields are unchanged.
+- **"Salat settings" is "Salat Tracker settings"** (নামাজ ট্র্যাকার সেটিংস), also in the sentences that point there.
 - The excused-day line reads "Your light still shines on these days".
 - `approvedWording.test.ts` keeps the old words from coming back.
 

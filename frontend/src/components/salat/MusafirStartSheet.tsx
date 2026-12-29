@@ -249,7 +249,7 @@ function SheetBody({ today, marks, markDone, onClose }: Props) {
             </label>
           )}
           <p className={LABEL} id="musafir-start-last">
-            {t('musafir.startAfterLabel', 'Last prayer you prayed at home that day')}
+            {t('musafir.startAfterLabel', 'Last salat you prayed at home that day')}
           </p>
           <div
             role="group"
@@ -272,12 +272,12 @@ function SheetBody({ today, marks, markDone, onClose }: Props) {
           </div>
           <p className="text-white/75 text-xs mt-1.5 leading-relaxed" role="status">
             {last
-              ? t('musafir.startAfterHint', 'Shortening starts with the prayer after {{prayer}}.', {
+              ? t('musafir.startAfterHint', 'Shortening starts with the salat after {{prayer}}.', {
                   prayer: name(last),
                 })
               : t(
                   'musafir.startAfterHintNone',
-                  'Every prayer of that day counts as a travel prayer.'
+                  'Every salat of that day counts as a travel salat.'
                 )}
           </p>
         </div>

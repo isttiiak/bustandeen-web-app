@@ -63,8 +63,8 @@ const PAGE_META: Record<
 > = {
   '/zikr': { title: 'Zikr Counter', Icon: TasbihIcon },
   '/zikr/analytics': { title: 'Zikr Analytics', Icon: ChartBarIcon },
-  '/salat': { title: 'Prayer Tracker', Icon: MosqueIcon },
-  '/salat/analytics': { title: 'Prayer Analytics', Icon: ChartBarIcon },
+  '/salat': { title: 'Salat Tracker', Icon: MosqueIcon },
+  '/salat/analytics': { title: 'Salat Analytics', Icon: ChartBarIcon },
   '/fasting': { title: 'Fasting', Icon: CrescentIcon },
   '/fasting/analytics': { title: 'Fasting Analytics', Icon: ChartBarIcon },
   '/prayer-times': { title: 'Prayer Times', Icon: ClockIcon },

@@ -37,11 +37,11 @@ test('the circle: you first, no ranks, consistency-only and secret rows', async 
   await expect(ibrahim.getByText('Shares consistency only')).toBeVisible();
   await expect(ibrahim.getByText(/Quran \d+ days/)).toBeVisible();
   await expect(ibrahim.getByText(/Active \d+ of \d+ days this week/)).toBeVisible();
-  await expect(ibrahim.getByText(/prayers/)).toHaveCount(0);
+  await expect(ibrahim.getByText(/salat/)).toHaveCount(0);
 
   // Yusuf keeps Quran secret: full detail, but no Quran chip at all
   const yusuf = rows.filter({ hasText: 'Yusuf' });
-  await expect(yusuf.getByText(/prayers/)).toBeVisible();
+  await expect(yusuf.getByText(/salat/)).toBeVisible();
   await expect(yusuf.getByText(/āyāt|Quran/)).toHaveCount(0);
 
   // The quiet framing line with its verified citation

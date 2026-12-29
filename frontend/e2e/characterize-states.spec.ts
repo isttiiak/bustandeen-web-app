@@ -884,7 +884,7 @@ test('musafir: a past journey is added, refused on days already taken, then chan
   await press(page, 'Change this journey', 0);
   const edit = page.getByRole('form', { name: 'Change this journey' });
   await edit
-    .getByRole('group', { name: 'Last prayer you prayed on the journey that day' })
+    .getByRole('group', { name: 'Last salat you prayed on the journey that day' })
     .getByRole('button', { name: 'Asr' })
     .click();
   await edit.getByRole('button', { name: 'Save' }).click();
@@ -974,7 +974,7 @@ test('musafir: the prayer tracker link opens the Salat tracker', async ({ page }
   await enterDemo(page, { as: 'brother', at: AT.day, storage: JOURNEY });
   await go(page, '/musafir');
   await declineBanner(page);
-  await page.getByRole('link', { name: 'Open the prayer tracker' }).click();
+  await page.getByRole('link', { name: 'Open the salat tracker' }).click();
   await expect(page).toHaveURL(/\/salat$/);
 });
 
@@ -1533,7 +1533,7 @@ test('salat: Escape on a typed kaza debt count keeps the saved count', async ({ 
 test('salat: the debt card points to the reset in the settings drawer', async ({ page }) => {
   await open(page, { as: 'brother', at: ASR_NOW }, '/salat');
   await press(page, /Kaza Debt/);
-  await press(page, 'Reset it in Prayer Tracker settings');
+  await press(page, 'Reset it in Salat Tracker settings');
   await expectBaseline(page, 'salat.debt-reset-pointer');
 });
 
@@ -1552,7 +1552,7 @@ test('salat: the legend opens, and the cog opens the settings drawer', async ({ 
   await open(page, { as: 'brother', at: ASR_NOW }, '/salat');
   await press(page, /How it works/);
   await expectBaseline(page, 'salat.legend-open');
-  await press(page, 'Prayer Tracker settings');
+  await press(page, 'Salat Tracker settings');
   await expectBaseline(page, 'salat.settings-open');
 });
 
@@ -1808,7 +1808,7 @@ test('salat analytics: the chart info dialogs', async ({ page }) => {
     ['How You Prayed', 'how-prayed'],
     ['Kaza Insights', 'kaza-insights'],
     ['How You Bounce Back', 'bounce-back'],
-    ['Prayer Calendar', 'calendar'],
+    ['Salat Calendar', 'calendar'],
   ] as const) {
     await press(page, name);
     await expectBaseline(page, `salat-analytics.info-${file}`);

@@ -5,7 +5,7 @@ import Switch from './Switch.js';
 
 /** Flowers on the prayer calendar for her excused days. Off at first: they read as full days,
  * so the calendar can be shown or shared. Only in the Rayhanah settings: its
- * name mentions Rayhanah, and Prayer Tracker settings may be open in front of others. */
+ * name mentions Rayhanah, and Salat Tracker settings may be open in front of others. */
 export default function CalendarFlowersToggle({ className = '' }: { className?: string }) {
   const { t } = useTranslation();
   const discreet = useDiscreet();
@@ -16,13 +16,13 @@ export default function CalendarFlowersToggle({ className = '' }: { className?: 
       <span className="flex-1 min-w-0">
         <span className="block text-white text-sm font-semibold">
           {discreet
-            ? t('rayhanah.calendarFlowersWellness', 'Excused days on the prayer calendar')
-            : t('rayhanah.calendarFlowers', 'Rayhanah days on the prayer calendar')}
+            ? t('rayhanah.calendarFlowersWellness', 'Excused days on the salat calendar')
+            : t('rayhanah.calendarFlowers', 'Rayhanah days on the salat calendar')}
         </span>
         <span className="block text-white/75 text-[13px] leading-relaxed mt-1">
           {t(
             'rayhanah.calendarFlowersHint',
-            'On: your excused days show a flower in Prayer Analytics. Off: they look like full days, so you can show or share the calendar. Your statistics stay the same.'
+            'On: your excused days show a flower in Salat Analytics. Off: they look like full days, so you can show or share the calendar. Your statistics stay the same.'
           )}
         </span>
         {/* Why a flower may not show although this is on: said here, where she looks for it. */}
@@ -49,8 +49,8 @@ export default function CalendarFlowersToggle({ className = '' }: { className?: 
         onChange={(e) => setOn(e.target.checked)}
         aria-label={
           discreet
-            ? t('rayhanah.calendarFlowersWellness', 'Excused days on the prayer calendar')
-            : t('rayhanah.calendarFlowers', 'Rayhanah days on the prayer calendar')
+            ? t('rayhanah.calendarFlowersWellness', 'Excused days on the salat calendar')
+            : t('rayhanah.calendarFlowers', 'Rayhanah days on the salat calendar')
         }
       />
     </label>

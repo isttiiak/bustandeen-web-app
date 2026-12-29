@@ -18,7 +18,7 @@ export const REF_PAGES = {
   landing: { label: 'Landing page', labelBn: 'ল্যান্ডিং পেজ', path: '/' },
   salat: { label: 'Prayer tracker', labelBn: 'নামাজ ট্র্যাকার', path: '/salat' },
   salatAnalytics: {
-    label: 'Prayer analytics',
+    label: 'Salat analytics',
     labelBn: 'নামাজ বিশ্লেষণ',
     path: '/salat/analytics',
   },
@@ -167,11 +167,7 @@ const FILE_RULES: [RegExp, Rule][] = [
   ],
   [
     /components\/cycle\/RayhanahDialogs/,
-    r(
-      'rayhanah',
-      'Period ended: ghusl and welcome back to prayer',
-      'মাসিক শেষ: গোসল ও নামাজে ফেরা'
-    ),
+    r('rayhanah', 'Period ended: ghusl and welcome back to salat', 'মাসিক শেষ: গোসল ও নামাজে ফেরা'),
   ],
   [
     /components\/cycle\/RayhanahFastingMakeup/,
@@ -248,7 +244,7 @@ const FILE_RULES: [RegExp, Rule][] = [
     /components\/salat\/SalatCardGuidance/,
     r(
       'salat',
-      'Prayer card guidance (sunnah after a shortened prayer, Witr)',
+      'Salat card guidance (sunnah after a shortened salat, Witr)',
       'নামাজের কার্ডের নির্দেশনা (কসরের পর সুন্নাত, বিতর)'
     ),
   ],
@@ -329,7 +325,7 @@ const FILE_RULES: [RegExp, Rule][] = [
     /utils\/salatPrefs\.ts$/,
     r(
       'salat',
-      'Prayer Tracker settings: tasbīḥ after prayer',
+      'Salat Tracker settings: tasbīḥ after salat',
       'নামাজ ট্র্যাকার সেটিংস: নামাজের পর তাসবীহ'
     ),
   ],

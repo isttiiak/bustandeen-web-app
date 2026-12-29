@@ -600,7 +600,7 @@
    <h3 class="text-white font-black text-base">
     "Remove this cycle?"
    <p class="text-white/75 text-xs mt-1.5 leading-relaxed">
-    "Sep 9, 2026 – Sep 15, 2026 will be removed from your history and predictions. These become ordinary days again: prayers and fasts you did not log on them can count as missed."
+    "Sep 9, 2026 – Sep 15, 2026 will be removed from your history and predictions. These become ordinary days again: salat and fasts you did not log on them can count as missed."
    <div class="flex gap-2 mt-4">
     <button class="flex-1 btn btn-sm rounded-xl bg-white/5 border-brand-emerald/10 text-white/70">
      "Cancel"

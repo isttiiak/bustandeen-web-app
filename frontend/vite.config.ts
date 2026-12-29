@@ -168,7 +168,7 @@ export default defineConfig({
         name: 'Bustandeen - Nourish Your Deen',
         short_name: 'Bustandeen',
         description:
-          'Track your zikr, prayer, fasting and Quran reading - with authentic references, streaks, prayer times and a private circle of friends. Free, private, ad-free.',
+          'Track your zikr, salat, fasting and Quran reading - with authentic references, streaks, prayer times and a private circle of friends. Free, private, ad-free.',
         // Match the app's real background (index.html's theme-color meta,
         // #171510). The old green/near-black values predated the current
         // design and flashed a mismatched colour on the install splash screen
@@ -207,7 +207,7 @@ export default defineConfig({
         shortcuts: [
           {
             name: 'Log a prayer',
-            short_name: 'Prayer',
+            short_name: 'Salat',
             url: '/salat',
             icons: [{ src: '/shortcut-96.png', sizes: '96x96', type: 'image/png' }],
           },

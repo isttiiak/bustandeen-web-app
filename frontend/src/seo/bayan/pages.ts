@@ -112,10 +112,10 @@ export const CHROME: Record<BayanLang, BayanChrome> = {
     creditsIntro: 'With thanks to everyone whose work makes this possible.',
     footer: { about: 'About', privacy: 'Privacy', status: 'Status', contact: 'Contact' },
     homeDescription:
-      'Guides for Bustandeen: prayer and kaza, fasting, zikr, the Quran habit, Musafir, Rayhanah and friends, plus what is new and how prayer times are worked out.',
+      'Guides for Bustandeen: salat and kaza, fasting, zikr, the Quran habit, Musafir, Rayhanah and friends, plus what is new and how prayer times are worked out.',
     newsDescription: 'What changed in each Bustandeen release, in plain words.',
     calcDescription:
-      'How Bustandeen works out prayer times, the start of your day, the Hijri date, travel prayers and kaza.',
+      'How Bustandeen works out prayer times, the start of your day, the Hijri date, travel salat and kaza.',
     creditsDescription: 'The Quran text, audio, libraries and fonts Bustandeen is built on.',
     menu: 'Menu',
     formatDate: enDate,
@@ -175,11 +175,11 @@ export const CALC_ROWS: Record<BayanLang, Row[]> = {
   en: [
     {
       what: 'Prayer times',
-      how: 'Worked out by the adhan library with the method most mosques in your country use (Bangladesh, Pakistan, India: Karachi with Ḥanafī ʿAṣr; Saudi Arabia: Umm al-Qura; and so on). Both can be changed in Prayer Tracker settings.',
+      how: 'Worked out by the adhan library with the method most mosques in your country use (Bangladesh, Pakistan, India: Karachi with Ḥanafī ʿAṣr; Saudi Arabia: Umm al-Qura; and so on). Both can be changed in Salat Tracker settings.',
     },
     {
       what: 'Your day',
-      how: 'Starts at Fajr at your saved place by default, so night prayers and suhoor belong to the day before. Midnight or Maghrib if you prefer. Without a saved place it starts at midnight.',
+      how: 'Starts at Fajr at your saved place by default, so night salat and suhoor belong to the day before. Midnight or Maghrib if you prefer. Without a saved place it starts at midnight.',
     },
     {
       what: 'Hijri date',
@@ -187,11 +187,11 @@ export const CALC_ROWS: Record<BayanLang, Row[]> = {
     },
     {
       what: 'Travel (qaṣr)',
-      how: 'Musafir shortens four-rakʿah prayers while you are on a journey and offers to join prayers on the move, following the madhab you choose. The distance and stay rules for each school are shown there with their sources.',
+      how: 'Musafir shortens four-rakʿah salat while you are on a journey and offers to join salat on the move, following the madhab you choose. The distance and stay rules for each school are shown there with their sources.',
     },
     {
       what: 'Kaza',
-      how: 'When a day ends with a prayer still unmarked, it is marked Miss and added to your make-up count. Ramadan fasts you did not keep are made up from your fasting make-up count: you enter the number, and the days Rayhanah excuses in Ramadan are added by themselves. On days Rayhanah marks as excused, no kaza is added.',
+      how: 'When a day ends with a salat still unmarked, it is marked Miss and added to your make-up count. Ramadan fasts you did not keep are made up from your fasting make-up count: you enter the number, and the days Rayhanah excuses in Ramadan are added by themselves. On days Rayhanah marks as excused, no kaza is added.',
     },
   ],
   bn: [

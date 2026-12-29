@@ -131,7 +131,7 @@ export const LANDING_FAQ: { q: [string, string]; a: [string, string] }[] = [
     q: ['landing.faq.q5', 'Does it work offline and on my phone?'],
     a: [
       'landing.faq.a5',
-      'Yes. Install it on your home screen like an app. Prayer times work offline, and zikr counts and prayer logs made offline sync when you are back online.',
+      'Yes. Install it on your home screen like an app. Prayer times work offline, and zikr counts and salat logs made offline sync when you are back online.',
     ],
   },
   {

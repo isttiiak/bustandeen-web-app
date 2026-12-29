@@ -59,7 +59,7 @@ export default function SalatHero({
 
   return (
     <section
-      aria-label={t('salatTracker.datePrayers', "{{date}}'s Prayers", {
+      aria-label={t('salatTracker.datePrayers', "{{date}}'s Salat", {
         date: friendlyDate(selectedDate, t),
       })}
       className="rounded-arch border border-brand-border bg-gradient-to-b from-hero to-brand-deep shadow-hero px-4 pt-8 pb-5 text-center"
@@ -144,7 +144,7 @@ export default function SalatHero({
               )
             ) : completedCount === 5 ? (
               <span className="text-brand-emerald font-semibold">
-                {t('salatTracker.allCompleted', 'All five prayers done, MashaAllah!')}
+                {t('salatTracker.allCompleted', 'All five salat done, MashaAllah!')}
               </span>
             ) : (
               t('salatTracker.prayedOfFive', '{{done}} of {{total}} prayed', {

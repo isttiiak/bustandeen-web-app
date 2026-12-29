@@ -11,14 +11,14 @@ export const FEATURE_GUIDES: Guide[] = [
     updated: '2026-12-14',
     text: {
       en: {
-        title: 'Auto-mark prayers',
-        summary: 'For those who pray all five: each prayer is marked Done when its time ends.',
+        title: 'Auto-mark salat',
+        summary: 'For those who pray all five: each salat is marked Done when its time ends.',
         sections: [
           {
             heading: 'What it is for',
             paragraphs: [
               'If you already pray all five every day, tapping Done five times a day can become a chore. Auto-mark does it for you, so you can give your attention to kaza, zikr, the Quran and voluntary worship.',
-              'It is a helper for your record, not a judge of your prayer. The app cannot know whether you prayed. That is why it is off until you turn it on, and why it asks you every few days if the marks are right.',
+              'It is a helper for your record, not a judge of your salat. The app cannot know whether you prayed. That is why it is off until you turn it on, and why it asks you every few days if the marks are right.',
               'If you are still building the habit, marking by hand is better: each tap is a small reminder.',
             ],
           },
@@ -26,15 +26,15 @@ export const FEATURE_GUIDES: Guide[] = [
             heading: 'Turning it on',
             paragraphs: ['You need to be signed in.'],
             steps: [
-              'Open the Prayer Tracker and tap the settings button at the top.',
-              'Switch on Auto-mark prayers. A short page explains what will be marked, when, and when you will be asked.',
+              'Open the Salat Tracker and tap the settings button at the top.',
+              'Switch on Auto-mark salat. A short page explains what will be marked, when, and when you will be asked.',
               'Tick "I understand" and tap Turn on.',
             ],
           },
           {
-            heading: 'When each prayer is marked',
+            heading: 'When each salat is marked',
             paragraphs: [
-              'A prayer is marked when its time is completely over, never earlier. Until then the card says when it will be marked.',
+              'A salat is marked when its time is completely over, never earlier. Until then the card says when it will be marked.',
             ],
             list: [
               'Fajr: at sunrise.',
@@ -45,9 +45,9 @@ export const FEATURE_GUIDES: Guide[] = [
             ],
           },
           {
-            heading: 'It starts with your next prayer',
+            heading: 'It starts with your next salat',
             paragraphs: [
-              'Prayers whose time had already begun when you turned it on are left for you to mark. Older days and your kaza count are not changed.',
+              'Salat whose time had already begun when you turned it on are left for you to mark. Older days and your kaza count are not changed.',
               'You do not need to keep the app open. The next time you open it, everything whose time has ended is marked.',
               'The times come from your saved place. Without one, a day is marked only once the whole day is over.',
             ],
@@ -59,36 +59,36 @@ export const FEATURE_GUIDES: Guide[] = [
             ],
             list: [
               'Place: at home, at the mosque or in jamat. Left off, no place is recorded, and your place statistics are not affected.',
-              'Tasbīḥ: marks it on each prayer and adds it to your zikr counter, in the style you chose in Prayer Tracker settings (33, 33, 34, or 33 three times and the tahlīl).',
-              'Ayatul Kursi: marks it on each prayer and adds one to your zikr counter.',
-              'If Auto-count dhikr is off in Prayer Tracker settings, Tasbīḥ and Ayatul Kursi are only ticked on the prayer and nothing is added to the counter.',
+              'Tasbīḥ: marks it on each salat and adds it to your zikr counter, in the style you chose in Salat Tracker settings (33, 33, 34, or 33 three times and the tahlīl).',
+              'Ayatul Kursi: marks it on each salat and adds one to your zikr counter.',
+              'If Auto-count dhikr is off in Salat Tracker settings, Tasbīḥ and Ayatul Kursi are only ticked on the salat and nothing is added to the counter.',
             ],
           },
           {
             heading: 'Changing a mark',
             paragraphs: [
-              'A prayer marked for you has a dashed Done and the words "Marked automatically". Tap Kaza or Miss to correct it, or Done to make it your own.',
-              'Your own mark always wins. The app never changes it, and a prayer you clear is not marked again.',
-              'When you change a prayer to Miss, the zikr that was added for it is taken back and the prayer joins your kaza count. Changing it to Kaza keeps the zikr.',
+              'A salat marked for you has a dashed Done and the words "Marked automatically". Tap Kaza or Miss to correct it, or Done to make it your own.',
+              'Your own mark always wins. The app never changes it, and a salat you clear is not marked again.',
+              'When you change a salat to Miss, the zikr that was added for it is taken back and the salat joins your kaza count. Changing it to Kaza keeps the zikr.',
             ],
           },
           {
             heading: 'The check-in',
             paragraphs: [
               'Every 3 days the app asks: did you pray all of these? You can choose 3, 5 or 7 days, or your own number from 1 to 30. The question covers the app until you answer.',
-              'For example, you turn it on during Dhuhr on Monday. ʿAṣr is the first prayer marked. On Thursday you are asked about Monday to Wednesday. Answer that day, and the next check-in is on Sunday.',
+              'For example, you turn it on during Dhuhr on Monday. ʿAṣr is the first salat marked. On Thursday you are asked about Monday to Wednesday. Answer that day, and the next check-in is on Sunday.',
             ],
             list: [
               'Yes, I prayed them all: the marks stay and the next check-in is set.',
-              'Some were Kaza or Miss: a table of your prayers opens. Tap one once for Kaza, twice for Miss, then save.',
+              'Some were Kaza or Miss: a table of your salat opens. Tap one once for Kaza, twice for Miss, then save.',
               'Turn off auto-mark: the marks already made stay.',
             ],
           },
           {
             heading: 'If you do not answer',
             paragraphs: [
-              'From the day of the check-in, new prayers wait. They are neither Done nor Miss, and nothing is added to your kaza count, however long you are away.',
-              'When you come back, you answer for the waiting days too. If you turn the mode off instead, those days are listed on the Prayer Tracker page for you to mark.',
+              'From the day of the check-in, new salat wait. They are neither Done nor Miss, and nothing is added to your kaza count, however long you are away.',
+              'When you come back, you answer for the waiting days too. If you turn the mode off instead, those days are listed on the Salat Tracker page for you to mark.',
             ],
           },
           {
@@ -96,35 +96,35 @@ export const FEATURE_GUIDES: Guide[] = [
             paragraphs: [],
             list: [
               "Friday: for brothers, Dhuhr is marked as Jumu'ah at the mosque. For sisters it is an ordinary Dhuhr.",
-              "On a journey (Musafir): no Jumu'ah is marked. If your madhab lets you join prayers on a journey, Dhuhr waits until sunset and Maghrib until Fajr, because you may still pray them with the next one. The app never says that you shortened or joined a prayer.",
-              'Rayhanah: excused prayers are never marked. If you log a period late, the automatic marks on those prayers and their zikr are taken back.',
+              "On a journey (Musafir): no Jumu'ah is marked. If your madhab lets you join salat on a journey, Dhuhr waits until sunset and Maghrib until Fajr, because you may still pray them with the next one. The app never says that you shortened or joined a salat.",
+              'Rayhanah: excused salat are never marked. If you log a period late, the automatic marks on those salat and their zikr are taken back.',
             ],
           },
           {
             heading: 'Streaks and friends',
             paragraphs: [
-              'Prayers marked for you count in your streak and your statistics, and in what friends see if you share it, like any other Done.',
+              'Salat marked for you count in your streak and your statistics, and in what friends see if you share it, like any other Done.',
             ],
           },
           {
             heading: 'Your privacy',
             paragraphs: [
-              'Your location stays on your device. The app works out the times there, and tells our server which of today’s prayers have begun or ended and whether you are on a journey, but not where you are.',
+              'Your location stays on your device. The app works out the times there, and tells our server which of today’s salat have begun or ended and whether you are on a journey, but not where you are.',
             ],
           },
           {
             heading: 'Turning it off',
             paragraphs: [
-              'Use the same switch at any time. Prayers already marked stay as they are. From then on you mark by hand again, and an unmarked prayer is counted as before.',
+              'Use the same switch at any time. Salat already marked stay as they are. From then on you mark by hand again, and an unmarked salat is counted as before.',
             ],
           },
         ],
         note: {
           after: 5,
           bold: 'Please correct a wrong mark.',
-          text: ' A prayer you missed should not stay as Done: change it to Miss, so that your kaza count is right.',
+          text: ' A salat you missed should not stay as Done: change it to Miss, so that your kaza count is right.',
         },
-        cta: 'Open the Prayer Tracker',
+        cta: 'Open the Salat Tracker',
       },
       bn: {
         title: 'নামাজ নিজে থেকে চিহ্নিত করা',
@@ -887,7 +887,7 @@ export const FEATURE_GUIDES: Guide[] = [
           {
             heading: 'Settings for each part',
             paragraphs: [
-              'Prayer times, the Prayer Tracker, Quran and the others keep their own settings. A tap here opens them for you, so you do not have to look for the gear icon first. The zikr library is here too.',
+              'Prayer times, the Salat Tracker, Quran and the others keep their own settings. A tap here opens them for you, so you do not have to look for the gear icon first. The zikr library is here too.',
             ],
           },
           {

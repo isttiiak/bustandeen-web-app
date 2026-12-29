@@ -40,13 +40,13 @@
        <span class="font-display font-bold text-white text-sm hidden sm:inline group-hover:text-brand-emerald transition-colors">
         "Bustandeen"
       <div class="flex items-center gap-0.5 min-w-0">
-       <button aria-label="Back: Prayer Tracker" class="flex items-center gap-1 px-2 py-1.5 rounded-xl border border-brand-border/60 bg-brand-deep/60 hover:shadow-hover text-white/80 hover:text-white hover:bg-white/10 transition-all text-xs font-medium flex-shrink-0">
+       <button aria-label="Back: Salat Tracker" class="flex items-center gap-1 px-2 py-1.5 rounded-xl border border-brand-border/60 bg-brand-deep/60 hover:shadow-hover text-white/80 hover:text-white hover:bg-white/10 transition-all text-xs font-medium flex-shrink-0">
         <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
          <path d="<35:e79ca031>" stroke-linecap="round" stroke-linejoin="round">
         <span class="hidden sm:inline">
          <svg aria-hidden="true" class="inline w-3.5 h-3.5 -mt-0.5" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
           <path d="<105:cc4257f9>">
-         "Prayer Tracker"
+         "Salat Tracker"
        <div class="flex items-center gap-1 min-w-0 pl-1">
         <span class="text-white/15 text-sm hidden sm:inline">
          "|"
@@ -145,7 +145,7 @@
         <a class="btn-solid inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-on-color bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 transition disabled:opacity-50 disabled:cursor-not-allowed w-full min-h-[48px] mt-4" data-discover="true" href="/salat">
          <svg aria-hidden="true" class="w-5 h-5" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
           <path d="<105:cc4257f9>">
-         "Open the prayer tracker"
+         "Open the salat tracker"
         <div class="grid grid-cols-2 gap-2 mt-2">
          <button class="inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-white/80 hover:text-white bg-brand-deep border border-brand-border hover:border-brand-emerald/40 shadow-elev-1 transition-colors min-h-[48px] !px-2">
           <svg aria-hidden="true" class="w-4 h-4 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -192,7 +192,7 @@
              <path d="<573:bd7b4ae2>" stroke-linecap="round" stroke-linejoin="round">
            <span class="flex-1 min-w-0">
             <span class="block text-white font-bold text-sm leading-snug">
-             "Qaṣr: shorten the four-rak’ah prayers"
+             "Qaṣr: shorten the four-rak’ah salat"
             <span class="block text-white/70 text-xs mt-0.5 leading-relaxed">
              "Ẓuhr, ʿAṣr and ʿIshāʾ become 2 rak’ahs. Fajr stays 2, Maghrib stays 3."
            <svg aria-hidden="true" class="w-4 h-4 mt-1 shrink-0 text-white/60 transition-transform rotate-180" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -287,7 +287,7 @@
              <path d="<169:50f54e3a>" stroke-linecap="round" stroke-linejoin="round">
            <span class="flex-1 min-w-0">
             <span class="block text-white font-bold text-sm leading-snug">
-             "Jamʿ: joining two prayers"
+             "Jamʿ: joining two salat"
             <span class="block text-white/70 text-xs mt-0.5 leading-relaxed">
              "Ẓuhr with ʿAṣr, Maghrib with ʿIshāʾ, in the earlier time (taqdīm) or the later (taʾkhīr)."
            <svg aria-hidden="true" class="w-4 h-4 mt-1 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -299,7 +299,7 @@
              <path d="<180:c33b6451>" stroke-linecap="round" stroke-linejoin="round">
            <span class="flex-1 min-w-0">
             <span class="block text-white font-bold text-sm leading-snug">
-             "Sunnah prayers: lighten, but keep two"
+             "Sunnah salat: lighten, but keep two"
             <span class="block text-white/70 text-xs mt-0.5 leading-relaxed">
              "The rawātib may be left on a journey. Keep Fajr’s two sunnah and Witr."
            <svg aria-hidden="true" class="w-4 h-4 mt-1 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -311,9 +311,9 @@
              <path d="<417:e877107a>" stroke-linecap="round" stroke-linejoin="round">
            <span class="flex-1 min-w-0">
             <span class="block text-white font-bold text-sm leading-snug">
-             "Fard prayer in a vehicle"
+             "Fard salat in a vehicle"
             <span class="block text-white/70 text-xs mt-0.5 leading-relaxed">
-             "Pray fard facing the qiblah, standing if you can. Plan stops, or join prayers to catch a window."
+             "Pray fard facing the qiblah, standing if you can. Plan stops, or join salat to catch a window."
            <svg aria-hidden="true" class="w-4 h-4 mt-1 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
          <div class="rounded-control border bg-brand-deep shadow-elev-1 overflow-hidden transition-colors border-brand-border">
@@ -347,9 +347,9 @@
              <path d="<48:d9d3fbc7>" stroke-linecap="round" stroke-linejoin="round">
            <span class="flex-1 min-w-0">
             <span class="block text-white font-bold text-sm leading-snug">
-             "Missed a prayer on the journey?"
+             "Missed a salat on the journey?"
             <span class="block text-white/70 text-xs mt-0.5 leading-relaxed">
-             "Make it up as a travel prayer: 2 rak’ahs while travelling. Back home, the schools differ."
+             "Make it up as a travel salat: 2 rak’ahs while travelling. Back home, the schools differ."
            <svg aria-hidden="true" class="w-4 h-4 mt-1 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
          <div class="rounded-control border bg-brand-deep shadow-elev-1 overflow-hidden transition-colors border-brand-border">
@@ -436,18 +436,18 @@
           <p class="text-white/75 text-[11px] font-bold uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
            <svg aria-hidden="true" class="w-4 h-4 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<169:50f54e3a>" stroke-linecap="round" stroke-linejoin="round">
-           "Joining prayers"
+           "Joining salat"
           <div class="grid sm:grid-cols-2 gap-2">
            <div class="rounded-control border p-2.5 border-brand-emerald/60 bg-brand-emerald/10">
             <p class="text-[10px] font-bold uppercase text-brand-emerald">
              "Shāfiʿī · Mālikī · Ḥanbalī"
             <p class="text-white/80 text-xs mt-0.5 leading-relaxed">
-             "Allowed: Ẓuhr with ʿAṣr and Maghrib with ʿIshāʾ, in either prayer’s time."
+             "Allowed: Ẓuhr with ʿAṣr and Maghrib with ʿIshāʾ, in either salat’s time."
            <div class="rounded-control border p-2.5 border-brand-border bg-shade/20">
             <p class="text-[10px] font-bold uppercase text-white/60">
              "Ḥanafī"
             <p class="text-white/80 text-xs mt-0.5 leading-relaxed">
-             "Each prayer in its own time. Only a “formal” joining is allowed: Ẓuhr at the very end of its time, ʿAṣr at the very start of its own."
+             "Each salat in its own time. Only a “formal” joining is allowed: Ẓuhr at the very end of its time, ʿAṣr at the very start of its own."
        <div class="grid sm:grid-cols-2 gap-3">
         <div class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4">
          <h3 class="font-display text-white font-bold text-base flex items-center gap-2 !text-sm">
