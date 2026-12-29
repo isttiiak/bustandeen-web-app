@@ -3,54 +3,55 @@
 /* Theme tokens (audit T3.2, design: docs/design/t3-1-design-tokens.html).
    Colours are RGB channels so Tailwind's opacity modifiers keep working
    (`bg-brand-deep/80`, `text-white/40`). `white` in Tailwind means "ink":
-   real white on the dark theme, dark ink on the light one. Use `on-color`
+   ivory on the dark theme, dark ink on the light one. Use `on-color`
    for text that must stay white on a solid coloured fill (buttons).
-   The dark values are the original palette, unchanged. */
+   Dark (owner, 2026-12-29): warm black, a bronze arch, leaf green, brass and
+   ivory text; forest green is for solid buttons only. Kaza stays gold, Miss red. */
 :root,
 [data-theme='bustandeen'] {
-  --c-void: 14 13 10;
-  --c-deep: 26 24 18;
-  --c-void-deep: 20 19 14;
-  --c-surface: 33 31 22;
-  --c-border: 58 52 37;
-  --c-emerald: 122 158 110;
-  --c-emerald-dim: 90 122 80;
-  --c-gold: 201 169 110;
-  --c-gold-dim: 160 136 80;
-  --c-info: 90 158 142;
+  --c-void: 10 9 7;
+  --c-deep: 23 21 16;
+  --c-void-deep: 16 15 11;
+  --c-surface: 37 34 26;
+  --c-border: 68 60 43;
+  --c-emerald: 156 184 122;
+  --c-emerald-dim: 48 88 54;
+  --c-gold: 228 186 102;
+  --c-gold-dim: 178 140 68;
+  --c-info: 148 192 176;
   --c-info-dim: 72 128 120;
-  --c-pink: 212 131 158;
+  --c-pink: 218 146 164;
   --c-pink-dim: 176 106 132;
-  --c-warm: 196 130 90;
+  --c-warm: 222 150 100;
   --c-warm-dim: 160 104 64;
-  --c-ink: 255 255 255;
+  --c-ink: 255 250 240;
   --c-shade: 0 0 0;
   /* The hero card's gradient start (Bustan Arch): warm on dark, sage on paper */
-  --c-hero: 42 38 23;
-  /* Quran reader's muṣḥaf card */
+  --c-hero: 62 46 17;
+  /* Quran reader's muṣḥaf card: kept as it was, only its text is a step brighter */
   --c-reader-from: 13 27 23;
   --c-reader-via: 10 20 18;
   --c-reader-to: 13 20 32;
-  --c-reader-text: 232 226 208;
-  --c-reader-soft: 214 208 191;
-  --c-reader-note: 216 208 184;
-  /* Lowest opacity faint text may render at (0 = as written). */
-  --ink-text-floor: 0;
-  --accent-text-floor: 0;
+  --c-reader-text: 244 239 225;
+  --c-reader-soft: 226 221 206;
+  --c-reader-note: 228 221 200;
+  /* Lowest opacity faint text may render at: below this it drops under 4.5:1. */
+  --ink-text-floor: 0.52;
+  --accent-text-floor: 0.8;
   /* Tailwind's red-300/400 (error text), theme-aware */
   --c-red-300: 252 165 165;
   --c-red-400: 248 113 113;
   /* Data marks (status dots, leaves, heatmap scales): small shapes that must
      stay told apart by hue, so on paper they keep their brightness instead of
-     taking the darkened text tones. Dark = the brand colours, unchanged. */
-  --c-data-good: 122 158 110;
-  --c-data-mid: 201 169 110;
-  --c-data-low: 196 130 90;
+     taking the darkened text tones. */
+  --c-data-good: 156 184 122;
+  --c-data-mid: 228 186 102;
+  --c-data-low: 216 132 88;
   --c-data-none: 248 113 113;
   /* Empty part of a bar, ring or track: visible on dark and on paper. */
   --track: rgb(255 255 255 / 0.1);
-  --text-primary: #e8e2d4;
-  --text-secondary: #9e9580;
+  --text-primary: #f1ebdd;
+  --text-secondary: #b0a68f;
   /* Elevations: flat (border only) / raised / overlay */
   /* A lit top edge under the shadow: on a near-black page that edge, not the
      shadow, is what the eye reads as lift. */
@@ -59,10 +60,10 @@
   --elev-3: 0 24px 56px -14px rgb(0 0 0 / 0.95), inset 0 1px 0 rgb(232 226 212 / 0.08);
   /* On a near-black page a black shadow alone is invisible, so hover lift
      and the hero add a faint warm edge under the shadow. */
-  --elev-hover: 0 10px 24px -8px rgb(0 0 0 / 0.95), 0 0 0 1px rgb(201 169 110 / 0.22);
+  --elev-hover: 0 10px 24px -8px rgb(0 0 0 / 0.95), 0 0 0 1px rgb(228 186 102 / 0.22);
   --elev-hero:
-    0 18px 40px -14px rgb(0 0 0 / 0.95), 0 0 0 1px rgb(201 169 110 / 0.16),
-    0 8px 30px -10px rgb(201 169 110 / 0.12);
+    0 18px 40px -14px rgb(0 0 0 / 0.95), 0 0 0 1px rgb(228 186 102 / 0.16),
+    0 8px 30px -10px rgb(228 186 102 / 0.12);
   color-scheme: dark;
   /* Logo (BrandMark, v5.155.0): the "Bright" set, mirrored in src/brand/brandMark.ts. */
   --logo-moon-1: #bff59a;
@@ -134,6 +135,12 @@
   --logo-petal-a: #a3441c;
   --logo-petal-b: #9c3d63;
   --logo-flower-centre: #c28a1f;
+}
+
+/* A chosen DaisyUI tab takes the button's forest green, not the pale leaf green. */
+[data-theme='bustandeen'] .tabs-boxed .tab-active:not(.tab-disabled):not([disabled]) {
+  background-color: rgb(var(--c-emerald-dim));
+  color: #fff;
 }
 
 /* Bustan Arch: the one arch per screen, on its hero card (T3.2). */
@@ -382,7 +389,7 @@ body {
 .card-elevated {
   box-shadow:
     0 4px 6px -1px rgba(58, 52, 37, 0.3),
-    0 2px 4px -1px rgba(58, 52, 37, 0.15);
+    0 2px 4px -1px rgba(68, 60, 43, 0.25);
 }
 
 .card-elevated:hover {
@@ -395,9 +402,9 @@ body {
 .skeleton {
   background: linear-gradient(
     90deg,
-    rgba(58, 52, 37, 0.15) 25%,
-    rgba(122, 158, 110, 0.1) 50%,
-    rgba(58, 52, 37, 0.15) 75%
+    rgba(68, 60, 43, 0.25) 25%,
+    rgba(156, 184, 122, 0.1) 50%,
+    rgba(68, 60, 43, 0.25) 75%
   );
   background-size: 200% 100%;
   animation: skeleton-loading 1.5s ease-in-out infinite;

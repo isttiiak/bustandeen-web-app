@@ -170,11 +170,11 @@ export default defineConfig({
         description:
           'Track your zikr, salat, fasting and Quran reading - with authentic references, streaks, prayer times and a private circle of friends. Free, private, ad-free.',
         // Match the app's real background (index.html's theme-color meta,
-        // #1a1812). The old green/near-black values predated the current
+        // #171510). The old green/near-black values predated the current
         // design and flashed a mismatched colour on the install splash screen
         // and the standalone title bar.
-        theme_color: '#1a1812',
-        background_color: '#1a1812',
+        theme_color: '#171510',
+        background_color: '#171510',
         display: 'standalone',
         // Audit T2.5 (PWA-01). A stable id keeps an installed app the same app
         // if start_url ever changes. No orientation lock: tablets and desktop

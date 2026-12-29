@@ -168,7 +168,7 @@ export default function CycleCalendar({
                     : predicted
                       ? 'border border-dashed border-brand-pink/50 text-brand-pink/80'
                       : isOvulation
-                        ? 'bg-brand-info/30 text-brand-info ring-1 ring-brand-info/40'
+                        ? 'bg-brand-info/30 text-white ring-1 ring-brand-info/40'
                         : isFertile
                           ? 'bg-brand-info/15 text-brand-info/80'
                           : isPms

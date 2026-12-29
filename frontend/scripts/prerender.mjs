@@ -490,7 +490,7 @@ function bayanDocument({ lang, path, title, description, alternates, bodyHtml })
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${t}</title>
     <meta name="description" content="${d}" />
-    <meta name="theme-color" content="#1a1812" />
+    <meta name="theme-color" content="#171510" />
     <meta name="robots" content="index, follow" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href="${url}" />
