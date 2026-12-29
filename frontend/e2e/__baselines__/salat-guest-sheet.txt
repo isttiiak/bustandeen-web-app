@@ -69,7 +69,7 @@
          "Tracker"
         <a class="flex-1 inline-flex items-center justify-center text-center text-xs min-h-[44px] sm:min-h-[36px] whitespace-nowrap px-3 rounded-lg text-white/75 font-semibold hover:text-white hover:bg-brand-deep/60 transition-colors" data-discover="true" href="/salat/analytics">
          "Analytics"
-      <button aria-label="Starting a journey" class="shrink-0 p-2 rounded-control border transition-colors border-brand-border bg-brand-deep text-white/60 hover:text-brand-info hover:border-brand-info/40" title="Starting a journey" type="button">
+      <button aria-label="Start Musafir mode" class="shrink-0 p-2 rounded-control border transition-colors border-brand-border bg-brand-deep text-white/60 hover:text-brand-info hover:border-brand-info/40" title="Start Musafir mode" type="button">
        <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         <path d="<587:fc8297e1>" stroke-linecap="round" stroke-linejoin="round">
       <button aria-label="Salat settings" class="shrink-0 p-2 rounded-control border border-brand-border bg-brand-deep text-white/60 hover:text-brand-emerald hover:border-brand-emerald/40 transition-colors" title="Salat settings">

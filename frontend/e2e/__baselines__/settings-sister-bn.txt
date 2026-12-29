@@ -191,7 +191,7 @@
               <span class="block text-white font-bold text-sm lg:text-base">
                "মুসাফির (সফর)"
               <span class="block text-white/75 text-xs lg:text-[13px] mt-0.5 leading-snug">
-               "আপনার সফর, নির্দেশিকা ও দোয়া। সফর শুরু করবেন সালাত ট্র্যাকার থেকে।"
+               "সফর শুরু ও অনুসরণ করুন, সঙ্গে সফরের নির্দেশিকা ও দোয়া।"
              <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/60" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="<25:4a69be8b>" stroke-linecap="round" stroke-linejoin="round">
             <div class="hidden lg:block">

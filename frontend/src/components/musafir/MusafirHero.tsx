@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import {
@@ -10,6 +11,7 @@ import { translateSalatName } from '@bustandeen/core';
 import { BTN_PRIMARY, BTN_SECONDARY } from '../bustanStyles.js';
 import { MosqueIcon } from '../icons/IslamicIcons.js';
 import { formatLocaleNumber } from '../../utils/localeDate.js';
+import MusafirStart from '../salat/MusafirStart.js';
 import MusafirToday from './MusafirToday.js';
 import { type MusafirPage } from './useMusafirPage.js';
 
@@ -18,6 +20,7 @@ export default function MusafirHero({ page }: { page: MusafirPage }) {
   const { t } = useTranslation();
   const { musafir, today, day, meta, resident, bn, openForm, askMoment, settled, fmtDate } = page;
   const school = bn ? meta.labelBn : meta.label;
+  const [startOpen, setStartOpen] = useState(false);
 
   return (
     <section className="rounded-arch border border-brand-border bg-gradient-to-b from-hero to-brand-deep shadow-hero px-4 sm:px-7 pt-9 pb-5 text-center">
@@ -118,15 +121,20 @@ export default function MusafirHero({ page }: { page: MusafirPage }) {
           <p className="text-white/80 text-sm mt-2 leading-relaxed">
             {t(
               'musafir.offText',
-              'Start it from your prayer tracker. It looks at what you have marked today and asks only about the rest.'
+              'The app looks at what you have marked in your prayer tracker today and asks only about the rest.'
             )}
           </p>
-          <Link to="/salat?journey=1" className={`${BTN_PRIMARY} w-full min-h-[48px] mt-4`}>
+          <button
+            type="button"
+            onClick={() => setStartOpen(true)}
+            className={`${BTN_PRIMARY} w-full min-h-[48px] mt-4`}
+          >
             <BriefcaseIcon className="w-5 h-5" aria-hidden />
-            {t('musafir.toTracker', 'Go to the prayer tracker')}
-          </Link>
+            {t('musafir.startTitle', 'Start Musafir mode')}
+          </button>
         </>
       )}
+      <MusafirStart open={startOpen} onClose={() => setStartOpen(false)} />
     </section>
   );
 }

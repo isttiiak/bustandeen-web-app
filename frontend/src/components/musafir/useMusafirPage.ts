@@ -49,7 +49,7 @@ export function useMusafirPage() {
   const momentNow = () => suggestMoment(today, new Date(), prayedOn(today));
   const musafir = useMusafir();
 
-  // edit form (a journey is started on the prayer tracker, see MusafirStartSheet)
+  // edit form (a journey is started in MusafirStart)
   const [formOpen, setFormOpen] = useState(false);
   const [destination, setDestination] = useState('');
   const [plannedStay, setPlannedStay] = useState<number>(0);

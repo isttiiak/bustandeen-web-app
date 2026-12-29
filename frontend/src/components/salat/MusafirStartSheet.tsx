@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, m as motion } from 'framer-motion';
 import toast from 'react-hot-toast';
@@ -34,9 +34,8 @@ import { Choice, Fold } from './startSheetParts.js';
 interface Props {
   /** Today's prayer date. */
   today: string;
-  /** Today's five as the tracker shows them. */
-  /** `unmarked`: nobody marked it, so a Miss only means that its time passed. */
-  marks: { id: string; status: PrayerStatus | 'excused'; unmarked: boolean }[];
+  /** Today's five as they are marked in the tracker. */
+  marks: { id: PrayerId; status: PrayerStatus | 'excused' }[];
   /** Marks a prayer of today as Done, as a tap on the tracker does. */
   markDone: (prayer: PrayerId) => void;
   onClose: () => void;
@@ -45,10 +44,7 @@ interface Props {
 function SheetBody({ today, marks, markDone, onClose }: Props) {
   const { t, i18n } = useTranslation();
   const name = (p: PrayerId) => translateSalatName(p, p, t);
-  const statusOf = (p: PrayerId) => {
-    const mark = marks.find((m) => m.id === p);
-    return !mark || (mark.unmarked && mark.status === 'missed') ? 'pending' : mark.status;
-  };
+  const statusOf = (p: PrayerId) => marks.find((m) => m.id === p)?.status ?? 'pending';
 
   const [mode, setMode] = useState<'now' | 'earlier'>('now');
   const [answer, setAnswer] = useState<RunningAnswer>('road');
@@ -80,6 +76,7 @@ function SheetBody({ today, marks, markDone, onClose }: Props) {
   const [school, setSchool] = useState(() => defaultSchool());
   const meta = schoolMeta(school);
   const bn = i18n.language === 'bn';
+  const onItsPage = useLocation().pathname === '/musafir';
 
   const start = () => {
     if (!byHand && plan) {
@@ -312,12 +309,14 @@ function SheetBody({ today, marks, markDone, onClose }: Props) {
 
       <button type="button" onClick={start} className={`${BTN_PRIMARY} w-full min-h-[48px] mt-3`}>
         <BriefcaseIcon className="w-5 h-5" aria-hidden />
-        {t('musafir.start', 'Start my journey')}
+        {t('musafir.startTitle', 'Start Musafir mode')}
       </button>
-      <div className="grid grid-cols-2 gap-2 mt-1">
-        <Link to="/musafir" className={`${BTN_QUIET} min-h-[44px] !px-2`}>
-          {t('musafir.aboutLink', 'Travel guide')}
-        </Link>
+      <div className={`grid gap-2 mt-1 ${onItsPage ? '' : 'grid-cols-2'}`}>
+        {!onItsPage && (
+          <Link to="/musafir" className={`${BTN_QUIET} min-h-[44px] !px-2`}>
+            {t('musafir.aboutLink', 'Travel guide')}
+          </Link>
+        )}
         <button type="button" onClick={onClose} className={`${BTN_QUIET} min-h-[44px]`}>
           {t('musafir.notNow', 'Not now')}
         </button>
@@ -326,8 +325,8 @@ function SheetBody({ today, marks, markDone, onClose }: Props) {
   );
 }
 
-/** Starting a journey, from the prayer tracker: it shows what is marked today and asks only
- * about what is not. Nothing is saved before "Start my journey". */
+/** Starting a journey (see MusafirStart): it shows what is marked today and asks only
+ * about what is not. Nothing is saved before the last button is tapped. */
 export default function MusafirStartSheet({
   open,
   ready,
@@ -375,7 +374,7 @@ export default function MusafirStartSheet({
           >
             <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-brand-border sm:hidden" />
             <h2 id="musafir-start-title" className="font-display text-xl font-bold text-white">
-              {t('musafir.startTitle', 'Starting a journey')}
+              {t('musafir.startTitle', 'Start Musafir mode')}
             </h2>
             {ready ? (
               <SheetBody {...props} />

@@ -21,6 +21,26 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.253.1',
+    date: '2026-12-29',
+    text: {
+      en: {
+        title: 'Start Musafir on its own page',
+        fixed: [
+          'The Musafir page now has its own “Start Musafir mode” button. It asks the same short questions as on the Salat page, without leaving the page.',
+          'The window that opens now says Musafir, so it is clear what you are starting.',
+        ],
+      },
+      bn: {
+        title: 'মুসাফির পাতা থেকেই মুসাফির মোড চালু',
+        fixed: [
+          'মুসাফির পাতায় এখন নিজস্ব “মুসাফির মোড চালু করুন” বোতাম আছে। নামায পাতার মতোই কয়েকটি ছোট প্রশ্ন করে, পাতা ছেড়ে যেতে হয় না।',
+          'যে জানালাটি খোলে তাতে এখন মুসাফির কথাটি লেখা, তাই কী চালু করছেন তা স্পষ্ট।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.253.0',
     date: '2026-12-29',
     text: {

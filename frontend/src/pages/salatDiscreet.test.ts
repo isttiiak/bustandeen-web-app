@@ -42,7 +42,7 @@ vi.mock('react-i18next', async (original) => ({
   useTranslation: () => ({ t: (key: string) => key, i18n: { language: 'en' } }),
 }));
 vi.mock('../components/SalatSettings.js', () => ({ default: () => null }));
-vi.mock('../components/salat/MusafirStartSheet.js', () => ({ default: () => null }));
+vi.mock('../components/salat/MusafirStart.js', () => ({ default: () => null }));
 vi.mock('../components/SignInSheet.js', () => ({ default: () => null }));
 vi.mock('../components/ChartInfoModal.js', () => ({
   default: () => null,

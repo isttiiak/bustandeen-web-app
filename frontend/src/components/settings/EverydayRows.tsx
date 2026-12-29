@@ -38,7 +38,7 @@ export function LanguageRow() {
   );
 }
 
-/** Opens the Musafir page. A journey is started on the prayer tracker and ended on that page:
+/** Opens the Musafir page. A journey is started and ended there:
  * both need a prayer named, which a switch here could not ask. */
 export function MusafirRow() {
   const { t } = useTranslation();
