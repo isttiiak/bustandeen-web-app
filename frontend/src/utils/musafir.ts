@@ -87,6 +87,7 @@ export interface PastJourney {
 
 export const MUSAFIR_KEY = 'bustandeen_musafir';
 export const MUSAFIR_HISTORY_KEY = 'bustandeen_musafir_history';
+const MUSAFIR_SCHOOL_KEY = 'bustandeen_musafir_school';
 const DUAS_SAID_KEY = 'bustandeen_musafir_duas_said';
 const CHANGE_EVENT = 'bustandeen-musafir-change';
 const HISTORY_LIMIT = 60;
@@ -95,9 +96,24 @@ const HISTORY_LIMIT = 60;
 const HISTORY_MAX_CHARS = 3600;
 const STAYS_LIMIT = 8;
 
-/** Ḥanafī users already chose ʿAṣr = Ḥanafī in Salat settings — start them there. */
+/** The view chosen in Musafir settings. Until one is: Ḥanafī users already chose ʿAṣr = Ḥanafī
+ * in Salat settings, so they start there. */
 export function defaultSchool(): MusafirSchool {
+  const chosen = readKey(MUSAFIR_SCHOOL_KEY);
+  if (chosen === 'hanafi' || chosen === 'majority') return chosen;
   return getAsrMadhab() === 'hanafi' ? 'hanafi' : 'majority';
+}
+
+/** Chooses the view for every journey from now on, the one going on included. Journeys already
+ * in the history keep theirs, and no prayer log is touched. */
+export function setMusafirSchool(school: MusafirSchool): void {
+  try {
+    localStorage.setItem(MUSAFIR_SCHOOL_KEY, school);
+  } catch {
+    /* private mode */
+  }
+  if (getMusafir()) updateMusafir({ school });
+  else window.dispatchEvent(new Event(CHANGE_EVENT));
 }
 
 function isDate(v: unknown): v is string {
@@ -561,17 +577,14 @@ export function musafirAppliesOn(state: MusafirState | null, date: string): bool
 }
 
 /**
- * Best guess for a turning point that is happening right now (setting out, arriving, coming
- * home): the prayer whose time is running is still to be prayed, so the last one before it is
- * the one that came earlier, unless `done` says the running one is prayed already. Null when
- * it cannot be known: no saved place, or a sun that does not set. The person can always
- * correct it on /musafir.
+ * Where the day stands: how many of the five prayers are over (`over`), and the one whose time
+ * is running, if any (between sunrise and Ẓuhr there is none). Null when it cannot be known:
+ * no saved place, or a sun that does not set.
  */
-export function suggestMoment(
+export function prayersNow(
   date: string,
-  now: Date = new Date(),
-  done: (p: PrayerId) => boolean = () => false
-): PrayerMoment | null {
+  now: Date = new Date()
+): { over: number; running: PrayerId | null } | null {
   try {
     const raw = localStorage.getItem('bustandeen_location');
     if (!raw) return null;
@@ -580,14 +593,30 @@ export function suggestMoment(
     if ([...PRAYER_ORDER, 'sunrise' as const].some((p) => Number.isNaN(times[p].getTime())))
       return null;
     const begun = PRAYER_ORDER.filter((p) => times[p] <= now).length;
-    // Between sunrise and Ẓuhr no prayer is running: Fajr is behind.
-    let idx = begun === 1 && now >= times.sunrise ? 0 : begun - 2;
-    for (let next = PRAYER_ORDER[idx + 1]; next && done(next); next = PRAYER_ORDER[idx + 1]) idx++;
-    const last = PRAYER_ORDER[idx];
-    return last ? { date, last } : { date };
+    if (begun === 1 && now >= times.sunrise) return { over: 1, running: null };
+    return { over: Math.max(0, begun - 1), running: PRAYER_ORDER[begun - 1] ?? null };
   } catch {
     return null;
   }
+}
+
+/**
+ * Best guess for a turning point that is happening right now (setting out, arriving, coming
+ * home): the prayer whose time is running is still to be prayed, so the last one before it is
+ * the one that came earlier, unless `done` says the running one is prayed already. Null when
+ * it cannot be known (see `prayersNow`). The person can always correct it.
+ */
+export function suggestMoment(
+  date: string,
+  now: Date = new Date(),
+  done: (p: PrayerId) => boolean = () => false
+): PrayerMoment | null {
+  const day = prayersNow(date, now);
+  if (!day) return null;
+  let count = day.over;
+  for (let next = PRAYER_ORDER[count]; next && done(next); next = PRAYER_ORDER[count]) count++;
+  const last = PRAYER_ORDER[count - 1];
+  return last ? { date, last } : { date };
 }
 
 /** The last prayer prayed at home when setting out right now; undefined = before Fajr, or not

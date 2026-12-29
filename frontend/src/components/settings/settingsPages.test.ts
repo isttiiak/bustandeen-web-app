@@ -17,7 +17,7 @@ describe('the small pages of Settings', () => {
 
   it('a guest gets only what is kept on the device', () => {
     const open = Object.entries(SETTINGS_PAGES).flatMap(([id, p]) => (p.guest ? [id] : []));
-    expect(open.sort()).toEqual(['dates', 'home', 'location', 'look', 'privacy']);
+    expect(open.sort()).toEqual(['dates', 'home', 'location', 'look', 'musafir', 'privacy']);
     expect(routes).toMatch(/<Protected guest={<Settings \/>}>\s*<Settings \/>/);
     expect(routes).toMatch(/<Protected guest={<SettingsPage \/>}>\s*<SettingsPage \/>/);
   });

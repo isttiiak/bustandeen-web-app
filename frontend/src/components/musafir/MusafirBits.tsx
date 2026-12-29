@@ -1,10 +1,4 @@
-import {
-  ArrowTopRightOnSquareIcon,
-  BookOpenIcon,
-  BriefcaseIcon,
-  HomeIcon,
-  MapPinIcon,
-} from '@heroicons/react/24/outline';
+import { ArrowTopRightOnSquareIcon, BookOpenIcon } from '@heroicons/react/24/outline';
 import { translateReference } from '../../utils/localeReference.js';
 import { type MusafirRef } from '../../utils/musafir.js';
 import HadeethEncLink from '../HadeethEncLink.js';
@@ -31,19 +25,6 @@ export function RefQuote({ r, lang }: { r: MusafirRef; lang: string }) {
         <ArrowTopRightOnSquareIcon className="w-3 h-3 shrink-0" aria-hidden />
       </a>
       <HadeethEncLink url={r.url} lang={lang} />
-    </div>
-  );
-}
-
-/** Home to destination as a dashed road. Purely decorative, and still. */
-export function JourneyRoad() {
-  return (
-    <div className="flex items-center gap-2 mt-4 max-w-xs mx-auto" aria-hidden>
-      <HomeIcon className="w-5 h-5 text-white/70 shrink-0" />
-      <span className="flex-1 border-t-2 border-dashed border-brand-border" />
-      <BriefcaseIcon className="w-5 h-5 text-brand-gold shrink-0" />
-      <span className="flex-1 border-t-2 border-dashed border-brand-border" />
-      <MapPinIcon className="w-5 h-5 text-white/70 shrink-0" />
     </div>
   );
 }

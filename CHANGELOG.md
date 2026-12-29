@@ -2,6 +2,31 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.253.0 - Musafir starts from the prayer tracker - 2026-12-29
+
+Owner's request: Musafir could be switched on in Settings without saying with which prayer the journey began, du'as could be ticked with it off, and the page mixed everything.
+
+### Added
+
+- **A start sheet on the prayer tracker** (`MusafirStartSheet.tsx`, `planStart` in `utils/musafirStart.ts`). It reads today's marks. A running prayer that nobody marked is asked about: prayed at home (marked Done when the journey starts), or on the road, suggested as 2 rak'ahs with 4 as a choice. The day, last prayer, destination, stay and school can all be set by hand.
+- **Musafir settings** (`/settings/musafir`): the school, how missed travel prayers are made up, the place for prayer times, past journeys.
+
+### Changed
+
+- **Musafir is turned on only from the prayer tracker.** Settings and Home open things and switch nothing.
+- **The Musafir page** shows today's five prayers and what can be done now, then Journey, Du'as and Guide as parts.
+- **"Staying a while"** asks for how many days. Fewer than the school's limit only saves the days.
+- Selected choices use the shared option style, in the colours of v5.252.0.
+
+### Fixed
+
+- Du'as can no longer be ticked without a journey; they can still be read.
+- The chosen "2 or 4 rak'ahs" option for travel kaza had too little contrast in the dark theme.
+
+### Data
+
+- New synced setting `bustandeen_musafir_school`. Saved journeys, past journeys and marked prayers are unchanged.
+
 ## v5.252.0 - A warmer, richer dark theme - 2026-12-29
 
 The dark theme looked faded. Owner's choice after three demos: bronze arch, forest green buttons, calm and natural colours.
