@@ -184,18 +184,16 @@
                "Dhaka"
              <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/60" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="<25:4a69be8b>" stroke-linecap="round" stroke-linejoin="round">
-            <label class="flex w-full items-center gap-3 min-h-[60px] px-4 py-2.5 lg:gap-4 lg:min-h-[72px] lg:px-6 text-left transition-colors hover:bg-brand-surface/70 cursor-pointer">
+            <a class="flex w-full items-center gap-3 min-h-[60px] px-4 py-2.5 lg:gap-4 lg:min-h-[72px] lg:px-6 text-left transition-colors hover:bg-brand-surface/70" data-discover="true" href="/musafir">
              <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-info" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="<587:fc8297e1>" stroke-linecap="round" stroke-linejoin="round">
              <span class="flex-1 min-w-0">
               <span class="block text-white font-bold text-sm lg:text-base">
-               "আমি সফরে আছি"
+               "মুসাফির (সফর)"
               <span class="block text-white/75 text-xs lg:text-[13px] mt-0.5 leading-snug">
-               "সফরের জন্য: যুহর, আসর ও এশা দুই রাকাত, নামায জমা এবং সফরের দোয়া।"
-             <span class="relative inline-flex shrink-0 items-center w-11 h-6 ">
-              <input class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=false>
-              <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-info peer-checked:border-brand-info">
-              <span aria-hidden="true" class="absolute left-[3px] top-1/2 -translate-y-1/2 rounded-full bg-white/60 shadow-elev-1 transition-transform motion-reduce:transition-none peer-checked:bg-on-color peer-disabled:opacity-50 w-[18px] h-[18px] peer-checked:translate-x-5">
+               "আপনার সফর, নির্দেশিকা ও দোয়া। সফর শুরু করবেন সালাত ট্র্যাকার থেকে।"
+             <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/60" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="<25:4a69be8b>" stroke-linecap="round" stroke-linejoin="round">
             <div class="hidden lg:block">
              <a class="flex w-full items-center gap-3 min-h-[60px] px-4 py-2.5 lg:gap-4 lg:min-h-[72px] lg:px-6 text-left transition-colors hover:bg-brand-surface/70" data-discover="true" href="/welcome">
               <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">

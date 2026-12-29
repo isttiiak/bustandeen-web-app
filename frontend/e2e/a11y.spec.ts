@@ -20,6 +20,7 @@ const ROUTES = [
   '/settings',
   '/settings/location',
   '/settings/look',
+  '/settings/musafir',
   '/settings/home',
   '/settings/dates',
   '/settings/zikr-library',

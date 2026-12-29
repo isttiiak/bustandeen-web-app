@@ -1,22 +1,9 @@
-import toast from 'react-hot-toast';
-import { usePrayedCheck } from '../../hooks/usePrayedCheck.js';
 import { useTranslation } from 'react-i18next';
-import { BriefcaseIcon, ChevronDoubleRightIcon, LanguageIcon } from '@heroicons/react/24/outline';
+import { BriefcaseIcon, LanguageIcon } from '@heroicons/react/24/outline';
 import i18n, { LANGUAGES } from '../../i18n.js';
-import {
-  defaultSchool,
-  endMusafir,
-  journeyDay,
-  schoolMeta,
-  startMusafir,
-  suggestMoment,
-  suggestStartAfter,
-  useMusafir,
-} from '../../utils/musafir.js';
-import { formatLocaleDate } from '../../utils/localeDate.js';
-import { translateSalatName } from '@bustandeen/core';
+import { journeyDay, schoolMeta, useMusafir } from '../../utils/musafir.js';
 import { salatToday } from '../../utils/salatDay.js';
-import { LinkRow, OPTION_OFF, OPTION_ON, SwitchRow } from './settingsParts.js';
+import { LinkRow, OPTION_OFF, OPTION_ON } from './settingsParts.js';
 
 /** English or Bangla, changed in place. */
 export function LanguageRow() {
@@ -51,68 +38,26 @@ export function LanguageRow() {
   );
 }
 
-/** Musafir mode on or off; while it is on, a row to the journey itself. */
-export function MusafirRows() {
+/** Opens the Musafir page. A journey is started on the prayer tracker and ended on that page:
+ * both need a prayer named, which a switch here could not ask. */
+export function MusafirRow() {
   const { t } = useTranslation();
   const musafir = useMusafir();
-  const prayedOn = usePrayedCheck();
-  const toggle = (on: boolean) => {
-    const now = new Date();
-    const today = salatToday(now);
-    if (on) {
-      startMusafir({
-        today,
-        startAfter: suggestStartAfter(today, now, prayedOn(today)),
-        school: defaultSchool(),
-      });
-      toast.success(t('settings.musafirStarted'));
-    } else {
-      endMusafir(today, suggestMoment(today, now, prayedOn(today)));
-      toast.success(t('settings.musafirEnded'));
-    }
-  };
-  const startedOn = () => {
-    const date = formatLocaleDate(new Date(`${musafir!.startedAt}T12:00:00`), {
-      day: 'numeric',
-      month: 'short',
-    });
-    return musafir!.startAfter
-      ? t('settings.musafirStartedAfter', {
-          date,
-          prayer: translateSalatName(musafir!.startAfter, musafir!.startAfter, t),
-        })
-      : t('settings.musafirStartedOn', { date });
-  };
+  const meta = musafir && schoolMeta(musafir.school);
   return (
-    <>
-      <SwitchRow
-        checked={!!musafir}
-        onChange={toggle}
-        tone="info"
-        Icon={BriefcaseIcon}
-        iconTone="text-brand-info"
-        title={musafir ? t('settings.musafirOnTitle') : t('settings.musafirOffTitle')}
-        detail={
-          musafir
-            ? t('settings.musafirOnDetail', {
-                day: journeyDay(musafir, salatToday()),
-                school:
-                  i18n.resolvedLanguage === 'bn'
-                    ? schoolMeta(musafir.school).labelBn
-                    : schoolMeta(musafir.school).label,
-              })
-            : t('settings.musafirSubtitle')
-        }
-      />
-      {musafir && (
-        <LinkRow
-          to="/musafir"
-          Icon={ChevronDoubleRightIcon}
-          tone="text-brand-info"
-          title={t('settings.musafirOpen')}
-          detail={`${startedOn()} ${t('settings.musafirChangeStart')}`}
-        />
-      )}
-    </>
+    <LinkRow
+      to="/musafir"
+      Icon={BriefcaseIcon}
+      tone="text-brand-info"
+      title={t('settings.musafirTitle')}
+      {...(musafir &&
+        meta && {
+          value: t('settings.musafirOnDetail', {
+            day: journeyDay(musafir, salatToday()),
+            school: i18n.resolvedLanguage === 'bn' ? meta.labelBn : meta.label,
+          }),
+        })}
+      detail={musafir ? undefined : t('settings.musafirSubtitle')}
+    />
   );
 }

@@ -5,6 +5,7 @@ export const SETTINGS_PAGES = {
   location: { titleKey: 'settings.prayerLocation', guest: true },
   look: { titleKey: 'settings.main.look', guest: true },
   home: { titleKey: 'settings.homeSection', guest: true },
+  musafir: { titleKey: 'musafir.settingsTitle', guest: true },
   dates: { titleKey: 'settings.main.dates', guest: true },
   'zikr-library': { titleKey: 'settings.zikrLibrary', guest: false },
   backup: { titleKey: 'settings.main.backup', guest: false },

@@ -7,7 +7,7 @@ import { translateSalatName } from '@bustandeen/core';
 import { translateReference } from '../../utils/localeReference.js';
 import {
   useMusafir,
-  updateMusafir,
+  setMusafirSchool,
   jamPartner,
   getMusafir,
   openStay,
@@ -161,7 +161,7 @@ export default function SalatCardJoining({
             </div>
             <button
               onClick={() => {
-                updateMusafir({ school: 'majority' });
+                setMusafirSchool('majority');
                 toast.success(
                   // Settled already, and long enough for this view: no longer a traveller.
                   openStay(getMusafir())

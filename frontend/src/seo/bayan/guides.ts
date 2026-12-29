@@ -432,7 +432,8 @@ const MAIN_GUIDES: Guide[] = [
           {
             heading: 'Turn it on when you set out',
             paragraphs: [
-              'Open Musafir, choose your madhab and start the journey. The page shows the distance and length of stay that make someone a traveller in that school, each with its source.',
+              'Open the Salat page and tap the travel icon at the top. The app looks at what you have marked today and asks only about the rest: if ʿAṣr is running and not marked, it asks whether you prayed it at home. Then it tells you with which prayer travel starts.',
+              'You can change every answer, choose an earlier day, or add your destination and length of stay later. Which madhab you follow is chosen once, in Musafir settings.',
               'If you are far from your saved home and Musafir is off, the app may ask whether you are travelling. The distance is worked out on your phone.',
             ],
           },
@@ -440,7 +441,7 @@ const MAIN_GUIDES: Guide[] = [
             heading: 'While travelling',
             paragraphs: [
               'Four-rakʿah prayers are shown shortened on the Salat page. On the move, the app offers to pray two prayers together, in the time of the first or of the second.',
-              'If you plan to stay long enough to be a resident in your madhab, tap “I’ve arrived” when you get there. The app shows full prayers until you tap “Setting out again”.',
+              'If you stay in one place, tap “Staying a while” and say for how many days. Long enough to be a resident in your madhab? Then tap “I’ve arrived” when you are there. The app shows full prayers until you tap “Setting out again”.',
             ],
           },
           {
@@ -448,7 +449,7 @@ const MAIN_GUIDES: Guide[] = [
             paragraphs: [
               'Tap “I’m home” and say which prayer was the last on the road. Forgot to? Choose the day you came back. If your prayer times still follow the place you visited, one tap sets them back.',
               'Prayers missed on the journey are kept apart as travel kaza, and past journeys stay in your history. Remove a journey and its days stop counting as travel days.',
-              'Forgot to turn it on? Under “Travel history” you can add a past journey or change one. Prayers you already marked stay as they are; missed or unmarked ones count as travel prayers.',
+              'Forgot to turn it on? On the Musafir page, under “Past journeys”, you can add a past journey or change one. Prayers you already marked stay as they are; missed or unmarked ones count as travel prayers.',
             ],
           },
         ],
@@ -461,7 +462,8 @@ const MAIN_GUIDES: Guide[] = [
           {
             heading: 'রওনা দেওয়ার সময় চালু করুন',
             paragraphs: [
-              'মুসাফির খুলুন, আপনার মাযহাব বেছে নিন আর সফর শুরু করুন। পাতাটি দেখায় সেই মাযহাবে কতটা দূরত্ব ও কত দিন থাকার নিয়তে একজন মুসাফির হন, প্রতিটির সূত্রসহ।',
+              'নামায পাতা খুলে উপরের সফরের আইকনে চাপুন। আজ যা চিহ্ন দিয়েছেন তা দেখে অ্যাপ শুধু বাকিটুকু জিজ্ঞেস করে: আসরের ওয়াক্ত চলছে কিন্তু চিহ্ন নেই, তাহলে জানতে চায় বাড়িতে পড়েছেন কি না। তারপর জানায় কোন নামায থেকে সফর শুরু।',
+              'প্রতিটি উত্তর বদলানো যায়, আগের কোনো দিনও বাছা যায়, আর গন্তব্য ও থাকার সময় পরে যোগ করা যায়। কোন মাযহাব অনুসরণ করেন তা একবারই ঠিক করবেন, মুসাফির সেটিংসে।',
               'সংরক্ষিত বাসা থেকে অনেক দূরে থাকলে আর মুসাফির বন্ধ থাকলে অ্যাপ জিজ্ঞেস করতে পারে আপনি সফরে আছেন কি না। দূরত্ব আপনার ফোনেই হিসাব হয়।',
             ],
           },
@@ -469,7 +471,7 @@ const MAIN_GUIDES: Guide[] = [
             heading: 'সফরের সময়',
             paragraphs: [
               'নামায পাতায় চার রাকাতের নামায সংক্ষেপে দেখানো হয়। চলার পথে অ্যাপ দুই নামায একসাথে পড়ার সুযোগ দেখায়, প্রথমটির বা দ্বিতীয়টির সময়ে।',
-              'আপনার মাযহাবে মুকীম হওয়ার মতো সময় থাকলে পৌঁছে “পৌঁছে গেছি” চাপুন। “আবার রওনা হচ্ছি” চাপা পর্যন্ত অ্যাপ পূর্ণ নামায দেখাবে।',
+              'এক জায়গায় থাকলে “কিছুদিন থাকব” চেপে কত দিন তা জানান। আপনার মাযহাবে মুকীম হওয়ার মতো সময় হলে পৌঁছে “পৌঁছে গেছি” চাপুন। “আবার রওনা হচ্ছি” চাপা পর্যন্ত অ্যাপ পূর্ণ নামায দেখাবে।',
             ],
           },
           {
@@ -477,7 +479,7 @@ const MAIN_GUIDES: Guide[] = [
             paragraphs: [
               '“বাড়ি ফিরেছি” চেপে বলুন পথে শেষ কোন নামায পড়েছেন। চাপতে ভুলে গেলে যেদিন ফিরেছেন সেই দিনটি বেছে নিন। নামাযের সময় তখনও সফরের জায়গা অনুযায়ী থাকলে এক চাপেই আগের জায়গায় ফেরানো যায়।',
               'সফরে ছুটে যাওয়া নামায আলাদাভাবে সফরের কাযা হিসেবে রাখা হয়, আর আগের সফরগুলো ইতিহাসে থাকে। কোনো সফর মুছে দিলে তার দিনগুলো আর সফরের দিন হিসেবে গোনা হয় না।',
-              'চালু করতে ভুলে গেছেন? “সফরের ইতিহাস” অংশে আগের সফর যোগ করতে বা বদলাতে পারবেন। চিহ্নিত করা নামায যেমন আছে তেমনই থাকবে; ছুটে যাওয়া বা চিহ্নিত না করা নামায সফরের নামায ধরা হবে।',
+              'চালু করতে ভুলে গেছেন? মুসাফির পাতার “আগের সফর” অংশে আগের সফর যোগ করতে বা বদলাতে পারবেন। চিহ্নিত করা নামায যেমন আছে তেমনই থাকবে; ছুটে যাওয়া বা চিহ্নিত না করা নামায সফরের নামায ধরা হবে।',
             ],
           },
         ],
