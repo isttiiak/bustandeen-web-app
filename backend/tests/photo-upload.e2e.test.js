@@ -144,6 +144,13 @@ describe('PATCH /api/user/me: preset avatars (no Firebase Storage)', () => {
     expect(res.body.user.avatarId).toBeUndefined();
   });
 
+  test('an avatar of the larger set (v5.251.0) is saved too', async () => {
+    const res = await patch({ avatarId: 'compass' });
+    expect(res.status).toBe(200);
+    expect(res.body.user.avatarId).toBe('compass');
+    await patch({ avatarId: null });
+  });
+
   test('an unknown avatar id is rejected', async () => {
     const res = await patch({ avatarId: 'unicorn' });
     expect(res.status).toBe(400);

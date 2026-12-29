@@ -17,6 +17,24 @@ The dark theme looked faded. Owner's choice after three demos: bronze arch, fore
 - Some chosen tabs (Quran and Salat analytics) filled with the pale green instead of the button green.
 - A chosen odd night in Ramadan and the ovulation day in the cycle calendar had text too close to its background.
 
+## v5.251.0 - A new Profile page and more avatars - 2026-12-29
+
+### Added
+
+- **23 new avatars, 35 in all** (`avatarArt.tsx`): sky, masjid, land and water, things, patterns and garden. Objects and places only: no person and no animal. The first twelve keep their ids and are redrawn in the same style, on solid theme colours.
+- Guide "Your profile and picture" on Bayan, in English and Bangla.
+
+### Changed
+
+- **Profile.** On a wide screen the arch stands beside the fields. The fields are in three cards (your name, about you, where you live), sign-in and email come last, and the page says what friends see.
+- **One picker for the picture** instead of two dialogs (`ProfilePicturePicker.tsx`): the Google photo first, then the avatars by group.
+- **A save bar** follows the screen only while something is not saved, with Undo. It works in demo mode too.
+- The age tile is gone; the age stays under the birth date. Without a picture the page shows the first letter of the name, like the rest of the app.
+
+### Data
+
+- `AVATAR_IDS` has 23 new values. Saved pictures are unaffected.
+
 ## v5.250.1 - Settings: edit personal details - 2026-12-29
 
 ### Changed
