@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.253.4',
+    date: '2026-12-30',
+    text: {
+      en: {
+        title: 'A clearer line in Bangla',
+        fixed: [
+          'In Bangla, one of the encouraging lines shown on Rayhanah rest days now reads more naturally.',
+        ],
+      },
+      bn: {
+        title: 'বাংলায় আরও স্পষ্ট একটি লাইন',
+        fixed: [
+          'রায়হানাহর বিশ্রামের দিনগুলোতে দেখানো উৎসাহের একটি লাইন এখন আরও স্বাভাবিক বাংলায় লেখা।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.253.3',
     date: '2026-12-30',
     text: {

@@ -2,6 +2,12 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.253.4 - Clearer Bangla on the rest-day card - 2026-12-30
+
+### Changed
+
+- The Bangla encouragement line on the excused-day card reads এই দিনগুলোতেও আপনার নূর জ্বলে থাকে, the owner's wording. It uses the same word, নূর, as the text below it. The English line is unchanged.
+
 ## v5.253.3 - The same words as the phone app - 2026-12-30
 
 ### Fixed
