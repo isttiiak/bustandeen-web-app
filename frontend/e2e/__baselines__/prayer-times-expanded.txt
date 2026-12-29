@@ -193,7 +193,7 @@
             <p class="font-bold text-sm text-red-400">
              "Forbidden: Around Sunrise"
             <p class="text-white/65 text-xs truncate">
-             "Prayer is not allowed from sunrise until ~20 min after the sun has fully cleared the horizon."
+             "Salat is not allowed from sunrise until ~20 min after the sun has fully cleared the horizon."
           <div class="text-right shrink-0 flex items-center gap-2">
            <div>
             <p class="text-white/80 text-xs tabular-nums">
@@ -231,7 +231,7 @@
             <p class="font-bold text-sm text-red-400">
              "Forbidden: Istiwa' (Solar Zenith)"
             <p class="text-white/65 text-xs truncate">
-             "The sun is directly overhead (~10 min before Dhuhr). Prayer is forbidden until Dhuhr time begins."
+             "The sun is directly overhead (~10 min before Dhuhr). Salat is forbidden until Dhuhr time begins."
           <div class="text-right shrink-0 flex items-center gap-2">
            <div>
             <p class="text-white/80 text-xs tabular-nums">
@@ -291,7 +291,7 @@
             <p class="font-bold text-sm text-red-400">
              "Forbidden: At Sunset"
             <p class="text-white/65 text-xs truncate">
-             "Prayer is forbidden during the ~17 minutes the sun visibly sets (turns yellow and descends to the horizon). This is the "time of sunset" mentioned in the hadith. Nafl is allowed between Asr and this window (Abū Dāwūd 1274). Obligatory (qada) make-up prayers are permitted. Maghrib begins shortly after sunset."
+             "Salat is forbidden during the ~17 minutes the sun visibly sets (turns yellow and descends to the horizon). This is the "time of sunset" mentioned in the hadith. Nafl is allowed between Asr and this window (Abū Dāwūd 1274). Obligatory (qada) make-up salat are permitted. Maghrib begins shortly after sunset."
           <div class="text-right shrink-0 flex items-center gap-2">
            <div>
             <p class="text-white/80 text-xs tabular-nums">
@@ -388,7 +388,7 @@
             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
          <div class="border-t border-brand-border px-4 py-3 space-y-2" style="height: auto; opacity: 1">
           <p class="text-white/85 text-sm leading-relaxed">
-           "Night prayer in the last third of the night. The most virtuous voluntary prayer after the obligatory ones. 2–12 rak'ahs; finish with Witr."
+           "Night salat in the last third of the night. The most virtuous voluntary salat after the obligatory ones. 2–12 rak'ahs; finish with Witr."
           <p class="text-white/70 text-xs italic leading-relaxed">
            ""Our Lord, Blessed and Exalted, descends to the lowest heaven every night in the last third of it, saying: Who is calling upon Me so that I may answer him?" · Sahih al-Bukhari 1145, Sahih Muslim 758. "The best prayer after the obligatory prayers is the night prayer (Tahajjud)." · Sahih Muslim 1163"
           <a class="inline-flex items-center gap-1 text-xs text-brand-gold underline underline-offset-2" href="https://sunnah.com/bukhari:1145" rel="noopener noreferrer" target="_blank">

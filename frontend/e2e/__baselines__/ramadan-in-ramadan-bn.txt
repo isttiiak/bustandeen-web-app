@@ -68,7 +68,7 @@
       <div class="absolute inset-0 opacity-[0.015]" style="background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px); background-size: 50px 50px">
      <div class="relative z-10">
       <h1 class="sr-only">
-       "রমযান"
+       "রমজান"
       <div class="max-w-2xl mx-auto px-4 pt-3">
        <div class="flex gap-1 rounded-control p-1 border border-brand-border bg-shade/10 max-w-xs">
         <span aria-current="page" class="flex-1 inline-flex items-center justify-center text-center text-xs min-h-[44px] sm:min-h-[36px] whitespace-nowrap px-3 rounded-lg bg-brand-emerald-dim text-on-color font-bold shadow-elev-1">
@@ -79,7 +79,7 @@
        <section class="rounded-arch border border-brand-border bg-gradient-to-b from-hero to-brand-deep shadow-hero px-5 pt-10 pb-5 sm:px-6 text-center space-y-4" style="opacity: 1; transform: none">
         <div>
          <p class="text-brand-gold text-xs font-bold uppercase tracking-widest">
-          "রমযান ১৪৪৮"
+          "রমজান ১৪৪৮"
           "হিজরি"
          <h2 class="font-display text-4xl font-bold text-white mt-1">
           "দিন ১৩"
@@ -144,7 +144,7 @@
            <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
             <path d="<105:cc4257f9>">
            <span class="truncate">
-            "ফরয সালাত"
+            "ফরয নামাজ"
           <p class="font-bold text-2xl leading-tight mt-1 tabular-nums text-brand-emerald">
            "3"
            <span class="text-white/60 text-sm font-bold">
@@ -209,7 +209,7 @@
            <svg aria-hidden="true" class="w-3 h-3 ml-auto shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<25:4a69be8b>" stroke-linecap="round" stroke-linejoin="round">
         <p class="text-white/65 text-[11px] mt-3 leading-relaxed">
-         "রমযানে নফল ফরযের সওয়াব বহন করে, আর ফরয সত্তর গুণ সওয়াব বহন করে ("
+         "রমজানে নফল ফরযের সওয়াব বহন করে, আর ফরয সত্তর গুণ সওয়াব বহন করে ("
          <a class="underline text-brand-gold" href="https://islamqa.info/en/answers/21364" rel="noopener noreferrer" target="_blank">
           "ইবনে খুযাইমাহ ১৮৮৭"
          ", যঈফ সনদ, ব্যাপকভাবে উদ্ধৃত; মাসের সাধারণ ফযীলত"
@@ -225,7 +225,7 @@
          <h2 class="font-display text-white font-bold text-base flex items-center gap-2">
           <svg aria-hidden="true" class="w-5 h-5 text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
            <path d="<105:cc4257f9>">
-          "আজকের সালাত"
+          "আজকের নামাজ"
          <span class="text-white/80 text-sm font-bold tabular-nums">
           "3"
           "/5"
@@ -334,7 +334,7 @@
          <span class="flex-1 min-w-0 text-sm font-bold text-white/90">
           "তারাবি"
           <span class="block text-[11px] font-semibold text-white/65">
-           "রমযানের ১৩ নম্বর রাত"
+           "রমজানের ১৩ নম্বর রাত"
          <span class="inline-flex items-center gap-1 px-2 py-1 rounded-control text-[11px] font-bold border transition-colors bg-brand-deep border-brand-border text-white/75 hover:text-white">
           "সম্পন্ন করুন"
         <div class="mt-2.5 rounded-control border p-2.5 border-brand-info/50 bg-brand-info/10">
@@ -386,70 +386,70 @@
           <span class="text-[9px] uppercase tracking-wide text-brand-gold border border-brand-gold/40 rounded px-1 py-px" title="রহমত, মাগফিরাত ও নাজাত, এই তিন ভাগের কথা এসেছে ইবনে খুযাইমাহ (১৮৮৭)-এর একটি বর্ণনায়, যার সনদ দুর্বল। মাসটিকে ভাগ করে দেখতে নামগুলো বহুল প্রচলিত; তাই এগুলোকে শুধু ভাগ হিসেবেই নিন, প্রমাণিত প্রতিশ্রুতি হিসেবে নয়। শেষ দশকের ফযীলত আলাদাভাবে সহীহ হাদীসে আছে (বুখারী ২০১৭)।">
            "যঈফ"
          <div class="grid grid-cols-5 gap-2">
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-shade/20 border-brand-border text-white/55 " title="রমযান ১, সোমবার, ৮ ফেব্রুয়ারি, ২০২৭">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-shade/20 border-brand-border text-white/55 " title="রমজান ১, সোমবার, ৮ ফেব্রুয়ারি, ২০২৭">
            <span class="text-base sm:text-lg font-bold leading-none tabular-nums">
             "১"
            <span class="text-[9px] leading-none opacity-90 font-semibold">
             "সোম"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "৮ ফেব"
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-shade/20 border-brand-border text-white/55 " title="রমযান ২, মঙ্গলবার, ৯ ফেব্রুয়ারি, ২০২৭">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-shade/20 border-brand-border text-white/55 " title="রমজান ২, মঙ্গলবার, ৯ ফেব্রুয়ারি, ২০২৭">
            <span class="text-base sm:text-lg font-bold leading-none tabular-nums">
             "২"
            <span class="text-[9px] leading-none opacity-90 font-semibold">
             "মঙ্গল"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "৯ ফেব"
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-shade/20 border-brand-border text-white/55 " title="রমযান ৩, বুধবার, ১০ ফেব্রুয়ারি, ২০২৭">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-shade/20 border-brand-border text-white/55 " title="রমজান ৩, বুধবার, ১০ ফেব্রুয়ারি, ২০২৭">
            <span class="text-base sm:text-lg font-bold leading-none tabular-nums">
             "৩"
            <span class="text-[9px] leading-none opacity-90 font-semibold">
             "বুধ"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "১০ ফেব"
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-shade/20 border-brand-border text-white/55 " title="রমযান ৪, বৃহস্পতিবার, ১১ ফেব্রুয়ারি, ২০২৭">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-shade/20 border-brand-border text-white/55 " title="রমজান ৪, বৃহস্পতিবার, ১১ ফেব্রুয়ারি, ২০২৭">
            <span class="text-base sm:text-lg font-bold leading-none tabular-nums">
             "৪"
            <span class="text-[9px] leading-none opacity-90 font-semibold">
             "বৃহস্পতি"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "১১ ফেব"
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-shade/20 border-brand-border text-white/55 " title="রমযান ৫, শুক্রবার, ১২ ফেব্রুয়ারি, ২০২৭">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-shade/20 border-brand-border text-white/55 " title="রমজান ৫, শুক্রবার, ১২ ফেব্রুয়ারি, ২০২৭">
            <span class="text-base sm:text-lg font-bold leading-none tabular-nums">
             "৫"
            <span class="text-[9px] leading-none opacity-90 font-semibold">
             "শুক্র"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "১২ ফেব"
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-shade/20 border-brand-border text-white/55 " title="রমযান ৬, শনিবার, ১৩ ফেব্রুয়ারি, ২০২৭">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-shade/20 border-brand-border text-white/55 " title="রমজান ৬, শনিবার, ১৩ ফেব্রুয়ারি, ২০২৭">
            <span class="text-base sm:text-lg font-bold leading-none tabular-nums">
             "৬"
            <span class="text-[9px] leading-none opacity-90 font-semibold">
             "শনি"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "১৩ ফেব"
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-shade/20 border-brand-border text-white/55 " title="রমযান ৭, রবিবার, ১৪ ফেব্রুয়ারি, ২০২৭">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-shade/20 border-brand-border text-white/55 " title="রমজান ৭, রবিবার, ১৪ ফেব্রুয়ারি, ২০২৭">
            <span class="text-base sm:text-lg font-bold leading-none tabular-nums">
             "৭"
            <span class="text-[9px] leading-none opacity-90 font-semibold">
             "রবি"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "১৪ ফেব"
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-shade/20 border-brand-border text-white/55 " title="রমযান ৮, সোমবার, ১৫ ফেব্রুয়ারি, ২০২৭">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-shade/20 border-brand-border text-white/55 " title="রমজান ৮, সোমবার, ১৫ ফেব্রুয়ারি, ২০২৭">
            <span class="text-base sm:text-lg font-bold leading-none tabular-nums">
             "৮"
            <span class="text-[9px] leading-none opacity-90 font-semibold">
             "সোম"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "১৫ ফেব"
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-shade/20 border-brand-border text-white/55 " title="রমযান ৯, মঙ্গলবার, ১৬ ফেব্রুয়ারি, ২০২৭">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-shade/20 border-brand-border text-white/55 " title="রমজান ৯, মঙ্গলবার, ১৬ ফেব্রুয়ারি, ২০২৭">
            <span class="text-base sm:text-lg font-bold leading-none tabular-nums">
             "৯"
            <span class="text-[9px] leading-none opacity-90 font-semibold">
             "মঙ্গল"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "১৬ ফেব"
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-shade/20 border-brand-border text-white/55 " title="রমযান ১০, বুধবার, ১৭ ফেব্রুয়ারি, ২০২৭">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-shade/20 border-brand-border text-white/55 " title="রমজান ১০, বুধবার, ১৭ ফেব্রুয়ারি, ২০২৭">
            <span class="text-base sm:text-lg font-bold leading-none tabular-nums">
             "১০"
            <span class="text-[9px] leading-none opacity-90 font-semibold">
@@ -468,70 +468,70 @@
           <span class="text-[9px] uppercase tracking-wide text-brand-gold border border-brand-gold/40 rounded px-1 py-px" title="রহমত, মাগফিরাত ও নাজাত, এই তিন ভাগের কথা এসেছে ইবনে খুযাইমাহ (১৮৮৭)-এর একটি বর্ণনায়, যার সনদ দুর্বল। মাসটিকে ভাগ করে দেখতে নামগুলো বহুল প্রচলিত; তাই এগুলোকে শুধু ভাগ হিসেবেই নিন, প্রমাণিত প্রতিশ্রুতি হিসেবে নয়। শেষ দশকের ফযীলত আলাদাভাবে সহীহ হাদীসে আছে (বুখারী ২০১৭)।">
            "যঈফ"
          <div class="grid grid-cols-5 gap-2">
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-shade/20 border-brand-border text-white/55 " title="রমযান ১১, বৃহস্পতিবার, ১৮ ফেব্রুয়ারি, ২০২৭">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-shade/20 border-brand-border text-white/55 " title="রমজান ১১, বৃহস্পতিবার, ১৮ ফেব্রুয়ারি, ২০২৭">
            <span class="text-base sm:text-lg font-bold leading-none tabular-nums">
             "১১"
            <span class="text-[9px] leading-none opacity-90 font-semibold">
             "বৃহস্পতি"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "১৮ ফেব"
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-shade/20 border-brand-border text-white/55 " title="রমযান ১২, শুক্রবার, ১৯ ফেব্রুয়ারি, ২০২৭">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-shade/20 border-brand-border text-white/55 " title="রমজান ১২, শুক্রবার, ১৯ ফেব্রুয়ারি, ২০২৭">
            <span class="text-base sm:text-lg font-bold leading-none tabular-nums">
             "১২"
            <span class="text-[9px] leading-none opacity-90 font-semibold">
             "শুক্র"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "১৯ ফেব"
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-surface/60 border-brand-border text-white/80 ring-2 ring-brand-gold ring-offset-1 ring-offset-brand-deep" title="রমযান ১৩, শনিবার, ২০ ফেব্রুয়ারি, ২০২৭">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-surface/60 border-brand-border text-white/80 ring-2 ring-brand-gold ring-offset-1 ring-offset-brand-deep" title="রমজান ১৩, শনিবার, ২০ ফেব্রুয়ারি, ২০২৭">
            <span class="text-base sm:text-lg font-bold leading-none tabular-nums">
             "১৩"
            <span class="text-[9px] leading-none opacity-90 font-semibold">
             "শনি"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "২০ ফেব"
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-surface/60 border-brand-border text-white/80 " title="রমযান ১৪, রবিবার, ২১ ফেব্রুয়ারি, ২০২৭">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-surface/60 border-brand-border text-white/80 " title="রমজান ১৪, রবিবার, ২১ ফেব্রুয়ারি, ২০২৭">
            <span class="text-base sm:text-lg font-bold leading-none tabular-nums">
             "১৪"
            <span class="text-[9px] leading-none opacity-90 font-semibold">
             "রবি"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "২১ ফেব"
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-surface/60 border-brand-border text-white/80 " title="রমযান ১৫, সোমবার, ২২ ফেব্রুয়ারি, ২০২৭">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-surface/60 border-brand-border text-white/80 " title="রমজান ১৫, সোমবার, ২২ ফেব্রুয়ারি, ২০২৭">
            <span class="text-base sm:text-lg font-bold leading-none tabular-nums">
             "১৫"
            <span class="text-[9px] leading-none opacity-90 font-semibold">
             "সোম"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "২২ ফেব"
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-surface/60 border-brand-border text-white/80 " title="রমযান ১৬, মঙ্গলবার, ২৩ ফেব্রুয়ারি, ২০২৭">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-surface/60 border-brand-border text-white/80 " title="রমজান ১৬, মঙ্গলবার, ২৩ ফেব্রুয়ারি, ২০২৭">
            <span class="text-base sm:text-lg font-bold leading-none tabular-nums">
             "১৬"
            <span class="text-[9px] leading-none opacity-90 font-semibold">
             "মঙ্গল"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "২৩ ফেব"
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-surface/60 border-brand-border text-white/80 " title="রমযান ১৭, বুধবার, ২৪ ফেব্রুয়ারি, ২০২৭">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-surface/60 border-brand-border text-white/80 " title="রমজান ১৭, বুধবার, ২৪ ফেব্রুয়ারি, ২০২৭">
            <span class="text-base sm:text-lg font-bold leading-none tabular-nums">
             "১৭"
            <span class="text-[9px] leading-none opacity-90 font-semibold">
             "বুধ"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "২৪ ফেব"
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-surface/60 border-brand-border text-white/80 " title="রমযান ১৮, বৃহস্পতিবার, ২৫ ফেব্রুয়ারি, ২০২৭">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-surface/60 border-brand-border text-white/80 " title="রমজান ১৮, বৃহস্পতিবার, ২৫ ফেব্রুয়ারি, ২০২৭">
            <span class="text-base sm:text-lg font-bold leading-none tabular-nums">
             "১৮"
            <span class="text-[9px] leading-none opacity-90 font-semibold">
             "বৃহস্পতি"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "২৫ ফেব"
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-surface/60 border-brand-border text-white/80 " title="রমযান ১৯, শুক্রবার, ২৬ ফেব্রুয়ারি, ২০২৭">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-surface/60 border-brand-border text-white/80 " title="রমজান ১৯, শুক্রবার, ২৬ ফেব্রুয়ারি, ২০২৭">
            <span class="text-base sm:text-lg font-bold leading-none tabular-nums">
             "১৯"
            <span class="text-[9px] leading-none opacity-90 font-semibold">
             "শুক্র"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "২৬ ফেব"
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-surface/60 border-brand-border text-white/80 " title="রমযান ২০, শনিবার, ২৭ ফেব্রুয়ারি, ২০২৭">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-surface/60 border-brand-border text-white/80 " title="রমজান ২০, শনিবার, ২৭ ফেব্রুয়ারি, ২০২৭">
            <span class="text-base sm:text-lg font-bold leading-none tabular-nums">
             "২০"
            <span class="text-[9px] leading-none opacity-90 font-semibold">
@@ -552,7 +552,7 @@
          <p class="text-brand-info text-[11px] -mt-1 mb-2">
           "শেষ দশকের ফযীলত আলাদাভাবে সহীহ (বুখারী ২০১৭)"
          <div class="grid grid-cols-5 gap-2">
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-info/10 border-brand-info/50 text-white/90 " title="রমযান ২১, রবিবার, ২৮ ফেব্রুয়ারি, ২০২৭ · এর রাত, শেষ দশের একটি বেজোড় রাত, শুরু হয় আগের সন্ধ্যায় মাগরিবে">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-info/10 border-brand-info/50 text-white/90 " title="রমজান ২১, রবিবার, ২৮ ফেব্রুয়ারি, ২০২৭ · এর রাত, শেষ দশের একটি বেজোড় রাত, শুরু হয় আগের সন্ধ্যায় মাগরিবে">
            <svg aria-hidden="true" class="absolute top-1 left-1 w-2.5 h-2.5 text-brand-info" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
             <rect height="11" width="11" x="6.5" y="6.5">
             <rect height="11" transform="rotate(45 12 12)" width="11" x="6.5" y="6.5">
@@ -562,14 +562,14 @@
             "রবি"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "২৮ ফেব"
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-surface/60 border-brand-border text-white/80 " title="রমযান ২২, সোমবার, ১ মার্চ, ২০২৭">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-surface/60 border-brand-border text-white/80 " title="রমজান ২২, সোমবার, ১ মার্চ, ২০২৭">
            <span class="text-base sm:text-lg font-bold leading-none tabular-nums">
             "২২"
            <span class="text-[9px] leading-none opacity-90 font-semibold">
             "সোম"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "১ মার্চ"
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-info/10 border-brand-info/50 text-white/90 " title="রমযান ২৩, মঙ্গলবার, ২ মার্চ, ২০২৭ · এর রাত, শেষ দশের একটি বেজোড় রাত, শুরু হয় আগের সন্ধ্যায় মাগরিবে">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-info/10 border-brand-info/50 text-white/90 " title="রমজান ২৩, মঙ্গলবার, ২ মার্চ, ২০২৭ · এর রাত, শেষ দশের একটি বেজোড় রাত, শুরু হয় আগের সন্ধ্যায় মাগরিবে">
            <svg aria-hidden="true" class="absolute top-1 left-1 w-2.5 h-2.5 text-brand-info" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
             <rect height="11" width="11" x="6.5" y="6.5">
             <rect height="11" transform="rotate(45 12 12)" width="11" x="6.5" y="6.5">
@@ -579,14 +579,14 @@
             "মঙ্গল"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "২ মার্চ"
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-surface/60 border-brand-border text-white/80 " title="রমযান ২৪, বুধবার, ৩ মার্চ, ২০২৭">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-surface/60 border-brand-border text-white/80 " title="রমজান ২৪, বুধবার, ৩ মার্চ, ২০২৭">
            <span class="text-base sm:text-lg font-bold leading-none tabular-nums">
             "২৪"
            <span class="text-[9px] leading-none opacity-90 font-semibold">
             "বুধ"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "৩ মার্চ"
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-info/10 border-brand-info/50 text-white/90 " title="রমযান ২৫, বৃহস্পতিবার, ৪ মার্চ, ২০২৭ · এর রাত, শেষ দশের একটি বেজোড় রাত, শুরু হয় আগের সন্ধ্যায় মাগরিবে">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-info/10 border-brand-info/50 text-white/90 " title="রমজান ২৫, বৃহস্পতিবার, ৪ মার্চ, ২০২৭ · এর রাত, শেষ দশের একটি বেজোড় রাত, শুরু হয় আগের সন্ধ্যায় মাগরিবে">
            <svg aria-hidden="true" class="absolute top-1 left-1 w-2.5 h-2.5 text-brand-info" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
             <rect height="11" width="11" x="6.5" y="6.5">
             <rect height="11" transform="rotate(45 12 12)" width="11" x="6.5" y="6.5">
@@ -596,14 +596,14 @@
             "বৃহস্পতি"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "৪ মার্চ"
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-surface/60 border-brand-border text-white/80 " title="রমযান ২৬, শুক্রবার, ৫ মার্চ, ২০২৭">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-surface/60 border-brand-border text-white/80 " title="রমজান ২৬, শুক্রবার, ৫ মার্চ, ২০২৭">
            <span class="text-base sm:text-lg font-bold leading-none tabular-nums">
             "২৬"
            <span class="text-[9px] leading-none opacity-90 font-semibold">
             "শুক্র"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "৫ মার্চ"
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-info/10 border-brand-info/50 text-white/90 " title="রমযান ২৭, শনিবার, ৬ মার্চ, ২০২৭ · এর রাত, শেষ দশের একটি বেজোড় রাত, শুরু হয় আগের সন্ধ্যায় মাগরিবে">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-info/10 border-brand-info/50 text-white/90 " title="রমজান ২৭, শনিবার, ৬ মার্চ, ২০২৭ · এর রাত, শেষ দশের একটি বেজোড় রাত, শুরু হয় আগের সন্ধ্যায় মাগরিবে">
            <svg aria-hidden="true" class="absolute top-1 left-1 w-2.5 h-2.5 text-brand-info" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
             <rect height="11" width="11" x="6.5" y="6.5">
             <rect height="11" transform="rotate(45 12 12)" width="11" x="6.5" y="6.5">
@@ -613,14 +613,14 @@
             "শনি"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "৬ মার্চ"
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-surface/60 border-brand-border text-white/80 " title="রমযান ২৮, রবিবার, ৭ মার্চ, ২০২৭">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-surface/60 border-brand-border text-white/80 " title="রমজান ২৮, রবিবার, ৭ মার্চ, ২০২৭">
            <span class="text-base sm:text-lg font-bold leading-none tabular-nums">
             "২৮"
            <span class="text-[9px] leading-none opacity-90 font-semibold">
             "রবি"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "৭ মার্চ"
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-info/10 border-brand-info/50 text-white/90 " title="রমযান ২৯, সোমবার, ৮ মার্চ, ২০২৭ · এর রাত, শেষ দশের একটি বেজোড় রাত, শুরু হয় আগের সন্ধ্যায় মাগরিবে">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-info/10 border-brand-info/50 text-white/90 " title="রমজান ২৯, সোমবার, ৮ মার্চ, ২০২৭ · এর রাত, শেষ দশের একটি বেজোড় রাত, শুরু হয় আগের সন্ধ্যায় মাগরিবে">
            <svg aria-hidden="true" class="absolute top-1 left-1 w-2.5 h-2.5 text-brand-info" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
             <rect height="11" width="11" x="6.5" y="6.5">
             <rect height="11" transform="rotate(45 12 12)" width="11" x="6.5" y="6.5">
@@ -630,7 +630,7 @@
             "সোম"
            <span class="text-[9px] leading-none opacity-75 tabular-nums">
             "৮ মার্চ"
-          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-surface/60 border-brand-border text-white/80 border-dashed " title="রমযান ৩০, মঙ্গলবার, ৯ মার্চ, ২০২৭ · রমযান ৩০ দিনের হলে">
+          <div class="relative aspect-square rounded-control border flex flex-col items-center justify-center gap-0.5 bg-brand-surface/60 border-brand-border text-white/80 border-dashed " title="রমজান ৩০, মঙ্গলবার, ৯ মার্চ, ২০২৭ · রমজান ৩০ দিনের হলে">
            <span class="text-base sm:text-lg font-bold leading-none tabular-nums">
             "৩০"
            <span class="text-[9px] leading-none opacity-90 font-semibold">
@@ -640,7 +640,7 @@
         <p class="text-white/75 text-[11px] mt-2" data-testid="ramadan-possible-30">
          "৩০"
          ":"
-         "রমযান ৩০ দিনের হলে"
+         "রমজান ৩০ দিনের হলে"
         <div class="flex flex-wrap gap-x-4 gap-y-1.5 mt-4 text-[11px] text-white/75">
          <span class="inline-flex items-center gap-1">
           <svg aria-hidden="true" class="w-3.5 h-3.5 text-data-good" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -669,7 +669,7 @@
            <rect height="11" transform="rotate(45 12 12)" width="11" x="6.5" y="6.5">
           "শেষ দশের বেজোড় রাত"
         <p class="text-white/65 text-[11px] mt-2 leading-relaxed">
-         "রায়হানাহর দিনগুলোতে রোজা থেকে ছাড়, এতে মন খারাপের কিছু নেই। রমযানের ওই দিনগুলো নিজে থেকেই আপনার কাযা রোজার তালিকায় যোগ হয় ("
+         "রায়হানাহর দিনগুলোতে রোজা থেকে ছাড়, এতে মন খারাপের কিছু নেই। রমজানের ওই দিনগুলো নিজে থেকেই আপনার কাযা রোজার তালিকায় যোগ হয় ("
          <a class="underline text-brand-gold" href="https://sunnah.com/muslim:335" rel="noopener noreferrer" target="_blank">
           "মুসলিম ৩৩৫"
          <span class="whitespace-nowrap">
@@ -681,9 +681,9 @@
         <h2 class="font-display text-white font-bold text-base flex items-center gap-2">
          <svg aria-hidden="true" class="w-5 h-5 text-brand-gold" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
           <path d="<48:f4c03581>">
-         "রমযানের সময়সূচি"
+         "রমজানের সময়সূচি"
         <p class="text-white/75 text-sm leading-snug">
-         "Dhaka-এর প্রতিটি রোজার সাহরি ও ইফতার, এক পাতার A4-এ: সময়সূচি, চেকলিস্টসহ সময়সূচি, অথবা রমযান চেকলিস্ট।"
+         "Dhaka-এর প্রতিটি রোজার সাহরি ও ইফতার, এক পাতার A4-এ: সময়সূচি, চেকলিস্টসহ সময়সূচি, অথবা রমজান চেকলিস্ট।"
         <section aria-labelledby="id6" class="print:hidden rounded-card border border-brand-border bg-brand-deep p-4 shadow-elev-1 " data-sheet-downloads="">
          <h2 class="font-display text-base font-bold text-white" id="id6">
           "এই রমজান প্রিন্ট করুন"

@@ -27,18 +27,18 @@
       "path": "/"
     },
     "salat": {
-      "label": "Salat tracker",
-      "labelBn": "সালাত ট্র্যাকার",
+      "label": "Prayer tracker",
+      "labelBn": "নামাজ ট্র্যাকার",
       "path": "/salat"
     },
     "salatAnalytics": {
       "label": "Salat analytics",
-      "labelBn": "সালাত বিশ্লেষণ",
+      "labelBn": "নামাজ বিশ্লেষণ",
       "path": "/salat/analytics"
     },
     "prayerTimes": {
       "label": "Prayer times",
-      "labelBn": "নামাযের সময়",
+      "labelBn": "নামাজের সময়",
       "path": "/prayer-times"
     },
     "musafir": {
@@ -53,22 +53,22 @@
     },
     "ramadan": {
       "label": "Ramadan",
-      "labelBn": "রমযান",
+      "labelBn": "রমজান",
       "path": "/ramadan"
     },
     "ramadanAnalytics": {
       "label": "Ramadan analytics",
-      "labelBn": "রমযান বিশ্লেষণ",
+      "labelBn": "রমজান বিশ্লেষণ",
       "path": "/ramadan/analytics"
     },
     "ramadanCalendar": {
       "label": "Ramadan calendars (public)",
-      "labelBn": "রমযান ক্যালেন্ডার (পাবলিক)",
+      "labelBn": "রমজান ক্যালেন্ডার (পাবলিক)",
       "path": "/ramadan-calendar"
     },
     "prayerTimesPublic": {
       "label": "Prayer time pages (public)",
-      "labelBn": "নামাযের সময়ের পেজ (পাবলিক)",
+      "labelBn": "নামাজের সময়ের পেজ (পাবলিক)",
       "path": "/prayer-times/bangladesh"
     },
     "zikr": {
@@ -364,7 +364,7 @@
         {
           "page": "salat",
           "section": "After each prayer: “Read now”",
-          "sectionBn": "প্রতি নামাযের পর: “এখন পড়ুন”",
+          "sectionBn": "প্রতি নামাজের পর: “এখন পড়ুন”",
           "item": "Ayatul Kursi",
           "text": "Ayatul Kursi"
         },
@@ -474,7 +474,7 @@
           "page": "musafir",
           "section": "Musafir guide",
           "sectionBn": "মুসাফির নির্দেশিকা",
-          "item": "Qaṣr: shorten the four-rak’ah prayers",
+          "item": "Qaṣr: shorten the four-rak’ah salat",
           "text": "Quran 4:101"
         }
       ],
@@ -1072,7 +1072,7 @@
           "page": "musafir",
           "section": "Musafir guide",
           "sectionBn": "মুসাফির নির্দেশিকা",
-          "item": "Fard prayer in a vehicle",
+          "item": "Fard salat in a vehicle",
           "text": "Quran 64:16"
         }
       ],
@@ -1185,7 +1185,7 @@
         {
           "page": "ramadan",
           "section": "Countdown to Ramadan",
-          "sectionBn": "রমযানের কাউন্টডাউন",
+          "sectionBn": "রমজানের কাউন্টডাউন",
           "text": "Quran 97:3"
         },
         {
@@ -1552,21 +1552,21 @@
         {
           "page": "salat",
           "section": "After each prayer: “Read now”",
-          "sectionBn": "প্রতি নামাযের পর: “এখন পড়ুন”",
+          "sectionBn": "প্রতি নামাজের পর: “এখন পড়ুন”",
           "item": "Al-Falaq",
           "text": "Sunan Abī Dāwūd 1523"
         },
         {
           "page": "salat",
           "section": "After each prayer: “Read now”",
-          "sectionBn": "প্রতি নামাযের পর: “এখন পড়ুন”",
+          "sectionBn": "প্রতি নামাজের পর: “এখন পড়ুন”",
           "item": "Al-Ikhlāṣ",
           "text": "Sunan Abī Dāwūd 1523"
         },
         {
           "page": "salat",
           "section": "After each prayer: “Read now”",
-          "sectionBn": "প্রতি নামাযের পর: “এখন পড়ুন”",
+          "sectionBn": "প্রতি নামাজের পর: “এখন পড়ুন”",
           "item": "An-Nās",
           "text": "Sunan Abī Dāwūd 1523"
         },
@@ -1806,7 +1806,7 @@
         {
           "page": "salat",
           "section": "After each prayer: “Read now”",
-          "sectionBn": "প্রতি নামাযের পর: “এখন পড়ুন”",
+          "sectionBn": "প্রতি নামাজের পর: “এখন পড়ুন”",
           "item": "Al-Wāqiʿah",
           "text": "Shuʿab al-Īmān 2269"
         }
@@ -1877,7 +1877,7 @@
         {
           "page": "salat",
           "section": "Nafl prayers list",
-          "sectionBn": "নফল নামাযের তালিকা",
+          "sectionBn": "নফল নামাজের তালিকা",
           "item": "Tarawih",
           "text": "Ṣaḥīḥ al-Bukhārī 37"
         }
@@ -1934,7 +1934,7 @@
         {
           "page": "salat",
           "section": "Nafl prayers list",
-          "sectionBn": "নফল নামাযের তালিকা",
+          "sectionBn": "নফল নামাজের তালিকা",
           "item": "Tahiyyat al-Wudu'",
           "text": "Ṣaḥīḥ al-Bukhārī 159, 1149"
         }
@@ -1982,7 +1982,7 @@
         {
           "page": "rayhanah",
           "section": "Period ended: ghusl and welcome back to salat",
-          "sectionBn": "মাসিক শেষ: গোসল ও সালাতে ফেরা",
+          "sectionBn": "মাসিক শেষ: গোসল ও নামাজে ফেরা",
           "text": "Bukhārī 248"
         }
       ],
@@ -2110,7 +2110,7 @@
           "page": "musafir",
           "section": "Musafir guide",
           "sectionBn": "মুসাফির নির্দেশিকা",
-          "item": "Qaṣr: shorten the four-rak’ah prayers",
+          "item": "Qaṣr: shorten the four-rak’ah salat",
           "text": "Ṣaḥīḥ al-Bukhārī 350"
         }
       ],
@@ -2226,7 +2226,7 @@
         {
           "page": "salat",
           "section": "Sunnah prayers guide",
-          "sectionBn": "সুন্নাত নামাযের নির্দেশিকা",
+          "sectionBn": "সুন্নাত নামাজের নির্দেশিকা",
           "text": "Ṣaḥīḥ al-Bukhārī 627"
         }
       ],
@@ -2248,7 +2248,7 @@
         {
           "page": "salat",
           "section": "Prayer card: mosque toast",
-          "sectionBn": "নামাযের কার্ড: মসজিদের বার্তা",
+          "sectionBn": "নামাজের কার্ড: মসজিদের বার্তা",
           "text": "Bukhari 645"
         }
       ],
@@ -2589,7 +2589,7 @@
         {
           "page": "salat",
           "section": "Nafl prayers list",
-          "sectionBn": "নফল নামাযের তালিকা",
+          "sectionBn": "নফল নামাজের তালিকা",
           "item": "Witr",
           "text": "Ṣaḥīḥ al-Bukhārī 998"
         }
@@ -2620,8 +2620,8 @@
         },
         {
           "page": "salat",
-          "section": "Prayer card guidance (sunnah after a shortened prayer, Witr)",
-          "sectionBn": "নামাযের কার্ডের নির্দেশনা (কসরের পর সুন্নাত, বিতর)",
+          "section": "Salat card guidance (sunnah after a shortened salat, Witr)",
+          "sectionBn": "নামাজের কার্ডের নির্দেশনা (কসরের পর সুন্নাত, বিতর)",
           "text": "Ṣaḥīḥ al-Bukhārī 1000"
         }
       ],
@@ -2739,7 +2739,7 @@
           "page": "musafir",
           "section": "Musafir guide",
           "sectionBn": "মুসাফির নির্দেশিকা",
-          "item": "Fard prayer in a vehicle",
+          "item": "Fard salat in a vehicle",
           "text": "Ṣaḥīḥ al-Bukhārī 1099"
         }
       ],
@@ -2762,13 +2762,13 @@
           "page": "musafir",
           "section": "Musafir guide",
           "sectionBn": "মুসাফির নির্দেশিকা",
-          "item": "Jamʿ: joining two prayers",
+          "item": "Jamʿ: joining two salat",
           "text": "Ṣaḥīḥ al-Bukhārī 1111"
         },
         {
           "page": "salat",
           "section": "Prayer card: join two prayers (jamʿ)",
-          "sectionBn": "নামাযের কার্ড: দুই নামায একসাথে (জমা)",
+          "sectionBn": "নামাজের কার্ড: দুই নামাজ একসাথে (জমা)",
           "text": "Ṣaḥīḥ al-Bukhārī 1111"
         }
       ],
@@ -2849,7 +2849,7 @@
         {
           "page": "salat",
           "section": "Nafl prayers list",
-          "sectionBn": "নফল নামাযের তালিকা",
+          "sectionBn": "নফল নামাজের তালিকা",
           "item": "Tahiyyat al-Wudu'",
           "text": "Ṣaḥīḥ al-Bukhārī 159, 1149"
         }
@@ -2873,7 +2873,7 @@
         {
           "page": "salat",
           "section": "Nafl prayers list",
-          "sectionBn": "নফল নামাযের তালিকা",
+          "sectionBn": "নফল নামাজের তালিকা",
           "item": "Istikharah",
           "text": "Ṣaḥīḥ al-Bukhārī 1166"
         }
@@ -2896,7 +2896,7 @@
         {
           "page": "salat",
           "section": "Sunnah prayers guide",
-          "sectionBn": "সুন্নাত নামাযের নির্দেশিকা",
+          "sectionBn": "সুন্নাত নামাজের নির্দেশিকা",
           "text": "Ṣaḥīḥ al-Bukhārī 1183"
         }
       ],
@@ -2918,7 +2918,7 @@
         {
           "page": "ramadanCalendar",
           "section": "Printable Ramadan sheet notes",
-          "sectionBn": "প্রিন্টযোগ্য রমযান শিটের নোট",
+          "sectionBn": "প্রিন্টযোগ্য রমজান শিটের নোট",
           "text": "Bukhari 1503"
         }
       ],
@@ -3024,7 +3024,7 @@
         {
           "page": "ramadan",
           "section": "Countdown to Ramadan",
-          "sectionBn": "রমযানের কাউন্টডাউন",
+          "sectionBn": "রমজানের কাউন্টডাউন",
           "text": "Bukhārī 1901"
         }
       ],
@@ -3220,7 +3220,7 @@
         {
           "page": "ramadan",
           "section": "Countdown to Ramadan",
-          "sectionBn": "রমযানের কাউন্টডাউন",
+          "sectionBn": "রমজানের কাউন্টডাউন",
           "text": "Bukhārī 1969"
         }
       ],
@@ -3389,7 +3389,7 @@
         {
           "page": "ramadanCalendar",
           "section": "Printable Ramadan sheet notes",
-          "sectionBn": "প্রিন্টযোগ্য রমযান শিটের নোট",
+          "sectionBn": "প্রিন্টযোগ্য রমজান শিটের নোট",
           "text": "Bukhari 2017"
         },
         {
@@ -4349,7 +4349,7 @@
         {
           "page": "salat",
           "section": "Nafl prayers list",
-          "sectionBn": "নফল নামাযের তালিকা",
+          "sectionBn": "নফল নামাজের তালিকা",
           "item": "Awwabin",
           "text": "Ibn Mājah 1167"
         }
@@ -4377,7 +4377,7 @@
         {
           "page": "salat",
           "section": "Nafl prayers list",
-          "sectionBn": "নফল নামাযের তালিকা",
+          "sectionBn": "নফল নামাজের তালিকা",
           "item": "Ṣalāt al-Ḥājat",
           "text": "Ibn Mājah 1384"
         }
@@ -4470,7 +4470,7 @@
         {
           "page": "ramadanCalendar",
           "section": "Ramadan duʿās",
-          "sectionBn": "রমযানের দোয়া",
+          "sectionBn": "রমজানের দোয়া",
           "text": "Ibn Majah 3850"
         }
       ],
@@ -4623,13 +4623,13 @@
         {
           "page": "rayhanah",
           "section": "Period ended: ghusl and welcome back to salat",
-          "sectionBn": "মাসিক শেষ: গোসল ও সালাতে ফেরা",
+          "sectionBn": "মাসিক শেষ: গোসল ও নামাজে ফেরা",
           "text": "Muslim 335"
         },
         {
           "page": "rayhanah",
           "section": "Ramadan fasts to make up",
-          "sectionBn": "রমযানের কাযা রোজা",
+          "sectionBn": "রমজানের কাযা রোজা",
           "text": "Muslim 335"
         },
         {
@@ -4759,8 +4759,8 @@
         },
         {
           "page": "salat",
-          "section": "Salat settings: tasbīḥ after prayer",
-          "sectionBn": "সালাত সেটিংস: নামাযের পর তাসবীহ",
+          "section": "Salat Tracker settings: tasbīḥ after salat",
+          "sectionBn": "নামাজ ট্র্যাকার সেটিংস: নামাজের পর তাসবীহ",
           "item": "33 · 33 · 34",
           "text": "Ṣaḥīḥ Muslim 596a"
         }
@@ -4790,8 +4790,8 @@
         },
         {
           "page": "salat",
-          "section": "Salat settings: tasbīḥ after prayer",
-          "sectionBn": "সালাত সেটিংস: নামাযের পর তাসবীহ",
+          "section": "Salat Tracker settings: tasbīḥ after salat",
+          "sectionBn": "নামাজ ট্র্যাকার সেটিংস: নামাজের পর তাসবীহ",
           "item": "33 · 33 · 33 + tahlīl",
           "text": "Ṣaḥīḥ Muslim 597a"
         },
@@ -4847,8 +4847,8 @@
         },
         {
           "page": "salat",
-          "section": "Prayer card guidance (sunnah after a shortened prayer, Witr)",
-          "sectionBn": "নামাযের কার্ডের নির্দেশনা (কসরের পর সুন্নাত, বিতর)",
+          "section": "Salat card guidance (sunnah after a shortened salat, Witr)",
+          "sectionBn": "নামাজের কার্ডের নির্দেশনা (কসরের পর সুন্নাত, বিতর)",
           "text": "Ṣaḥīḥ Muslim 681"
         }
       ],
@@ -4949,13 +4949,13 @@
           "page": "musafir",
           "section": "Musafir guide",
           "sectionBn": "মুসাফির নির্দেশিকা",
-          "item": "Sunnah prayers: lighten, but keep two",
+          "item": "Sunnah salat: lighten, but keep two",
           "text": "Ṣaḥīḥ Muslim 689a"
         },
         {
           "page": "salat",
-          "section": "Prayer card guidance (sunnah after a shortened prayer, Witr)",
-          "sectionBn": "নামাযের কার্ডের নির্দেশনা (কসরের পর সুন্নাত, বিতর)",
+          "section": "Salat card guidance (sunnah after a shortened salat, Witr)",
+          "sectionBn": "নামাজের কার্ডের নির্দেশনা (কসরের পর সুন্নাত, বিতর)",
           "text": "Ṣaḥīḥ Muslim 689a"
         }
       ],
@@ -5025,7 +5025,7 @@
         {
           "page": "salat",
           "section": "Nafl prayers list",
-          "sectionBn": "নফল নামাযের তালিকা",
+          "sectionBn": "নফল নামাজের তালিকা",
           "item": "Tahiyyat al-Masjid",
           "text": "Ṣaḥīḥ Muslim 714"
         }
@@ -5062,7 +5062,7 @@
         {
           "page": "salat",
           "section": "Nafl prayers list",
-          "sectionBn": "নফল নামাযের তালিকা",
+          "sectionBn": "নফল নামাজের তালিকা",
           "item": "Duha (Chasht)",
           "text": "Ṣaḥīḥ Muslim 719"
         }
@@ -5090,7 +5090,7 @@
         {
           "page": "salat",
           "section": "Sunnah prayers guide",
-          "sectionBn": "সুন্নাত নামাযের নির্দেশিকা",
+          "sectionBn": "সুন্নাত নামাজের নির্দেশিকা",
           "text": "Ṣaḥīḥ Muslim 725"
         }
       ],
@@ -5114,7 +5114,7 @@
         {
           "page": "salat",
           "section": "Sunnah prayers guide",
-          "sectionBn": "সুন্নাত নামাযের নির্দেশিকা",
+          "sectionBn": "সুন্নাত নামাজের নির্দেশিকা",
           "text": "Ṣaḥīḥ Muslim 728"
         }
       ],
@@ -5403,13 +5403,13 @@
         {
           "page": "salat",
           "section": "Prayer card: mosque toast",
-          "sectionBn": "নামাযের কার্ড: মসজিদের বার্তা",
+          "sectionBn": "নামাজের কার্ড: মসজিদের বার্তা",
           "text": "Muslim 881"
         },
         {
           "page": "salat",
           "section": "Sunnah prayers guide",
-          "sectionBn": "সুন্নাত নামাযের নির্দেশিকা",
+          "sectionBn": "সুন্নাত নামাজের নির্দেশিকা",
           "text": "Muslim 881"
         }
       ],
@@ -5432,7 +5432,7 @@
         {
           "page": "salat",
           "section": "Sunnah prayers guide",
-          "sectionBn": "সুন্নাত নামাযের নির্দেশিকা",
+          "sectionBn": "সুন্নাত নামাজের নির্দেশিকা",
           "text": "Ṣaḥīḥ Muslim 882"
         }
       ],
@@ -5456,7 +5456,7 @@
         {
           "page": "ramadan",
           "section": "Countdown to Ramadan",
-          "sectionBn": "রমযানের কাউন্টডাউন",
+          "sectionBn": "রমজানের কাউন্টডাউন",
           "text": "Muslim 1079a"
         }
       ],
@@ -5480,7 +5480,7 @@
         {
           "page": "ramadanCalendar",
           "section": "Printable Ramadan sheet notes",
-          "sectionBn": "প্রিন্টযোগ্য রমযান শিটের নোট",
+          "sectionBn": "প্রিন্টযোগ্য রমজান শিটের নোট",
           "text": "Muslim 1081a"
         }
       ],
@@ -5664,7 +5664,7 @@
         {
           "page": "salat",
           "section": "Nafl prayers list",
-          "sectionBn": "নফল নামাযের তালিকা",
+          "sectionBn": "নফল নামাজের তালিকা",
           "item": "Tahajjud",
           "text": "Ṣaḥīḥ Muslim 1163"
         }
@@ -6287,7 +6287,7 @@
         {
           "page": "salat",
           "section": "After each prayer: “Read now”",
-          "sectionBn": "প্রতি নামাযের পর: “এখন পড়ুন”",
+          "sectionBn": "প্রতি নামাজের পর: “এখন পড়ুন”",
           "item": "Al-Kahf",
           "text": "Ṣaḥīḥ at-Targhīb 736"
         }
@@ -6314,7 +6314,7 @@
         {
           "page": "salat",
           "section": "Sunnah prayers guide",
-          "sectionBn": "সুন্নাত নামাযের নির্দেশিকা",
+          "sectionBn": "সুন্নাত নামাজের নির্দেশিকা",
           "text": "Jāmiʿ at-Tirmidhī 415"
         }
       ],
@@ -6336,7 +6336,7 @@
         {
           "page": "salat",
           "section": "Sunnah prayers guide",
-          "sectionBn": "সুন্নাত নামাযের নির্দেশিকা",
+          "sectionBn": "সুন্নাত নামাজের নির্দেশিকা",
           "text": "Jāmiʿ at-Tirmidhī 430"
         }
       ],
@@ -6360,7 +6360,7 @@
         {
           "page": "salat",
           "section": "Nafl prayers list",
-          "sectionBn": "নফল নামাযের তালিকা",
+          "sectionBn": "নফল নামাজের তালিকা",
           "item": "Ṣalāt al-Ḥājat",
           "text": "Tirmidhī 479"
         }
@@ -6389,7 +6389,7 @@
         {
           "page": "salat",
           "section": "Prayer card: join two prayers (jamʿ)",
-          "sectionBn": "নামাযের কার্ড: দুই নামায একসাথে (জমা)",
+          "sectionBn": "নামাজের কার্ড: দুই নামাজ একসাথে (জমা)",
           "text": "Jāmiʿ al-Tirmidhī 553"
         }
       ],
@@ -6428,7 +6428,7 @@
         {
           "page": "salat",
           "section": "Nafl prayers list",
-          "sectionBn": "নফল নামাযের তালিকা",
+          "sectionBn": "নফল নামাজের তালিকা",
           "item": "Ishraq",
           "text": "Tirmidhī 586"
         }
@@ -6667,7 +6667,7 @@
         {
           "page": "salat",
           "section": "After each prayer: “Read now”",
-          "sectionBn": "প্রতি নামাযের পর: “এখন পড়ুন”",
+          "sectionBn": "প্রতি নামাজের পর: “এখন পড়ুন”",
           "item": "Al-Mulk",
           "text": "Jāmiʿ at-Tirmidhī 2891"
         }
@@ -6945,7 +6945,7 @@
         {
           "page": "ramadanCalendar",
           "section": "Ramadan duʿās",
-          "sectionBn": "রমযানের দোয়া",
+          "sectionBn": "রমজানের দোয়া",
           "text": "Tirmidhi 3513"
         }
       ],
@@ -7315,7 +7315,7 @@
         {
           "page": "salat",
           "section": "After each prayer: “Read now”",
-          "sectionBn": "প্রতি নামাযের পর: “এখন পড়ুন”",
+          "sectionBn": "প্রতি নামাজের পর: “এখন পড়ুন”",
           "item": "Al-Wāqiʿah",
           "text": "Al-Wāqiʿah"
         }
@@ -7436,7 +7436,7 @@
         {
           "page": "prayerTimes",
           "section": "Prayer time settings: ʿAṣr school",
-          "sectionBn": "নামাযের সময়ের সেটিং: আসরের মাযহাব"
+          "sectionBn": "নামাজের সময়ের সেটিং: আসরের মাযহাব"
         }
       ],
       "codeNotes": 0,
@@ -7459,8 +7459,8 @@
       "places": [
         {
           "page": "salat",
-          "section": "Prayer card guidance (sunnah after a shortened prayer, Witr)",
-          "sectionBn": "নামাযের কার্ডের নির্দেশনা (কসরের পর সুন্নাত, বিতর)",
+          "section": "Salat card guidance (sunnah after a shortened salat, Witr)",
+          "sectionBn": "নামাজের কার্ডের নির্দেশনা (কসরের পর সুন্নাত, বিতর)",
           "text": "'salatTracker.witrReminderTitle'"
         }
       ],
@@ -7844,7 +7844,7 @@
         {
           "page": "ramadanCalendar",
           "section": "Printable Ramadan sheet notes",
-          "sectionBn": "প্রিন্টযোগ্য রমযান শিটের নোট",
+          "sectionBn": "প্রিন্টযোগ্য রমজান শিটের নোট",
           "text": "Umm al-Qura calendar"
         }
       ],
@@ -7880,7 +7880,7 @@
         {
           "page": "ramadanCalendar",
           "section": "Printable Ramadan sheet notes",
-          "sectionBn": "প্রিন্টযোগ্য রমযান শিটের নোট",
+          "sectionBn": "প্রিন্টযোগ্য রমজান শিটের নোট",
           "text": "islamicfoundation.gov.bd"
         }
       ],

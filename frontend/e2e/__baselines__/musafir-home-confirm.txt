@@ -145,7 +145,7 @@
         <a class="btn-solid inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-on-color bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 transition disabled:opacity-50 disabled:cursor-not-allowed w-full min-h-[48px] mt-4" data-discover="true" href="/salat">
          <svg aria-hidden="true" class="w-5 h-5" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
           <path d="<105:cc4257f9>">
-         "Open the prayer tracker"
+         "Open the salat tracker"
         <div class="grid grid-cols-2 gap-2 mt-2">
          <button class="inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-white/80 hover:text-white bg-brand-deep border border-brand-border hover:border-brand-emerald/40 shadow-elev-1 transition-colors min-h-[48px] !px-2">
           <svg aria-hidden="true" class="w-4 h-4 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -292,14 +292,14 @@
    <h3 class="text-white font-black text-base">
     "Back home?"
    <p class="text-white/75 text-xs mt-1.5 leading-relaxed">
-    "Musafir mode turns off and your prayers return to their full rak’ahs. Your prayers already logged on the journey keep their qaṣr marks."
+    "Musafir mode turns off and your salat returns to its full rak’ahs. The salat you already logged on the journey keep their qaṣr marks."
    <div class="mt-4 text-left">
     <label class="block">
      <span class="text-white/80 text-xs font-bold flex items-center gap-1.5">
       "When did you get home?"
      <input class="mt-1.5 w-full rounded-control border border-brand-border bg-brand-surface/50 px-3 py-2.5 text-white text-sm placeholder:text-white/50 focus:border-brand-emerald focus:outline-none transition-colors" max="2026-10-15" min="2026-10-14" type="date" value="2026-10-15" value="2026-10-15">
     <p class="text-white/80 text-xs font-bold flex items-center gap-1.5 mt-3">
-     "Last prayer you prayed on the journey that day"
+     "Last salat you prayed on the journey that day"
     <div class="flex flex-wrap gap-1.5 mt-1.5">
      <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40">
       "None, home before Fajr"

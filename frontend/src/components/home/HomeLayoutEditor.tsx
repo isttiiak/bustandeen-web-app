@@ -160,7 +160,7 @@ export default function HomeLayoutEditor() {
 
   const habitName = (h: Habit) => t(`onboarding.habit.${h}`);
   const sectionName = (h: Habit) =>
-    h === 'salat' ? t('settings.homeTimeline', 'Prayer timeline') : habitName(h);
+    h === 'salat' ? t('settings.homeTimeline', 'Salat timeline') : habitName(h);
   const ruleHint = t(
     'settings.homeRule',
     'Keep at least one quick section or the goals card on, so Home is never empty.'
@@ -175,7 +175,7 @@ export default function HomeLayoutEditor() {
         <p className="text-white/70 text-xs leading-snug mt-0.5 mb-2">
           {t(
             'settings.homeSectionsDetail',
-            'A few taps for each habit, in this order. The prayer row in the arch always stays.'
+            'A few taps for each habit, in this order. The salat row in the arch always stays.'
           )}
         </p>
         <OrderList
@@ -211,10 +211,7 @@ export default function HomeLayoutEditor() {
                     'settings.homeAdhkarDetail',
                     'Morning adhkār on Fajr until sunrise, evening adhkār on Maghrib until ʿIshāʾ.'
                   )
-                : t(
-                    'settings.homeAdhkarOff',
-                    'Turn on the prayer timeline to show adhkār on Home.'
-                  )}
+                : t('settings.homeAdhkarOff', 'Turn on the salat timeline to show adhkār on Home.')}
             </span>
           </span>
         </label>

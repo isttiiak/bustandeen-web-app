@@ -181,7 +181,7 @@ export default function PrayerTimeSettings({
                   <span className="block text-white/70 text-xs mt-0.5 leading-snug">
                     {t(
                       'prayerTimeSettings.musafirDesc',
-                      'Travelling? Shortened and joined prayers, the travel duʿās and every concession with its hadith.'
+                      'Travelling? Shortened and joined salat, the travel duʿās and every concession with its hadith.'
                     )}
                   </span>
                 </span>
@@ -335,7 +335,7 @@ export default function PrayerTimeSettings({
                   onClick={onClose}
                   className="text-brand-emerald hover:brightness-110 underline underline-offset-2"
                 >
-                  {t('salatTracker.settingsAria', 'Salat settings')}
+                  {t('salatTracker.settingsAria', 'Salat Tracker settings')}
                 </Link>
                 .
               </p>

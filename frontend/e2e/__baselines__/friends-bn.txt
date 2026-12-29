@@ -132,7 +132,7 @@
             "২"
             "/"
             "৫"
-            "নামায"
+            "নামাজ"
            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-bold bg-brand-surface/60 border-brand-border text-white/80">
             <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 " fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
              <circle cx="8.18" cy="14.26" fill="currentColor" r="1.5" stroke="none">
@@ -182,7 +182,7 @@
             "২"
             "/"
             "৫"
-            "নামায"
+            "নামাজ"
            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-bold bg-brand-surface/60 border-brand-border text-white/80">
             <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 " fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
              <circle cx="8.18" cy="14.26" fill="currentColor" r="1.5" stroke="none">
@@ -257,7 +257,7 @@
             "০"
             "/"
             "৫"
-            "নামায"
+            "নামাজ"
            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-bold bg-brand-surface/60 border-brand-border text-white/80">
             <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 " fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
              <circle cx="8.18" cy="14.26" fill="currentColor" r="1.5" stroke="none">

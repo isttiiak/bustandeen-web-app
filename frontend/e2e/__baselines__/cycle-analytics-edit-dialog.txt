@@ -615,7 +615,7 @@
     <div class="space-y-3">
      <div aria-label="Which time of day?" class="space-y-1.5" role="radiogroup">
       <p class="text-white/85 text-xs font-bold">
-       "Before or after which prayer did it stop?"
+       "Before or after which salat did it stop?"
       <div class="grid grid-cols-1 gap-1.5">
        <button aria-checked="false" class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors rounded-control py-2 px-3 text-left bg-brand-surface/50 border-brand-border text-white/75 hover:text-white hover:border-brand-pink/40" data-testid="moment-fajr" role="radio" type="button">
         "In Fajr time (before sunrise)"
@@ -630,7 +630,7 @@
        <button aria-checked="false" class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors rounded-control py-2 px-3 text-left bg-brand-surface/50 border-brand-border text-white/75 hover:text-white hover:border-brand-pink/40" data-testid="moment-isha" role="radio" type="button">
         "In Isha time (night, until Fajr)"
      <p class="text-white/70 text-[11px] leading-relaxed">
-      "Your answers decide which of that day’s prayers are not owed, following the school chosen in Rayhanah settings. The time you tap is not used."
+      "Your answers decide which of that day’s salat are not owed, following the school chosen in Rayhanah settings. The time you tap is not used."
    <div class="flex gap-2">
     <button class="inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-white/80 hover:text-white bg-brand-deep border border-brand-border hover:border-brand-emerald/40 shadow-elev-1 transition-colors flex-1">
      "Cancel"

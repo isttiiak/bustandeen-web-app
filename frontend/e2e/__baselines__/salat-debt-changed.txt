@@ -81,13 +81,13 @@
       <button aria-label="Start Musafir mode" class="shrink-0 p-2 rounded-control border transition-colors border-brand-border bg-brand-deep text-white/60 hover:text-brand-info hover:border-brand-info/40" title="Start Musafir mode" type="button">
        <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         <path d="<587:fc8297e1>" stroke-linecap="round" stroke-linejoin="round">
-      <button aria-label="Salat settings" class="shrink-0 p-2 rounded-control border border-brand-border bg-brand-deep text-white/60 hover:text-brand-emerald hover:border-brand-emerald/40 transition-colors" title="Salat settings">
+      <button aria-label="Salat Tracker settings" class="shrink-0 p-2 rounded-control border border-brand-border bg-brand-deep text-white/60 hover:text-brand-emerald hover:border-brand-emerald/40 transition-colors" title="Salat Tracker settings">
        <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         <path d="<999:41ef0701>" stroke-linecap="round" stroke-linejoin="round">
         <path d="<35:449f351c>" stroke-linecap="round" stroke-linejoin="round">
      <div class="p-4 sm:p-6 lg:p-8">
       <div class="max-w-xl mx-auto space-y-5">
-       <section aria-label="Today's Prayers" class="rounded-arch border border-brand-border bg-gradient-to-b from-hero to-brand-deep shadow-hero px-4 pt-8 pb-5 text-center">
+       <section aria-label="Today's Salat" class="rounded-arch border border-brand-border bg-gradient-to-b from-hero to-brand-deep shadow-hero px-4 pt-8 pb-5 text-center">
         <div class="flex items-center justify-between gap-2">
          <button aria-label="Previous day" class="p-2 rounded-control border border-brand-border bg-brand-deep/60 text-white/60 hover:text-white hover:border-brand-emerald/40 disabled:opacity-20 disabled:cursor-not-allowed transition-colors" title="Previous day" type="button">
           <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -404,7 +404,7 @@
             <path d="<27:5bfdcc38>">
           <div class="min-w-0">
            <p class="font-bold text-sm leading-none text-brand-info">
-            "Nafl Prayer"
+            "Nafl Salat"
            <p class="text-white/60 text-xs mt-0.5">
             "Tahajjud, Duha (Chasht)"
          <div class="flex items-center gap-2 shrink-0">
@@ -435,7 +435,7 @@
            <p class="font-bold text-sm leading-none text-brand-gold">
             "Kaza Debt"
            <p class="text-white/60 text-xs mt-0.5">
-            "10002 prayers owed"
+            "10002 salat owed"
             <span class="text-white/50">
              "·"
              "since Tue, Sep 15"
@@ -451,13 +451,13 @@
             <span class="block text-white/80 text-xs font-semibold">
              "Count kaza debt"
             <span class="block text-white/50 text-[11px] leading-relaxed mt-0.5">
-             "A prayer not logged by the end of its day is counted as owed. You can change it in one tap."
+             "A salat not logged by the end of its day is counted as owed. You can change it in one tap."
            <span class="relative inline-flex shrink-0 items-center w-11 h-6 ">
             <input checked="" class="peer absolute left-1/2 top-1/2 z-10 m-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed" role="switch" type="checkbox" checked=true>
             <span aria-hidden="true" class="absolute inset-0 rounded-full border border-brand-border bg-brand-surface transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-deep peer-disabled:opacity-50 peer-checked:bg-brand-gold peer-checked:border-brand-gold">
             <span aria-hidden="true" class="absolute left-[3px] top-1/2 -translate-y-1/2 rounded-full bg-white/60 shadow-elev-1 transition-transform motion-reduce:transition-none peer-checked:bg-on-color peer-disabled:opacity-50 w-[18px] h-[18px] peer-checked:translate-x-5">
           <p class="text-white/60 text-[11px] leading-relaxed">
-           "Added automatically once a prayer's day passes without it being logged, so there is no need to tap Miss yourself. Owe some from before you started tracking, or need to correct a number? Just edit it directly below."
+           "Added automatically once a salat's day passes without it being logged, so there is no need to tap Miss yourself. Owe some from before you started tracking, or need to correct a number? Just edit it directly below."
           <div class="flex items-center gap-2 py-1.5 border-t border-brand-border/50 first:border-t-0">
            <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/60" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
             <path d="<53:0688da6a>">
@@ -503,7 +503,7 @@
              "Sat, Oct 10"
           <div class="pt-2.5 mt-1 border-t border-brand-border/50">
            <button class="text-brand-gold/80 hover:text-brand-gold text-[11px] underline underline-offset-2">
-            "Reset it in Salat settings"
+            "Reset it in Salat Tracker settings"
        <div class="rounded-card border border-brand-border bg-brand-deep shadow-elev-1 overflow-hidden">
         <button aria-expanded="false" class="w-full p-4 flex items-center justify-between gap-3 text-left">
          <p class="text-white/60 text-xs font-semibold uppercase tracking-wide">

@@ -157,7 +157,7 @@
          <p class="text-white/70 text-[11px] text-center pt-2 flex items-center justify-center gap-1">
           <svg aria-hidden="true" class="w-3 h-3 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
            <path d="<152:ad11e729>" stroke-linecap="round" stroke-linejoin="round">
-          "Missed includes prayers left unmarked on past days."
+          "Missed includes salat left unmarked on past days."
          <section class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4 space-y-3" data-testid="reset-tracker">
           <div>
            <h2 class="font-display text-white font-bold text-base flex items-center gap-2">
@@ -190,6 +190,6 @@
      <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
       <path d="<20:bdc9e2a5>" stroke-linecap="round" stroke-linejoin="round">
    <p class="text-white/70 text-sm leading-relaxed whitespace-pre-line">
-    "Your tracking history split into phases. A new phase starts each time you start Salat fresh (Settings, Fresh start). Each phase shows how many days it covered and your completion rate across them. The current phase updates live and already includes today's progress so far. Under the phases, the reset tracker lists your Salat fresh starts and your Kaza debt resets, with dates."
+    "Your tracking history split into phases. A new phase starts each time you start your salat fresh (Settings, Fresh start). Each phase shows how many days it covered and your completion rate across them. The current phase updates live and already includes today's progress so far. Under the phases, the reset tracker lists your fresh starts in Salat and your Kaza debt resets, with dates."
    <button class="inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-white/80 hover:text-white bg-brand-deep border border-brand-border hover:border-brand-emerald/40 shadow-elev-1 transition-colors w-full mt-4">
     "Close"

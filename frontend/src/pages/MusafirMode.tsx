@@ -158,7 +158,7 @@ export default function MusafirMode() {
         title={t('musafir.historyDeleteTitle', 'Remove this journey?')}
         message={t(
           'musafir.historyDeleteMessage',
-          'Its days will no longer count as travel days, so missed prayers from them move out of Travel kaza. Your prayer logs are not changed.'
+          'Its days will no longer count as travel days, so missed salat from them move out of Travel kaza. Your salat logs are not changed.'
         )}
         confirmLabel={t('musafir.historyDeleteConfirm', 'Remove')}
         onConfirm={() => {

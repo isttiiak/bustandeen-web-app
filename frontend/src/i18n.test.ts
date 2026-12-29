@@ -62,6 +62,6 @@ describe('Bangla day numbers', () => {
     };
     walk(bn, '');
     expect(found).toEqual([]);
-    expect(glued.test('রমযান · {{day}}তম দিন')).toBe(true); // the pattern does catch it
+    expect(glued.test('রমজান · {{day}}তম দিন')).toBe(true); // the pattern does catch it
   });
 });

@@ -158,7 +158,7 @@ export function SalatTimingAndReasons({
                       <p className="text-white/70 text-[10px]">
                         {t(
                           'salatAnalytics.howPrayedHint',
-                          'Prayers marked Done, prayers marked Kaza, and prayers you paid back from your kaza debt, in this period.'
+                          'Salat marked Done, salat marked Kaza, and salat you paid back from your kaza debt, in this period.'
                         )}
                       </p>
                     </>
@@ -199,7 +199,7 @@ export function SalatTimingAndReasons({
                 <p className="text-white/70 text-[10px]">
                   {t(
                     'salatAnalytics.missedReasonsHint',
-                    'Only counts prayers where you picked a reason after marking them missed. Picking a reason is optional.'
+                    'Only counts salat where you picked a reason after marking them missed. Picking a reason is optional.'
                   )}
                 </p>
               </div>
@@ -225,7 +225,7 @@ export function SalatBounceBackCard({
   const cells = bounceBack
     ? [
         {
-          label: t('salatAnalytics.bounceBackAfterSlip', 'After a day with a missed prayer'),
+          label: t('salatAnalytics.bounceBackAfterSlip', 'After a day with a missed salat'),
           rate: bounceBack.afterSlipRate ?? 0,
           days: bounceBack.afterSlipDays,
           box: 'border-brand-gold/25 bg-brand-gold/10',
@@ -256,7 +256,7 @@ export function SalatBounceBackCard({
             <p className="text-white/70 text-xs">
               {t(
                 'salatAnalytics.bounceBackDesc',
-                'After a day with a missed prayer, how often the next day has all five done.'
+                'After a day with a missed salat, how often the next day has all five done.'
               )}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

@@ -655,7 +655,7 @@
            "Paused for now"
           <ul class="space-y-1 text-white/80 list-disc pl-4 marker:text-brand-pink">
            <li>
-            "Ṣalāt: fully excused,"
+            "Salat: fully excused,"
             <span class="font-bold text-brand-pink">
              "never made up"
             "("
@@ -745,7 +745,7 @@
            <ul class="space-y-1 list-disc pl-4 marker:text-brand-gold">
             <li>
              <span class="font-bold text-white">
-              "Ṣalāt resumes"
+              "Salat resumes"
              ":"
              "perform wuḍū for each prayer time"
             <li>
@@ -849,7 +849,7 @@
      <span class="w-6 h-6 rounded-full grid place-items-center border text-[11px] font-bold flex-shrink-0 border-brand-border text-white/70">
       "3"
      <span class="text-xs leading-relaxed text-white/85">
-      "Perform a complete wuḍū as for prayer"
+      "Perform a complete wuḍū as for salat"
     <button aria-pressed="false" class="w-full flex items-start gap-3 rounded-control border border-brand-border bg-brand-surface/50 px-3 py-2.5 text-left">
      <span class="w-6 h-6 rounded-full grid place-items-center border text-[11px] font-bold flex-shrink-0 border-brand-border text-white/70">
       "4"
@@ -892,7 +892,7 @@
      ")"
     "."
    <p class="text-brand-emerald text-xs leading-relaxed">
-    "Then pray the ṣalāt of the time you're now in. There are no past prayers to make up"
+    "Then pray the salat of the time you're now in. There are no past salat to make up"
     "("
     <a class="underline underline-offset-2" href="https://sunnah.com/muslim:335" rel="noreferrer" target="_blank">
      "Muslim 335"

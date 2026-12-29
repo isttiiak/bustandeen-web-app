@@ -90,7 +90,7 @@ export function useSalatPrayerHandlers(
       isFuturePrayer(prayer, todayPrayerTimes?.times) &&
       !log?.prayers[prayer]?.jam
     ) {
-      toast.error(t('salatTracker.tooEarly', "This prayer's time hasn't arrived yet."), {
+      toast.error(t('salatTracker.tooEarly', "This salat's time hasn't arrived yet."), {
         id: 'salat-early',
         icon: <LockClosedIcon className="w-4 h-4 shrink-0" />,
       });

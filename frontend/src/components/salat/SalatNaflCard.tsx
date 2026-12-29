@@ -65,7 +65,7 @@ export default function SalatNaflCard({
                 <p
                   className={`font-bold text-sm leading-none ${naflEntry.completed ? 'text-brand-info' : 'text-white/70'}`}
                 >
-                  {t('salatTracker.naflPrayer', 'Nafl Prayer')}
+                  {t('salatTracker.naflPrayer', 'Nafl Salat')}
                 </p>
                 <p className="text-white/60 text-xs mt-0.5">
                   {naflEntry.completed && (naflEntry.types?.length ?? 0) > 0
@@ -76,7 +76,7 @@ export default function SalatNaflCard({
                         })
                         .filter(Boolean)
                         .join(', ')
-                    : t('salatTracker.voluntaryPrayers', 'voluntary prayers')}
+                    : t('salatTracker.voluntaryPrayers', 'voluntary salat')}
                 </p>
               </div>
             </div>

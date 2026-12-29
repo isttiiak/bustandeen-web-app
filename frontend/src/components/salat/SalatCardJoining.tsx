@@ -56,7 +56,7 @@ export default function SalatCardJoining({
                             started onward" (!isFuture): the latter never
                             closed once a prayer's time had passed, so Fajr's
                             guidance was still showing at Isha. Independently
-                            toggleable per emphasis (Salat settings). */}
+                            toggleable per emphasis (Salat Tracker settings). */}
       {/* Musafir jamʿ — pray the pair together. On Ẓuhr/Maghrib
                             (its own time, partner not yet due): taqdīm. On ʿAṣr/ʿIshāʾ
                             (its own time, partner still unprayed): taʾkhīr. */}

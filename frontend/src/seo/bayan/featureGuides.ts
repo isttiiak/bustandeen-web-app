@@ -11,14 +11,14 @@ export const FEATURE_GUIDES: Guide[] = [
     updated: '2026-12-14',
     text: {
       en: {
-        title: 'Auto-mark prayers',
-        summary: 'For those who pray all five: each prayer is marked Done when its time ends.',
+        title: 'Auto-mark salat',
+        summary: 'For those who pray all five: each salat is marked Done when its time ends.',
         sections: [
           {
             heading: 'What it is for',
             paragraphs: [
               'If you already pray all five every day, tapping Done five times a day can become a chore. Auto-mark does it for you, so you can give your attention to kaza, zikr, the Quran and voluntary worship.',
-              'It is a helper for your record, not a judge of your prayer. The app cannot know whether you prayed. That is why it is off until you turn it on, and why it asks you every few days if the marks are right.',
+              'It is a helper for your record, not a judge of your salat. The app cannot know whether you prayed. That is why it is off until you turn it on, and why it asks you every few days if the marks are right.',
               'If you are still building the habit, marking by hand is better: each tap is a small reminder.',
             ],
           },
@@ -26,15 +26,15 @@ export const FEATURE_GUIDES: Guide[] = [
             heading: 'Turning it on',
             paragraphs: ['You need to be signed in.'],
             steps: [
-              'Open Salat and tap the settings button at the top.',
-              'Switch on Auto-mark prayers. A short page explains what will be marked, when, and when you will be asked.',
+              'Open the Salat Tracker and tap the settings button at the top.',
+              'Switch on Auto-mark salat. A short page explains what will be marked, when, and when you will be asked.',
               'Tick "I understand" and tap Turn on.',
             ],
           },
           {
-            heading: 'When each prayer is marked',
+            heading: 'When each salat is marked',
             paragraphs: [
-              'A prayer is marked when its time is completely over, never earlier. Until then the card says when it will be marked.',
+              'A salat is marked when its time is completely over, never earlier. Until then the card says when it will be marked.',
             ],
             list: [
               'Fajr: at sunrise.',
@@ -45,9 +45,9 @@ export const FEATURE_GUIDES: Guide[] = [
             ],
           },
           {
-            heading: 'It starts with your next prayer',
+            heading: 'It starts with your next salat',
             paragraphs: [
-              'Prayers whose time had already begun when you turned it on are left for you to mark. Older days and your kaza count are not changed.',
+              'Salat whose time had already begun when you turned it on are left for you to mark. Older days and your kaza count are not changed.',
               'You do not need to keep the app open. The next time you open it, everything whose time has ended is marked.',
               'The times come from your saved place. Without one, a day is marked only once the whole day is over.',
             ],
@@ -59,36 +59,36 @@ export const FEATURE_GUIDES: Guide[] = [
             ],
             list: [
               'Place: at home, at the mosque or in jamat. Left off, no place is recorded, and your place statistics are not affected.',
-              'Tasbīḥ: marks it on each prayer and adds it to your zikr counter, in the style you chose in Salat settings (33, 33, 34, or 33 three times and the tahlīl).',
-              'Ayatul Kursi: marks it on each prayer and adds one to your zikr counter.',
-              'If Auto-count dhikr is off in Salat settings, Tasbīḥ and Ayatul Kursi are only ticked on the prayer and nothing is added to the counter.',
+              'Tasbīḥ: marks it on each salat and adds it to your zikr counter, in the style you chose in Salat Tracker settings (33, 33, 34, or 33 three times and the tahlīl).',
+              'Ayatul Kursi: marks it on each salat and adds one to your zikr counter.',
+              'If Auto-count dhikr is off in Salat Tracker settings, Tasbīḥ and Ayatul Kursi are only ticked on the salat and nothing is added to the counter.',
             ],
           },
           {
             heading: 'Changing a mark',
             paragraphs: [
-              'A prayer marked for you has a dashed Done and the words "Marked automatically". Tap Kaza or Miss to correct it, or Done to make it your own.',
-              'Your own mark always wins. The app never changes it, and a prayer you clear is not marked again.',
-              'When you change a prayer to Miss, the zikr that was added for it is taken back and the prayer joins your kaza count. Changing it to Kaza keeps the zikr.',
+              'A salat marked for you has a dashed Done and the words "Marked automatically". Tap Kaza or Miss to correct it, or Done to make it your own.',
+              'Your own mark always wins. The app never changes it, and a salat you clear is not marked again.',
+              'When you change a salat to Miss, the zikr that was added for it is taken back and the salat joins your kaza count. Changing it to Kaza keeps the zikr.',
             ],
           },
           {
             heading: 'The check-in',
             paragraphs: [
               'Every 3 days the app asks: did you pray all of these? You can choose 3, 5 or 7 days, or your own number from 1 to 30. The question covers the app until you answer.',
-              'For example, you turn it on during Dhuhr on Monday. ʿAṣr is the first prayer marked. On Thursday you are asked about Monday to Wednesday. Answer that day, and the next check-in is on Sunday.',
+              'For example, you turn it on during Dhuhr on Monday. ʿAṣr is the first salat marked. On Thursday you are asked about Monday to Wednesday. Answer that day, and the next check-in is on Sunday.',
             ],
             list: [
               'Yes, I prayed them all: the marks stay and the next check-in is set.',
-              'Some were Kaza or Miss: a table of your prayers opens. Tap one once for Kaza, twice for Miss, then save.',
+              'Some were Kaza or Miss: a table of your salat opens. Tap one once for Kaza, twice for Miss, then save.',
               'Turn off auto-mark: the marks already made stay.',
             ],
           },
           {
             heading: 'If you do not answer',
             paragraphs: [
-              'From the day of the check-in, new prayers wait. They are neither Done nor Miss, and nothing is added to your kaza count, however long you are away.',
-              'When you come back, you answer for the waiting days too. If you turn the mode off instead, those days are listed on the Salat page for you to mark.',
+              'From the day of the check-in, new salat wait. They are neither Done nor Miss, and nothing is added to your kaza count, however long you are away.',
+              'When you come back, you answer for the waiting days too. If you turn the mode off instead, those days are listed on the Salat Tracker page for you to mark.',
             ],
           },
           {
@@ -96,61 +96,61 @@ export const FEATURE_GUIDES: Guide[] = [
             paragraphs: [],
             list: [
               "Friday: for brothers, Dhuhr is marked as Jumu'ah at the mosque. For sisters it is an ordinary Dhuhr.",
-              "On a journey (Musafir): no Jumu'ah is marked. If your madhab lets you join prayers on a journey, Dhuhr waits until sunset and Maghrib until Fajr, because you may still pray them with the next one. The app never says that you shortened or joined a prayer.",
-              'Rayhanah: excused prayers are never marked. If you log a period late, the automatic marks on those prayers and their zikr are taken back.',
+              "On a journey (Musafir): no Jumu'ah is marked. If your madhab lets you join salat on a journey, Dhuhr waits until sunset and Maghrib until Fajr, because you may still pray them with the next one. The app never says that you shortened or joined a salat.",
+              'Rayhanah: excused salat are never marked. If you log a period late, the automatic marks on those salat and their zikr are taken back.',
             ],
           },
           {
             heading: 'Streaks and friends',
             paragraphs: [
-              'Prayers marked for you count in your streak and your statistics, and in what friends see if you share it, like any other Done.',
+              'Salat marked for you count in your streak and your statistics, and in what friends see if you share it, like any other Done.',
             ],
           },
           {
             heading: 'Your privacy',
             paragraphs: [
-              'Your location stays on your device. The app works out the times there, and tells our server which of today’s prayers have begun or ended and whether you are on a journey, but not where you are.',
+              'Your location stays on your device. The app works out the times there, and tells our server which of today’s salat have begun or ended and whether you are on a journey, but not where you are.',
             ],
           },
           {
             heading: 'Turning it off',
             paragraphs: [
-              'Use the same switch at any time. Prayers already marked stay as they are. From then on you mark by hand again, and an unmarked prayer is counted as before.',
+              'Use the same switch at any time. Salat already marked stay as they are. From then on you mark by hand again, and an unmarked salat is counted as before.',
             ],
           },
         ],
         note: {
           after: 5,
           bold: 'Please correct a wrong mark.',
-          text: ' A prayer you missed should not stay as Done: change it to Miss, so that your kaza count is right.',
+          text: ' A salat you missed should not stay as Done: change it to Miss, so that your kaza count is right.',
         },
-        cta: 'Open Salat',
+        cta: 'Open the Salat Tracker',
       },
       bn: {
-        title: 'নামায নিজে থেকে চিহ্নিত করা',
-        summary: 'যারা পাঁচ ওয়াক্তই পড়েন: প্রতিটি নামাযের সময় শেষ হলে সেটি সম্পন্ন হিসেবে চিহ্নিত হয়।',
+        title: 'নামাজ নিজে থেকে চিহ্নিত করা',
+        summary: 'যারা পাঁচ ওয়াক্তই পড়েন: প্রতিটি নামাজের সময় শেষ হলে সেটি সম্পন্ন হিসেবে চিহ্নিত হয়।',
         sections: [
           {
             heading: 'এটি কেন',
             paragraphs: [
               'আপনি যদি প্রতিদিন পাঁচ ওয়াক্তই পড়েন, তাহলে দিনে পাঁচবার সম্পন্ন চাপা ঝামেলা মনে হতে পারে। এটি চালু থাকলে অ্যাপ আপনার হয়ে চিহ্ন দেয়, আর আপনি কাযা, যিকির, কুরআন ও নফল ইবাদতে মন দিতে পারেন।',
-              'এটি আপনার হিসাব রাখতে সাহায্য করে, আপনার নামাযের বিচার করে না। আপনি নামায পড়েছেন কি না তা অ্যাপ জানতে পারে না। তাই আপনি চালু না করা পর্যন্ত এটি বন্ধ থাকে, আর কয়েক দিন পরপর জিজ্ঞেস করে চিহ্নগুলো ঠিক আছে কি না।',
-              'নামাযের অভ্যাস এখনো গড়ে উঠছে এমন হলে নিজে চিহ্ন দেওয়াই ভালো: প্রতিটি চাপ একটি ছোট স্মরণ।',
+              'এটি আপনার হিসাব রাখতে সাহায্য করে, আপনার নামাজের বিচার করে না। আপনি নামাজ পড়েছেন কি না তা অ্যাপ জানতে পারে না। তাই আপনি চালু না করা পর্যন্ত এটি বন্ধ থাকে, আর কয়েক দিন পরপর জিজ্ঞেস করে চিহ্নগুলো ঠিক আছে কি না।',
+              'নামাজের অভ্যাস এখনো গড়ে উঠছে এমন হলে নিজে চিহ্ন দেওয়াই ভালো: প্রতিটি চাপ একটি ছোট স্মরণ।',
             ],
           },
           {
             heading: 'যেভাবে চালু করবেন',
             paragraphs: ['আগে সাইন ইন করা থাকতে হবে।'],
             steps: [
-              'নামায খুলে উপরের সেটিংস বোতামে চাপ দিন।',
-              '"নামায নিজে থেকে চিহ্নিত করা" চালু করুন। কী চিহ্নিত হবে, কখন হবে, আর কবে আপনাকে জিজ্ঞেস করা হবে তা ছোট একটি পাতায় দেখানো হবে।',
+              'নামাজ খুলে উপরের সেটিংস বোতামে চাপ দিন।',
+              '"নামাজ নিজে থেকে চিহ্নিত করা" চালু করুন। কী চিহ্নিত হবে, কখন হবে, আর কবে আপনাকে জিজ্ঞেস করা হবে তা ছোট একটি পাতায় দেখানো হবে।',
               '"আমি বুঝেছি" লেখায় টিক দিয়ে চালু করুন চাপুন।',
             ],
           },
           {
-            heading: 'কোন নামায কখন চিহ্নিত হয়',
+            heading: 'কোন নামাজ কখন চিহ্নিত হয়',
             paragraphs: [
-              'নামাযের সময় পুরোপুরি শেষ হলেই চিহ্ন পড়ে, তার আগে নয়। ততক্ষণ কার্ডে লেখা থাকে কখন চিহ্নিত হবে।',
+              'নামাজের সময় পুরোপুরি শেষ হলেই চিহ্ন পড়ে, তার আগে নয়। ততক্ষণ কার্ডে লেখা থাকে কখন চিহ্নিত হবে।',
             ],
             list: [
               'ফজর: সূর্যোদয়ে।',
@@ -161,11 +161,11 @@ export const FEATURE_GUIDES: Guide[] = [
             ],
           },
           {
-            heading: 'শুরু হয় আপনার পরের নামায থেকে',
+            heading: 'শুরু হয় আপনার পরের নামাজ থেকে',
             paragraphs: [
-              'চালু করার সময় যে নামাযের সময় শুরু হয়ে গেছে, সেগুলো আপনি নিজে চিহ্নিত করবেন। আগের দিনগুলো ও আপনার কাযার হিসাব বদলায় না।',
-              'অ্যাপ খোলা রাখতে হবে না। পরের বার খুললেই যে নামাযগুলোর সময় শেষ হয়েছে সেগুলো চিহ্নিত হয়ে যাবে।',
-              'সময় হিসাব হয় আপনার সংরক্ষিত স্থান থেকে। স্থান দেওয়া না থাকলে পুরো দিন শেষ হওয়ার পর সেই দিনের নামায চিহ্নিত হয়।',
+              'চালু করার সময় যে নামাজের সময় শুরু হয়ে গেছে, সেগুলো আপনি নিজে চিহ্নিত করবেন। আগের দিনগুলো ও আপনার কাযার হিসাব বদলায় না।',
+              'অ্যাপ খোলা রাখতে হবে না। পরের বার খুললেই যে নামাজগুলোর সময় শেষ হয়েছে সেগুলো চিহ্নিত হয়ে যাবে।',
+              'সময় হিসাব হয় আপনার সংরক্ষিত স্থান থেকে। স্থান দেওয়া না থাকলে পুরো দিন শেষ হওয়ার পর সেই দিনের নামাজ চিহ্নিত হয়।',
             ],
           },
           {
@@ -175,36 +175,36 @@ export const FEATURE_GUIDES: Guide[] = [
             ],
             list: [
               'স্থান: বাড়িতে, মসজিদে বা জামাতে। বন্ধ রাখলে কোনো স্থান লেখা হয় না, আর আপনার স্থানের পরিসংখ্যানেও প্রভাব পড়ে না।',
-              'তাসবীহ: প্রতিটি নামাযে চিহ্ন দেয় এবং আপনার যিকির কাউন্টারে যোগ করে, নামাযের সেটিংসে আপনার বেছে নেওয়া নিয়মে (৩৩, ৩৩, ৩৪, অথবা তিনবার ৩৩ ও তাহলীল)।',
-              'আয়াতুল কুরসি: প্রতিটি নামাযে চিহ্ন দেয় এবং যিকির কাউন্টারে এক যোগ করে।',
-              'নামাযের সেটিংসে "যিকির নিজে থেকেই যোগ হোক" বন্ধ থাকলে তাসবীহ ও আয়াতুল কুরসি শুধু নামাযে টিক হয়, কাউন্টারে কিছু যোগ হয় না।',
+              'তাসবীহ: প্রতিটি নামাজে চিহ্ন দেয় এবং আপনার যিকির কাউন্টারে যোগ করে, নামাজ ট্র্যাকার সেটিংসে আপনার বেছে নেওয়া নিয়মে (৩৩, ৩৩, ৩৪, অথবা তিনবার ৩৩ ও তাহলীল)।',
+              'আয়াতুল কুরসি: প্রতিটি নামাজে চিহ্ন দেয় এবং যিকির কাউন্টারে এক যোগ করে।',
+              'নামাজ ট্র্যাকার সেটিংসে "যিকির নিজে থেকেই যোগ হোক" বন্ধ থাকলে তাসবীহ ও আয়াতুল কুরসি শুধু নামাজে টিক হয়, কাউন্টারে কিছু যোগ হয় না।',
             ],
           },
           {
             heading: 'চিহ্ন বদলানো',
             paragraphs: [
               'অ্যাপের দেওয়া চিহ্নে সম্পন্ন বোতামের চারপাশে কাটা কাটা দাগ থাকে, আর লেখা থাকে "নিজে থেকে চিহ্নিত"। ঠিক করতে কাযা বা ছুটে গেছে চাপুন, অথবা সম্পন্ন চেপে নিজে নিশ্চিত করুন।',
-              'আপনার দেওয়া চিহ্নই সবসময় থাকে। অ্যাপ সেটি বদলায় না, আর আপনি যে নামাযের চিহ্ন তুলে দেন তাতে আবার চিহ্ন দেয় না।',
-              'কোনো নামায ছুটে গেছে করলে তার জন্য যোগ হওয়া যিকির বাদ যায় এবং নামাযটি কাযার হিসাবে যোগ হয়। কাযা করলে যিকির থেকে যায়।',
+              'আপনার দেওয়া চিহ্নই সবসময় থাকে। অ্যাপ সেটি বদলায় না, আর আপনি যে নামাজের চিহ্ন তুলে দেন তাতে আবার চিহ্ন দেয় না।',
+              'কোনো নামাজ ছুটে গেছে করলে তার জন্য যোগ হওয়া যিকির বাদ যায় এবং নামাজটি কাযার হিসাবে যোগ হয়। কাযা করলে যিকির থেকে যায়।',
             ],
           },
           {
             heading: 'কয়েক দিন পরপর যাচাই',
             paragraphs: [
-              'প্রতি ৩ দিন পরপর অ্যাপ জিজ্ঞেস করে: এই নামাযগুলো কি সব পড়েছেন? আপনি ৩, ৫ বা ৭ দিন, কিংবা ১ থেকে ৩০ এর মধ্যে নিজের পছন্দের সংখ্যা বেছে নিতে পারেন। উত্তর না দেওয়া পর্যন্ত প্রশ্নটি পুরো অ্যাপ ঢেকে রাখে।',
-              'যেমন, সোমবার যুহরের সময় চালু করলেন। প্রথম চিহ্নিত হবে আসর। বৃহস্পতিবার আপনাকে সোম থেকে বুধবারের নামায নিয়ে জিজ্ঞেস করা হবে। সেদিনই উত্তর দিলে পরের বার জিজ্ঞেস করা হবে রবিবার।',
+              'প্রতি ৩ দিন পরপর অ্যাপ জিজ্ঞেস করে: এই নামাজগুলো কি সব পড়েছেন? আপনি ৩, ৫ বা ৭ দিন, কিংবা ১ থেকে ৩০ এর মধ্যে নিজের পছন্দের সংখ্যা বেছে নিতে পারেন। উত্তর না দেওয়া পর্যন্ত প্রশ্নটি পুরো অ্যাপ ঢেকে রাখে।',
+              'যেমন, সোমবার যুহরের সময় চালু করলেন। প্রথম চিহ্নিত হবে আসর। বৃহস্পতিবার আপনাকে সোম থেকে বুধবারের নামাজ নিয়ে জিজ্ঞেস করা হবে। সেদিনই উত্তর দিলে পরের বার জিজ্ঞেস করা হবে রবিবার।',
             ],
             list: [
               'হ্যাঁ, সব পড়েছি: চিহ্নগুলো থাকে এবং পরের যাচাইয়ের তারিখ ঠিক হয়।',
-              'কিছু কাযা বা ছুটে গেছে: আপনার নামাযের একটি ছক খোলে। একবার চাপলে কাযা, দুইবার চাপলে ছুটে গেছে, তারপর সংরক্ষণ করুন।',
+              'কিছু কাযা বা ছুটে গেছে: আপনার নামাজের একটি ছক খোলে। একবার চাপলে কাযা, দুইবার চাপলে ছুটে গেছে, তারপর সংরক্ষণ করুন।',
               'নিজে থেকে চিহ্নিত করা বন্ধ করুন: আগের চিহ্নগুলো থেকে যায়।',
             ],
           },
           {
             heading: 'উত্তর না দিলে',
             paragraphs: [
-              'যাচাইয়ের দিন থেকে নতুন নামায অপেক্ষায় থাকে। সেগুলো সম্পন্নও নয়, ছুটে যাওয়াও নয়, আর যত দিনই দূরে থাকুন কাযার হিসাবে কিছু যোগ হয় না।',
-              'ফিরে এসে অপেক্ষায় থাকা দিনগুলোর উত্তরও একসাথে দেবেন। তার বদলে এটি বন্ধ করলে দিনগুলো নামাযের পাতায় দেখানো হয়, যেন আপনি নিজে চিহ্নিত করতে পারেন।',
+              'যাচাইয়ের দিন থেকে নতুন নামাজ অপেক্ষায় থাকে। সেগুলো সম্পন্নও নয়, ছুটে যাওয়াও নয়, আর যত দিনই দূরে থাকুন কাযার হিসাবে কিছু যোগ হয় না।',
+              'ফিরে এসে অপেক্ষায় থাকা দিনগুলোর উত্তরও একসাথে দেবেন। তার বদলে এটি বন্ধ করলে দিনগুলো নামাজের পাতায় দেখানো হয়, যেন আপনি নিজে চিহ্নিত করতে পারেন।',
             ],
           },
           {
@@ -212,35 +212,35 @@ export const FEATURE_GUIDES: Guide[] = [
             paragraphs: [],
             list: [
               'শুক্রবার: ভাইদের জন্য যুহর মসজিদে জুমুআ হিসেবে চিহ্নিত হয়। বোনদের জন্য এটি সাধারণ যুহর।',
-              'সফরে (মুসাফির): জুমুআ চিহ্নিত হয় না। আপনার মাযহাবে সফরে দুই নামায একসাথে পড়ার সুযোগ থাকলে যুহর সূর্যাস্ত পর্যন্ত আর মাগরিব ফজর পর্যন্ত অপেক্ষা করে, কারণ তখনো পরেরটির সাথে পড়া যায়। কোনো নামায কসর করেছেন বা একসাথে পড়েছেন, অ্যাপ নিজে থেকে এমন কিছু লেখে না।',
-              'রায়হানাহ: অব্যাহতির নামায কখনো চিহ্নিত হয় না। মাসিকের তারিখ দেরিতে লিখলে সেই নামাযগুলোর স্বয়ংক্রিয় চিহ্ন ও তাদের যিকির বাদ যায়।',
+              'সফরে (মুসাফির): জুমুআ চিহ্নিত হয় না। আপনার মাযহাবে সফরে দুই নামাজ একসাথে পড়ার সুযোগ থাকলে যুহর সূর্যাস্ত পর্যন্ত আর মাগরিব ফজর পর্যন্ত অপেক্ষা করে, কারণ তখনো পরেরটির সাথে পড়া যায়। কোনো নামাজ কসর করেছেন বা একসাথে পড়েছেন, অ্যাপ নিজে থেকে এমন কিছু লেখে না।',
+              'রায়হানাহ: অব্যাহতির নামাজ কখনো চিহ্নিত হয় না। মাসিকের তারিখ দেরিতে লিখলে সেই নামাজগুলোর স্বয়ংক্রিয় চিহ্ন ও তাদের যিকির বাদ যায়।',
             ],
           },
           {
             heading: 'ধারাবাহিকতা ও বন্ধু',
             paragraphs: [
-              'অ্যাপের চিহ্নিত নামায অন্য যেকোনো সম্পন্ন নামাযের মতোই আপনার ধারাবাহিকতা ও পরিসংখ্যানে গোনা হয়, আর আপনি শেয়ার করলে বন্ধুরা যা দেখে তাতেও।',
+              'অ্যাপের চিহ্নিত নামাজ অন্য যেকোনো সম্পন্ন নামাজের মতোই আপনার ধারাবাহিকতা ও পরিসংখ্যানে গোনা হয়, আর আপনি শেয়ার করলে বন্ধুরা যা দেখে তাতেও।',
             ],
           },
           {
             heading: 'আপনার গোপনীয়তা',
             paragraphs: [
-              'আপনার অবস্থান আপনার ডিভাইসেই থাকে। সময় সেখানেই হিসাব হয়, আর আমাদের সার্ভারকে জানানো হয় আজকের কোন নামাযগুলোর সময় শুরু বা শেষ হয়েছে এবং আপনি সফরে আছেন কি না, কিন্তু আপনি কোথায় আছেন তা নয়।',
+              'আপনার অবস্থান আপনার ডিভাইসেই থাকে। সময় সেখানেই হিসাব হয়, আর আমাদের সার্ভারকে জানানো হয় আজকের কোন নামাজগুলোর সময় শুরু বা শেষ হয়েছে এবং আপনি সফরে আছেন কি না, কিন্তু আপনি কোথায় আছেন তা নয়।',
             ],
           },
           {
             heading: 'বন্ধ করা',
             paragraphs: [
-              'যেকোনো সময় একই সুইচ দিয়ে বন্ধ করতে পারেন। আগে চিহ্নিত নামায যেমন আছে তেমনই থাকে। এরপর থেকে আবার নিজে চিহ্ন দেবেন, আর চিহ্ন না দেওয়া নামায আগের নিয়মেই গোনা হবে।',
+              'যেকোনো সময় একই সুইচ দিয়ে বন্ধ করতে পারেন। আগে চিহ্নিত নামাজ যেমন আছে তেমনই থাকে। এরপর থেকে আবার নিজে চিহ্ন দেবেন, আর চিহ্ন না দেওয়া নামাজ আগের নিয়মেই গোনা হবে।',
             ],
           },
         ],
         note: {
           after: 5,
           bold: 'ভুল চিহ্ন ঠিক করে দিন।',
-          text: ' যে নামায ছুটে গেছে সেটি সম্পন্ন হিসেবে রেখে দেবেন না: ছুটে গেছে করে দিন, যেন আপনার কাযার হিসাব ঠিক থাকে।',
+          text: ' যে নামাজ ছুটে গেছে সেটি সম্পন্ন হিসেবে রেখে দেবেন না: ছুটে গেছে করে দিন, যেন আপনার কাযার হিসাব ঠিক থাকে।',
         },
-        cta: 'নামায খুলুন',
+        cta: 'নামাজ খুলুন',
       },
     },
   },
@@ -887,7 +887,7 @@ export const FEATURE_GUIDES: Guide[] = [
           {
             heading: 'Settings for each part',
             paragraphs: [
-              'Prayer times, Salat, Quran and the others keep their own settings. A tap here opens them for you, so you do not have to look for the gear icon first. The zikr library is here too.',
+              'Prayer times, the Salat Tracker, Quran and the others keep their own settings. A tap here opens them for you, so you do not have to look for the gear icon first. The zikr library is here too.',
             ],
           },
           {
@@ -933,7 +933,7 @@ export const FEATURE_GUIDES: Guide[] = [
             paragraphs: ['সবার উপরে তিনটি জিনিস।'],
             list: [
               'ভাষা: English বা বাংলা চাপুন।',
-              'নামাযের সময়ের অবস্থান: দেখুন, বদলান বা মুছুন। এটি আপনার ডিভাইসের বাইরে যায় না।',
+              'নামাজের সময়ের অবস্থান: দেখুন, বদলান বা মুছুন। এটি আপনার ডিভাইসের বাইরে যায় না।',
               'আমি সফরে আছি: মুসাফির মোড চালু বা বন্ধ করে। চালু থাকলে নিচের একটি সারি থেকে সফরের বিস্তারিত খোলে।',
             ],
           },
@@ -949,7 +949,7 @@ export const FEATURE_GUIDES: Guide[] = [
           {
             heading: 'প্রতিটি অংশের সেটিংস',
             paragraphs: [
-              'নামাযের সময়, সালাত, কুরআন ও অন্য অংশগুলোর নিজের সেটিংস আছে। এখানে চাপলে সরাসরি সেটিই খোলে, আগে গিয়ার আইকন খুঁজতে হয় না। যিকির লাইব্রেরিও এখানে।',
+              'নামাজের সময়, নামাজ, কুরআন ও অন্য অংশগুলোর নিজের সেটিংস আছে। এখানে চাপলে সরাসরি সেটিই খোলে, আগে গিয়ার আইকন খুঁজতে হয় না। যিকির লাইব্রেরিও এখানে।',
             ],
           },
           {

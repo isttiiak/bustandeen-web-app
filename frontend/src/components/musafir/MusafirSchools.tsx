@@ -29,7 +29,7 @@ export default function MusafirSchools({ page }: { page: MusafirPage }) {
           [
             [MapIcon, t('musafir.rowDistance', 'Minimum distance'), 'distance'],
             [BuildingOfficeIcon, t('musafir.rowStay', 'Staying at one place'), 'stay'],
-            [LinkIcon, t('musafir.rowJam', 'Joining prayers'), 'jam'],
+            [LinkIcon, t('musafir.rowJam', 'Joining salat'), 'jam'],
           ] as const
         ).map(([Icon, label, key]) => (
           <div key={key}>

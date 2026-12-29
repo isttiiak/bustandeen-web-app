@@ -45,7 +45,7 @@ const ENTRIES: Record<DaifTopic, DaifEntry> = {
     claim:
       'That Ramadan divides into ten days of mercy (raḥmah), ten of forgiveness (maghfirah) and ten of freedom from the Fire (ʿitq min an-nār).',
     claimBn:
-      'যে রমযান তিন ভাগে বিভক্ত — দশ দিন রহমতের (raḥmah), দশ দিন ক্ষমার (maghfirah), এবং দশ দিন জাহান্নাম থেকে মুক্তির (ʿitq min an-nār)।',
+      'যে রমজান তিন ভাগে বিভক্ত — দশ দিন রহমতের (raḥmah), দশ দিন ক্ষমার (maghfirah), এবং দশ দিন জাহান্নাম থেকে মুক্তির (ʿitq min an-nār)।',
     source: 'Ṣaḥīḥ Ibn Khuzaymah 1887 — the Salmān al-Fārisī (ra) sermon',
     sourceBn: 'সহীহ ইবনে খুযাইমাহ ১৮৮৭ — সালমান আল-ফারিসী (রা)-এর খুতবা',
     sourceUrl:
@@ -66,7 +66,7 @@ const ENTRIES: Record<DaifTopic, DaifEntry> = {
     claim:
       'That a voluntary act in Ramadan carries the reward of an obligatory one, and an obligatory act the reward of seventy.',
     claimBn:
-      'যে রমযানে একটি নফল আমল একটি ফরযের সওয়াব বহন করে, এবং একটি ফরয আমল সত্তরটি ফরযের সওয়াব বহন করে।',
+      'যে রমজানে একটি নফল আমল একটি ফরযের সওয়াব বহন করে, এবং একটি ফরয আমল সত্তরটি ফরযের সওয়াব বহন করে।',
     source: 'Ṣaḥīḥ Ibn Khuzaymah 1887 — the same Salmān al-Fārisī sermon',
     sourceBn: 'সহীহ ইবনে খুযাইমাহ ১৮৮৭ — একই সালমান আল-ফারিসীর খুতবা',
     sourceUrl: 'https://islamqa.info/en/answers/21364',
@@ -79,7 +79,7 @@ const ENTRIES: Record<DaifTopic, DaifEntry> = {
     practice:
       'Bustandeen shows it because it is so widely quoted that silence would be more confusing than disclosure, but always beside an authentic alternative. Ramadan\'s established virtue needs no weak support: "When Ramadan begins, the gates of Paradise are opened…" (Ṣaḥīḥ al-Bukhārī 1898).',
     practiceBn:
-      'Bustandeen এটি দেখায় কারণ এটি এত ব্যাপকভাবে উদ্ধৃত হয় যে চুপ থাকার চেয়ে প্রকাশ করাই বেশি স্পষ্ট, তবে সবসময় একটি সহীহ বিকল্পের পাশে। রমযানের প্রতিষ্ঠিত ফযীলতের জন্য কোনো দুর্বল সমর্থনের প্রয়োজন নেই: "রমযান শুরু হলে জান্নাতের দরজাগুলো খুলে দেওয়া হয়…" (সহীহ বুখারী ১৮৯৮)।',
+      'Bustandeen এটি দেখায় কারণ এটি এত ব্যাপকভাবে উদ্ধৃত হয় যে চুপ থাকার চেয়ে প্রকাশ করাই বেশি স্পষ্ট, তবে সবসময় একটি সহীহ বিকল্পের পাশে। রমজানের প্রতিষ্ঠিত ফযীলতের জন্য কোনো দুর্বল সমর্থনের প্রয়োজন নেই: "রমযান শুরু হলে জান্নাতের দরজাগুলো খুলে দেওয়া হয়…" (সহীহ বুখারী ১৮৯৮)।',
   },
   'waqiah-poverty': {
     id: 'waqiah-poverty',
