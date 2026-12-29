@@ -40,13 +40,13 @@
        <span class="font-display font-bold text-white text-sm hidden sm:inline group-hover:text-brand-emerald transition-colors">
         "Bustandeen"
       <div class="flex items-center gap-0.5 min-w-0">
-       <button aria-label="ফিরুন: সালাত ট্র্যাকার" class="flex items-center gap-1 px-2 py-1.5 rounded-xl border border-brand-border/60 bg-brand-deep/60 hover:shadow-hover text-white/80 hover:text-white hover:bg-white/10 transition-all text-xs font-medium flex-shrink-0">
+       <button aria-label="ফিরুন: নামাজ ট্র্যাকার" class="flex items-center gap-1 px-2 py-1.5 rounded-xl border border-brand-border/60 bg-brand-deep/60 hover:shadow-hover text-white/80 hover:text-white hover:bg-white/10 transition-all text-xs font-medium flex-shrink-0">
         <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
          <path d="<35:e79ca031>" stroke-linecap="round" stroke-linejoin="round">
         <span class="hidden sm:inline">
          <svg aria-hidden="true" class="inline w-3.5 h-3.5 -mt-0.5" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
           <path d="<105:cc4257f9>">
-         "সালাত ট্র্যাকার"
+         "নামাজ ট্র্যাকার"
        <div class="flex items-center gap-1 min-w-0 pl-1">
         <span class="text-white/15 text-sm hidden sm:inline">
          "|"
@@ -90,11 +90,11 @@
         <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1 leading-tight">
          "সফরে যাচ্ছেন?"
         <p class="text-white/80 text-sm mt-2 leading-relaxed">
-         "সালাত ট্র্যাকার থেকে শুরু করুন। আজ যা চিহ্ন দিয়েছেন তা দেখে অ্যাপ শুধু বাকিটুকু জিজ্ঞেস করবে।"
-        <a class="btn-solid inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-on-color bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 transition disabled:opacity-50 disabled:cursor-not-allowed w-full min-h-[48px] mt-4" data-discover="true" href="/salat?journey=1">
+         "নামাজ ট্র্যাকারে আজ যা চিহ্ন দিয়েছেন তা দেখে অ্যাপ শুধু বাকিটুকু জিজ্ঞেস করবে।"
+        <button class="btn-solid inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-on-color bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 transition disabled:opacity-50 disabled:cursor-not-allowed w-full min-h-[48px] mt-4" type="button">
          <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path d="<587:fc8297e1>" stroke-linecap="round" stroke-linejoin="round">
-         "সালাত ট্র্যাকারে যান"
+         "মুসাফির মোড চালু করুন"
        <div aria-label="মুসাফির মোড" class="grid grid-cols-3 gap-2" role="group">
         <button aria-pressed="true" class="min-h-[44px] rounded-control border px-1 text-[13px] font-bold leading-tight transition-colors bg-brand-emerald/20 border-brand-emerald text-white ring-1 ring-inset ring-brand-emerald shadow-elev-1" type="button">
          "নির্দেশিকা"
@@ -132,7 +132,7 @@
              <path d="<573:bd7b4ae2>" stroke-linecap="round" stroke-linejoin="round">
            <span class="flex-1 min-w-0">
             <span class="block text-white font-bold text-sm leading-snug">
-             "কসর: চার রাকাতের নামায দুই রাকাত"
+             "কসর: চার রাকাতের নামাজ দুই রাকাত"
             <span class="block text-white/70 text-xs mt-0.5 leading-relaxed">
              "যুহর, আসর ও এশা দুই রাকাত। ফজর দুই আর মাগরিব তিন রাকাতই থাকে।"
            <svg aria-hidden="true" class="w-4 h-4 mt-1 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -168,7 +168,7 @@
              <path d="<169:50f54e3a>" stroke-linecap="round" stroke-linejoin="round">
            <span class="flex-1 min-w-0">
             <span class="block text-white font-bold text-sm leading-snug">
-             "জমা: দুই নামায একসাথে"
+             "জমা: দুই নামাজ একসাথে"
             <span class="block text-white/70 text-xs mt-0.5 leading-relaxed">
              "যুহর-আসর, মাগরিব-এশা; আগের ওয়াক্তে (তাকদীম) বা পরের ওয়াক্তে (তা’খীর)।"
            <svg aria-hidden="true" class="w-4 h-4 mt-1 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -180,7 +180,7 @@
              <path d="<180:c33b6451>" stroke-linecap="round" stroke-linejoin="round">
            <span class="flex-1 min-w-0">
             <span class="block text-white font-bold text-sm leading-snug">
-             "সুন্নাত নামায: হালকা করুন, তবে দুটি রাখুন"
+             "সুন্নাত নামাজ: হালকা করুন, তবে দুটি রাখুন"
             <span class="block text-white/70 text-xs mt-0.5 leading-relaxed">
              "সফরে সুন্নাতে রাতিবা ছাড়া যায়। ফজরের দুই রাকাত সুন্নাত ও বিতর রাখুন।"
            <svg aria-hidden="true" class="w-4 h-4 mt-1 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -192,7 +192,7 @@
              <path d="<417:e877107a>" stroke-linecap="round" stroke-linejoin="round">
            <span class="flex-1 min-w-0">
             <span class="block text-white font-bold text-sm leading-snug">
-             "যানবাহনে ফরয নামায"
+             "যানবাহনে ফরয নামাজ"
             <span class="block text-white/70 text-xs mt-0.5 leading-relaxed">
              "ফরয কিবলামুখী হয়ে, সম্ভব হলে দাঁড়িয়ে। বিরতির পরিকল্পনা করুন, বা জমা করে ওয়াক্ত ধরুন।"
            <svg aria-hidden="true" class="w-4 h-4 mt-1 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -228,9 +228,9 @@
              <path d="<48:d9d3fbc7>" stroke-linecap="round" stroke-linejoin="round">
            <span class="flex-1 min-w-0">
             <span class="block text-white font-bold text-sm leading-snug">
-             "সফরে নামায ছুটে গেছে?"
+             "সফরে নামাজ ছুটে গেছে?"
             <span class="block text-white/70 text-xs mt-0.5 leading-relaxed">
-             "সফরের নামায হিসেবেই কাযা করুন: সফরে থাকলে দুই রাকাত। বাড়িতে ফিরলে মাযহাবে মতভেদ আছে।"
+             "সফরের নামাজ হিসেবেই কাযা করুন: সফরে থাকলে দুই রাকাত। বাড়িতে ফিরলে মাযহাবে মতভেদ আছে।"
            <svg aria-hidden="true" class="w-4 h-4 mt-1 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
          <div class="rounded-control border bg-brand-deep shadow-elev-1 overflow-hidden transition-colors border-brand-border">
@@ -307,17 +307,17 @@
             <p class="text-[10px] font-bold uppercase text-brand-emerald">
              "শাফিঈ · মালিকী · হাম্বলী"
             <p class="text-white/80 text-xs mt-0.5 leading-relaxed">
-             "গন্তব্যে ৪ দিন বা বেশি থাকার নিয়ত করলে (আসা-যাওয়ার দিন বাদে) পৌঁছানো থেকেই পূর্ণ নামায।"
+             "গন্তব্যে ৪ দিন বা বেশি থাকার নিয়ত করলে (আসা-যাওয়ার দিন বাদে) পৌঁছানো থেকেই পূর্ণ নামাজ।"
            <div class="rounded-control border p-2.5 border-brand-border bg-shade/20">
             <p class="text-[10px] font-bold uppercase text-white/60">
              "হানাফী"
             <p class="text-white/80 text-xs mt-0.5 leading-relaxed">
-             "এক জায়গায় ১৫ দিন বা বেশি থাকার নিয়ত করলে পূর্ণ নামায। এর কম হলে কসর চলবে।"
+             "এক জায়গায় ১৫ দিন বা বেশি থাকার নিয়ত করলে পূর্ণ নামাজ। এর কম হলে কসর চলবে।"
          <div>
           <p class="text-white/75 text-[11px] font-bold uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
            <svg aria-hidden="true" class="w-4 h-4 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<169:50f54e3a>" stroke-linecap="round" stroke-linejoin="round">
-           "নামায জমা করা"
+           "নামাজ জমা করা"
           <div class="grid sm:grid-cols-2 gap-2">
            <div class="rounded-control border p-2.5 border-brand-emerald/60 bg-brand-emerald/10">
             <p class="text-[10px] font-bold uppercase text-brand-emerald">
@@ -328,7 +328,7 @@
             <p class="text-[10px] font-bold uppercase text-white/60">
              "হানাফী"
             <p class="text-white/80 text-xs mt-0.5 leading-relaxed">
-             "প্রত্যেক নামায নিজ ওয়াক্তে। শুধু “বাহ্যিক জমা”: যুহর তার শেষ ওয়াক্তে, আসর তার প্রথম ওয়াক্তে।"
+             "প্রত্যেক নামাজ নিজ ওয়াক্তে। শুধু “বাহ্যিক জমা”: যুহর তার শেষ ওয়াক্তে, আসর তার প্রথম ওয়াক্তে।"
        <div class="grid sm:grid-cols-2 gap-3">
         <div class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4">
          <h3 class="font-display text-white font-bold text-base flex items-center gap-2 !text-sm">

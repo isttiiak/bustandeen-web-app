@@ -29,6 +29,8 @@ import { SPECIAL_DAYS } from './islamicCalendar.js';
 // the owner's spellings (যুহর, রোজা, ইদ, জাকাত, তারাবি, দ্বীন, জুমুআ), 5:3 and 9:36 kept verbatim.
 // 2026-12-28 (citations checked in their context): Muslim 1134 is quoted without "as well"
 // (en + bn), and the Bangla of Muslim 443b says it is addressed to women. Both read on sunnah.com.
+// 2026-12-30 (owner's choice): the Bangla says রমজান and নামাজ, and no other word changed. The quoted
+// hadith (Bukhārī 963, 2017, Muslim 852, 1163, Abū Dāwūd 1067) keep their spelling.
 type Dict = Record<string, unknown>;
 
 const strings = (v: unknown): string[] =>
@@ -75,15 +77,15 @@ const FINGERPRINTS = {
     arafah: '48122984',
     ashura: '72a75821',
     ayyam_al_bid: '1787f5ce',
-    dhul_hijjah_first10: '1f26c983',
-    eid_adha: '02e97173',
-    eid_fitr: '60ce3865',
+    dhul_hijjah_first10: 'a4f543a3',
+    eid_adha: 'f9f7f880',
+    eid_fitr: 'cefd40e3',
     fast_mon_thu: '91182963',
-    friday: '3a6a44ac',
+    friday: 'a69eac82',
     islamic_new_year: 'af49aad4',
-    laylat_qadr: '1379938c',
-    shab_e_barat: '6470f6e1',
-    typeBadge: 'd30cca49',
+    laylat_qadr: '94ede1ee',
+    shab_e_barat: '58171d84',
+    typeBadge: '43588a0c',
   },
 } as const;
 

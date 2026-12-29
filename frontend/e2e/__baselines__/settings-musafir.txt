@@ -141,7 +141,7 @@
            <h2 class="font-display text-white font-bold text-base flex items-center gap-2">
             "Which view do you follow?"
            <p class="text-white/75 text-xs mt-1 leading-relaxed">
-            "It decides from how many days a stay means full prayers, and when prayers may be joined. A journey that is on follows it too. Prayers you marked stay as they are."
+            "It decides from how many days a stay means full salat, and when salat may be joined. A journey that is on follows it too. Salat you marked stay as they are."
            <div class="mt-3">
             <div aria-label="Which view do you follow?" class="grid sm:grid-cols-2 gap-2" role="group">
              <button aria-pressed="true" class="min-h-[44px] text-left rounded-control border p-3 transition-colors bg-brand-emerald/20 border-brand-emerald text-white ring-1 ring-inset ring-brand-emerald shadow-elev-1" type="button">

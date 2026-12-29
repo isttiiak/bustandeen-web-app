@@ -40,13 +40,13 @@
        <span class="font-display font-bold text-white text-sm hidden sm:inline group-hover:text-brand-emerald transition-colors">
         "Bustandeen"
       <div class="flex items-center gap-0.5 min-w-0">
-       <button aria-label="ফিরুন: সালাত ট্র্যাকার" class="flex items-center gap-1 px-2 py-1.5 rounded-xl border border-brand-border/60 bg-brand-deep/60 hover:shadow-hover text-white/80 hover:text-white hover:bg-white/10 transition-all text-xs font-medium flex-shrink-0">
+       <button aria-label="ফিরুন: নামাজ ট্র্যাকার" class="flex items-center gap-1 px-2 py-1.5 rounded-xl border border-brand-border/60 bg-brand-deep/60 hover:shadow-hover text-white/80 hover:text-white hover:bg-white/10 transition-all text-xs font-medium flex-shrink-0">
         <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
          <path d="<35:e79ca031>" stroke-linecap="round" stroke-linejoin="round">
         <span class="hidden sm:inline">
          <svg aria-hidden="true" class="inline w-3.5 h-3.5 -mt-0.5" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
           <path d="<105:cc4257f9>">
-         "সালাত ট্র্যাকার"
+         "নামাজ ট্র্যাকার"
        <div class="flex items-center gap-1 min-w-0 pl-1">
         <span class="text-white/15 text-sm hidden sm:inline">
          "|"
@@ -145,7 +145,7 @@
         <a class="btn-solid inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-on-color bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 transition disabled:opacity-50 disabled:cursor-not-allowed w-full min-h-[48px] mt-4" data-discover="true" href="/salat">
          <svg aria-hidden="true" class="w-5 h-5" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
           <path d="<105:cc4257f9>">
-         "সালাত ট্র্যাকার খুলুন"
+         "নামাজ ট্র্যাকার খুলুন"
         <div class="grid grid-cols-2 gap-2 mt-2">
          <button class="inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-white/80 hover:text-white bg-brand-deep border border-brand-border hover:border-brand-emerald/40 shadow-elev-1 transition-colors min-h-[48px] !px-2">
           <svg aria-hidden="true" class="w-4 h-4 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -169,7 +169,7 @@
           <path d="<78:3543606e>" stroke-linecap="round" stroke-linejoin="round">
          <span class="flex-1 min-w-0">
           <span class="block text-white font-bold text-sm lg:text-base">
-           "নামাযের সময় Dhaka অনুযায়ী।"
+           "নামাজের সময় Dhaka অনুযায়ী।"
           <span class="block text-white/75 text-xs lg:text-[13px] mt-0.5 leading-snug">
            "অন্য জায়গায় থাকলে বদলে নিন"
          <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/60" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

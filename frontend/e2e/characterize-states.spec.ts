@@ -125,16 +125,42 @@ test('salat: on a journey, Hanafi view', async ({ page }) => {
 
 // ---- Musafir -------------------------------------------------------------
 
-test('musafir: off, the page leads to the prayer tracker, which asks how it started', async ({
+// Setting out while ʿAṣr runs. The demo has Fajr and Ẓuhr marked, and a Maghrib that has not come.
+const ASR_TIME = '2026-10-15T16:00:00+06:00';
+/** The last button of the start sheet (the tracker's icon behind it has the same name). */
+const startNow = async (page: Page) => {
+  await page
+    .getByRole('dialog', { name: 'Start Musafir mode' })
+    .getByRole('button', { name: 'Start Musafir mode' })
+    .click();
+  await page.waitForTimeout(400);
+};
+
+test('musafir: off, the page starts a journey itself, and marks it in the tracker', async ({
   page,
+  context,
 }) => {
   await open(page, { as: 'brother' }, '/musafir');
-  await declineBanner(page);
-  await expect(page.getByRole('button', { name: 'Start my journey' })).toHaveCount(0);
-  await page.getByRole('link', { name: 'Go to the prayer tracker' }).click();
-  await expect(page.getByRole('dialog', { name: 'Starting a journey' })).toBeVisible();
-  await expect(page).toHaveURL(/\/salat$/);
+  await press(page, 'Start Musafir mode');
+  const sheet = page.getByRole('dialog', { name: 'Start Musafir mode' });
+  await expect(sheet.getByText('From your tracker today')).toBeVisible();
+  await expect(page).toHaveURL(/\/musafir$/);
   await expectBaseline(page, 'musafir.setup');
+  await sheet.getByRole('button', { name: 'Not now' }).click();
+  await expect(sheet).toHaveCount(0);
+  await expect(page.getByText('Musafir is off')).toBeVisible();
+
+  // Offline the demo keeps a mark, as a real account does.
+  await page.clock.setFixedTime(new Date(ASR_TIME));
+  await context.setOffline(true);
+  await press(page, 'Start Musafir mode');
+  await press(page, 'Yes, mark it Done');
+  await startNow(page);
+  await expect(page.getByText('Musafir is on')).toBeVisible();
+  await go(page, '/salat');
+  await expect(
+    page.getByRole('group', { name: 'Asr', exact: true }).getByRole('button', { name: 'Done' })
+  ).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('musafir: a journey under way, with a past one', async ({ page }) => {
@@ -639,7 +665,7 @@ test('musafir: starting a journey with chosen options saves it', async ({ page }
   // A date older than the 60 days allowed is ignored.
   await page.locator('input[type="date"]').fill('2026-07-01');
   await expectBaseline(page, 'musafir.form-filled'); // unchanged
-  await press(page, 'Start my journey');
+  await startNow(page);
   await go(page, '/musafir');
   await expectBaseline(page, 'musafir.started');
   expectText(await musafirStorage(page), 'musafir.started.storage');
@@ -654,8 +680,6 @@ test('musafir: "Not now" starts nothing', async ({ page }) => {
   await expectBaseline(page, 'musafir.form-cancelled');
 });
 
-// Setting out while ʿAṣr runs. The demo has Fajr and Ẓuhr marked, and a Maghrib that has not come.
-const ASR_TIME = '2026-10-15T16:00:00+06:00';
 const journeyNow = async (page: Page) =>
   JSON.parse(
     (JSON.parse(await musafirStorage(page)) as Record<string, string>).bustandeen_musafir ?? 'null'
@@ -665,15 +689,15 @@ test('musafir: an unmarked prayer that is running is asked about, and starts as 
   page,
 }) => {
   await open(page, { as: 'brother', at: ASR_TIME }, '/salat');
-  await press(page, 'Starting a journey');
-  const sheet = page.getByRole('dialog', { name: 'Starting a journey' });
+  await press(page, 'Start Musafir mode');
+  const sheet = page.getByRole('dialog', { name: 'Start Musafir mode' });
   await expect(sheet.getByText('Asr: did you pray it at home?')).toBeVisible();
   await expect(sheet.getByText('Travel starts with Asr')).toBeVisible();
   await expect(sheet.getByRole('button', { name: '2 rak’ahs' })).toHaveAttribute(
     'aria-pressed',
     'true'
   );
-  await press(page, 'Start my journey');
+  await startNow(page);
   expect(await journeyNow(page)).toMatchObject({
     active: true,
     startedAt: '2026-10-15',
@@ -684,7 +708,7 @@ test('musafir: an unmarked prayer that is running is asked about, and starts as 
 test('musafir: the running prayer can be kept in full', async ({ page }) => {
   await open(page, { as: 'brother', at: ASR_TIME }, '/salat?journey=1');
   await press(page, '4, in full');
-  await press(page, 'Start my journey');
+  await startNow(page);
   // The demo's Maghrib is marked already, so travel starts after it.
   expect(await journeyNow(page)).toMatchObject({ startAfter: 'maghrib' });
   await expect(
@@ -703,13 +727,13 @@ test('musafir: "prayed at home" is marked in the tracker, only when the journey 
   const done = page
     .getByRole('group', { name: 'Asr', exact: true })
     .getByRole('button', { name: 'Done' });
-  await press(page, 'Starting a journey');
+  await press(page, 'Start Musafir mode');
   await press(page, 'Yes, mark it Done');
   await press(page, 'Not now');
   await expect(done).toHaveAttribute('aria-pressed', 'false');
-  await press(page, 'Starting a journey');
+  await press(page, 'Start Musafir mode');
   await press(page, 'Yes, mark it Done');
-  await press(page, 'Start my journey');
+  await startNow(page);
   await expect(done).toHaveAttribute('aria-pressed', 'true');
   expect(await journeyNow(page)).toMatchObject({ active: true });
 });
@@ -860,7 +884,7 @@ test('musafir: a past journey is added, refused on days already taken, then chan
   await press(page, 'Change this journey', 0);
   const edit = page.getByRole('form', { name: 'Change this journey' });
   await edit
-    .getByRole('group', { name: 'Last prayer you prayed on the journey that day' })
+    .getByRole('group', { name: 'Last salat you prayed on the journey that day' })
     .getByRole('button', { name: 'Asr' })
     .click();
   await edit.getByRole('button', { name: 'Save' }).click();
@@ -950,7 +974,7 @@ test('musafir: the prayer tracker link opens the Salat tracker', async ({ page }
   await enterDemo(page, { as: 'brother', at: AT.day, storage: JOURNEY });
   await go(page, '/musafir');
   await declineBanner(page);
-  await page.getByRole('link', { name: 'Open the prayer tracker' }).click();
+  await page.getByRole('link', { name: 'Open the salat tracker' }).click();
   await expect(page).toHaveURL(/\/salat$/);
 });
 
@@ -1509,7 +1533,7 @@ test('salat: Escape on a typed kaza debt count keeps the saved count', async ({ 
 test('salat: the debt card points to the reset in the settings drawer', async ({ page }) => {
   await open(page, { as: 'brother', at: ASR_NOW }, '/salat');
   await press(page, /Kaza Debt/);
-  await press(page, 'Reset it in Salat settings');
+  await press(page, 'Reset it in Salat Tracker settings');
   await expectBaseline(page, 'salat.debt-reset-pointer');
 });
 
@@ -1528,7 +1552,7 @@ test('salat: the legend opens, and the cog opens the settings drawer', async ({ 
   await open(page, { as: 'brother', at: ASR_NOW }, '/salat');
   await press(page, /How it works/);
   await expectBaseline(page, 'salat.legend-open');
-  await press(page, 'Salat settings');
+  await press(page, 'Salat Tracker settings');
   await expectBaseline(page, 'salat.settings-open');
 });
 
@@ -1784,7 +1808,7 @@ test('salat analytics: the chart info dialogs', async ({ page }) => {
     ['How You Prayed', 'how-prayed'],
     ['Kaza Insights', 'kaza-insights'],
     ['How You Bounce Back', 'bounce-back'],
-    ['Prayer Calendar', 'calendar'],
+    ['Salat Calendar', 'calendar'],
   ] as const) {
     await press(page, name);
     await expectBaseline(page, `salat-analytics.info-${file}`);

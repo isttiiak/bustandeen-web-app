@@ -34,7 +34,7 @@ const KAZA_BTN =
 
 /**
  * Home's "Today" timeline (T3.4): one compact card per prayer (name, status,
- * time). The current prayer has "Mark Done" and "Open Salat"; a prayer whose
+ * time). The current prayer has "Mark Done" and "Open the Salat page"; a prayer whose
  * time is over and is still unmarked or Miss gets a one-tap "Kaza" (never
  * ʿIshāʾ). The morning/evening adhkār card appears only while its window is
  * open. Miss, qaṣr, jamʿ and past days stay on the Salat page.
@@ -131,7 +131,7 @@ export default function TodayTimeline({
   return (
     <section aria-labelledby="today-timeline-title" className="mb-4" data-testid="today-timeline">
       <h2 id="today-timeline-title" className="sr-only">
-        {t('home.timelineTitle', "Today's prayers")}
+        {t('home.timelineTitle', "Today's salat")}
       </h2>
       <ol className="relative pl-7 before:absolute before:left-[9px] before:top-3 before:bottom-3 before:w-0.5 before:bg-brand-border">
         {rows.map((row) => {
@@ -222,7 +222,7 @@ export default function TodayTimeline({
                       </button>
                     )}
                     <Link to="/salat" className={`${BTN_SECONDARY} flex-1 min-h-[44px] py-2`}>
-                      {t('home.timelineOpenSalat', 'Open Salat')}
+                      {t('home.timelineOpenSalat', 'Open the Salat page')}
                     </Link>
                   </div>
                 )}

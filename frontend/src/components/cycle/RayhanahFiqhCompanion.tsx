@@ -23,7 +23,7 @@ export default function RayhanahFiqhCompanion() {
           </p>
           <ul className="space-y-1 text-white/80 list-disc pl-4 marker:text-brand-pink">
             <li>
-              {t('rayhanah.salatExcusedPre', 'Ṣalāt: fully excused,')}{' '}
+              {t('rayhanah.salatExcusedPre', 'Salat: fully excused,')}{' '}
               <span className="font-bold text-brand-pink">
                 {t('rayhanah.neverMadeUp', 'never made up')}
               </span>{' '}
@@ -115,7 +115,7 @@ export default function RayhanahFiqhCompanion() {
             <ul className="space-y-1 list-disc pl-4 marker:text-brand-gold">
               <li>
                 <span className="font-bold text-white">
-                  {t('rayhanah.salatResumes', 'Ṣalāt resumes')}
+                  {t('rayhanah.salatResumes', 'Salat resumes')}
                 </span>
                 : {t('rayhanah.salatResumesDesc', 'perform wuḍū for each prayer time')}
               </li>

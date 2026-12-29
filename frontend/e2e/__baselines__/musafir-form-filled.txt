@@ -78,16 +78,16 @@
          "Tracker"
         <a class="flex-1 inline-flex items-center justify-center text-center text-xs min-h-[44px] sm:min-h-[36px] whitespace-nowrap px-3 rounded-lg text-white/75 font-semibold hover:text-white hover:bg-brand-deep/60 transition-colors" data-discover="true" href="/salat/analytics">
          "Analytics"
-      <button aria-label="Starting a journey" class="shrink-0 p-2 rounded-control border transition-colors border-brand-border bg-brand-deep text-white/60 hover:text-brand-info hover:border-brand-info/40" title="Starting a journey" type="button">
+      <button aria-label="Start Musafir mode" class="shrink-0 p-2 rounded-control border transition-colors border-brand-border bg-brand-deep text-white/60 hover:text-brand-info hover:border-brand-info/40" title="Start Musafir mode" type="button">
        <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         <path d="<587:fc8297e1>" stroke-linecap="round" stroke-linejoin="round">
-      <button aria-label="Salat settings" class="shrink-0 p-2 rounded-control border border-brand-border bg-brand-deep text-white/60 hover:text-brand-emerald hover:border-brand-emerald/40 transition-colors" title="Salat settings">
+      <button aria-label="Salat Tracker settings" class="shrink-0 p-2 rounded-control border border-brand-border bg-brand-deep text-white/60 hover:text-brand-emerald hover:border-brand-emerald/40 transition-colors" title="Salat Tracker settings">
        <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         <path d="<999:41ef0701>" stroke-linecap="round" stroke-linejoin="round">
         <path d="<35:449f351c>" stroke-linecap="round" stroke-linejoin="round">
      <div class="p-4 sm:p-6 lg:p-8">
       <div class="max-w-xl mx-auto space-y-5">
-       <section aria-label="Today's Prayers" class="rounded-arch border border-brand-border bg-gradient-to-b from-hero to-brand-deep shadow-hero px-4 pt-8 pb-5 text-center">
+       <section aria-label="Today's Salat" class="rounded-arch border border-brand-border bg-gradient-to-b from-hero to-brand-deep shadow-hero px-4 pt-8 pb-5 text-center">
         <div class="flex items-center justify-between gap-2">
          <button aria-label="Previous day" class="p-2 rounded-control border border-brand-border bg-brand-deep/60 text-white/60 hover:text-white hover:border-brand-emerald/40 disabled:opacity-20 disabled:cursor-not-allowed transition-colors" title="Previous day" type="button">
           <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -429,7 +429,7 @@
             <path d="<27:5bfdcc38>">
           <div class="min-w-0">
            <p class="font-bold text-sm leading-none text-brand-info">
-            "Nafl Prayer"
+            "Nafl Salat"
            <p class="text-white/60 text-xs mt-0.5">
             "Tahajjud, Duha (Chasht)"
          <div class="flex items-center gap-2 shrink-0">
@@ -460,7 +460,7 @@
            <p class="font-bold text-sm leading-none text-brand-gold">
             "Kaza Debt"
            <p class="text-white/60 text-xs mt-0.5">
-            "4 prayers owed"
+            "4 salat owed"
             <span class="text-white/50">
              "·"
              "since Tue, Sep 15"
@@ -482,7 +482,7 @@
   <div aria-labelledby="id6" aria-modal="true" class="rounded-card border border-brand-border bg-brand-deep shadow-elev-3 w-full sm:max-w-md max-h-[92dvh] overflow-y-auto outline-none rounded-b-none sm:rounded-b-card px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]" role="dialog" style="opacity: 1; transform: none" tabindex="-1">
    <div class="mx-auto mb-3 h-1 w-10 rounded-full bg-brand-border sm:hidden">
    <h2 class="font-display text-xl font-bold text-white" id="id6">
-    "Starting a journey"
+    "Start Musafir mode"
    <p class="text-white/80 text-xs font-bold flex items-center gap-1.5 mt-4">
     "When did you set out?"
    <div aria-label="When did you set out?" class="grid grid-cols-2 gap-2 mt-2" role="group">
@@ -496,7 +496,7 @@
       "Which day?"
      <input class="mt-1.5 w-full rounded-control border border-brand-border bg-brand-surface/50 px-3 py-2.5 text-white text-sm placeholder:text-white/50 focus:border-brand-emerald focus:outline-none transition-colors" max="2026-10-15" min="2026-08-16" type="date" value="2026-10-15" value="2026-10-15">
     <p class="text-white/80 text-xs font-bold flex items-center gap-1.5" id="id7">
-     "Last prayer you prayed at home that day"
+     "Last salat you prayed at home that day"
     <div aria-labelledby="id7" class="flex flex-wrap gap-1.5 mt-1.5" role="group">
      <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
       "None, left before Fajr"
@@ -505,7 +505,7 @@
      <button aria-pressed="false" class="min-h-[44px] px-3 py-1.5 rounded-control text-xs font-bold border transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
       "Dhuhr"
     <p class="text-white/75 text-xs mt-1.5 leading-relaxed" role="status">
-     "Shortening starts with the prayer after Fajr."
+     "Shortening starts with the salat after Fajr."
    <div class="mt-2 divide-y divide-brand-border">
     <div>
      <button aria-expanded="true" class="w-full min-h-[52px] flex items-center gap-3 px-1 py-1.5 text-left" type="button">
@@ -566,8 +566,8 @@
    <button class="btn-solid inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-on-color bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 transition disabled:opacity-50 disabled:cursor-not-allowed w-full min-h-[48px] mt-3" type="button">
     <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
      <path d="<587:fc8297e1>" stroke-linecap="round" stroke-linejoin="round">
-    "Start my journey"
-   <div class="grid grid-cols-2 gap-2 mt-1">
+    "Start Musafir mode"
+   <div class="grid gap-2 mt-1 grid-cols-2">
     <a class="inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-white/75 hover:text-white hover:bg-brand-surface transition-colors min-h-[44px] !px-2" data-discover="true" href="/musafir">
      "Travel guide"
     <button class="inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-white/75 hover:text-white hover:bg-brand-surface transition-colors min-h-[44px]" type="button">

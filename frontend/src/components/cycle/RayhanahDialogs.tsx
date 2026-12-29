@@ -176,12 +176,12 @@ export default function RayhanahDialogs({ page }: { page: RayhanahPage }) {
               <p className="text-brand-emerald text-xs leading-relaxed">
                 {ghuslPastOwed ? (
                   // Days after her last excused day count, so "no past prayers" would be wrong.
-                  t('rayhanah.lastDay.prayNow', "Then pray the ṣalāt of the time you're now in.")
+                  t('rayhanah.lastDay.prayNow', "Then pray the salat of the time you're now in.")
                 ) : (
                   <>
                     {t(
                       'rayhanah.prayCurrentTime',
-                      "Then pray the ṣalāt of the time you're now in. There are no past prayers to make up"
+                      "Then pray the salat of the time you're now in. There are no past salat to make up"
                     )}{' '}
                     (<Ref href="https://sunnah.com/muslim:335" label="Muslim 335" />
                     ).

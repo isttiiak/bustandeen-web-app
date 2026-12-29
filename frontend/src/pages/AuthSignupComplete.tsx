@@ -17,6 +17,7 @@ import {
   StrengthMeter,
   TEXT_ACTION,
 } from '../components/auth/authParts.js';
+import { setPendingGender } from '../utils/pendingGender.js';
 import { passwordTooShort } from '../utils/passwordRules.js';
 
 // Email-first sign-up, step 2 (v5.156.0): the link from the sign-up email
@@ -61,8 +62,9 @@ export default function AuthSignupComplete() {
     setWorking(true);
     try {
       const { email, gender } = await complete.mutateAsync({ token, password });
+      // Only a sign-up begun in the phone app (or before v5.253.2) has one:
       // App.tsx sends it with the first /api/auth/verify after sign-in.
-      sessionStorage.setItem('bustandeen_pending_gender', gender);
+      setPendingGender(gender);
       await signInWithEmailAndPassword(auth, email, password);
       navigate('/', { replace: true });
     } catch (err) {

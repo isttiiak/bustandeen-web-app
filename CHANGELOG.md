@@ -2,6 +2,51 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.253.4 - Clearer Bangla on the rest-day card - 2026-12-30
+
+### Changed
+
+- The Bangla encouragement line on the excused-day card reads এই দিনগুলোতেও আপনার নূর জ্বলে থাকে, the owner's wording. It uses the same word, নূর, as the text below it. The English line is unchanged.
+
+## v5.253.3 - The same words as the phone app - 2026-12-30
+
+### Fixed
+
+- **Three fasts for a broken oath:** scholars differ on whether they must be in a row, so the page no longer says "consecutive" or "chain broken" and no longer cites Bukhari 1936 for them (`KaffarahGap.tsx`). The 60-day texts are unchanged, and so is the server count.
+
+### Changed
+
+- **One word for each thing:** Bangla says রমজান, রোজা and নামাজ; English says Salat instead of prayer. "Prayer times", the verb "pray", quoted Quran and hadith, names of prayers, search titles, URLs, keys and API fields are unchanged.
+- **"Salat settings" is "Salat Tracker settings"** (নামাজ ট্র্যাকার সেটিংস), also in the sentences that point there.
+- The excused-day line reads "Your light still shines on these days".
+- `approvedWording.test.ts` keeps the old words from coming back.
+
+## v5.253.2 - "Brother or sister?" is asked once, after sign-up - 2026-12-30
+
+Owner's finding with a fresh account: the sign-up form required a gender, and the app then asked for it again.
+
+### Changed
+
+- **The sign-up form no longer asks for a gender**, and its Rayhanah hint is gone. The first-run setup asks instead, as its first step (`OnboardingAboutStep.tsx`), only when the account has no answer. It can be left open.
+- The slim "brother or sister?" bar is only for older accounts. Closed once, it stays closed for that account on that device.
+
+### Fixed
+
+- The bar was drawn before the server's reply arrived, so it asked people who had just answered. It now waits for the profile.
+- "Setup done" was remembered per browser: a second account in the same browser never got the first-run setup. It now belongs to the account.
+- A new account's first profile request could come before the account existed, and Home then never opened the setup. The profile is asked for again once the account is there.
+
+### API
+
+- `POST /api/auth/signup/start`: `gender` is optional; `signup/complete` returns it only when it was given. Released phone apps still send it, and it is kept as before.
+
+## v5.253.1 - Start Musafir on its own page - 2026-12-29
+
+### Fixed
+
+- **The Musafir page starts a journey itself.** Its button only led to the prayer tracker. It now opens the same start sheet in place (`MusafirStart.tsx`, shared with the tracker), with the same questions and marks.
+- **The start sheet says what it starts:** its title and button read "Start Musafir mode". It said "Starting a journey", without the word Musafir.
+
 ## v5.253.0 - Musafir starts from the prayer tracker - 2026-12-29
 
 Owner's request: Musafir could be switched on in Settings without saying with which prayer the journey began, du'as could be ticked with it off, and the page mixed everything.

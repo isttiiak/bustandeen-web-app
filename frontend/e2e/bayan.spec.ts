@@ -66,10 +66,10 @@ test('a guide in Bangla, the language switch and the app link', async ({ page })
   await page.goto(`${base()}/bn`);
   await expect(page).toHaveURL(/\/bn\/home$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'bn');
-  await page.getByRole('link', { name: /নামায ও কাযা/ }).click();
+  await page.getByRole('link', { name: /নামাজ ও কাযা/ }).click();
   await expect(page).toHaveURL(/\/bn\/guides\/salat-and-kaza$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'নামায ও কাযা' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'নামায খুলুন' })).toHaveAttribute(
+  await expect(page.getByRole('heading', { level: 1, name: 'নামাজ ও কাযা' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'নামাজ খুলুন' })).toHaveAttribute(
     'href',
     'https://bustandeen.com/salat'
   );
@@ -109,9 +109,9 @@ test('a feature guide sits under its main guide and can be searched', async ({ p
   await page.getByRole('searchbox').fill('auto-mark');
   await expect(page.locator('[data-bayan-guide]:visible')).toHaveCount(1);
   await page.getByRole('link', { name: 'Salat and kaza' }).click();
-  await page.getByRole('link', { name: /^Auto-mark prayers/ }).click();
+  await page.getByRole('link', { name: /^Auto-mark salat/ }).click();
   await expect(page).toHaveURL(/\/guides\/auto-mark-prayers$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'Auto-mark prayers' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Auto-mark salat' })).toBeVisible();
   for (const path of ['/guides/auto-mark-prayers', '/bn/guides/auto-mark-prayers']) {
     await page.goto(`${base()}${path}`);
     expect(await smallTargets(page)).toEqual([]);

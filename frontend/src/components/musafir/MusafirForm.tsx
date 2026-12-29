@@ -63,7 +63,7 @@ export default function MusafirForm({ page }: { page: MusafirPage }) {
               </label>
               <p className={`${LABEL} mt-3`}>
                 <MosqueIcon className="w-4 h-4 text-brand-gold" aria-hidden />
-                {t('musafir.startAfterLabel', 'Last prayer you prayed at home that day')}
+                {t('musafir.startAfterLabel', 'Last salat you prayed at home that day')}
               </p>
               <div className="flex flex-wrap gap-1.5 mt-1.5">
                 {([undefined, ...PRAYER_ORDER] as const).map((p) => (
@@ -83,12 +83,12 @@ export default function MusafirForm({ page }: { page: MusafirPage }) {
                 {startAfter
                   ? t(
                       'musafir.startAfterHint',
-                      'Shortening starts with the prayer after {{prayer}}.',
+                      'Shortening starts with the salat after {{prayer}}.',
                       { prayer: translateSalatName(startAfter, startAfter, t) }
                     )
                   : t(
                       'musafir.startAfterHintNone',
-                      'Every prayer of that day counts as a travel prayer.'
+                      'Every salat of that day counts as a travel salat.'
                     )}
               </p>
             </div>

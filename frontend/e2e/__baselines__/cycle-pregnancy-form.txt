@@ -325,7 +325,7 @@
            "Paused for now"
           <ul class="space-y-1 text-white/80 list-disc pl-4 marker:text-brand-pink">
            <li>
-            "Ṣalāt: fully excused,"
+            "Salat: fully excused,"
             <span class="font-bold text-brand-pink">
              "never made up"
             "("
@@ -415,7 +415,7 @@
            <ul class="space-y-1 list-disc pl-4 marker:text-brand-gold">
             <li>
              <span class="font-bold text-white">
-              "Ṣalāt resumes"
+              "Salat resumes"
              ":"
              "perform wuḍū for each prayer time"
             <li>

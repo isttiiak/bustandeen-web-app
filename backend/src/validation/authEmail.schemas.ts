@@ -24,7 +24,8 @@ export const signupStartSchema = z.object({
     firstName: z.string().trim().max(60).default(''),
     lastName: z.string().trim().max(60).default(''),
     email: z.string().trim().toLowerCase().email().max(200),
-    gender: z.enum(['male', 'female']),
+    // Asked after sign-up since v5.253.2; released phone apps still send it.
+    gender: z.enum(['male', 'female']).optional(),
     lang,
   }),
   query: z.object({}).optional(),

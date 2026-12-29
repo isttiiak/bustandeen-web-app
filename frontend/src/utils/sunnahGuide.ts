@@ -143,7 +143,7 @@ export const JUMUAH_SUNNAH_GUIDE: PrayerSunnahGuide = {
   before: {
     rakat: 4,
     emphasis: 'ghairMuakkadah',
-    note: "Widely practiced (especially in the Ḥanafī tradition, by analogy with Ẓuhr) while waiting for the khuṭbah, but unlike Ẓuhr's rawātib, no ṣaḥīḥ hadith prescribes a specific rak'ah count before Jumu'ah itself. General nafl prayer before the khuṭbah begins is always encouraged.",
+    note: "Widely practiced (especially in the Ḥanafī tradition, by analogy with Ẓuhr) while waiting for the khuṭbah, but unlike Ẓuhr's rawātib, no ṣaḥīḥ hadith prescribes a specific rak'ah count before Jumu'ah itself. General nafl salat before the khuṭbah begins is always encouraged.",
     textKey: 'jumuahBefore',
     source: 'Ṣaḥīḥ al-Bukhārī 627',
     sourceUrl: 'https://sunnah.com/bukhari:627',

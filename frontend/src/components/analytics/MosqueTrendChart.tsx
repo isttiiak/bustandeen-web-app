@@ -121,7 +121,7 @@ export default function MosqueTrendChart({ data }: MosqueTrendChartProps) {
               </span>{' '}
               <span className="text-white/70">
                 (
-                {t('salatAnalytics.mosqueTrendFraction', '{{mosque}} of {{prayed}} prayers', {
+                {t('salatAnalytics.mosqueTrendFraction', '{{mosque}} of {{prayed}} salat', {
                   mosque: formatLocaleNumber(active.mosqueCount),
                   prayed: formatLocaleNumber(active.prayedCount),
                 })}

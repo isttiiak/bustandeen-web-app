@@ -211,7 +211,7 @@ export function SalatAnalyticsSummary({
               <InformationCircleIcon className="w-3 h-3 shrink-0" />
               {t(
                 'salatAnalytics.missedNote',
-                'Missed includes prayers left unmarked on past days, not only those you tapped as "missed".'
+                'Missed includes salat left unmarked on past days, not only those you tapped as "missed".'
               )}
             </p>
             <p className="text-white/70 text-xs flex items-center gap-1">

@@ -72,7 +72,7 @@
          <h2 class="font-display text-white font-semibold text-base" id="id5">
           "Bustandeen নিজের মতো করে সাজিয়ে নিন"
          <p class="text-white/70 text-xs mt-1 leading-relaxed">
-          "আপনার সালাতের সময়, মাযহাব আর যে আমলগুলো প্রথমে বাড়াতে চান। মাত্র এক মিনিট।"
+          "আপনার নামাজের সময়, মাযহাব আর যে আমলগুলো প্রথমে বাড়াতে চান। মাত্র এক মিনিট।"
          <div class="flex flex-wrap items-center gap-2 mt-3">
           <a class="btn-solid inline-flex items-center justify-center rounded-control px-4 py-2 min-h-[44px] text-sm font-bold text-on-color bg-brand-emerald-dim hover:brightness-110 shadow-elev-1" data-discover="true" href="/welcome">
            "সাজিয়ে নিন"
@@ -113,7 +113,7 @@
           <b class="text-brand-emerald">
            "আসর"
           "০৩:০৪ PM"
-        <a aria-label="আজকের সালাত, সালাত পাতা খুলুন" class="relative z-10 block mt-3 mx-auto w-fit rounded-control px-1 py-1 hover:bg-white/5 active:scale-[0.98] transition" data-discover="true" data-testid="arch-prayer-row" href="/salat">
+        <a aria-label="আজকের নামাজ, নামাজ পাতা খুলুন" class="relative z-10 block mt-3 mx-auto w-fit rounded-control px-1 py-1 hover:bg-white/5 active:scale-[0.98] transition" data-discover="true" data-testid="arch-prayer-row" href="/salat">
          <div class="relative">
           <span aria-hidden="true" class="absolute top-[11px] h-0.5 rounded-full bg-brand-border" style="left: 22px; right: 22px">
           <span aria-hidden="true" class="absolute top-[11px] h-0.5 rounded-full bg-brand-emerald" style="left: 22px; width: 60px">
@@ -152,7 +152,7 @@
             <span class="text-[10px] font-bold text-white/70">
              "এশা"
              <span class="sr-only">
-       <a aria-label="নামাযের সময়" class="absolute inset-0 rounded-arch" data-discover="true" href="/prayer-times">
+       <a aria-label="নামাজের সময়" class="absolute inset-0 rounded-arch" data-discover="true" href="/prayer-times">
       <section aria-label="আজ" class="mb-4 rounded-card border border-brand-gold/30 bg-brand-deep shadow-elev-1 overflow-hidden divide-y divide-brand-border/60" data-testid="today-highlights" data-variant="strip">
        <a class="w-full flex items-center gap-3 px-4 py-2.5 text-left hover:bg-brand-surface/60 transition-colors" data-discover="true" href="/special-day/fast_mon_thu">
         <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-gold" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
@@ -225,7 +225,7 @@
           <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
            <path d="<105:cc4257f9>">
           <h3 class="font-display text-sm sm:text-base font-semibold text-white flex-1 min-w-0 truncate">
-           "সালাত ট্র্যাকার"
+           "নামাজ ট্র্যাকার"
           <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/40 group-hover:text-white/70 transition-colors" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
            <path d="<25:4a69be8b>" stroke-linecap="round" stroke-linejoin="round">
          <div class="flex items-baseline flex-wrap gap-x-2">
@@ -233,7 +233,7 @@
            "৩/৫"
           <span class="text-white/50 text-[11px] font-semibold uppercase tracking-wide">
            "আজ"
-         <div aria-label="সালাত ট্র্যাকার" aria-valuemax="100" aria-valuemin="0" aria-valuenow="60" class="h-1.5 rounded-full bg-brand-border overflow-hidden mt-2" role="progressbar">
+         <div aria-label="নামাজ ট্র্যাকার" aria-valuemax="100" aria-valuemin="0" aria-valuenow="60" class="h-1.5 rounded-full bg-brand-border overflow-hidden mt-2" role="progressbar">
           <span class="block h-full bg-brand-emerald rounded-full" style="width: 60%">
          <div class="mt-2.5 pt-2 border-t border-brand-border/60 flex flex-wrap items-center gap-1.5">
           <div class="tooltip tooltip-bottom" data-tip="একটানা ৮ দিন, মাশাআল্লাহ">
@@ -326,7 +326,7 @@
           <button class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-control text-[11px] font-bold text-brand-gold border border-brand-gold/40 bg-brand-gold/10 hover:bg-brand-gold/20 transition-colors" title="Countdown to Ramadan">
            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
             <path d="<48:f4c03581>">
-           "রমযানের ১১৬ দিন বাকি"
+           "রমজানের ১১৬ দিন বাকি"
       <div aria-hidden="true" class="flex items-center gap-2 text-brand-gold/70 my-5" role="separator">
        <span class="h-px flex-1 bg-brand-border">
        <svg aria-hidden="true" class="w-4 h-4" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">

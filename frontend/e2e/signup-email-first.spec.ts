@@ -24,7 +24,9 @@ test.beforeEach(async ({ context }) => {
   );
 });
 
-test('step 1 has no password and ends on "check your inbox"', async ({ page }) => {
+test('step 1 asks for no password and no gender, and ends on "check your inbox"', async ({
+  page,
+}) => {
   let started: Record<string, unknown> | null = null;
   page.on('request', (req) => {
     if (req.url().endsWith('/api/auth/signup/start'))
@@ -33,7 +35,8 @@ test('step 1 has no password and ends on "check your inbox"', async ({ page }) =
   await page.goto('/signup');
   await expect(page.getByLabel('Password', { exact: true })).toHaveCount(0);
   await page.getByLabel('First Name').fill('Amina');
-  await page.getByRole('radio', { name: 'Sister' }).click();
+  await expect(page.getByRole('radio')).toHaveCount(0);
+  await expect(page.getByText(/gender|Rayhanah/i)).toHaveCount(0);
   await page.getByLabel('Email').fill('new@example.dev');
   await page.getByRole('button', { name: 'Continue with email' }).click();
 
@@ -43,9 +46,9 @@ test('step 1 has no password and ends on "check your inbox"', async ({ page }) =
   expect(started).toMatchObject({
     firstName: 'Amina',
     email: 'new@example.dev',
-    gender: 'female',
     lang: 'en',
   });
+  expect(started).not.toHaveProperty('gender');
 });
 
 test('the emailed link asks for the password', async ({ page }) => {

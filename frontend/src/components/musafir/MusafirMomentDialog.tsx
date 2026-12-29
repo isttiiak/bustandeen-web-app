@@ -27,11 +27,11 @@ export default function MusafirMomentDialog({ page }: { page: MusafirPage }) {
       title: t('musafir.endTitle', 'Back home?'),
       message: t(
         'musafir.endMessage',
-        'Musafir mode turns off and your prayers return to their full rak’ahs. Your prayers already logged on the journey keep their qaṣr marks.'
+        'Musafir mode turns off and your salat returns to its full rak’ahs. The salat you already logged on the journey keep their qaṣr marks.'
       ),
       confirm: t('musafir.endConfirm', 'Yes, I’m home'),
       day: t('musafir.endDay', 'When did you get home?'),
-      last: t('musafir.endLast', 'Last prayer you prayed on the journey that day'),
+      last: t('musafir.endLast', 'Last salat you prayed on the journey that day'),
       none: t('musafir.endNone', 'None, home before Fajr'),
       Icon: HomeIcon,
     },
@@ -39,14 +39,14 @@ export default function MusafirMomentDialog({ page }: { page: MusafirPage }) {
       title: t('musafir.arriveTitle', 'Staying a while?'),
       message: t(
         'musafir.arriveMessage',
-        'In the view you follow, planning to stay {{limit}} days or more in one place makes you a resident: full prayers until you set out again. For less than that, nothing changes.',
+        'In the view you follow, planning to stay {{limit}} days or more in one place makes you a resident: full salat until you set out again. For less than that, nothing changes.',
         { limit: formatLocaleNumber(meta.residentAfterDays) }
       ),
       confirm: staysLong
         ? t('musafir.arriveConfirm', 'Yes, I’ve arrived')
         : t('musafir.save', 'Save'),
       day: t('musafir.arriveDay', 'When did you arrive?'),
-      last: t('musafir.arriveLast', 'Last prayer you prayed on the road that day'),
+      last: t('musafir.arriveLast', 'Last salat you prayed on the road that day'),
       none: t('musafir.arriveNone', 'None, there before Fajr'),
       Icon: BuildingOfficeIcon,
     },
@@ -58,7 +58,7 @@ export default function MusafirMomentDialog({ page }: { page: MusafirPage }) {
       ),
       confirm: t('musafir.departConfirm', 'Yes, I’m leaving'),
       day: t('musafir.departDay', 'When did you leave?'),
-      last: t('musafir.departLast', 'Last prayer you prayed there that day'),
+      last: t('musafir.departLast', 'Last salat you prayed there that day'),
       none: t('musafir.departNone', 'None, left before Fajr'),
       Icon: ArrowRightIcon,
     },
@@ -120,7 +120,7 @@ export default function MusafirMomentDialog({ page }: { page: MusafirPage }) {
             <p className="text-white/70 text-[11px] mt-2 leading-relaxed">
               {t(
                 'musafir.endFromStay',
-                'You are marked as staying somewhere. To count the prayers of the way back as travel prayers, cancel and tap “Setting out again” first.'
+                'You are marked as staying somewhere. To count the salat of the way back as travel salat, cancel and tap “Setting out again” first.'
               )}
             </p>
           )}

@@ -164,7 +164,7 @@ test('the setup is in Bangla when the app is', async ({ page, context }) => {
   await page.goto('/demo/brother');
   await expect(page.getByText('ডেমো মোড')).toBeVisible();
   await setupCard(page).getByRole('link', { name: 'সাজিয়ে নিন' }).click();
-  await expect(page.getByRole('heading', { name: 'আপনি কোথায় সালাত আদায় করেন?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'আপনি কোথায় নামাজ আদায় করেন?' })).toBeVisible();
   await page.getByRole('button', { name: 'অবস্থান ছাড়াই এগিয়ে যান' }).click();
   await expect(page.getByRole('radio', { name: /হানাফী/ })).toContainText('বাংলাদেশ-এ প্রচলিত');
 });

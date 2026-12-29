@@ -91,7 +91,7 @@
              <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="<37:85aca009>" stroke-linecap="round" stroke-linejoin="round">
               <path d="<78:3543606e>" stroke-linecap="round" stroke-linejoin="round">
-             "নামাযের সময়ের অবস্থান"
+             "নামাজের সময়ের অবস্থান"
             <a class="flex items-center gap-3 min-h-[44px] rounded-control border px-3 py-2 text-sm font-semibold leading-snug transition-colors border-transparent hover:bg-brand-surface/60 text-white/80 hover:text-white " data-discover="true" href="/settings/look">
              <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="<407:d059f1dc>" stroke-linecap="round" stroke-linejoin="round">
@@ -137,7 +137,7 @@
         <div class="min-w-0">
          <div class="space-y-4 lg:space-y-6 pt-1 lg:pt-0">
           <h1 class="font-display text-xl sm:text-2xl lg:text-3xl font-bold text-white px-1 lg:px-0">
-           "নামাযের সময়ের অবস্থান"
+           "নামাজের সময়ের অবস্থান"
           <section class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4 sm:p-5">
            <div class="flex items-start gap-3">
             <svg aria-hidden="true" class="w-5 h-5 mt-0.5 shrink-0 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -147,7 +147,7 @@
              <p class="text-white text-sm font-bold break-words">
               "Dhaka"
              <p class="text-white/75 text-xs mt-0.5 leading-relaxed">
-              "নামাযের সময়, ফজর ও মাগরিব হিসাবের জন্য। এটি এই ডিভাইসের বাইরে যায় না।"
+              "নামাজের সময়, ফজর ও মাগরিব হিসাবের জন্য। এটি এই ডিভাইসের বাইরে যায় না।"
            <div class="flex items-center gap-2 mt-4">
             <button class="btn-solid inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-on-color bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 transition disabled:opacity-50 disabled:cursor-not-allowed flex-1 min-h-[44px]">
              "পরিবর্তন"

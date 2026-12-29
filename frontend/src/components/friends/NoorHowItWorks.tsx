@@ -26,7 +26,7 @@ export function NoorHowItWorks() {
       Icon: MosqueIcon,
       tone: 'text-brand-emerald',
       points: 50,
-      text: t('friends.noorPrayersV2', 'Prayers: 10 for each of the five fard (kaza counts)'),
+      text: t('friends.noorPrayersV2', 'Salat: 10 for each of the five fard (kaza counts)'),
     },
     {
       Icon: TasbihIcon,
@@ -55,7 +55,7 @@ export function NoorHowItWorks() {
       points: 10,
       text: t(
         'friends.noorExtras',
-        'Extras, 5 each (best two): a completed fast, nafl prayer, ṣalawāt or istighfār'
+        'Extras, 5 each (best two): a completed fast, nafl salat, ṣalawāt or istighfār'
       ),
     },
   ];
@@ -107,7 +107,7 @@ export function NoorHowItWorks() {
                     <span>
                       {t(
                         'friends.noorExcusedV2',
-                        'Rayhanah days (for sisters): prayer and fasting are excused, not lost. Dhikr and Quran count for more, and Noor still reaches 100.'
+                        'Rayhanah days (for sisters): salat and fasting are excused, not lost. Dhikr and Quran count for more, and Noor still reaches 100.'
                       )}
                     </span>
                   </li>

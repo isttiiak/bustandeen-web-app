@@ -102,7 +102,7 @@ export default function SalatLegend({ legendExpanded, setLegendExpanded }: Salat
                 <Row icon={<LockClosedIcon className={`${ICON} text-white/60`} />}>
                   {t(
                     'salatTracker.legendFutureLocked',
-                    'Future prayers are locked until their time begins'
+                    'Future salat are locked until their time begins'
                   )}
                 </Row>
                 <Row
@@ -118,10 +118,7 @@ export default function SalatLegend({ legendExpanded, setLegendExpanded }: Salat
                   icon={<TasbihIcon className={`${ICON} text-brand-info`} />}
                   term={t('salatTracker.legendNafl', 'Nafl')}
                 >
-                  {t(
-                    'salatTracker.legendNaflDesc',
-                    "mark voluntary prayers and pick type + rak'ahs"
-                  )}
+                  {t('salatTracker.legendNaflDesc', "mark voluntary salat and pick type + rak'ahs")}
                 </Row>
 
                 <div className="pt-2.5 mt-1 border-t border-brand-border/70 space-y-1.5">
@@ -131,7 +128,7 @@ export default function SalatLegend({ legendExpanded, setLegendExpanded }: Salat
                   <Row icon={<TasbihIcon className={`${ICON} text-brand-info`} />}>
                     <Trans
                       i18nKey="salatTracker.legendTasbeehInfo"
-                      defaults="Tapping <1>Tasbeeh</1> adds the full after-ṣalāh count to your dhikr automatically, so there is no more logging 33s by hand. Ayatul Kursi adds one. Un-tap to undo."
+                      defaults="Tapping <1>Tasbeeh</1> adds the full after-salat count to your dhikr automatically, so there is no more logging 33s by hand. Ayatul Kursi adds one. Un-tap to undo."
                       components={{ 1: EMPHASIS }}
                     />
                   </Row>
@@ -145,21 +142,21 @@ export default function SalatLegend({ legendExpanded, setLegendExpanded }: Salat
                   <Row icon={<Cog6ToothIcon className={`${ICON} text-white/60`} />}>
                     <Trans
                       i18nKey="salatTracker.legendTasbihModeInfo"
-                      defaults="Choose <1>33·33·33 + tahlīl</1> (Muslim 597a) or <3>33·33·34</3> (Muslim 596a) in salat settings. Both are authentic. Your ʿAṣr school lives there too."
+                      defaults="Choose <1>33·33·33 + tahlīl</1> (Muslim 597a) or <3>33·33·34</3> (Muslim 596a) in Salat Tracker settings. Both are authentic. Your ʿAṣr school lives there too."
                       components={{ 1: EMPHASIS, 3: EMPHASIS }}
                     />
                   </Row>
                   <Row icon={<BellSlashIcon className={`${ICON} text-white/60`} />}>
                     <Trans
                       i18nKey="salatTracker.legendAutoCountInfo"
-                      defaults="Prefer to count by hand? Turn off <1>Auto-count dhikr</1> in salat settings. Tags still mark as done, and Tasbih mode on the Zikr counter becomes your manual way to count them."
+                      defaults="Prefer to count by hand? Turn off <1>Auto-count dhikr</1> in Salat Tracker settings. Tags still mark as done, and Tasbih mode on the Zikr counter becomes your manual way to count them."
                       components={{ 1: EMPHASIS }}
                     />
                   </Row>
                   <Row icon={<BookOpenIcon className={`${ICON} text-brand-emerald`} />}>
                     <Trans
                       i18nKey="salatTracker.legendReadNowInfo"
-                      defaults="<1>Read now</1> under each prayer opens Ayatul Kursi and the three Quls straight in the reader (Abū Dāwūd 1523 and an-Nasāʾī, al-Kubrā 9848, ṣaḥīḥ)."
+                      defaults="<1>Read now</1> under each salat opens Ayatul Kursi and the three Quls straight in the reader (Abū Dāwūd 1523 and an-Nasāʾī, al-Kubrā 9848, ṣaḥīḥ)."
                       components={{ 1: EMPHASIS }}
                     />
                   </Row>

@@ -79,7 +79,7 @@ export const DEFAULT_MEANINGS: Record<
     translitFallback: 'Allāhu lā ilāha illā huwal-ḥayyul-qayyūm... (Quran 2:255)',
     meaningKey: 'zikr.meanings.ayatulKursi',
     meaningFallback:
-      'The Verse of the Throne, the greatest verse in the Quran. Recite after every prayer; nothing prevents entry to Jannah except death',
+      'The Verse of the Throne, the greatest verse in the Quran. Recite after every salat; nothing prevents entry to Jannah except death',
   },
   'Durud Ibrahim': {
     arabic: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ',
