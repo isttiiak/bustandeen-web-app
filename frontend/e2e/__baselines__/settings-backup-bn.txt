@@ -76,8 +76,8 @@
            "K"
           <span class="mt-3 max-w-full truncate font-display text-lg font-bold text-white">
            "Khadijah"
-          <span class="mt-0.5 text-white/75 text-[13px]">
-           "নাম, ছবি ও ইমেইল"
+          <span class="mt-1 text-brand-emerald font-semibold text-[13px]">
+           "ব্যক্তিগত তথ্য সম্পাদনা করুন"
          <nav aria-label="সেটিংস" class="mt-6 grid gap-5">
           <a class="flex items-center gap-3 min-h-[44px] rounded-control border px-3 py-2 text-sm font-semibold leading-snug transition-colors border-transparent hover:bg-brand-surface/60 text-white/80 hover:text-white " data-discover="true" href="/settings">
            <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
