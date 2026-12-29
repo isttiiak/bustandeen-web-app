@@ -2,6 +2,12 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.253.5 - The greeting shimmer runs left to right - 2026-12-30
+
+### Changed
+
+- The colour shimmer on the navbar greeting moves from left to right, on phones and computers (by Niloy Ahsan). The 24 Home baselines hold the new gradient angle; nothing else on Home changed.
+
 ## v5.253.4 - Clearer Bangla on the rest-day card - 2026-12-30
 
 ### Changed
