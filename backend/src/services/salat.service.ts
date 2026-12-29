@@ -151,13 +151,13 @@ export async function updatePrayerStatus(
 
     const entry = log.prayers[own];
     const wasMissed = entry.status === 'missed';
-    // Taking back a Done or Kaza that had paid back an owed prayer: owed again, below. The
-    // sweep's own "missed" is no mark of the person's, so there is nothing to take back.
+    const wasOpen = entry.status === 'pending';
+    // Taking back a mark (Done, Kaza or the person's own Miss) on a prayer that the daily count
+    // holds as owed: it is the sweep's "missed" again. A Miss had changed no number, so nothing
+    // is added or taken off for it below.
     const owedAgain =
       status === 'pending' &&
-      (entry.status === 'completed' ||
-        entry.status === 'kaza' ||
-        (wasMissed && entry.auto === true)) &&
+      !wasOpen &&
       (await salatDebtService.isOwedUnmarked(userId, prayer, d));
     // Only a new status is a new moment: an edit (place, tasbih) or a replay is not.
     if (status === 'pending') entry.prayedAt = undefined;
@@ -234,7 +234,9 @@ export async function updatePrayerStatus(
     // a past day that was simply never logged does not silently add debt,
     // matching how missedCount in analytics already works.
     const isMissed = entry.status === 'missed';
-    if (wasMissed !== isMissed)
+    if (isMissed && !wasMissed && !owedAgain)
+      await salatDebtService.addOwnMiss(userId, prayer, d, wasOpen);
+    else if (wasMissed !== isMissed)
       await salatDebtService.adjustDebt(userId, prayer, isMissed ? 1 : -1, d, undefined, true);
 
     return log;

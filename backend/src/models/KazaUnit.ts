@@ -32,6 +32,10 @@ interface IKazaUnit extends Document {
   /** Paid by the day's own Done or Kaza mark (true) or by a count lowered by hand (false):
    * only the first is owed again when the mark is taken back. Absent on units paid earlier. */
   paidByMark?: boolean;
+  /** Owed only because of the person's own Miss: the daily count had left this prayer alone
+   * (counting off, a held date, a former rest day). Taking the mark back leaves it open. Goes
+   * once the daily count counts it. */
+  uncounted?: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -45,6 +49,7 @@ const kazaUnitSchema = new Schema<IKazaUnit>(
     paidAt: { type: Date },
     clearedByReset: { type: Boolean },
     paidByMark: { type: Boolean },
+    uncounted: { type: Boolean },
   },
   { timestamps: true }
 );
