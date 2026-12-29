@@ -432,7 +432,7 @@ const MAIN_GUIDES: Guide[] = [
           {
             heading: 'Turn it on when you set out',
             paragraphs: [
-              'Open the Salat page and tap the travel icon at the top. The app looks at what you have marked today and asks only about the rest: if ʿAṣr is running and not marked, it asks whether you prayed it at home. Then it tells you with which prayer travel starts.',
+              'Open the Musafir page and tap “Start Musafir mode”, or tap the travel icon at the top of the Salat page. The app looks at what you have marked today and asks only about the rest: if ʿAṣr is running and not marked, it asks whether you prayed it at home. Then it tells you with which prayer travel starts.',
               'You can change every answer, choose an earlier day, or add your destination and length of stay later. Which madhab you follow is chosen once, in Musafir settings.',
               'If you are far from your saved home and Musafir is off, the app may ask whether you are travelling. The distance is worked out on your phone.',
             ],
@@ -462,7 +462,7 @@ const MAIN_GUIDES: Guide[] = [
           {
             heading: 'রওনা দেওয়ার সময় চালু করুন',
             paragraphs: [
-              'নামায পাতা খুলে উপরের সফরের আইকনে চাপুন। আজ যা চিহ্ন দিয়েছেন তা দেখে অ্যাপ শুধু বাকিটুকু জিজ্ঞেস করে: আসরের ওয়াক্ত চলছে কিন্তু চিহ্ন নেই, তাহলে জানতে চায় বাড়িতে পড়েছেন কি না। তারপর জানায় কোন নামায থেকে সফর শুরু।',
+              'মুসাফির পাতায় “মুসাফির মোড চালু করুন” চাপুন, অথবা নামায পাতার উপরের সফরের আইকনে চাপুন। আজ যা চিহ্ন দিয়েছেন তা দেখে অ্যাপ শুধু বাকিটুকু জিজ্ঞেস করে: আসরের ওয়াক্ত চলছে কিন্তু চিহ্ন নেই, তাহলে জানতে চায় বাড়িতে পড়েছেন কি না। তারপর জানায় কোন নামায থেকে সফর শুরু।',
               'প্রতিটি উত্তর বদলানো যায়, আগের কোনো দিনও বাছা যায়, আর গন্তব্য ও থাকার সময় পরে যোগ করা যায়। কোন মাযহাব অনুসরণ করেন তা একবারই ঠিক করবেন, মুসাফির সেটিংসে।',
               'সংরক্ষিত বাসা থেকে অনেক দূরে থাকলে আর মুসাফির বন্ধ থাকলে অ্যাপ জিজ্ঞেস করতে পারে আপনি সফরে আছেন কি না। দূরত্ব আপনার ফোনেই হিসাব হয়।',
             ],

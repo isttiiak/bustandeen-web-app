@@ -2,6 +2,13 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.253.1 - Start Musafir on its own page - 2026-12-29
+
+### Fixed
+
+- **The Musafir page starts a journey itself.** Its button only led to the prayer tracker. It now opens the same start sheet in place (`MusafirStart.tsx`, shared with the tracker), with the same questions and marks.
+- **The start sheet says what it starts:** its title and button read "Start Musafir mode". It said "Starting a journey", without the word Musafir.
+
 ## v5.253.0 - Musafir starts from the prayer tracker - 2026-12-29
 
 Owner's request: Musafir could be switched on in Settings without saying with which prayer the journey began, du'as could be ticked with it off, and the page mixed everything.

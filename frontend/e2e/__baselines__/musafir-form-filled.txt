@@ -78,7 +78,7 @@
          "Tracker"
         <a class="flex-1 inline-flex items-center justify-center text-center text-xs min-h-[44px] sm:min-h-[36px] whitespace-nowrap px-3 rounded-lg text-white/75 font-semibold hover:text-white hover:bg-brand-deep/60 transition-colors" data-discover="true" href="/salat/analytics">
          "Analytics"
-      <button aria-label="Starting a journey" class="shrink-0 p-2 rounded-control border transition-colors border-brand-border bg-brand-deep text-white/60 hover:text-brand-info hover:border-brand-info/40" title="Starting a journey" type="button">
+      <button aria-label="Start Musafir mode" class="shrink-0 p-2 rounded-control border transition-colors border-brand-border bg-brand-deep text-white/60 hover:text-brand-info hover:border-brand-info/40" title="Start Musafir mode" type="button">
        <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         <path d="<587:fc8297e1>" stroke-linecap="round" stroke-linejoin="round">
       <button aria-label="Salat settings" class="shrink-0 p-2 rounded-control border border-brand-border bg-brand-deep text-white/60 hover:text-brand-emerald hover:border-brand-emerald/40 transition-colors" title="Salat settings">
@@ -482,7 +482,7 @@
   <div aria-labelledby="id6" aria-modal="true" class="rounded-card border border-brand-border bg-brand-deep shadow-elev-3 w-full sm:max-w-md max-h-[92dvh] overflow-y-auto outline-none rounded-b-none sm:rounded-b-card px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]" role="dialog" style="opacity: 1; transform: none" tabindex="-1">
    <div class="mx-auto mb-3 h-1 w-10 rounded-full bg-brand-border sm:hidden">
    <h2 class="font-display text-xl font-bold text-white" id="id6">
-    "Starting a journey"
+    "Start Musafir mode"
    <p class="text-white/80 text-xs font-bold flex items-center gap-1.5 mt-4">
     "When did you set out?"
    <div aria-label="When did you set out?" class="grid grid-cols-2 gap-2 mt-2" role="group">
@@ -566,8 +566,8 @@
    <button class="btn-solid inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-on-color bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 transition disabled:opacity-50 disabled:cursor-not-allowed w-full min-h-[48px] mt-3" type="button">
     <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
      <path d="<587:fc8297e1>" stroke-linecap="round" stroke-linejoin="round">
-    "Start my journey"
-   <div class="grid grid-cols-2 gap-2 mt-1">
+    "Start Musafir mode"
+   <div class="grid gap-2 mt-1 grid-cols-2">
     <a class="inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-white/75 hover:text-white hover:bg-brand-surface transition-colors min-h-[44px] !px-2" data-discover="true" href="/musafir">
      "Travel guide"
     <button class="inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-white/75 hover:text-white hover:bg-brand-surface transition-colors min-h-[44px]" type="button">

@@ -11,7 +11,7 @@ import ExcusedPrayerRow from '../components/salat/ExcusedPrayerRow.js';
 import SalatSettings from '../components/SalatSettings.js';
 import Seo from '../components/Seo.js';
 import MusafirBanner from '../components/MusafirBanner.js';
-import MusafirStartSheet from '../components/salat/MusafirStartSheet.js';
+import MusafirStart from '../components/salat/MusafirStart.js';
 import { useJourneyLink } from '../hooks/useSettingsLink.js';
 import TravelKazaCard from '../components/TravelKazaCard.js';
 import { jamPartner } from '../utils/musafir.js';
@@ -143,13 +143,11 @@ export default function SalatTracker() {
         : raw === 'pending' && readsMissed(p.id as PrayerId)
           ? 'missed'
           : raw) as PrayerStatus | 'excused',
-      unmarked: raw === 'pending',
     };
   });
   const doneCount = marks.filter(
     (m) => m.status === 'completed' || m.status === 'kaza' || m.status === 'excused'
   ).length;
-  // Musafir starts here and nowhere else: the sheet reads today's marks.
   const [startOpen, setStartOpen] = useState(useJourneyLink() && !musafir);
   const travelIcon = `shrink-0 p-2 rounded-control border transition-colors ${
     musafir
@@ -206,8 +204,8 @@ export default function SalatTracker() {
               }
               setStartOpen(true);
             }}
-            aria-label={t('musafir.startTitle', 'Starting a journey')}
-            title={t('musafir.startTitle', 'Starting a journey')}
+            aria-label={t('musafir.startTitle', 'Start Musafir mode')}
+            title={t('musafir.startTitle', 'Start Musafir mode')}
             className={travelIcon}
           >
             <BriefcaseIcon className="w-5 h-5" />
@@ -222,18 +220,7 @@ export default function SalatTracker() {
           <Cog6ToothIcon className="w-5 h-5" />
         </button>
       </div>
-      <MusafirStartSheet
-        open={startOpen}
-        ready={isToday && !isLoading}
-        today={selectedDate}
-        marks={marks}
-        markDone={(p) => {
-          // A guest has no record to mark; the journey starts all the same.
-          if (user) handleStatus(p, 'completed');
-          setExpandedPrayer(null);
-        }}
-        onClose={() => setStartOpen(false)}
-      />
+      <MusafirStart open={startOpen} onClose={() => setStartOpen(false)} />
       <SalatSettings open={showSettings} onClose={() => setShowSettings(false)} />
 
       <div className="p-4 sm:p-6 lg:p-8">
