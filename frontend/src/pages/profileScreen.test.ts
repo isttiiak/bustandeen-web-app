@@ -13,8 +13,9 @@ const files = import.meta.glob<string>(
     '../components/profile/ProfileSummaryCard.tsx',
     '../components/profile/ProfileAccountCard.tsx',
     '../components/profile/ProfileEditForm.tsx',
-    '../components/profile/ProfilePhotoChoiceModal.tsx',
-    '../components/profile/ProfileAvatarPicker.tsx',
+    '../components/profile/ProfilePicturePicker.tsx',
+    '../components/icons/AvatarGlyphs.tsx',
+    '../components/icons/avatarArt.tsx',
     '../components/profile/profileParts.tsx',
     '../components/ConfirmDialog.tsx',
   ],
@@ -44,7 +45,7 @@ const usedKeys = [
 
 describe('Profile screen', () => {
   it('finds the Profile files', () => {
-    expect(Object.keys(files).length).toBe(8);
+    expect(Object.keys(files).length).toBe(9);
     expect(usedKeys.length).toBeGreaterThan(50);
   });
 
