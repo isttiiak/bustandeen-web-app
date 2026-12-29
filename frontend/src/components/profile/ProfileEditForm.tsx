@@ -343,7 +343,7 @@ export default function ProfileEditForm({
                     {t('profile.saving', 'Saving…')}
                   </>
                 ) : (
-                  t('common.save', 'Save')
+                  t('profile.saveChanges', 'Save')
                 )}
               </button>
             </div>
