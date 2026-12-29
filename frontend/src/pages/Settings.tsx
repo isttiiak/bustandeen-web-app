@@ -1,7 +1,7 @@
 import { Navigate, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { LeafIcon } from '../components/icons/IslamicIcons.js';
-import { LanguageRow, MusafirRows } from '../components/settings/EverydayRows.js';
+import { LanguageRow, MusafirRow } from '../components/settings/EverydayRows.js';
 import { FeatureTiles } from '../components/settings/FeatureTiles.js';
 import { SettingsArch } from '../components/settings/SettingsArch.js';
 import { SettingsShell } from '../components/settings/SettingsShell.js';
@@ -40,7 +40,7 @@ export default function Settings() {
         <SettingsGroup title={t('settings.main.everyday')}>
           <LanguageRow />
           <LinkRow {...location} />
-          <MusafirRows />
+          <MusafirRow />
           {setup && <div className="hidden lg:block">{setup}</div>}
         </SettingsGroup>
 

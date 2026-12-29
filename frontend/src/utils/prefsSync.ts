@@ -56,6 +56,7 @@ const SYNCED_KEYS: readonly string[] = [
   'bustandeen_musafir',
   'bustandeen_musafir_history',
   'bustandeen_musafir_kaza_rule',
+  'bustandeen_musafir_school',
   'bustandeen_arabic_font',
   'bustandeen_qfs_arabic',
   'bustandeen_qfs_translation',

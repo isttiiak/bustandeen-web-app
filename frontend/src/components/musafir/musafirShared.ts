@@ -21,6 +21,3 @@ export const chip = (on: boolean) =>
       ? 'bg-brand-emerald/15 border-brand-emerald text-brand-emerald'
       : 'bg-brand-surface/50 border-brand-border text-white/70 hover:text-white'
   }`;
-/** A small label pill inside the hero. */
-export const PILL =
-  'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border border-brand-border bg-brand-surface/60 text-white/80';

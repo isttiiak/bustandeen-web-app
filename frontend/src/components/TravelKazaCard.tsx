@@ -30,7 +30,6 @@ import {
   wasTravelPrayer,
   travelKazaRakat,
   getTravelKazaRule,
-  setTravelKazaRule,
   isQasrPrayer,
   REF_KAZA_WHEN_REMEMBERED,
   REF_KAZA_MUSLIM,
@@ -38,6 +37,7 @@ import {
   REF_ESTABLISH_FOR_REMEMBRANCE,
   type TravelKazaRule,
 } from '../utils/musafir.js';
+import TravelKazaRulePicker from './musafir/TravelKazaRulePicker.js';
 import HadeethEncLink from './HadeethEncLink.js';
 
 const INITIAL_ROWS = 6;
@@ -81,11 +81,6 @@ export default function TravelKazaCard() {
       day: 'numeric',
       month: 'short',
     });
-
-  const chooseRule = (r: TravelKazaRule) => {
-    setRule(r);
-    setTravelKazaRule(r);
-  };
 
   const madeUp = (prayer: PrayerId, missedDate: string) => {
     const key = `${prayer}:${missedDate}`;
@@ -171,39 +166,8 @@ export default function TravelKazaCard() {
                         'Now that you are home, make up Ẓuhr, ʿAṣr and ʿIshāʾ as:'
                       )}
                     </p>
-                    <div className="grid grid-cols-2 gap-2 mt-1.5">
-                      {(
-                        [
-                          [
-                            'short',
-                            t('travelKaza.ruleShort', '2 rakʿahs'),
-                            t('travelKaza.ruleShortWho', 'as missed · Ḥanafī, Mālikī'),
-                          ],
-                          [
-                            'full',
-                            t('travelKaza.ruleFull', '4 rakʿahs'),
-                            t('travelKaza.ruleFullWho', 'in full · Shāfiʿī, Ḥanbalī'),
-                          ],
-                        ] as const
-                      ).map(([id, label, who]) => (
-                        <button
-                          key={id}
-                          onClick={() => chooseRule(id)}
-                          aria-pressed={rule === id}
-                          className={`text-left rounded-control border px-3 py-2 transition-all ${
-                            rule === id
-                              ? 'bg-brand-info/20 border-brand-info/60'
-                              : 'bg-brand-deep border-brand-border hover:border-brand-info/40'
-                          }`}
-                        >
-                          <span
-                            className={`block text-sm font-bold ${rule === id ? 'text-brand-info' : 'text-white/75'}`}
-                          >
-                            {label}
-                          </span>
-                          <span className="block text-white/70 text-[10px] mt-0.5">{who}</span>
-                        </button>
-                      ))}
+                    <div className="mt-1.5">
+                      <TravelKazaRulePicker onChange={setRule} />
                     </div>
                   </div>
                 ))}

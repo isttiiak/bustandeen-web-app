@@ -11,6 +11,7 @@ import { DeleteAccountPanel } from '../components/settings/DeleteAccountPanel.js
 import HijriDateSetting from '../components/settings/HijriDateSetting.js';
 import { LocationSetting } from '../components/settings/LocationSetting.js';
 import { LookSettings } from '../components/settings/LookSettings.js';
+import { MusafirSettings } from '../components/settings/MusafirSettings.js';
 import { PrivacySettings, usePrivacyParts } from '../components/settings/PrivacySettings.js';
 import { SettingsBackupControls } from '../components/settings/SettingsBackupControls.js';
 import { SettingsDangerZone } from '../components/settings/SettingsDangerZone.js';
@@ -83,6 +84,7 @@ const BODY: Record<SettingsPageId, () => ReactNode> = {
   location: () => <LocationSetting />,
   look: () => <LookSettings />,
   home: () => <HomePage />,
+  musafir: () => <MusafirSettings />,
   dates: () => <DatesPage />,
   'zikr-library': () => (
     <section className={`${CARD} p-4 sm:p-5`}>

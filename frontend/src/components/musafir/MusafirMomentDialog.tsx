@@ -4,6 +4,8 @@ import { translateSalatName } from '@bustandeen/core';
 import ConfirmDialog from '../ConfirmDialog.js';
 import { PRAYER_ORDER } from '../../utils/musafir.js';
 import { FIELD, LABEL, chip } from './musafirShared.js';
+import StayPicker from './StayPicker.js';
+import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { type MusafirPage } from './useMusafirPage.js';
 
 /**
@@ -15,7 +17,10 @@ export default function MusafirMomentDialog({ page }: { page: MusafirPage }) {
   const { t } = useTranslation();
   const { moment, setMoment, today, musafir, settled, confirmMoment, discardJourney, isAhead } =
     page;
+  const { arriveStay, setArriveStay, staysLong, meta } = page;
   const kind = moment?.kind ?? page.lastMomentKind;
+  // A short stay changes nothing, so when it began is not asked.
+  const asksWhen = kind !== 'arrive' || staysLong;
 
   const text = {
     end: {
@@ -31,12 +36,15 @@ export default function MusafirMomentDialog({ page }: { page: MusafirPage }) {
       Icon: HomeIcon,
     },
     arrive: {
-      title: t('musafir.arriveTitle', 'Arrived?'),
+      title: t('musafir.arriveTitle', 'Staying a while?'),
       message: t(
         'musafir.arriveMessage',
-        'You plan to stay long enough to be a resident here, so the app shows full prayers from now on, until you set out again.'
+        'In the view you follow, planning to stay {{limit}} days or more in one place makes you a resident: full prayers until you set out again. For less than that, nothing changes.',
+        { limit: formatLocaleNumber(meta.residentAfterDays) }
       ),
-      confirm: t('musafir.arriveConfirm', 'Yes, I’ve arrived'),
+      confirm: staysLong
+        ? t('musafir.arriveConfirm', 'Yes, I’ve arrived')
+        : t('musafir.save', 'Save'),
       day: t('musafir.arriveDay', 'When did you arrive?'),
       last: t('musafir.arriveLast', 'Last prayer you prayed on the road that day'),
       none: t('musafir.arriveNone', 'None, there before Fajr'),
@@ -69,36 +77,45 @@ export default function MusafirMomentDialog({ page }: { page: MusafirPage }) {
     >
       {moment && (
         <div className="mt-4 text-left">
-          <label className="block">
-            <span className={LABEL}>{text.day}</span>
-            <input
-              type="date"
-              value={moment.date}
-              min={musafir?.startedAt}
-              max={today}
-              onChange={(e) => {
-                const date = e.target.value;
-                if (date && date <= today && date >= (musafir?.startedAt ?? today))
-                  setMoment({ ...moment, date });
-              }}
-              className={FIELD}
-            />
-          </label>
-          <p className={`${LABEL} mt-3`}>{text.last}</p>
-          <div className="flex flex-wrap gap-1.5 mt-1.5">
-            {([undefined, ...PRAYER_ORDER] as const)
-              .filter((p) => !p || p === moment.last || !isAhead(moment.date, p))
-              .map((p) => (
-                <button
-                  key={p ?? 'none'}
-                  onClick={() => setMoment({ ...moment, last: p })}
-                  aria-pressed={moment.last === p}
-                  className={chip(moment.last === p)}
-                >
-                  {p ? translateSalatName(p, p, t) : text.none}
-                </button>
-              ))}
-          </div>
+          {kind === 'arrive' && (
+            <div className="mb-4">
+              <StayPicker days={arriveStay} onChange={setArriveStay} />
+            </div>
+          )}
+          {asksWhen && (
+            <>
+              <label className="block">
+                <span className={LABEL}>{text.day}</span>
+                <input
+                  type="date"
+                  value={moment.date}
+                  min={musafir?.startedAt}
+                  max={today}
+                  onChange={(e) => {
+                    const date = e.target.value;
+                    if (date && date <= today && date >= (musafir?.startedAt ?? today))
+                      setMoment({ ...moment, date });
+                  }}
+                  className={FIELD}
+                />
+              </label>
+              <p className={`${LABEL} mt-3`}>{text.last}</p>
+              <div className="flex flex-wrap gap-1.5 mt-1.5">
+                {([undefined, ...PRAYER_ORDER] as const)
+                  .filter((p) => !p || p === moment.last || !isAhead(moment.date, p))
+                  .map((p) => (
+                    <button
+                      key={p ?? 'none'}
+                      onClick={() => setMoment({ ...moment, last: p })}
+                      aria-pressed={moment.last === p}
+                      className={chip(moment.last === p)}
+                    >
+                      {p ? translateSalatName(p, p, t) : text.none}
+                    </button>
+                  ))}
+              </div>
+            </>
+          )}
           {kind === 'end' && settled && (
             <p className="text-white/70 text-[11px] mt-2 leading-relaxed">
               {t(

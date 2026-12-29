@@ -56,6 +56,7 @@ vi.mock('../store/useUiStore.js', () => {
 
 // Portaled even while closed, which a server render cannot do; not part of the split.
 vi.mock('../components/SalatSettings.js', () => ({ default: () => null }));
+vi.mock('../components/salat/MusafirStartSheet.js', () => ({ default: () => null }));
 vi.mock('../components/SignInSheet.js', () => ({ default: () => null }));
 
 import SalatTracker from './SalatTracker.js';

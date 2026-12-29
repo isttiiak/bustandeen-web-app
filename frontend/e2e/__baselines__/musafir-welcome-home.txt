@@ -77,54 +77,24 @@
      <div class="relative z-10">
       <h1 class="sr-only">
        "Musafir mode"
-      <div class="max-w-2xl mx-auto px-4 pt-5 pb-16 space-y-4">
-       <section class="rounded-arch border border-brand-border bg-gradient-to-b from-hero to-brand-deep shadow-hero px-5 sm:px-7 pt-10 pb-6 text-center">
-        <div class="w-16 h-16 mx-auto rounded-full grid place-items-center bg-brand-gold/10 border border-brand-gold/30">
-         <svg aria-hidden="true" class="w-8 h-8 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="<587:fc8297e1>" stroke-linecap="round" stroke-linejoin="round">
-        <p class="mt-3 text-xs font-bold uppercase tracking-widest text-brand-gold inline-flex items-center gap-2">
-         "Musafir mode"
+      <div class="max-w-2xl mx-auto px-4 pt-3 pb-16 space-y-4">
+       <div class="flex justify-end -mb-2">
+        <a class="inline-flex items-center gap-1.5 min-h-[44px] px-2 text-white/80 hover:text-white text-xs font-bold" data-discover="true" href="/settings/musafir">
+         <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="<999:41ef0701>" stroke-linecap="round" stroke-linejoin="round">
+          <path d="<35:449f351c>" stroke-linecap="round" stroke-linejoin="round">
+         "Musafir settings"
+       <section class="rounded-arch border border-brand-border bg-gradient-to-b from-hero to-brand-deep shadow-hero px-4 sm:px-7 pt-9 pb-5 text-center">
+        <p class="text-xs font-bold text-white/75" role="status">
+         "Musafir is off"
         <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1 leading-tight">
-         "Travelling? Allah has made it easy for you."
-        <div class="mt-3 rounded-control border border-brand-border bg-shade/20 p-3 text-left">
-         <div>
-          <p class="text-white/80 text-xs sm:text-sm leading-relaxed">
-           "“"
-           "It is a charity which Allah has given you, so accept His charity."
-           "”"
-          <a class="inline-flex items-center gap-1 mt-1 text-[11px] text-brand-gold underline underline-offset-2" href="https://sunnah.com/muslim:686a" rel="noreferrer" target="_blank">
-           <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">
-           "Ṣaḥīḥ Muslim 686a"
-           "· Ṣaḥīḥ"
-           <svg aria-hidden="true" class="w-3 h-3 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="<132:60070bd8>" stroke-linecap="round" stroke-linejoin="round">
-        <div class="grid grid-cols-2 gap-2 mt-4 text-left">
-         <div class="flex items-center gap-2 rounded-control border border-brand-border bg-brand-surface/60 px-3 py-2">
-          <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-           <path d="<573:bd7b4ae2>" stroke-linecap="round" stroke-linejoin="round">
-          <span class="text-white/85 text-xs font-semibold leading-tight">
-           "4 rak’ahs become 2"
-         <div class="flex items-center gap-2 rounded-control border border-brand-border bg-brand-surface/60 px-3 py-2">
-          <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-           <path d="<169:50f54e3a>" stroke-linecap="round" stroke-linejoin="round">
-          <span class="text-white/85 text-xs font-semibold leading-tight">
-           "Join prayers on the move"
-         <div class="flex items-center gap-2 rounded-control border border-brand-border bg-brand-surface/60 px-3 py-2">
-          <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-gold" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
-           <path d="<48:f4c03581>">
-          <span class="text-white/85 text-xs font-semibold leading-tight">
-           "Fasting may wait"
-         <div class="flex items-center gap-2 rounded-control border border-brand-border bg-brand-surface/60 px-3 py-2">
-          <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-gold" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
-           <path d="<95:b6cd9399>">
-           <path d="<97:b115fe97>">
-          <span class="text-white/85 text-xs font-semibold leading-tight">
-           "Your du‘ā is answered"
-        <button class="btn-solid inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-on-color bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 transition disabled:opacity-50 disabled:cursor-not-allowed mt-5 w-full !py-3 !text-base">
+         "Going on a journey?"
+        <p class="text-white/80 text-sm mt-2 leading-relaxed">
+         "Start it from your prayer tracker. It looks at what you have marked today and asks only about the rest."
+        <a class="btn-solid inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-on-color bg-brand-emerald-dim hover:bg-brand-emerald-dim hover:brightness-110 shadow-elev-1 transition disabled:opacity-50 disabled:cursor-not-allowed w-full min-h-[48px] mt-4" data-discover="true" href="/salat?journey=1">
          <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path d="<587:fc8297e1>" stroke-linecap="round" stroke-linejoin="round">
-         "Start my journey"
+         "Go to the prayer tracker"
        <div class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-5" style="opacity: 1; transform: none">
         <h3 class="font-display text-white font-bold text-base flex items-center gap-2">
          <svg aria-hidden="true" class="w-5 h-5 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -153,242 +123,28 @@
            "Close"
           <button class="min-h-[44px] text-white/70 text-xs underline hover:text-white">
            "Not home yet? Continue the journey"
+       <div aria-label="Musafir mode" class="grid grid-cols-3 gap-2" role="group">
+        <button aria-pressed="true" class="min-h-[44px] rounded-control border px-1 text-[13px] font-bold leading-tight transition-colors bg-brand-emerald/20 border-brand-emerald text-white ring-1 ring-inset ring-brand-emerald shadow-elev-1" type="button">
+         "Guide"
+        <button aria-pressed="false" class="min-h-[44px] rounded-control border px-1 text-[13px] font-bold leading-tight transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
+         "Du‘ās"
+        <button aria-pressed="false" class="min-h-[44px] rounded-control border px-1 text-[13px] font-bold leading-tight transition-colors bg-brand-surface/50 border-brand-border text-white/80 hover:text-white hover:border-brand-emerald/40" type="button">
+         "Past journeys"
        <section class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4 sm:p-5">
-        <div class="flex items-baseline justify-between gap-2 flex-wrap">
-         <h3 class="font-display text-white font-bold text-base flex items-center gap-2">
-          <svg aria-hidden="true" class="w-5 h-5 text-brand-gold" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
-           <path d="<105:cc4257f9>">
-          "Your prayers on the road"
-         <span class="text-brand-emerald text-[11px] font-bold">
-          "6 rak’ahs lighter a day"
-        <div class="grid grid-cols-5 gap-1.5 sm:gap-2 mt-3">
-         <div class="min-w-0 rounded-control border text-center py-2.5 sm:py-3 px-0.5 sm:px-1 border-brand-border bg-brand-surface/50">
-          <svg aria-hidden="true" class="w-5 h-5 sm:w-6 sm:h-6 mx-auto text-white/70" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
-           <path d="<53:0688da6a>">
-          <p class="text-white/80 text-[9px] min-[360px]:text-[10px] sm:text-[11px] font-bold mt-1 leading-tight tracking-tight sm:tracking-normal whitespace-nowrap">
-           "Fajr"
-          <p class="mt-1 leading-none">
-           <span class="font-display text-xl sm:text-2xl font-bold text-white/85">
-            "2"
-          <p class="text-white/60 text-[8px] sm:text-[9px] mt-1 uppercase sm:tracking-wide">
-           "same"
-         <div class="min-w-0 rounded-control border text-center py-2.5 sm:py-3 px-0.5 sm:px-1 border-brand-emerald/50 bg-brand-emerald/10">
-          <svg aria-hidden="true" class="w-5 h-5 sm:w-6 sm:h-6 mx-auto text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
-           <circle cx="12" cy="12" r="4">
-           <path d="<87:743e93f6>">
-          <p class="text-white/80 text-[9px] min-[360px]:text-[10px] sm:text-[11px] font-bold mt-1 leading-tight tracking-tight sm:tracking-normal whitespace-nowrap">
-           "Dhuhr"
-          <p class="mt-1 leading-none">
-           <span class="text-white/50 text-[10px] sm:text-xs line-through mr-0.5 sm:mr-1">
-            "4"
-           <span class="font-display text-xl sm:text-2xl font-bold text-brand-emerald">
-            "2"
-          <p class="text-white/60 text-[8px] sm:text-[9px] mt-1 uppercase sm:tracking-wide">
-           "qaṣr"
-         <div class="min-w-0 rounded-control border text-center py-2.5 sm:py-3 px-0.5 sm:px-1 border-brand-emerald/50 bg-brand-emerald/10">
-          <svg aria-hidden="true" class="w-5 h-5 sm:w-6 sm:h-6 mx-auto text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
-           <circle cx="17" cy="7" r="3">
-           <path d="<59:a1c35ffe>">
-          <p class="text-white/80 text-[9px] min-[360px]:text-[10px] sm:text-[11px] font-bold mt-1 leading-tight tracking-tight sm:tracking-normal whitespace-nowrap">
-           "Asr"
-          <p class="mt-1 leading-none">
-           <span class="text-white/50 text-[10px] sm:text-xs line-through mr-0.5 sm:mr-1">
-            "4"
-           <span class="font-display text-xl sm:text-2xl font-bold text-brand-emerald">
-            "2"
-          <p class="text-white/60 text-[8px] sm:text-[9px] mt-1 uppercase sm:tracking-wide">
-           "qaṣr"
-         <div class="min-w-0 rounded-control border text-center py-2.5 sm:py-3 px-0.5 sm:px-1 border-brand-border bg-brand-surface/50">
-          <svg aria-hidden="true" class="w-5 h-5 sm:w-6 sm:h-6 mx-auto text-white/70" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
-           <path d="<62:a39a7253>">
-          <p class="text-white/80 text-[9px] min-[360px]:text-[10px] sm:text-[11px] font-bold mt-1 leading-tight tracking-tight sm:tracking-normal whitespace-nowrap">
-           "Maghrib"
-          <p class="mt-1 leading-none">
-           <span class="font-display text-xl sm:text-2xl font-bold text-white/85">
-            "3"
-          <p class="text-white/60 text-[8px] sm:text-[9px] mt-1 uppercase sm:tracking-wide">
-           "same"
-         <div class="min-w-0 rounded-control border text-center py-2.5 sm:py-3 px-0.5 sm:px-1 border-brand-emerald/50 bg-brand-emerald/10">
-          <svg aria-hidden="true" class="w-5 h-5 sm:w-6 sm:h-6 mx-auto text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
-           <path d="<48:d4b5bdae>">
-           <path d="<57:113b21ba>">
-          <p class="text-white/80 text-[9px] min-[360px]:text-[10px] sm:text-[11px] font-bold mt-1 leading-tight tracking-tight sm:tracking-normal whitespace-nowrap">
-           "Isha"
-          <p class="mt-1 leading-none">
-           <span class="text-white/50 text-[10px] sm:text-xs line-through mr-0.5 sm:mr-1">
-            "4"
-           <span class="font-display text-xl sm:text-2xl font-bold text-brand-emerald">
-            "2"
-          <p class="text-white/60 text-[8px] sm:text-[9px] mt-1 uppercase sm:tracking-wide">
-           "qaṣr"
-        <div class="mt-3 rounded-control border border-brand-border bg-shade/20 p-3">
-         <div class="flex flex-wrap items-center gap-2 text-xs">
-          <span class="text-white/75 font-bold inline-flex items-center gap-1.5">
-           <svg aria-hidden="true" class="w-4 h-4 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="<169:50f54e3a>" stroke-linecap="round" stroke-linejoin="round">
-           "May be joined:"
-          <span class="px-2 py-0.5 rounded-lg bg-brand-gold/15 text-brand-gold font-bold">
-           "Dhuhr"
-           "+"
-           "Asr"
-          <span class="px-2 py-0.5 rounded-lg bg-brand-gold/15 text-brand-gold font-bold">
-           "Maghrib"
-           "+"
-           "Isha"
-       <div class="grid sm:grid-cols-2 gap-3">
-        <div class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4">
-         <h3 class="font-display text-white font-bold text-base flex items-center gap-2 !text-sm">
-          <svg aria-hidden="true" class="w-5 h-5 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-           <path d="<611:a68d29de>" stroke-linecap="round" stroke-linejoin="round">
-          "Your good deeds keep flowing"
-         <p class="text-white/70 text-[11px] mt-0.5 mb-2">
-          "Can’t keep your usual adhkar or nafl on the road? The reward is still written."
-         <div>
-          <p class="text-white/80 text-xs sm:text-sm leading-relaxed">
-           "“"
-           "When a servant falls ill or travels, the like of what he used to do while resident and healthy is written for him."
-           "”"
-          <a class="inline-flex items-center gap-1 mt-1 text-[11px] text-brand-gold underline underline-offset-2" href="https://sunnah.com/bukhari:2996" rel="noreferrer" target="_blank">
-           <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">
-           "Ṣaḥīḥ al-Bukhārī 2996"
-           "· Ṣaḥīḥ"
-           <svg aria-hidden="true" class="w-3 h-3 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="<132:60070bd8>" stroke-linecap="round" stroke-linejoin="round">
-        <div class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4">
-         <h3 class="font-display text-white font-bold text-base flex items-center gap-2 !text-sm">
-          <svg aria-hidden="true" class="w-5 h-5 text-brand-gold" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
-           <path d="<95:b6cd9399>">
-           <path d="<97:b115fe97>">
-          "Your du‘ā is answered"
-         <p class="text-white/70 text-[11px] mt-0.5 mb-2">
-          "Use the journey: ask for your parents, your family, the ummah and your own heart."
-         <div>
-          <p class="text-white/80 text-xs sm:text-sm leading-relaxed">
-           "“"
-           "Three supplications are answered, there is no doubt about them: the supplication of the oppressed, the supplication of the traveller, and the supplication of a father for his child."
-           "”"
-          <a class="inline-flex items-center gap-1 mt-1 text-[11px] text-brand-gold underline underline-offset-2" href="https://sunnah.com/ibnmajah:3862" rel="noreferrer" target="_blank">
-           <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">
-           "Sunan Ibn Mājah 3862"
-           "· Ḥasan (al-Albānī, Darussalam)"
-           <svg aria-hidden="true" class="w-3 h-3 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="<132:60070bd8>" stroke-linecap="round" stroke-linejoin="round">
-       <section class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4 sm:p-5">
-        <div class="flex items-center justify-between gap-2">
-         <h3 class="font-display text-white font-bold text-base flex items-center gap-2">
-          <svg aria-hidden="true" class="w-5 h-5 text-brand-gold" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
-           <path d="<95:b6cd9399>">
-           <path d="<97:b115fe97>">
-          "Du‘ās of the journey"
-         <span class="text-brand-emerald text-xs font-bold tabular-nums">
-          "0"
-          "/"
-          "6"
-        <div class="h-1.5 rounded-full bg-brand-surface mt-2 overflow-hidden">
-         <div class="h-full rounded-full bg-brand-emerald transition-[width] duration-500" style="width: 0%">
-        <p class="text-white/65 text-[11px] mt-1.5">
-         "Tap the circle once you’ve said it. Resets each day."
-        <ul class="mt-3 space-y-2">
-         <li class="rounded-control border transition-colors border-brand-border bg-brand-surface/50">
-          <div class="flex items-center gap-3 p-3">
-           <button aria-label="Mark as said" aria-pressed="false" class="shrink-0 w-8 h-8 rounded-full border-2 grid place-items-center transition-colors active:scale-90 border-brand-border text-transparent hover:border-brand-emerald">
-            <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<21:2edcb7cd>" stroke-linecap="round" stroke-linejoin="round">
-           <button aria-expanded="false" class="flex-1 min-w-0 text-left flex items-center gap-2">
-            <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<234:521fdc1c>" stroke-linecap="round" stroke-linejoin="round">
-            <span class="min-w-0">
-             <span class="block text-sm font-bold leading-tight text-white/90">
-              "Stepping out of the house"
-            <svg aria-hidden="true" class="ml-auto w-4 h-4 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
-         <li class="rounded-control border transition-colors border-brand-border bg-brand-surface/50">
-          <div class="flex items-center gap-3 p-3">
-           <button aria-label="Mark as said" aria-pressed="false" class="shrink-0 w-8 h-8 rounded-full border-2 grid place-items-center transition-colors active:scale-90 border-brand-border text-transparent hover:border-brand-emerald">
-            <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<21:2edcb7cd>" stroke-linecap="round" stroke-linejoin="round">
-           <button aria-expanded="false" class="flex-1 min-w-0 text-left flex items-center gap-2">
-            <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<444:a69ee5f3>" stroke-linecap="round" stroke-linejoin="round">
-            <span class="min-w-0">
-             <span class="block text-sm font-bold leading-tight text-white/90">
-              "Bidding farewell to family and friends"
-            <svg aria-hidden="true" class="ml-auto w-4 h-4 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
-         <li class="rounded-control border transition-colors border-brand-border bg-brand-surface/50">
-          <div class="flex items-center gap-3 p-3">
-           <button aria-label="Mark as said" aria-pressed="false" class="shrink-0 w-8 h-8 rounded-full border-2 grid place-items-center transition-colors active:scale-90 border-brand-border text-transparent hover:border-brand-emerald">
-            <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<21:2edcb7cd>" stroke-linecap="round" stroke-linejoin="round">
-           <button aria-expanded="true" class="flex-1 min-w-0 text-left flex items-center gap-2">
-            <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<417:e877107a>" stroke-linecap="round" stroke-linejoin="round">
-            <span class="min-w-0">
-             <span class="block text-sm font-bold leading-tight text-white/90">
-              "Once seated in the car, bus, train or plane"
-            <svg aria-hidden="true" class="ml-auto w-4 h-4 shrink-0 text-white/60 transition-transform rotate-180" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
-          <div class="overflow-hidden" style="height: auto; opacity: 1">
-           <div class="px-4 pb-4 space-y-2">
-            <p class="text-white text-xl leading-loose font-arabic text-right" dir="rtl" lang="ar">
-             "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ، اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ"
-            <p class="text-brand-gold text-xs italic leading-relaxed">
-             "Allāhu akbar (×3). Subḥānalladhī sakhkhara lanā hādhā wa mā kunnā lahū muqrinīn, wa innā ilā rabbinā lamunqalibūn. Allāhumma innā nasʾaluka fī safarinā hādhal-birra wat-taqwā, wa minal-ʿamali mā tarḍā. Allāhumma hawwin ʿalaynā safaranā hādhā waṭwi ʿannā buʿdah. Allāhumma antaṣ-ṣāḥibu fis-safar, wal-khalīfatu fil-ahl. Allāhumma innī aʿūdhu bika min waʿthāʾis-safar, wa kaʾābatil-manẓar, wa sūʾil-munqalabi fil-māli wal-ahl."
-            <p class="text-white/75 text-xs leading-relaxed">
-             "Allah is the Greatest (×3). Glory be to Him who has placed this at our service, for we could never have done it ourselves, and to our Lord we shall surely return. O Allah, we ask You on this journey for righteousness and piety, and deeds that please You. O Allah, make this journey easy for us and fold up its distance. O Allah, You are the Companion on the journey and the Guardian of the family. O Allah, I seek refuge with You from the hardship of the journey, from gloomy sights, and from finding, on return, an evil change in property and family."
-            <a class="inline-flex items-center gap-1 text-[11px] text-brand-gold underline underline-offset-2" href="https://sunnah.com/muslim:1342" rel="noreferrer" target="_blank">
-             <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">
-             "Ṣaḥīḥ Muslim 1342"
-             "·"
-             "Ṣaḥīḥ"
-             <svg aria-hidden="true" class="w-3 h-3 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path d="<132:60070bd8>" stroke-linecap="round" stroke-linejoin="round">
-         <li class="rounded-control border transition-colors border-brand-border bg-brand-surface/50">
-          <div class="flex items-center gap-3 p-3">
-           <button aria-label="Mark as said" aria-pressed="false" class="shrink-0 w-8 h-8 rounded-full border-2 grid place-items-center transition-colors active:scale-90 border-brand-border text-transparent hover:border-brand-emerald">
-            <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<21:2edcb7cd>" stroke-linecap="round" stroke-linejoin="round">
-           <button aria-expanded="false" class="flex-1 min-w-0 text-left flex items-center gap-2">
-            <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-gold" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
-             <path d="<36:da7da998>">
-             <path d="<22:2c76e020>">
-            <span class="min-w-0">
-             <span class="block text-sm font-bold leading-tight text-white/90">
-              "Going up (take-off, a hill) and coming down"
-            <svg aria-hidden="true" class="ml-auto w-4 h-4 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
-         <li class="rounded-control border transition-colors border-brand-border bg-brand-surface/50">
-          <div class="flex items-center gap-3 p-3">
-           <button aria-label="Mark as said" aria-pressed="false" class="shrink-0 w-8 h-8 rounded-full border-2 grid place-items-center transition-colors active:scale-90 border-brand-border text-transparent hover:border-brand-emerald">
-            <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<21:2edcb7cd>" stroke-linecap="round" stroke-linejoin="round">
-           <button aria-expanded="false" class="flex-1 min-w-0 text-left flex items-center gap-2">
-            <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<37:85aca009>" stroke-linecap="round" stroke-linejoin="round">
-             <path d="<78:3543606e>" stroke-linecap="round" stroke-linejoin="round">
-            <span class="min-w-0">
-             <span class="block text-sm font-bold leading-tight text-white/90">
-              "Arriving at a hotel, rest stop or any new place"
-            <svg aria-hidden="true" class="ml-auto w-4 h-4 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
-         <li class="rounded-control border transition-colors border-brand-border bg-brand-surface/50">
-          <div class="flex items-center gap-3 p-3">
-           <button aria-label="Mark as said" aria-pressed="false" class="shrink-0 w-8 h-8 rounded-full border-2 grid place-items-center transition-colors active:scale-90 border-brand-border text-transparent hover:border-brand-emerald">
-            <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<21:2edcb7cd>" stroke-linecap="round" stroke-linejoin="round">
-           <button aria-expanded="false" class="flex-1 min-w-0 text-left flex items-center gap-2">
-            <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<233:5f4926ff>" stroke-linecap="round" stroke-linejoin="round">
-            <span class="min-w-0">
-             <span class="block text-sm font-bold leading-tight text-white/90">
-              "On the way home (the riding du‘ā, then add this)"
-             <span class="text-brand-gold text-[10px] font-bold uppercase tracking-wide">
-              "on return"
-            <svg aria-hidden="true" class="ml-auto w-4 h-4 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
+        <h3 class="font-display text-white font-bold text-base flex items-center gap-2 mb-2">
+         "Travelling? Allah has made it easy for you."
+        <div>
+         <p class="text-white/80 text-xs sm:text-sm leading-relaxed">
+          "“"
+          "It is a charity which Allah has given you, so accept His charity."
+          "”"
+         <a class="inline-flex items-center gap-1 mt-1 text-[11px] text-brand-gold underline underline-offset-2" href="https://sunnah.com/muslim:686a" rel="noreferrer" target="_blank">
+          <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+           <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">
+          "Ṣaḥīḥ Muslim 686a"
+          "· Ṣaḥīḥ"
+          <svg aria-hidden="true" class="w-3 h-3 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+           <path d="<132:60070bd8>" stroke-linecap="round" stroke-linejoin="round">
        <section>
         <h3 class="font-display text-white font-bold text-base flex items-center gap-2 px-1">
          <svg aria-hidden="true" class="w-5 h-5 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -543,14 +299,16 @@
              "If you cannot find or use water, strike clean earth and wipe your face and hands."
            <svg aria-hidden="true" class="w-4 h-4 mt-1 shrink-0 text-white/60 transition-transform " data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
-       <section class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4 sm:p-5">
+       <section class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4 sm:p-5 scroll-mt-20" id="id5">
         <h3 class="font-display text-white font-bold text-base flex items-center gap-2">
          <svg aria-hidden="true" class="w-5 h-5 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">
          "Where the madhabs differ"
         <p class="text-white/70 text-xs mt-0.5">
          "Both are valid scholarly positions. Your choice is highlighted."
-        <div class="mt-3 space-y-3">
+        <a class="inline-flex items-center min-h-[44px] text-brand-emerald text-xs font-bold underline underline-offset-2" data-discover="true" href="/settings/musafir">
+         "Change your view"
+        <div class="mt-1 space-y-3">
          <div>
           <p class="text-white/75 text-[11px] font-bold uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
            <svg aria-hidden="true" class="w-4 h-4 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -599,6 +357,46 @@
              "Ḥanafī"
             <p class="text-white/80 text-xs mt-0.5 leading-relaxed">
              "Each prayer in its own time. Only a “formal” joining is allowed: Ẓuhr at the very end of its time, ʿAṣr at the very start of its own."
+       <div class="grid sm:grid-cols-2 gap-3">
+        <div class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4">
+         <h3 class="font-display text-white font-bold text-base flex items-center gap-2 !text-sm">
+          <svg aria-hidden="true" class="w-5 h-5 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+           <path d="<611:a68d29de>" stroke-linecap="round" stroke-linejoin="round">
+          "Your good deeds keep flowing"
+         <p class="text-white/70 text-[11px] mt-0.5 mb-2">
+          "Can’t keep your usual adhkar or nafl on the road? The reward is still written."
+         <div>
+          <p class="text-white/80 text-xs sm:text-sm leading-relaxed">
+           "“"
+           "When a servant falls ill or travels, the like of what he used to do while resident and healthy is written for him."
+           "”"
+          <a class="inline-flex items-center gap-1 mt-1 text-[11px] text-brand-gold underline underline-offset-2" href="https://sunnah.com/bukhari:2996" rel="noreferrer" target="_blank">
+           <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">
+           "Ṣaḥīḥ al-Bukhārī 2996"
+           "· Ṣaḥīḥ"
+           <svg aria-hidden="true" class="w-3 h-3 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="<132:60070bd8>" stroke-linecap="round" stroke-linejoin="round">
+        <div class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4">
+         <h3 class="font-display text-white font-bold text-base flex items-center gap-2 !text-sm">
+          <svg aria-hidden="true" class="w-5 h-5 text-brand-gold" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
+           <path d="<95:b6cd9399>">
+           <path d="<97:b115fe97>">
+          "Your du‘ā is answered"
+         <p class="text-white/70 text-[11px] mt-0.5 mb-2">
+          "Use the journey: ask for your parents, your family, the ummah and your own heart."
+         <div>
+          <p class="text-white/80 text-xs sm:text-sm leading-relaxed">
+           "“"
+           "Three supplications are answered, there is no doubt about them: the supplication of the oppressed, the supplication of the traveller, and the supplication of a father for his child."
+           "”"
+          <a class="inline-flex items-center gap-1 mt-1 text-[11px] text-brand-gold underline underline-offset-2" href="https://sunnah.com/ibnmajah:3862" rel="noreferrer" target="_blank">
+           <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="<242:0072c23c>" stroke-linecap="round" stroke-linejoin="round">
+           "Sunan Ibn Mājah 3862"
+           "· Ḥasan (al-Albānī, Darussalam)"
+           <svg aria-hidden="true" class="w-3 h-3 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="<132:60070bd8>" stroke-linecap="round" stroke-linejoin="round">
        <section class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4 sm:p-5 space-y-3">
         <h3 class="font-display text-white font-bold text-base flex items-center gap-2">
          <svg aria-hidden="true" class="w-5 h-5 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -628,75 +426,18 @@
           "· Ṣaḥīḥ"
           <svg aria-hidden="true" class="w-3 h-3 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
            <path d="<132:60070bd8>" stroke-linecap="round" stroke-linejoin="round">
-       <p class="text-white/60 text-[11px] leading-relaxed px-1">
+       <p class="text-white/75 text-xs leading-relaxed px-1">
         "Every reference links to its source. Details (exact distance, socks, special cases like a job that keeps you travelling) differ between scholars: when in doubt, ask a scholar you trust. Your journey is saved to your account settings and stays private."
-       <section class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4 sm:p-5">
-        <div class="flex items-baseline justify-between gap-2 flex-wrap">
-         <h3 class="font-display text-white font-bold text-base flex items-center gap-2">
-          <svg aria-hidden="true" class="w-5 h-5 text-brand-gold" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-           <path d="<324:631e4b82>" stroke-linecap="round" stroke-linejoin="round">
-          "Travel history"
-         <span class="text-white/65 text-[11px] font-bold">
-          "2 journeys · 6 days on the road"
-        <ol class="mt-3 relative border-l border-brand-border ml-2 space-y-3">
-         <li class="pl-4 relative">
-          <span class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-white/40">
-          <div class="flex items-start gap-2">
-           <div class="min-w-0 flex-1">
-            <p class="text-white/85 text-sm font-bold break-words inline-flex items-center gap-1">
-             <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/60" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path d="<37:85aca009>" stroke-linecap="round" stroke-linejoin="round">
-              <path d="<78:3543606e>" stroke-linecap="round" stroke-linejoin="round">
-             "Chattogram"
-            <p class="text-white/65 text-xs mt-0.5">
-             "Oct 14"
-             "(after Fajr)"
-             "→"
-             "Oct 15"
-             "(until Dhuhr)"
-             "·"
-             "2d"
-           <button aria-expanded="false" aria-label="Change this journey" class="shrink-0 w-11 h-11 -mt-2 -mr-2 rounded-lg grid place-items-center text-white/60 hover:text-white hover:bg-white/5" title="Change this journey">
-            <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<256:398848a9>" stroke-linecap="round" stroke-linejoin="round">
-           <button aria-label="Remove this journey" class="shrink-0 w-11 h-11 -mt-2 -mr-2 rounded-lg grid place-items-center text-white/60 hover:text-red-400 hover:bg-red-400/10" title="Remove this journey">
-            <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<20:bdc9e2a5>" stroke-linecap="round" stroke-linejoin="round">
-         <li class="pl-4 relative">
-          <span class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-white/40">
-          <div class="flex items-start gap-2">
-           <div class="min-w-0 flex-1">
-            <p class="text-white/85 text-sm font-bold break-words inline-flex items-center gap-1">
-             <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/60" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path d="<37:85aca009>" stroke-linecap="round" stroke-linejoin="round">
-              <path d="<78:3543606e>" stroke-linecap="round" stroke-linejoin="round">
-             "Sylhet"
-            <p class="text-white/65 text-xs mt-0.5">
-             "Sep 2"
-             "→"
-             "Sep 5"
-             "·"
-             "4d"
-           <button aria-expanded="false" aria-label="Change this journey" class="shrink-0 w-11 h-11 -mt-2 -mr-2 rounded-lg grid place-items-center text-white/60 hover:text-white hover:bg-white/5" title="Change this journey">
-            <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<256:398848a9>" stroke-linecap="round" stroke-linejoin="round">
-           <button aria-label="Remove this journey" class="shrink-0 w-11 h-11 -mt-2 -mr-2 rounded-lg grid place-items-center text-white/60 hover:text-red-400 hover:bg-red-400/10" title="Remove this journey">
-            <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-             <path d="<20:bdc9e2a5>" stroke-linecap="round" stroke-linejoin="round">
-        <button class="inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold text-white/80 hover:text-white bg-brand-deep border border-brand-border hover:border-brand-emerald/40 shadow-elev-1 transition-colors mt-4">
-         <svg aria-hidden="true" class="w-4 h-4" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="<22:6e48e65f>" stroke-linecap="round" stroke-linejoin="round">
-         "Add a past journey"
    <footer class="mt-auto border-t border-brand-border bg-brand-deep text-white text-xs print:hidden">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
      <div class="flex flex-col items-center sm:flex-row sm:justify-between gap-x-6">
       <p class="flex items-center gap-2 py-1.5 font-display text-sm text-white/85 text-center sm:text-start">
        <svg aria-hidden="true" class="w-5 h-5 shrink-0" viewBox="0 0 512 512">
         <defs>
-         <lineargradient id="id5" x1="0" x2="1" y1="0" y2="1">
+         <lineargradient id="id6" x1="0" x2="1" y1="0" y2="1">
           <stop offset="0" style="stop-color: var(--logo-moon-1)">
           <stop offset="1" style="stop-color: var(--logo-moon-2)">
-         <lineargradient id="id6" x1="0" x2="0" y1="0" y2="1">
+         <lineargradient id="id7" x1="0" x2="0" y1="0" y2="1">
           <stop offset="0" style="stop-color: var(--logo-star-1)">
           <stop offset="1" style="stop-color: var(--logo-star-2)">
         <g transform="translate(-8 -4)">

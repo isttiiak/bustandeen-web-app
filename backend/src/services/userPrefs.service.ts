@@ -52,6 +52,7 @@ export const SYNCED_PREF_KEYS: ReadonlySet<string> = new Set([
   'bustandeen_musafir',
   'bustandeen_musafir_history',
   'bustandeen_musafir_kaza_rule',
+  'bustandeen_musafir_school',
   // Quran
   'bustandeen_arabic_font',
   'bustandeen_qfs_arabic',

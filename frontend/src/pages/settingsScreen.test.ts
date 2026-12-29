@@ -46,7 +46,7 @@ const usedKeys = [
 describe('Settings screen', () => {
   it('finds the Settings files', () => {
     // The list, its small pages, eight other screens' files and components/settings/.
-    expect(Object.keys(files).length).toBe(33);
+    expect(Object.keys(files).length).toBe(34);
     expect(usedKeys.length).toBeGreaterThan(100);
   });
 
