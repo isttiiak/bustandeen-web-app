@@ -84,8 +84,8 @@
            "A"
           <span class="mt-3 max-w-full truncate font-display text-lg font-bold text-white">
            "Abdullah"
-          <span class="mt-0.5 text-white/75 text-[13px]">
-           "নাম, ছবি ও ইমেইল"
+          <span class="mt-1 text-brand-emerald font-semibold text-[13px]">
+           "ব্যক্তিগত তথ্য সম্পাদনা করুন"
          <nav aria-label="সেটিংস" class="mt-6 grid gap-5">
           <a aria-current="page" class="flex items-center gap-3 min-h-[44px] rounded-control border px-3 py-2 text-sm font-semibold leading-snug transition-colors border-brand-gold/40 bg-brand-surface text-white shadow-elev-1 " data-discover="true" href="/settings">
            <svg aria-hidden="true" class="w-5 h-5 shrink-0 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -153,8 +153,8 @@
             <span class="flex-1 min-w-0">
              <span class="block text-white font-bold text-sm truncate">
               "Abdullah"
-             <span class="block text-white/75 text-xs">
-              "নাম, ছবি ও ইমেইল"
+             <span class="block text-brand-emerald font-semibold text-xs">
+              "ব্যক্তিগত তথ্য সম্পাদনা করুন"
             <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-white/60" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
              <path d="<25:4a69be8b>" stroke-linecap="round" stroke-linejoin="round">
           <h1 class="hidden lg:block font-display text-3xl font-bold text-white">

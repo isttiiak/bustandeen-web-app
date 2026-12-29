@@ -2,6 +2,45 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.252.0 - A warmer, richer dark theme - 2026-12-29
+
+The dark theme looked faded. Owner's choice after three demos: bronze arch, forest green buttons, calm and natural colours.
+
+### Changed
+
+- **Dark theme tokens** (`styles/global.css`, `tailwind.config.js`): warm black page, bronze arch, leaf green marks, brass gold, ivory text. Solid buttons are forest green (white text 8.2:1, was 4.8:1). Kaza stays gold and Miss stays red. The light theme keeps its colours.
+- **The Quran reading card keeps its colours**; its Arabic, translation and transliteration are a step brighter.
+- **Very faint text on dark has a floor** (`--ink-text-floor`, `--accent-text-floor`), as on the light theme, so small notes stay readable.
+
+### Fixed
+
+- Some chosen tabs (Quran and Salat analytics) filled with the pale green instead of the button green.
+- A chosen odd night in Ramadan and the ovulation day in the cycle calendar had text too close to its background.
+
+## v5.251.0 - A new Profile page and more avatars - 2026-12-29
+
+### Added
+
+- **23 new avatars, 35 in all** (`avatarArt.tsx`): sky, masjid, land and water, things, patterns and garden. Objects and places only: no person and no animal. The first twelve keep their ids and are redrawn in the same style, on solid theme colours.
+- Guide "Your profile and picture" on Bayan, in English and Bangla.
+
+### Changed
+
+- **Profile.** On a wide screen the arch stands beside the fields. The fields are in three cards (your name, about you, where you live), sign-in and email come last, and the page says what friends see.
+- **One picker for the picture** instead of two dialogs (`ProfilePicturePicker.tsx`): the Google photo first, then the avatars by group.
+- **A save bar** follows the screen only while something is not saved, with Undo. It works in demo mode too.
+- The age tile is gone; the age stays under the birth date. Without a picture the page shows the first letter of the name, like the rest of the app.
+
+### Data
+
+- `AVATAR_IDS` has 23 new values. Saved pictures are unaffected.
+
+## v5.250.1 - Settings: edit personal details - 2026-12-29
+
+### Changed
+
+- **The arch in Settings says "Edit personal details"** under the name, in the colour of an action, on wide screens and phones. It listed "Name, photo and email", which did not say that it opens the profile to change them.
+
 ## v5.250.0 - Musafir: past journeys - 2026-12-29
 
 ### Added

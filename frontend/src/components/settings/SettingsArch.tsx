@@ -54,7 +54,9 @@ export function SettingsArch() {
             <span className="block text-white font-bold text-sm truncate">
               {user.displayName ?? user.email}
             </span>
-            <span className="block text-white/75 text-xs">{t('settings.main.profile')}</span>
+            <span className="block text-brand-emerald font-semibold text-xs">
+              {t('settings.main.profile')}
+            </span>
           </span>
           <ChevronRightIcon className="w-4 h-4 shrink-0 text-white/60" aria-hidden="true" />
         </Link>
@@ -85,7 +87,9 @@ export function SettingsRailArch() {
       <span className="mt-3 max-w-full truncate font-display text-lg font-bold text-white">
         {user.displayName ?? user.email}
       </span>
-      <span className="mt-0.5 text-white/75 text-[13px]">{t('settings.main.profile')}</span>
+      <span className="mt-1 text-brand-emerald font-semibold text-[13px]">
+        {t('settings.main.profile')}
+      </span>
     </Link>
   );
 }

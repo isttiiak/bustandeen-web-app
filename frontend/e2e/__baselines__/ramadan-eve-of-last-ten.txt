@@ -382,7 +382,7 @@
         <p class="text-brand-info text-xs font-bold mt-1.5" data-testid="tonight-odd-night">
          "Tonight is night 21 of Ramadan, an odd night of the last ten."
         <div class="flex gap-1.5 mt-3">
-         <span class="flex-1 text-center py-2 rounded-control text-sm font-bold tabular-nums border bg-brand-info text-on-color border-brand-info shadow-elev-1">
+         <span class="flex-1 text-center py-2 rounded-control text-sm font-bold tabular-nums border bg-brand-info-dim text-on-color border-brand-info-dim shadow-elev-1">
           "21"
          <span class="flex-1 text-center py-2 rounded-control text-sm font-bold tabular-nums border bg-brand-info/10 text-brand-info border-brand-info/40">
           "23"

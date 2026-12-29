@@ -21,6 +21,68 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.252.0',
+    date: '2026-12-29',
+    text: {
+      en: {
+        title: 'A warmer, richer dark theme',
+        added: [
+          'The dark theme is now a warm black with a bronze arch, soft leaf green and gold. Buttons are a deep forest green, and text is clearer.',
+          'Kaza is still gold and Miss is still red, so you can tell them apart at a glance.',
+          'The Quran reading card keeps its colours. Only its text is a little brighter.',
+        ],
+      },
+      bn: {
+        title: 'আরও উষ্ণ ও গাঢ় ডার্ক থিম',
+        added: [
+          'ডার্ক থিমে এখন উষ্ণ কালোর সঙ্গে ব্রোঞ্জ রঙের খিলান, পাতার মতো কোমল সবুজ ও সোনালি রং। বোতামগুলো গাঢ় বন-সবুজ, আর লেখা আরও স্পষ্ট।',
+          'কাযা আগের মতোই সোনালি আর ছুটে যাওয়া নামায লাল, তাই এক নজরেই আলাদা করা যায়।',
+          'কুরআন পড়ার কার্ডের রং আগের মতোই আছে। শুধু লেখা একটু উজ্জ্বল হয়েছে।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.251.0',
+    date: '2026-12-29',
+    text: {
+      en: {
+        title: 'A new Profile page and more avatars',
+        added: [
+          '23 new drawn pictures for your profile, 35 in all: the sky, the masjid, land and water, everyday things and patterns. None shows a person or an animal.',
+          'The Profile page is easier to read: your details are in three short groups, and it says what friends can see.',
+          'A bar tells you when something is not saved yet, with Save and Undo.',
+        ],
+      },
+      bn: {
+        title: 'নতুন প্রোফাইল পাতা আর আরও ছবি',
+        added: [
+          'প্রোফাইলের জন্য আঁকা ২৩টি নতুন ছবি, সব মিলিয়ে ৩৫টি: আকাশ, মসজিদ, মাটি ও পানি, নিত্যদিনের জিনিস ও নকশা। কোনোটিতেই মানুষ বা প্রাণীর ছবি নেই।',
+          'প্রোফাইল পাতা এখন পড়তে সহজ: আপনার তথ্য তিনটি ছোট ভাগে সাজানো, আর বন্ধুরা কী দেখে তাও লেখা আছে।',
+          'কিছু সংরক্ষণ বাকি থাকলে একটি বার তা জানায়, সঙ্গে "সংরক্ষণ" ও "ফিরিয়ে নিন"।',
+        ],
+      },
+    },
+  },
+  {
+    version: '5.250.1',
+    date: '2026-12-29',
+    text: {
+      en: {
+        title: 'Settings: edit personal details',
+        fixed: [
+          'In Settings, the line under your name now says “Edit personal details”, so it is clear what opens when you press it.',
+        ],
+      },
+      bn: {
+        title: 'সেটিংস: ব্যক্তিগত তথ্য সম্পাদনা',
+        fixed: [
+          'সেটিংসে আপনার নামের নিচে এখন “ব্যক্তিগত তথ্য সম্পাদনা করুন” লেখা থাকে, তাই চাপলে কী খুলবে তা সহজেই বোঝা যায়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.250.0',
     date: '2026-12-29',
     text: {

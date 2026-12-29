@@ -981,6 +981,123 @@ export const FEATURE_GUIDES: Guide[] = [
     },
   },
   {
+    slug: 'your-profile',
+    parent: 'getting-started',
+    icon: 'start',
+    appPath: '/profile',
+    updated: '2026-12-29',
+    text: {
+      en: {
+        title: 'Your profile and picture',
+        summary: 'Change your name, picture and details, and see what friends can see.',
+        sections: [
+          {
+            heading: 'What it is for',
+            paragraphs: [
+              'Profile holds what the app knows about you. Everything except your sign-in email is optional, and you can change it whenever you like.',
+            ],
+          },
+          {
+            heading: 'Open it',
+            paragraphs: ['It is one tap away in two places.'],
+            list: [
+              'Tap your picture at the top of any page, then your name.',
+              'In Settings, tap your name.',
+            ],
+          },
+          {
+            heading: 'Choose a picture',
+            paragraphs: [
+              'There are 35 drawn pictures: the sky, the masjid, land and water, everyday things, patterns and the garden. None of them shows a person or an animal.',
+            ],
+            steps: ['Tap Change picture.', 'Tap the one you like. It is saved at once.'],
+          },
+          {
+            heading: 'Your Google photo',
+            paragraphs: [
+              'If you signed in with Google and have a photo there, it is the first choice in the same list. You cannot upload a photo of your own.',
+            ],
+          },
+          {
+            heading: 'Change your details',
+            paragraphs: [
+              'Fill in what you want and leave the rest empty. A bar at the bottom shows that something is not saved yet.',
+            ],
+            steps: ['Change a field.', 'Tap Save, or Undo to go back to what was saved.'],
+          },
+          {
+            heading: 'What friends see',
+            paragraphs: [
+              'From this page, friends see only your display name, picture and country. They do not see your birth date, gender, city, bio or work.',
+            ],
+          },
+          {
+            heading: 'Common questions',
+            paragraphs: [
+              'Do I lose the picture I had? No. It is still there, drawn in the new style.',
+              'Can I have no picture? Until you choose one, the first letter of your name is shown.',
+            ],
+          },
+        ],
+        cta: 'Open Profile',
+      },
+      bn: {
+        title: 'আপনার প্রোফাইল ও ছবি',
+        summary: 'নাম, ছবি ও অন্য তথ্য বদলান, আর বন্ধুরা কী দেখে তা জানুন।',
+        sections: [
+          {
+            heading: 'এটি কেন',
+            paragraphs: [
+              'অ্যাপ আপনার সম্পর্কে যা জানে, তা প্রোফাইলে থাকে। সাইন ইনের ইমেইল ছাড়া সবই ঐচ্ছিক, আর যখন ইচ্ছা বদলাতে পারেন।',
+            ],
+          },
+          {
+            heading: 'কোথায় পাবেন',
+            paragraphs: ['দুই জায়গা থেকে এক চাপেই খোলে।'],
+            list: [
+              'যেকোনো পাতার উপরে আপনার ছবিতে চাপুন, তারপর আপনার নামে।',
+              'সেটিংসে আপনার নামে চাপুন।',
+            ],
+          },
+          {
+            heading: 'ছবি বেছে নিন',
+            paragraphs: [
+              'আঁকা ৩৫টি ছবি আছে: আকাশ, মসজিদ, মাটি ও পানি, নিত্যদিনের জিনিস, নকশা ও বাগান। কোনোটিতেই মানুষ বা প্রাণীর ছবি নেই।',
+            ],
+            steps: ['"ছবি বদলান" চাপুন।', 'যেটি ভালো লাগে তাতে চাপুন। সঙ্গে সঙ্গেই সংরক্ষণ হয়।'],
+          },
+          {
+            heading: 'আপনার গুগল ছবি',
+            paragraphs: [
+              'গুগল দিয়ে সাইন ইন করলে আর সেখানে ছবি থাকলে, একই তালিকার শুরুতে সেটি পাবেন। নিজের ছবি আপলোড করা যায় না।',
+            ],
+          },
+          {
+            heading: 'তথ্য বদলান',
+            paragraphs: [
+              'যা ইচ্ছা লিখুন, বাকিটা খালি রাখুন। কিছু সংরক্ষণ বাকি থাকলে নিচে একটি বার তা জানায়।',
+            ],
+            steps: ['কোনো ঘর বদলান।', '"সংরক্ষণ" চাপুন, আর আগের তথ্যে ফিরতে "ফিরিয়ে নিন" চাপুন।'],
+          },
+          {
+            heading: 'বন্ধুরা কী দেখে',
+            paragraphs: [
+              'এই পাতা থেকে বন্ধুরা শুধু আপনার প্রদর্শিত নাম, ছবি ও দেশ দেখে। জন্ম তারিখ, লিঙ্গ, শহর, বায়ো বা পেশা দেখে না।',
+            ],
+          },
+          {
+            heading: 'সাধারণ প্রশ্ন',
+            paragraphs: [
+              'আমার আগের ছবিটি কি হারিয়ে গেছে? না। সেটি আছে, শুধু নতুন ভাবে আঁকা।',
+              'ছবি না রাখলে কী হয়? ছবি না বাছা পর্যন্ত আপনার নামের প্রথম অক্ষর দেখা যায়।',
+            ],
+          },
+        ],
+        cta: 'প্রোফাইল খুলুন',
+      },
+    },
+  },
+  {
     slug: 'deleting-your-account',
     parent: 'getting-started',
     icon: 'start',
