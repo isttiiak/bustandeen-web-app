@@ -201,10 +201,13 @@ function buildSalatAnalytics(days: number) {
   };
 }
 
+/** The kaffarah set up in the demo, kept for this page view. */
+let demoKaffarah: Record<string, unknown> = { active: false, targetDays: 60 };
+
 function buildFastingSummary() {
   return {
     ok: true,
-    profile: { qadaOwed: 3, kaffarah: { active: false, targetDays: 0 }, vows: [] },
+    profile: { qadaOwed: 3, kaffarah: demoKaffarah, vows: [] },
     qadaCompleted: 7,
     qadaDates: [],
     kaffarah: { completed: 0, currentRun: 0, runStale: false },
@@ -1015,6 +1018,13 @@ export function getDemoResponse(
       return { ok: true };
     }
     return { ok: true, nights: [...demoTarawih] };
+  }
+  if (method === 'patch' && url.includes('/api/fasting/profile')) {
+    const b = (typeof body === 'string' ? JSON.parse(body) : body) as {
+      kaffarah?: Record<string, unknown>;
+    } | null;
+    if (b?.kaffarah) demoKaffarah = { ...demoKaffarah, ...b.kaffarah };
+    return { ok: true };
   }
   if (url.includes('/api/fasting/log')) {
     if (method === 'put') {

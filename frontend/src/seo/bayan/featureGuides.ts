@@ -1688,4 +1688,133 @@ export const FEATURE_GUIDES: Guide[] = [
       },
     },
   },
+  {
+    slug: 'kaffarah-fasts',
+    parent: 'fasting',
+    icon: 'moon',
+    appPath: '/fasting',
+    updated: '2026-12-30',
+    text: {
+      en: {
+        title: 'Counting kaffarah fasts',
+        summary: 'The 60 days, or the 3 days for a broken oath: in a row or apart.',
+        sections: [
+          {
+            heading: 'What it is for',
+            paragraphs: [
+              'If you are fasting as a kaffarah (expiation), the Fasting page can count the days for you. It is off until you start it, so only start it if it applies to you.',
+              'The app only counts. It does not decide whether you owe a kaffarah. The rules and their sources are shown on the panel itself.',
+            ],
+          },
+          {
+            heading: 'Starting the count',
+            paragraphs: ['Nothing is saved until the last step.'],
+            steps: [
+              'Open the Fasting page and tap Manage.',
+              'Find "Kaffārah: expiation" and tap Start.',
+              'Under "What is it for?", choose 60 days for a Ramadan fast, or 3 days for a broken oath.',
+              'For 3 days, first read the note about feeding or clothing ten poor people. Then choose In a row or May be apart.',
+              'Check "First day of this kaffarah". If the date was suggested from your logged fasts, change it if it is not right.',
+              'Tap Start counting.',
+            ],
+          },
+          {
+            heading: 'In a row or apart',
+            paragraphs: [
+              'This choice is only for the 3 days of a broken oath. Scholars differ on it, so the panel names the schools and links the sources. Follow the scholars you trust.',
+            ],
+            list: [
+              'In a row: after a gap, the count begins again. This is the default.',
+              'May be apart: every kaffarah fast from your first day on is counted, also with days between them.',
+              'The 60 days are always counted in a row.',
+            ],
+          },
+          {
+            heading: 'Logging a kaffarah fast',
+            paragraphs: ['Only fasts logged as kaffarah are counted.'],
+            steps: [
+              'On the Fasting page, pick the day.',
+              'Open the kinds of fast and choose "Kaffārah: expiation day".',
+              'Tap "I fasted today". For another day, the button names that day.',
+            ],
+          },
+          {
+            heading: 'Changing or stopping it',
+            paragraphs: [
+              'Open Manage. Change lets you correct the first day or the way the 3 days are counted. Stop ends the count. The fasts you logged stay as they are in both cases.',
+            ],
+          },
+          {
+            heading: 'Common questions',
+            paragraphs: [
+              'Why did my finished kaffarah go back to zero? If you started it before 30 December 2026, it has no first day. Open Manage, tap Change, check the date and tap Save. It then stays complete.',
+              'Why did my count begin again? There was a day without a kaffarah fast between two of them. Days marked in Rayhanah do not restart the count. If you are not sure about your own case, please ask a scholar.',
+              'Are my older kaffarah fasts counted too? Only those from the first day you set.',
+            ],
+          },
+        ],
+        cta: 'Open Fasting',
+      },
+      bn: {
+        title: 'কাফফারার রোজা গোনা',
+        summary: '৬০ দিন, অথবা কসম ভাঙার ৩ দিন: একটানা বা আলাদা দিনে।',
+        sections: [
+          {
+            heading: 'এটি কেন',
+            paragraphs: [
+              'কাফফারার রোজা রাখলে রোজার পাতা আপনার হয়ে দিনগুলো গুনে রাখতে পারে। আপনি শুরু না করা পর্যন্ত এটি বন্ধ থাকে, তাই আপনার জন্য প্রযোজ্য হলেই শুরু করুন।',
+              'অ্যাপ শুধু গোনে। আপনার ওপর কাফফারা আছে কি না, তা অ্যাপ ঠিক করে না। নিয়ম ও সূত্র সেই অংশেই দেখানো আছে।',
+            ],
+          },
+          {
+            heading: 'গণনা শুরু করা',
+            paragraphs: ['শেষ ধাপের আগে কিছুই সংরক্ষণ হয় না।'],
+            steps: [
+              'রোজার পাতা খুলে "হিসাব" চাপুন।',
+              '"কাফফারার রোজা" খুঁজে "শুরু" বোতাম চাপুন।',
+              '"কোন কারণে?" অংশে রমজানের রোজার জন্য ৬০ দিন, অথবা কসম ভাঙার জন্য ৩ দিন বেছে নিন।',
+              '৩ দিন হলে আগে দশজন মিসকিনকে খাবার বা কাপড় দেওয়ার কথাটি পড়ুন। তারপর "একটানা" বা "আলাদা দিনেও রাখা যায়" বেছে নিন।',
+              '"এই কাফফারার প্রথম দিন" দেখে নিন। আপনার যোগ করা রোজা দেখে তারিখ প্রস্তাব করা হলে, ঠিক না হলে বদলে নিন।',
+              '"গণনা শুরু করুন" চাপুন।',
+            ],
+          },
+          {
+            heading: 'একটানা, নাকি আলাদা দিনে',
+            paragraphs: [
+              'এই পছন্দটি শুধু কসম ভাঙার ৩ দিনের জন্য। এ নিয়ে আলেমদের মতভেদ আছে, তাই সেখানে মাযহাবের নাম ও সূত্র দেওয়া আছে। আপনি যাঁদের ওপর আস্থা রাখেন, তাঁদের মত মেনে চলুন।',
+            ],
+            list: [
+              'একটানা: মাঝে বিরতি পড়লে গণনা আবার শুরু হয়। আপনি না বদলালে এভাবেই গোনা হয়।',
+              'আলাদা দিনেও রাখা যায়: প্রথম দিন থেকে রাখা সব কাফফারার রোজা গোনা হয়, মাঝে বিরতি থাকলেও।',
+              '৬০ দিন সবসময় একটানা হিসেবেই গোনা হয়।',
+            ],
+          },
+          {
+            heading: 'কাফফারার রোজা যোগ করা',
+            paragraphs: ['শুধু কাফফারা হিসেবে যোগ করা রোজাই গোনা হয়।'],
+            steps: [
+              'রোজার পাতায় দিনটি বেছে নিন।',
+              'রোজার ধরন খুলে "কাফফারার দিন" বেছে নিন।',
+              '"আজ আমি রোজা রেখেছি" চাপুন। অন্য দিন হলে বোতামে সেই দিনের নাম থাকে।',
+            ],
+          },
+          {
+            heading: 'বদলানো বা বন্ধ করা',
+            paragraphs: [
+              '"হিসাব" খুলুন। "বদলান" চাপলে প্রথম দিন বা ৩ দিন গোনার নিয়ম ঠিক করতে পারবেন। "বন্ধ" চাপলে গণনা থেমে যায়। দুই ক্ষেত্রেই আপনার যোগ করা রোজা আগের মতোই থাকে।',
+            ],
+          },
+          {
+            heading: 'সাধারণ প্রশ্ন',
+            paragraphs: [
+              'আমার সম্পন্ন কাফফারা শূন্যে ফিরে গেল কেন? ৩০ ডিসেম্বর ২০২৬-এর আগে শুরু করে থাকলে তাতে প্রথম দিন দেওয়া নেই। "হিসাব" খুলে "বদলান" চাপুন, তারিখটি দেখে সংরক্ষণ করুন। এরপর তা সম্পন্নই থাকবে।',
+              'গণনা আবার শুরু হলো কেন? দুটি কাফফারার রোজার মাঝে একটি দিন বাদ পড়েছে। রায়হানাহতে চিহ্নিত দিনের জন্য গণনা আবার শুরু হয় না। নিজের ক্ষেত্রে নিশ্চিত না হলে একজন আলেমকে জিজ্ঞেস করুন।',
+              'আগের কাফফারার রোজাও কি গোনা হয়? আপনি যে প্রথম দিন ঠিক করেছেন, শুধু সেদিন থেকে রাখা রোজা গোনা হয়।',
+            ],
+          },
+        ],
+        cta: 'রোজা খুলুন',
+      },
+    },
+  },
 ];

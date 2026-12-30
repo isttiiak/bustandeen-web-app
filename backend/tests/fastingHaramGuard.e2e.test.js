@@ -166,7 +166,12 @@ describe('Fasting: ḥarām days', () => {
       const logged = (await summary(`haram=${EID}`)).kaffarah;
       await as(request(app).delete(`/api/fasting/log?date=${EID}`));
       expect((await summary('')).kaffarah).toEqual(logged);
-      expect(logged).toEqual({ completed: 4, currentRun: 4, runStale: false });
+      expect(logged).toEqual({
+        completed: 4,
+        currentRun: 4,
+        runStale: false,
+        runStart: '2027-03-12',
+      });
     });
 
     test('a malformed list is refused', async () => {

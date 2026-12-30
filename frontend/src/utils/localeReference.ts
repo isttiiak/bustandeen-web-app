@@ -31,6 +31,8 @@ const COLLECTION_BN: [string, string][] = [
   ['an-Nasā’ī', 'আন-নাসাঈ'],
   ['Aḥmad', 'আহমাদ'],
   ['Quran', 'কুরআন'],
+  ['Tafsir al-Qurtubi', 'তাফসীর আল-কুরতুবী'],
+  ['Dar al-Ifta (Egypt)', 'দারুল ইফতা (মিসর)'],
   // Plain-ASCII spellings (no diacritics) used in a few older strings —
   // same names, kept separate so the diacritic'd forms above still match first.
   ['Tirmidhi', 'তিরমিযী'],

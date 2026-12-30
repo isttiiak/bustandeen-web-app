@@ -14,9 +14,10 @@ import FastingProgressChips from './FastingProgressChips.js';
 import FastingSettingsSheet, { type FastingSettingsSheetProps } from './FastingSettingsSheet.js';
 import FastingTypeSheet from './FastingTypeSheet.js';
 import KaffarahGap from './KaffarahGap.js';
+import { KaffarahForm } from './KaffarahSettings.js';
 
 // The 60 days for a Ramadan fast are in a row (Bukhari 1936). For the 3 days of an oath (Quran 5:89)
-// the schools differ, so nothing on the screen may say they must be.
+// the schools differ: the person chooses, and nothing on the screen may say they must be.
 
 // The stores need a browser; the texts here do not depend on them.
 vi.mock('../../hooks/useDiscreet.js', () => ({ useDiscreet: () => false }));
@@ -105,9 +106,31 @@ async function screen(lang: 'en' | 'bn', targetDays: number, active = true) {
       )
     )
   );
-  // The picker names both kinds, so its 60-day option is not part of what is said about this one.
-  return html.replace(/<option[\s\S]*?<\/option>/g, '');
+  return html;
 }
+
+/** The panel where a kaffarah is set up or changed. */
+async function form(lang: 'en' | 'bn', targetDays: number, active: boolean, kaffarah = {}) {
+  await i18n.changeLanguage(lang);
+  const summary = summaryOf(targetDays, active);
+  Object.assign(summary.profile.kaffarah, kaffarah);
+  summary.kaffarah.runStart = '2026-12-20';
+  return renderToStaticMarkup(
+    createElement(
+      I18nextProvider,
+      { i18n },
+      createElement(KaffarahForm, {
+        summary,
+        updateProfile: {},
+        onClose: noop,
+      } as unknown as Parameters<typeof KaffarahForm>[0])
+    )
+  );
+}
+
+/** The texts of the options that are chosen. */
+const chosen = (html: string) =>
+  [...html.matchAll(/aria-checked="true"[^>]*><span[^>]*>([^<]*)</g)].map((m) => m[1]);
 
 const IN_A_ROW = {
   en: /consecutive|chain|1936|current run|kaffarah run/i,
@@ -138,5 +161,39 @@ describe.each(['en', 'bn'] as const)('kaffarah wording (%s)', (lang) => {
   it('before one is chosen, nothing says the days must be in a row', async () => {
     const html = await screen(lang, 60, false);
     expect(html).not.toContain(words.kaffarahConsecutiveNote);
+  });
+
+  it('the panel: before a choice nothing is chosen and it cannot be started', async () => {
+    const html = await form(lang, 60, false);
+    expect(chosen(html)).toEqual([]);
+    expect(html).toMatch(/<button[^>]*disabled=""[^>]*>[^<]*<\/button><\/div><\/div>$/);
+    expect(html).not.toContain(words.kaffarahApart);
+  });
+
+  it('the panel, 3 days: the poor come first, then the choice, in a row by default', async () => {
+    const html = await form(lang, 3, true);
+    expect(chosen(html)).toEqual([words.kaffarah3Days, words.kaffarahInRow]);
+    const order = [words.kaffarahAlternative, words.kaffarahHow, words.kaffarahFirstDay];
+    const at = order.map((text) => html.indexOf(text));
+    expect(at.every((i) => i > 0)).toBe(true);
+    expect(at).toEqual([...at].sort((a, b) => a - b));
+    // Suggested from the latest run, and said to be a suggestion.
+    expect(html).toContain('value="2026-12-20"');
+    expect(html).toContain(words.kaffarahFirstDaySuggested);
+    expect(html).toContain('5:89/tafsirs/90');
+  });
+
+  it('the panel, 3 days apart: shows the choice and the date that were saved', async () => {
+    const html = await form(lang, 3, true, { oathCount: 'apart', startDate: '2026-12-01' });
+    expect(chosen(html)).toEqual([words.kaffarah3Days, words.kaffarahApart]);
+    expect(html).toContain('value="2026-12-01"');
+    expect(html).not.toContain(words.kaffarahFirstDaySuggested);
+  });
+
+  it('the panel, 60 days: no choice about a gap, and its own source', async () => {
+    const html = await form(lang, 60, true);
+    expect(chosen(html)).toEqual([words.kaffarah60Days]);
+    expect(html).not.toContain(words.kaffarahApart);
+    expect(html).toContain('sunnah.com/bukhari:1936');
   });
 });
