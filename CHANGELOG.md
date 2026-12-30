@@ -2,6 +2,19 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.254.2 - Privacy and account deletion pages brought up to date - 2026-12-31
+
+### Fixed
+
+- **Privacy, What we store**: the profile line names first and last name, gender, city, occupation and About me, says that a Google sign-up copies the name and photo, and what friends see of a profile. The Rayhanah line names the salat at which a period began or ended, the madhab, pregnancy and the due date.
+- **Privacy, encryption**: the texts name exactly what is encrypted with AES-256-GCM (daily flow, symptoms, mood, Garden of Light, height, weight, notes on āyāt) instead of "notes and body stats". They also say openly that the dates, the salat, the madhab, pregnancy and the due date are not.
+- **Privacy, Firebase**: the phone app also sends the phone's brand and model, the Android version and the install source ([Firebase's data disclosure](https://firebase.google.com/docs/android/play-data-disclosure)).
+- **Deleting an account in the Android app**: Privacy, `/delete-account` and the Bayan guide said the app always deletes at once. It offers both ways now: close and delete after 30 days, or delete right away.
+
+### Notes
+
+- Texts only: no change to behaviour, models or the API.
+
 ## v5.254.1 - Bangladesh government holidays for 2027 - 2026-12-31
 
 ### Added

@@ -21,6 +21,26 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.254.2',
+    date: '2026-12-31',
+    text: {
+      en: {
+        title: 'Clearer pages about your data and your account',
+        fixed: [
+          'The Privacy page now says more exactly what your profile and Rayhanah keep, which parts are encrypted, and what Firebase receives when you sign in on our phone app.',
+          'The page "Delete your account" and its guide now say that the Android app gives you the same choice as the website: close your account now and have it deleted after 30 days, or delete it right away.',
+        ],
+      },
+      bn: {
+        title: 'আপনার তথ্য ও অ্যাকাউন্ট নিয়ে আরও স্পষ্ট পাতা',
+        fixed: [
+          'গোপনীয়তার পাতায় এখন আরও ঠিকভাবে বলা আছে আপনার প্রোফাইল ও রায়হানাহতে কী রাখা হয়, কোন অংশ এনক্রিপ্ট করা হয়, আর আমাদের ফোনের অ্যাপে সাইন ইন করলে Firebase কী পায়।',
+          '"আপনার অ্যাকাউন্ট মুছে ফেলুন" পাতা ও তার গাইডে এখন বলা আছে যে অ্যান্ড্রয়েড অ্যাপেও ওয়েবসাইটের মতো একই দুটি উপায় আছে: এখন বন্ধ করে ৩০ দিন পর মোছা, অথবা এখনই মুছে ফেলা।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.254.1',
     date: '2026-12-31',
     text: {

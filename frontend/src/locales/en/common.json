@@ -1556,15 +1556,15 @@
       "body4": "Your reading and worship records never go to these sources. Our server asks them for content only, with no account details, and the app keeps what it has loaded on your device. When your device loads a file straight from a source (such as audio), that source can see your IP address like any website, and its own privacy policy applies.",
       "body5": "Your worship records are religious data. You choose what to log, you can export or delete any part of it or your whole account at any time, and we never sell or share it, including with these sources. For privacy questions write to ansar@bustandeen.com or to Gazipur-1750, Dhaka, Bangladesh; we answer within 30 days."
     },
-    "lastUpdated": "Last updated: 29 December 2026",
+    "lastUpdated": "Last updated: 31 December 2026",
     "srTitle": "Privacy Policy, Bustandeen",
     "subtitle": "Short, honest, no legalese.",
     "whatWeStore": {
       "title": "What we store",
-      "body0": "Your email and sign-in details (from Firebase, using email or Google), a display name, and a profile picture (your Google photo or a drawn avatar) and country if you add them. We never store your password.",
+      "body0": "Your email and sign-in details (from Firebase, using email or Google) and a display name. If you sign up with Google, your name and photo there are copied to your profile. The rest of your profile is optional: a drawn avatar instead of the photo, first and last name, gender, country, city, occupation and a few words about you. From your profile, friends see only your display name, picture and country. We never store your password.",
       "body1": "Worship logs: zikr counts, salat statuses (including home or mosque, and your kaza ledger), fasting, Quran progress, hifz progress and Ramadan data. These are tied to your user ID, never to your device fingerprint.",
       "body2": "Timing details: when you count zikr (kept for 90 days, to power session history and the time-of-day chart) and your Quran sessions: start, end and active minutes, which surahs and āyāt you read or heard, and which āyah's tafsir you opened and for how long. These sessions are shown only to you, never to friends. In Quran settings you can keep only the time and the number of āyāt, or clear the details of past sessions. For a surah you have not finished, we keep the āyah you stopped at and how far you had read, so you can continue from there.",
-      "body3": "Rayhanah Cycle data, if you use it: start and end dates, daily flow, symptom and mood notes, and the height and weight you choose to add. Notes and body stats are encrypted (AES-256-GCM) before they reach the database. Your personal notes on āyāt, if you write any, are encrypted the same way, are shown only to you, and leave with your data when you delete it. The time you spend writing them is part of your Quran session history.",
+      "body3": "Rayhanah Cycle data, if you use it: start and end dates, before or after which salat a period began or ended, the madhab you chose, daily flow, symptoms and mood, what you tick in your Garden of Light, and the height and weight you choose to add. If you turn on pregnancy, also that you are pregnant and the expected due date. Daily flow, symptoms, mood, Garden of Light, height and weight are encrypted (AES-256-GCM) before they reach the database. The dates, the salat, your madhab, pregnancy and the due date are not encrypted this way. They are stored like your other worship records. Your personal notes on āyāt, if you write any, are encrypted with AES-256-GCM too, are shown only to you, and leave with your data when you delete it. The time you spend writing them is part of your Quran session history.",
       "body4": "Friends: mutual connections, and the Noor scores worked out from your own activity.",
       "body5": "Messages you send us: feedback and contact forms with our answers, zikr requests, and sadaqah donation details (optional name, email, phone, payment method, transaction ID, amount, date, message, and an IP address to prevent abuse). A donation is linked to your account only if you choose to keep it in your sadaqah history, and you can remove that link at any time.",
       "body6": "The time you were last active, and the service emails we send: a welcome, replies to your messages, donation status, news about Bustandeen, and occasionally a gentle note after a long break. If you turn the last two off, we keep the date you did.",
@@ -1587,7 +1587,7 @@
       "body2": "Reminders: the reminders for suhoor, iftar, the five daily salat and the start of a Hijri month are all off until you turn them on. Your phone works out the times and shows the reminders itself. Our server does not send them, and your choices stay on that phone.",
       "body3": "Exact alarms: on Android you can allow \"Alarms & reminders\" so that these reminders come on time. The app uses it for nothing else. If you say no, reminders can be late, and most may stop when you do not open the app for about a week.",
       "body4": "Listening: when you play the Quran, the sound goes on with the screen off and its buttons show on your lock screen. The app never uses the microphone. The recitation comes straight from Quran Foundation, as explained under Who handles your data.",
-      "body5": "Signing out: changes that were not sent yet, and your zikr counts, stay on that phone for your next sign-in. Deleting your account in the app removes them from it."
+      "body5": "Signing out: changes that were not sent yet, and your zikr counts, stay on that phone for your next sign-in. If you delete your account right away in the app, they are removed from that phone at once. If you close it first, they are removed when you open the app after the account is deleted."
     },
     "friendsSee": {
       "title": "What friends can see",
@@ -1625,7 +1625,7 @@
         "firebase": {
           "name": "Firebase (Google)",
           "why": "Sign-in, and showing Google profile photos.",
-          "receives": "Your email, and your name and photo if you sign in with Google. Photos are never uploaded. Google sees your IP address when you sign in, and when your device loads a Google profile photo, yours or a friend's."
+          "receives": "Your email, and your name and photo if you sign in with Google. Photos are never uploaded. Google sees your IP address when you sign in, and when your device loads a Google profile photo, yours or a friend's. For sign-in, our phone app also sends Firebase your phone's brand and model, its Android version and where the app was installed from."
         },
         "ga": {
           "name": "Google Analytics 4",
@@ -1696,7 +1696,7 @@
       "title": "Your control",
       "body0": "Export everything as a JSON backup or Excel file from Settings.",
       "body1": "Delete any feature's data separately in Settings, under Delete data or account.",
-      "body2": "Delete your entire account at the bottom of Settings, or in the Android app under More, Account. On the website your account closes at once: friends no longer see you and our update emails stop. Your data is kept for 30 days so that you can sign in and bring your account back, and is then deleted. You can also choose to delete it right away, and the Android app always does. If our team closes an account, it may be deleted at once or after up to 30 days. We keep a count of deleted accounts per month, only as a number. Everything you logged is removed, and your login with it. Messages you sent us (feedback and zikr requests) are kept as anonymous notes without your name or email. Sadaqah donation records are kept for accountability, with the details you entered on the form, but no longer linked to your account; the network address saved with a donation is removed. Anyone who had added you as their partner no longer points to you. Rate-limit records keep your account ID until they expire after 30 days, and a log of admin actions keeps only that ID. Emails you sent us stay in our mailbox, with your name and address, only as long as we need them to help you or keep a record of your request. Write to us if you want them deleted.",
+      "body2": "Delete your entire account at the bottom of Settings, or in the Android app under More, Account. In both places you choose one of two ways. Close it now: friends no longer see you and our update emails stop at once. Your data is kept for 30 days so that you can sign in and bring your account back, and is then deleted. Or delete it right away, which cannot be undone. If our team closes an account, it may be deleted at once or after up to 30 days. We keep a count of deleted accounts per month, only as a number. Everything you logged is removed, and your login with it. Messages you sent us (feedback and zikr requests) are kept as anonymous notes without your name or email. Sadaqah donation records are kept for accountability, with the details you entered on the form, but no longer linked to your account; the network address saved with a donation is removed. Anyone who had added you as their partner no longer points to you. Rate-limit records keep your account ID until they expire after 30 days, and a log of admin actions keeps only that ID. Emails you sent us stay in our mailbox, with your name and address, only as long as we need them to help you or keep a record of your request. Write to us if you want them deleted.",
       "body3": "Hide from friends or keep deeds secret, remove your saved height and weight, or use discreet mode, each with a tap.",
       "body4": "Stop update emails: turn them off in Settings, or with the link at the end of each one. Receipts, replies and sign-in emails are still sent."
     },
@@ -1709,7 +1709,7 @@
       "title": "How it's protected",
       "body0": "All data in transit is encrypted (HTTPS/TLS).",
       "body1": "Access is restricted by Firebase Auth tokens, so only your own requests can read or write your data.",
-      "body2": "Rayhanah notes, body stats and your notes on āyāt are encrypted at rest with AES-256-GCM before they are stored.",
+      "body2": "Rayhanah's daily flow, symptoms and mood, your height and weight, and your notes on āyāt are encrypted at rest with AES-256-GCM before they are stored.",
       "body3": "The server runs on Vercel's infrastructure (SOC 2 Type II compliant), with the database on MongoDB Atlas.",
       "body4": "Administrative tools need a separate admin sign-in, and every admin action is logged."
     },
@@ -1721,7 +1721,7 @@
       "title": "Changes to this page",
       "body0": "We update this page whenever a feature changes what we collect, and refresh the date above. In November 2026 we removed the Naseeh AI companion, so nothing you record is sent to any AI service. This version replaces the one from July 2025, written before Rayhanah encryption, session history and hifz existed.",
       "body1": "When a change matters for you, we tell you with a notice on the website and in the app, and the date above changes.",
-      "body2": "This update (29 December 2026) says that Musafir keeps more than your last 12 journeys, with the dates of long stays. The update of 28 December 2026 said that friends no longer see your fasting. The update of 27 December 2026 added the salat and Hijri month reminders of our phone app, said more exactly what a friend can see of Rayhanah, and listed the smaller copy we now keep in your browser. The update of 26 December 2026 corrected which settings are saved to your account and which stay on your device, added your birth date, and explained how our phone app uses location, the compass, reminders and recitations. The update of 28 November 2026 added where your data lives, your rights, the age rule and a link to each service's privacy policy."
+      "body2": "This update (31 December 2026) says more exactly what your profile and Rayhanah keep and what Firebase receives from our phone app, and that the Android app now also lets you close your account first and have it deleted after 30 days. The update of 29 December 2026 said that Musafir keeps more than your last 12 journeys, with the dates of long stays. The update of 28 December 2026 said that friends no longer see your fasting. The update of 27 December 2026 added the salat and Hijri month reminders of our phone app, said more exactly what a friend can see of Rayhanah, and listed the smaller copy we now keep in your browser. The update of 26 December 2026 corrected which settings are saved to your account and which stay on your device, added your birth date, and explained how our phone app uses location, the compass, reminders and recitations. The update of 28 November 2026 added where your data lives, your rights, the age rule and a link to each service's privacy policy."
     }
   },
   "profile": {
@@ -4956,7 +4956,7 @@
     "seoTitle": "Delete your account",
     "seoDescription": "How to delete your Bustandeen account and its data on the website, in the Android app or by email, what is deleted and what stays.",
     "heading": "Delete your Bustandeen account",
-    "subtitle": "You can delete your account and its data at any time. On the website you have 30 days to change your mind, or you can delete it right away.",
+    "subtitle": "You can delete your account and its data at any time. On the website and in the Android app you can close it and have 30 days to change your mind, or delete it right away.",
     "web": {
       "title": "On the website",
       "body": "Sign in, open Settings and tap the last row, \"Delete data or account\". Delete account is at the bottom. You choose: close it now and have it deleted after 30 days, or delete it right away. Then we verify that it is you with your password or Google.",
@@ -4964,7 +4964,7 @@
     },
     "app": {
       "title": "In the Android app",
-      "body": "Open More, then Account, then Delete account. We show what is deleted and ask for your password first. The app deletes your account right away."
+      "body": "Open More, then Account, then Delete account. You choose: close it now and have it deleted after 30 days, or delete it right away. We show what is deleted and what stays. Then we verify that it is you with your password or Google."
     },
     "email": {
       "title": "If you cannot sign in",
@@ -4975,7 +4975,7 @@
       "logs": "Everything you logged, on the website and in the app.",
       "profile": "Your profile, your friends and the settings saved in your account. Anyone who had added you as their partner no longer points to you.",
       "login": "Your login. You will not be able to sign in with it again.",
-      "note": "On the website, your account closes at once and all this is deleted after 30 days. Until then, sign in to bring it back. If you choose to delete right away, and always in the app, it happens at once and cannot be undone. Want a copy first? Download a backup from Settings on the website."
+      "note": "If you close your account, it closes at once and all this is deleted after 30 days. Until then, sign in to bring it back. If you choose to delete right away, it happens at once and cannot be undone. Want a copy first? Download a backup from Settings on the website."
     },
     "kept": {
       "title": "What stays",
