@@ -24,59 +24,45 @@ env:
   # snapshot, after checking which cities and dates moved.
   NODE_VERSION: '24.21.0'
 
+# The parts run side by side: in one job they needed 25 to 30 minutes and hit the
+# 30-minute limit (2026-12-30). `ci` at the end carries the name that the ruleset
+# of main requires, so a new part must be added to its `needs`.
+# The steps marked with & are written once and reused with *.
 jobs:
-  ci:
-    name: Lint, typecheck, test, build
+  checks:
+    name: Lint, typecheck, frontend and core tests
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
     steps:
-      - name: Checkout
+      - &checkout
+        name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Setup Node ${{ env.NODE_VERSION }}
+      - &node
+        name: Setup Node ${{ env.NODE_VERSION }}
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
 
-      - name: Cache root node_modules
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: node_modules
-          key: ${{ runner.os }}-root-node_modules-${{ hashFiles('package-lock.json') }}
-
-      - name: Cache backend node_modules
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: backend/node_modules
-          key: ${{ runner.os }}-backend-node_modules-${{ hashFiles('backend/package-lock.json') }}
-
-      - name: Cache frontend node_modules
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: frontend/node_modules
-          key: ${{ runner.os }}-frontend-node_modules-${{ hashFiles('frontend/package-lock.json') }}
-
-      - name: Cache core node_modules
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: packages/core/node_modules
-          key: ${{ runner.os }}-core-node_modules-${{ hashFiles('packages/core/package-lock.json') }}
-
-      - name: Install root dependencies
+      - &install-root
+        name: Install root dependencies
         run: npm ci
 
-      - name: Install backend dependencies
+      - &install-backend
+        name: Install backend dependencies
         working-directory: backend
         run: npm ci
 
-      - name: Install frontend dependencies
+      - &install-frontend
+        name: Install frontend dependencies
         working-directory: frontend
         run: npm ci
 
-      - name: Install core dependencies
+      - &install-core
+        name: Install core dependencies
         working-directory: packages/core
         run: npm ci
 
@@ -96,10 +82,6 @@ jobs:
         working-directory: frontend
         run: npm run i18n:check
 
-      - name: Test backend
-        working-directory: backend
-        run: npm test
-
       - name: Test and build core
         working-directory: packages/core
         run: npm test && npm run build
@@ -116,37 +98,6 @@ jobs:
             sed -n '/^-*|-/,$p' test-output.txt
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Build frontend
-        working-directory: frontend
-        # Placeholder Firebase config: the build only needs the values to
-        # exist, and the e2e smoke tests run in demo mode (no sign-in).
-        env:
-          VITE_FIREBASE_API_KEY: ci-placeholder
-          VITE_FIREBASE_AUTH_DOMAIN: ci-placeholder.firebaseapp.com
-          VITE_FIREBASE_PROJECT_ID: ci-placeholder
-          VITE_FIREBASE_APP_ID: '1:000:web:000'
-          VITE_FIREBASE_MESSAGING_SENDER_ID: '000'
-          VITE_FIREBASE_STORAGE_BUCKET: ci-placeholder.appspot.com
-        run: npm run build
-
-      - name: Install Playwright Chromium
-        working-directory: frontend
-        run: npx playwright install --with-deps chromium
-
-      - name: E2E smoke tests (demo mode, production build)
-        working-directory: frontend
-        run: npm run test:e2e
-
-      - name: Upload Playwright report
-        if: failure()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: playwright-report
-          path: |
-            frontend/playwright-report/
-            frontend/test-results/
-          retention-days: 7
 
       # npm audit --omit=dev, failing on high/critical advisories except the
       # reviewed, dated exceptions in scripts/audit-gate.mjs.
@@ -175,6 +126,89 @@ jobs:
           done
           echo "npm audit failed after 3 attempts."
           exit 1
+
+  backend:
+    name: Backend tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - *checkout
+      - *node
+      - *install-root
+      - *install-backend
+      - *install-frontend
+      - *install-core
+
+      - name: Test backend
+        working-directory: backend
+        run: npm test
+
+  e2e:
+    name: Build and browser tests (${{ matrix.shard }} of 2)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      # Both halves always finish, so that one failure does not hide another.
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+
+    steps:
+      - *checkout
+      - *node
+      - *install-root
+      - *install-backend
+      - *install-frontend
+      - *install-core
+
+      - name: Build frontend
+        working-directory: frontend
+        # Placeholder Firebase config: the build only needs the values to
+        # exist, and the e2e smoke tests run in demo mode (no sign-in).
+        env:
+          VITE_FIREBASE_API_KEY: ci-placeholder
+          VITE_FIREBASE_AUTH_DOMAIN: ci-placeholder.firebaseapp.com
+          VITE_FIREBASE_PROJECT_ID: ci-placeholder
+          VITE_FIREBASE_APP_ID: '1:000:web:000'
+          VITE_FIREBASE_MESSAGING_SENDER_ID: '000'
+          VITE_FIREBASE_STORAGE_BUCKET: ci-placeholder.appspot.com
+        run: npm run build
+
+      - name: Install Playwright Chromium
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+
+      - name: E2E smoke tests (demo mode, production build)
+        working-directory: frontend
+        run: npm run test:e2e -- --shard=${{ matrix.shard }}/2
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report-${{ matrix.shard }}
+          path: |
+            frontend/playwright-report/
+            frontend/test-results/
+          retention-days: 7
+
+  # Without `always()` this job would be skipped when a part fails, and GitHub
+  # counts a skipped required check as passed.
+  ci:
+    name: Lint, typecheck, test, build
+    if: ${{ always() }}
+    needs: [checks, backend, e2e]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Every part passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "checks, backend, e2e: $RESULTS"
+          [ "$RESULTS" = 'success success success' ]
 
   storage-rules:
     name: Storage rules (emulator)
