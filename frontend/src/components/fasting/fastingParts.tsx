@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { m as motion } from 'framer-motion';
 import { ArrowTopRightOnSquareIcon } from '@heroicons/react/24/outline';
 import { FastingCategory, FastingStatus, FastingRef } from '../../utils/fastingRules.js';
-import { formatLocaleDate } from '../../utils/localeDate.js';
+import { formatLocaleDate, formatLocaleNumber } from '../../utils/localeDate.js';
 import { translateReference } from '../../utils/localeReference.js';
 import HadeethEncLink from '../HadeethEncLink.js';
 import { fastDate } from '@bustandeen/core';
@@ -16,21 +16,31 @@ export function offsetDate(base: string, delta: number): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-export function friendlyDate(
-  dateStr: string,
-  translate?: (key: string, fallback: string) => string
-): string {
-  const tr = translate ?? ((_k: string, fb: string) => fb);
+type Translate = (key: string, fallback: string) => string;
+
+/** "Today", "Yesterday" or "Tomorrow"; null for any other day. */
+export function relativeDay(dateStr: string, t: Translate): string | null {
   const today = fastDate();
-  if (dateStr === today) return tr('common.today', 'Today');
-  if (dateStr === offsetDate(today, -1)) return tr('common.yesterday', 'Yesterday');
-  if (dateStr === offsetDate(today, 1)) return tr('common.tomorrow', 'Tomorrow');
-  return formatLocaleDate(new Date(dateStr + 'T12:00:00'), {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-  });
+  if (dateStr === today) return t('common.today', 'Today');
+  if (dateStr === offsetDate(today, -1)) return t('common.yesterday', 'Yesterday');
+  if (dateStr === offsetDate(today, 1)) return t('common.tomorrow', 'Tomorrow');
+  return null;
 }
+
+export function friendlyDate(dateStr: string, t: Translate): string {
+  return (
+    relativeDay(dateStr, t) ??
+    formatLocaleDate(new Date(dateStr + 'T12:00:00'), {
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric',
+    })
+  );
+}
+
+/** "0/3", in Bangla "০/৩". */
+export const fractionText = (done: number, target: number): string =>
+  `${formatLocaleNumber(done)}/${formatLocaleNumber(target)}`;
 
 // ─── tiny pieces ──────────────────────────────────────────────────────────────
 
@@ -86,7 +96,8 @@ export function ManageProgress({
     <div className="space-y-1">
       <div className="flex justify-between items-baseline text-xs">
         <span className="font-bold tabular-nums" style={{ color }}>
-          {done}/{target} <span className="text-white/70 font-semibold">({pct}%)</span>
+          {fractionText(done, target)}{' '}
+          <span className="text-white/70 font-semibold">({formatLocaleNumber(pct)}%)</span>
         </span>
         <span className={remaining === 0 ? 'text-brand-emerald font-bold' : 'text-white/70'}>
           {doneLabel}
