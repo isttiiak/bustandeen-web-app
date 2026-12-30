@@ -23,6 +23,26 @@ describe('Bangladesh calendar data', () => {
     }
   });
 
+  it('2027 is the notification of 5 Nov 2026, day by day', () => {
+    const list = BD_HOLIDAY_YEARS.find((y) => y.year === 2027)!.holidays;
+    const dates = (kind: string) =>
+      list.filter((h) => h.kind === kind).map((h) => `${h.date.slice(5)}${h.moon ? '*' : ''}`);
+    // Part ka: 15 general holidays, less 13 Apr (three hill districts only). * = on the moon.
+    expect(dates('general')).toEqual(
+      (
+        '02-21 03-05 03-10* 03-26 05-01 05-17* 05-20* 08-05 08-15* 08-25 10-10 11-07 ' +
+        '12-16 12-25'
+      ).split(' ')
+    );
+    // Part kha: 14 days by executive order.
+    expect(dates('executive')).toEqual(
+      (
+        '01-24* 03-07* 03-08* 03-09* 03-11* 03-12* 04-14 05-15* 05-16* 05-18* 05-19* 05-20* ' +
+        '06-16* 10-09'
+      ).split(' ')
+    );
+  });
+
   it('names in English and in Bangla script, no em dash', () => {
     const all = [...BD_HOLIDAY_YEARS.flatMap((y) => y.holidays), ...BD_NATIONAL_DAYS];
     for (const item of all) {

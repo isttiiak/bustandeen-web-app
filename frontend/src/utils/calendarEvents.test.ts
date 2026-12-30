@@ -109,8 +109,20 @@ describe('dayEvents', () => {
     expect(on('2026-03-20').filter((l) => l.startsWith('hol:'))).toHaveLength(2);
   });
 
+  it('2027 in Bangladesh: Eid al-Fitr, and two holidays on 20 May, as listed', () => {
+    expect(on('2027-03-10')).toContain('hol:Eid al-Fitr');
+    expect(isHoliday(dayEvents(day('2027-03-10'), ALL))).toBe(true);
+    expect(on('2027-05-20').filter((l) => l.startsWith('hol:'))).toEqual([
+      'hol:Eid al-Adha holiday',
+      'hol:Buddha Purnima',
+    ]);
+    expect(on('2027-11-07')).toEqual(['hol:National Revolution and Solidarity Day']);
+    // Three hill districts only: not shown to the whole country.
+    expect(on('2027-04-13').some((l) => l.startsWith('hol:'))).toBe(false);
+  });
+
   it('years with a holiday list', () => {
-    expect(holidayYears('BD')).toEqual([2026]);
+    expect(holidayYears('BD')).toEqual([2026, 2027]);
     expect(holidayYears('GB')).toEqual([]);
     expect(holidayYears(null)).toEqual([]);
   });
@@ -147,10 +159,10 @@ describe('upcomingEvents (next 30 days)', () => {
 });
 
 describe('holiday list years and sources', () => {
-  it('a year without a published list is reported (Bangladesh, January 2027)', () => {
-    const jan = Array.from({ length: 31 }, (_, i) => day(addDays('2027-01-01', i)));
-    expect(missingHolidayYears('BD', jan)).toEqual([2027]);
-    expect(missingHolidayYears('BD', [day('2026-10-15')])).toEqual([]);
+  it('a year without a published list is reported (Bangladesh, January 2028)', () => {
+    const jan = Array.from({ length: 31 }, (_, i) => day(addDays('2028-01-01', i)));
+    expect(missingHolidayYears('BD', jan)).toEqual([2028]);
+    expect(missingHolidayYears('BD', [day('2026-10-15'), day('2027-01-01')])).toEqual([]);
     // A country without any list: nothing to report (the settings say so)
     expect(missingHolidayYears('GB', jan)).toEqual([]);
     expect(missingHolidayYears(null, jan)).toEqual([]);
@@ -158,7 +170,7 @@ describe('holiday list years and sources', () => {
   it('sources of the lists, newest year first, as https links', () => {
     const s = holidaySources('BD');
     expect(s.length).toBeGreaterThan(0);
-    expect(s[0]!.year).toBe(2026);
+    expect(s[0]!.year).toBe(2027);
     for (const x of s) expect(x.url).toMatch(/^https:\/\//);
     expect(holidaySources('GB')).toEqual([]);
   });
