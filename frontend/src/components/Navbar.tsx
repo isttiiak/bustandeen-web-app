@@ -341,7 +341,7 @@ export default function Navbar() {
                         />
                         <div className="min-w-0 flex-1">
                           <p className="text-white font-bold text-sm truncate leading-snug">
-                            {user.displayName ?? 'User'}
+                            {user.displayName ?? t('nav.noName')}
                           </p>
                           <p className="text-white/30 text-xs truncate">{user.email}</p>
                         </div>

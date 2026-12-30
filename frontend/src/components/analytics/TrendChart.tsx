@@ -138,7 +138,9 @@ export default function TrendChart({ data, period }: TrendChartProps) {
           viewBox={`0 0 ${VB_W} ${VB_H}`}
           preserveAspectRatio="none"
           role="img"
-          aria-label={`${period}-day zikr trend`}
+          aria-label={t('zikrAnalytics.trendChart.ariaLabel', {
+            period: formatLocaleNumber(period),
+          })}
           className="w-full h-[300px] overflow-visible"
           onMouseLeave={() => setHover(null)}
         >

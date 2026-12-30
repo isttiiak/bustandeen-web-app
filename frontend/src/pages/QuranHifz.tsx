@@ -87,7 +87,7 @@ export default function QuranHifz() {
 
   const nameOf = (n: number) => {
     const s = surahs.find((s) => s.number === n);
-    return s ? surahDisplayName(s, i18n.language) : `Surah ${n}`;
+    return s ? surahDisplayName(s, i18n.language) : t('hifz.surahNo', { n });
   };
   const metaOf = (n: number) => surahs.find((s) => s.number === n);
   const ayahCountOf = (n: number) => metaOf(n)?.numberOfAyahs ?? 286;
@@ -374,7 +374,12 @@ export default function QuranHifz() {
                 return (
                   <div
                     key={row.surah}
-                    title={`${nameOf(row.surah)}: ${row.memorised}/${row.totalAyat} started · ${row.solid} solid`}
+                    title={t('hifz.cellTip', {
+                      surah: nameOf(row.surah),
+                      started: row.memorised,
+                      total: row.totalAyat,
+                      solid: row.solid,
+                    })}
                     className="aspect-square rounded-md flex items-center justify-center text-[9px] font-bold text-white"
                     // Strength and coverage both go into the tint: an opacity
                     // on the cell faded its number below readable (axe).
@@ -385,7 +390,7 @@ export default function QuranHifz() {
                       })`,
                     }}
                   >
-                    {row.surah}
+                    {formatLocaleNumber(row.surah)}
                   </div>
                 );
               })}

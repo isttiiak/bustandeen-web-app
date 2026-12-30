@@ -2,6 +2,7 @@ import React from 'react';
 import { m as motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { PlayIcon, StopIcon, PlayPauseIcon } from '@heroicons/react/24/outline';
+import { formatLocaleNumber } from '../../utils/localeDate.js';
 import { BTN_PRIMARY, BTN_ROW_DANGER } from '../bustanStyles.js';
 
 export interface ZikrAutoPlayControlsProps {
@@ -67,8 +68,8 @@ export default function ZikrAutoPlayControls({
                   </span>
                 </div>
                 <span className="text-white/75 text-sm font-mono tabular-nums">
-                  {audio.loopCount}
-                  {audio.targetCount !== null ? ` / ${audio.targetCount}` : ''}
+                  {formatLocaleNumber(audio.loopCount)}
+                  {audio.targetCount !== null ? ` / ${formatLocaleNumber(audio.targetCount)}` : ''}
                 </span>
               </div>
               <div className="flex items-center gap-3">
@@ -93,7 +94,7 @@ export default function ZikrAutoPlayControls({
                   aria-label={t('zikr.volume', 'Volume')}
                 />
                 <span className="text-white/75 text-xs w-8 text-right">
-                  {Math.round(zikrAudioVolume * 100)}%
+                  {formatLocaleNumber(Math.round(zikrAudioVolume * 100))}%
                 </span>
               </div>
             </motion.div>
@@ -142,7 +143,7 @@ export default function ZikrAutoPlayControls({
                       aria-label={t('zikr.volume', 'Volume')}
                     />
                     <span className="text-white/75 text-xs w-8 text-right">
-                      {Math.round(zikrAudioVolume * 100)}%
+                      {formatLocaleNumber(Math.round(zikrAudioVolume * 100))}%
                     </span>
                   </div>
                   <button

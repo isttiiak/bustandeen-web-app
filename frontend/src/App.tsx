@@ -537,7 +537,7 @@ export default function App() {
         <div className="flex-1 grid place-items-center bg-brand-void">
           <div className="flex flex-col items-center gap-4">
             <span className="loading loading-spinner loading-lg text-brand-emerald" />
-            <div className="text-sm text-white/50">Preparing your session…</div>
+            <div className="text-sm text-white/50">{t('connectFriend.preparing')}</div>
           </div>
         </div>
       ) : closedAccount && !isAdminPage && !isSeoPage ? (

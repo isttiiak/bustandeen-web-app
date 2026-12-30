@@ -221,8 +221,10 @@ export default function ZikrFocusOverlay({
                         <StopIcon className="w-5 h-5" />
                         {t('zikr.stop', 'Stop')}
                         <span className="text-white/40 font-mono ml-1">
-                          {audio.loopCount}
-                          {audio.targetCount !== null ? ` / ${audio.targetCount}` : ''}
+                          {formatLocaleNumber(audio.loopCount)}
+                          {audio.targetCount !== null
+                            ? ` / ${formatLocaleNumber(audio.targetCount)}`
+                            : ''}
                         </span>
                       </motion.button>
                     ) : (
