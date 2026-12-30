@@ -19,6 +19,21 @@ All notable changes to Ihsan are documented here. Format is loosely [Keep a Chan
 
 - The count moved to `kaffarahCount.ts`. No saved fast is changed and there is no migration.
 
+## v5.253.7 - The remaining English texts in Bangla - 2026-12-30
+
+Follow-up to v5.253.6: the same fault, a text in neither language file, on other pages.
+
+### Fixed
+
+- About 25 texts that Bangla readers saw in English: the forbidden times and "Tap to begin" on Home, the zikr auto-play panel, the notice for an approved zikr suggestion, the zikr chart tooltips, the labels in Quran text sizes, surah names in Hifz, the profile menu and the loading text.
+- Counters, percentages, text sizes and surah numbers on these screens use Bangla digits.
+- The Quran bar-chart tooltip shows a readable date ("Oct 10, 2026: 14 āyāt").
+
+### Added
+
+- `i18n:check` fails when a screen uses a `t('...')` key that is in neither language file. Admin keys are left out (English only), and keys built at run time are not seen.
+- `forbiddenName.ts` maps the forbidden-time labels of `packages/core` to translations; its test covers every label core returns.
+
 ## v5.253.6 - The Fasting page in proper Bangla, with a clearer arch - 2026-12-30
 
 Owner's finding: in Bangla the page said "Yesterday", "আমি yesterday রোজা রেখেছি" and "0/3".

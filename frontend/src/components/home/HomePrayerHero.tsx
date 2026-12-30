@@ -17,6 +17,7 @@ import {
 import { formatDuration, formatLocaleDate } from '../../utils/localeDate.js';
 import { formatHijriDate, getHijriToday } from '../../utils/islamicCalendar.js';
 import { placeOf, placeShortLabel } from '../../utils/placeLabel.js';
+import { forbiddenName } from './forbiddenName.js';
 import type { HomeState } from './useHomeData.js';
 
 /** The prayer arch links to /prayer-times as a stretched link: an overlay
@@ -170,7 +171,7 @@ export function HomePrayerHero({ home }: { home: HomeState }) {
                   <ArchNow />
                 </p>
                 <p className="font-display text-2xl font-semibold text-red-300 leading-tight mt-0.5">
-                  {prayerWidgetData.forbiddenWindow.label.replace('Forbidden — ', '')}
+                  {forbiddenName(prayerWidgetData.forbiddenWindow.label, t)}
                 </p>
                 <p className="text-white/60 text-sm mt-1">
                   {t('common.ends')} {formatTime(prayerWidgetData.forbiddenWindow.end)} ·{' '}

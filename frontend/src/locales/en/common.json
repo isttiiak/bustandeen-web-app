@@ -403,7 +403,8 @@
     "skipToContent": "Skip to main content",
     "mainNav": "Main",
     "footerNav": "Footer",
-    "goToTop": "Go to top"
+    "goToTop": "Go to top",
+    "dismiss": "Dismiss"
   },
   "confirmDialog": {
     "yesDelete": "Yes, delete"
@@ -1220,7 +1221,14 @@
     "rayhanahStillGoing": "Is it still going? Tap to answer.",
     "rayhanahLastDay": "Which was your last excused day? Tap to answer.",
     "musafirBackHome": "Looks like you are back where you set out from.",
-    "musafirStart": "Start"
+    "musafirStart": "Start",
+    "salatStart": "Tap to begin",
+    "ramadanCountdownTitle": "Countdown to Ramadan",
+    "forbiddenAt": {
+      "sunrise": "Around Sunrise",
+      "zenith": "Solar Zenith (Istiwa)",
+      "sunset": "At Sunset"
+    }
   },
   "library": {
     "duaTitle": "Du'a Library",
@@ -1404,7 +1412,9 @@
     "terms": "Terms",
     "themeToDark": "Switch to dark",
     "themeToLight": "Switch to light",
-    "references": "Sources & checks"
+    "references": "Sources & checks",
+    "adminPanel": "Admin Panel",
+    "noName": "User"
   },
   "navbar": {
     "openAccountMenu": "Open account menu"
@@ -2266,7 +2276,10 @@
     "clearDetailsDone": "Session details cleared",
     "perDay": "a day",
     "goalOne": "{{n}} āyah",
-    "goalMany": "{{n}} āyāt"
+    "goalMany": "{{n}} āyāt",
+    "sizeArabic": "Arabic",
+    "sizeTranslation": "Translation",
+    "sizeOf": "{{label}} size"
   },
   "ramadan": {
     "addWhichKind": "Add which kind?",
@@ -4308,7 +4321,12 @@
       "slot": "Quick dhikr {{n}}",
       "count": "Number for quick dhikr {{n}}",
       "askNote": "Tapping one on Home asks first: open the counter with that number as the target, or add it to your list."
-    }
+    },
+    "autoPlayActive": "Auto-playing",
+    "stop": "Stop",
+    "targetCount": "Target count",
+    "startAutoPlay": "Start auto-play",
+    "requestApprovedNotice": "JazakAllahu khayran! Your suggestion \"{{name}}\" is now in the Zikr Library for everyone to benefit from."
   },
   "zikrAnalytics": {
     "streakDaysValue": "{{n}} d",
@@ -4396,7 +4414,11 @@
       "howItWorks4": "Note: Missing 2+ days in a row will reset your streak",
       "howStreaksInfo": "How streaks & grace days work",
       "newUserTitle": "Begin today",
-      "newUserHint": "Meet your daily goal once and it starts. Every streak begins with one day."
+      "newUserHint": "Meet your daily goal once and it starts. Every streak begins with one day.",
+      "dayTip": "{{day}}: {{count}} zikr",
+      "dayTipGoal": "{{day}}: {{count}} zikr ({{pct}}% of goal)",
+      "tipGrace": "grace day (streak survived, you got a chance!)",
+      "tipPending": "in progress"
     },
     "goalCard": {
       "goalTitle": "Goal",
@@ -4409,7 +4431,8 @@
     "trendChart": {
       "title": "Trend Chart",
       "noData": "No data available",
-      "dayTrend": "{{period}}-Day Trend"
+      "dayTrend": "{{period}}-Day Trend",
+      "ariaLabel": "{{period}}-day zikr trend"
     },
     "timeOfDay": {
       "title": "Time of day",
@@ -4652,7 +4675,9 @@
     "loadError": "Could not load the ayah text.",
     "readFirstTitle": "Read before you memorise",
     "notYet": "Not yet",
-    "confirmMemorise": "I've read it, start memorising"
+    "confirmMemorise": "I've read it, start memorising",
+    "surahNo": "Surah {{n}}",
+    "cellTip": "{{surah}}: {{started}}/{{total}} started · {{solid}} solid"
   },
   "musafir": {
     "updated": "Journey updated",

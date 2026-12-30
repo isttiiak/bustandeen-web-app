@@ -353,7 +353,8 @@
     "skipToContent": "মূল অংশে যান",
     "mainNav": "প্রধান",
     "footerNav": "ফুটার",
-    "goToTop": "উপরে যান"
+    "goToTop": "উপরে যান",
+    "dismiss": "বন্ধ করুন"
   },
   "confirmDialog": {
     "yesDelete": "হ্যাঁ, মুছুন"
@@ -1170,7 +1171,14 @@
     "rayhanahStillGoing": "এখনো চলছে? উত্তর দিতে চাপুন।",
     "rayhanahLastDay": "আপনার ছাড়ের শেষ দিন কোনটি ছিল? উত্তর দিতে চাপুন।",
     "musafirBackHome": "মনে হচ্ছে যেখান থেকে রওনা হয়েছিলেন সেখানে ফিরেছেন।",
-    "musafirStart": "শুরু"
+    "musafirStart": "শুরু",
+    "salatStart": "শুরু করতে চাপুন",
+    "ramadanCountdownTitle": "রমজানের আর কত দিন বাকি",
+    "forbiddenAt": {
+      "sunrise": "সূর্যোদয়ের সময়",
+      "zenith": "ইসতিওয়া (সূর্য মধ্যাকাশে)",
+      "sunset": "সূর্যাস্তের সময়"
+    }
   },
   "library": {
     "duaTitle": "দোয়া সংকলন",
@@ -1354,7 +1362,9 @@
     "terms": "শর্তাবলি",
     "themeToDark": "ডার্ক মোডে যান",
     "themeToLight": "লাইট মোডে যান",
-    "references": "উৎস ও যাচাই"
+    "references": "উৎস ও যাচাই",
+    "adminPanel": "অ্যাডমিন প্যানেল",
+    "noName": "ব্যবহারকারী"
   },
   "navbar": {
     "openAccountMenu": "অ্যাকাউন্ট মেনু খুলুন"
@@ -2216,7 +2226,10 @@
     "clearDetailsDone": "সেশনের বিস্তারিত মুছে ফেলা হয়েছে",
     "perDay": "দিনে",
     "goalOne": "{{n}} আয়াত",
-    "goalMany": "{{n}} আয়াত"
+    "goalMany": "{{n}} আয়াত",
+    "sizeArabic": "আরবি",
+    "sizeTranslation": "অনুবাদ",
+    "sizeOf": "{{label}} লেখার আকার"
   },
   "ramadan": {
     "addWhichKind": "কোন ধরনের যোগ করবেন?",
@@ -4258,7 +4271,12 @@
       "slot": "দ্রুত যিকির {{n}}",
       "count": "দ্রুত যিকির {{n}}-এর সংখ্যা",
       "askNote": "হোমে এগুলোতে চাপ দিলে আগে জিজ্ঞেস করা হবে: ওই সংখ্যাকে লক্ষ্য ধরে কাউন্টার খুলবেন, নাকি তালিকায় যোগ করবেন।"
-    }
+    },
+    "autoPlayActive": "অটো-প্লে চলছে",
+    "stop": "থামান",
+    "targetCount": "কতবার চলবে",
+    "startAutoPlay": "অটো-প্লে শুরু করুন",
+    "requestApprovedNotice": "জাযাকাল্লাহু খাইরান! আপনার প্রস্তাব করা \"{{name}}\" এখন যিকির লাইব্রেরিতে আছে, সবাই এ থেকে উপকৃত হতে পারবেন।"
   },
   "zikrAnalytics": {
     "streakDaysValue": "{{n}} দিন",
@@ -4346,7 +4364,11 @@
       "howItWorks4": "মনে রাখুন: পরপর ২ দিন বা তার বেশি বাদ পড়লে আবার শুরু থেকে গোনা হবে",
       "howStreaksInfo": "ধারাবাহিকতা ও ছাড়ের দিন কীভাবে কাজ করে",
       "newUserTitle": "আজই শুরু হোক",
-      "newUserHint": "একবার দৈনিক লক্ষ্য পূরণ করলেই শুরু। প্রতিটি ধারাবাহিকতা একটি দিন দিয়েই শুরু হয়।"
+      "newUserHint": "একবার দৈনিক লক্ষ্য পূরণ করলেই শুরু। প্রতিটি ধারাবাহিকতা একটি দিন দিয়েই শুরু হয়।",
+      "dayTip": "{{day}}: {{count}} যিকির",
+      "dayTipGoal": "{{day}}: {{count}} যিকির (লক্ষ্যের {{pct}}%)",
+      "tipGrace": "ছাড়ের দিন (ধারাবাহিকতা টিকে আছে)",
+      "tipPending": "চলছে"
     },
     "goalCard": {
       "goalTitle": "লক্ষ্য",
@@ -4359,7 +4381,8 @@
     "trendChart": {
       "title": "দিনে দিনে যিকির",
       "noData": "কোনো তথ্য নেই",
-      "dayTrend": "গত {{period}} দিন"
+      "dayTrend": "গত {{period}} দিন",
+      "ariaLabel": "গত {{period}} দিনের যিকিরের প্রবণতা"
     },
     "timeOfDay": {
       "title": "দিনের কোন সময়",
@@ -4602,7 +4625,9 @@
     "loadError": "আয়াতের লেখা লোড করা যায়নি।",
     "readFirstTitle": "মুখস্থ করার আগে পড়ুন",
     "notYet": "এখনই নয়",
-    "confirmMemorise": "পড়া হয়েছে, মুখস্থ শুরু করুন"
+    "confirmMemorise": "পড়া হয়েছে, মুখস্থ শুরু করুন",
+    "surahNo": "সূরা {{n}}",
+    "cellTip": "{{surah}}: {{total}} আয়াতের {{started}}টি শুরু · {{solid}}টি দৃঢ়"
   },
   "musafir": {
     "updated": "সফরের তথ্য হালনাগাদ হয়েছে",

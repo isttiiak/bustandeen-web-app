@@ -115,8 +115,8 @@ export default function HifzLearnModal({
         </div>
 
         <p className="text-white/70 text-xs mb-3">
-          {surahMeta ? surahDisplayName(surahMeta, i18n.language) : `Surah ${surah}`} ·{' '}
-          {t('hifz.ayahNo', { n: ayah, defaultValue: 'Āyah {{n}}' })}
+          {surahMeta ? surahDisplayName(surahMeta, i18n.language) : t('hifz.surahNo', { n: surah })}{' '}
+          · {t('hifz.ayahNo', { n: ayah, defaultValue: 'Āyah {{n}}' })}
         </p>
 
         <div className="rounded-control bg-shade/10 border border-brand-border p-4 space-y-4">

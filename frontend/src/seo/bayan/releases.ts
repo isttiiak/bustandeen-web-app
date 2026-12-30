@@ -51,6 +51,26 @@ export const RELEASES: Release[] = [
     },
   },
   {
+    version: '5.253.7',
+    date: '2026-12-30',
+    text: {
+      en: {
+        title: 'More of the website in Bangla',
+        fixed: [
+          'Texts that still appeared in English when you use Bangla are now translated: the times when prayer is not allowed on Home, zikr auto-play, the zikr charts, Quran text sizes and Hifz.',
+          'The numbers in these places are in Bangla too.',
+        ],
+      },
+      bn: {
+        title: 'ওয়েবসাইটের আরও লেখা এখন বাংলায়',
+        fixed: [
+          'বাংলা বেছে নিলেও কিছু লেখা ইংরেজিতে দেখা যেত, সেগুলো এখন বাংলায়: হোমে নামাজের নিষিদ্ধ সময়ের নাম, যিকিরের অটো-প্লে ও চার্ট, কুরআনের লেখার আকার এবং হিফযের পাতা।',
+          'এসব জায়গার সংখ্যাগুলোও এখন বাংলায়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.253.6',
     date: '2026-12-30',
     text: {

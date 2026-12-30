@@ -176,13 +176,13 @@
            <path d="<114:42918bcf>" stroke-linecap="round" stroke-linejoin="round">
           "5 day streak"
          <div class="flex items-end gap-1 h-10 mt-3">
-          <div class="flex-1 rounded-t bg-data-mid" style="height: 57.1429%" title="2026-10-09: 8 ayat">
-          <div class="flex-1 rounded-t bg-data-mid" style="height: 100%" title="2026-10-10: 14 ayat">
-          <div class="flex-1 rounded-t bg-data-mid" style="height: 78.5714%" title="2026-10-11: 11 ayat">
-          <div class="flex-1 rounded-t bg-data-mid" style="height: 57.1429%" title="2026-10-12: 8 ayat">
-          <div class="flex-1 rounded-t bg-data-mid" style="height: 42.8571%" title="2026-10-13: 6 ayat">
-          <div class="flex-1 rounded-t bg-data-mid" style="height: 92.8571%" title="2026-10-14: 13 ayat">
-          <div class="flex-1 rounded-t bg-data-mid" style="height: 71.4286%" title="2026-10-15: 10 ayat">
+          <div class="flex-1 rounded-t bg-data-mid" style="height: 57.1429%" title="Oct 9, 2026: 8 āyāt">
+          <div class="flex-1 rounded-t bg-data-mid" style="height: 100%" title="Oct 10, 2026: 14 āyāt">
+          <div class="flex-1 rounded-t bg-data-mid" style="height: 78.5714%" title="Oct 11, 2026: 11 āyāt">
+          <div class="flex-1 rounded-t bg-data-mid" style="height: 57.1429%" title="Oct 12, 2026: 8 āyāt">
+          <div class="flex-1 rounded-t bg-data-mid" style="height: 42.8571%" title="Oct 13, 2026: 6 āyāt">
+          <div class="flex-1 rounded-t bg-data-mid" style="height: 92.8571%" title="Oct 14, 2026: 13 āyāt">
+          <div class="flex-1 rounded-t bg-data-mid" style="height: 71.4286%" title="Oct 15, 2026: 10 āyāt">
          <p class="text-white/60 text-[11px] mt-1.5">
           "Best streak: 14"
         <a class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-4 hover:border-brand-emerald/40 hover:shadow-hover transition" data-discover="true" href="/quran/khatam">
