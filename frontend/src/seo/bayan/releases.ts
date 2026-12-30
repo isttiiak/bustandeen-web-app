@@ -21,6 +21,34 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.254.0',
+    date: '2026-12-30',
+    text: {
+      en: {
+        title: 'Three fasts for a broken oath: in a row or apart',
+        added: [
+          'If you fast three days for a broken oath, you can now choose how they are counted: in a row, or on separate days. Scholars differ on this, so the page names the schools and links the sources. In a row stays the default.',
+          'Before you start, the page says that feeding or clothing ten poor people comes first. Fasting is only for someone who cannot do that.',
+          'You can set the first day of a kaffarah, so that older fasts are not counted again.',
+        ],
+        fixed: [
+          'A finished kaffarah no longer goes back to zero after two days, once it has a first day. If yours is already running, open Manage on the Fasting page, press Change and confirm the date.',
+        ],
+      },
+      bn: {
+        title: 'কসম ভাঙার তিন রোজা: একটানা বা আলাদা দিনে',
+        added: [
+          'কসম ভাঙার জন্য তিনটি রোজা রাখলে এখন বেছে নিতে পারবেন সেগুলো কীভাবে গোনা হবে: একটানা, নাকি আলাদা দিনে। এ নিয়ে আলেমদের মতভেদ আছে, তাই পাতায় মাযহাবের নাম ও সূত্র দেওয়া আছে। আপনি না বদলালে একটানাই গোনা হবে।',
+          'শুরু করার আগেই পাতায় বলা হয় যে আগে দশজন মিসকিনকে খাবার বা কাপড় দিতে হয়। যিনি তা পারেন না, শুধু তাঁর জন্যই রোজা।',
+          'কাফফারার প্রথম দিন ঠিক করে দিতে পারবেন, যাতে আগের রোজা আবার গোনা না হয়।',
+        ],
+        fixed: [
+          'প্রথম দিন ঠিক করা থাকলে সম্পন্ন কাফফারা দুই দিন পর আর শূন্যে ফিরে যায় না। আপনার কাফফারা আগে থেকেই চলতে থাকলে রোজার পাতায় "হিসাব" খুলে "বদলান" চাপুন এবং তারিখটি নিশ্চিত করুন।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.253.5',
     date: '2026-12-30',
     text: {

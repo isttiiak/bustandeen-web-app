@@ -185,7 +185,7 @@ const FILE_RULES: [RegExp, Rule][] = [
   [/components\/cycle\//, r('rayhanah', 'Rayhanah', 'রায়হানাহ')],
   [/fasting\/FastingRamadanDay\.tsx$/, r('fasting', 'Travelling while fasting', 'সফরে রোজা')],
   [
-    /components\/fasting\/FastingSettingsSheet/,
+    /components\/fasting\/(FastingSettingsSheet|KaffarahSettings)/,
     r('fasting', 'Make-up fasts: qaḍāʾ, kaffārah, nadhr', 'কাযা, কাফফারা ও মানতের রোজা'),
   ],
   [/components\/fasting\//, r('fasting', 'Learn: missed fasts', 'জানুন: ছুটে যাওয়া রোজা')],
@@ -340,7 +340,7 @@ const FILE_RULES: [RegExp, Rule][] = [
     r('rayhanah', 'Server rule: cycle limits', 'সার্ভারের নিয়ম: চক্রের সীমা'),
   ],
   [
-    /backend\/src\/services\/fasting\.service\.ts$/,
+    /backend\/src\/services\/(fasting\.service|kaffarahCount)\.ts$/,
     r('fasting', 'Server rule: kaffārah', 'সার্ভারের নিয়ম: কাফফারা'),
   ],
   [

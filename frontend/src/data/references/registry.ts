@@ -2640,6 +2640,40 @@ export const REFERENCES: ReferenceEntry[] = [
     match: ['islamqa.info/en/answers/21364'],
   },
   {
+    id: 'web:qurtubi-5-89',
+    kind: 'scholarly',
+    citation: 'Tafsir al-Qurtubi on Quran 5:89, point 42',
+    url: 'https://quran.com/en/5:89/tafsirs/90',
+    purpose:
+      'Fasting: whether the 3 fasts for a broken oath must be in a row. Abū Ḥanīfa, al-Thawrī and one view of al-Shāfiʿī: yes. Mālik and the other view of al-Shāfiʿī: they may be apart.',
+    desk: 'verified',
+    deskDate: '2026-12-30',
+    match: ['5:89/tafsirs/90'],
+  },
+  {
+    id: 'web:dar-alifta-22025',
+    kind: 'scholarly',
+    citation: 'Dar al-Ifta of Egypt, fatwa 8720 (page 22025)',
+    url: 'https://www.dar-alifta.org/ar/fatwa/details/22025/',
+    purpose:
+      'Fasting: the 3 fasts for a broken oath are valid apart: the Mālikī school, the more apparent Shāfiʿī view (al-aẓhar) and one report from Aḥmad.',
+    desk: 'verified',
+    deskDate: '2026-12-30',
+    match: ['dar-alifta.org/ar/fatwa/details/22025'],
+  },
+  {
+    id: 'web:islamqa-426546',
+    kind: 'scholarly',
+    citation: 'IslamQA 426546 (Arabic)',
+    url: 'https://islamqa.info/ar/answers/426546',
+    purpose:
+      'Fasting: the main Ḥanbalī view requires the 3 fasts for a broken oath to be in a row (quoting Ibn Qudāmah, al-Mughnī).',
+    desk: 'verified',
+    deskNote: 'The web page was read, not the printed al-Mughnī it quotes.',
+    deskDate: '2026-12-30',
+    match: ['islamqa.info/ar/answers/426546'],
+  },
+  {
     id: 'web:islamqa-49678',
     kind: 'scholarly',
     citation: 'IslamQA 49678',
@@ -2748,6 +2782,19 @@ export const REFERENCES: ReferenceEntry[] = [
     desk: 'verified',
     deskNote: 'Checked: the bundled text is Tanzil’s, used under its licence.',
     match: ['tanzil.net'],
+  },
+  {
+    id: 'fiqh:oath-fasts',
+    kind: 'fiqh',
+    citation: 'The 3 fasts for a broken oath: in a row or apart, by madhab',
+    url: 'https://quran.com/en/5:89/tafsirs/90',
+    purpose:
+      'Fasting settings: the person chooses. In a row: Ḥanafī, and the main Ḥanbalī view. May be apart: Mālikī, and the stronger Shāfiʿī view. The 60 days for a Ramadan fast stay in a row.',
+    desk: 'unverified',
+    deskNote:
+      'Positions as read in Tafsir al-Qurtubi, Dar al-Ifta 22025 and IslamQA 426546, not in the books of the schools. For a scholar: the wording, and whether a period interrupts the 3 days (the server says no; no Ḥanafī source found). Scholar check recommended.',
+    deskDate: '2026-12-30',
+    match: ['the main Hanbali view'],
   },
   {
     id: 'data:tafsir',

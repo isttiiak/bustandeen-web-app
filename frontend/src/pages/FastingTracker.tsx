@@ -804,7 +804,6 @@ export default function FastingTracker() {
       {/* ── Fasting settings: portaled to body so it floats above navbar ── */}
       <FastingSettingsSheet
         addVow={addVow}
-        kaffarahActive={kaffarahActive}
         fasts={fasts}
         qadaInput={qadaInput}
         saveQadaOwed={saveQadaOwed}

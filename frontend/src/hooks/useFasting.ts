@@ -29,16 +29,30 @@ export interface FastingVow {
   completed: number;
 }
 
+interface KaffarahProfile {
+  active: boolean;
+  targetDays: number;
+  startDate?: string;
+  /** The 3 days of an oath only; in a row when not set. */
+  oathCount?: 'in_a_row' | 'apart';
+}
+
 export interface FastingSummary {
   profile: {
     qadaOwed: number;
-    kaffarah: { active: boolean; targetDays: number; startDate?: string };
+    kaffarah: KaffarahProfile;
     vows: FastingVow[];
   };
   qadaCompleted: number;
   /** The dates of the qaḍāʾ fasts kept since the list of missed dates begins (fastsToMakeUp.ts). */
   qadaDates?: string[];
-  kaffarah: { completed: number; currentRun: number; runStale: boolean };
+  kaffarah: {
+    completed: number;
+    currentRun: number;
+    runStale: boolean;
+    /** First day of the latest run, broken or not (server v5.254.0). */
+    runStart?: string | null;
+  };
   stats: {
     total: number;
     thisMonth: number;
@@ -293,10 +307,7 @@ export function useFastingHistory(days = 365, enabled = true) {
 export function useUpdateFastingProfile() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async (vars: {
-      qadaOwed?: number;
-      kaffarah?: { active: boolean; targetDays: number; startDate?: string };
-    }) => {
+    mutationFn: async (vars: { qadaOwed?: number; kaffarah?: KaffarahProfile }) => {
       const { data } = await api.patch('/api/fasting/profile', vars);
       return data;
     },

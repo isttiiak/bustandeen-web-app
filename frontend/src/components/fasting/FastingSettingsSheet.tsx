@@ -6,21 +6,19 @@ import {
   ArrowPathIcon,
   Cog6ToothIcon,
   HandRaisedIcon,
-  ScaleIcon,
   TrashIcon,
   XMarkIcon,
 } from '@heroicons/react/24/outline';
 import { useDiscreet } from '../../hooks/useDiscreet.js';
 import type { useFastsToMakeUp } from '../../hooks/useFastsToMakeUp.js';
 import { useUpdateFastingProfile, useAddVow } from '../../hooks/useFasting.js';
-import { OATH_DAYS, OBLIGATORY_META } from '../../utils/fastingRules.js';
+import { OBLIGATORY_META } from '../../utils/fastingRules.js';
 import { RefLink, ManageProgress } from './fastingParts.js';
-import KaffarahGap from './KaffarahGap.js';
+import KaffarahSettings from './KaffarahSettings.js';
 import FreshStart from '../FreshStart.js';
 
 export interface FastingSettingsSheetProps {
   addVow: ReturnType<typeof useAddVow>;
-  kaffarahActive: boolean;
   fasts: ReturnType<typeof useFastsToMakeUp>;
   qadaInput: string;
   saveQadaOwed: () => void;
@@ -40,7 +38,6 @@ export interface FastingSettingsSheetProps {
 
 export default function FastingSettingsSheet({
   addVow,
-  kaffarahActive,
   fasts,
   qadaInput,
   saveQadaOwed,
@@ -58,7 +55,6 @@ export default function FastingSettingsSheet({
   vows,
 }: FastingSettingsSheetProps) {
   const { t } = useTranslation();
-  const oath = kaffarahActive && summary?.profile.kaffarah.targetDays === OATH_DAYS;
   const { owed: qadaOwed, left: qadaRemaining } = fasts;
   // Days of Ramadan her periods took: added by themselves, and not named in discreet mode.
   const qadaFromPeriods = useDiscreet() ? 0 : fasts.dates.length;
@@ -173,131 +169,7 @@ export default function FastingSettingsSheet({
                   </div>
 
                   {/* ── Kaffarah ── */}
-                  <div className="rounded-card border border-brand-border border-t-2 border-t-brand-warm bg-brand-surface shadow-elev-2 p-4 space-y-3">
-                    <div className="flex items-center gap-2.5">
-                      <span className="w-9 h-9 rounded-control bg-brand-warm/10 text-brand-warm grid place-items-center shrink-0">
-                        <ScaleIcon className="w-5 h-5" aria-hidden="true" />
-                      </span>
-                      <div className="flex-1 min-w-0">
-                        <p className="text-white font-bold text-sm leading-tight">
-                          {t('fasting.kaffarahExpiation', 'Kaffārah: expiation')}
-                        </p>
-                        {/* Which kaffarah it is, is chosen after Start: until then nothing is said. */}
-                        {kaffarahActive && (
-                          <p className="text-white/70 text-[11px]">
-                            {oath
-                              ? t('fasting.kaffarahOathNote', 'For a broken oath')
-                              : t(
-                                  'fasting.kaffarahConsecutiveNote',
-                                  'Consecutive days required (Bukhārī 1936)'
-                                )}
-                          </p>
-                        )}
-                      </div>
-                      <button
-                        onClick={() =>
-                          updateProfile.mutate({
-                            kaffarah: {
-                              active: !kaffarahActive,
-                              targetDays: summary?.profile.kaffarah.targetDays ?? 60,
-                            },
-                          })
-                        }
-                        className={`px-3 py-1.5 rounded-control text-xs font-bold shrink-0 shadow-elev-1 ${kaffarahActive ? 'bg-brand-deep border border-brand-border text-white/80' : 'bg-brand-emerald-dim text-on-color hover:brightness-110'}`}
-                      >
-                        {kaffarahActive ? t('fasting.stop', 'Stop') : t('fasting.start', 'Start')}
-                      </button>
-                    </div>
-                    {kaffarahActive ? (
-                      <>
-                        <select
-                          value={summary?.profile.kaffarah.targetDays ?? 60}
-                          onChange={(e) =>
-                            updateProfile.mutate({
-                              kaffarah: { active: true, targetDays: parseInt(e.target.value, 10) },
-                            })
-                          }
-                          aria-label={t('fasting.kaffarahTargetAriaLabel', 'Kaffarah target')}
-                          className="select select-xs w-full bg-brand-deep border-brand-border text-white"
-                        >
-                          <option value={60}>
-                            {t('fasting.kaffarah60Days', '60 consecutive days (Ramaḍān violation)')}
-                          </option>
-                          <option value={3}>
-                            {t('fasting.kaffarah3Days', '3 days (broken oath)')}
-                          </option>
-                        </select>
-                        <ManageProgress
-                          done={summary?.kaffarah.currentRun ?? 0}
-                          target={summary?.profile.kaffarah.targetDays ?? 60}
-                          color="rgb(var(--c-warm))"
-                          doneLabel={
-                            (summary?.kaffarah.currentRun ?? 0) >=
-                            (summary?.profile.kaffarah.targetDays ?? 60)
-                              ? t('fasting.kaffarahComplete', "Complete, māshā'Allāh!")
-                              : oath
-                                ? t(
-                                    'fasting.kaffarahOathLeft',
-                                    '{{left}} to go. {{total}} kept in all.',
-                                    {
-                                      left: OATH_DAYS - (summary?.kaffarah.currentRun ?? 0),
-                                      total: summary?.kaffarah.completed ?? 0,
-                                    }
-                                  )
-                                : t(
-                                    'fasting.kaffarahDaysToGo',
-                                    '{{count}} consecutive days to go',
-                                    {
-                                      count: Math.max(
-                                        0,
-                                        (summary?.profile.kaffarah.targetDays ?? 60) -
-                                          (summary?.kaffarah.currentRun ?? 0)
-                                      ),
-                                    }
-                                  )
-                          }
-                          extra={
-                            oath
-                              ? undefined
-                              : t(
-                                  'fasting.kaffarahExtra',
-                                  'current run: {{run}} · lifetime total: {{total}}',
-                                  {
-                                    run: summary?.kaffarah.currentRun ?? 0,
-                                    total: summary?.kaffarah.completed ?? 0,
-                                  }
-                                )
-                          }
-                        />
-                        <KaffarahGap summary={summary} inSettings />
-                        <p className="text-white/70 text-[11px] leading-relaxed">
-                          {t(
-                            'fasting.kaffarahAlternative',
-                            'For a broken oath, feeding/clothing ten poor people comes first; fasting 3 days only if unable (Quran 5:89).'
-                          )}
-                        </p>
-                        {oath && (
-                          <p className="text-white/70 text-[11px] leading-relaxed">
-                            {t(
-                              'fasting.kaffarahOathDiffer',
-                              'Scholars differ on whether these 3 days must be in a row. Follow the scholars you trust.'
-                            )}
-                          </p>
-                        )}
-                      </>
-                    ) : (
-                      <p className="text-white/70 text-xs">
-                        {t('fasting.onlyIfApplies', 'Only activate if this applies to you.')}
-                      </p>
-                    )}
-                    <div className="flex gap-2 flex-wrap">
-                      {OBLIGATORY_META[1]!.refs
-                        .filter((r) => !oath || r.grade === 'Quran')
-                        .map((r) => (
-                          <RefLink key={r.url} r={r} />
-                        ))}
-                    </div>
-                  </div>
+                  <KaffarahSettings summary={summary} updateProfile={updateProfile} />
 
                   {/* ── Vows ── */}
                   <div className="rounded-card border border-brand-border border-t-2 border-t-brand-info bg-brand-surface shadow-elev-2 p-4 space-y-3">

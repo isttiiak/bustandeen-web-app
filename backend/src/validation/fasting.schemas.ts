@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { clientToday } from './clientDay.js';
+import { OATH_DAYS } from '../services/kaffarahCount.js';
 import { haramFast } from '../utils/fastingDay.js';
 import { FASTING_CATEGORIES, VOLUNTARY_KINDS, FASTING_STATUSES } from '../models/FastingLog.js';
 
@@ -106,6 +107,12 @@ export const updateFastingProfileSchema = z.object({
         active: z.boolean(),
         targetDays: z.number().int().min(1).max(10_000),
         startDate: dateStr.optional(),
+        oathCount: z.enum(['in_a_row', 'apart']).optional(),
+      })
+      // The 60 days are in a row (Bukhārī 1936), and fasts kept apart need a day to count from.
+      .refine((k) => k.oathCount !== 'apart' || (k.targetDays === OATH_DAYS && !!k.startDate), {
+        message: 'Only the 3 days of an oath may be apart, counted from a start date.',
+        path: ['oathCount'],
       })
       .optional(),
   }),

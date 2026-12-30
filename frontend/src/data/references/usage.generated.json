@@ -747,8 +747,9 @@
       }
     ],
     "files": [
-      "backend/src/services/fasting.service.ts",
-      "frontend/src/components/fasting/FastingSettingsSheet.tsx",
+      "backend/src/services/kaffarahCount.ts",
+      "backend/src/validation/fasting.schemas.ts",
+      "frontend/src/components/fasting/KaffarahSettings.tsx",
       "frontend/src/locales/en/common.json",
       "frontend/src/utils/fastingRules.ts"
     ]
@@ -2294,6 +2295,19 @@
     "files": [
       "backend/src/services/cycle.service.ts",
       "frontend/src/utils/rayhanahState.ts"
+    ]
+  },
+  "fiqh:oath-fasts": {
+    "places": [
+      {
+        "page": "fasting",
+        "section": "Make-up fasts: qaḍāʾ, kaffārah, nadhr",
+        "sectionBn": "কাযা, কাফফারা ও মানতের রোজা",
+        "text": "the main Hanbali view"
+      }
+    ],
+    "files": [
+      "frontend/src/components/fasting/KaffarahSettings.tsx"
     ]
   },
   "fiqh:qasr-distance": {
@@ -4210,7 +4224,8 @@
       }
     ],
     "files": [
-      "frontend/src/components/fasting/FastingSettingsSheet.tsx",
+      "backend/src/services/kaffarahCount.ts",
+      "frontend/src/components/fasting/KaffarahSettings.tsx",
       "frontend/src/locales/en/common.json",
       "frontend/src/utils/fastingRules.ts"
     ]
@@ -4983,6 +4998,18 @@
       "frontend/src/utils/sadaqahVirtueDays.ts"
     ]
   },
+  "web:dar-alifta-22025": {
+    "places": [
+      {
+        "page": "fasting",
+        "section": "Fasting guide",
+        "sectionBn": "রোজার নির্দেশিকা"
+      }
+    ],
+    "files": [
+      "frontend/src/utils/fastingRules.ts"
+    ]
+  },
   "web:hadithanswers-ramadan": {
     "places": [
       {
@@ -5031,6 +5058,18 @@
       "frontend/src/components/ramadan/RamadanWorshipStrip.tsx"
     ]
   },
+  "web:islamqa-426546": {
+    "places": [
+      {
+        "page": "fasting",
+        "section": "Fasting guide",
+        "sectionBn": "রোজার নির্দেশিকা"
+      }
+    ],
+    "files": [
+      "frontend/src/utils/fastingRules.ts"
+    ]
+  },
   "web:islamqa-49678": {
     "places": [
       {
@@ -5074,6 +5113,18 @@
     ],
     "files": [
       "frontend/src/components/DaifExplainer.tsx"
+    ]
+  },
+  "web:qurtubi-5-89": {
+    "places": [
+      {
+        "page": "fasting",
+        "section": "Fasting guide",
+        "sectionBn": "রোজার নির্দেশিকা"
+      }
+    ],
+    "files": [
+      "frontend/src/utils/fastingRules.ts"
     ]
   }
 }

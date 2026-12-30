@@ -42,8 +42,27 @@ export interface CategoryMeta {
 }
 
 /** Days of fasting for a broken oath (Quran 5:89). The schools differ on whether they must be in a
- * row, so its texts never say so; the 60 days for a Ramadan fast are in a row (Bukhārī 1936). */
+ * row, so the person chooses; the 60 days for a Ramadan fast are in a row (Bukhārī 1936). */
 export const OATH_DAYS = 3;
+
+/** Where the schools' views on the 3 days are read (opened 2026-12-30, issue 590). */
+export const OATH_SCHOOL_REFS: FastingRef[] = [
+  {
+    text: 'Abū Ḥanīfa: in a row. Mālik: may be apart. Al-Shāfiʿī: both are reported.',
+    source: 'Tafsir al-Qurtubi',
+    url: 'https://quran.com/en/5:89/tafsirs/90',
+  },
+  {
+    text: 'The main Ḥanbalī view: in a row (quoting Ibn Qudāmah, al-Mughnī).',
+    source: 'IslamQA 426546',
+    url: 'https://islamqa.info/ar/answers/426546',
+  },
+  {
+    text: 'May be apart: the Mālikī school and the more apparent Shāfiʿī view.',
+    source: 'Dar al-Ifta (Egypt)',
+    url: 'https://www.dar-alifta.org/ar/fatwa/details/22025/',
+  },
+];
 
 export const OBLIGATORY_META: CategoryMeta[] = [
   {

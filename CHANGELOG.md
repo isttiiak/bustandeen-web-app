@@ -2,6 +2,22 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.254.0 - The 3 fasts for a broken oath: in a row or apart - 2026-12-30
+
+### Added
+
+- **A choice for the 3 fasts of a broken oath** (issue 590): "In a row" (default) or "May be apart", with the schools named and their sources linked. The 60 days for a Ramadan fast stay in a row (Bukhari 1936).
+- **A start panel for a kaffarah** (`KaffarahSettings.tsx`): which kaffarah it is, that feeding or clothing ten poor people comes first, how the days are counted, and the first day. Nothing is saved before "Start counting". For a kaffarah already running, "Change" suggests the first day of its latest run (`kaffarahStart.ts`).
+- API, additive: `kaffarah.oathCount` in the fasting profile and `kaffarah.runStart` in the summary. The existing `startDate` is now used.
+
+### Fixed
+
+- **A finished kaffarah lost "Complete" two days after its last fast**, 3 and 60 days alike. With a start date it now stays complete. Without one (started earlier, or in a phone app that does not send it) it is counted as before, because an old finished kaffarah must not make a new one look complete.
+
+### Notes
+
+- The count moved to `kaffarahCount.ts`. No saved fast is changed and there is no migration.
+
 ## v5.253.5 - The greeting shimmer runs left to right - 2026-12-30
 
 ### Changed

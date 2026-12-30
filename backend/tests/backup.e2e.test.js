@@ -166,7 +166,7 @@ async function seedEverything(uid, email) {
   const fp = await FastingProfile.create({
     userId: uid,
     qadaOwed: 3,
-    kaffarah: { active: false, targetDays: 60 },
+    kaffarah: { active: true, targetDays: 3, startDate: '2026-10-01', oathCount: 'apart' },
     vows: [{ title: 'Shukr', targetDays: 3 }],
   });
   await FastingLog.create([
@@ -375,6 +375,19 @@ describe('Backup v3: export, wipe, import restores exactly', () => {
     ]) {
       expect(raw).not.toContain(s);
     }
+  });
+
+  test('a backup from before the kaffarah choice (v5.254.0) is restored as it was', async () => {
+    const now = await exportA();
+    const old = structuredClone(now);
+    old.fasting.profile.kaffarah = { active: true, targetDays: 3 };
+    expect((await asA(request(app).post('/api/user/import')).send(old)).status).toBe(200);
+    const restored = await exportA();
+    expect(restored.fasting.profile.kaffarah).toEqual({ active: true, targetDays: 3 });
+    expect(restorable(restored).fasting.logs).toEqual(restorable(now).fasting.logs);
+    // Back to the account as the other tests expect it.
+    expect((await asA(request(app).post('/api/user/import')).send(now)).status).toBe(200);
+    expect(restorable(await exportA())).toEqual(restorable(now));
   });
 
   test('round trip: wipe the account, import, and the next export is identical', async () => {

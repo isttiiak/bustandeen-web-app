@@ -6,6 +6,7 @@ import FastingLog, {
 } from '../models/FastingLog.js';
 import FastingProfile, { IFastingProfile } from '../models/FastingProfile.js';
 import { FIRST_FAST_LIST_DAY, getRestDayTest, lateStartDays } from './cycle.service.js';
+import { countKaffarah, type KaffarahCount, type OathCount } from './kaffarahCount.js';
 import { resetDateFor } from './statsReset.service.js';
 
 function todayDateString(): string {
@@ -193,9 +194,16 @@ async function getOrCreateProfile(userId: string): Promise<IFastingProfile> {
   return profile;
 }
 
+interface KaffarahInput {
+  active: boolean;
+  targetDays: number;
+  startDate?: string;
+  oathCount?: OathCount;
+}
+
 export interface ProfileUpdateInput {
   qadaOwed?: number;
-  kaffarah?: { active: boolean; targetDays: number; startDate?: string };
+  kaffarah?: KaffarahInput;
 }
 
 export async function updateProfile(
@@ -205,10 +213,17 @@ export async function updateProfile(
   const profile = await getOrCreateProfile(userId);
   if (input.qadaOwed !== undefined) profile.qadaOwed = input.qadaOwed;
   if (input.kaffarah !== undefined) {
+    const { active, targetDays, startDate, oathCount } = input.kaffarah;
+    const before = profile.kaffarah;
+    // Released apps send only `active` and `targetDays`. A kaffarah they start, or change to the other
+    // kind, must not take over the start date or the choice of the one before it.
+    const another = active && (!before?.active || before.targetDays !== targetDays);
+    const kept = another ? undefined : before;
     profile.kaffarah = {
-      active: input.kaffarah.active,
-      targetDays: input.kaffarah.targetDays,
-      startDate: input.kaffarah.startDate ?? profile.kaffarah?.startDate,
+      active,
+      targetDays,
+      startDate: startDate ?? kept?.startDate,
+      oathCount: oathCount ?? kept?.oathCount,
     };
   }
   await profile.save();
@@ -237,19 +252,16 @@ export async function deleteVow(userId: string, vowId: string): Promise<IFasting
 export interface FastingSummary {
   profile: {
     qadaOwed: number;
-    kaffarah: { active: boolean; targetDays: number; startDate?: string };
+    kaffarah: KaffarahInput;
     vows: Array<{ id: string; title: string; targetDays: number; completed: number }>;
   };
   qadaCompleted: number;
   /** The dates of the qaḍāʾ fasts kept since the list of missed dates begins (cycle.service.ts). */
   qadaDates: string[];
   kaffarah: {
+    /** Every kaffarah fast ever kept, of an older kaffarah too. */
     completed: number;
-    /** Length of the consecutive-day run ending at the most recent kaffarah fast */
-    currentRun: number;
-    /** True when the run is broken relative to `today` (last fast older than yesterday) */
-    runStale: boolean;
-  };
+  } & KaffarahCount;
   stats: {
     total: number;
     thisMonth: number;
@@ -356,45 +368,18 @@ export async function getSummary(
     if (log.date >= last30Since && log.date <= end) last30++;
   }
 
-  // Kaffarah consecutive run: walk back from the most recent kaffarah fast.
-  // The 60-day expiation must be consecutive (Ṣaḥīḥ al-Bukhārī 1936) — a gap
-  // restarts the count. The one recognised exception is ḥayḍ/nifās: the
-  // majority position is that a mandatory Sharīʿah-imposed break for the
-  // menstrual/postpartum period does NOT restart the count — she resumes
-  // where she left off once purified. Any other gap (illness, travel,
-  // forgetfulness) still breaks the chain; the UI advises consulting a
-  // scholar for genuinely disputed cases. An announced Eid is such a gap whether or not
-  // a fast was logged on it, as an Eid with nothing logged always was here.
-  let currentRun = 0;
-  let runStale = false;
-  if (kaffarahDates.length > 0) {
-    const lastDate = kaffarahDates[kaffarahDates.length - 1]!;
-    const dateSet = new Set(kaffarahDates);
-
-    let cursor = lastDate;
-    while (dateSet.has(cursor) || isExcused(cursor)) {
-      if (dateSet.has(cursor)) currentRun++;
-      cursor = shiftDateStr(cursor, -1);
-    }
-    // Broken only if some day between the last fast and today is neither a
-    // logged kaffarah fast nor an excused day — a still-ongoing or
-    // just-ended cycle doesn't count against her.
-    runStale = false;
-    for (let d = shiftDateStr(lastDate, 1); d <= shiftDateStr(end, -1); d = shiftDateStr(d, 1)) {
-      if (!isExcused(d)) {
-        runStale = true;
-        break;
-      }
-    }
-  }
+  const kaffarah = {
+    targetDays: profile.kaffarah?.targetDays ?? 60,
+    startDate: profile.kaffarah?.startDate ?? undefined,
+    oathCount: profile.kaffarah?.oathCount ?? undefined,
+  };
 
   return {
     profile: {
       qadaOwed: profile.qadaOwed,
       kaffarah: {
         active: profile.kaffarah?.active ?? false,
-        targetDays: profile.kaffarah?.targetDays ?? 60,
-        startDate: profile.kaffarah?.startDate,
+        ...kaffarah,
       },
       vows: profile.vows.map((v) => ({
         id: String(v._id),
@@ -407,8 +392,7 @@ export async function getSummary(
     qadaDates,
     kaffarah: {
       completed: kaffarahDates.length,
-      currentRun: runStale ? 0 : currentRun,
-      runStale,
+      ...countKaffarah(kaffarahDates, kaffarah, end, isExcused),
     },
     stats: {
       total,
