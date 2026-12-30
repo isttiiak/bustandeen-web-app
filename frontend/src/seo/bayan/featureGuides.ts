@@ -1102,7 +1102,7 @@ export const FEATURE_GUIDES: Guide[] = [
     parent: 'getting-started',
     icon: 'start',
     appPath: '/settings/erase#delete-account',
-    updated: '2026-12-28',
+    updated: '2026-12-31',
     text: {
       en: {
         title: 'Deleting your account, and coming back',
@@ -1112,7 +1112,7 @@ export const FEATURE_GUIDES: Guide[] = [
           {
             heading: 'What it is for',
             paragraphs: [
-              'Your account is yours, and you can leave whenever you like. Sometimes people change their mind, or tap something by mistake. That is why the website closes your account first and deletes it only after 30 days.',
+              'Your account is yours, and you can leave whenever you like. Sometimes people change their mind, or tap something by mistake. That is why you can close your account first and have it deleted only after 30 days.',
             ],
           },
           {
@@ -1159,7 +1159,7 @@ export const FEATURE_GUIDES: Guide[] = [
           {
             heading: 'In the Android app',
             paragraphs: [
-              'The app deletes your account right away, without the 30 days. If you want time to think, use the website.',
+              'You have the same two ways in the app. Open More, then Account, then Delete account, and choose one. Then verify with your password or with Google that it is you.',
             ],
           },
           {
@@ -1178,7 +1178,7 @@ export const FEATURE_GUIDES: Guide[] = [
           {
             heading: 'এটি কেন',
             paragraphs: [
-              'অ্যাকাউন্টটি আপনার, যখন ইচ্ছা আপনি চলে যেতে পারেন। কখনো মানুষ মত বদলান, কখনো ভুল করে কিছু চেপে ফেলেন। তাই ওয়েবসাইট আগে আপনার অ্যাকাউন্ট বন্ধ করে, মোছে ৩০ দিন পর।',
+              'অ্যাকাউন্টটি আপনার, যখন ইচ্ছা আপনি চলে যেতে পারেন। কখনো মানুষ মত বদলান, কখনো ভুল করে কিছু চেপে ফেলেন। তাই আগে অ্যাকাউন্ট বন্ধ করা যায়, যা মুছে যায় ৩০ দিন পর।',
             ],
           },
           {
@@ -1223,7 +1223,7 @@ export const FEATURE_GUIDES: Guide[] = [
           {
             heading: 'অ্যান্ড্রয়েড অ্যাপে',
             paragraphs: [
-              'অ্যাপ থেকে মুছলে অ্যাকাউন্ট সঙ্গে সঙ্গেই মুছে যায়, ৩০ দিন সময় থাকে না। ভাবার সময় চাইলে ওয়েবসাইট ব্যবহার করুন।',
+              'অ্যাপেও একই দুটি উপায় আছে। "আরও", তারপর "অ্যাকাউন্ট", তারপর "অ্যাকাউন্ট মুছে ফেলুন" খুলে একটি বেছে নিন। তারপর পাসওয়ার্ড বা গুগল দিয়ে যাচাই করুন যে এটি আপনিই।',
             ],
           },
           {

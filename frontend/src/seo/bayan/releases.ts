@@ -21,6 +21,28 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.254.2',
+    date: '2026-12-31',
+    text: {
+      en: {
+        title: 'Clearer pages about your data and your account',
+        fixed: [
+          'The Privacy page now says more exactly what your profile and Rayhanah keep, which parts are encrypted and which are not, and what Firebase receives when you sign in on our phone app. To read it, tap your picture at the top of any page, then Privacy.',
+          'The page "Delete your account" and its guide now say that the Android app gives you the same choice as the website: close your account now and have it deleted after 30 days, or delete it right away.',
+          'On the website: open Settings, tap the last row, Delete data or account, then Delete account at the bottom. In the Android app: open More, then Account, then Delete account.',
+        ],
+      },
+      bn: {
+        title: 'আপনার তথ্য ও অ্যাকাউন্ট নিয়ে আরও স্পষ্ট পাতা',
+        fixed: [
+          'গোপনীয়তার পাতায় এখন আরও ঠিকভাবে বলা আছে আপনার প্রোফাইল ও রায়হানাহতে কী রাখা হয়, কোন অংশ এনক্রিপ্ট করা হয় আর কোন অংশ হয় না, এবং আমাদের ফোনের অ্যাপে সাইন ইন করলে Firebase কী পায়। পড়তে চাইলে যেকোনো পাতার উপরে আপনার ছবিতে চাপুন, তারপর "গোপনীয়তা"।',
+          '"আপনার অ্যাকাউন্ট মুছে ফেলুন" পাতা ও তার গাইডে এখন বলা আছে যে অ্যান্ড্রয়েড অ্যাপেও ওয়েবসাইটের মতো একই দুটি উপায় আছে: এখন বন্ধ করে ৩০ দিন পর মোছা, অথবা এখনই মুছে ফেলা।',
+          'ওয়েবসাইটে: সেটিংস খুলুন, শেষ সারি "তথ্য বা অ্যাকাউন্ট মুছুন" চাপুন, তারপর নিচে "অ্যাকাউন্ট মুছে ফেলুন"। অ্যান্ড্রয়েড অ্যাপে: "আরও", তারপর "অ্যাকাউন্ট", তারপর "অ্যাকাউন্ট মুছে ফেলুন" খুলুন।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.254.1',
     date: '2026-12-31',
     text: {
