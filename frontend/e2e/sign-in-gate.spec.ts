@@ -149,7 +149,7 @@ test('Rayhanah is view only: Log today opens the privacy sheet', async ({ page }
   await page.goto('/cycle');
   const view = page.getByTestId('guest-rayhanah');
   await expect(
-    view.getByText('Encrypted, never shared with friends, never sent to any AI.')
+    view.getByText('Friends never see your dates or notes. Nothing is sent to any AI.')
   ).toBeVisible();
   expect(await smallTargets(page, '[data-testid=guest-rayhanah]')).toEqual([]);
   expect(await axe(page, '[data-testid=guest-rayhanah]')).toEqual([]);

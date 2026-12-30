@@ -2,6 +2,17 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.254.3 - Rayhanah: say exactly what is encrypted - 2026-12-31
+
+### Fixed
+
+- **Texts that called all Rayhanah data encrypted**: the About card, the sign-in notice of Rayhanah, the Bayan guide and the README. Only daily flow, symptoms, mood, Garden of Light, height and weight are; dates, the school, pregnancy and the due date are not (as Privacy says since v5.254.2).
+- **"Never shared with friends"** in the same texts now says that friends never see dates or notes, because a sister can choose to share a yes or no with one friend.
+
+### Notes
+
+- Texts only: no change to how entries are stored or shared.
+
 ## v5.254.2 - Privacy and account deletion pages brought up to date - 2026-12-31
 
 ### Fixed

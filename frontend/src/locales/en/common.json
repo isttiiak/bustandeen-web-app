@@ -215,7 +215,7 @@
       },
       "rayhanah": {
         "title": "Rayhanah Cycle",
-        "desc": "A private, encrypted companion for sisters: predictions, gentle guidance for excused days, and fasting makeup, kept out of everyone else's sight."
+        "desc": "A private companion for sisters: predictions, gentle guidance for excused days, and fasting makeup, kept out of everyone else's sight."
       }
     },
     "founderNote": "Have a question only the founder can answer, or want to talk directly? Reach out any time.",
@@ -5222,14 +5222,14 @@
     },
     "rayhanah": {
       "title": "Start Rayhanah privately",
-      "desc": "Rayhanah needs your own account to keep your entries private. They are encrypted, never shared with friends and never sent to any AI.",
+      "desc": "Rayhanah needs your own account to keep your entries private. Friends never see your dates or notes, and nothing is sent to any AI.",
       "pageTitle": "Rayhanah",
       "tagline": "Your cycle, your worship, at peace.",
       "logToday": "Log today",
       "points": {
         "excused": "Salat is excused on your days, so no kaza is added.",
         "qada": "Missed Ramadan fasts flow into your make-up counter.",
-        "private": "Encrypted, never shared with friends, never sent to any AI."
+        "private": "Friends never see your dates or notes. Nothing is sent to any AI."
       }
     },
     "friends": {
