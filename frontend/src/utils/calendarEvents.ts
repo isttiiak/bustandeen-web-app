@@ -60,7 +60,7 @@ export function holidayYears(country: string | null): number[] {
 
 /**
  * Years among `days` that have no holiday list yet, for a country that has
- * lists (e.g. 2027 before the government publishes it). Empty for a country
+ * lists (e.g. 2028 before the government publishes it). Empty for a country
  * without any list: the settings already say none is available.
  */
 export function missingHolidayYears(

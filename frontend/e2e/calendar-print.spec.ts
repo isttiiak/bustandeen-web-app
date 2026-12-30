@@ -182,10 +182,10 @@ test('blank for writing, landscape: the lines fill the side column', async ({ pa
   expect(pdfPages(await pdf(page))).toBe(1);
 });
 
-test('a 2027 month says its holidays are not published yet; the moon line is in the notice only', async ({
+test('a 2028 month says its holidays are not published yet; the moon line is in the notice only', async ({
   page,
 }) => {
-  await page.clock.setFixedTime(new Date('2026-10-15T10:00:00+06:00'));
+  await page.clock.setFixedTime(new Date('2027-10-15T10:00:00+06:00'));
   await page.goto('/demo/brother');
   await expect(page.getByText('Demo Mode')).toBeVisible();
   await page.evaluate(() => {
@@ -193,12 +193,12 @@ test('a 2027 month says its holidays are not published yet; the moon line is in 
     window.dispatchEvent(new PopStateEvent('popstate'));
   });
   for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Next month' }).click();
-  await expect(page.getByTestId('calendar-month')).toHaveText('January 2027');
+  await expect(page.getByTestId('calendar-month')).toHaveText('January 2028');
   await page.getByRole('button', { name: 'Download calendar' }).click();
   await page.getByRole('switch', { name: 'Government holidays' }).check();
   await print(page);
   const sheet = page.locator('#pc-print-root [data-print-sheet]');
-  await expect(sheet.locator('[data-print-missing]')).toContainText('2027');
+  await expect(sheet.locator('[data-print-missing]')).toContainText('2028');
   await expect(sheet.locator('[data-print-moon]')).toHaveCount(0);
   expect(pdfPages(await pdf(page))).toBe(1);
 });
