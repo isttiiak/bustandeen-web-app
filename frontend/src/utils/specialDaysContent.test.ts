@@ -31,6 +31,7 @@ import { SPECIAL_DAYS } from './islamicCalendar.js';
 // (en + bn), and the Bangla of Muslim 443b says it is addressed to women. Both read on sunnah.com.
 // 2026-12-30 (owner's choice): the Bangla says রমজান and নামাজ, and no other word changed. The quoted
 // hadith (Bukhārī 963, 2017, Muslim 852, 1163, Abū Dāwūd 1067) keep their spelling.
+// 2026-12-31 (owner's choice): the Bangla says শা'বান (was শাবান); the quoted Ibn Mājah 1390 keeps its spelling.
 type Dict = Record<string, unknown>;
 
 const strings = (v: unknown): string[] =>
@@ -84,7 +85,7 @@ const FINGERPRINTS = {
     friday: 'a69eac82',
     islamic_new_year: 'af49aad4',
     laylat_qadr: '94ede1ee',
-    shab_e_barat: '58171d84',
+    shab_e_barat: '016f8cd4',
     typeBadge: '43588a0c',
   },
 } as const;

@@ -163,7 +163,7 @@
            <path d="<48:f4c03581>">
           <span class="flex-1 text-white/85 leading-snug">
            <a class="after:absolute after:inset-0 after:content-['']" data-discover="true" href="/fasting">
-            "শাবানের রোজায় প্রস্তুতি নিন, কুরআন বাড়ান, এবং নিয়্যত নবায়ন করুন।"
+            "শা'বানের রোজায় প্রস্তুতি নিন, কুরআন বাড়ান, এবং নিয়্যত নবায়ন করুন।"
            <a class="relative z-10 text-brand-gold underline underline-offset-2" href="https://sunnah.com/bukhari:1969" rel="noreferrer" target="_blank">
             "বুখারী ১৯৬৯"
            <span class="whitespace-nowrap">

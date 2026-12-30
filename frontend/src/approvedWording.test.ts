@@ -54,6 +54,14 @@ const strings = (v: unknown, path = ''): Array<[string, string]> =>
       );
 
 describe('approved wording', () => {
+  it("Bangla: ইদ and শা'বান in the app's texts", () => {
+    // The quoted translation of Ibn Majah 1390 keeps its spelling.
+    const bad = strings(bn).filter(([, s]) =>
+      /ঈদ|শাবান/.test(s.replace(/আল্লাহ ১৫ শাবানের রাতে তাঁর সৃষ্টির দিকে তাকান/g, ''))
+    );
+    expect(bad).toEqual([]);
+  });
+
   it('Bangla: রমজান, রোজা and নামাজ in every text of the website', () => {
     expect(Object.keys(sources)).toContain('./locales/bn/common.json');
     const bad = Object.entries(sources).flatMap(([file, text]) =>

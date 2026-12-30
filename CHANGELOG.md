@@ -8,6 +8,10 @@ All notable changes to Ihsan are documented here. Format is loosely [Keep a Chan
 
 - **The 2027 government holidays of Bangladesh** in the calendar (`data/calendar/bd.ts`, PR 612): 28 entries from the Ministry of Public Administration notification of 5 November 2026, which the calendar settings link as the source. The list held 2026 only, so the calendar would have shown none from 1 January.
 
+### Changed
+
+- **Bangla: শা'বান everywhere** (was শাবান in the app's texts and the Hijri converter, শা'বান in the timetables), the owner's spelling. The quoted translation of Ibn Majah 1390 and older What's new entries are unchanged.
+
 ### Notes
 
 - Chaitra Sankranti (13 April) is left out: it is a general holiday in three hill districts only.
