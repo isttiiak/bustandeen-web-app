@@ -49,6 +49,33 @@ describe('workflows', () => {
     expect(ci).toContain("cancel-in-progress: ${{ github.event_name == 'pull_request' }}");
   });
 
+  // The ruleset of main requires a check with this name. It only collects the parts that run
+  // side by side, so a part it does not wait for could fail without blocking a merge.
+  it('the required CI check waits for every part and fails when one did not pass', () => {
+    const ci = read('.github/workflows/ci.yml');
+    const jobs = new Map(
+      ci
+        .slice(ci.indexOf('\njobs:\n') + 7)
+        .split(/^(?= {2}[\w-]+:$)/m)
+        .map((text) => [/^ {2}([\w-]+):$/m.exec(text)?.[1] ?? '', text])
+    );
+    const required = jobs.get('ci')!;
+    expect(required).toContain('name: Lint, typecheck, test, build\n');
+    expect(required).toContain('if: ${{ always() }}');
+    const needs = /needs: \[([^\]]+)\]/.exec(required)![1]!.split(', ');
+    // Storage rules are a required check of their own.
+    const parts = [...jobs.keys()].filter((id) => id && id !== 'ci' && id !== 'storage-rules');
+    expect([...needs].sort()).toEqual([...parts].sort());
+    expect(required).toContain(`= '${needs.map(() => 'success').join(' ')}'`);
+  });
+
+  it('the browser tests run every shard', () => {
+    const ci = read('.github/workflows/ci.yml');
+    const shards = /shard: \[([^\]]+)\]/.exec(ci)![1]!.split(', ');
+    expect(shards).toEqual(shards.map((_, i) => String(i + 1)));
+    expect(ci).toContain(`--shard=\${{ matrix.shard }}/${shards.length}\n`);
+  });
+
   it('CodeQL covers the code and the workflows', () => {
     const q = read('.github/workflows/codeql.yml');
     expect(q).toContain('javascript-typescript');
