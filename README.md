@@ -25,26 +25,26 @@ reference: each Quran verse and hadith links to quran.com or sunnah.com with its
 
 ## ✨ Core features
 
-|     | Feature                  | What it does                                                                                                                                                                     |
-| --- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 🕌  | **Salat Tracker**        | Five fard prayers (Done / Kaza / Miss), sunnah and nafl, jamāʿah and mosque, automatic kaza debt, streaks and analytics. Post-prayer tasbīḥ posts straight to your zikr counter. |
-| 📿  | **Zikr Counter**         | Tap counter with focus mode, daily goals, a verified adhkār library, fair streaks with grace days, and charts. Works offline.                                                    |
-| 📖  | **Quran**                | Āyah-by-āyah reader with tafsir, several reciters, khatam journey, **Hifz** (spaced repetition), bookmarks, reading sessions and one unified daily streak.                       |
-| 🌙  | **Fasting**              | Fiqh-aware: qaḍā, kaffārah, vows and every sunnah fast. Blocks ḥarām days and warns on disliked ones, each rule cited.                                                           |
-| 🌟  | **Ramadan**              | Countdown before the month, then a live home: suhoor and iftar countdown, tarawih, the three ashra, and Ramadan analytics.                                                       |
-| 🕐  | **Prayer Times & Qibla** | Calculated on your device with country-aware defaults. Your location never leaves your browser. Qibla compass included.                                                          |
-| 🧳  | **Musafir**              | Travel mode: qaṣr and jamʿ on the tracker, both madhab positions, journey duʿās, every concession cited.                                                                         |
-| 🌸  | **Rayhanah**             | Cycle and nifās support for sisters. Salat and fasting pause without guilt, qaḍā days are counted for you. Encrypted, never shared, never sent to AI.                            |
-| 🤝  | **Friends & Noor**       | Invite friends with one link and encourage each other with **Noor**, a calm daily measure of good deeds (Quran 2:148).                                                           |
-| 💚  | **Sadaqah**              | Support the project and keep it free for everyone.                                                                                                                               |
-| 📚  | **Library**              | Morning and evening adhkār, duʿās by situation, Asmāʾ ul-Ḥusnā, zakat calculator, Hijri converter and Ramadan calendars (English, বাংলা, العربية).                               |
+|     | Feature                  | What it does                                                                                                                                                                        |
+| --- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🕌  | **Salat Tracker**        | Five fard prayers (Done / Kaza / Miss), sunnah and nafl, jamāʿah and mosque, automatic kaza debt, streaks and analytics. Post-prayer tasbīḥ posts straight to your zikr counter.    |
+| 📿  | **Zikr Counter**         | Tap counter with focus mode, daily goals, a verified adhkār library, fair streaks with grace days, and charts. Works offline.                                                       |
+| 📖  | **Quran**                | Āyah-by-āyah reader with tafsir, several reciters, khatam journey, **Hifz** (spaced repetition), bookmarks, reading sessions and one unified daily streak.                          |
+| 🌙  | **Fasting**              | Fiqh-aware: qaḍā, kaffārah, vows and every sunnah fast. Blocks ḥarām days and warns on disliked ones, each rule cited.                                                              |
+| 🌟  | **Ramadan**              | Countdown before the month, then a live home: suhoor and iftar countdown, tarawih, the three ashra, and Ramadan analytics.                                                          |
+| 🕐  | **Prayer Times & Qibla** | Calculated on your device with country-aware defaults. Your location never leaves your browser. Qibla compass included.                                                             |
+| 🧳  | **Musafir**              | Travel mode: qaṣr and jamʿ on the tracker, both madhab positions, journey duʿās, every concession cited.                                                                            |
+| 🌸  | **Rayhanah**             | Cycle and nifās support for sisters. Salat and fasting pause without guilt, qaḍā days are counted for you. Daily notes encrypted, dates never shown to friends, nothing sent to AI. |
+| 🤝  | **Friends & Noor**       | Invite friends with one link and encourage each other with **Noor**, a calm daily measure of good deeds (Quran 2:148).                                                              |
+| 💚  | **Sadaqah**              | Support the project and keep it free for everyone.                                                                                                                                  |
+| 📚  | **Library**              | Morning and evening adhkār, duʿās by situation, Asmāʾ ul-Ḥusnā, zakat calculator, Hijri converter and Ramadan calendars (English, বাংলা, العربية).                                  |
 
 ### Built with care
 
 - **Authentic sources only.** Every Quran and hadith reference is verified with its number and grade. Weak narrations are explained, never hidden.
 - **A worship day, not a clock day.** The day turns at Fajr by default (or Midnight / Maghrib), so late Isha and suhoor land on the right day.
 - **Installable and offline.** A PWA that installs on any phone or desktop, keeps working offline and syncs when you are back.
-- **Private by design.** On-device prayer times, encrypted cycle data, full backup export and per-feature delete.
+- **Private by design.** On-device prayer times, encrypted cycle notes, full backup export and per-feature delete.
 - **Light and dark themes**, plus a "daylight" mode that follows sunrise and Maghrib.
 
 ---

@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.254.3',
+    date: '2026-12-31',
+    text: {
+      en: {
+        title: 'Rayhanah: what is encrypted and what is not',
+        fixed: [
+          'Some texts called everything in Rayhanah encrypted. They now say it exactly: daily flow, symptoms, mood, Garden of Light, height and weight are encrypted, while dates, your school, pregnancy and the due date are not. Nothing changed in how your entries are kept. The Rayhanah guide and the Privacy page explain it.',
+        ],
+      },
+      bn: {
+        title: 'রায়হানাহ: কী এনক্রিপ্ট করা হয় আর কী হয় না',
+        fixed: [
+          'কিছু লেখায় বলা ছিল যে রায়হানাহর সব তথ্য এনক্রিপ্ট করা। এখন ঠিকভাবে বলা আছে: দৈনিক ফ্লো, উপসর্গ, মেজাজ, নূরের বাগান, উচ্চতা ও ওজন এনক্রিপ্ট করা হয়, কিন্তু তারিখ, মাযহাব, গর্ভাবস্থা ও প্রসবের সম্ভাব্য তারিখ করা হয় না। আপনার তথ্য রাখার নিয়মে কিছু বদলায়নি। বিস্তারিত আছে রায়হানাহর গাইডে ও গোপনীয়তার পাতায়।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.254.2',
     date: '2026-12-31',
     text: {

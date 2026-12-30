@@ -491,11 +491,11 @@ const MAIN_GUIDES: Guide[] = [
     slug: 'rayhanah',
     icon: 'leaf',
     appPath: '/cycle',
-    updated: '2026-12-28',
+    updated: '2026-12-31',
     text: {
       en: {
         title: 'Rayhanah',
-        summary: 'Your cycle, encrypted and never shared.',
+        summary: 'Your cycle, kept private.',
         sections: [
           {
             heading: 'Your days, your worship',
@@ -542,7 +542,7 @@ const MAIN_GUIDES: Guide[] = [
           {
             heading: 'Private by design',
             paragraphs: [
-              'Your entries are encrypted, never shared with friends and never sent to any AI. They need your own account; nothing is entered or kept for a guest.',
+              'Daily flow, symptoms, mood, Garden of Light, height and weight are encrypted before they are stored. Dates, your school, pregnancy and the due date are not. Friends never see your dates or notes; if you wish, you can share only a yes or no with one friend. Nothing is sent to any AI. Rayhanah needs your own account; nothing is entered or kept for a guest.',
               'Discreet mode hides the Rayhanah and cycle-day wording from the home screen and menu (it says Wellness instead, also on the Rayhanah pages themselves) and shows excused salat like salat that are done, for a shared phone. Nothing is recorded as prayed.',
             ],
           },
@@ -551,7 +551,7 @@ const MAIN_GUIDES: Guide[] = [
       },
       bn: {
         title: 'রায়হানাহ',
-        summary: 'আপনার চক্র, এনক্রিপ্ট করা, কারও সাথে শেয়ার হয় না।',
+        summary: 'আপনার চক্র, একান্তই আপনার।',
         sections: [
           {
             heading: 'আপনার দিন, আপনার ইবাদত',
@@ -598,7 +598,7 @@ const MAIN_GUIDES: Guide[] = [
           {
             heading: 'গোপনীয়তাই এর ভিত্তি',
             paragraphs: [
-              'আপনার তথ্য এনক্রিপ্ট করা থাকে, কখনো বন্ধুদের সাথে শেয়ার হয় না, আর কোনো AI-তে পাঠানো হয় না। এর জন্য আপনার নিজের অ্যাকাউন্ট লাগে; অতিথির জন্য কিছু লেখা বা রাখা হয় না।',
+              'দৈনিক ফ্লো, উপসর্গ, মেজাজ, নূরের বাগান, উচ্চতা ও ওজন সংরক্ষণের আগেই এনক্রিপ্ট করা হয়। তারিখ, মাযহাব, গর্ভাবস্থা ও প্রসবের সম্ভাব্য তারিখ এভাবে এনক্রিপ্ট করা হয় না। বন্ধুরা কখনো আপনার তারিখ বা নোট দেখে না; চাইলে একজন বন্ধুর সাথে শুধু হ্যাঁ বা না ভাগ করতে পারেন। কোনো তথ্য AI-তে পাঠানো হয় না। রায়হানাহর জন্য আপনার নিজের অ্যাকাউন্ট লাগে; অতিথির জন্য কিছু লেখা বা রাখা হয় না।',
               'সংযত মোড হোম স্ক্রিন ও মেনু থেকে রায়হানাহ ও চক্রের দিনের লেখা লুকিয়ে রাখে (সেখানে সুস্থতা লেখা থাকে, রায়হানাহর নিজের পাতাগুলোতেও), আর অব্যাহতির নামাজ আদায় করা নামাজের মতোই দেখায়, শেয়ার করা ফোনের জন্য। কিছুই আদায় হিসেবে সংরক্ষণ হয় না।',
             ],
           },
