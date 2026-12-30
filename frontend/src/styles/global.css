@@ -360,10 +360,10 @@ body {
 /* Navbar gradient shimmer */
 @keyframes navbarShimmer {
   0% {
-    background-position: 0% 50%;
+    background-position: 200% 50%;
   }
   100% {
-    background-position: 200% 50%;
+    background-position: 0% 50%;
   }
 }
 
