@@ -21,6 +21,20 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.253.5',
+    date: '2026-12-30',
+    text: {
+      en: {
+        title: 'A small change to the greeting',
+        fixed: ['The colours on the greeting at the top of the page now move from left to right.'],
+      },
+      bn: {
+        title: 'সালামের লেখায় ছোট একটি পরিবর্তন',
+        fixed: ['পাতার ওপরের সালামের লেখায় রঙের ঢেউ এখন বাম থেকে ডানে যায়।'],
+      },
+    },
+  },
+  {
     version: '5.253.4',
     date: '2026-12-30',
     text: {
