@@ -2,6 +2,7 @@ import { m as motion } from 'framer-motion';
 import { CheckIcon, HandRaisedIcon } from '@heroicons/react/24/outline';
 import type { FastingVow } from '../../hooks/useFasting.js';
 import { CARD } from '../bustanStyles.js';
+import { fractionText } from './fastingParts.js';
 
 /** Vow progress bars (only when vows exist). */
 export default function FastingVowBars({ vows }: { vows: FastingVow[] }) {
@@ -20,7 +21,7 @@ export default function FastingVowBars({ vows }: { vows: FastingVow[] }) {
               <span
                 className={`inline-flex items-center gap-1 tabular-nums ${done ? 'text-brand-emerald font-bold' : 'text-white/70'}`}
               >
-                {v.completed}/{v.targetDays}
+                {fractionText(v.completed, v.targetDays)}
                 {done && <CheckIcon className="w-3.5 h-3.5" aria-hidden="true" />}
               </span>
             </div>

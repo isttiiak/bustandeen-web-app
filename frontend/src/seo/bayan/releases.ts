@@ -49,6 +49,32 @@ export const RELEASES: Release[] = [
     },
   },
   {
+    version: '5.253.6',
+    date: '2026-12-30',
+    text: {
+      en: {
+        title: 'A clearer Fasting page',
+        fixed: [
+          'In Bangla, the Fasting page no longer mixes in English words like "Yesterday", and its numbers are in Bangla.',
+          'An older day now shows its weekday and date once, and the button names the date.',
+        ],
+        added: [
+          'A tidier main card: the Hijri date on its own line, and more room for the names of your vows and make-up fasts.',
+        ],
+      },
+      bn: {
+        title: 'রোজার পাতা এখন আরও পরিষ্কার',
+        fixed: [
+          'বাংলায় রোজার পাতায় আর "Yesterday"-এর মতো ইংরেজি শব্দ আসে না, সংখ্যাগুলোও এখন বাংলায়।',
+          'আগের কোনো দিন বেছে নিলে বার ও তারিখ একবারই দেখা যায়, আর বোতামে তারিখটি লেখা থাকে।',
+        ],
+        added: [
+          'মূল কার্ডটি আরও গোছানো: হিজরি তারিখ আলাদা লাইনে, আর মানত ও কাযা রোজার নামের জন্য বেশি জায়গা।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.253.5',
     date: '2026-12-30',
     text: {

@@ -24,7 +24,7 @@ import {
   InformationCircleIcon,
   TrashIcon,
 } from '@heroicons/react/24/outline';
-import { CrescentIcon, FajrIcon, MaghribIcon } from '../components/icons/IslamicIcons.js';
+import { FajrIcon, MaghribIcon } from '../components/icons/IslamicIcons.js';
 import { BTN_PRIMARY, CARD } from '../components/bustanStyles.js';
 import {
   CATEGORY_ICON,
@@ -64,7 +64,7 @@ import { useHijriInputsVersion } from '../components/MoonSightingSync.js';
 import { salatToday } from '../utils/salatDay.js';
 import {
   offsetDate,
-  friendlyDate,
+  relativeDay,
   RefLink,
   STATUS_META,
   CATEGORY_LABEL,
@@ -73,6 +73,9 @@ import SignInSheet from '../components/SignInSheet.js';
 import FastingMakruhModal from '../components/fasting/FastingMakruhModal.js';
 import FastingSettingsSheet from '../components/fasting/FastingSettingsSheet.js';
 import FastingTypeSheet from '../components/fasting/FastingTypeSheet.js';
+import FastingDebtCapsules, {
+  type DebtCapsule,
+} from '../components/fasting/FastingDebtCapsules.js';
 import FastingHaramDay from '../components/fasting/FastingHaramDay.js';
 import FastingRamadanDay from '../components/fasting/FastingRamadanDay.js';
 import FastingOpenDay from '../components/fasting/FastingOpenDay.js';
@@ -201,20 +204,13 @@ export default function FastingTracker() {
 
   // ── Active obligation countdowns (hero capsules) ───────────────────────────
   const debtCapsules = useMemo(() => {
-    const caps: Array<{
-      id: string;
-      label: string;
-      Icon: typeof CATEGORY_ICON.qada;
-      tone: string;
-      done: number;
-      target: number;
-    }> = [];
-    if (qadaOwed > 0) {
+    const caps: DebtCapsule[] = [];
+    if (qadaRemaining > 0) {
       caps.push({
         id: 'qada',
         label: t('fasting.qada', 'Qaḍā'),
         Icon: CATEGORY_ICON.qada,
-        tone: 'text-brand-gold border-brand-gold/40 bg-brand-gold/10',
+        tone: 'text-brand-gold',
         done: qadaOwed - qadaRemaining,
         target: qadaOwed,
       });
@@ -224,7 +220,7 @@ export default function FastingTracker() {
         id: 'kaffarah',
         label: t('fasting.kaffarah', 'Kaffārah'),
         Icon: CATEGORY_ICON.kaffarah,
-        tone: 'text-brand-warm border-brand-warm/40 bg-brand-warm/10',
+        tone: 'text-brand-warm',
         done: summary?.kaffarah.currentRun ?? 0,
         target: summary?.profile.kaffarah.targetDays ?? 60,
       });
@@ -235,7 +231,7 @@ export default function FastingTracker() {
           id: `vow-${v.id}`,
           label: v.title,
           Icon: CATEGORY_ICON.nadhr,
-          tone: 'text-brand-info border-brand-info/40 bg-brand-info/10',
+          tone: 'text-brand-info',
           done: v.completed,
           target: v.targetDays,
         });
@@ -307,6 +303,35 @@ export default function FastingTracker() {
     submitLog(vars);
   };
 
+  const pickDebt = (c: DebtCapsule) => {
+    if (!user) {
+      setShowGuestDialog(true);
+      return;
+    }
+    if (log) {
+      toast(
+        t(
+          'fasting.alreadyLogged',
+          'This day is already logged. Remove it with the bin button to change its type.'
+        ),
+        {
+          id: 'fasting-capsule',
+          icon: <InformationCircleIcon className="w-5 h-5 text-brand-info" />,
+        }
+      );
+      return;
+    }
+    if (c.id === 'qada' || c.id === 'kaffarah') setCategory(c.id);
+    else {
+      setCategory('nadhr');
+      setVowId(c.id.replace('vow-', ''));
+    }
+    toast.success(
+      t('fasting.typeSet', 'Fast type set to {{label}}. Now tap "I fasted"', { label: c.label }),
+      { id: 'fasting-capsule', duration: 2500 }
+    );
+  };
+
   const handleClear = () => {
     if (!user) {
       setShowGuestDialog(true);
@@ -357,6 +382,9 @@ export default function FastingTracker() {
       : l.category === 'nadhr'
         ? (vows.find((v) => v.id === l.vowId)?.title ?? t('fasting.nadhr', 'Vow'))
         : t(`fasting.${l.category}`, CATEGORY_LABEL[l.category as FastingCategory]?.label ?? '');
+
+  // "Yesterday" over the full date; any other day is its weekday over the date, so nothing is said twice.
+  const relative = relativeDay(selectedDate, t);
 
   return (
     <AnimatedBackground variant="dark">
@@ -426,7 +454,6 @@ export default function FastingTracker() {
             selectedDate={selectedDate}
             setSelectedDate={setSelectedDate}
             today={today}
-            tomorrow={tomorrow}
             weekDays={weekDays}
           />
 
@@ -443,89 +470,33 @@ export default function FastingTracker() {
                 {/* Date */}
                 <div>
                   <h2 className="font-display text-white font-bold text-2xl leading-tight">
-                    {friendlyDate(selectedDate, t)}
+                    {relative ?? formatLocaleDate(dateObj, { weekday: 'long' })}
                   </h2>
-                  <p className="text-white/70 text-xs mt-1">
+                  <p className="text-white/80 text-sm mt-1">
                     {formatLocaleDate(dateObj, {
-                      weekday: 'long',
+                      ...(relative ? { weekday: 'long' } : {}),
                       month: 'long',
                       day: 'numeric',
                     })}
-                    {ruling.hijriLabel && (
-                      <span className="text-brand-gold"> · {ruling.hijriLabel}</span>
-                    )}
                   </p>
+                  {ruling.hijriLabel && (
+                    <p className="text-brand-gold text-sm mt-0.5">{ruling.hijriLabel}</p>
+                  )}
                 </div>
 
                 {/* Active obligation countdowns: one capsule per activated type.
                     Tap to log the day against that obligation. */}
                 {debtCapsules.length > 0 && ruling.level !== 'open' && (
-                  <div className="flex justify-center gap-1.5 flex-wrap">
-                    {debtCapsules.map((c) => {
-                      const remaining = Math.max(0, c.target - c.done);
-                      const selected =
-                        (c.id === 'qada' && category === 'qada') ||
-                        (c.id === 'kaffarah' && category === 'kaffarah') ||
-                        (c.id.startsWith('vow-') &&
-                          category === 'nadhr' &&
-                          vowId === c.id.replace('vow-', ''));
-                      return (
-                        <motion.button
-                          key={c.id}
-                          whileTap={{ scale: 0.95 }}
-                          onClick={() => {
-                            if (!user) {
-                              setShowGuestDialog(true);
-                              return;
-                            }
-                            if (log) {
-                              toast(
-                                t(
-                                  'fasting.alreadyLogged',
-                                  'This day is already logged. Remove it with the bin button to change its type.'
-                                ),
-                                {
-                                  id: 'fasting-capsule',
-                                  icon: (
-                                    <InformationCircleIcon className="w-5 h-5 text-brand-info" />
-                                  ),
-                                }
-                              );
-                              return;
-                            }
-                            if (c.id === 'qada') setCategory('qada');
-                            else if (c.id === 'kaffarah') setCategory('kaffarah');
-                            else {
-                              setCategory('nadhr');
-                              setVowId(c.id.replace('vow-', ''));
-                            }
-                            toast.success(
-                              t(
-                                'fasting.typeSet',
-                                'Fast type set to {{label}}. Now tap "I fasted"',
-                                { label: c.label }
-                              ),
-                              { id: 'fasting-capsule', duration: 2500 }
-                            );
-                          }}
-                          aria-pressed={selected}
-                          title={`${c.label}: ${c.done}/${c.target}`}
-                          className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold transition-shadow ${c.tone} ${
-                            selected ? 'ring-2 ring-current ring-offset-0' : ''
-                          }`}
-                        >
-                          <c.Icon className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span className="max-w-[90px] truncate">{c.label}</span>
-                          <span className="tabular-nums text-white">
-                            {c.done}/{c.target}
-                          </span>
-                          <span className="text-white/70 font-semibold">
-                            · {t('fasting.nLeft', '{{count}} left', { count: remaining })}
-                          </span>
-                        </motion.button>
-                      );
-                    })}
-                  </div>
+                  <FastingDebtCapsules
+                    capsules={debtCapsules}
+                    isSelected={(c) =>
+                      !log &&
+                      (c.id.startsWith('vow-')
+                        ? category === 'nadhr' && c.id === `vow-${vowId}`
+                        : category === c.id)
+                    }
+                    onPick={pickDebt}
+                  />
                 )}
 
                 {/* State display */}
@@ -621,7 +592,7 @@ export default function FastingTracker() {
                                 hijri: log.hijri,
                               })
                             }
-                            className="px-3 py-2 rounded-control text-white/70 hover:text-red-400 text-xs font-semibold transition-colors"
+                            className="min-h-[44px] px-4 rounded-control border border-brand-border text-white/80 hover:text-red-400 text-sm font-semibold transition-colors"
                           >
                             {t('fasting.brokeFast', 'I broke the fast')}
                           </button>
@@ -629,7 +600,7 @@ export default function FastingTracker() {
                         <button
                           onClick={handleClear}
                           aria-label={t('fasting.removeLogAriaLabel', 'Remove this fast log')}
-                          className="p-2 rounded-control text-white/60 hover:text-red-400 transition-colors"
+                          className="w-11 h-11 grid place-items-center rounded-control border border-brand-border text-white/70 hover:text-red-400 transition-colors"
                         >
                           <TrashIcon className="w-4 h-4" aria-hidden="true" />
                         </button>
@@ -639,18 +610,20 @@ export default function FastingTracker() {
                 ) : (
                   /* ── Not logged yet ── */
                   <div className="space-y-4">
-                    <span className="mx-auto w-16 h-16 rounded-full grid place-items-center border border-brand-border bg-brand-deep text-brand-gold shadow-elev-1">
-                      <CrescentIcon className="w-8 h-8" />
-                    </span>
-
                     {/* Fasting-as chip: opens the type sheet */}
                     <button
                       onClick={() => setShowTypeSheet(true)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-deep border border-brand-border hover:border-brand-emerald/40 text-white/80 text-xs font-semibold shadow-elev-1 transition-colors"
+                      className="inline-flex max-w-full items-center gap-2 min-h-[44px] px-4 rounded-full bg-brand-deep border border-brand-border hover:border-brand-emerald/40 text-white text-sm font-semibold transition-colors"
                     >
-                      <TypeIcon className="w-3.5 h-3.5 text-brand-emerald" aria-hidden="true" />
-                      {currentTypeLabel}
-                      <ChevronDownIcon className="w-3 h-3 text-white/60" aria-hidden="true" />
+                      <TypeIcon
+                        className="w-4 h-4 shrink-0 text-brand-emerald"
+                        aria-hidden="true"
+                      />
+                      <span className="min-w-0 truncate">{currentTypeLabel}</span>
+                      <ChevronDownIcon
+                        className="w-3.5 h-3.5 shrink-0 text-white/60"
+                        aria-hidden="true"
+                      />
                     </button>
 
                     <div className="flex flex-col items-center gap-3">
@@ -662,16 +635,24 @@ export default function FastingTracker() {
                           className={`${BTN_PRIMARY} w-full max-w-xs h-14 text-base shadow-elev-2`}
                         >
                           <CheckIcon className="w-5 h-5" aria-hidden="true" />
-                          {t('fasting.iFasted', 'I fasted {{day}}', {
-                            day: friendlyDate(selectedDate, t).toLowerCase(),
-                          })}
+                          {relative
+                            ? t('fasting.iFasted', 'I fasted {{day}}', {
+                                day: relative.toLowerCase(),
+                              })
+                            : t('fasting.iFastedOn', 'I fasted on {{day}}', {
+                                day: formatLocaleDate(dateObj, { month: 'long', day: 'numeric' }),
+                              })}
                         </motion.button>
                       )}
                       {(selectedDate === today || isFuture) && (
                         <button
                           onClick={() => requestLog('intended')}
                           disabled={upsert.isPending || (category === 'nadhr' && !vowId)}
-                          className="inline-flex items-center gap-1.5 text-brand-info text-sm font-semibold underline underline-offset-4 hover:opacity-80"
+                          className={
+                            isFuture
+                              ? `${BTN_PRIMARY} w-full max-w-xs h-14 text-base shadow-elev-2`
+                              : 'inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-control border border-brand-border text-white/90 text-sm font-semibold hover:border-brand-emerald/40 transition-colors'
+                          }
                         >
                           <FajrIcon className="w-4 h-4" />
                           {isFuture
@@ -685,7 +666,7 @@ export default function FastingTracker() {
 
                 {/* Suhoor / iftar strip */}
                 {dayTimes && ruling.level !== 'haram' && ruling.level !== 'open' && (
-                  <div className="flex items-center justify-center gap-5 pt-3 border-t border-brand-border text-xs">
+                  <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 pt-3 border-t border-brand-border text-sm">
                     <span className="inline-flex items-center gap-1.5 text-white/70">
                       <FajrIcon className="w-4 h-4 text-brand-info" />
                       {t('fasting.suhoorEnds', 'Suhur ends')}
