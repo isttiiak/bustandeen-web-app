@@ -232,6 +232,9 @@ npm run test:e2e --prefix frontend     # Playwright against the built dist, demo
 npm run knip                           # unused files, exports, dependencies: report only, not in CI yet
 ```
 
+In CI these run side by side (`checks`, `backend`, and `e2e` in two halves). The job named "Lint, typecheck, test, build"
+passes only when all of them did; it is the one `main` requires.
+
 CI also runs CodeQL (JS/TS and Actions), gitleaks, the Firebase storage-rules emulator tests and
 `npm audit --omit=dev --audit-level=high`. Actions are pinned to commit SHAs, and Node is pinned to one exact
 version (`.nvmrc`, `ci.yml`, `storage-rules.yml`; a test keeps them equal).
