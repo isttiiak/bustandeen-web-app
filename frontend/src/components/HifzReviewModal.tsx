@@ -81,7 +81,9 @@ export default function HifzReviewModal({
       >
         <div className="flex items-center justify-between mb-3">
           <h2 id="hifz-review-title" className="font-display text-white font-bold text-base">
-            {surahMeta ? surahDisplayName(surahMeta, i18n.language) : `Surah ${surah}`}{' '}
+            {surahMeta
+              ? surahDisplayName(surahMeta, i18n.language)
+              : t('hifz.surahNo', { n: surah })}{' '}
             <span className="text-white/70 font-normal">
               · {t('hifz.ayahNo', { n: ayah, defaultValue: 'Āyah {{n}}' })}
             </span>

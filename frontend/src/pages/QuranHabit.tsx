@@ -16,7 +16,7 @@ import {
   surahDisplayName,
   type SurahMeta,
 } from '../utils/quranData.js';
-import { formatLocaleNumber } from '../utils/localeDate.js';
+import { formatDayLabel, formatLocaleNumber } from '../utils/localeDate.js';
 import { translateReference } from '../utils/localeReference.js';
 import { SPECIAL_SURAHS, AYAH_BUNDLES, QURANIC_DUAS } from '../utils/quranMeta.js';
 import {
@@ -231,7 +231,7 @@ export default function QuranHabit() {
               {(summary?.last7 ?? []).map((d) => (
                 <div
                   key={d.date}
-                  title={`${d.date}: ${d.units} ayat`}
+                  title={`${formatDayLabel(d.date)}: ${t('quranSettings.goalMany', { n: formatLocaleNumber(d.units) })}`}
                   className={`flex-1 rounded-t ${d.units > 0 ? 'bg-data-mid' : 'bg-track'}`}
                   style={{ height: `${Math.max(10, (d.units / maxLast7) * 100)}%` }}
                 />

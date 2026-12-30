@@ -5,10 +5,12 @@
 //    deliberately English-only (below);
 //  - a Bangla key does not exist in English (a typo, or a stale key);
 //  - a translation's {{placeholders}} differ from the English ones (a missing
-//    {{count}} silently drops a number from the sentence).
+//    {{count}} silently drops a number from the sentence);
+//  - a screen uses t('some.key') and the key is in neither file: the inline
+//    English default then shows in every language, and nothing else notices.
 //
 // Usage: node scripts/check-i18n.mjs
-import { readFileSync } from 'fs';
+import { readdirSync, readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 
@@ -76,6 +78,22 @@ for (const key of bn.keys()) {
   if (!en.has(key) && !enBases.has(base(key))) extra.push(key);
 }
 
+/** Keys written out in a t() call that exist in no language file. Keys built
+ * at run time are not seen here. Admin texts live inline, English only. */
+const SRC = join(__dirname, '..', 'src');
+const unknown = new Set();
+const enKeys = [...en.keys()];
+for (const file of readdirSync(SRC, { recursive: true })) {
+  if (!/\.tsx?$/.test(file) || /\.test\.tsx?$/.test(file)) continue;
+  const code = readFileSync(join(SRC, file), 'utf8');
+  for (const [, key] of code.matchAll(/\bt\(\s*['"]([A-Za-z]\w*(?:\.[\w-]+)+)['"]/g)) {
+    if (/^admin[A-Z]/.test(key) || en.has(key) || enBases.has(key)) continue;
+    // A whole list, read with returnObjects
+    if (enKeys.some((k) => k.startsWith(`${key}.`))) continue;
+    unknown.add(`${key} (${file})`);
+  }
+}
+
 const report = (title, list) => {
   if (!list.length) return;
   process.stderr.write(`\n${title} (${list.length}):\n${list.map((k) => `  ${k}`).join('\n')}\n`);
@@ -83,8 +101,9 @@ const report = (title, list) => {
 report('Missing Bangla translations', missing);
 report('Bangla keys with no English source', extra);
 report('Placeholder mismatch', mismatched);
+report('Used on a screen but in no language file', [...unknown]);
 
-if (missing.length || extra.length || mismatched.length) {
+if (missing.length || extra.length || mismatched.length || unknown.size) {
   process.stderr.write(
     '\ni18n check failed. Translate the keys (Bangla script, calm wording), or, if a whole\n' +
       'feature is English-only by decision, add its namespace to ENGLISH_ONLY in this script.\n'

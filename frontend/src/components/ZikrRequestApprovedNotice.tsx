@@ -30,16 +30,12 @@ export default function ZikrRequestApprovedNotice() {
       >
         <span className="text-xl shrink-0">🌱</span>
         <p className="flex-1 min-w-0 text-sm text-white/85 leading-relaxed">
-          {t(
-            'zikr.requestApprovedNotice',
-            'JazakAllahu khayran — your suggestion "{{name}}" is now in the Zikr Library for everyone to benefit from!',
-            { name: unseen.name }
-          )}
+          {t('zikr.requestApprovedNotice', { name: unseen.name })}
         </p>
         <button
           onClick={() => ack.mutate(unseen._id)}
           disabled={ack.isPending}
-          aria-label={t('zikr.dismiss', 'Dismiss')}
+          aria-label={t('common.dismiss')}
           className="shrink-0 w-6 h-6 rounded-full grid place-items-center text-white/40 hover:text-white hover:bg-white/10 transition-colors"
         >
           <XMarkIcon className="w-4 h-4" />

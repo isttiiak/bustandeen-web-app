@@ -4,6 +4,7 @@ import { m as motion, AnimatePresence } from 'framer-motion';
 import toast from 'react-hot-toast';
 import { XMarkIcon, ArrowPathIcon, BookOpenIcon, Cog6ToothIcon } from '@heroicons/react/24/outline';
 import { Trans, useTranslation } from 'react-i18next';
+import { formatLocaleNumber } from '../utils/localeDate.js';
 import { Link } from 'react-router';
 import { useResetKhatam } from '../hooks/useQuran.js';
 import ConfirmDialog from './ConfirmDialog.js';
@@ -65,19 +66,22 @@ function SizeSlider({
   value: number;
   onCommit: (px: number) => void;
 }) {
+  const { t } = useTranslation();
   const { min, max } = FONT_RANGES[kind];
   return (
     <div>
       <div className="flex items-center justify-between mb-1">
         <p className="text-white/80 text-xs font-bold">{label}</p>
-        <span className="text-white/70 text-[10px] tabular-nums">{value}px</span>
+        <span className="text-white/70 text-[10px] tabular-nums">
+          {formatLocaleNumber(value)}px
+        </span>
       </div>
       <input
         type="range"
         min={min}
         max={max}
         value={value}
-        aria-label={`${label} size`}
+        aria-label={t('quranSettings.sizeOf', { label })}
         onChange={(e) => {
           const n = Number(e.target.value);
           setFontPx(kind, n);
@@ -272,7 +276,7 @@ export default function QuranSettings({ open, onClose }: { open: boolean; onClos
                   {t('quranSettings.textSizes', 'Text sizes')}
                 </p>
                 <SizeSlider
-                  label="Arabic"
+                  label={t('quranSettings.sizeArabic')}
                   kind="arabic"
                   value={fontSizes.arabic}
                   onCommit={(px) => {
@@ -286,7 +290,7 @@ export default function QuranSettings({ open, onClose }: { open: boolean; onClos
                   }}
                 />
                 <SizeSlider
-                  label="Translation"
+                  label={t('quranSettings.sizeTranslation')}
                   kind="translation"
                   value={fontSizes.translation}
                   onCommit={(px) => {
@@ -296,7 +300,7 @@ export default function QuranSettings({ open, onClose }: { open: boolean; onClos
                   sample="In the name of Allah…"
                 />
                 <SizeSlider
-                  label="Transliteration"
+                  label={t('quranSettings.translitTitle')}
                   kind="translit"
                   value={fontSizes.translit}
                   onCommit={(px) => {
@@ -306,7 +310,7 @@ export default function QuranSettings({ open, onClose }: { open: boolean; onClos
                   sample="Bismillāhir-raḥmānir-raḥīm"
                 />
                 <SizeSlider
-                  label="Tafsir"
+                  label={t('quranReader.tafsir')}
                   kind="tafsir"
                   value={fontSizes.tafsir}
                   onCommit={(px) => {

@@ -5,6 +5,7 @@ import { SEGMENT } from '../components/TabNav.js';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { formatLocaleNumber } from '../utils/localeDate.js';
 import { m as motion, AnimatePresence } from 'framer-motion';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import AnimatedBackground from '../components/AnimatedBackground.js';
@@ -250,7 +251,10 @@ export default function QuranBookmarks() {
                   className="w-full p-5 flex items-center justify-between gap-3 text-left"
                 >
                   <h2 className="text-white font-bold text-sm">
-                    {g.surah}. {meta ? surahDisplayName(meta, i18n.language) : `Surah ${g.surah}`}
+                    {formatLocaleNumber(g.surah)}.{' '}
+                    {meta
+                      ? surahDisplayName(meta, i18n.language)
+                      : t('hifz.surahNo', { n: g.surah })}
                     <span className="text-white/60 font-normal">
                       {' '}
                       ·{' '}
