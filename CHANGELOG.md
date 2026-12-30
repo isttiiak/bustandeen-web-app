@@ -2,6 +2,18 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.254.1 - Bangladesh government holidays for 2027 - 2026-12-31
+
+### Added
+
+- **The 2027 government holidays of Bangladesh** in the calendar (`data/calendar/bd.ts`, PR 612): 28 entries from the Ministry of Public Administration notification of 5 November 2026, which the calendar settings link as the source. The list held 2026 only, so the calendar would have shown none from 1 January.
+
+### Notes
+
+- Chaitra Sankranti (13 April) is left out: it is a general holiday in three hill districts only.
+- `moon` follows the notification's own mark, so Jumatul Bidaa and Janmashtami do not have it in 2027.
+- The tests for a year without a list use 2028 now.
+
 ## v5.254.0 - The 3 fasts for a broken oath: in a row or apart - 2026-12-30
 
 ### Added

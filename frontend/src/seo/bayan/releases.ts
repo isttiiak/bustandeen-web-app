@@ -21,6 +21,26 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.254.1',
+    date: '2026-12-31',
+    text: {
+      en: {
+        title: 'Government holidays for 2027 in Bangladesh',
+        added: [
+          "The calendar now shows Bangladesh's government holidays for 2027, from the government's official list. Open Library, then Bustandeen Calendar. Your country needs to be Bangladesh.",
+          'Holidays that depend on the moon, such as Eid, can move by a day. Please follow the local announcement.',
+        ],
+      },
+      bn: {
+        title: 'বাংলাদেশের ২০২৭ সালের সরকারি ছুটি',
+        added: [
+          'ক্যালেন্ডারে এখন বাংলাদেশের ২০২৭ সালের সরকারি ছুটি দেখা যায়, সরকারের প্রকাশিত তালিকা থেকে। লাইব্রেরি থেকে Bustandeen ক্যালেন্ডার খুলুন। আপনার দেশ বাংলাদেশ দেওয়া থাকতে হবে।',
+          'ইদের মতো চাঁদনির্ভর ছুটি এক দিন এদিক-ওদিক হতে পারে। স্থানীয় ঘোষণা অনুসরণ করুন।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.254.0',
     date: '2026-12-30',
     text: {
