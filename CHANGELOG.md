@@ -19,6 +19,12 @@ Owner's finding: in Bangla the page said "Yesterday", "আমি yesterday র�
 - The last day in the strip shows its weekday instead of "+1".
 - The pills moved to `FastingDebtCapsules.tsx`.
 
+## v5.253.5 - The greeting shimmer runs left to right - 2026-12-30
+
+### Changed
+
+- The colour shimmer on the navbar greeting moves from left to right, on phones and computers (by Niloy Ahsan). The 24 Home baselines hold the new gradient angle; nothing else on Home changed.
+
 ## v5.253.4 - Clearer Bangla on the rest-day card - 2026-12-30
 
 ### Changed
