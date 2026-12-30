@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { m as motion } from 'framer-motion';
-import { formatLocaleDate } from '../../utils/localeDate.js';
+import { formatLocaleDate, formatLocaleNumber } from '../../utils/localeDate.js';
 import { friendlyDate } from './fastingParts.js';
 import { STATUS_TONE } from './fastingIcons.js';
 
@@ -9,7 +9,6 @@ export interface FastingWeekStripProps {
   selectedDate: string;
   setSelectedDate: React.Dispatch<React.SetStateAction<string>>;
   today: string;
-  tomorrow: string;
   weekDays: string[];
 }
 
@@ -18,7 +17,6 @@ export default function FastingWeekStrip({
   selectedDate,
   setSelectedDate,
   today,
-  tomorrow,
   weekDays,
 }: FastingWeekStripProps) {
   const { t } = useTranslation();
@@ -38,11 +36,9 @@ export default function FastingWeekStrip({
                   ? STATUS_TONE.broken.dot
                   : 'bg-track';
           // Visible text of the button; the accessible name must contain it.
-          const weekdayText =
-            d === tomorrow
-              ? '+1'
-              : formatLocaleDate(new Date(d + 'T12:00:00'), { weekday: 'narrow' });
-          const shortLabel = `${weekdayText} ${parseInt(d.slice(8), 10)}`;
+          const weekdayText = formatLocaleDate(new Date(d + 'T12:00:00'), { weekday: 'narrow' });
+          const dayText = formatLocaleNumber(parseInt(d.slice(8), 10));
+          const shortLabel = `${weekdayText} ${dayText}`;
           return (
             <motion.button
               key={d}
@@ -67,7 +63,7 @@ export default function FastingWeekStrip({
               <span
                 className={`text-sm font-bold tabular-nums ${isSel ? 'text-white' : 'text-white/80'}`}
               >
-                {parseInt(d.slice(8), 10)}
+                {dayText}
               </span>
               <span className={`w-1.5 h-1.5 rounded-full ${dot}`} />
             </motion.button>

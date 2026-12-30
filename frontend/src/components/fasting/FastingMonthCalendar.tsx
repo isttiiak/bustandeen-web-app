@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { m as motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
-import { formatLocaleDate } from '../../utils/localeDate.js';
+import { formatDayLabel, formatLocaleDate, formatLocaleNumber } from '../../utils/localeDate.js';
 import { CARD } from '../bustanStyles.js';
 import { STATUS_TONE } from './fastingIcons.js';
 import { STATUS_META } from './fastingParts.js';
@@ -111,7 +111,7 @@ export default function FastingMonthCalendar({
                           setCalendarOpen(false);
                         }}
                         aria-label={t('fasting.selectDate', 'Select {{date}}', {
-                          date: dateStr,
+                          date: formatDayLabel(dateStr),
                         })}
                         aria-pressed={isSel}
                         className={`relative h-9 rounded-lg text-xs font-semibold tabular-nums transition-colors ${
@@ -124,7 +124,7 @@ export default function FastingMonthCalendar({
                                 : 'text-white/80 hover:bg-shade/10'
                         }`}
                       >
-                        {d}
+                        {formatLocaleNumber(d)}
                         <span
                           className={`absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full ${dot}`}
                         />

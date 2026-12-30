@@ -2,6 +2,23 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.253.6 - The Fasting page in proper Bangla, with a clearer arch - 2026-12-30
+
+Owner's finding: in Bangla the page said "Yesterday", "আমি yesterday রোজা রেখেছি" and "0/3".
+
+### Fixed
+
+- `common.yesterday` and `common.tomorrow` were used by the page but were in neither language file, so Bangla showed the English fallback.
+- Progress ("০/৩"), the day strip, the month calendar and the fasting analytics use Bangla digits (`fractionText`, `formatLocaleNumber`).
+- An older day read "সোম ২৮ ডিসে" over "সোমবার ২৮ ডিসেম্বর". It is now the weekday over the date, and the button names the date ("I fasted on December 28", which was "I fasted mon, dec 28").
+- A vow is মানত everywhere in Bangla; some texts said নযর.
+
+### Changed
+
+- **The arch follows the phone app:** the Hijri date has its own line, the empty medallion is gone, make-up fasts and vows are 44 px pills with room for their name, and tomorrow's intention is the main button. A finished make-up count no longer shows there.
+- The last day in the strip shows its weekday instead of "+1".
+- The pills moved to `FastingDebtCapsules.tsx`.
+
 ## v5.253.4 - Clearer Bangla on the rest-day card - 2026-12-30
 
 ### Changed

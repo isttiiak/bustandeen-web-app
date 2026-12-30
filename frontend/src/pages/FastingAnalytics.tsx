@@ -295,7 +295,7 @@ export default function FastingAnalytics() {
                             <span
                               className={`text-[10px] font-bold h-3 leading-none ${isMax ? 'text-white' : 'text-transparent'}`}
                             >
-                              {m.count}
+                              {formatLocaleNumber(m.count)}
                             </span>
                             {/* The bar's % height needs a definite box: this flex-1
                             slot (the column itself had no height, so no bar drew). */}
@@ -456,7 +456,7 @@ export default function FastingAnalytics() {
                                   {/* Date */}
                                   <div className="w-11 shrink-0 text-center">
                                     <p className="font-display text-white font-bold text-lg leading-none tabular-nums">
-                                      {parseInt(l.date.slice(8), 10)}
+                                      {formatLocaleNumber(parseInt(l.date.slice(8), 10))}
                                     </p>
                                     <p className="text-white/70 text-[10px] uppercase">
                                       {formatLocaleDate(new Date(l.date + 'T12:00:00'), {
