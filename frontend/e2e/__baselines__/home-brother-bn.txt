@@ -323,7 +323,7 @@
           <span class="text-white/50 text-[11px] font-semibold uppercase tracking-wide">
            "এই মাসে"
          <div class="mt-2.5 pt-2 border-t border-brand-border/60 flex flex-wrap items-center gap-1.5">
-          <button class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-control text-[11px] font-bold text-brand-gold border border-brand-gold/40 bg-brand-gold/10 hover:bg-brand-gold/20 transition-colors" title="Countdown to Ramadan">
+          <button class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-control text-[11px] font-bold text-brand-gold border border-brand-gold/40 bg-brand-gold/10 hover:bg-brand-gold/20 transition-colors" title="রমজানের আর কত দিন বাকি">
            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
             <path d="<48:f4c03581>">
            "রমজানের ১১৬ দিন বাকি"

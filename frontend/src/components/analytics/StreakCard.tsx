@@ -16,6 +16,7 @@ import {
 import { FrostIcon, LeafIcon } from '../icons/IslamicIcons.js';
 import type { ChartDataPoint } from '../../types/api.js';
 import { formatLocaleDate, formatLocaleNumber } from '../../utils/localeDate.js';
+import { streakDayTip } from './streakDayTip.js';
 
 interface StreakData {
   currentStreak?: number;
@@ -55,11 +56,6 @@ function heatmapColor(total: number, goal: number | null | undefined): string {
   if (pct >= 0.5) return BAR.half;
   if (pct > 0) return BAR.partial;
   return BAR.empty;
-}
-
-function formatShortDate(dateStr: string): string {
-  const d = new Date(dateStr + 'T12:00:00');
-  return formatLocaleDate(d, { weekday: 'short', month: 'short', day: 'numeric' });
 }
 
 export default function StreakCard({
@@ -246,30 +242,31 @@ export default function StreakCard({
                     ? 0.6
                     : 0;
                 const height = 8 + Math.round(pct * 20); // 8–28px
-                const tagTip =
-                  day.status === 'grace'
-                    ? ' - grace day (streak survived, you got a chance!)'
-                    : day.status === 'missed'
-                      ? ' - missed'
-                      : day.status === 'pending'
-                        ? ' - in progress'
-                        : '';
                 return (
                   <div
                     key={day.date}
                     className="tooltip flex-1"
-                    data-tip={`${formatShortDate(day.date)}: ${formatLocaleNumber(day.total)} zikr${dailyGoal ? ` (${Math.round((day.total / dailyGoal) * 100)}% of goal)` : ''}${tagTip}`}
+                    data-tip={streakDayTip(t, day, dailyGoal)}
                   >
                     {/* Status tag above the bar */}
                     <p className="flex justify-center leading-none mb-0.5 h-3">
                       {day.status === 'grace' && (
-                        <FrostIcon className="w-3 h-3 text-brand-info" aria-label="grace day" />
+                        <FrostIcon
+                          className="w-3 h-3 text-brand-info"
+                          aria-label={t('zikrAnalytics.streakCard.legendGrace')}
+                        />
                       )}
                       {day.status === 'missed' && (
-                        <XMarkIcon className="w-3 h-3 text-data-none" aria-label="missed" />
+                        <XMarkIcon
+                          className="w-3 h-3 text-data-none"
+                          aria-label={t('zikrAnalytics.streakCard.legendMissed')}
+                        />
                       )}
                       {day.status === 'met' && (
-                        <CheckIcon className="w-3 h-3 text-data-good" aria-label="goal met" />
+                        <CheckIcon
+                          className="w-3 h-3 text-data-good"
+                          aria-label={t('zikrAnalytics.streakCard.legendGoalMet')}
+                        />
                       )}
                     </p>
                     <motion.div

@@ -213,7 +213,9 @@ export function HomeGoals({ home }: { home: HomeState }) {
                             <button
                               className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-control text-[11px] font-bold text-brand-gold border border-brand-gold/40 bg-brand-gold/10 hover:bg-brand-gold/20 transition-colors"
                               title={
-                                ramadan.active ? 'Open the Ramadan tracker' : 'Countdown to Ramadan'
+                                ramadan.active
+                                  ? t('home.quick.openRamadan', 'Open the Ramadan tracker')
+                                  : t('home.ramadanCountdownTitle', 'Countdown to Ramadan')
                               }
                               onClick={(e) => {
                                 e.preventDefault();
