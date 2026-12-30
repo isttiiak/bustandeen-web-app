@@ -127,7 +127,7 @@ const ENTRIES: Record<DaifTopic, DaifEntry> = {
     claim:
       'That on the night of the 15th of Shaʿbān Allah looks upon His creation and forgives all of them except a mushrik or one who harbours enmity.',
     claimBn:
-      'যে শাবানের ১৫তম রাতে আল্লাহ তাঁর সৃষ্টির দিকে তাকান এবং মুশরিক ও বিদ্বেষ পোষণকারী ছাড়া সবাইকে ক্ষমা করেন।',
+      "যে শা'বানের ১৫তম রাতে আল্লাহ তাঁর সৃষ্টির দিকে তাকান এবং মুশরিক ও বিদ্বেষ পোষণকারী ছাড়া সবাইকে ক্ষমা করেন।",
     source: 'Sunan Ibn Mājah 1390, from Abū Mūsā al-Ashʿarī (ra)',
     sourceBn: 'সুনান ইবনে মাজাহ ১৩৯০, আবু মূসা আল-আশআরী (রা) থেকে',
     sourceUrl: 'https://islamqa.info/en/answers/49678',
