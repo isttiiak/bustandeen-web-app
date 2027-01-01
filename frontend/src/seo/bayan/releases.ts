@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.254.4',
+    date: '2027-01-02',
+    text: {
+      en: {
+        title: 'Demo: correct weekday bars at the start of a month',
+        fixed: [
+          'In the demo, the "By Day of Week" bars in Salat analytics could show 0% or 300% in the first days of a month. They now show possible numbers on every day. Only the sample data of the demo was wrong, your own numbers were not affected.',
+        ],
+      },
+      bn: {
+        title: 'ডেমো: মাসের শুরুতেও সপ্তাহের দিনের সঠিক হিসাব',
+        fixed: [
+          'ডেমোতে নামাজের বিশ্লেষণ পাতার "সপ্তাহের দিন অনুযায়ী" চার্টে মাসের প্রথম কয়েক দিন ০% বা ৩০০% দেখাতে পারত। এখন সব দিনেই সম্ভব সংখ্যা দেখায়। ভুল ছিল শুধু ডেমোর নমুনা তথ্যে, আপনার নিজের হিসাবে কোনো প্রভাব পড়েনি।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.254.3',
     date: '2026-12-31',
     text: {

@@ -190,7 +190,9 @@ function buildSalatAnalytics(days: number) {
     jumuahAttendedCount: Math.max(0, Math.floor(days / 7) - 1),
     byWeekday: Object.fromEntries(
       Array.from({ length: 7 }, (_, wd) => {
-        const total = Math.round((logged.length / 7) * 5);
+        // At least 4: early in a month the share of a weekday was one or two salat,
+        // fewer than its kaza or missed alone (bars of 0% and 300%).
+        const total = Math.max(4, Math.round((logged.length / 7) * 5));
         const missed = seedInt(wd + 960, 0, 3);
         const kaza = seedInt(wd + 970, 0, 3);
         return [wd, { completed: Math.max(0, total - missed - kaza), kaza, missed, total }];
