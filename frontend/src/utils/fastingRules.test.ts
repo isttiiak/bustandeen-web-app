@@ -10,6 +10,8 @@ import {
   type FastingRef,
 } from './fastingRules.js';
 import type { HijriDate } from './islamicCalendar.js';
+import { translateReference } from './localeReference.js';
+import { REFERENCES } from '../data/references/registry.js';
 import { MemoryStorage } from '../test/memoryStorage.js';
 
 // Audit T2.1. The rules getDayRuling encodes (sources are in fastingRules.ts):
@@ -203,5 +205,14 @@ describe('reference data', () => {
 
   it('VOLUNTARY_BY_ID indexes every voluntary kind', () => {
     for (const m of VOLUNTARY_META) expect(VOLUNTARY_BY_ID[m.id]).toBe(m);
+  });
+
+  it('names both graders of the day-of-doubt hadith (Tirmidhī 686), in English and Bangla', () => {
+    const ref = DISLIKED_INFO.find((d) => d.id === 'day_of_doubt')!.refs[0]!;
+    const grade = 'Ṣaḥīḥ (al-Albānī); ḍaʿīf (Darussalam)';
+    expect(ref.url).toBe('https://sunnah.com/tirmidhi:686');
+    expect(translateReference(ref.grade!, 'en')).toBe(grade);
+    expect(translateReference(ref.grade!, 'bn')).toBe('সহীহ (আলবানী); যঈফ (দারুসসালাম)');
+    expect(REFERENCES.find((r) => r.id === 'tirmidhi:686')!.grade).toBe(grade);
   });
 });

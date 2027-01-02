@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.255.1',
+    date: '2027-01-02',
+    text: {
+      en: {
+        title: 'Fasting: both grades of the day of doubt hadith',
+        fixed: [
+          'The hadith about fasting on the day of doubt (30 Sha\'bān), Tirmidhī 686, was shown only as Ṣaḥīḥ. Scholars grade it differently, so you now see both grades with the names: Ṣaḥīḥ (al-Albānī); ḍaʿīf (Darussalam). To see it, open Fasting and tap "New to fasting? Start here". The advice about that day has not changed.',
+        ],
+      },
+      bn: {
+        title: 'রোজা: সন্দেহের দিনের হাদীসের দুটি মানই দেখুন',
+        fixed: [
+          'সন্দেহের দিনে (৩০ শা\'বান) রোজা রাখা নিয়ে তিরমিযী ৬৮৬ হাদীসটির মান আগে শুধু "সহীহ" দেখাত। এ বিষয়ে আলেমদের মতভেদ আছে, তাই এখন নামসহ দুটি মানই দেখায়: সহীহ (আলবানী); যঈফ (দারুসসালাম)। দেখতে রোজার পাতায় "রোজায় নতুন? এখান থেকে শুরু করুন" খুলুন। ওই দিনের রোজা নিয়ে পরামর্শ আগের মতোই আছে।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.255.0',
     date: '2027-01-02',
     text: {
