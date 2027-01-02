@@ -1,4 +1,4 @@
-﻿{
+{
   "arabicKeyboard": {
     "space": "space"
   },
@@ -1244,6 +1244,19 @@
     "tapToCount": "Tap to count",
     "asmaTitle": "99 Names of Allah",
     "asmaSubtitle": "Al-Asma al-Husna - the Most Beautiful Names, with Arabic, transliteration and meaning.",
+    "asmaTapHint": "Tap a name for details, or press play to hear its pronunciation.",
+    "asmaPlayLabel": "Play pronunciation of {{name}}",
+    "asmaStopLabel": "Stop pronunciation of {{name}}",
+    "asmaOpenDetails": "Open details for {{name}}",
+    "asmaCloseDialog": "Close",
+    "asmaPlayAudio": "Listen",
+    "asmaStopAudio": "Stop",
+    "asmaDetailMeaningLabel": "Meaning and reflection",
+    "asmaDetailQuranLabel": "Mentioned in the Quran",
+    "asmaDetailReflectionLabel": "Living by this Name",
+    "asmaDetailPlaceholder": "More details for this Name will be added here soon.",
+    "asmaAudioError": "Could not play pronunciation right now.",
+    "asmaNoAudio": "Pronunciation audio is not available for this name yet.",
     "asmaSeoTitle": "99 Names of Allah",
     "asmaSeoDescription": "Al-Asma al-Husna: the Most Beautiful Names, with Arabic, transliteration and meaning.",
     "asmaSourceNote": "The Prophet ﷺ said Allah has 99 names and whoever preserves them will enter Paradise (Sahih al-Bukhari 7392, Sahih Muslim 2677). This list, commonly cited from Jami' at-Tirmidhi 3507, is the one in widest circulation; many hadith scholars note the specific enumeration is a later addition, though the names themselves are drawn from the Quran and Sunnah.",
