@@ -1,31 +1,34 @@
 import { describe, expect, it } from 'vitest';
 import { ASMA_UL_HUSNA } from '../seo/content/asmaUlHusna.js';
-import { ASMA_AUDIO_BASE, getAsmaAudioUrl, hasAsmaAudio } from './asmaAudio.js';
+import { getAsmaAudioUrl, hasAsmaAudio } from './asmaAudio.js';
+
+const BASE = 'https://audio.test/asma';
 
 describe('asmaAudio', () => {
-  it('maps 98 of the 99 Names to valid IslamicAPI mp3 URLs (excluding al-muhsin)', () => {
-    const withAudio = ASMA_UL_HUSNA.filter((n) => hasAsmaAudio(n.id));
-    const withoutAudio = ASMA_UL_HUSNA.filter((n) => !hasAsmaAudio(n.id)).map((n) => n.id);
+  it('is off for every Name while there is no approved source', () => {
+    expect(ASMA_UL_HUSNA.filter((n) => hasAsmaAudio(n.id))).toEqual([]);
+    expect(getAsmaAudioUrl('ar-rahman')).toBeNull();
+  });
 
-    expect(withAudio).toHaveLength(98);
-    expect(withoutAudio).toEqual(['al-muhsin']);
+  it('maps 98 of the 99 Names to their own file (excluding al-muhsin)', () => {
+    const urls = ASMA_UL_HUSNA.map((n) => getAsmaAudioUrl(n.id, BASE));
+    const without = ASMA_UL_HUSNA.filter((_, i) => urls[i] === null).map((n) => n.id);
+    const found = urls.filter((u) => u !== null);
 
-    for (const entry of withAudio) {
-      const url = getAsmaAudioUrl(entry.id);
-      expect(url).toMatch(new RegExp(`^${ASMA_AUDIO_BASE}/[a-z_]+\\.mp3$`));
-    }
-    expect(getAsmaAudioUrl('al-muhsin')).toBeNull();
+    expect(without).toEqual(['al-muhsin']);
+    expect(new Set(found).size).toBe(98);
+    for (const url of found) expect(url).toMatch(new RegExp(`^${BASE}/[a-z_]+\\.mp3$`));
   });
 
   it('distinguishes Al-Majid (#48) from Al-Majid (#65) and Al-Waliyy (#55) from Al-Wali (#76)', () => {
-    expect(getAsmaAudioUrl('al-majid')).toBe(`${ASMA_AUDIO_BASE}/majeed.mp3`);
-    expect(getAsmaAudioUrl('al-majid-2')).toBe(`${ASMA_AUDIO_BASE}/majid.mp3`);
-    expect(getAsmaAudioUrl('al-waliyy')).toBe(`${ASMA_AUDIO_BASE}/waliy.mp3`);
-    expect(getAsmaAudioUrl('al-wali')).toBe(`${ASMA_AUDIO_BASE}/wali.mp3`);
+    expect(getAsmaAudioUrl('al-majid', BASE)).toBe(`${BASE}/majeed.mp3`);
+    expect(getAsmaAudioUrl('al-majid-2', BASE)).toBe(`${BASE}/majid.mp3`);
+    expect(getAsmaAudioUrl('al-waliyy', BASE)).toBe(`${BASE}/waliy.mp3`);
+    expect(getAsmaAudioUrl('al-wali', BASE)).toBe(`${BASE}/wali.mp3`);
   });
 
   it('returns null for unknown ids', () => {
-    expect(getAsmaAudioUrl('unknown-name')).toBeNull();
+    expect(getAsmaAudioUrl('unknown-name', BASE)).toBeNull();
     expect(hasAsmaAudio('unknown-name')).toBe(false);
   });
 });

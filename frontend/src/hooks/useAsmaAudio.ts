@@ -39,6 +39,8 @@ export function useAsmaAudio(): AsmaAudioState {
 
   useEffect(() => {
     return () => {
+      // A clip still loading must not report an error on the next page.
+      requestSeqRef.current += 1;
       const audio = audioRef.current;
       if (audio) {
         clearListeners(audio);

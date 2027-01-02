@@ -1,11 +1,14 @@
+import { useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, m as motion } from 'framer-motion';
-import { BookOpenIcon, HeartIcon, SparklesIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import { XMarkIcon } from '@heroicons/react/24/outline';
 import { PlayIcon, StopIcon } from '@heroicons/react/24/solid';
 import { BTN_PRIMARY, BTN_SECONDARY, DIALOG } from '../bustanStyles.js';
 import { ARABIC_STYLE } from './libraryParts.js';
 import { hasAsmaAudio } from '../../utils/asmaAudio.js';
+import { formatLocaleNumber } from '../../utils/localeDate.js';
+import { useDialogFocus } from '../../hooks/useDialogFocus.js';
 import { useEscapeKey } from '../../hooks/useEscapeKey.js';
 import type { AsmaEntry } from '../../seo/content/asmaUlHusna.js';
 
@@ -17,11 +20,7 @@ interface AsmaDetailDialogProps {
   onClose: () => void;
 }
 
-/**
- * Pop-up detail window for a single Name of Allah.
- * Placeholder sections are structured so detailed explanation, Quran verses,
- * and reflection prompts can be wired in later without redoing the layout.
- */
+/** Pop-up that shows a single Name of Allah large, with its audio when there is some. */
 export default function AsmaDetailDialog({
   entry,
   lang,
@@ -30,7 +29,9 @@ export default function AsmaDetailDialog({
   onClose,
 }: AsmaDetailDialogProps) {
   const { t } = useTranslation();
+  const box = useRef<HTMLDivElement>(null);
   useEscapeKey(onClose, !!entry);
+  useDialogFocus(box, !!entry);
 
   if (typeof document === 'undefined') return null;
 
@@ -49,6 +50,7 @@ export default function AsmaDetailDialog({
         >
           <button
             type="button"
+            tabIndex={-1}
             aria-label={t('library.asmaCloseDialog')}
             onClick={onClose}
             className="fixed inset-0 bg-black/60 cursor-default"
@@ -56,6 +58,7 @@ export default function AsmaDetailDialog({
 
           <motion.div
             key={entry.id}
+            ref={box}
             role="dialog"
             aria-modal="true"
             aria-labelledby="asma-detail-title"
@@ -65,7 +68,10 @@ export default function AsmaDetailDialog({
             transition={{ type: 'spring', stiffness: 420, damping: 28 }}
             className={`${DIALOG} relative z-10 w-full max-w-md max-h-[85vh] overflow-y-auto p-5 space-y-4`}
           >
-            <div className="flex items-center justify-end">
+            <div className="flex items-center justify-between">
+              <span className="text-sm text-brand-gold font-bold tabular-nums">
+                {formatLocaleNumber(entry.number)}
+              </span>
               <button
                 type="button"
                 onClick={onClose}
@@ -103,38 +109,6 @@ export default function AsmaDetailDialog({
                 </button>
               </div>
             )}
-
-            <div className="space-y-2.5 pt-2 border-t border-brand-border">
-              <div className="rounded-control border border-brand-border bg-brand-surface/50 p-3 space-y-1">
-                <p className="text-xs font-bold text-white flex items-center gap-1.5">
-                  <SparklesIcon className="w-4 h-4 text-brand-gold" aria-hidden="true" />
-                  {t('library.asmaDetailMeaningLabel')}
-                </p>
-                <p className="text-xs text-white/70 leading-relaxed">
-                  {t('library.asmaDetailPlaceholder')}
-                </p>
-              </div>
-
-              <div className="rounded-control border border-brand-border bg-brand-surface/50 p-3 space-y-1">
-                <p className="text-xs font-bold text-white flex items-center gap-1.5">
-                  <BookOpenIcon className="w-4 h-4 text-brand-emerald" aria-hidden="true" />
-                  {t('library.asmaDetailQuranLabel')}
-                </p>
-                <p className="text-xs text-white/70 leading-relaxed">
-                  {t('library.asmaDetailPlaceholder')}
-                </p>
-              </div>
-
-              <div className="rounded-control border border-brand-border bg-brand-surface/50 p-3 space-y-1">
-                <p className="text-xs font-bold text-white flex items-center gap-1.5">
-                  <HeartIcon className="w-4 h-4 text-brand-gold" aria-hidden="true" />
-                  {t('library.asmaDetailReflectionLabel')}
-                </p>
-                <p className="text-xs text-white/70 leading-relaxed">
-                  {t('library.asmaDetailPlaceholder')}
-                </p>
-              </div>
-            </div>
 
             <div className="pt-1 flex justify-end">
               <button type="button" onClick={onClose} className={BTN_SECONDARY}>

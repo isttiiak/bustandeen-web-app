@@ -1,11 +1,13 @@
-// Pronunciation audio URLs for Al-Asma al-Husna, served directly from
-// islamicapi.com's public audio directory (https://islamicapi.com/doc/asma-ul-husna/).
-// Mapped by Bustandeen's canonical entry id rather than list index because
-// Bustandeen's Tirmidhi ordering places As-Samad at #67 (IslamicAPI has Al-Ahad
-// at #67), moves Malik-ul-Mulk & Dhul-Jalali wal-Ikram to #97-#98, and includes
-// Al-Muhsin at #99 (which has no recording on IslamicAPI).
+// Pronunciation audio for Al-Asma al-Husna. Off for now: no source with clear
+// permission has been found yet, so the play buttons are not shown and nothing
+// is requested (issue 620). The file names are those of islamicapi.com
+// (https://islamicapi.com/doc/asma-ul-husna/), mapped by Bustandeen's entry id
+// rather than list index because Bustandeen's Tirmidhi ordering places As-Samad
+// at #67 (IslamicAPI has Al-Ahad at #67), moves Malik-ul-Mulk & Dhul-Jalali
+// wal-Ikram to #97-#98, and includes Al-Muhsin at #99 (no recording there).
 
-export const ASMA_AUDIO_BASE = 'https://islamicapi.com/audio/asma-ul-husna';
+/** Where the files are. Empty means no approved source yet, and turns every play button off. */
+export const ASMA_AUDIO_BASE: string = '';
 
 const ASMA_AUDIO_FILES: Record<string, string> = {
   'ar-rahman': 'rahman.mp3',
@@ -108,11 +110,11 @@ const ASMA_AUDIO_FILES: Record<string, string> = {
   'dhul-jalali-wal-ikram': 'dhu_l_jalali_wal_ikram.mp3',
 };
 
-export function getAsmaAudioUrl(id: string): string | null {
+export function getAsmaAudioUrl(id: string, base = ASMA_AUDIO_BASE): string | null {
   const file = ASMA_AUDIO_FILES[id];
-  return file ? `${ASMA_AUDIO_BASE}/${file}` : null;
+  return base && file ? `${base}/${file}` : null;
 }
 
 export function hasAsmaAudio(id: string): boolean {
-  return id in ASMA_AUDIO_FILES;
+  return getAsmaAudioUrl(id) !== null;
 }

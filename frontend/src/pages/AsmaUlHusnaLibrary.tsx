@@ -7,7 +7,8 @@ import { PlayIcon, StopIcon } from '@heroicons/react/24/solid';
 import AnimatedBackground from '../components/AnimatedBackground.js';
 import Seo from '../components/Seo.js';
 import { CARD } from '../components/bustanStyles.js';
-import { hasAsmaAudio } from '../utils/asmaAudio.js';
+import { formatLocaleNumber } from '../utils/localeDate.js';
+import { ASMA_AUDIO_BASE, hasAsmaAudio } from '../utils/asmaAudio.js';
 import { useAsmaAudio } from '../hooks/useAsmaAudio.js';
 import { ARABIC_STYLE, LibraryHero, LibrarySearch } from '../components/library/libraryParts.js';
 import AsmaDetailDialog from '../components/library/AsmaDetailDialog.js';
@@ -32,10 +33,6 @@ export default function AsmaUlHusnaLibrary() {
   }, [query]);
 
   const handlePlayAudio = (entry: AsmaEntry) => {
-    if (!hasAsmaAudio(entry.id)) {
-      toast(t('library.asmaNoAudio'), { id: 'asma-no-audio' });
-      return;
-    }
     play(entry.id, () => {
       toast.error(t('library.asmaAudioError'), { id: 'asma-audio-error' });
     });
@@ -60,8 +57,7 @@ export default function AsmaUlHusnaLibrary() {
             subtitle={t('library.asmaSubtitle')}
           >
             <p className="text-xs text-brand-gold font-medium inline-flex items-center justify-center gap-1.5 pt-1">
-              <PlayIcon className="w-3.5 h-3.5" aria-hidden="true" />
-              {t('library.asmaTapHint')}
+              {t(ASMA_AUDIO_BASE ? 'library.asmaTapHintAudio' : 'library.asmaTapHint')}
             </p>
           </LibraryHero>
 
@@ -99,14 +95,17 @@ export default function AsmaUlHusnaLibrary() {
                         : 'hover:border-brand-gold/50 hover:bg-brand-surface'
                     }`}
                   >
-                    <div className="w-full h-6 flex items-center justify-end">
+                    <div className="w-full h-6 flex items-center justify-center">
+                      <span className="text-[11px] text-brand-gold font-bold tabular-nums">
+                        {formatLocaleNumber(n.number)}
+                      </span>
                       {audioAvailable && (
                         <button
                           type="button"
                           onClick={() => handlePlayAudio(n)}
                           aria-label={audioAriaLabel}
                           aria-pressed={isActive}
-                          className={`relative z-10 w-7 h-7 -mr-1 -mt-1 rounded-full grid place-items-center border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald ${
+                          className={`absolute z-10 top-2 right-2 w-7 h-7 rounded-full grid place-items-center border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald ${
                             isActive
                               ? 'bg-brand-emerald border-brand-emerald text-on-color'
                               : 'bg-brand-surface border-brand-border text-brand-gold hover:border-brand-emerald hover:text-brand-emerald'
@@ -126,7 +125,7 @@ export default function AsmaUlHusnaLibrary() {
                     <button
                       type="button"
                       onClick={() => setSelected(n)}
-                      aria-label={t('library.asmaOpenDetails', { name: n.transliteration })}
+                      aria-haspopup="dialog"
                       className="flex flex-col items-center text-center gap-1.5 w-full cursor-pointer focus:outline-none after:absolute after:inset-0 after:rounded-card focus-visible:after:ring-2 focus-visible:after:ring-brand-emerald"
                     >
                       <span

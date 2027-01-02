@@ -2,6 +2,17 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.255.0 - 99 Names of Allah: open a Name in a pop-up - 2027-01-02
+
+### Added
+
+- **A pop-up for each Name** on `/library/asma-ul-husna`, by Niloy Ahsan (PR 585): tapping a card shows the Arabic large, with its number, transliteration and meaning. The keyboard focus moves into it, stays there, and returns to the card.
+- **Pronunciation audio, prepared but off** (also PR 585): the player, the play buttons and the file name of 98 Names are in the code. `ASMA_AUDIO_BASE` in `utils/asmaAudio.ts` is empty until a source with clear permission is found, so no button is shown and nothing is requested.
+
+### Notes
+
+- To turn the audio on: an approved source, a listening check by someone with good Arabic, then `ASMA_AUDIO_BASE`. If the files are not on our own site: also `media-src` in `vercel.json`, the Privacy page and the table in `docs/README.md`.
+
 ## v5.254.4 - Demo: possible weekday bars in the first days of a month - 2027-01-02
 
 ### Fixed
