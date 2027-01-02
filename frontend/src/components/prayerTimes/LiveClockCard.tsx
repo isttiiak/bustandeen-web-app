@@ -11,13 +11,15 @@ import {
   formatTime,
   getAsrPhase,
   getCurrentAndNextPrayer,
-  getPrayerEndTime,
+  getIshaPhase,
+  getPrayerFinalEndTime,
   PRAYER_META,
   type PrayerTimesResult,
 } from '@bustandeen/core';
 import { formatDuration, formatLocaleTime } from '../../utils/localeDate.js';
 import { placeOf, placeShortLabel } from '../../utils/placeLabel.js';
 import { asrEndText } from './asrText.js';
+import { ishaEndText } from './ishaText.js';
 import AsrStillOpenNote from './AsrStillOpenNote.js';
 import { type TLEntry, type ForbiddenTLEntry, type NaflTLEntry } from './timeline.js';
 
@@ -75,18 +77,17 @@ export default function LiveClockCard({
   // From sunset until Maghrib begins Asr is over: "After: Asr", not "Current: Asr".
   const isCurrentTrackable = !!currentMeta?.isTrackable && !info?.currentEnded;
   const asr = times && getAsrPhase(times, now);
+  const isha = times && info?.current === 'isha' ? getIshaPhase(times, now, location) : null;
 
   // The current prayer's own end time. Before Fajr we are in last night's Isha
-  // whose end is today's Fajr — not tonight's Islamic midnight.
+  // whose end is today's Fajr, not tomorrow's.
   const currentEnd =
     times && info && isCurrentTrackable
       ? info.current === 'isha' && now < times.fajr
         ? times.fajr
         : info.current === 'maghrib' && now < times.fajr
           ? info.nextTime // last night's ʿIshāʾ (far north in summer)
-          : asr
-            ? asr.end
-            : getPrayerEndTime(info.current, times, location)
+          : getPrayerFinalEndTime(info.current, times, location)
       : null;
   const endMs = currentEnd ? currentEnd.getTime() - now.getTime() : null;
 
@@ -152,7 +153,11 @@ export default function LiveClockCard({
               </p>
             </div>
           </div>
-          {asr && <p className="px-1 text-left text-white/70 text-xs">{asrEndText(asr, t)}</p>}
+          {(asr || isha) && (
+            <p className="px-1 text-left text-white/70 text-xs">
+              {asr ? asrEndText(asr, t) : ishaEndText(isha!, t)}
+            </p>
+          )}
 
           <div className="w-full h-px bg-brand-border" />
 

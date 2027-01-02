@@ -108,7 +108,11 @@ export default function PrayerTimeline({
                       {entry.finalEndTime && (
                         <span className="text-white/60 text-[10px]">
                           {' '}
-                          ({t('prayerTimes.best', 'best')})
+                          (
+                          {entry.id === 'isha'
+                            ? t('prayerTimes.betterBefore', 'better before')
+                            : t('prayerTimes.best', 'best')}
+                          )
                         </span>
                       )}
                     </p>

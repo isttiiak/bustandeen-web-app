@@ -4,8 +4,10 @@
 import { type SavedPlace } from './placeClock.js';
 import {
   getForbiddenWindows,
+  getIshaEarlyEnd,
   getNight,
   getPrayerEndTime,
+  getTahajjudStart,
   type PrayerTimesResult,
 } from './prayerTimes.js';
 
@@ -20,7 +22,8 @@ export interface DayTimelinePrayer {
   kind: 'prayer';
   id: DayTimelinePrayerId;
   time: Date;
-  /** ʿIshāʾ: its best end, the Islamic midnight (halfway from ʿIshāʾ to the Fajr that closes the night). */
+  /** ʿIshāʾ: the middle of the night (halfway from sunset to the Fajr that closes it), or that Fajr when ʿIshāʾ
+   * begins after the middle (far north in summer). */
   endTime: Date;
   /** ʿIshāʾ only, and only before Fajr: the window's final end, that Fajr. */
   finalEndTime?: Date;
@@ -60,7 +63,8 @@ function entryTime(e: DayTimelineEntry): number {
  *   ʿIshāʾ at the place to today's Fajr, with ʿIshāʾ's `finalEndTime` that Fajr; after Fajr tonight's, from today's
  *   ʿIshāʾ to tomorrow's Fajr at the place. Without a place it is tonight's night with tomorrow's Fajr taken as
  *   today's + 24 h, as before 0.9.0.
- * - Tahajjud: the last third of that night. ʿIshāʾ's best end: its middle (the Islamic midnight).
+ * - Tahajjud: the last third of that night, counted from sunset, but never before ʿIshāʾ. ʿIshāʾ's `endTime`: the
+ *   middle of that night.
  *
  * Entries are sorted by start (prayers and events by their time); equal times keep the order above.
  */
@@ -75,8 +79,7 @@ export function dayTimeline(
   const night = place ? getNight(times, place, now) : getNight(times, null);
   const ishaTime = night.start;
   const nightEnd = night.end; // the Fajr that closes this night
-  const tahajjudStart = night.lastThirdStart;
-  const islamicMidnight = night.middle;
+  const tahajjudStart = getTahajjudStart(night);
 
   const [sunriseWindow, zenithWindow, sunsetWindow] = getForbiddenWindows(times);
 
@@ -115,7 +118,7 @@ export function dayTimeline(
       kind: 'prayer',
       id: 'isha',
       time: ishaTime,
-      endTime: islamicMidnight,
+      endTime: getIshaEarlyEnd(night),
       ...(isBeforeFajr ? { finalEndTime: nightEnd } : {}),
     },
     { kind: 'nafl', id: 'tahajjud', start: tahajjudStart, end: nightEnd },

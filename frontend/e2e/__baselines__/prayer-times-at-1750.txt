@@ -384,7 +384,14 @@
           <div class="mt-0.5 space-y-0.5">
            <p class="text-white/60 text-xs leading-none">
             "→"
-            "11:44 PM"
+            "11:06 PM"
+            <span class="text-white/60 text-[10px]">
+             "("
+             "better before"
+             ")"
+           <p class="text-white/60 text-[10px] leading-none">
+            "window →"
+            "04:41 AM"
         <div class="rounded-card border overflow-hidden shadow-elev-1 transition-colors border-brand-border bg-brand-deep ">
          <button aria-expanded="false" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left">
           <div class="flex items-center gap-3 flex-1 min-w-0">
@@ -399,7 +406,7 @@
           <div class="text-right shrink-0 flex items-center gap-2">
            <div>
             <p class="text-white/80 text-xs tabular-nums">
-             "01:23 AM"
+             "12:58 AM"
             <p class="text-white/60 text-xs">
              "→"
              "04:41 AM"

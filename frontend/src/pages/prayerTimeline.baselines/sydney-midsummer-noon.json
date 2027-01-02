@@ -94,7 +94,8 @@
   "name": "prayerTimes.isha :: Isha",
   "isTrackable": true,
   "time": "2026-06-21T08:23:00.000Z",
-  "endTime": "2026-06-21T13:57:00.000Z"
+  "endTime": "2026-06-21T13:12:30.000Z",
+  "finalEndTime": "2026-06-21T19:31:00.000Z"
  },
  {
   "kind": "nafl",
@@ -104,7 +105,7 @@
   "hadith": "prayerTimes.tahajjudHadith :: \"Our Lord, Blessed and Exalted, descends to the lowest heaven every night in the last third of it, saying: Who is calling upon Me so that I may answer him?\" · Sahih al-Bukhari 1145, Sahih Muslim 758. \"The best prayer after the obligatory prayers is the night prayer (Tahajjud).\" · Sahih Muslim 1163",
   "hadithUrl": "https://sunnah.com/bukhari:1145",
   "glyph": "tahajjud",
-  "start": "2026-06-21T15:48:20.000Z",
+  "start": "2026-06-21T15:18:40.000Z",
   "end": "2026-06-21T19:31:00.000Z"
  }
 ]

@@ -204,7 +204,7 @@ const HOME_TIMES: Array<[string, string]> = [
   ['1720', '2026-10-15T17:20:00+06:00'], // just after sunset: forbidden, then Maghrib
   ['1750', '2026-10-15T17:50:00+06:00'], // Maghrib
   ['1900', '2026-10-15T19:00:00+06:00'], // ʿIshāʾ, the best time
-  ['2350', '2026-10-15T23:50:00+06:00'], // ʿIshāʾ, close to Islamic midnight
+  ['2350', '2026-10-15T23:50:00+06:00'], // ʿIshāʾ, after the middle of the night
   ['0040', '2026-10-16T00:40:00+06:00'], // after Islamic midnight, a Friday
   ['0330', '2026-10-16T03:30:00+06:00'], // Tahajjud time, a Friday
 ];

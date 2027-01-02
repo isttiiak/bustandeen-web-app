@@ -6,6 +6,7 @@ import {
   calcPrayerTimesForDay,
   getCurrentAndNextPrayer,
   getCurrentNaflWindow,
+  getIshaEarlyEnd,
   getIshaPhase,
   getMandatoryWidget,
   getNight,
@@ -19,6 +20,7 @@ import {
   resetZoneLookupForTests,
 } from '../src/placeClock.js';
 import { configureCore, resetCoreForTests } from '../src/env.js';
+import { nightWithoutPlace, reckon, type NightMs } from './nightFromSunset.js';
 
 // Every answer about the night (ʿIshāʾ to Fajr) in core 0.8.0, recorded before the night math moved into one helper,
 // on a phone in Asia/Dhaka (the tests' zone): the Tahajjud window (Home), ʿIshāʾ's end and phase, the Home widget and
@@ -27,6 +29,8 @@ import { configureCore, resetCoreForTests } from '../src/env.js';
 // midnight in June), London on both clock-change nights, Reykjavik and Tromso in June, December and at the equinox. Moments: every
 // 30 minutes over 48 hours, plus named ones (after ʿIshāʾ, around the Islamic midnight, between civil midnight and
 // Fajr, in the last third, just before and after Fajr). Recorded once from 0.8.0, before the change; not rewritten.
+// Since 0.20.0 the middle and the last third count from sunset: those answers must be exactly `nightFromSunset.ts`'s,
+// and all the others as recorded.
 const FILE = new URL('./night.recorded.json', import.meta.url);
 
 const PLACES: Record<string, [number, number]> = {
@@ -250,40 +254,46 @@ const SHORTCUT_ERROR_S: Record<string, { start: number; end: number }> = {
   'tromso|default|2026-03-20': { start: 600, end: 660 },
 };
 
-/** Answers that changed category with the place, not just time: a moment the shifted midnight or last third passed. */
-const FLIPS: string[] = [
-  // Dhaka, 00:00 on 23 June: the real Islamic midnight is 23:59:30, the shortcut's was 00:00:30, so ʿIshāʾ's
-  // preferred time has just ended.
-  'dhaka|default|2026-06-21|2026-06-22T18:00:00.000Z phase',
-  'dhaka|default|2026-06-21|2026-06-22T18:00:00.000Z widget',
-  // Far north at the equinox Fajr moves 5 (Reykjavik) and 9 (Tromso) minutes a day, so the shortcut put the midnight
-  // 2.5 and 4.5 min late and the last third 3.3 and 6 min late: one and two minutes after the real midnight ʿIshāʾ's
-  // preferred time has ended, and one (Tromso: two) minutes into the real last third Tahajjud has begun.
-  'reykjavik|default|2026-03-20|midnight+1m phase',
-  'reykjavik|default|2026-03-20|midnight+1m widget',
-  'reykjavik|default|2026-03-20|midnight+2m phase',
-  'reykjavik|default|2026-03-20|midnight+2m widget',
-  'reykjavik|default|2026-03-20|last-third+1m nafl',
-  'reykjavik|default|2026-03-20|last-third+1m widget',
-  'tromso|default|2026-03-20|midnight+1m phase',
-  'tromso|default|2026-03-20|midnight+1m widget',
-  'tromso|default|2026-03-20|midnight+2m phase',
-  'tromso|default|2026-03-20|midnight+2m widget',
-  'tromso|default|2026-03-20|last-third+1m nafl',
-  'tromso|default|2026-03-20|last-third+1m widget',
-  'tromso|default|2026-03-20|last-third+2m nafl',
-  'tromso|default|2026-03-20|last-third+2m widget',
-];
+/**
+ * A recorded row with the night counted from sunset: `at` is the night at that moment, `tonight` the one after
+ * today's Fajr. The widget's other prayers, the next prayer and ʿIshāʾ's own time stay as recorded.
+ */
+function fromSunset(row: Record<string, unknown>, now: number, at: NightMs, tonight: NightMs) {
+  const night = reckon(at);
+  const [best, end] = night.phase(now);
+  const nafl = night.opened(now) ? ['tahajjud', night.tahajjud, night.fajr] : row.nafl;
+  const w = row.widget as unknown[];
+  const isha = row.timelineIsha as unknown[] | null | undefined;
+  return {
+    ...row,
+    nafl,
+    ishaEnd: reckon(tonight).earlyEnd,
+    phase: [best, end],
+    widget: [w[0], w[0] === 'isha' ? end : w[1], w[0] === 'isha' ? best : w[2], nafl, w[4], w[5]],
+    ...(isha ? { timelineIsha: [isha[0], night.earlyEnd, isha[2]] } : {}),
+    ...(row.timelineTahajjud ? { timelineTahajjud: [night.tahajjud, night.fajr] } : {}),
+  };
+}
+
+const nightMs = (evening: { sunset: Date; isha: Date }, fajr: Date): NightMs => ({
+  sunset: evening.sunset.getTime(),
+  isha: evening.isha.getTime(),
+  fajr: fajr.getTime(),
+});
 
 describe('the night, as recorded in core 0.8.0', () => {
-  it('without a place, every answer is exactly as in 0.8.0 (released apps)', async () => {
+  it('without a place, every answer is exactly as in 0.8.0 but for the night counted from sunset', async () => {
     const now = await collect(false);
     const rec = recorded();
     expect(Object.keys(now).sort()).toEqual(Object.keys(rec).sort());
-    for (const [key, value] of Object.entries(rec)) {
-      const { timelineIsha: _i, timelineTahajjud: _t, ...rest } = value;
-      expect(now[key], key).toEqual(rest);
-    }
+    await eachMoment((key, lat, lng, at) => {
+      const { timelineIsha: _i, timelineTahajjud: _t, ...rest } = rec[key]!;
+      const t = calcPrayerTimes(lat, lng, at);
+      const day = nightMs(t, t.fajr);
+      const night = nightWithoutPlace(day, at.getTime());
+      const tonight = nightWithoutPlace(day, day.fajr);
+      expect(now[key], key).toEqual(fromSunset(rest, at.getTime(), night, tonight));
+    });
   });
 
   it('records the shortcut error of every night', async () => {
@@ -298,33 +308,31 @@ describe('the night, as recorded in core 0.8.0', () => {
     expect(out).toEqual(SHORTCUT_ERROR_S);
   });
 
-  it('with the place, every answer is as in 0.8.0 except where the shortcut was dropped', async () => {
+  it('with the place, the night is exactly the one from its real sunset, and the rest as in 0.8.0 but for the shortcut', async () => {
     const now = await collect(true);
     const rec = recorded();
-    const flips: string[] = [];
     await eachMoment((key, lat, lng, at) => {
-      const was = flat(rec[key]);
+      const t = calcPrayerTimes(lat, lng, at);
+      const day = placeYmd(lat, lng, t.dhuhr);
+      const tonight = nightMs(t, calcPrayerTimesForDay(lat, lng, addDaysYmd(day, 1)).fajr);
+      const night =
+        at < t.fajr
+          ? nightMs(calcPrayerTimesForDay(lat, lng, addDaysYmd(day, -1)), t.fajr)
+          : tonight;
+      const was = flat(fromSunset(rec[key]!, at.getTime(), night, tonight));
       const is = flat(now[key]);
       const e = shortcutError(lat, lng, at);
-      const allowed = [e.start, e.start / 2, e.start / 3, e.end, e.end / 2, (e.end * 2) / 3];
-      const changed = [...new Set([...Object.keys(was), ...Object.keys(is)])].filter(
-        (k) => was[k] !== is[k]
-      );
-      const categorical = changed.filter(
-        (k) => typeof was[k] !== 'number' || typeof is[k] !== 'number'
-      );
-      const roots = [...new Set(categorical.map((k) => k.replace(/[[.].*$/, '')))];
-      for (const r of roots) flips.push(`${key} ${r}`);
-      if (categorical.length > 0) return; // the times in such a row follow the flip (checked by agreement below)
-      for (const k of changed) {
+      // What is not the night itself: last night's ʿIshāʾ and tomorrow's Fajr, off by the whole shortcut error.
+      const others = ['widget[1]', 'widget[5]', 'current[2]'];
+      for (const k of new Set([...Object.keys(was), ...Object.keys(is)])) {
+        if (was[k] === is[k]) continue;
         const d = (is[k] as number) - (was[k] as number);
         expect(
-          allowed.some((a) => Math.abs(d - a) <= 1),
-          `${key} ${k} moved ${d} ms; shortcut error ${e.start} / ${e.end} ms`
+          others.includes(k) && [e.start, e.end].some((a) => Math.abs(d - a) <= 1),
+          `${key} ${k} is ${String(is[k])}, expected ${String(was[k])}`
         ).toBe(true);
       }
     });
-    expect(flips).toEqual(FLIPS);
   });
 });
 
@@ -334,16 +342,21 @@ describe('getNight', () => {
       const t = calcPrayerTimes(lat, lng, now);
       const day = placeYmd(lat, lng, t.dhuhr);
       const night = getNight(t, { latitude: lat, longitude: lng }, now);
-      const [start, end] =
+      const [evening, end] =
         now < t.fajr
-          ? [calcPrayerTimesForDay(lat, lng, addDaysYmd(day, -1)).isha, t.fajr]
-          : [t.isha, calcPrayerTimesForDay(lat, lng, addDaysYmd(day, 1)).fajr];
-      expect([ms(night.start), ms(night.end)], key).toEqual([ms(start), ms(end)]);
-      if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) return;
-      const len = end.getTime() - start.getTime();
-      expect(night.middle.getTime(), key).toBe(start.getTime() + len / 2);
+          ? [calcPrayerTimesForDay(lat, lng, addDaysYmd(day, -1)), t.fajr]
+          : [t, calcPrayerTimesForDay(lat, lng, addDaysYmd(day, 1)).fajr];
+      expect([ms(night.start), ms(night.sunset), ms(night.end)], key).toEqual([
+        ms(evening.isha),
+        ms(evening.sunset),
+        ms(end),
+      ]);
+      const from = Number.isNaN(evening.sunset.getTime()) ? evening.isha : evening.sunset;
+      if (Number.isNaN(from.getTime()) || Number.isNaN(end.getTime())) return;
+      const len = end.getTime() - from.getTime();
+      expect(Math.abs(night.middle.getTime() - (from.getTime() + len / 2)), key).toBeLessThan(1);
       expect(
-        Math.abs(night.lastThirdStart.getTime() - (start.getTime() + (len * 2) / 3))
+        Math.abs(night.lastThirdStart.getTime() - (from.getTime() + (len * 2) / 3))
       ).toBeLessThan(1);
     });
   });
@@ -388,7 +401,7 @@ describe('Home and the Prayer Times page read the same night', () => {
     expect(seen).toBeGreaterThan(100);
   });
 
-  it("the Islamic midnight (getIshaPhase, getPrayerEndTime) is the page's ʿIshāʾ best end, at every recorded moment", async () => {
+  it("the middle of the night (getIshaPhase, getPrayerEndTime) is the page's ʿIshāʾ end, at every recorded moment", async () => {
     await eachMoment((key, lat, lng, now) => {
       const place = { latitude: lat, longitude: lng };
       const t = calcPrayerTimes(lat, lng, now);
@@ -396,9 +409,9 @@ describe('Home and the Prayer Times page read the same night', () => {
       const phase = getIshaPhase(t, now, place);
       if (page?.kind !== 'prayer') throw new Error(key);
       const night = getNight(t, place, now);
-      expect(ms(page.endTime), key).toBe(ms(night.middle));
+      expect(ms(page.endTime), key).toBe(ms(getIshaEarlyEnd(night)));
       expect(ms(phase.end), key).toBe(ms(phase.best ? page.endTime : night.end));
-      expect(phase.best, key).toBe(now < page.endTime);
+      expect(phase.best, key).toBe(night.middle > night.start && now < night.middle);
       if (now >= t.fajr) expect(ms(getPrayerEndTime('isha', t, place)), key).toBe(ms(page.endTime));
       if (now < t.fajr)
         expect(ms(page.finalEndTime), key).toBe(ms(phase.best ? night.end : phase.end));

@@ -92,10 +92,19 @@ const LARGEST_SHIFT_S: Record<string, number> = {
   tromso: 540,
 };
 
+/** The sunset that opened the night before today's Fajr, at the place; null from Fajr on. */
+const lastSunset = (lat: number, lng: number, now: Date) => {
+  const today = calcPrayerTimes(lat, lng, now);
+  if (!(now < today.fajr)) return null;
+  const day = addDaysYmd(placeYmd(lat, lng, today.dhuhr), -1);
+  return calcPrayerTimesForDay(lat, lng, day).sunset.getTime();
+};
+
 async function record() {
   await loadZoneLookup();
   const out: Record<string, unknown> = {};
   const shifts: Record<string, number | null> = {};
+  const sunsets: Record<string, number | null> = {};
   for (const [key, [lat, lng]] of Object.entries(PLACES)) {
     for (const day of DAYS) {
       const start = new Date(`${day}T00:00:00Z`).getTime() - 12 * 3_600_000;
@@ -103,6 +112,7 @@ async function record() {
         const now = new Date(start + i * 3 * 3_600_000);
         out[`${key}|${now.toISOString()}`] = at(lat, lng, now).map(row);
         shifts[`${key}|${now.toISOString()}`] = endShift(lat, lng, now);
+        sunsets[`${key}|${now.toISOString()}`] = lastSunset(lat, lng, now);
       }
       const day0 = calcPrayerTimesForDay(lat, lng, day);
       const named: [string, Date, number][] = [
@@ -115,25 +125,33 @@ async function record() {
         const now = new Date(base.getTime() + min * 60_000);
         out[`${key}|${day}|${name}`] = at(lat, lng, now).map(row);
         shifts[`${key}|${day}|${name}`] = endShift(lat, lng, now);
+        sunsets[`${key}|${day}|${name}`] = lastSunset(lat, lng, now);
       }
     }
   }
   const dawn = new Date('2026-10-16T03:30:00+06:00');
   out['no-place|dhaka|before-fajr'] = at(23.8103, 90.4125, dawn, false).map(row);
   shifts['no-place|dhaka|before-fajr'] = null;
-  return { out, shifts };
+  sunsets['no-place|dhaka|before-fajr'] = null;
+  return { out, shifts, sunsets };
 }
 
 describe('dayTimeline, as recorded', () => {
   it("gives every recorded entry and instant, tonight closing at the real tomorrow's Fajr", async () => {
-    const { out: now, shifts } = await record();
+    const { out: now, shifts, sunsets } = await record();
     const recorded = JSON.parse(readFileSync(FILE, 'utf8')) as Record<string, unknown[][]>;
     expect(Object.keys(recorded)).toHaveLength(4 * 3 * 12 + 33 + 1);
     expect(Object.keys(now).sort()).toEqual(Object.keys(recorded).sort());
     const largest: Record<string, number> = { dhaka: 0, london: 0, reykjavik: 0, tromso: 0 };
     for (const [key, value] of Object.entries(recorded)) {
       const fail = (m: string) => expect.fail(`${key}: ${m}`);
-      const moved = expectAsRecorded(now[key] as unknown[][], value, shifts[key]!, fail);
+      const moved = expectAsRecorded(
+        now[key] as unknown[][],
+        value,
+        shifts[key]!,
+        sunsets[key]!,
+        fail
+      );
       const place = key.split('|')[0]!;
       if (place in largest) largest[place] = Math.max(largest[place]!, Math.abs(moved) / 1000);
     }
@@ -167,9 +185,9 @@ describe('dayTimeline', () => {
       (e) => e.id === 'isha'
     );
     expect(isha).toMatchObject({ time: yesterday.isha, finalEndTime: times.fajr });
-    const night = times.fajr.getTime() - yesterday.isha.getTime();
+    const night = times.fajr.getTime() - yesterday.sunset.getTime();
     expect(isha && 'endTime' in isha && isha.endTime.getTime()).toBe(
-      yesterday.isha.getTime() + night / 2
+      yesterday.sunset.getTime() + night / 2
     );
   });
 });

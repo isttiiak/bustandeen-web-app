@@ -20,6 +20,7 @@ import {
   type PrayerKey,
   type PrayerTimesResult,
 } from '@bustandeen/core';
+import { prayerTimesFromSunset } from '../../../packages/core/tests/nightFromSunset.js';
 import i18n from '../i18n.js';
 import { MemoryStorage } from '../test/memoryStorage.js';
 
@@ -185,7 +186,9 @@ describe('prayer times, as recorded', () => {
   it('give every recorded answer', async () => {
     const now = await record();
     if (process.env.RECORD === '1') writeFileSync(FILE, JSON.stringify(now) + '\n');
-    const recorded = JSON.parse(readFileSync(FILE, 'utf8')) as Record<string, unknown>;
+    const recorded = prayerTimesFromSunset(
+      JSON.parse(readFileSync(FILE, 'utf8')) as Record<string, unknown>
+    );
     expect(Object.keys(recorded)).toHaveLength(12 * 6 + 4 * 2 + 3);
     for (const [key, value] of Object.entries(recorded)) expect(now[key], key).toEqual(value);
   });

@@ -99,12 +99,11 @@
         <p class="font-display text-3xl font-semibold text-white leading-tight mt-0.5">
          "Isha"
         <p class="text-white/60 text-sm mt-1">
-         "Best until 11:44 PM"
+         "Better before 11:06 PM"
         <p class="text-sm text-white/70 mt-1">
-         "Best time:"
+         "Middle of the night in"
          <b class="tabular-nums text-brand-gold">
-          "4h 44m"
-         "left"
+          "4h 6m"
         <div class="mt-4 pt-3 border-t border-brand-border/70 flex flex-col items-center gap-1 text-sm">
          <span class="inline-flex flex-wrap items-center justify-center gap-x-1.5 text-white/60">
           <svg aria-hidden="true" class="w-4 h-4 text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">

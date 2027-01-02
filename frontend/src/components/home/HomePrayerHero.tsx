@@ -18,6 +18,7 @@ import { formatDuration, formatLocaleDate } from '../../utils/localeDate.js';
 import { formatHijriDate, getHijriToday } from '../../utils/islamicCalendar.js';
 import { placeOf, placeShortLabel } from '../../utils/placeLabel.js';
 import { asrEndText } from '../prayerTimes/asrText.js';
+import { ishaEndText } from '../prayerTimes/ishaText.js';
 import { forbiddenName } from './forbiddenName.js';
 import type { HomeState } from './useHomeData.js';
 
@@ -75,6 +76,7 @@ export function HomePrayerHero({ home }: { home: HomeState }) {
   } = home;
   // ʿAṣr stays the current prayer until sunset (Sahih al-Bukhari 579), also in the forbidden minutes before it.
   const asr = prayerWidgetData?.asr ?? null;
+  const isha = prayerWidgetData?.isha ?? null;
   const currentPrayer = prayerWidgetData?.currentMandatory ?? (asr ? 'asr' : null);
   const forbidden = prayerWidgetData?.forbiddenWindow ?? null;
   const ends = (h: number, m: number) => formatDuration((h * 60 + m) * 60_000);
@@ -112,8 +114,8 @@ export function HomePrayerHero({ home }: { home: HomeState }) {
   );
 
   // The countdown belongs to what is on now, so it sits with it, above the
-  // line that separates "now" from "next". ʿIshāʾ: the preferred time runs to
-  // Islamic midnight (Sahih Muslim 612a), then it counts down to Fajr.
+  // line that separates "now" from "next". ʿIshāʾ: first to the middle
+  // of the night (Sahih Muslim 612a), then to Fajr.
   const hasCountdown =
     !!prayerWidgetData && (prayerWidgetData.endHh > 0 || prayerWidgetData.endMm > 0);
   const nowEnd =
@@ -127,7 +129,14 @@ export function HomePrayerHero({ home }: { home: HomeState }) {
     Math.abs(nowEnd.getTime() - prayerWidgetData.nextMandatoryTime.getTime()) < 60_000;
   const countdown = prayerWidgetData && hasCountdown && (
     <p className="text-sm text-white/70 mt-1">
-      {prayerWidgetData.ishaBest || asr?.best ? (
+      {isha?.best ? (
+        <Trans
+          i18nKey="home.ishaMiddleIn"
+          defaults="Middle of the night in <1>{{left}}</1>"
+          values={{ left: ends(prayerWidgetData.endHh, prayerWidgetData.endMm) }}
+          components={{ 1: <b className="tabular-nums text-brand-gold" /> }}
+        />
+      ) : asr?.best ? (
         <Trans
           i18nKey="home.bestTimeLeft"
           defaults="Best time: <1>{{left}}</1> left"
@@ -192,15 +201,9 @@ export function HomePrayerHero({ home }: { home: HomeState }) {
                 <p className="text-white/60 text-sm mt-1">
                   {asr
                     ? asrEndText(asr, t)
-                    : prayerWidgetData.ishaBest
-                      ? t('home.bestUntil', 'Best until {{time}}', {
-                          time: formatTime(prayerWidgetData.currentMandatoryEnd!),
-                        })
-                      : prayerWidgetData.ishaBest === false
-                        ? t('home.ishaLate', 'Best time has passed, still valid until {{time}}', {
-                            time: formatTime(prayerWidgetData.currentMandatoryEnd!),
-                          })
-                        : `${t('common.ends')} ${formatTime(prayerWidgetData.currentMandatoryEnd!)}`}
+                    : isha
+                      ? ishaEndText(isha, t)
+                      : `${t('common.ends')} ${formatTime(prayerWidgetData.currentMandatoryEnd!)}`}
                 </p>
                 {countdown}
                 {/* ʿAṣr's last minutes: the time is forbidden for other prayers */}

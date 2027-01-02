@@ -102,7 +102,9 @@ export default function SalatPrayerRow({
                 <span className="ml-2 inline-flex items-center gap-1 text-xs font-normal text-brand-gold">
                   <ExclamationTriangleIcon className="w-3.5 h-3.5" aria-hidden="true" />
                   {prayerId === 'isha'
-                    ? t('salatTracker.ishaLateTag', 'better before midnight')
+                    ? t('salatTracker.ishaLateTag', 'better before {{time}}', {
+                        time: prayerEndTime,
+                      })
                     : t('salatTracker.overdueTag', 'window closed')}
                 </span>
               )}
@@ -137,10 +139,15 @@ export default function SalatPrayerRow({
                     <>
                       <span className="text-white/40"> → </span>
                       <span className="text-white/50">{prayerEndTime}</span>
-                      {finalEndTime && (
+                      {/* Not for ʿIshāʾ once its label above says the same */}
+                      {finalEndTime && !(isOverdue && prayerId === 'isha') && (
                         <span className="text-white/40 text-[10px]">
                           {' '}
-                          ({t('salatTracker.best', 'best')})
+                          (
+                          {prayerId === 'isha'
+                            ? t('prayerTimes.betterBefore', 'better before')
+                            : t('salatTracker.best', 'best')}
+                          )
                         </span>
                       )}
                     </>

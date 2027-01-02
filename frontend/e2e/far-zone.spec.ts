@@ -35,7 +35,7 @@ test('05:00 in Dhaka (00:00 in London): Fajr, on Dhaka time and date', async ({ 
   await expect(arch(page)).toContainText('Dhaka time');
   await expect(arch(page)).toContainText(/Mon, Oct 12/);
   await expect(arch(page)).toContainText('Fajr');
-  await expect(arch(page)).not.toContainText(/Ends at Fajr|Best until/);
+  await expect(arch(page)).not.toContainText(/Ends at Fajr|Better before/);
   // Sunrise ends Fajr: shown on Dhaka's clock, not London's (00:5x).
   await expect(arch(page)).toContainText(/ends 05:5\d AM/i);
 });

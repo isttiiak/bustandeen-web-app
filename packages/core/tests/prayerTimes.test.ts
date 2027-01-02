@@ -20,6 +20,7 @@ import {
 import { CALC_METHODS } from '../src/prayerSettings.js';
 import { loadZoneLookup, resetZoneLookupForTests } from '../src/placeClock.js';
 import { configureCore, resetCoreForTests } from '../src/env.js';
+import { prayerTimesFromSunset } from './nightFromSunset.js';
 
 // Every answer of v5.199.6 for prayer times and the logic around them, recorded before the file moves to
 // packages/core, on a phone in Asia/Dhaka (the tests' zone): 12 places x 6 days with the country default, every
@@ -220,7 +221,9 @@ async function record() {
 describe('prayer times, as recorded', () => {
   it('give every recorded answer', async () => {
     const now = await record();
-    const recorded = JSON.parse(readFileSync(FILE, 'utf8')) as Record<string, unknown>;
+    const recorded = prayerTimesFromSunset(
+      JSON.parse(readFileSync(FILE, 'utf8')) as Record<string, unknown>
+    );
     expect(Object.keys(recorded)).toHaveLength(12 * 6 + 4 * 2 + 3);
     for (const [key, value] of Object.entries(recorded)) expect(now[key], key).toEqual(value);
   });
