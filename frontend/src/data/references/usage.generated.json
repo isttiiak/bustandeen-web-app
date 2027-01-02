@@ -4907,6 +4907,13 @@
   "tirmidhi:686": {
     "places": [
       {
+        "page": "bayan",
+        "section": "What's new (release notes)",
+        "sectionBn": "নতুন কী (রিলিজ নোট)",
+        "item": "Fasting: both grades of the day of doubt hadith",
+        "text": "Tirmidhī 686"
+      },
+      {
         "page": "fasting",
         "section": "Fasting guide",
         "sectionBn": "রোজার নির্দেশিকা",
@@ -4915,6 +4922,7 @@
       }
     ],
     "files": [
+      "frontend/src/seo/bayan/releases.ts",
       "frontend/src/utils/fastingRules.ts",
       "packages/core/src/fasting.ts"
     ]

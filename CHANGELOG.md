@@ -2,6 +2,20 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.255.1 - Fasting: both grades of the day of doubt hadith - 2027-01-02
+
+### Fixed
+
+- **Tirmidhī 686 (day of doubt, 30 Shaʿbān)** was shown only as "Ṣaḥīḥ". Graders differ, so the Fasting page, the notice before logging that day, `/references` and `references.json` now show both with their names: Ṣaḥīḥ (al-Albānī); ḍaʿīf (Darussalam), in Bangla সহীহ (আলবানী); যঈফ (দারুসসালাম). On sunnah.com, Darussalam's grade is at Tirmidhī 686 and al-Albānī's at the same report, Abū Dāwūd 2334. The rule itself has not changed.
+
+### Tests
+
+- `fastingRules.test.ts` checks both graders in English and Bangla, and that the register shows the same grade.
+
+### Notes
+
+- `packages/core` states no grade: no core change. The phone app keeps its own copy of this grade and must change it too.
+
 ## v5.255.0 - 99 Names of Allah: open a Name in a pop-up - 2027-01-02
 
 ### Added

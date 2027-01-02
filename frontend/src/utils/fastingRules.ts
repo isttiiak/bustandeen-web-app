@@ -397,7 +397,7 @@ export const DISLIKED_INFO: ProhibitionInfo[] = [
         text: '"Whoever fasts on the day of doubt has disobeyed Abul-Qāsim ﷺ." — ʿAmmār ibn Yāsir (RA)',
         source: 'Jāmiʿ al-Tirmidhī 686',
         url: 'https://sunnah.com/tirmidhi:686',
-        grade: 'Ṣaḥīḥ',
+        grade: 'Ṣaḥīḥ (al-Albānī); ḍaʿīf (Darussalam)',
       },
     ],
   },

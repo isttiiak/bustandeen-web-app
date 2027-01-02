@@ -2330,12 +2330,12 @@ export const REFERENCES: ReferenceEntry[] = [
     kind: 'hadith',
     citation: 'Jāmiʿ at-Tirmidhī 686',
     url: 'https://sunnah.com/tirmidhi:686',
-    grade: 'Ṣaḥīḥ (al-Albānī)',
+    grade: 'Ṣaḥīḥ (al-Albānī); ḍaʿīf (Darussalam)',
     purpose: 'Fasting: do not fast the day of doubt.',
-    desk: 'unverified',
+    desk: 'corrected',
     deskNote:
-      'sunnah.com API check: open: Darussalam grades it ḍaʿīf, and the fasting page shows "Ṣaḥīḥ". It sits behind a fasting rule, so a scholar is asked first.',
-    deskDate: '2026-12-02',
+      'Graders differ, so both grades are now shown with their names. On sunnah.com Darussalam grades this narration ḍaʿīf; the same report at Abū Dāwūd 2334 is ṣaḥīḥ there (al-Albānī).',
+    deskDate: '2027-01-02',
   },
   {
     id: 'tirmidhi:744',
