@@ -37,7 +37,7 @@ export default function SalatPrayerRow({
   hasSubTag,
   prayerStartTime,
   prayerEndTime,
-  ishaFinalEndTime,
+  finalEndTime,
   willMarkAt,
   handleStatus,
 }: {
@@ -57,7 +57,7 @@ export default function SalatPrayerRow({
   hasSubTag: boolean;
   prayerStartTime: string | null;
   prayerEndTime: string | null;
-  ishaFinalEndTime: string | null;
+  finalEndTime: string | null;
   /** "Auto-mark prayers" marks it then; null when it will not. */
   willMarkAt: string | null;
   handleStatus: (prayer: PrayerId, status: PrayerStatus) => void;
@@ -137,7 +137,7 @@ export default function SalatPrayerRow({
                     <>
                       <span className="text-white/40"> → </span>
                       <span className="text-white/50">{prayerEndTime}</span>
-                      {ishaFinalEndTime && (
+                      {finalEndTime && (
                         <span className="text-white/40 text-[10px]">
                           {' '}
                           ({t('salatTracker.best', 'best')})
@@ -146,10 +146,10 @@ export default function SalatPrayerRow({
                     </>
                   )}
                 </p>
-                {ishaFinalEndTime && (
+                {finalEndTime && (
                   <p className="text-white/40 text-[10px] leading-none">
                     {t('salatTracker.ishaFinalWindow', 'window → {{time}}', {
-                      time: ishaFinalEndTime,
+                      time: finalEndTime,
                     })}
                   </p>
                 )}

@@ -50,7 +50,8 @@
   "name": "prayerTimes.asr :: Asr",
   "isTrackable": true,
   "time": "2026-10-15T15:15:00.000Z",
-  "endTime": "2026-10-15T16:50:00.000Z"
+  "endTime": "2026-10-15T16:50:00.000Z",
+  "finalEndTime": "2026-10-15T17:07:00.000Z"
  },
  {
   "kind": "forbidden",

@@ -128,14 +128,16 @@
             <path d="<59:a1c35ffe>">
            <div class="text-left">
             <p class="text-white/65 text-xs uppercase tracking-widest leading-none mb-1">
-             "After"
+             "Current"
             <p class="text-white font-bold text-base leading-none">
              "Asr"
           <div class="text-right">
            <p class="text-white/65 text-xs uppercase tracking-widest leading-none mb-1">
-            "Next in"
+            "Ends in"
            <p class="text-brand-gold font-bold text-lg tabular-nums leading-none">
-            "15m 0s"
+            "12m 0s"
+         <p class="px-1 text-left text-white/70 text-xs">
+          "Best time has passed, still valid until 05:32 PM"
          <div class="w-full h-px bg-brand-border">
          <div class="flex items-center justify-between px-1">
           <div class="flex items-center gap-2.5">
@@ -174,6 +176,14 @@
           <p class="text-white/70 text-xs">
            "Ends at"
            "05:32 PM"
+          <p class="mt-1 text-white/85 text-xs leading-relaxed">
+           "If you have not prayed today's Asr, pray it now, before sunset ("
+           <a class="underline underline-offset-2" href="https://sunnah.com/bukhari:579" rel="noopener noreferrer" target="_blank">
+            "Bukhārī 579"
+           "). Do not leave it this late without a need ("
+           <a class="underline underline-offset-2" href="https://sunnah.com/muslim:622" rel="noopener noreferrer" target="_blank">
+            "Muslim 622"
+           ")."
        <div class="space-y-2">
         <div class="rounded-card border p-4 flex items-center justify-between gap-3 transition-colors bg-brand-deep/60 border-brand-border shadow-elev-1 opacity-70">
          <div class="flex items-center gap-3">
@@ -267,24 +277,34 @@
            <p class="text-white/60 text-xs leading-none">
             "→"
             "03:04 PM"
-        <div class="rounded-card border p-4 flex items-center justify-between gap-3 transition-colors bg-brand-deep/60 border-brand-border shadow-elev-1 opacity-70">
+        <div class="rounded-card border p-4 flex items-center justify-between gap-3 transition-colors bg-brand-emerald/10 border-brand-emerald shadow-elev-2">
          <div class="flex items-center gap-3">
-          <span class="w-10 h-10 shrink-0 rounded-full grid place-items-center border bg-brand-gold/10 border-brand-gold/25 text-brand-gold">
+          <span class="w-10 h-10 shrink-0 rounded-full grid place-items-center border bg-brand-emerald/10 border-brand-emerald/40 text-brand-emerald">
            <svg aria-hidden="true" class="w-5 h-5" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
             <circle cx="17" cy="7" r="3">
             <path d="<59:a1c35ffe>">
           <div>
-           <p class="font-bold text-base text-white">
+           <p class="font-bold text-base text-brand-emerald">
             "Asr"
+           <span class="inline-flex items-center gap-1 text-xs text-brand-emerald font-semibold uppercase tracking-wide">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-emerald">
+            "Current"
          <div class="text-right shrink-0">
           <p class="text-white/60 text-xs leading-none mb-0.5">
            "starts at"
-          <p class="font-display text-xl font-bold tabular-nums text-white/90">
+          <p class="font-display text-xl font-bold tabular-nums text-brand-emerald">
            "03:04 PM"
           <div class="mt-0.5 space-y-0.5">
            <p class="text-white/60 text-xs leading-none">
             "→"
             "05:15 PM"
+            <span class="text-white/60 text-[10px]">
+             "("
+             "best"
+             ")"
+           <p class="text-white/60 text-[10px] leading-none">
+            "window →"
+            "05:32 PM"
         <div class="rounded-card border overflow-hidden shadow-elev-1 transition-colors border-red-400 bg-red-400/10 ">
          <button aria-expanded="false" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left">
           <div class="flex items-center gap-3 flex-1 min-w-0">

@@ -292,20 +292,19 @@
            "Details"
            <svg aria-hidden="true" class="w-3 h-3" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="<26:34b8616b>" stroke-linecap="round" stroke-linejoin="round">
-        <div class="rounded-card border overflow-hidden shadow-elev-1 hover:shadow-hover transition-[border-color,box-shadow] bg-brand-gold/[0.07] border-brand-gold/40" style="opacity: 1; transform: none">
+        <div class="rounded-card border overflow-hidden shadow-elev-1 hover:shadow-hover transition-[border-color,box-shadow] bg-brand-emerald/[0.08] border-brand-emerald/60" style="opacity: 1; transform: none">
          <div class="p-3 flex items-center gap-3">
           <div class="flex items-center gap-3 flex-1 min-w-0">
-           <span class="w-10 h-10 max-[359px]:hidden shrink-0 rounded-full border flex items-center justify-center border-brand-gold/40 text-brand-gold">
+           <span class="w-10 h-10 max-[359px]:hidden shrink-0 rounded-full border flex items-center justify-center border-brand-emerald/50 text-brand-emerald">
             <svg aria-hidden="true" class="w-5 h-5" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
              <circle cx="17" cy="7" r="3">
              <path d="<59:a1c35ffe>">
            <div class="min-w-0">
-            <p class="font-bold text-sm leading-none text-brand-gold">
+            <p class="font-bold text-sm leading-none text-brand-emerald">
              "Asr"
-             <span class="ml-2 inline-flex items-center gap-1 text-xs font-normal text-brand-gold">
-              <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-               <path d="<176:6eca8969>" stroke-linecap="round" stroke-linejoin="round">
-              "window closed"
+             <span class="ml-2 inline-flex items-center gap-1 text-xs font-normal text-brand-emerald">
+              <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-brand-emerald">
+              "now"
             <div class="mt-0.5 space-y-px">
              <p class="text-white/60 text-xs leading-none tabular-nums">
               "03:04 PM"
@@ -313,6 +312,12 @@
                "→"
               <span class="text-white/50">
                "05:15 PM"
+              <span class="text-white/40 text-[10px]">
+               "("
+               "best"
+               ")"
+             <p class="text-white/40 text-[10px] leading-none">
+              "window → 05:32 PM"
           <div aria-label="Asr" class="flex items-center gap-1" role="group">
            <button aria-pressed="false" class="hit-44 flex items-center gap-1 px-1.5 py-1.5 sm:px-2.5 rounded-control text-[11px] sm:text-xs font-bold border transition-colors bg-brand-deep border-brand-border text-white/60 hover:text-white hover:border-brand-emerald/50" tabindex="0" type="button">
             <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

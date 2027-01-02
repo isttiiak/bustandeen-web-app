@@ -282,6 +282,13 @@
            <p class="text-white/60 text-xs leading-none">
             "→"
             "05:15 PM"
+            <span class="text-white/60 text-[10px]">
+             "("
+             "best"
+             ")"
+           <p class="text-white/60 text-[10px] leading-none">
+            "window →"
+            "05:32 PM"
         <div class="rounded-card border overflow-hidden shadow-elev-1 transition-colors border-red-400/40 bg-brand-deep ">
          <button aria-expanded="false" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left">
           <div class="flex items-center gap-3 flex-1 min-w-0">

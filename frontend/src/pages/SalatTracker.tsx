@@ -4,7 +4,7 @@ import { m as motion } from 'framer-motion';
 import TabNav from '../components/TabNav.js';
 import { BriefcaseIcon, Cog6ToothIcon } from '@heroicons/react/24/outline';
 import { type PrayerId, type PrayerStatus } from '../hooks/useSalatLog.js';
-import { getNight, getPrayerEndTime, formatTime } from '@bustandeen/core';
+import { getPrayerEndTime, getPrayerFinalEndTime, formatTime } from '@bustandeen/core';
 import { useExcusedDates, useExcusedOn } from '../hooks/useExcusedDays.js';
 import ExcusedCard from '../components/ExcusedCard.js';
 import ExcusedPrayerRow from '../components/salat/ExcusedPrayerRow.js';
@@ -384,10 +384,18 @@ export default function SalatTracker() {
                             )
                           )
                         : null;
-                    // Isha has a secondary "final window" end (tomorrow's Fajr)
-                    const ishaFinalEndTime =
-                      prayerId === 'isha' && todayPrayerTimes?.full && isToday
-                        ? formatTime(getNight(todayPrayerTimes.full, todayPrayerTimes.place).end)
+                    // Asr and Isha have a later "final window" end (sunset, tomorrow's Fajr)
+                    const finalEndTime =
+                      (prayerId === 'asr' || prayerId === 'isha') &&
+                      todayPrayerTimes?.full &&
+                      isToday
+                        ? formatTime(
+                            getPrayerFinalEndTime(
+                              prayerId,
+                              todayPrayerTimes.full,
+                              todayPrayerTimes.place
+                            )
+                          )
                         : null;
 
                     return (
@@ -423,7 +431,7 @@ export default function SalatTracker() {
                           hasSubTag={hasSubTag}
                           prayerStartTime={prayerStartTime}
                           prayerEndTime={prayerEndTime}
-                          ishaFinalEndTime={ishaFinalEndTime}
+                          finalEndTime={finalEndTime}
                           willMarkAt={markAt && formatTime(markAt)}
                           handleStatus={handleStatus}
                         />

@@ -1,5 +1,6 @@
 import {
   dayTimeline,
+  getPrayerFinalEndTime,
   type DayTimelineEntry,
   type DayTimelineForbiddenId,
   type DayTimelineNaflId,
@@ -15,7 +16,7 @@ interface PrayerTLEntry {
   name: string;
   time: Date;
   endTime?: Date;
-  finalEndTime?: Date; // Isha only: absolute window close (Fajr) when showing dual end times
+  finalEndTime?: Date; // when the window really closes: ʿAṣr at sunset, ʿIshāʾ at Fajr (shown before dawn)
   isTrackable: boolean;
 }
 interface EventTLEntry {
@@ -151,7 +152,7 @@ const NAFL: Record<DayTimelineNaflId, (t: T) => Omit<NaflTLEntry, 'kind' | 'star
   }),
 };
 
-function toEntry(e: DayTimelineEntry, t: T): TLEntry {
+function toEntry(e: DayTimelineEntry, t: T, times: PrayerTimesResult): TLEntry {
   switch (e.kind) {
     case 'prayer': {
       const [key, fallback] = PRAYER_NAMES[e.id]!;
@@ -165,6 +166,8 @@ function toEntry(e: DayTimelineEntry, t: T): TLEntry {
       };
       // ʿIshāʾ: best end is the Islamic midnight; its final end (Fajr) is shown before dawn.
       if (e.id === 'isha') entry.finalEndTime = e.finalEndTime;
+      // ʿAṣr: best end 17 minutes before sunset, final end sunset.
+      if (e.id === 'asr') entry.finalEndTime = getPrayerFinalEndTime('asr', times);
       return entry;
     }
     case 'event':
@@ -192,5 +195,5 @@ export function buildTimeline(
   now: Date,
   location: StoredLocation | null
 ): TLEntry[] {
-  return dayTimeline(times, location, now).map((e) => toEntry(e, t));
+  return dayTimeline(times, location, now).map((e) => toEntry(e, t, times));
 }

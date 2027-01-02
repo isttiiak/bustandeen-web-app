@@ -2122,6 +2122,40 @@
       "apiCheck": "2026-12-02"
     },
     {
+      "id": "bukhari:579",
+      "kind": "hadith",
+      "citation": "Ṣaḥīḥ al-Bukhārī 579",
+      "url": "https://sunnah.com/bukhari:579",
+      "grade": "Ṣaḥīḥ",
+      "purpose": "Prayer times, Home and Salat: ʿAṣr is on time until sunset.",
+      "desk": "verified",
+      "deskNote": "Context check: whoever gets one rakʿah of ʿAṣr before sunset has got ʿAṣr.",
+      "deskDate": "2027-01-02",
+      "places": [
+        {
+          "page": "bayan",
+          "section": "What's new (release notes)",
+          "sectionBn": "নতুন কী (রিলিজ নোট)",
+          "item": "Asr: on time until sunset",
+          "text": "Bukhārī 579"
+        },
+        {
+          "page": "prayerTimes",
+          "section": "Day timeline cards",
+          "sectionBn": "দিনের টাইমলাইন কার্ড",
+          "text": "Bukhārī 579"
+        }
+      ],
+      "codeNotes": 0,
+      "files": [
+        "frontend/src/components/home/HomePrayerHero.tsx",
+        "frontend/src/components/prayerTimes/AsrStillOpenNote.tsx",
+        "frontend/src/locales/en/common.json",
+        "frontend/src/seo/bayan/releases.ts",
+        "packages/core/src/prayerTimes.ts"
+      ]
+    },
+    {
       "id": "bukhari:581",
       "kind": "hadith",
       "citation": "Ṣaḥīḥ al-Bukhārī 581",
@@ -4823,12 +4857,45 @@
       "purpose": "Prayer times & home: ʿIshāʾ’s time lasts until the middle of the night.",
       "desk": "verified",
       "places": [],
-      "codeNotes": 3,
+      "codeNotes": 4,
       "files": [
         "frontend/src/components/home/HomePrayerHero.tsx",
         "packages/core/src/prayerTimes.ts"
       ],
       "apiCheck": "2026-12-02"
+    },
+    {
+      "id": "muslim:622",
+      "kind": "hadith",
+      "citation": "Ṣaḥīḥ Muslim 622",
+      "url": "https://sunnah.com/muslim:622",
+      "grade": "Ṣaḥīḥ",
+      "purpose": "Prayer times: do not leave ʿAṣr until the last minutes before sunset.",
+      "desk": "verified",
+      "deskNote": "Context check: blames sitting and watching the sun until it is about to set, and then praying in haste. \"Without a need\" is our wording, not the hadith’s.",
+      "deskDate": "2027-01-02",
+      "places": [
+        {
+          "page": "bayan",
+          "section": "What's new (release notes)",
+          "sectionBn": "নতুন কী (রিলিজ নোট)",
+          "item": "Asr: on time until sunset",
+          "text": "Muslim 622"
+        },
+        {
+          "page": "prayerTimes",
+          "section": "Day timeline cards",
+          "sectionBn": "দিনের টাইমলাইন কার্ড",
+          "text": "Muslim 622"
+        }
+      ],
+      "codeNotes": 0,
+      "files": [
+        "frontend/src/components/prayerTimes/AsrStillOpenNote.tsx",
+        "frontend/src/locales/en/common.json",
+        "frontend/src/seo/bayan/releases.ts",
+        "packages/core/src/prayerTimes.ts"
+      ]
     },
     {
       "id": "muslim:681",

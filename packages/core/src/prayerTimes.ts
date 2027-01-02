@@ -369,8 +369,9 @@ export function getCurrentNaflWindow(
 
 // ── Mandatory prayer widget helpers ─────────────────────────────────────────
 
-/** End time of each mandatory prayer period. ʿIshāʾ: its preferred end, the middle of tonight (`getNight`, with the
- * saved `place` when given). */
+/** End time of each mandatory prayer period. Two prayers have a preferred end and a later final one
+ * (`getPrayerFinalEndTime`), and this is the preferred: ʿAṣr, 17 minutes before sunset (our estimate of when the sun
+ * turns yellow); ʿIshāʾ, the middle of tonight (`getNight`, with the saved `place` when given). */
 export function getPrayerEndTime(
   prayer: PrayerKey,
   times: PrayerTimesResult,
@@ -392,6 +393,42 @@ export function getPrayerEndTime(
     default:
       return times.fajr;
   }
+}
+
+/**
+ * When a prayer's own time is really over. ʿAṣr: sunset ("whoever could get one rakʿah of the ʿAṣr prayer before
+ * sunset, he has got the prayer", Sahih al-Bukhari 579). ʿIshāʾ: the next Fajr (`getNight`, with the saved `place`
+ * when given). The others: as `getPrayerEndTime`.
+ */
+export function getPrayerFinalEndTime(
+  prayer: PrayerKey,
+  times: PrayerTimesResult,
+  place?: SavedPlace | null
+): Date {
+  if (prayer === 'asr') return times.sunset;
+  if (prayer === 'isha') return getNight(times, place).end;
+  return getPrayerEndTime(prayer, times, place);
+}
+
+export interface AsrPhase {
+  /** True before the sun turns pale, which we estimate at 17 minutes before sunset. */
+  best: boolean;
+  /** The end of the best time. */
+  bestEnd: Date;
+  /** Sunset, which closes ʿAṣr. */
+  end: Date;
+}
+
+/**
+ * Where we are inside ʿAṣr; null outside it. Its best time runs until the sun turns pale (Sahih Muslim 612d); after
+ * that it is still on time until sunset (Sahih al-Bukhari 579), though waiting for it is blamed (Sahih Muslim 622).
+ * The hadith name the sun's colour, not a number of minutes: the 17 minutes are our estimate.
+ */
+export function getAsrPhase(times: PrayerTimesResult, now: Date): AsrPhase | null {
+  const end = getPrayerFinalEndTime('asr', times);
+  if (!(now >= times.asr && now < end)) return null;
+  const bestEnd = getPrayerEndTime('asr', times);
+  return { best: now < bestEnd, bestEnd, end };
 }
 
 export interface IshaPhase {
@@ -432,7 +469,8 @@ function beforeLastNightsIsha(
   return now < times.fajr && now < getNight(times, place, now).start;
 }
 
-/** Current mandatory prayer period (null if between periods or in a forbidden window) */
+/** Current mandatory prayer period (null if between periods or in a forbidden window). ʿAṣr only until its best end:
+ * released apps read it so; `getAsrPhase` covers it until sunset. */
 function getCurrentMandatoryPeriod(
   times: PrayerTimesResult,
   now: Date,
@@ -478,6 +516,8 @@ export interface MandatoryWidgetData {
   currentMandatoryEnd: Date | null;
   /** Set while the current prayer is ʿIshāʾ (see getIshaPhase). */
   ishaBest: boolean | null;
+  /** Set from ʿAṣr until sunset, also in its last minutes, when `currentMandatory` is null (see getAsrPhase). */
+  asr: AsrPhase | null;
   naflWindow: NaflWindow | null;
   nextMandatory: PrayerKey;
   nextMandatoryTime: Date;
@@ -516,6 +556,7 @@ export function getMandatoryWidget(
     currentMandatory,
     currentMandatoryEnd,
     ishaBest: isha ? isha.best : null,
+    asr: getAsrPhase(times, now),
     naflWindow,
     nextMandatory: next.id,
     nextMandatoryTime: next.time,
@@ -566,10 +607,11 @@ export function getCurrentAndNextPrayer(
     next = { id: 'isha', time: getNight(times, place, now).start };
   }
 
-  // Asr's own prayer window ends ~17 min before sunset (the sun-setting
-  // forbidden window) — after that point it's misleading to still call Asr
-  // "current" even though Maghrib hasn't started yet.
+  // The ~17 min before sunset (the sun-setting forbidden window), past ʿAṣr's best end, and on until Maghrib.
+  // ʿAṣr itself is over only at sunset: that is `currentEnded`.
   const inForbiddenGap = current === 'asr' && now >= getPrayerEndTime('asr', times);
+  // Maghrib can begin a few minutes after sunset: in between, ʿAṣr is over and nothing is current.
+  const currentEnded = current === 'asr' && now >= getPrayerFinalEndTime('asr', times);
 
   const msUntilNext = next.time.getTime() - now.getTime();
   const totalSec = Math.max(0, Math.floor(msUntilNext / 1000));
@@ -577,5 +619,5 @@ export function getCurrentAndNextPrayer(
   const mm = Math.floor((totalSec % 3600) / 60);
   const ss = totalSec % 60;
 
-  return { current, next: next.id, nextTime: next.time, hh, mm, ss, inForbiddenGap };
+  return { current, next: next.id, nextTime: next.time, hh, mm, ss, inForbiddenGap, currentEnded };
 }

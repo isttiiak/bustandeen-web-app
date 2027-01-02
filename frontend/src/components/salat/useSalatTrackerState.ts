@@ -21,6 +21,7 @@ import {
   calcPrayerTimesForDay,
   getCurrentAndNextPrayer,
   getPrayerEndTime,
+  getPrayerFinalEndTime,
   nightDate,
 } from '@bustandeen/core';
 import { useCycleActive } from '../../hooks/useCycle.js';
@@ -151,10 +152,8 @@ export function useSalatTrackerState() {
         // The saved place: the night's ends (ʿIshāʾ's midnight, the next Fajr) from its real days.
         place: loc,
         nextTime: info.nextTime,
-        // During the sun-setting forbidden window (last ~17 min before
-        // Maghrib), Asr is technically over but Maghrib hasn't begun — don't
-        // highlight either as "current".
-        current: info.inForbiddenGap ? undefined : (info.current as string),
+        // From sunset until Maghrib begins Asr is over and nothing is "current".
+        current: info.currentEnded ? undefined : (info.current as string),
       };
     } catch {
       return null;
@@ -186,7 +185,9 @@ export function useSalatTrackerState() {
   // waiting until the day rolls over into "missed".
   const isOverdueToday = (prayerId: PrayerId): boolean => {
     if (!isToday || !todayPrayerTimes?.full) return false;
-    const end = getPrayerEndTime(prayerId, todayPrayerTimes.full, todayPrayerTimes.place);
+    // ʿAṣr is on time until sunset. ʿIshāʾ is flagged from its best end, with its own words.
+    const endOf = prayerId === 'isha' ? getPrayerEndTime : getPrayerFinalEndTime;
+    const end = endOf(prayerId, todayPrayerTimes.full, todayPrayerTimes.place);
     return minuteNow > end;
   };
 
