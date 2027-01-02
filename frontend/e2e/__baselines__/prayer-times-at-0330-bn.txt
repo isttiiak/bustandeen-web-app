@@ -136,6 +136,8 @@
             "শেষ হতে বাকি"
            <p class="text-brand-gold font-bold text-lg tabular-nums leading-none">
             "১ ঘণ্টা ১১ মিনিট ০ সেকেন্ড"
+         <p class="px-1 text-left text-white/70 text-xs">
+          "আগে পড়া উত্তম ছিল, ০৪:৪১ AM পর্যন্ত আদায় করা যায়"
          <div class="w-full h-px bg-brand-border">
          <div class="flex items-center justify-between px-1">
           <div class="flex items-center gap-2.5">
@@ -197,10 +199,10 @@
           <div class="mt-0.5 space-y-0.5">
            <p class="text-white/60 text-xs leading-none">
             "→"
-            "১১:৪৪ PM"
+            "১১:০৬ PM"
             <span class="text-white/60 text-[10px]">
              "("
-             "সেরা"
+             "এর আগে উত্তম"
              ")"
            <p class="text-white/60 text-[10px] leading-none">
             "সময় →"
@@ -222,7 +224,7 @@
           <div class="text-right shrink-0 flex items-center gap-2">
            <div>
             <p class="text-white/80 text-xs tabular-nums">
-             "০১:২৩ AM"
+             "১২:৫৮ AM"
             <p class="text-white/60 text-xs">
              "→"
              "০৪:৪১ AM"

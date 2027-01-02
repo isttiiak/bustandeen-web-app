@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.257.0',
+    date: '2027-01-02',
+    text: {
+      en: {
+        title: 'Isha and Tahajjud: the night now counts from sunset',
+        fixed: [
+          'The middle and the last third of the night are now counted from sunset to Fajr, not from Isha. In Dhaka, the middle comes about 40 minutes earlier and Tahajjud opens about 30 minutes earlier. Isha still begins at the same time and is valid until Fajr. It is better to pray it before the middle of the night, so we now show that time. Prayers you already marked have not changed.',
+        ],
+      },
+      bn: {
+        title: 'এশা ও তাহাজ্জুদ: এখন রাতের হিসাব সূর্যাস্ত থেকে',
+        fixed: [
+          'রাতের অর্ধেক ও শেষ তৃতীয়াংশ এখন এশা থেকে নয়, সূর্যাস্ত থেকে ফজর পর্যন্ত ধরে হিসাব করা হয়। ঢাকায় রাতের অর্ধেক প্রায় ৪০ মিনিট আগে হয়, আর তাহাজ্জুদের সময় প্রায় ৩০ মিনিট আগে শুরু হয়। এশা আগের সময়েই শুরু হয় এবং ফজর পর্যন্ত আদায় করা যায়। রাতের অর্ধেকের আগে পড়া উত্তম, তাই এখন সেই সময়টি দেখানো হয়। আগে চিহ্নিত করা নামাজে কিছু বদলায়নি।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.256.0',
     date: '2027-01-02',
     text: {

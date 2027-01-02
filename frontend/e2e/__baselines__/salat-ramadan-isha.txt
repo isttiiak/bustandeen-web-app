@@ -385,10 +385,10 @@
               <span class="text-white/40">
                "→"
               <span class="text-white/50">
-               "12:12 AM"
+               "11:34 PM"
               <span class="text-white/40 text-[10px]">
                "("
-               "best"
+               "better before"
                ")"
              <p class="text-white/40 text-[10px] leading-none">
               "window → 05:12 AM"

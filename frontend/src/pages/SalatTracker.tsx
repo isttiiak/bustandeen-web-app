@@ -384,8 +384,9 @@ export default function SalatTracker() {
                             )
                           )
                         : null;
-                    // Asr and Isha have a later "final window" end (sunset, tomorrow's Fajr)
-                    const finalEndTime =
+                    // Asr and Isha have a later "final window" end (sunset, tomorrow's Fajr). Far north in
+                    // summer Isha begins after the middle of the night: Fajr is then its only end.
+                    const finalEnd =
                       (prayerId === 'asr' || prayerId === 'isha') &&
                       todayPrayerTimes?.full &&
                       isToday
@@ -397,6 +398,7 @@ export default function SalatTracker() {
                             )
                           )
                         : null;
+                    const finalEndTime = finalEnd === prayerEndTime ? null : finalEnd;
 
                     return (
                       <motion.div

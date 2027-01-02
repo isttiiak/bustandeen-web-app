@@ -185,7 +185,7 @@ export function useSalatTrackerState() {
   // waiting until the day rolls over into "missed".
   const isOverdueToday = (prayerId: PrayerId): boolean => {
     if (!isToday || !todayPrayerTimes?.full) return false;
-    // ʿAṣr is on time until sunset. ʿIshāʾ is flagged from its best end, with its own words.
+    // ʿAṣr is on time until sunset. ʿIshāʾ is flagged from the middle of the night, with its own words.
     const endOf = prayerId === 'isha' ? getPrayerEndTime : getPrayerFinalEndTime;
     const end = endOf(prayerId, todayPrayerTimes.full, todayPrayerTimes.place);
     return minuteNow > end;

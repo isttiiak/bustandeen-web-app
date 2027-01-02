@@ -2,6 +2,26 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.257.0 - The night is counted from sunset, for ʿIshāʾ and Tahajjud - 2027-01-02
+
+### Changed
+
+- **The night runs from sunset to the next Fajr**, no longer from ʿIshāʾ (owner's decision, 2027-01-02), for its middle and its last third. In Dhaka the middle is about 40 minutes earlier and Tahajjud opens about 30 minutes earlier. ʿIshāʾ begins when it did and lasts until Fajr. Counted from the sun's own sunset, not the Maghrib shown 3 minutes later in Bangladesh. The sources are in core's changelog (0.20.0).
+- **ʿIshāʾ's words**: "Better before …" in place of "Best until …", and the time in place of "better before midnight", which read as 12:00. The sources call the time until the middle permitted, and the best earlier.
+- The Prayer Times clock counts ʿIshāʾ down to Fajr (it said "Ends in" for the middle of the night), and the day's list shows ʿIshāʾ's end at Fajr all day.
+- **Far north in summer** ʿIshāʾ can begin after the middle and the last third. Then only its end at Fajr is shown, and Tahajjud does not open before ʿIshāʾ. No source found speaks of this exact case: it is the owner's careful choice, not a ruling.
+- In the polar night (no sunset, though ʿIshāʾ and Fajr exist) the night is still counted from ʿIshāʾ.
+
+### Tests
+
+- `nightSunset.test.ts` (core): the worked examples of two sources, Dhaka in winter and summer, both sides of the middle and of civil midnight, both clock-change nights, London in June and the polar night. `isha-night-from-sunset.spec.ts`: the three pages.
+- The older records are not rewritten: they are compared with the new sums written out a second time in `nightFromSunset.ts`, and every other answer must be as recorded.
+
+### Notes
+
+- `windowEnd` saved with a new ʿIshāʾ log is the new middle; nothing is calculated from it, and saved prayers are unaffected.
+- The phone app needs a core sync to 0.20.0. Its ʿIshāʾ reminder keeps its time, but the texts that say "best" need the new words.
+
 ## v5.256.0 - ʿAṣr is on time until sunset - 2027-01-02
 
 ### Changed

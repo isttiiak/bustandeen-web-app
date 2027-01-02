@@ -16,7 +16,7 @@ interface PrayerTLEntry {
   name: string;
   time: Date;
   endTime?: Date;
-  finalEndTime?: Date; // when the window really closes: ʿAṣr at sunset, ʿIshāʾ at Fajr (shown before dawn)
+  finalEndTime?: Date; // when the window really closes, if later than endTime: ʿAṣr at sunset, ʿIshāʾ at Fajr
   isTrackable: boolean;
 }
 interface EventTLEntry {
@@ -152,7 +152,13 @@ const NAFL: Record<DayTimelineNaflId, (t: T) => Omit<NaflTLEntry, 'kind' | 'star
   }),
 };
 
-function toEntry(e: DayTimelineEntry, t: T, times: PrayerTimesResult): TLEntry {
+/** `nightEnd`: the Fajr that closes the night shown. */
+function toEntry(
+  e: DayTimelineEntry,
+  t: T,
+  times: PrayerTimesResult,
+  nightEnd: Date | undefined
+): TLEntry {
   switch (e.kind) {
     case 'prayer': {
       const [key, fallback] = PRAYER_NAMES[e.id]!;
@@ -164,8 +170,11 @@ function toEntry(e: DayTimelineEntry, t: T, times: PrayerTimesResult): TLEntry {
         time: e.time,
         endTime: e.endTime,
       };
-      // ʿIshāʾ: best end is the Islamic midnight; its final end (Fajr) is shown before dawn.
-      if (e.id === 'isha') entry.finalEndTime = e.finalEndTime;
+      // ʿIshāʾ: better before the middle of the night, until the Fajr that closes it. Far north in summer it can
+      // begin after the middle: then Fajr is its only end.
+      if (e.id === 'isha' && nightEnd && nightEnd > e.endTime) {
+        entry.finalEndTime = nightEnd;
+      }
       // ʿAṣr: best end 17 minutes before sunset, final end sunset.
       if (e.id === 'asr') entry.finalEndTime = getPrayerFinalEndTime('asr', times);
       return entry;
@@ -195,5 +204,8 @@ export function buildTimeline(
   now: Date,
   location: StoredLocation | null
 ): TLEntry[] {
-  return dayTimeline(times, location, now).map((e) => toEntry(e, t, times));
+  const entries = dayTimeline(times, location, now);
+  const tahajjud = entries.find((e) => e.id === 'tahajjud');
+  const nightEnd = tahajjud?.kind === 'nafl' ? tahajjud.end : undefined;
+  return entries.map((e) => toEntry(e, t, times, nightEnd));
 }

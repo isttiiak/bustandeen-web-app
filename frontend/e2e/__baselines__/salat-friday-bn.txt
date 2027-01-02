@@ -377,10 +377,10 @@
               <span class="text-white/40">
                "→"
               <span class="text-white/50">
-               "১১:৪৪ PM"
+               "১১:০৬ PM"
               <span class="text-white/40 text-[10px]">
                "("
-               "সেরা"
+               "এর আগে উত্তম"
                ")"
              <p class="text-white/40 text-[10px] leading-none">
               "সময় → ০৪:৪১ AM"

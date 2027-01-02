@@ -70,10 +70,19 @@ const endShift = (lat: number, lng: number, now: Date) => {
   return next.fajr.getTime() - (times.fajr.getTime() + 86_400_000);
 };
 
+/** The sunset that opened the night before today's Fajr, at the place; null from Fajr on. */
+const lastSunset = (lat: number, lng: number, now: Date) => {
+  const today = calcPrayerTimes(lat, lng, now);
+  if (!(now < today.fajr)) return null;
+  const day = addDaysYmd(placeYmd(lat, lng, today.dhuhr), -1);
+  return calcPrayerTimesForDay(lat, lng, day).sunset.getTime();
+};
+
 async function record() {
   await loadZoneLookup();
   const out: Record<string, unknown> = {};
   const shifts: Record<string, number | null> = {};
+  const sunsets: Record<string, number | null> = {};
   const at = (key: string, lat: number, lng: number, now: Date, place = true) => {
     const times = calcPrayerTimes(lat, lng, now);
     const loc = place ? { latitude: lat, longitude: lng, name: key } : null;
@@ -87,6 +96,7 @@ async function record() {
         const now = new Date(start + i * 3 * 3_600_000);
         out[`${key}|${now.toISOString()}`] = at(key, lat, lng, now);
         shifts[`${key}|${now.toISOString()}`] = endShift(lat, lng, now);
+        sunsets[`${key}|${now.toISOString()}`] = lastSunset(lat, lng, now);
       }
       const day0 = calcPrayerTimesForDay(lat, lng, day);
       const named: [string, Date, number][] = [
@@ -99,36 +109,49 @@ async function record() {
         const now = new Date(base.getTime() + min * 60_000);
         out[`${key}|${day}|${name}`] = at(key, lat, lng, now);
         shifts[`${key}|${day}|${name}`] = endShift(lat, lng, now);
+        sunsets[`${key}|${day}|${name}`] = lastSunset(lat, lng, now);
       }
     }
   }
   const dawn = new Date('2026-10-16T03:30:00+06:00');
   out['no-place|dhaka|before-fajr'] = at('dhaka', 23.8103, 90.4125, dawn, false);
   shifts['no-place|dhaka|before-fajr'] = null;
-  return { out, shifts };
+  sunsets['no-place|dhaka|before-fajr'] = null;
+  return { out, shifts, sunsets };
 }
 
-/** ʿAṣr's final end came after the record (owner, 2027-01-02): it must be the day's sunset, and the rest as recorded. */
-function withoutAsrFinalEnd(key: string, rows: unknown[][]): unknown[][] {
-  const sunset = rows.find((r) => r[0] === 'sunset')![2];
+/**
+ * Final ends the page shows since the record (owner, 2027-01-02), checked here and then taken out for the comparison:
+ * ʿAṣr's is the day's sunset; ʿIshāʾ's is the Fajr that closes the night all day long, not only before dawn, unless
+ * that is already its only end.
+ */
+function withoutNewFinalEnds(key: string, rows: unknown[][], recorded: unknown[][]): unknown[][] {
+  const of = (id: string) => rows.find((r) => r[0] === id)!;
   return rows.map((r) => {
-    if (r[0] !== 'asr') return r;
-    expect(r[4], `${key}: ʿAṣr ends at sunset`).toBe(sunset);
-    return [...r.slice(0, 4), null];
+    if (r[0] === 'asr') {
+      expect(r[4], `${key}: ʿAṣr ends at sunset`).toBe(of('sunset')[2]);
+      return [...r.slice(0, 4), null];
+    }
+    if (r[0] === 'isha') {
+      const fajr = of('tahajjud')[3];
+      expect(r[4], `${key}: ʿIshāʾ ends at Fajr`).toBe(r[3] === fajr ? null : fajr);
+      return [...r.slice(0, 4), recorded.find((w) => w[0] === 'isha')![4] === null ? null : fajr];
+    }
+    return r;
   });
 }
 
 describe('the day timeline, as recorded', () => {
   it('gives every recorded entry and instant', async () => {
-    const { out: now, shifts } = await record();
+    const { out: now, shifts, sunsets } = await record();
     const recorded = JSON.parse(readFileSync(FILE, 'utf8')) as Record<string, unknown[][]>;
     expect(Object.keys(recorded).length).toBeGreaterThan(4 * 3 * 12);
     expect(Object.keys(now).sort()).toEqual(Object.keys(recorded).sort());
     let moved = 0;
     for (const [key, value] of Object.entries(recorded)) {
       const fail = (m: string) => expect.fail(`${key}: ${m}`);
-      const rows = withoutAsrFinalEnd(key, now[key] as unknown[][]);
-      if (expectAsRecorded(rows, value, shifts[key]!, fail) !== 0) moved++;
+      const rows = withoutNewFinalEnds(key, now[key] as unknown[][], value);
+      if (expectAsRecorded(rows, value, shifts[key]!, sunsets[key]!, fail) !== 0) moved++;
     }
     expect(moved).toBeGreaterThan(0);
   });

@@ -99,7 +99,7 @@
         <p class="font-display text-3xl font-semibold text-white leading-tight mt-0.5">
          "Isha"
         <p class="text-white/60 text-sm mt-1">
-         "Best time has passed, still valid until 04:41 AM"
+         "Better earlier, still valid until 04:41 AM"
         <p class="text-sm text-white/70 mt-1">
          "Ends in"
          <b class="tabular-nums text-brand-gold">
