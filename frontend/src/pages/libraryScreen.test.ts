@@ -22,6 +22,7 @@ const files = import.meta.glob<string>(
     './ZakatCalculatorLibrary.tsx',
     './IslamicCalendar.tsx',
     '../components/library/libraryParts.tsx',
+    '../components/library/AsmaDetailDialog.tsx',
     '../components/calendar/*.tsx',
     '../components/calendar/print/*.tsx',
   ],
@@ -45,7 +46,7 @@ const strings = (node: unknown, prefix: string): [string, string][] =>
 
 describe('Library screens', () => {
   it('finds the files', () => {
-    expect(Object.keys(files).length).toBe(13);
+    expect(Object.keys(files).length).toBe(14);
     expect(SCREENS.length).toBe(5);
   });
 

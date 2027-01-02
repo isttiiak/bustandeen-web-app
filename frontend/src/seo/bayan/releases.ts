@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.255.0',
+    date: '2027-01-02',
+    text: {
+      en: {
+        title: '99 Names of Allah: see each Name large',
+        added: [
+          'In the Library, open 99 Names of Allah and tap any Name. It opens in a small window with the Arabic in large letters, its number, how to read it and its meaning. To close it, tap Close or anywhere beside the window.',
+        ],
+      },
+      bn: {
+        title: 'আল্লাহর ৯৯টি নাম: প্রতিটি নাম বড় করে দেখুন',
+        added: [
+          'লাইব্রেরিতে "আল্লাহর ৯৯টি নাম" খুলে যেকোনো নামে ট্যাপ করুন। ছোট একটি জানালায় নামটি বড় আরবি অক্ষরে দেখাবে, সঙ্গে থাকবে নামের ক্রম, উচ্চারণ ও অর্থ। বন্ধ করতে "বন্ধ করুন" বাটনে বা জানালার বাইরে ট্যাপ করুন।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.254.4',
     date: '2027-01-02',
     text: {
