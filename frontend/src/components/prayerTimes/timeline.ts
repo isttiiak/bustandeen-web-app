@@ -97,7 +97,7 @@ const FORBIDDEN: Record<
     label: t('prayerTimes.forbiddenSunset', 'Forbidden: At Sunset'),
     note: t(
       'prayerTimes.forbiddenSunsetNote',
-      'Salat is forbidden during the ~17 minutes the sun visibly sets (turns yellow and descends to the horizon). This is the "time of sunset" mentioned in the hadith. Nafl is allowed between Asr and this window (Abū Dāwūd 1274). Obligatory (qada) make-up salat are permitted. Maghrib begins shortly after sunset.'
+      'Salat is forbidden during the ~17 minutes the sun visibly sets (turns yellow and descends to the horizon). This is the "time of sunset" mentioned in the hadith. Nafl is allowed between Asr and this window (Abū Dāwūd 1274). Maghrib begins shortly after sunset.'
     ),
     hadith: t(
       'prayerTimes.forbiddenSunsetHadith',

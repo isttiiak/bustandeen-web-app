@@ -6550,10 +6550,19 @@
       "kind": "hadith",
       "citation": "Jāmiʿ at-Tirmidhī 744",
       "url": "https://sunnah.com/tirmidhi:744",
-      "grade": "Ṣaḥīḥ (al-Albānī)",
+      "grade": "Ḥasan (al-Tirmidhī, Darussalam); ṣaḥīḥ (al-Albānī)",
       "purpose": "Fasting: do not single out Saturday except for an obligatory fast.",
-      "desk": "verified",
+      "desk": "corrected",
+      "deskNote": "The grades are now shown with the names of those who gave them. On sunnah.com al-Tirmidhī himself and Darussalam grade this narration ḥasan; the same report at Abū Dāwūd 2421 is ṣaḥīḥ there (al-Albānī), where Abū Dāwūd calls it abrogated.",
+      "deskDate": "2027-01-02",
       "places": [
+        {
+          "page": "bayan",
+          "section": "What's new (release notes)",
+          "sectionBn": "নতুন কী (রিলিজ নোট)",
+          "item": "Two corrections: the sunset card and a hadith grade",
+          "text": "Tirmidhi 744"
+        },
         {
           "page": "fasting",
           "section": "Fasting guide",
@@ -6565,6 +6574,7 @@
       "codeNotes": 0,
       "files": [
         "frontend/src/pages/FastingTracker.tsx",
+        "frontend/src/seo/bayan/releases.ts",
         "frontend/src/utils/fastingRules.ts",
         "packages/core/src/fasting.ts"
       ],

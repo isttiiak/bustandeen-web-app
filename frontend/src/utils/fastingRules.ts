@@ -382,7 +382,7 @@ export const DISLIKED_INFO: ProhibitionInfo[] = [
         text: '"Do not fast on Saturday except for what has been made obligatory upon you."',
         source: 'Jāmiʿ al-Tirmidhī 744',
         url: 'https://sunnah.com/tirmidhi:744',
-        grade: 'Ḥasan (al-Tirmidhī) — graded differently by other scholars',
+        grade: 'Ḥasan (al-Tirmidhī, Darussalam); ṣaḥīḥ (al-Albānī)',
       },
     ],
   },

@@ -21,6 +21,26 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.257.1',
+    date: '2027-01-02',
+    text: {
+      en: {
+        title: 'Two corrections: the sunset card and a hadith grade',
+        fixed: [
+          'On the Prayer Times page, the card for the forbidden time at sunset no longer says that make-up salat can be prayed then.',
+          'In the fasting guide, the hadith about fasting only on Saturday (Tirmidhi 744) now shows who gave it which grade. In Bangla, part of it was still in English.',
+        ],
+      },
+      bn: {
+        title: 'দুটি সংশোধন: সূর্যাস্তের কার্ড ও একটি হাদীসের মান',
+        fixed: [
+          'নামাজের সময়ের পাতায় সূর্যাস্তের নিষিদ্ধ সময়ের কার্ডে আর লেখা নেই যে তখন কাযা নামাজ পড়া যায়।',
+          'রোজার গাইডে শুধু শনিবার রোজা রাখার হাদীসে (তিরমিযী ৭৪৪) এখন দেখা যায় কে কোন মান দিয়েছেন। আগে বাংলায় এর কিছু অংশ ইংরেজিতে ছিল।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.257.0',
     date: '2027-01-02',
     text: {

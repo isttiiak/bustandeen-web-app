@@ -2,6 +2,17 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.257.1 - The sunset card and the grade of Tirmidhī 744 - 2027-01-02
+
+### Fixed
+
+- **The card for the forbidden time at sunset no longer says that make-up salat are permitted then** (owner's decision, 2027-01-02). The line named no source. The card's line on today's own ʿAṣr (Bukhārī 579) is unchanged.
+- **Tirmidhī 744 (singling out Saturday) names its graders**: ḥasan (al-Tirmidhī, Darussalam), ṣaḥīḥ (al-Albānī, at Abū Dāwūd 2421, the same report). In Bangla the grade was half in English. The rule about Saturday has not changed.
+
+### Notes
+
+- No core change. The phone app has the same sunset line in its own texts, and the same hadith in its fasting guide.
+
 ## v5.257.0 - The night is counted from sunset, for ʿIshāʾ and Tahajjud - 2027-01-02
 
 ### Changed

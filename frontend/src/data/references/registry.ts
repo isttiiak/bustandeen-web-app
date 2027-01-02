@@ -2365,9 +2365,12 @@ export const REFERENCES: ReferenceEntry[] = [
     kind: 'hadith',
     citation: 'Jāmiʿ at-Tirmidhī 744',
     url: 'https://sunnah.com/tirmidhi:744',
-    grade: 'Ṣaḥīḥ (al-Albānī)',
+    grade: 'Ḥasan (al-Tirmidhī, Darussalam); ṣaḥīḥ (al-Albānī)',
     purpose: 'Fasting: do not single out Saturday except for an obligatory fast.',
-    desk: 'verified',
+    desk: 'corrected',
+    deskNote:
+      'The grades are now shown with the names of those who gave them. On sunnah.com al-Tirmidhī himself and Darussalam grade this narration ḥasan; the same report at Abū Dāwūd 2421 is ṣaḥīḥ there (al-Albānī), where Abū Dāwūd calls it abrogated.',
+    deskDate: '2027-01-02',
   },
   {
     id: 'tirmidhi:747',
