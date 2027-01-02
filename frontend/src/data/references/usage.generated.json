@@ -4977,6 +4977,13 @@
   "tirmidhi:744": {
     "places": [
       {
+        "page": "bayan",
+        "section": "What's new (release notes)",
+        "sectionBn": "নতুন কী (রিলিজ নোট)",
+        "item": "Two corrections: the sunset card and a hadith grade",
+        "text": "Tirmidhi 744"
+      },
+      {
         "page": "fasting",
         "section": "Fasting guide",
         "sectionBn": "রোজার নির্দেশিকা",
@@ -4986,6 +4993,7 @@
     ],
     "files": [
       "frontend/src/pages/FastingTracker.tsx",
+      "frontend/src/seo/bayan/releases.ts",
       "frontend/src/utils/fastingRules.ts",
       "packages/core/src/fasting.ts"
     ]

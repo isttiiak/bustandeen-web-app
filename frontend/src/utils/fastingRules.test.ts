@@ -215,4 +215,13 @@ describe('reference data', () => {
     expect(translateReference(ref.grade!, 'bn')).toBe('সহীহ (আলবানী); যঈফ (দারুসসালাম)');
     expect(REFERENCES.find((r) => r.id === 'tirmidhi:686')!.grade).toBe(grade);
   });
+
+  it('names the graders of the Saturday hadith (Tirmidhī 744), with no English left in Bangla', () => {
+    const ref = DISLIKED_INFO.find((d) => d.id === 'saturday_alone')!.refs[0]!;
+    const grade = 'Ḥasan (al-Tirmidhī, Darussalam); ṣaḥīḥ (al-Albānī)';
+    expect(ref.url).toBe('https://sunnah.com/tirmidhi:744');
+    expect(translateReference(ref.grade!, 'en')).toBe(grade);
+    expect(translateReference(ref.grade!, 'bn')).toBe('হাসান (তিরমিযী, দারুসসালাম); সহীহ (আলবানী)');
+    expect(REFERENCES.find((r) => r.id === 'tirmidhi:744')!.grade).toBe(grade);
+  });
 });
