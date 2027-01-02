@@ -2,6 +2,17 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.254.4 - Demo: possible weekday bars in the first days of a month - 2027-01-02
+
+### Fixed
+
+- **Demo, Salat analytics, "By Day of Week"**: in the first days of a month the demo data gave a weekday fewer salat than its own kaza and missed, so bars showed 0% or up to 300%. Each weekday now has at least 4 salat, so every bar stays between 0% and 100%. Real accounts were never affected: the server counts their days from the log.
+
+### Tests
+
+- `weekday-bars.spec.ts` runs on fixed days at the start, middle and end of a month, and also checks that no bar is above 100%.
+- `accountWait.e2e.test.js` sends the real day instead of 2026-12-28, which the server began to refuse as too old (the backend job was red since 31 December).
+
 ## v5.254.3 - Rayhanah: say exactly what is encrypted - 2026-12-31
 
 ### Fixed

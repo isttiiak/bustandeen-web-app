@@ -133,7 +133,10 @@ describe('while an account waits', () => {
     ]);
   };
   const seenByHuda = async () => {
-    const circle = await call('get', '/api/social/summary?today=2026-12-28', 'huda');
+    // The real day: the server refuses a "today" far from its own clock.
+    const today = new Date().toISOString().slice(0, 10);
+    const circle = await call('get', `/api/social/summary?today=${today}`, 'huda');
+    expect(circle.status).toBe(200);
     const friends = await call('get', '/api/social/friends', 'huda');
     return [JSON.stringify(circle.body), JSON.stringify(friends.body)].map((s) =>
       s.includes('Amina')
