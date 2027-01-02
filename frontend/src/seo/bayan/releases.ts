@@ -21,6 +21,30 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.258.0',
+    date: '2027-01-02',
+    text: {
+      en: {
+        title: 'Prayer times for any day',
+        added: [
+          'On the Prayer Times page you can now see the times of another day. Use the arrows for the day before or after, or tap the date and choose any day from the calendar. You also see when suhoor ends and when iftar is on that day. "Back to today" brings you back.',
+        ],
+        fixed: [
+          "After Isha begins, the list on the Prayer Times page no longer marks this morning's Fajr as the next prayer.",
+        ],
+      },
+      bn: {
+        title: 'যেকোনো দিনের নামাজের সময়',
+        added: [
+          'নামাজের সময়ের পাতায় এখন অন্য দিনের সময়ও দেখা যায়। আগের বা পরের দিনের জন্য তীর চাপুন, অথবা তারিখে চেপে ক্যালেন্ডার থেকে যেকোনো দিন বেছে নিন। সেই দিনের সাহরির শেষ ও ইফতারের সময়ও দেখা যায়। "আজকে ফিরে যান" চাপলে আবার আজকের সময় আসে।',
+        ],
+        fixed: [
+          'এশা শুরু হওয়ার পর নামাজের সময়ের পাতার তালিকায় আজ সকালের ফজরকে আর পরের নামাজ হিসেবে দেখানো হয় না।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.257.1',
     date: '2027-01-02',
     text: {

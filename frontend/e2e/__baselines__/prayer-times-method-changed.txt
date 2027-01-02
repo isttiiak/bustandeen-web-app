@@ -174,7 +174,24 @@
             "Iftar (Maghrib)"
            <p class="font-bold tabular-nums text-brand-gold">
             "05:35 PM"
-       <div class="space-y-2">
+       <div class="rounded-card border border-brand-border bg-brand-deep shadow-elev-2 p-2" data-testid="prayer-day-nav">
+        <div class="flex items-center gap-2">
+         <button aria-label="Previous day" class="shrink-0 w-11 h-11 grid place-items-center rounded-control border border-brand-border bg-brand-deep text-white/75 hover:text-white hover:border-brand-emerald/40 disabled:opacity-30 disabled:cursor-not-allowed transition-colors" type="button">
+          <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+           <path d="<27:f0982344>" stroke-linecap="round" stroke-linejoin="round">
+         <div class="relative flex-1 min-w-0 min-h-[44px] grid place-items-center rounded-control border border-transparent hover:border-brand-emerald/40 focus-within:border-brand-emerald transition-colors">
+          <div aria-live="polite" class="text-center">
+           <p class="text-white font-bold text-sm inline-flex items-center gap-1.5">
+            <svg aria-hidden="true" class="w-4 h-4 shrink-0 text-brand-emerald" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+             <path d="<555:678fdcb9>" stroke-linecap="round" stroke-linejoin="round">
+            "Today"
+           <p class="text-xs text-white/70">
+            "Thu, Oct 15, 2026"
+          <input aria-label="Pick any day from the calendar" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" max="2076-12-31" min="1940-01-01" title="Pick any day from the calendar" type="date" value="2026-10-15" value="2026-10-15">
+         <button aria-label="Next day" class="shrink-0 w-11 h-11 grid place-items-center rounded-control border border-brand-border bg-brand-deep text-white/75 hover:text-white hover:border-brand-emerald/40 disabled:opacity-30 disabled:cursor-not-allowed transition-colors" type="button">
+          <svg aria-hidden="true" class="w-5 h-5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+           <path d="<25:4a69be8b>" stroke-linecap="round" stroke-linejoin="round">
+       <div class="space-y-2" data-testid="prayer-timeline">
         <div class="rounded-card border p-4 flex items-center justify-between gap-3 transition-colors bg-brand-deep/60 border-brand-border shadow-elev-1 opacity-70">
          <div class="flex items-center gap-3">
           <span class="w-10 h-10 shrink-0 rounded-full grid place-items-center border bg-brand-gold/10 border-brand-gold/25 text-brand-gold">

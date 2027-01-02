@@ -17,6 +17,7 @@ import {
   placeYmd,
   ymdNoon,
   calcPrayerTimes,
+  calcPrayerTimesForDay,
   getCurrentAndNextPrayer,
   type PrayerTimesResult,
 } from '@bustandeen/core';
@@ -29,6 +30,7 @@ import {
 import { buildTimeline } from '../components/prayerTimes/timeline.js';
 import LiveClockCard from '../components/prayerTimes/LiveClockCard.js';
 import { placeLabel } from '../utils/placeLabel.js';
+import DayNav from '../components/prayerTimes/DayNav.js';
 import PrayerTimeline from '../components/prayerTimes/PrayerTimeline.js';
 import PrayerSources from '../components/prayerTimes/PrayerSources.js';
 
@@ -96,6 +98,22 @@ export default function PrayerTimes() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the place's day is the correct granularity; finer ticks would unnecessarily rebuild the ~20-entry list
     [times, t, placeDay, now < (times?.fajr ?? new Date(0)), location]
   );
+
+  // The day in the list. Null is today, which moves on at the place's midnight; a picked day stays, and is "today"
+  // again once its date comes. The arch above always stays on now.
+  const [pickedDay, setPickedDay] = useState<string | null>(null);
+  const otherDay = pickedDay && pickedDay !== placeDay ? pickedDay : null;
+  const otherTimes =
+    location && otherDay
+      ? calcPrayerTimesForDay(location.latitude, location.longitude, otherDay)
+      : null;
+  const other = otherTimes && {
+    times: otherTimes,
+    // Asked at its noon, the night is the one that follows the day: before Fajr it would be the one that is ending.
+    timeline: buildTimeline(otherTimes, t, otherTimes.dhuhr, location),
+    // Nothing of another day is over or open: its rows are read from before it begins.
+    now: new Date(0),
+  };
 
   return (
     <AnimatedBackground variant="dark">
@@ -193,10 +211,19 @@ export default function PrayerTimes() {
         {/* Interleaved timeline */}
         {location && times ? (
           <>
+            <DayNav
+              day={otherDay ?? placeDay}
+              today={placeDay}
+              other={other?.times ?? null}
+              onPick={(day) => {
+                setPickedDay(day === placeDay ? null : day);
+                setExpandedEntry(null);
+              }}
+            />
             <PrayerTimeline
-              timeline={timeline}
-              now={now}
-              info={info}
+              timeline={other?.timeline ?? timeline}
+              now={other?.now ?? now}
+              info={other ? null : info}
               expandedEntry={expandedEntry}
               setExpandedEntry={setExpandedEntry}
             />
