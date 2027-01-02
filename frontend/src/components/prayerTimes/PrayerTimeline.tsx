@@ -29,7 +29,7 @@ export default function PrayerTimeline({
   const { t, i18n } = useTranslation();
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-2" data-testid="prayer-timeline">
       {timeline.map((entry, i) => {
         const key = `${entry.kind}-${i}`;
         const isExpanded = expandedEntry === key;
@@ -45,7 +45,9 @@ export default function PrayerTimeline({
 
         // Prayer entry
         if (entry.kind === 'prayer') {
-          const isNext = info?.next === entry.id;
+          // Only at that instant: after ʿIshāʾ begins the next Fajr is tomorrow's, not this morning's in the list.
+          const isNext =
+            info?.next === entry.id && info.nextTime.getTime() === entry.time.getTime();
           return (
             <div
               key={key}

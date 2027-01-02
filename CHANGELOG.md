@@ -2,6 +2,25 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.258.0 - Prayer Times for any day - 2027-01-02
+
+### Added
+
+- **Prayer Times lists any day**: a day back, a day on, or a day from the browser's own calendar, 1940 to 2076 (owner's request, 2027-01-02; the phone app has the two arrows). Under the arch, whose clock stays on now. Another day shows its Hijri date, its suhoor and iftar and "Back to today"; nothing in its list is marked as past, current or next.
+
+### Fixed
+
+- **After ʿIshāʾ begins, this morning's Fajr is no longer marked "Next" in the day's list.** The next Fajr is tomorrow's, which the arch already showed. The phone app has had this rule.
+
+### Tests
+
+- `prayer-times-any-day.spec.ts` (browser) and `dayRange.test.ts`. The saved records of the page gain the new row; the two records after ʿIshāʾ lose "Next" on Fajr.
+
+### Notes
+
+- No core change: the times come from `calcPrayerTimesForDay` and `dayTimeline`, as before.
+- Known, not new: where the sun does not rise or set (far north), some rows read "Invalid Date", today and on other days.
+
 ## v5.257.1 - The sunset card and the grade of Tirmidhī 744 - 2027-01-02
 
 ### Fixed
