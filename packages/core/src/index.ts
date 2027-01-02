@@ -44,6 +44,7 @@ export {
   calcPrayerTimes,
   calcPrayerTimesForDay,
   formatTime,
+  getAsrPhase,
   getCurrentAndNextPrayer,
   getCurrentNaflWindow,
   getForbiddenWindows,
@@ -52,9 +53,11 @@ export {
   getMandatoryWidget,
   getNight,
   getPrayerEndTime,
+  getPrayerFinalEndTime,
   translateSalatName,
 } from './prayerTimes.js';
 export type {
+  AsrPhase,
   ForbiddenWindow,
   IshaPhase,
   MandatoryWidgetData,
@@ -168,4 +171,4 @@ export type { SavedPlace } from './placeClock.js';
 export { getUserTimezoneOffset } from './timezone.js';
 
 /** Core's own version (package.json), not the website's. */
-export const CORE_VERSION = '0.18.0';
+export const CORE_VERSION = '0.19.0';

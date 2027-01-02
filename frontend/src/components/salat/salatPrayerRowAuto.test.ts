@@ -41,7 +41,7 @@ const row = (
       hasSubTag: false,
       prayerStartTime: null,
       prayerEndTime: null,
-      ishaFinalEndTime: null,
+      finalEndTime: null,
       willMarkAt,
       handleStatus: () => {},
     })

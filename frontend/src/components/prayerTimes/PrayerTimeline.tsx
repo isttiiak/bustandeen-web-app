@@ -10,6 +10,7 @@ import {
 import { PrayerGlyph } from '../icons/IslamicIcons.js';
 import { formatTime, getCurrentAndNextPrayer } from '@bustandeen/core';
 import { type TLEntry } from './timeline.js';
+import AsrStillOpenNote from './AsrStillOpenNote.js';
 import HadeethEncLink from '../HadeethEncLink.js';
 
 export default function PrayerTimeline({
@@ -40,7 +41,7 @@ export default function PrayerTimeline({
         const isActiveNow =
           entry.kind === 'forbidden' || entry.kind === 'nafl'
             ? now >= entry.start && now < entry.end
-            : entry.kind === 'prayer' && info?.current === entry.id && !info?.inForbiddenGap;
+            : entry.kind === 'prayer' && info?.current === entry.id && !info?.currentEnded;
 
         // Prayer entry
         if (entry.kind === 'prayer') {
@@ -220,6 +221,10 @@ export default function PrayerTimeline({
                   transition={{ duration: 0.18 }}
                   className="border-t border-brand-border px-4 py-3 space-y-2"
                 >
+                  {/* The one forbidden time inside ʿAṣr is the one at sunset */}
+                  {forbidden && isActiveNow && info?.current === 'asr' && (
+                    <AsrStillOpenNote className="text-white text-sm font-semibold leading-relaxed" />
+                  )}
                   <p className="text-white/85 text-sm leading-relaxed">{entry.note}</p>
                   <p className="text-white/70 text-xs italic leading-relaxed">{entry.hadith}</p>
                   <a

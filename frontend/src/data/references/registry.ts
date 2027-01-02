@@ -771,6 +771,17 @@ export const REFERENCES: ReferenceEntry[] = [
     desk: 'verified',
   },
   {
+    id: 'bukhari:579',
+    kind: 'hadith',
+    citation: 'Ṣaḥīḥ al-Bukhārī 579',
+    url: 'https://sunnah.com/bukhari:579',
+    grade: 'Ṣaḥīḥ',
+    purpose: 'Prayer times, Home and Salat: ʿAṣr is on time until sunset.',
+    desk: 'verified',
+    deskNote: 'Context check: whoever gets one rakʿah of ʿAṣr before sunset has got ʿAṣr.',
+    deskDate: '2027-01-02',
+  },
+  {
     id: 'bukhari:581',
     kind: 'hadith',
     citation: 'Ṣaḥīḥ al-Bukhārī 581',
@@ -1741,6 +1752,18 @@ export const REFERENCES: ReferenceEntry[] = [
     grade: 'Ṣaḥīḥ',
     purpose: 'Prayer times & home: ʿIshāʾ’s time lasts until the middle of the night.',
     desk: 'verified',
+  },
+  {
+    id: 'muslim:622',
+    kind: 'hadith',
+    citation: 'Ṣaḥīḥ Muslim 622',
+    url: 'https://sunnah.com/muslim:622',
+    grade: 'Ṣaḥīḥ',
+    purpose: 'Prayer times: do not leave ʿAṣr until the last minutes before sunset.',
+    desk: 'verified',
+    deskNote:
+      'Context check: blames sitting and watching the sun until it is about to set, and then praying in haste. "Without a need" is our wording, not the hadith’s.',
+    deskDate: '2027-01-02',
   },
   {
     id: 'muslim:681',

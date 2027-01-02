@@ -9,6 +9,7 @@ import {
   readSavedPlace,
   calcPrayerTimesForDay,
   formatTime,
+  getAsrPhase,
   getCurrentAndNextPrayer,
   getPrayerEndTime,
   PRAYER_META,
@@ -16,6 +17,8 @@ import {
 } from '@bustandeen/core';
 import { formatDuration, formatLocaleTime } from '../../utils/localeDate.js';
 import { placeOf, placeShortLabel } from '../../utils/placeLabel.js';
+import { asrEndText } from './asrText.js';
+import AsrStillOpenNote from './AsrStillOpenNote.js';
 import { type TLEntry, type ForbiddenTLEntry, type NaflTLEntry } from './timeline.js';
 
 // ─── Live clock card ─────────────────────────────────────────────────────────
@@ -69,9 +72,9 @@ export default function LiveClockCard({
   const placeZone = foreignPlaceZone(now);
   const currentMeta = PRAYER_META.find((p) => p.id === info?.current);
   const nextMeta = PRAYER_META.find((p) => p.id === info?.next);
-  // During the sun-setting forbidden window Asr is technically over but
-  // Maghrib hasn't begun — show it as "After: Asr", not "Current: Asr".
-  const isCurrentTrackable = !!currentMeta?.isTrackable && !info?.inForbiddenGap;
+  // From sunset until Maghrib begins Asr is over: "After: Asr", not "Current: Asr".
+  const isCurrentTrackable = !!currentMeta?.isTrackable && !info?.currentEnded;
+  const asr = times && getAsrPhase(times, now);
 
   // The current prayer's own end time. Before Fajr we are in last night's Isha
   // whose end is today's Fajr — not tonight's Islamic midnight.
@@ -81,7 +84,9 @@ export default function LiveClockCard({
         ? times.fajr
         : info.current === 'maghrib' && now < times.fajr
           ? info.nextTime // last night's ʿIshāʾ (far north in summer)
-          : getPrayerEndTime(info.current, times, location)
+          : asr
+            ? asr.end
+            : getPrayerEndTime(info.current, times, location)
       : null;
   const endMs = currentEnd ? currentEnd.getTime() - now.getTime() : null;
 
@@ -147,6 +152,7 @@ export default function LiveClockCard({
               </p>
             </div>
           </div>
+          {asr && <p className="px-1 text-left text-white/70 text-xs">{asrEndText(asr, t)}</p>}
 
           <div className="w-full h-px bg-brand-border" />
 
@@ -213,6 +219,7 @@ export default function LiveClockCard({
             <p className="text-white/70 text-xs">
               {t('prayerTimes.endsAt', 'Ends at')} {formatTime(activeForbidden.end)}
             </p>
+            {asr && <AsrStillOpenNote className="mt-1 text-white/85 text-xs leading-relaxed" />}
           </div>
         </div>
       )}

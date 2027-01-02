@@ -99,11 +99,12 @@
         <p class="font-display text-3xl font-semibold text-white leading-tight mt-0.5">
          "Asr"
         <p class="text-white/60 text-sm mt-1">
-         "ends 05:39 PM"
+         "Best until 05:39 PM, ends at sunset 05:56 PM"
         <p class="text-sm text-white/70 mt-1">
-         "Ends in"
+         "Best time:"
          <b class="tabular-nums text-brand-gold">
           "1h 39m"
+         "left"
         <div class="mt-4 pt-3 border-t border-brand-border/70 flex flex-col items-center gap-1 text-sm">
          <span class="inline-flex flex-wrap items-center justify-center gap-x-1.5 text-white/60">
           <svg aria-hidden="true" class="w-4 h-4 text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">

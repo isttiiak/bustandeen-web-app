@@ -21,6 +21,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '5.256.0',
+    date: '2027-01-02',
+    text: {
+      en: {
+        title: 'Asr: on time until sunset',
+        fixed: [
+          'In the last 17 minutes before sunset, Home and the Salat page treated Asr as already over. Asr now stays the current prayer until sunset (Bukhārī 579), and you see both times: until when it is best, and when it ends. Do not leave it this late without a need (Muslim 622). The 17 minutes are our estimate of when the sun changes colour. Prayers you already marked have not changed.',
+        ],
+      },
+      bn: {
+        title: 'আসর: সূর্যাস্ত পর্যন্ত সময় থাকে',
+        fixed: [
+          'সূর্যাস্তের আগের শেষ ১৭ মিনিটে হোম ও নামাজ পাতায় আসরের সময় শেষ বলে ধরা হতো। এখন সূর্যাস্ত পর্যন্ত আসরই চলতি নামাজ হিসেবে থাকে (বুখারী ৫৭৯)। কোন সময় পর্যন্ত উত্তম আর কখন শেষ, দুটিই দেখা যায়। প্রয়োজন ছাড়া এত দেরি করবেন না (মুসলিম ৬২২)। ১৭ মিনিট হলো সূর্যের রং বদলানোর সময় নিয়ে আমাদের অনুমান। আগে চিহ্নিত করা নামাজে কিছু বদলায়নি।',
+        ],
+      },
+    },
+  },
+  {
     version: '5.255.1',
     date: '2027-01-02',
     text: {

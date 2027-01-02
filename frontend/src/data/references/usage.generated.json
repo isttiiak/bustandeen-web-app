@@ -1365,6 +1365,30 @@
       "frontend/src/components/cycle/RayhanahTodayNote.tsx"
     ]
   },
+  "bukhari:579": {
+    "places": [
+      {
+        "page": "bayan",
+        "section": "What's new (release notes)",
+        "sectionBn": "নতুন কী (রিলিজ নোট)",
+        "item": "Asr: on time until sunset",
+        "text": "Bukhārī 579"
+      },
+      {
+        "page": "prayerTimes",
+        "section": "Day timeline cards",
+        "sectionBn": "দিনের টাইমলাইন কার্ড",
+        "text": "Bukhārī 579"
+      }
+    ],
+    "files": [
+      "frontend/src/components/home/HomePrayerHero.tsx",
+      "frontend/src/components/prayerTimes/AsrStillOpenNote.tsx",
+      "frontend/src/locales/en/common.json",
+      "frontend/src/seo/bayan/releases.ts",
+      "packages/core/src/prayerTimes.ts"
+    ]
+  },
   "bukhari:581": {
     "places": [
       {
@@ -3281,7 +3305,30 @@
       "frontend/src/components/home/HomePrayerHero.tsx",
       "packages/core/src/prayerTimes.ts"
     ],
-    "codeNotes": 3
+    "codeNotes": 4
+  },
+  "muslim:622": {
+    "places": [
+      {
+        "page": "bayan",
+        "section": "What's new (release notes)",
+        "sectionBn": "নতুন কী (রিলিজ নোট)",
+        "item": "Asr: on time until sunset",
+        "text": "Muslim 622"
+      },
+      {
+        "page": "prayerTimes",
+        "section": "Day timeline cards",
+        "sectionBn": "দিনের টাইমলাইন কার্ড",
+        "text": "Muslim 622"
+      }
+    ],
+    "files": [
+      "frontend/src/components/prayerTimes/AsrStillOpenNote.tsx",
+      "frontend/src/locales/en/common.json",
+      "frontend/src/seo/bayan/releases.ts",
+      "packages/core/src/prayerTimes.ts"
+    ]
   },
   "muslim:681": {
     "places": [

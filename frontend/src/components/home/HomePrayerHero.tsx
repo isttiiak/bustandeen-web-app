@@ -17,6 +17,7 @@ import {
 import { formatDuration, formatLocaleDate } from '../../utils/localeDate.js';
 import { formatHijriDate, getHijriToday } from '../../utils/islamicCalendar.js';
 import { placeOf, placeShortLabel } from '../../utils/placeLabel.js';
+import { asrEndText } from '../prayerTimes/asrText.js';
 import { forbiddenName } from './forbiddenName.js';
 import type { HomeState } from './useHomeData.js';
 
@@ -72,6 +73,10 @@ export function HomePrayerHero({ home }: { home: HomeState }) {
     todaySpecialDays,
     fridayHour,
   } = home;
+  // ʿAṣr stays the current prayer until sunset (Sahih al-Bukhari 579), also in the forbidden minutes before it.
+  const asr = prayerWidgetData?.asr ?? null;
+  const currentPrayer = prayerWidgetData?.currentMandatory ?? (asr ? 'asr' : null);
+  const forbidden = prayerWidgetData?.forbiddenWindow ?? null;
   const ends = (h: number, m: number) => formatDuration((h * 60 + m) * 60_000);
   const prayerName = (id: string) =>
     translateSalatName(id, PRAYER_META.find((p) => p.id === id)?.name ?? '', t);
@@ -122,7 +127,7 @@ export function HomePrayerHero({ home }: { home: HomeState }) {
     Math.abs(nowEnd.getTime() - prayerWidgetData.nextMandatoryTime.getTime()) < 60_000;
   const countdown = prayerWidgetData && hasCountdown && (
     <p className="text-sm text-white/70 mt-1">
-      {prayerWidgetData.ishaBest ? (
+      {prayerWidgetData.ishaBest || asr?.best ? (
         <Trans
           i18nKey="home.bestTimeLeft"
           defaults="Best time: <1>{{left}}</1> left"
@@ -132,11 +137,7 @@ export function HomePrayerHero({ home }: { home: HomeState }) {
       ) : (
         <>
           {t('home.endsIn')}{' '}
-          <b
-            className={`tabular-nums ${
-              prayerWidgetData.forbiddenWindow ? 'text-red-400' : 'text-brand-gold'
-            }`}
-          >
+          <b className={`tabular-nums ${forbidden && !asr ? 'text-red-400' : 'text-brand-gold'}`}>
             {ends(prayerWidgetData.endHh, prayerWidgetData.endMm)}
           </b>
         </>
@@ -163,7 +164,7 @@ export function HomePrayerHero({ home }: { home: HomeState }) {
                 </p>
               )}
             </div>
-            {prayerWidgetData.forbiddenWindow ? (
+            {forbidden && !asr ? (
               <>
                 <NoSymbolIcon className="w-7 h-7 mx-auto text-red-400" />
                 <p className="mt-2 text-[11px] uppercase tracking-widest font-bold text-red-400">
@@ -171,39 +172,44 @@ export function HomePrayerHero({ home }: { home: HomeState }) {
                   <ArchNow />
                 </p>
                 <p className="font-display text-2xl font-semibold text-red-300 leading-tight mt-0.5">
-                  {forbiddenName(prayerWidgetData.forbiddenWindow.label, t)}
+                  {forbiddenName(forbidden.label, t)}
                 </p>
                 <p className="text-white/60 text-sm mt-1">
-                  {t('common.ends')} {formatTime(prayerWidgetData.forbiddenWindow.end)} ·{' '}
-                  {t('home.noPrayer')}
+                  {t('common.ends')} {formatTime(forbidden.end)} · {t('home.noPrayer')}
                 </p>
                 {countdown}
               </>
-            ) : prayerWidgetData.currentMandatory ? (
+            ) : currentPrayer ? (
               <>
-                <PrayerGlyph
-                  id={prayerWidgetData.currentMandatory}
-                  className="w-7 h-7 mx-auto text-brand-gold"
-                />
+                <PrayerGlyph id={currentPrayer} className="w-7 h-7 mx-auto text-brand-gold" />
                 <p className="mt-2 text-[11px] uppercase tracking-widest font-bold text-white/60">
                   {t('home.current')}
                   <ArchNow />
                 </p>
                 <p className="font-display text-3xl font-semibold text-white leading-tight mt-0.5">
-                  {prayerName(prayerWidgetData.currentMandatory)}
+                  {prayerName(currentPrayer)}
                 </p>
                 <p className="text-white/60 text-sm mt-1">
-                  {prayerWidgetData.ishaBest
-                    ? t('home.bestUntil', 'Best until {{time}}', {
-                        time: formatTime(prayerWidgetData.currentMandatoryEnd!),
-                      })
-                    : prayerWidgetData.ishaBest === false
-                      ? t('home.ishaLate', 'Best time has passed, still valid until {{time}}', {
+                  {asr
+                    ? asrEndText(asr, t)
+                    : prayerWidgetData.ishaBest
+                      ? t('home.bestUntil', 'Best until {{time}}', {
                           time: formatTime(prayerWidgetData.currentMandatoryEnd!),
                         })
-                      : `${t('common.ends')} ${formatTime(prayerWidgetData.currentMandatoryEnd!)}`}
+                      : prayerWidgetData.ishaBest === false
+                        ? t('home.ishaLate', 'Best time has passed, still valid until {{time}}', {
+                            time: formatTime(prayerWidgetData.currentMandatoryEnd!),
+                          })
+                        : `${t('common.ends')} ${formatTime(prayerWidgetData.currentMandatoryEnd!)}`}
                 </p>
                 {countdown}
+                {/* ʿAṣr's last minutes: the time is forbidden for other prayers */}
+                {asr && forbidden && (
+                  <p className="inline-flex items-center gap-1.5 mt-2 px-2.5 py-1 rounded-full border border-red-400/40 text-red-400 text-xs font-semibold">
+                    <NoSymbolIcon className="w-3.5 h-3.5" aria-hidden="true" />
+                    {t('home.forbiddenTime')} · {forbiddenName(forbidden.label, t)}
+                  </p>
+                )}
                 {/* Nafl alongside mandatory (Awabeen during Maghrib, Tahajjud during Isha) */}
                 {prayerWidgetData.naflWindow && (
                   <p className="inline-flex items-center gap-1.5 mt-2 px-2.5 py-1 rounded-full border border-brand-warm/30 text-brand-warm text-xs font-semibold">
@@ -275,7 +281,7 @@ export function HomePrayerHero({ home }: { home: HomeState }) {
             {salatLog && (
               <PrayerRow
                 log={salatLog}
-                current={prayerWidgetData.currentMandatory}
+                current={currentPrayer}
                 excused={salatExcused.whole}
                 excusedIds={salatExcused.prayers}
                 name={prayerName}

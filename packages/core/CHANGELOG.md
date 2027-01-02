@@ -3,6 +3,23 @@
 Core has its own version. A change in a rule's result is at least a minor version and is listed under
 "Rule changes" with its source.
 
+## 0.19.0
+
+### New
+
+- ʿAṣr until sunset (owner, 2027-01-02): best before the sun turns pale (Sahih Muslim 612d), on time until sunset
+  (Sahih al-Bukhari 579), not to be delayed so late without a need (Sahih Muslim 622 blames waiting for it). The 17
+  minutes before sunset stay our estimate of that moment.
+  - `getPrayerFinalEndTime(prayer, times, place)`: ʿAṣr at sunset, ʿIshāʾ at the next Fajr, the others as
+    `getPrayerEndTime`.
+  - `getAsrPhase(times, now)`: `{ best, bestEnd, end }` from ʿAṣr until sunset, else null.
+  - `getMandatoryWidget().asr`: that phase.
+  - `getCurrentAndNextPrayer().currentEnded`: true from sunset until Maghrib begins.
+
+No recorded answer changes: `getPrayerEndTime('asr')`, `currentMandatory`, `inForbiddenGap` and `dayTimeline` answer as
+in 0.18.0. A client that calls ʿAṣr over when `currentMandatory` is null, or when `inForbiddenGap` is true, should use
+`asr` and `currentEnded` instead.
+
 ## 0.18.0
 
 ### Rule changes

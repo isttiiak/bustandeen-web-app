@@ -87,25 +87,29 @@
            "·"
           <a class="relative z-10 text-brand-gold/90 inline-block py-[14px] -my-[14px] hover:underline underline-offset-2" data-discover="true" href="/library/calendar">
            "4 Jumādā al-Ūlā 1448 AH"
-        <svg aria-hidden="true" class="w-7 h-7 mx-auto text-red-400" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-         <path d="<98:a5c9343f>" stroke-linecap="round" stroke-linejoin="round">
-        <p class="mt-2 text-[11px] uppercase tracking-widest font-bold text-red-400">
-         "Forbidden Time"
+        <svg aria-hidden="true" class="w-7 h-7 mx-auto text-brand-gold" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
+         <circle cx="17" cy="7" r="3">
+         <path d="<59:a1c35ffe>">
+        <p class="mt-2 text-[11px] uppercase tracking-widest font-bold text-white/60">
+         "Current"
          <span aria-hidden="true">
           "·"
          <span class="tabular-nums">
           "05:20 PM"
-        <p class="font-display text-2xl font-semibold text-red-300 leading-tight mt-0.5">
-         "At Sunset"
+        <p class="font-display text-3xl font-semibold text-white leading-tight mt-0.5">
+         "Asr"
         <p class="text-white/60 text-sm mt-1">
-         "ends"
-         "05:32 PM"
-         "·"
-         "no salat"
+         "Best time has passed, still valid until 05:32 PM"
         <p class="text-sm text-white/70 mt-1">
          "Ends in"
-         <b class="tabular-nums text-red-400">
+         <b class="tabular-nums text-brand-gold">
           "12m"
+        <p class="inline-flex items-center gap-1.5 mt-2 px-2.5 py-1 rounded-full border border-red-400/40 text-red-400 text-xs font-semibold">
+         <svg aria-hidden="true" class="w-3.5 h-3.5" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="<98:a5c9343f>" stroke-linecap="round" stroke-linejoin="round">
+         "Forbidden Time"
+         "·"
+         "At Sunset"
         <div class="mt-4 pt-3 border-t border-brand-border/70 flex flex-col items-center gap-1 text-sm">
          <span class="inline-flex flex-wrap items-center justify-center gap-x-1.5 text-white/60">
           <svg aria-hidden="true" class="w-4 h-4 text-brand-emerald" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
@@ -141,10 +145,11 @@
              <span class="sr-only">
               "Done"
            <li class="relative flex flex-col items-center gap-1 w-11">
-            <span class="w-6 h-6 rounded-full border-[1.5px] flex items-center justify-center bg-brand-deep border-brand-border">
-            <span class="text-[10px] font-bold text-white/70">
+            <span class="w-6 h-6 rounded-full border-[1.5px] flex items-center justify-center bg-brand-deep border-brand-emerald ring-2 ring-brand-emerald/25">
+            <span class="text-[10px] font-bold text-brand-emerald">
              "Asr"
              <span class="sr-only">
+              "Now"
            <li class="relative flex flex-col items-center gap-1 w-11">
             <span class="w-6 h-6 rounded-full border-[1.5px] flex items-center justify-center bg-brand-emerald-dim border-brand-emerald-dim">
              <svg aria-hidden="true" class="w-3.5 h-3.5 text-on-color" data-slot="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

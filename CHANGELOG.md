@@ -2,6 +2,29 @@
 
 All notable changes to Ihsan are documented here. Format is loosely [Keep a Changelog](https://keepachangelog.com/); versioning follows the project's existing convention (see ["Versioning — when to bump"](docs/README.md#versioning) in the architecture notes) rather than strict semver — patch = fixes, minor = a feature batch, major = a milestone.
 
+## v5.256.0 - ʿAṣr is on time until sunset - 2027-01-02
+
+### Changed
+
+- **ʿAṣr stays the current prayer until sunset** on Home, Salat and Prayer Times (owner's decision, 2027-01-02). In the 17 minutes before sunset Home showed only "Forbidden Time", Salat said "window closed" and the clock "After: Asr". Best before the sun turns pale (Muslim 612d), on time until sunset (Bukhārī 579), not to be left so late without a need (Muslim 622 blames waiting for it). The 17 minutes stay our estimate.
+- **Both ends are shown**: "Best until …, ends at sunset …", then "Best time has passed, still valid until …", as ʿIshāʾ has it.
+- **The forbidden time at sunset** stays, for other prayers. While it runs, its card says that today's ʿAṣr can still be prayed.
+
+### Added
+
+- `@bustandeen/core` 0.19.0: `getPrayerFinalEndTime`, `getAsrPhase`, `getMandatoryWidget().asr` and `getCurrentAndNextPrayer().currentEnded`. Additions only: every recorded answer is the same.
+- Bukhārī 579 and Muslim 622 in the reference register.
+
+### Tests
+
+- `asrPhase.test.ts` (core): 18, 17 and 1 minute before sunset, at sunset, before Maghrib begins, and the older answers. `asr-until-sunset.spec.ts`: the three pages.
+- The recorded pages and timelines were rewritten for ʿAṣr's second end only.
+
+### Notes
+
+- `windowEnd` saved with a log keeps its meaning (ʿAṣr's best end), so saved prayers are unaffected.
+- The phone app needs a core sync to 0.19.0 and must then use the new answers: the sync alone changes nothing on its screens.
+
 ## v5.255.1 - Fasting: both grades of the day of doubt hadith - 2027-01-02
 
 ### Fixed

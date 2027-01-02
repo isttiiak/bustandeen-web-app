@@ -108,6 +108,16 @@ async function record() {
   return { out, shifts };
 }
 
+/** ʿAṣr's final end came after the record (owner, 2027-01-02): it must be the day's sunset, and the rest as recorded. */
+function withoutAsrFinalEnd(key: string, rows: unknown[][]): unknown[][] {
+  const sunset = rows.find((r) => r[0] === 'sunset')![2];
+  return rows.map((r) => {
+    if (r[0] !== 'asr') return r;
+    expect(r[4], `${key}: ʿAṣr ends at sunset`).toBe(sunset);
+    return [...r.slice(0, 4), null];
+  });
+}
+
 describe('the day timeline, as recorded', () => {
   it('gives every recorded entry and instant', async () => {
     const { out: now, shifts } = await record();
@@ -117,7 +127,8 @@ describe('the day timeline, as recorded', () => {
     let moved = 0;
     for (const [key, value] of Object.entries(recorded)) {
       const fail = (m: string) => expect.fail(`${key}: ${m}`);
-      if (expectAsRecorded(now[key] as unknown[][], value, shifts[key]!, fail) !== 0) moved++;
+      const rows = withoutAsrFinalEnd(key, now[key] as unknown[][]);
+      if (expectAsRecorded(rows, value, shifts[key]!, fail) !== 0) moved++;
     }
     expect(moved).toBeGreaterThan(0);
   });
